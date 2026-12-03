@@ -3,6 +3,13 @@
 Plain `pg_dump` / `pg_restore` against the database in `DATABASE_URL`. Works the
 same against a local PostgreSQL 16 and a hosted one.
 
+> **Version rule (learned during the J7 clean-clone run):** the `pg_dump` client
+> must be the same major version as the server, or newer. A PostgreSQL 14 client
+> against a 16 server fails with
+> `server version: 16.4; pg_dump version: 14.24 ... aborting because of server version mismatch`.
+> Check with `pg_dump --version` and `psql "$DATABASE_URL" -tAc 'show server_version;'`
+> and install the matching client (Debian/Ubuntu: `postgresql-client-16`) before backing up.
+
 ## Backup
 
 ```bash

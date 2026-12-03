@@ -210,7 +210,7 @@ export function Toast({
 }
 export function Skeleton({ lines = 3, label }: { lines?: number; label?: string }) {
   return (
-    <div className="gap-skeleton" aria-busy="true" aria-label={label ?? 'Loading'}>
+    <div className="gap-skeleton" role="status" aria-busy="true" aria-label={label ?? 'Loading'}>
       {Array.from({ length: lines }, (_, i) => (
         <span key={i} className="gap-skeleton-line" />
       ))}

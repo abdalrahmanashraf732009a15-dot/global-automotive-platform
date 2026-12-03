@@ -1,0 +1,37 @@
+{
+  "note": "Licence records for 3D assets used in the Stage 02 spike. Only CC0, CC-BY or self-made assets are allowed. Retrieved through the Sketchfab API on 2026-12-03; licence text taken from the license.txt inside each download and from the model page API field.",
+  "assets": [
+    {
+      "id": "coupe",
+      "title": "Generic Coupe \"Azura\"",
+      "author": "mk2design",
+      "authorUrl": "https://sketchfab.com/mk2design",
+      "sourceUrl": "https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "This work is based on \"Generic Coupe \"Azura\"\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "retrievedAt": "2026-12-03",
+      "changes": "Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2; textures resized and converted to WebP; meshopt compression. Done with gltf-transform (tools/3d/build-lods.mjs).",
+      "logoCheck": "Author describes it as a generic coupe. Page tags mention a real make; the model has not been checked texture by texture for logos. PROPOSED: visual logo check before any public use.",
+      "approvalStatus": "spike only, NOT approved for production use"
+    },
+    {
+      "id": "suv",
+      "title": "Generic passenger car pack (SUV only)",
+      "author": "Comrade1280",
+      "authorUrl": "https://sketchfab.com/comrade1280",
+      "sourceUrl": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "retrievedAt": "2026-12-03",
+      "changes": "Kept only the SUV body and its 4 wheels from the pack (tools/3d/extract-suv.mjs); then the same pipeline as the coupe.",
+      "logoCheck": "The author states the cars bear minimum to no similarity to real cars.",
+      "approvalStatus": "spike only, NOT approved for production use"
+    }
+  ]
+}

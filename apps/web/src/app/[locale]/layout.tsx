@@ -44,7 +44,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const m = messages as unknown as {
     brand: string;
-    nav: { home: string; cars: string; language: string };
+    nav: { home: string; cars: string; studio: string; language: string };
     footer: { note: string };
   };
   const other = locale === 'ar' ? 'en' : 'ar';
@@ -57,6 +57,7 @@ export default async function LocaleLayout({
             <nav aria-label="Main">
               <Link href={`/${locale}`}>{m.nav.home}</Link>
               <Link href={`/${locale}/cars`}>{m.nav.cars}</Link>
+              <Link href={`/${locale}/studio`}>{m.nav.studio}</Link>
               <Link href={`/${other}`} lang={other}>
                 {m.nav.language}
               </Link>

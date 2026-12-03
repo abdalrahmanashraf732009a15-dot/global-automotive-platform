@@ -1,6 +1,11 @@
 {
   "brand": "Global Automotive Platform",
-  "nav": { "home": "Home", "cars": "Cars", "language": "العربية" },
+  "nav": {
+    "home": "Home",
+    "cars": "Cars",
+    "language": "العربية",
+    "studio": "Studio"
+  },
   "home": {
     "title": "Verified car data, with the source on every number",
     "lead": "Specs come from manufacturer documents. Photos and 3D models appear only when their licence is approved.",
@@ -37,5 +42,16 @@
   },
   "footer": {
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
+  },
+  "studio": {
+    "title": "Studio (3D spike)",
+    "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
+    "model": "Model",
+    "lod": "Detail level",
+    "coupe": "Generic coupe",
+    "suv": "Generic SUV",
+    "loading": "Loading model…",
+    "stats": "Stats",
+    "credits": "3D model credits"
   }
 }

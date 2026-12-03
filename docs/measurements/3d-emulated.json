@@ -1,0 +1,96 @@
+{
+  "measuredAt": "2026-12-03T15:01:34.016Z",
+  "note": "EMULATED: headless Chrome, software WebGL (SwiftShader) on a 1-CPU cloud machine. fps is NOT representative of real GPUs. Load time includes network emulation.",
+  "results": [
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "lod": 0,
+      "loadMs": 720,
+      "triangles": 36178,
+      "fps": 2,
+      "drawCalls": 23
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "lod": 1,
+      "loadMs": 218,
+      "triangles": 13237,
+      "fps": 5,
+      "drawCalls": 23
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "lod": 2,
+      "loadMs": 152,
+      "triangles": 5450,
+      "fps": 6,
+      "drawCalls": 23
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "lod": 0,
+      "loadMs": 262,
+      "triangles": 7951,
+      "fps": 4,
+      "drawCalls": 6
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "lod": 1,
+      "loadMs": 312,
+      "triangles": 2922,
+      "fps": 54,
+      "drawCalls": 6
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "lod": 2,
+      "loadMs": 213,
+      "triangles": 2086,
+      "fps": 42,
+      "drawCalls": 6
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "lod": 0,
+      "loadMs": 2549,
+      "triangles": 36178,
+      "fps": 1,
+      "drawCalls": 23
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "lod": 2,
+      "loadMs": 585,
+      "triangles": 5450,
+      "fps": 2,
+      "drawCalls": 23
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "lod": 0,
+      "loadMs": 9858,
+      "triangles": 36178,
+      "fps": 1,
+      "drawCalls": 23
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "lod": 2,
+      "loadMs": 1790,
+      "triangles": 5450,
+      "fps": 2,
+      "drawCalls": 23
+    }
+  ]
+}

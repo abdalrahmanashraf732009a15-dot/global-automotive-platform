@@ -1,0 +1,490 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sets the HttpOnly refresh cookie gap_rt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Rotates the refresh token and revokes the old one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "gap_rt": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "gap_rt": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/users/me": {
+      "get": {
+        "operationId": "UsersController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/vehicles": {
+      "get": {
+        "operationId": "VehiclesController_list",
+        "parameters": [
+          {
+            "name": "make",
+            "required": false,
+            "in": "query",
+            "description": "Brand slug, for example \"honda\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "minLevel",
+            "required": false,
+            "in": "query",
+            "description": "Minimum EFFECTIVE content level (see GET /vehicles/:id)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/vehicles/{id}": {
+      "get": {
+        "operationId": "VehiclesController_one",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "code VEHICLE_NOT_FOUND"
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Liveness, database ping and build sha",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Global Automotive Platform API",
+    "description": "Stage 02 skeleton. Generated from the controllers and DTOs, not written by hand.",
+    "version": "0.2.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      },
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "gap_rt"
+      }
+    },
+    "schemas": {
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "AccessTokenResponse": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "description": "Short-lived JWT (15 minutes). Send as Authorization: Bearer."
+          },
+          "expiresIn": {
+            "type": "number",
+            "example": 900
+          }
+        },
+        "required": [
+          "access",
+          "expiresIn"
+        ]
+      },
+      "MeResponse": {
+        "type": "object",
+        "properties": {}
+      },
+      "VehicleSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "make": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modelSlug": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          },
+          "trim": {
+            "type": "string"
+          },
+          "bodyStyle": {
+            "type": "object",
+            "nullable": true
+          },
+          "storedContentLevel": {
+            "type": "number",
+            "description": "Level stored in the database (1 to 5)"
+          },
+          "contentLevel": {
+            "type": "number",
+            "description": "Level the API will show: the stored level, capped by the licensed evidence that exists right now"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "verified"
+          }
+        },
+        "required": [
+          "id",
+          "make",
+          "makeSlug",
+          "model",
+          "modelSlug",
+          "year",
+          "trim",
+          "storedContentLevel",
+          "contentLevel",
+          "verificationStatus"
+        ]
+      },
+      "VehicleList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSummary"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip"
+        ]
+      },
+      "VehicleSource": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "retrievedAt": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      },
+      "VehicleDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "make": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modelSlug": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          },
+          "trim": {
+            "type": "string"
+          },
+          "bodyStyle": {
+            "type": "object",
+            "nullable": true
+          },
+          "storedContentLevel": {
+            "type": "number",
+            "description": "Level stored in the database (1 to 5)"
+          },
+          "contentLevel": {
+            "type": "number",
+            "description": "Level the API will show: the stored level, capped by the licensed evidence that exists right now"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "verified"
+          },
+          "market": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "object"
+          },
+          "drivetrain": {
+            "type": "object"
+          },
+          "transmission": {
+            "type": "object",
+            "nullable": true
+          },
+          "dimensions": {
+            "type": "object",
+            "nullable": true
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSource"
+            }
+          },
+          "media": {
+            "description": "Only images with an approved licence. Empty when none exist.",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "make",
+          "makeSlug",
+          "model",
+          "modelSlug",
+          "year",
+          "trim",
+          "storedContentLevel",
+          "contentLevel",
+          "verificationStatus",
+          "market",
+          "engine",
+          "drivetrain",
+          "sources",
+          "media"
+        ]
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  }
+}

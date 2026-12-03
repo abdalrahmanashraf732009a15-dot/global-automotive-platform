@@ -24,6 +24,7 @@ export async function generateMetadata({
     home: { lead: string };
   };
   return {
+    metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000'),
     title: { default: m.brand, template: `%s | ${m.brand}` },
     description: m.home.lead,
     alternates: { languages: { ar: '/ar', en: '/en' } },

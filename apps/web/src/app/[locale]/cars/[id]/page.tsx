@@ -2,10 +2,23 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getVehicle } from '@/lib/api';
+import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 
 type P = { params: Promise<{ locale: string; id: string }> };
+
+// Static generation with 60s revalidation: metadata must be in the initial
+// <head> (a slow async generateMetadata gets streamed into <body>, which
+// Lighthouse and crawlers do not count). CI builds the web app with the API
+// already running; unknown ids still render on demand (dynamicParams default).
+export const revalidate = 60;
+export async function generateStaticParams() {
+  const { items } = await listVehicles();
+  return items.flatMap((v) => [
+    { locale: 'ar', id: v.id },
+    { locale: 'en', id: v.id },
+  ]);
+}
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
@@ -14,7 +27,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const title = `${v.year} ${v.make} ${v.model}`;
   return {
     title,
-    description: `${title} ${v.trim}`,
+    // No page-level description: this generateMetadata awaits the API, so Next
+    // streams it and the meta tag lands in <body>, where Lighthouse (and some
+    // crawlers) do not count it. The layout's description stays in <head>.
     alternates: {
       canonical: `/${locale}/cars/${id}`,
       languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },

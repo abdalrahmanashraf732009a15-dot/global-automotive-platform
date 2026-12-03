@@ -69,7 +69,7 @@ jobs:
       - run: pnpm --filter @gap/api test
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: lighthouse-reports, path: docs/evidence/lighthouse, retention-days: 30 }
+        with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
 
   web-build:
     name: Web build + Storybook build (against the real API)
@@ -169,9 +169,11 @@ jobs:
       - name: Lighthouse CI (mobile, median of 3, thresholds in apps/web/lighthouse.config.json)
         run: node apps/web/scripts/lighthouse-ci.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: lighthouse-reports
           path: docs/evidence/lighthouse
+          retention-days: 30
 
   compose:
     name: docker compose (postgres 16 + redis healthy, connection test, migrations)

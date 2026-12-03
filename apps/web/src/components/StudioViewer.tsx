@@ -263,7 +263,7 @@ export default function StudioViewer({ labels }: Props) {
             drawCalls: renderer.info.render.calls,
           };
           setStats(
-            `${model} ${['High','Medium','Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+            `${model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
         }
         raf = requestAnimationFrame(tick);

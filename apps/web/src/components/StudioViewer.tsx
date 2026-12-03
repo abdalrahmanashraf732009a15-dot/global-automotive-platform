@@ -299,6 +299,13 @@ export default function StudioViewer({ labels }: Props) {
         R.current.car = undefined;
         R.current.paintMats = [];
         R.current.origWheelNodes = [];
+      }
+      if (R.current.wheelClones) {
+        scene.remove(R.current.wheelClones);
+        R.current.wheelClones.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (m.isMesh) m.geometry.dispose();
+        });
         R.current.wheelClones = undefined;
       }
       setBusy(true);
@@ -354,7 +361,12 @@ export default function StudioViewer({ labels }: Props) {
             paintMats.push(phys);
           }
         }
-        if (/^(wh_|wheel_)/i.test(m.name) || /^(wh_|wheel_)/i.test(o.parent?.name ?? '')) {
+        const namedLikeWheel =
+          /^(wh_|wheel_)/i.test(m.name) || /^(wh_|wheel_)/i.test(o.parent?.name ?? '');
+        // Some exports group the whole car under a "Wheel_" node (suv.lod*). A mesh is
+        // only a wheel when its material is not a body/glass/optics material.
+        const matNames = mats.map((x) => (x.name || '').toLowerCase()).join(' ');
+        if (namedLikeWheel && !/body|glass|optics/.test(matNames)) {
           wheelNodes.push(m);
         }
       });

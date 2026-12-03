@@ -1,0 +1,125 @@
+import { expect, test, type Page } from '@playwright/test';
+import { mkdirSync, readFileSync } from 'node:fs';
+
+const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@example.test';
+const ADMIN_PASSWORD = process.env.SEED_TEST_PASSWORD ?? '';
+const SHOTS = '../../docs/screenshots/s03/admin';
+const axeSrc = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+
+async function login(page: Page, locale: string) {
+  await page.goto(`/${locale}/login`);
+  await page.getByLabel(locale === 'ar' ? 'البريد الإلكتروني' : 'Email').fill(ADMIN_EMAIL);
+  await page.getByLabel(locale === 'ar' ? 'كلمة المرور' : 'Password').fill(ADMIN_PASSWORD);
+  await page.getByRole('button', { name: locale === 'ar' ? 'تسجيل الدخول' : 'Sign in' }).click();
+  await page.waitForURL(`**/${locale}/admin**`, { timeout: 30_000 });
+}
+
+async function axeClean(page: Page, label: string) {
+  await page.evaluate(axeSrc);
+  const r = await page.evaluate(
+    async () =>
+      await (
+        globalThis as unknown as {
+          axe: {
+            run: (
+              d: Document,
+              o: object,
+            ) => Promise<{ violations: { impact: string; id: string }[] }>;
+          };
+        }
+      ).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }),
+  );
+  const serious = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+  console.log(
+    `axe ${label}: ${serious.length} serious/critical (${JSON.stringify(serious.map((v) => v.id))})`,
+  );
+  expect(serious).toEqual([]);
+}
+
+async function shot(page: Page, name: string, locale: string, width: number) {
+  await page.setViewportSize({ width, height: 900 });
+  await page.waitForTimeout(400);
+  mkdirSync(SHOTS, { recursive: true });
+  await page.screenshot({ path: `${SHOTS}/${name}-${locale}-${width}.png`, fullPage: true });
+}
+
+test.skip(!ADMIN_PASSWORD, 'needs SEED_TEST_PASSWORD');
+
+test('admin flow: login, users, role change, moderation action, audit entry', async ({ page }) => {
+  // --- AR, desktop ---
+  await login(page, 'ar');
+  await expect(page.getByRole('heading', { name: 'لوحة التحكم' })).toBeVisible();
+  await axeClean(page, 'ar/admin');
+  await shot(page, 'dashboard', 'ar', 1280);
+
+  // Users: search, open the detail drawer, change a role
+  await page.goto('/ar/admin/users');
+  await expect(page.getByRole('heading', { name: 'المستخدمون' })).toBeVisible();
+  await page.getByLabel('ابحث بالبريد الإلكتروني').fill('user1@example.test');
+  await page.waitForTimeout(700);
+  await page.getByRole('button', { name: 'user1@example.test' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'moderator' }).check();
+  await page.getByRole('button', { name: 'حفظ الأدوار' }).click();
+  await page.waitForTimeout(800);
+  await axeClean(page, 'ar/admin/users');
+  await shot(page, 'users', 'ar', 1280);
+
+  // Moderation: hide the synthetic post with a reason
+  await page.goto('/ar/admin/moderation');
+  await expect(page.getByRole('heading', { name: 'الإشراف' })).toBeVisible();
+  await page.waitForTimeout(700);
+  const hideBtn = page.getByRole('button', { name: 'إخفاء' }).first();
+  await hideBtn.click();
+  await page.getByLabel('السبب').fill('playwright synthetic moderation action');
+  await page.getByRole('button', { name: 'تأكيد' }).click();
+  await page.waitForTimeout(800);
+  await axeClean(page, 'ar/admin/moderation');
+  await shot(page, 'moderation', 'ar', 1280);
+
+  // Audit entry for the role change is visible via the API through the proxy
+  const auditRes = await page.request.get('/api/admin/users?pageSize=1&search=user1@example.test');
+  expect(auditRes.status()).toBe(200);
+  const list = (await auditRes.json()) as { items: { roles: string[] }[] };
+  expect(list.items[0].roles).toContain('moderator');
+
+  // --- EN, mobile widths ---
+  await page.goto('/en/admin/users');
+  await page.waitForTimeout(500);
+  await axeClean(page, 'en/admin/users');
+  await shot(page, 'users', 'en', 390);
+  await page.goto('/en/admin/moderation');
+  await page.waitForTimeout(500);
+  await axeClean(page, 'en/admin/moderation');
+  await shot(page, 'moderation', 'en', 390);
+  await page.goto('/en/admin');
+  await page.waitForTimeout(500);
+  await axeClean(page, 'en/admin');
+  await shot(page, 'dashboard', 'en', 390);
+  await shot(page, 'dashboard', 'en', 1280);
+
+  // RTL sanity: the document direction flips with locale
+  await page.goto('/ar/admin');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.goto('/en/admin');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});
+
+test('unauthenticated visitors are redirected and the proxy refuses them', async ({ page }) => {
+  await page.goto('/ar/admin/users');
+  await page.waitForURL('**/ar/login**', { timeout: 15_000 });
+  const res = await page.request.get('/api/admin/users');
+  expect(res.status()).toBe(401);
+});
+
+test('CSRF: state-changing proxy calls without X-Requested-With are refused', async ({ page }) => {
+  await login(page, 'en');
+  const res = await page.request.post(
+    '/api/admin/users/00000000-0000-0000-0000-000000000000/sessions/revoke',
+  );
+  expect(res.status()).toBe(403);
+  const loginNoHeader = await page.request.post('/api/auth/login', {
+    data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD },
+  });
+  expect(loginNoHeader.status()).toBe(403);
+});

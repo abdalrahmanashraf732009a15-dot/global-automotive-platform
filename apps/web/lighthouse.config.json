@@ -1,0 +1,12 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "urls": ["/ar", "/en", "/ar/cars", "/ar/cars/:first-vehicle"],
+  "runs": 3,
+  "thresholds": {
+    "performance": 0.9,
+    "accessibility": 1.0,
+    "best-practices": 0.95,
+    "seo": 1.0
+  },
+  "reportDir": "docs/evidence/lighthouse"
+}

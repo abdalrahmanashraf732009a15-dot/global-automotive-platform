@@ -136,3 +136,84 @@ export function SourceLink({
 export function LevelBadge({ level, label }: { level: number; label: string }) {
   return <Badge tone={level >= 3 ? 'verified' : 'neutral'}>{label}</Badge>;
 }
+
+export function Modal({
+  open,
+  title,
+  children,
+  onClose,
+}: {
+  open: boolean;
+  title: string;
+  children: ReactNode;
+  onClose: () => void;
+}) {
+  if (!open) return null;
+  return (
+    <div className="gap-modal-backdrop" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="gap-modal"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2>{title}</h2>
+        {children}
+        <Button variant="secondary" onClick={onClose}>
+          ×
+        </Button>
+      </div>
+    </div>
+  );
+}
+export function Navbar({
+  brand,
+  links,
+}: {
+  brand: string;
+  links: { href: string; label: string }[];
+}) {
+  return (
+    <nav aria-label="Main" className="gap-navbar">
+      <strong>{brand}</strong>
+      <ul>
+        {links.map((l) => (
+          <li key={l.href}>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+export function Footer({ note, children }: { note: string; children?: ReactNode }) {
+  return (
+    <footer className="gap-footer">
+      <p>{note}</p>
+      {children}
+    </footer>
+  );
+}
+export function Toast({
+  tone = 'neutral',
+  children,
+}: {
+  tone?: 'neutral' | 'warning';
+  children: ReactNode;
+}) {
+  return (
+    <div role="status" className="gap-toast" data-tone={tone}>
+      {children}
+    </div>
+  );
+}
+export function Skeleton({ lines = 3, label }: { lines?: number; label?: string }) {
+  return (
+    <div className="gap-skeleton" aria-busy="true" aria-label={label ?? 'Loading'}>
+      {Array.from({ length: lines }, (_, i) => (
+        <span key={i} className="gap-skeleton-line" />
+      ))}
+    </div>
+  );
+}

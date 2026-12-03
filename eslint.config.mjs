@@ -10,7 +10,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/storybook-static/**',
       '**/next-env.d.ts',
-      'scripts/**/*.mjs',
+      '**/scripts/**/*.mjs',
       '**/*.cjs',
     ],
   },

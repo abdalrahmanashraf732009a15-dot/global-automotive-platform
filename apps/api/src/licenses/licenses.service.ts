@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import type { AssetLicenses, Selectable } from '@gap/db/src/db-types';
 
 export interface PublicLicense {
   licenseType: string;
@@ -31,12 +32,12 @@ export class LicensesService {
 
   async publicInfo(licenseId: string): Promise<PublicLicense | null> {
     if (!(await this.isApproved(licenseId))) return null;
-    const rows = await this.db.query<{
-      license_type: string;
-      source_name: string;
-      source_url: string;
-      attribution_text: string | null;
-    }>(
+    const rows = await this.db.query<
+      Pick<
+        Selectable<AssetLicenses>,
+        'license_type' | 'source_name' | 'source_url' | 'attribution_text'
+      >
+    >(
       'SELECT license_type, source_name, source_url, attribution_text FROM asset_licenses WHERE id = $1',
       [licenseId],
     );

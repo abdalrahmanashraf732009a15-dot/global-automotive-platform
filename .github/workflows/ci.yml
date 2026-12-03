@@ -50,6 +50,10 @@ jobs:
       - run: pnpm test:db
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
+      # J3 drift check: regenerate the schema types from a throwaway migrated
+      # database and fail if the committed file differs.
+      - run: pnpm db:types
+      - run: git diff --exit-code packages/db/src/generated/db-types.ts
 
   api:
     name: API tests with coverage gate (80%)

@@ -4,6 +4,16 @@ import { MediaService } from '../media/media.service';
 import { ListVehiclesDto } from './list-vehicles.dto';
 import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 
+import type {
+  Brands,
+  DataSources,
+  ProductionYears,
+  Selectable,
+  Trims,
+  VehicleConfigurations,
+  VehicleModels,
+} from '@gap/db/src/db-types';
+
 /**
  * Content level rule (C6), enforced here as well as in the database trigger:
  *   no approved licensed image            -> level 1 at most
@@ -37,19 +47,22 @@ vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_s
 py.model_year AS year, t.name AS trim, vm.body_style,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status`;
 
-interface SummaryRow {
-  id: string;
-  make: string;
-  make_slug: string;
-  model: string;
-  model_slug: string;
-  year: number;
-  trim: string;
-  body_style: string | null;
-  stored_level: number;
-  effective_level: number;
-  verification_status: string;
-}
+/**
+ * Join projection over the catalogue tables; every column type comes from the
+ * generated schema types (packages/db/src/generated/db-types.ts), nothing hand-typed.
+ * effective_level is the SQL EFFECTIVE_LEVEL_SQL expression (same domain as content_level).
+ */
+type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_status'> & {
+  make: Brands['name'];
+  make_slug: Brands['slug'];
+  model: VehicleModels['name'];
+  model_slug: VehicleModels['slug'];
+  year: ProductionYears['model_year'];
+  trim: Trims['name'];
+  body_style: VehicleModels['body_style'];
+  stored_level: Selectable<VehicleConfigurations>['content_level'];
+  effective_level: Selectable<VehicleConfigurations>['content_level'];
+};
 
 function toSummary(r: SummaryRow): VehicleSummary {
   return {
@@ -125,11 +138,10 @@ export class VehiclesService {
     if (!r)
       throw new NotFoundException({ code: 'VEHICLE_NOT_FOUND', message: 'Vehicle not found' });
 
-    const extraSources = await this.db.query<{
-      name: string;
-      url: string;
-      retrieved_at: string | null;
-    }>(
+    // retrieved_at keeps its ::text cast (ISO string in the API); url is nullable per the schema.
+    const extraSources = await this.db.query<
+      Pick<Selectable<DataSources>, 'name' | 'url'> & { retrieved_at: string | null }
+    >(
       `SELECT ds.name, ds.url, ds.retrieved_at::text AS retrieved_at FROM data_sources ds
        WHERE ds.id IN (SELECT source_id FROM vehicle_configurations WHERE id = $1
                        UNION SELECT ec.source_id FROM vehicle_configurations vc JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id WHERE vc.id = $1

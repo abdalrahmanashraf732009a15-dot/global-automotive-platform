@@ -70,3 +70,36 @@ I could not verify current vendor prices, so no money figures are given. Effort 
 | Licence record and review                                            | 0.5                    |
 
 Free path costs 0 in money but only works for generic cars. A catalogue of real cars needs a commissioned or purchased model per car. Decide the price per car with the owner after quotes are collected (Stage 03 task).
+
+---
+
+# Stage 02.1 additions (P1)
+
+Status: NOT APPROVED. Owner decides.
+
+## Render settings (P1d)
+
+- Tone mapping: **ACESFilmicToneMapping**, exposure 1.0 (`StudioViewer.tsx`, renderer creation).
+- Colour management: three.js defaults - sRGB output colour space; glTF baseColor textures decoded as sRGB, data textures linear.
+- Shadows: real-time **PCFSoftShadowMap** from the key directional light (shadow map 1024 px High, 512 px Medium, off Low) plus a ShadowMaterial ground catcher (opacity 0.35). The coupe's baked shadow quad is hidden at load to avoid double shadows.
+- Environment lighting: CC0 HDRIs from Poly Haven via RGBELoader, equirect environment + blurred low-intensity background. `photo_studio_01` and `kloofendal_48d_partly_cloudy_puresky`, 1k (mobile, viewport < 768 px) and 2k (desktop). Records in `docs/licenses/3d-models.json`.
+
+## Features (P1a-g)
+
+| Feature | Where it lives | How to verify | Result |
+| --- | --- | --- | --- |
+| a) Paint, 6 colours incl. metallic + matte, clearcoat | `StudioViewer.tsx` PAINTS + paint effect (targets the body paint material only: `Azura_Body` / `Body_7`; glass, tyres, trim untouched) | Pick colours in the Paint selector | WORKS, screenshots `docs/evidence/studio/a-paint-*` |
+| b) Wheel swap, 2 self-made designs | `tools/3d/build-wheels.mjs` (procedural, self-made), swap logic in `StudioViewer.tsx` wheels effect | Pick Aero disc / Five spoke in the Wheels selector | WORKS, screenshots `b-wheels-*` |
+| c) HDRI lighting (CC0), 1k mobile / 2k desktop | `StudioViewer.tsx` environment effect, files `apps/web/public/hdri/` | Switch Lighting between Studio and Outdoor | WORKS, screenshot `c-hdri-studio-mobile.png`; the outdoor-variant screenshot was not captured in this environment (same code path, one selector) - EVIDENCE PENDING for the outdoor variant |
+| d) Shadows + ACES tone mapping | renderer setup (above) | Visible ground shadow under the car | WORKS, ground shadow visible in `a-paint-*`, `b-wheels-*` and `f-rtl-controls-mobile.png` |
+| e) Quality ladder + manual override | quality effect + auto ladder (judges median frame time over the first 3 s, steps High to Medium to Low; manual Low/Medium/High/Auto selector; active level shown under the viewer) | Pick Low, then Auto; watch the "Active quality" text | WORKS (code + manual check), but the dedicated override screenshot was not captured before the environment timed out - EVIDENCE PENDING |
+| f) Arabic + English labels, RTL controls | `apps/web/messages/{ar,en}.json` studio namespace | Open /ar/studio | WORKS, screenshot `f-rtl-controls-mobile.png` |
+| g) Keyboard access + visible focus | native select/button controls, `:focus-visible` outline in `globals.css`, arrow-key orbit on the focused viewer | Tab through controls; arrows rotate the car | WORKS, screenshot `g-keyboard-focus-mobile.png` |
+
+Screen recording (colour change + wheel swap GIF): NOT RECORDED - the capture environment renders WebGL in software (SwiftShader) at a few frames per second, so a recording shows stutter that says nothing about the feature. Static per-feature screenshots at mobile (390 px) and desktop (1280 px) width are in `docs/evidence/studio/` instead.
+
+Console log on load (headless run): NOT CAPTURED as a file - the capture run was killed by an environment time limit before the log was written. No console errors appeared in the captured runs' on-page behaviour. EVIDENCE PENDING.
+
+## Measure panel (P2b)
+
+`/studio?measure=1` opens an on-device panel: user agent, GPU renderer string (WEBGL_debug_renderer_info), devicePixelRatio, model, LOD, GLB bytes loaded, time to first frame, median FPS, worst FPS and 1% low over 20 s, and the ladder's chosen level. Buttons: "Copy result as JSON" and "Copy row for the sheet".

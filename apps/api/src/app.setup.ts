@@ -11,7 +11,9 @@ import { requestIdMiddleware } from './common/request-id';
 export function buildOpenApi(app: INestApplication): OpenAPIObject {
   const doc = new DocumentBuilder()
     .setTitle('Global Automotive Platform API')
-    .setDescription('Stage 02 skeleton. Generated from the controllers and DTOs, not written by hand.')
+    .setDescription(
+      'Stage 02 skeleton. Generated from the controllers and DTOs, not written by hand.',
+    )
     .setVersion('0.2.0')
     .addBearerAuth()
     .addCookieAuth('gap_rt')
@@ -20,9 +22,17 @@ export function buildOpenApi(app: INestApplication): OpenAPIObject {
 }
 
 /** Shared by main.ts and the integration tests so both run the same pipeline. */
-export function configureApp(app: INestApplication, cfg: AppConfig, logStream?: DestinationStream): void {
+export function configureApp(
+  app: INestApplication,
+  cfg: AppConfig,
+  logStream?: DestinationStream,
+): void {
   const logger = buildLogger(cfg.logLevel, logStream);
-  if (cfg.trustProxyHops > 0) (app.getHttpAdapter().getInstance() as { set(k: string, v: unknown): void }).set('trust proxy', cfg.trustProxyHops);
+  if (cfg.trustProxyHops > 0)
+    (app.getHttpAdapter().getInstance() as { set(k: string, v: unknown): void }).set(
+      'trust proxy',
+      cfg.trustProxyHops,
+    );
   app.use(requestIdMiddleware);
   app.use(httpLogger(logger));
   app.use(helmet());
@@ -34,7 +44,9 @@ export function configureApp(app: INestApplication, cfg: AppConfig, logStream?: 
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
     exposedHeaders: ['X-Request-Id'],
   });
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
+  app.useGlobalPipes(
+    new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
+  );
   app.useGlobalFilters(new ErrorFilter());
   SwaggerModule.setup('docs', app, () => buildOpenApi(app), { jsonDocumentUrl: 'docs-json' });
 }

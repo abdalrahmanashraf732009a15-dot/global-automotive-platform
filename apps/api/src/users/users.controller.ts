@@ -21,7 +21,13 @@ export class UsersController {
   @ApiOkResponse({ type: MeResponse })
   async me(@Req() req: AuthedRequest): Promise<MeResponse> {
     const user = await this.users.findById(req.user.sub);
-    if (!user || user.status !== 'active') throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'User not found' });
-    return { id: user.id, email: user.email, roles: await this.users.rolesOf(user.id), localeCode: user.localeCode };
+    if (!user || user.status !== 'active')
+      throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'User not found' });
+    return {
+      id: user.id,
+      email: user.email,
+      roles: await this.users.rolesOf(user.id),
+      localeCode: user.localeCode,
+    };
   }
 }

@@ -5,7 +5,10 @@ import { databaseUrl } from './env.js';
 
 /** Seed: exactly 5 vehicles, every one with cited manufacturer sources. See seed/vehicles.json. */
 
-interface Src { name: string; url: string }
+interface Src {
+  name: string;
+  url: string;
+}
 interface Veh {
   key: string;
   manufacturer: { name: string; slug: string; country: string };
@@ -15,8 +18,24 @@ interface Veh {
   market: { code: string; name: string };
   modelYear: number;
   trim: { name: string; code: string | null };
-  engine: { code: string; name: string; layout: string; cylinders: number; displacementCc: number; aspiration: string; fuel: string };
-  engineConfig: { powerHp?: number; powerPs?: number; torqueLbFt?: number; torqueNm?: number; maxRpm: number | null; electrification: string; emissions?: string };
+  engine: {
+    code: string;
+    name: string;
+    layout: string;
+    cylinders: number;
+    displacementCc: number;
+    aspiration: string;
+    fuel: string;
+  };
+  engineConfig: {
+    powerHp?: number;
+    powerPs?: number;
+    torqueLbFt?: number;
+    torqueNm?: number;
+    maxRpm: number | null;
+    electrification: string;
+    emissions?: string;
+  };
   transmission: { code: string; type: string; gears: number | null; name: string } | null;
   drivetrain: { code: string; name: string };
   specs: { code: string; number: number }[];
@@ -39,7 +58,9 @@ const SPEC_DEFS = [
 ];
 
 export async function seed(url: string): Promise<{ vehicles: number }> {
-  const data = JSON.parse(readFileSync(fileURLToPath(new URL('../seed/vehicles.json', import.meta.url)), 'utf8')) as {
+  const data = JSON.parse(
+    readFileSync(fileURLToPath(new URL('../seed/vehicles.json', import.meta.url)), 'utf8'),
+  ) as {
     retrievedAt: string;
     sources: Record<string, Src>;
     vehicles: Veh[];
@@ -54,13 +75,19 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       console.log('seed skipped: vehicle_configurations is not empty');
       return { vehicles: existing.rows[0].n };
     }
-    const one = async <T = { id: string }>(sql: string, params: unknown[]): Promise<T> => (await c.query(sql, params)).rows[0] as T;
+    const one = async <T = { id: string }>(sql: string, params: unknown[]): Promise<T> =>
+      (await c.query(sql, params)).rows[0] as T;
 
     const sourceIds = new Map<string, string>();
     for (const [key, s] of Object.entries(data.sources)) {
       const row = await one(
         `INSERT INTO data_sources (name, url, retrieved_at, notes) VALUES ($1,$2,$3,$4) RETURNING id`,
-        [s.name, s.url, data.retrievedAt, 'Manufacturer document. Only factual numbers are copied; no text, images or logos are reused.'],
+        [
+          s.name,
+          s.url,
+          data.retrievedAt,
+          'Manufacturer document. Only factual numbers are copied; no text, images or logos are reused.',
+        ],
       );
       sourceIds.set(key, row.id);
     }
@@ -80,60 +107,151 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
 
     for (const v of data.vehicles) {
       const primarySource = sourceIds.get(v.sourceKeys[0])!;
-      const manufacturerId = await once(`mfr:${v.manufacturer.slug}`, async () =>
-        (await one(`INSERT INTO manufacturers (name, slug, country_code) VALUES ($1,$2,$3) RETURNING id`, [v.manufacturer.name, v.manufacturer.slug, v.manufacturer.country])).id);
-      const brandId = await once(`brand:${v.brand.slug}`, async () =>
-        (await one(`INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1,$2,$3) RETURNING id`, [manufacturerId, v.brand.name, v.brand.slug])).id);
-      const modelId = (await one(
-        `INSERT INTO vehicle_models (brand_id, name, slug, body_style, status) VALUES ($1,$2,$3,$4,'draft') RETURNING id`,
-        [brandId, v.model.name, v.model.slug, v.model.bodyStyle],
-      )).id;
-      const genId = (await one(
-        `INSERT INTO generations (model_id, code, name, start_year) VALUES ($1,$2,$3,$4) RETURNING id`,
-        [modelId, v.generation.code, v.generation.name, v.generation.startYear],
-      )).id;
-      const marketId = await once(`market:${v.market.code}`, async () =>
-        (await one(`INSERT INTO markets (code, name) VALUES ($1,$2) RETURNING id`, [v.market.code, v.market.name])).id);
-      const pyId = (await one(
-        `INSERT INTO production_years (generation_id, market_id, model_year, notes) VALUES ($1,$2,$3,$4) RETURNING id`,
-        [genId, marketId, v.modelYear, `Generation code note: ${v.generation.codeNote}`],
-      )).id;
-      const trimId = (await one(
-        `INSERT INTO trims (production_year_id, name, code, status) VALUES ($1,$2,$3,'draft') RETURNING id`,
-        [pyId, v.trim.name, v.trim.code],
-      )).id;
-      const engineId = (await one(
-        `INSERT INTO engines (manufacturer_id, engine_code, name, layout, cylinders, displacement_cc, aspiration, fuel_type) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
-        [manufacturerId, v.engine.code, v.engine.name, v.engine.layout, v.engine.cylinders, v.engine.displacementCc, v.engine.aspiration, v.engine.fuel],
-      )).id;
+      const manufacturerId = await once(
+        `mfr:${v.manufacturer.slug}`,
+        async () =>
+          (
+            await one(
+              `INSERT INTO manufacturers (name, slug, country_code) VALUES ($1,$2,$3) RETURNING id`,
+              [v.manufacturer.name, v.manufacturer.slug, v.manufacturer.country],
+            )
+          ).id,
+      );
+      const brandId = await once(
+        `brand:${v.brand.slug}`,
+        async () =>
+          (
+            await one(
+              `INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1,$2,$3) RETURNING id`,
+              [manufacturerId, v.brand.name, v.brand.slug],
+            )
+          ).id,
+      );
+      const modelId = (
+        await one(
+          `INSERT INTO vehicle_models (brand_id, name, slug, body_style, status) VALUES ($1,$2,$3,$4,'draft') RETURNING id`,
+          [brandId, v.model.name, v.model.slug, v.model.bodyStyle],
+        )
+      ).id;
+      const genId = (
+        await one(
+          `INSERT INTO generations (model_id, code, name, start_year) VALUES ($1,$2,$3,$4) RETURNING id`,
+          [modelId, v.generation.code, v.generation.name, v.generation.startYear],
+        )
+      ).id;
+      const marketId = await once(
+        `market:${v.market.code}`,
+        async () =>
+          (
+            await one(`INSERT INTO markets (code, name) VALUES ($1,$2) RETURNING id`, [
+              v.market.code,
+              v.market.name,
+            ])
+          ).id,
+      );
+      const pyId = (
+        await one(
+          `INSERT INTO production_years (generation_id, market_id, model_year, notes) VALUES ($1,$2,$3,$4) RETURNING id`,
+          [genId, marketId, v.modelYear, `Generation code note: ${v.generation.codeNote}`],
+        )
+      ).id;
+      const trimId = (
+        await one(
+          `INSERT INTO trims (production_year_id, name, code, status) VALUES ($1,$2,$3,'draft') RETURNING id`,
+          [pyId, v.trim.name, v.trim.code],
+        )
+      ).id;
+      const engineId = (
+        await one(
+          `INSERT INTO engines (manufacturer_id, engine_code, name, layout, cylinders, displacement_cc, aspiration, fuel_type) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
+          [
+            manufacturerId,
+            v.engine.code,
+            v.engine.name,
+            v.engine.layout,
+            v.engine.cylinders,
+            v.engine.displacementCc,
+            v.engine.aspiration,
+            v.engine.fuel,
+          ],
+        )
+      ).id;
       const ec = v.engineConfig;
-      const powerKw = ec.powerPs !== undefined ? r1(ec.powerPs * PS_TO_KW) : ec.powerHp !== undefined ? r1(ec.powerHp * HP_TO_KW) : null;
+      const powerKw =
+        ec.powerPs !== undefined
+          ? r1(ec.powerPs * PS_TO_KW)
+          : ec.powerHp !== undefined
+            ? r1(ec.powerHp * HP_TO_KW)
+            : null;
       const powerHp = ec.powerHp ?? (ec.powerPs !== undefined ? r1(ec.powerPs * 0.98632) : null);
-      const torqueNm = ec.torqueNm ?? (ec.torqueLbFt !== undefined ? r1(ec.torqueLbFt * LB_FT_TO_NM) : null);
+      const torqueNm =
+        ec.torqueNm ?? (ec.torqueLbFt !== undefined ? r1(ec.torqueLbFt * LB_FT_TO_NM) : null);
       const conv: string[] = [];
-      if (ec.powerPs !== undefined) conv.push(`power printed as ${ec.powerPs} PS, converted to kW and hp`);
-      if (ec.powerHp !== undefined) conv.push(`power printed as ${ec.powerHp} hp (SAE net), converted to kW`);
-      if (ec.torqueLbFt !== undefined) conv.push(`torque printed as ${ec.torqueLbFt} lb-ft, converted to Nm`);
-      const ecId = (await one(
-        `INSERT INTO engine_configurations (engine_id, name, power_hp, power_kw, torque_nm, max_rpm, emissions_standard, electrification, verification_status, source_id)
+      if (ec.powerPs !== undefined)
+        conv.push(`power printed as ${ec.powerPs} PS, converted to kW and hp`);
+      if (ec.powerHp !== undefined)
+        conv.push(`power printed as ${ec.powerHp} hp (SAE net), converted to kW`);
+      if (ec.torqueLbFt !== undefined)
+        conv.push(`torque printed as ${ec.torqueLbFt} lb-ft, converted to Nm`);
+      const ecId = (
+        await one(
+          `INSERT INTO engine_configurations (engine_id, name, power_hp, power_kw, torque_nm, max_rpm, emissions_standard, electrification, verification_status, source_id)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified',$9) RETURNING id`,
-        [engineId, `${v.model.name} ${v.modelYear} ${v.market.code}`, powerHp, powerKw, torqueNm, ec.maxRpm, ec.emissions ?? null, ec.electrification, primarySource],
-      )).id;
+          [
+            engineId,
+            `${v.model.name} ${v.modelYear} ${v.market.code}`,
+            powerHp,
+            powerKw,
+            torqueNm,
+            ec.maxRpm,
+            ec.emissions ?? null,
+            ec.electrification,
+            primarySource,
+          ],
+        )
+      ).id;
       void conv;
-      const tr = v.transmission ?? { code: 'UNSPECIFIED', type: 'unspecified', gears: null, name: 'Not stated in the cited source' };
-      const transId = await once(`trans:${tr.code}`, async () =>
-        (await one(`INSERT INTO transmissions (code, type, gears, name) VALUES ($1,$2,$3,$4) RETURNING id`, [tr.code, tr.type, tr.gears, tr.name])).id);
-      const dtId = await once(`dt:${v.drivetrain.code}`, async () =>
-        (await one(`INSERT INTO drivetrains (code, name) VALUES ($1,$2) RETURNING id`, [v.drivetrain.code, v.drivetrain.name])).id);
-      const vcId = (await one(
-        `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id)
+      const tr = v.transmission ?? {
+        code: 'UNSPECIFIED',
+        type: 'unspecified',
+        gears: null,
+        name: 'Not stated in the cited source',
+      };
+      const transId = await once(
+        `trans:${tr.code}`,
+        async () =>
+          (
+            await one(
+              `INSERT INTO transmissions (code, type, gears, name) VALUES ($1,$2,$3,$4) RETURNING id`,
+              [tr.code, tr.type, tr.gears, tr.name],
+            )
+          ).id,
+      );
+      const dtId = await once(
+        `dt:${v.drivetrain.code}`,
+        async () =>
+          (
+            await one(`INSERT INTO drivetrains (code, name) VALUES ($1,$2) RETURNING id`, [
+              v.drivetrain.code,
+              v.drivetrain.name,
+            ])
+          ).id,
+      );
+      const vcId = (
+        await one(
+          `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id)
          VALUES ($1,$2,$3,$4,true,1,'verified',$5) RETURNING id`,
-        [trimId, ecId, transId, dtId, primarySource],
-      )).id;
+          [trimId, ecId, transId, dtId, primarySource],
+        )
+      ).id;
 
       if (v.dimensions) {
         const d = v.dimensions;
-        const mm = (mmKey: string, inKey: string) => (d[mmKey] ?? (d[inKey] !== undefined && d[inKey] !== null ? Math.round((d[inKey] as number) * IN_TO_MM) : null));
+        const mm = (mmKey: string, inKey: string) =>
+          d[mmKey] ??
+          (d[inKey] !== undefined && d[inKey] !== null
+            ? Math.round((d[inKey] as number) * IN_TO_MM)
+            : null);
         await c.query(
           `INSERT INTO dimensions (vehicle_configuration_id, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, cargo_volume_l, fuel_tank_l, verification_status, source_id)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified',$9)`,
@@ -156,10 +274,21 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
           [vcId, defIds.get(s.code), s.number, primarySource],
         );
       }
-      await c.query(`UPDATE vehicle_configurations SET verification_status='verified' WHERE id=$1`, [vcId]);
+      await c.query(
+        `UPDATE vehicle_configurations SET verification_status='verified' WHERE id=$1`,
+        [vcId],
+      );
       await c.query(
         `INSERT INTO audit_logs (action, entity_type, entity_id, changes) VALUES ('seed','vehicle_configuration',$1,$2)`,
-        [vcId, JSON.stringify({ key: v.key, sources: v.sourceKeys.map((k) => data.sources[k].url), sourcedFields: v.sourcedFields, conversions: conv })],
+        [
+          vcId,
+          JSON.stringify({
+            key: v.key,
+            sources: v.sourceKeys.map((k) => data.sources[k].url),
+            sourcedFields: v.sourcedFields,
+            conversions: conv,
+          }),
+        ],
       );
     }
     await c.query('COMMIT');

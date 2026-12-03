@@ -31,11 +31,23 @@ export class LicensesService {
 
   async publicInfo(licenseId: string): Promise<PublicLicense | null> {
     if (!(await this.isApproved(licenseId))) return null;
-    const rows = await this.db.query<{ license_type: string; source_name: string; source_url: string; attribution_text: string | null }>(
+    const rows = await this.db.query<{
+      license_type: string;
+      source_name: string;
+      source_url: string;
+      attribution_text: string | null;
+    }>(
       'SELECT license_type, source_name, source_url, attribution_text FROM asset_licenses WHERE id = $1',
       [licenseId],
     );
     const r = rows[0];
-    return r ? { licenseType: r.license_type, sourceName: r.source_name, sourceUrl: r.source_url, attributionText: r.attribution_text } : null;
+    return r
+      ? {
+          licenseType: r.license_type,
+          sourceName: r.source_name,
+          sourceUrl: r.source_url,
+          attributionText: r.attribution_text,
+        }
+      : null;
   }
 }

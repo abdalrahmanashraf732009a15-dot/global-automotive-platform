@@ -39,7 +39,10 @@ export class LogCapture extends Writable {
   }
 }
 
-export async function createApp(over: Partial<AppConfig> = {}, logs: LogCapture = new LogCapture()): Promise<INestApplication> {
+export async function createApp(
+  over: Partial<AppConfig> = {},
+  logs: LogCapture = new LogCapture(),
+): Promise<INestApplication> {
   const cfg = testConfig(over);
   const mod = await Test.createTestingModule({ imports: [AppModule.register(cfg)] }).compile();
   const app = mod.createNestApplication();
@@ -52,18 +55,30 @@ export function pool(): Pool {
   return new Pool({ connectionString: process.env.TEST_DATABASE_URL });
 }
 
-export async function createUser(p: Pool, email: string, password: string, opts: { status?: string; role?: string } = {}): Promise<string> {
+export async function createUser(
+  p: Pool,
+  email: string,
+  password: string,
+  opts: { status?: string; role?: string } = {},
+): Promise<string> {
   const hash = await argon2.hash(password, ARGON);
   const u = await p.query<{ id: string }>(
     `INSERT INTO users (email, password_hash, status) VALUES ($1,$2,$3) RETURNING id`,
     [email, hash, opts.status ?? 'active'],
   );
   const id = u.rows[0].id;
-  if (opts.role) await p.query(`INSERT INTO user_roles (user_id, role_id) SELECT $1, id FROM roles WHERE code = $2`, [id, opts.role]);
+  if (opts.role)
+    await p.query(
+      `INSERT INTO user_roles (user_id, role_id) SELECT $1, id FROM roles WHERE code = $2`,
+      [id, opts.role],
+    );
   return id;
 }
 
-export function cookieValue(setCookie: string[] | string | undefined, name: string): string | undefined {
+export function cookieValue(
+  setCookie: string[] | string | undefined,
+  name: string,
+): string | undefined {
   const list = Array.isArray(setCookie) ? setCookie : setCookie ? [setCookie] : [];
   const hit = list.find((c) => c.startsWith(`${name}=`));
   return hit?.split(';')[0].slice(name.length + 1);

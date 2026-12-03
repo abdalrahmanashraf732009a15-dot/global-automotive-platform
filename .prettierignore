@@ -4,5 +4,8 @@ packages/db/tests/*.sql
 **/dist
 **/.next
 **/coverage
+**/storybook-static
+**/node_modules
 public/models
 public/hdri
+docs/api/openapi.json

@@ -27,9 +27,20 @@ export class AppModule {
       ],
       exports: [APP_CONFIG],
       imports: [
-        ThrottlerModule.forRoot({ throttlers: [{ name: 'default', ttl: 60_000, limit: cfg.rateLimitPerMinute }] }),
-        DbModule, AuthModule, UsersModule, VehiclesModule, MediaModule, LicensesModule, HealthModule,
-        PartsModule, MarketplaceModule, CommunityModule, BuildsModule,
+        ThrottlerModule.forRoot({
+          throttlers: [{ name: 'default', ttl: 60_000, limit: cfg.rateLimitPerMinute }],
+        }),
+        DbModule,
+        AuthModule,
+        UsersModule,
+        VehiclesModule,
+        MediaModule,
+        LicensesModule,
+        HealthModule,
+        PartsModule,
+        MarketplaceModule,
+        CommunityModule,
+        BuildsModule,
       ],
     };
   }

@@ -9,8 +9,12 @@ export class VehicleSummary {
   @ApiProperty() year!: number;
   @ApiProperty() trim!: string;
   @ApiPropertyOptional({ nullable: true }) bodyStyle!: string | null;
-  @ApiProperty({ description: 'Level stored in the database (1 to 5)' }) storedContentLevel!: number;
-  @ApiProperty({ description: 'Level the API will show: the stored level, capped by the licensed evidence that exists right now' })
+  @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
+  storedContentLevel!: number;
+  @ApiProperty({
+    description:
+      'Level the API will show: the stored level, capped by the licensed evidence that exists right now',
+  })
   contentLevel!: number;
   @ApiProperty({ example: 'verified' }) verificationStatus!: string;
 }
@@ -25,10 +29,21 @@ export class VehicleDetail extends VehicleSummary {
   @ApiProperty() market!: string;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
-  @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<string, unknown> | null;
-  @ApiPropertyOptional({ type: Object, nullable: true }) dimensions!: Record<string, unknown> | null;
+  @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<
+    string,
+    unknown
+  > | null;
+  @ApiPropertyOptional({ type: Object, nullable: true }) dimensions!: Record<
+    string,
+    unknown
+  > | null;
   @ApiProperty({ type: VehicleSource, isArray: true }) sources!: VehicleSource[];
-  @ApiProperty({ type: Object, isArray: true, description: 'Only images with an approved licence. Empty when none exist.' }) media!: unknown[];
+  @ApiProperty({
+    type: Object,
+    isArray: true,
+    description: 'Only images with an approved licence. Empty when none exist.',
+  })
+  media!: unknown[];
 }
 
 export class VehicleList {

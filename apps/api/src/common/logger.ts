@@ -30,7 +30,12 @@ export function httpLogger(logger: Logger) {
     logger,
     genReqId: (req) => (req as unknown as { id: string }).id,
     serializers: {
-      req: (req: { id: string; method: string; url: string; headers: Record<string, unknown> }) => ({
+      req: (req: {
+        id: string;
+        method: string;
+        url: string;
+        headers: Record<string, unknown>;
+      }) => ({
         id: req.id,
         method: req.method,
         url: stripQuery(req.url),

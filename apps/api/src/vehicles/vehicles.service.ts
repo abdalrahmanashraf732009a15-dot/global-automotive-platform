@@ -38,30 +38,62 @@ py.model_year AS year, t.name AS trim, vm.body_style,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status`;
 
 interface SummaryRow {
-  id: string; make: string; make_slug: string; model: string; model_slug: string; year: number;
-  trim: string; body_style: string | null; stored_level: number; effective_level: number; verification_status: string;
+  id: string;
+  make: string;
+  make_slug: string;
+  model: string;
+  model_slug: string;
+  year: number;
+  trim: string;
+  body_style: string | null;
+  stored_level: number;
+  effective_level: number;
+  verification_status: string;
 }
 
 function toSummary(r: SummaryRow): VehicleSummary {
   return {
-    id: r.id, make: r.make, makeSlug: r.make_slug, model: r.model, modelSlug: r.model_slug, year: r.year,
-    trim: r.trim, bodyStyle: r.body_style, storedContentLevel: r.stored_level, contentLevel: r.effective_level,
+    id: r.id,
+    make: r.make,
+    makeSlug: r.make_slug,
+    model: r.model,
+    modelSlug: r.model_slug,
+    year: r.year,
+    trim: r.trim,
+    bodyStyle: r.body_style,
+    storedContentLevel: r.stored_level,
+    contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
   };
 }
 
 @Injectable()
 export class VehiclesService {
-  constructor(private readonly db: Db, private readonly media: MediaService) {}
+  constructor(
+    private readonly db: Db,
+    private readonly media: MediaService,
+  ) {}
 
   async list(q: ListVehiclesDto): Promise<VehicleList> {
     const where: string[] = [];
     const params: unknown[] = [];
-    if (q.make) { params.push(q.make); where.push(`b.slug = $${params.length}`); }
-    if (q.year) { params.push(q.year); where.push(`py.model_year = $${params.length}`); }
-    if (q.minLevel) { params.push(q.minLevel); where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`); }
+    if (q.make) {
+      params.push(q.make);
+      where.push(`b.slug = $${params.length}`);
+    }
+    if (q.year) {
+      params.push(q.year);
+      where.push(`py.model_year = $${params.length}`);
+    }
+    if (q.minLevel) {
+      params.push(q.minLevel);
+      where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`);
+    }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
-    const total = await this.db.query<{ n: number }>(`SELECT count(*)::int AS n ${BASE_FROM} ${clause}`, params);
+    const total = await this.db.query<{ n: number }>(
+      `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
+      params,
+    );
     const rows = await this.db.query<SummaryRow>(
       `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ORDER BY b.name, vm.name, py.model_year DESC, t.name
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
@@ -90,9 +122,14 @@ export class VehiclesService {
       [id],
     );
     const r = rows[0];
-    if (!r) throw new NotFoundException({ code: 'VEHICLE_NOT_FOUND', message: 'Vehicle not found' });
+    if (!r)
+      throw new NotFoundException({ code: 'VEHICLE_NOT_FOUND', message: 'Vehicle not found' });
 
-    const extraSources = await this.db.query<{ name: string; url: string; retrieved_at: string | null }>(
+    const extraSources = await this.db.query<{
+      name: string;
+      url: string;
+      retrieved_at: string | null;
+    }>(
       `SELECT ds.name, ds.url, ds.retrieved_at::text AS retrieved_at FROM data_sources ds
        WHERE ds.id IN (SELECT source_id FROM vehicle_configurations WHERE id = $1
                        UNION SELECT ec.source_id FROM vehicle_configurations vc JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id WHERE vc.id = $1
@@ -101,21 +138,44 @@ export class VehiclesService {
        ORDER BY ds.name`,
       [id],
     );
-    const images = await this.media.imagesForTrim(r.production_year_id as string, r.trim_id as string);
-    const hasDimensions = r.length_mm !== null || r.width_mm !== null || r.height_mm !== null || r.wheelbase_mm !== null || r.curb_weight_kg !== null;
+    const images = await this.media.imagesForTrim(
+      r.production_year_id as string,
+      r.trim_id as string,
+    );
+    const hasDimensions =
+      r.length_mm !== null ||
+      r.width_mm !== null ||
+      r.height_mm !== null ||
+      r.wheelbase_mm !== null ||
+      r.curb_weight_kg !== null;
     return {
       ...toSummary(r),
       market: r.market as string,
       engine: {
-        name: r.engine_name, layout: r.layout, cylinders: r.cylinders, displacementCc: r.displacement_cc,
-        aspiration: r.aspiration, fuelType: r.fuel_type, powerHp: num(r.power_hp), powerKw: num(r.power_kw),
-        torqueNm: num(r.torque_nm), maxRpm: r.max_rpm, emissionsStandard: r.emissions_standard,
+        name: r.engine_name,
+        layout: r.layout,
+        cylinders: r.cylinders,
+        displacementCc: r.displacement_cc,
+        aspiration: r.aspiration,
+        fuelType: r.fuel_type,
+        powerHp: num(r.power_hp),
+        powerKw: num(r.power_kw),
+        torqueNm: num(r.torque_nm),
+        maxRpm: r.max_rpm,
+        emissionsStandard: r.emissions_standard,
       },
       transmission: { code: r.trans_code, type: r.trans_type, gears: r.gears, name: r.trans_name },
       drivetrain: { code: r.drive_code, name: r.drive_name },
       dimensions: hasDimensions
-        ? { lengthMm: r.length_mm, widthMm: r.width_mm, heightMm: r.height_mm, wheelbaseMm: r.wheelbase_mm,
-            curbWeightKg: r.curb_weight_kg, cargoVolumeL: r.cargo_volume_l, fuelTankL: num(r.fuel_tank_l) }
+        ? {
+            lengthMm: r.length_mm,
+            widthMm: r.width_mm,
+            heightMm: r.height_mm,
+            wheelbaseMm: r.wheelbase_mm,
+            curbWeightKg: r.curb_weight_kg,
+            cargoVolumeL: r.cargo_volume_l,
+            fuelTankL: num(r.fuel_tank_l),
+          }
         : null,
       sources: extraSources.map((s) => ({ name: s.name, url: s.url, retrievedAt: s.retrieved_at })),
       media: images,

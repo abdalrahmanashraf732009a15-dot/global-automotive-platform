@@ -14,7 +14,10 @@ export interface PublicImage {
 
 @Injectable()
 export class MediaService {
-  constructor(private readonly db: Db, private readonly licenses: LicensesService) {}
+  constructor(
+    private readonly db: Db,
+    private readonly licenses: LicensesService,
+  ) {}
 
   /**
    * Published images for a trim, each with its licence. An image whose licence is missing or not
@@ -22,8 +25,13 @@ export class MediaService {
    */
   async imagesForTrim(productionYearId: string, trimId: string): Promise<PublicImage[]> {
     const rows = await this.db.query<{
-      id: string; view_type: string; angle: string | null; color_name: string | null; alt_text: string | null;
-      is_primary: boolean; license_id: string | null;
+      id: string;
+      view_type: string;
+      angle: string | null;
+      color_name: string | null;
+      alt_text: string | null;
+      is_primary: boolean;
+      license_id: string | null;
     }>(
       `SELECT i.id, i.view_type, i.angle, i.color_name, m.alt_text, i.is_primary, i.license_id
        FROM vehicle_images i JOIN media_assets m ON m.id = i.media_asset_id
@@ -35,7 +43,15 @@ export class MediaService {
     for (const r of rows) {
       const license = r.license_id ? await this.licenses.publicInfo(r.license_id) : null;
       if (!license) continue;
-      out.push({ id: r.id, viewType: r.view_type, angle: r.angle, colorName: r.color_name, altText: r.alt_text, isPrimary: r.is_primary, license });
+      out.push({
+        id: r.id,
+        viewType: r.view_type,
+        angle: r.angle,
+        colorName: r.color_name,
+        altText: r.alt_text,
+        isPrimary: r.is_primary,
+        license,
+      });
     }
     return out;
   }

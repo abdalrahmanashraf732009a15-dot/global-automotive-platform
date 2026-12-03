@@ -10,7 +10,10 @@ import { UsersService } from '../users/users.service';
   imports: [
     JwtModule.registerAsync({
       inject: [APP_CONFIG],
-      useFactory: (cfg: AppConfig) => ({ secret: cfg.jwtAccessSecret, signOptions: { algorithm: 'HS256' } }),
+      useFactory: (cfg: AppConfig) => ({
+        secret: cfg.jwtAccessSecret,
+        signOptions: { algorithm: 'HS256' },
+      }),
     }),
   ],
   controllers: [AuthController],

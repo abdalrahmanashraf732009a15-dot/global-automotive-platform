@@ -36,9 +36,26 @@ export class UsersService {
 
   private async find(where: string, param: string): Promise<UserRecord | null> {
     const rows = await this.db.query<{
-      id: string; email: string; password_hash: string | null; status: UserRecord['status']; locale_code: string | null; created_at: string;
-    }>(`SELECT id, email, password_hash, status, locale_code, created_at::text FROM users WHERE ${where}`, [param]);
+      id: string;
+      email: string;
+      password_hash: string | null;
+      status: UserRecord['status'];
+      locale_code: string | null;
+      created_at: string;
+    }>(
+      `SELECT id, email, password_hash, status, locale_code, created_at::text FROM users WHERE ${where}`,
+      [param],
+    );
     const r = rows[0];
-    return r ? { id: r.id, email: r.email, passwordHash: r.password_hash, status: r.status, localeCode: r.locale_code, createdAt: r.created_at } : null;
+    return r
+      ? {
+          id: r.id,
+          email: r.email,
+          passwordHash: r.password_hash,
+          status: r.status,
+          localeCode: r.locale_code,
+          createdAt: r.created_at,
+        }
+      : null;
   }
 }

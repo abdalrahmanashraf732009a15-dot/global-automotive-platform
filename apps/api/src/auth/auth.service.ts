@@ -7,11 +7,20 @@ import { Db } from '../db/db.module';
 import { UsersService } from '../users/users.service';
 
 /** argon2id, 19 MiB memory, 2 passes, 1 lane. The same numbers appear in image 16 and the README. */
-export const ARGON = { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;
+export const ARGON = {
+  type: argon2.argon2id,
+  memoryCost: 19456,
+  timeCost: 2,
+  parallelism: 1,
+} as const;
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 
-export interface IssuedTokens { access: string; expiresIn: number; refresh: string }
+export interface IssuedTokens {
+  access: string;
+  expiresIn: number;
+  refresh: string;
+}
 
 @Injectable()
 export class AuthService {
@@ -35,7 +44,10 @@ export class AuthService {
       await argon2.verify(await this.dummyHash, password);
     }
     if (!user || !ok || user.status !== 'active') {
-      throw new UnauthorizedException({ code: 'INVALID_CREDENTIALS', message: 'Email or password is wrong' });
+      throw new UnauthorizedException({
+        code: 'INVALID_CREDENTIALS',
+        message: 'Email or password is wrong',
+      });
     }
     await this.users.touchLogin(user.id);
     return this.issue(user.id, randomUUID(), userAgent);
@@ -43,41 +55,78 @@ export class AuthService {
 
   /** Rotates the refresh token. Presenting a token that was already rotated revokes the whole family. */
   async refresh(token: string | undefined, userAgent?: string): Promise<IssuedTokens> {
-    if (!token) throw new UnauthorizedException({ code: 'MISSING_REFRESH_TOKEN', message: 'Refresh cookie missing' });
+    if (!token)
+      throw new UnauthorizedException({
+        code: 'MISSING_REFRESH_TOKEN',
+        message: 'Refresh cookie missing',
+      });
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const found = await client.query<{ id: string; user_id: string; family_id: string; expires_at: Date; revoked_at: Date | null }>(
+      const found = await client.query<{
+        id: string;
+        user_id: string;
+        family_id: string;
+        expires_at: Date;
+        revoked_at: Date | null;
+      }>(
         'SELECT id, user_id, family_id, expires_at, revoked_at FROM auth_sessions WHERE token_hash = $1 FOR UPDATE',
         [sha256(token)],
       );
       const s = found.rows[0];
       if (!s) {
         await client.query('ROLLBACK');
-        throw new UnauthorizedException({ code: 'INVALID_REFRESH_TOKEN', message: 'Refresh token is not valid' });
+        throw new UnauthorizedException({
+          code: 'INVALID_REFRESH_TOKEN',
+          message: 'Refresh token is not valid',
+        });
       }
       if (s.revoked_at) {
-        await client.query('UPDATE auth_sessions SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL', [s.family_id]);
+        await client.query(
+          'UPDATE auth_sessions SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL',
+          [s.family_id],
+        );
         await client.query('COMMIT');
-        throw new UnauthorizedException({ code: 'REFRESH_TOKEN_REUSED', message: 'Refresh token was already used. Sign in again.' });
+        throw new UnauthorizedException({
+          code: 'REFRESH_TOKEN_REUSED',
+          message: 'Refresh token was already used. Sign in again.',
+        });
       }
       if (s.expires_at.getTime() <= Date.now()) {
         await client.query('ROLLBACK');
-        throw new UnauthorizedException({ code: 'REFRESH_TOKEN_EXPIRED', message: 'Refresh token expired. Sign in again.' });
+        throw new UnauthorizedException({
+          code: 'REFRESH_TOKEN_EXPIRED',
+          message: 'Refresh token expired. Sign in again.',
+        });
       }
       const user = await this.users.findById(s.user_id);
       if (!user || user.status !== 'active') {
-        await client.query('UPDATE auth_sessions SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL', [s.family_id]);
+        await client.query(
+          'UPDATE auth_sessions SET revoked_at = now() WHERE family_id = $1 AND revoked_at IS NULL',
+          [s.family_id],
+        );
         await client.query('COMMIT');
-        throw new UnauthorizedException({ code: 'INVALID_REFRESH_TOKEN', message: 'Refresh token is not valid' });
+        throw new UnauthorizedException({
+          code: 'INVALID_REFRESH_TOKEN',
+          message: 'Refresh token is not valid',
+        });
       }
       const fresh = randomBytes(48).toString('base64url');
       const inserted = await client.query<{ id: string }>(
         `INSERT INTO auth_sessions (user_id, family_id, token_hash, expires_at, user_agent)
          VALUES ($1,$2,$3, now() + make_interval(days => $4), $5) RETURNING id`,
-        [s.user_id, s.family_id, sha256(fresh), this.cfg.refreshTtlDays, userAgent?.slice(0, 300) ?? null],
+        [
+          s.user_id,
+          s.family_id,
+          sha256(fresh),
+          this.cfg.refreshTtlDays,
+          userAgent?.slice(0, 300) ?? null,
+        ],
       );
-      await client.query('UPDATE auth_sessions SET revoked_at = now(), replaced_by = $2 WHERE id = $1', [s.id, inserted.rows[0].id]);
+      await client.query(
+        'UPDATE auth_sessions SET revoked_at = now(), replaced_by = $2 WHERE id = $1',
+        [s.id, inserted.rows[0].id],
+      );
       await client.query('COMMIT');
       return { ...(await this.accessFor(s.user_id)), refresh: fresh };
     } catch (e) {
@@ -90,7 +139,10 @@ export class AuthService {
 
   async logout(token: string | undefined): Promise<void> {
     if (!token) return;
-    await this.db.query('UPDATE auth_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL', [sha256(token)]);
+    await this.db.query(
+      'UPDATE auth_sessions SET revoked_at = now() WHERE token_hash = $1 AND revoked_at IS NULL',
+      [sha256(token)],
+    );
   }
 
   private async issue(userId: string, familyId: string, userAgent?: string): Promise<IssuedTokens> {
@@ -98,14 +150,23 @@ export class AuthService {
     await this.db.query(
       `INSERT INTO auth_sessions (user_id, family_id, token_hash, expires_at, user_agent)
        VALUES ($1,$2,$3, now() + make_interval(days => $4), $5)`,
-      [userId, familyId, sha256(refresh), this.cfg.refreshTtlDays, userAgent?.slice(0, 300) ?? null],
+      [
+        userId,
+        familyId,
+        sha256(refresh),
+        this.cfg.refreshTtlDays,
+        userAgent?.slice(0, 300) ?? null,
+      ],
     );
     return { ...(await this.accessFor(userId)), refresh };
   }
 
   private async accessFor(userId: string): Promise<{ access: string; expiresIn: number }> {
     const roles = await this.users.rolesOf(userId);
-    const access = this.jwt.sign({ sub: userId, roles }, { expiresIn: this.cfg.accessTtlSeconds, algorithm: 'HS256' });
+    const access = this.jwt.sign(
+      { sub: userId, roles },
+      { expiresIn: this.cfg.accessTtlSeconds, algorithm: 'HS256' },
+    );
     return { access, expiresIn: this.cfg.accessTtlSeconds };
   }
 }

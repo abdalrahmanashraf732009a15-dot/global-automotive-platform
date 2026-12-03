@@ -8,7 +8,10 @@ export class Db implements OnApplicationShutdown {
   constructor(@Inject(APP_CONFIG) cfg: AppConfig) {
     this.pool = new Pool({ connectionString: cfg.databaseUrl, max: 10 });
   }
-  async query<T extends QueryResultRow = QueryResultRow>(sql: string, params: unknown[] = []): Promise<T[]> {
+  async query<T extends QueryResultRow = QueryResultRow>(
+    sql: string,
+    params: unknown[] = [],
+  ): Promise<T[]> {
     return (await this.pool.query<T>(sql, params)).rows;
   }
   async onApplicationShutdown(): Promise<void> {

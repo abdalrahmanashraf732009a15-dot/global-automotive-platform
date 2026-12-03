@@ -95,9 +95,7 @@
         }
       ],
       "dimensions": null,
-      "sourceKeys": [
-        "toyota-gr86-brochure"
-      ],
+      "sourceKeys": ["toyota-gr86-brochure"],
       "sourcedFields": "Engine, power, torque, displacement, transmission, drivetrain, compression ratio: Toyota brochure 'Mechanical/Performance' table. Dimensions and weight are not in the brochure, so none are stored."
     },
     {
@@ -172,10 +170,7 @@
         "fuelTankGal": 12.4,
         "cargoCuFt": 24.5
       },
-      "sourceKeys": [
-        "honda-civic-type-r-us-specs",
-        "honda-civic-type-r-eu-presskit"
-      ],
+      "sourceKeys": ["honda-civic-type-r-us-specs", "honda-civic-type-r-eu-presskit"],
       "sourcedFields": "All numbers: Honda US specifications table. Front-wheel drive: Honda Europe press release ('front-wheel-drive sports car performance'); the US table does not name the drive layout. Note: the same Honda page prints torque rpm as 2,600-4,000 in the table and 2,500-4,500 in a footnote, so no torque rpm is stored."
     },
     {
@@ -250,10 +245,7 @@
         "fuelTankGal": null,
         "cargoCuFt": 4.59
       },
-      "sourceKeys": [
-        "mazda-mx5-spec-deck",
-        "mazda-mx5-press"
-      ],
+      "sourceKeys": ["mazda-mx5-spec-deck", "mazda-mx5-press"],
       "sourcedFields": "Power 181 hp at 7,000 rpm and torque 151 lb-ft: Mazda press release. Displacement, redline, wheelbase, width, height, curb weight (Federal spec, manual, soft top) and cargo: Mazda spec deck (text extracted from a scanned PDF, so overall length was unreadable and is not stored)."
     },
     {
@@ -327,9 +319,7 @@
         "fuelTankGal": null,
         "cargoCuFt": null
       },
-      "sourceKeys": [
-        "ford-mustang-eu-spec"
-      ],
+      "sourceKeys": ["ford-mustang-eu-spec"],
       "sourcedFields": "European specification (EU market): 446 PS and 540 Nm. US ratings differ and are not stored. Width is the printed 'without mirrors' value. Height is printed as a range (1,394-1,414 mm) and kerb weight is an estimate that includes a 75 kg driver, so neither is stored."
     },
     {
@@ -399,9 +389,7 @@
         "fuelTankGal": 14,
         "cargoCuFt": 39.3
       },
-      "sourceKeys": [
-        "honda-crv-us-specs"
-      ],
+      "sourceKeys": ["honda-crv-us-specs"],
       "sourcedFields": "All numbers: Honda US specifications table, LX column, AWD rows. The 6,000 rpm printed next to 190 hp is the rpm of peak power, not a redline, so max_rpm is not stored."
     }
   ]

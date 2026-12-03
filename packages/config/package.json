@@ -2,7 +2,10 @@
   "name": "@gap/config",
   "version": "0.2.0",
   "private": true,
-  "files": ["src", "tsconfig.base.json"],
+  "files": [
+    "src",
+    "tsconfig.base.json"
+  ],
   "exports": {
     "./tokens.css": "./src/tokens.css",
     "./tsconfig.base.json": "./tsconfig.base.json"

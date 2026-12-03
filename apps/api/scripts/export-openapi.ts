@@ -8,7 +8,10 @@ import { buildOpenApi, configureApp } from '../src/app.setup';
 import { loadConfig } from '../src/config/env';
 
 async function main(): Promise<void> {
-  const cfg = loadConfig({ ...process.env, JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET ?? 'x'.repeat(40) });
+  const cfg = loadConfig({
+    ...process.env,
+    JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET ?? 'x'.repeat(40),
+  });
   const mod = await Test.createTestingModule({ imports: [AppModule.register(cfg)] }).compile();
   const app = mod.createNestApplication();
   configureApp(app, cfg);
@@ -18,4 +21,7 @@ async function main(): Promise<void> {
   console.log(`wrote ${out}`);
   await app.close();
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

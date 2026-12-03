@@ -4,8 +4,12 @@ import { createApp } from './helpers';
 
 describe('health and platform wiring', () => {
   let app: INestApplication;
-  beforeAll(async () => { app = await createApp(); });
-  afterAll(async () => { await app.close(); });
+  beforeAll(async () => {
+    app = await createApp();
+  });
+  afterAll(async () => {
+    await app.close();
+  });
 
   it('GET /health reports liveness, database and build sha', async () => {
     const res = await request(app.getHttpServer()).get('/health').expect(200);
@@ -14,9 +18,15 @@ describe('health and platform wiring', () => {
   });
 
   it('echoes a well-formed incoming request id and replaces a malformed one', async () => {
-    const ok = await request(app.getHttpServer()).get('/health').set('X-Request-Id', 'abc12345-test').expect(200);
+    const ok = await request(app.getHttpServer())
+      .get('/health')
+      .set('X-Request-Id', 'abc12345-test')
+      .expect(200);
     expect(ok.headers['x-request-id']).toBe('abc12345-test');
-    const bad = await request(app.getHttpServer()).get('/health').set('X-Request-Id', 'x y;<script>').expect(200);
+    const bad = await request(app.getHttpServer())
+      .get('/health')
+      .set('X-Request-Id', 'x y;<script>')
+      .expect(200);
     expect(bad.headers['x-request-id']).toMatch(/^[0-9A-Z]{26}$/);
   });
 
@@ -28,23 +38,43 @@ describe('health and platform wiring', () => {
   });
 
   it('CORS allows only the configured web origin', async () => {
-    const allowed = await request(app.getHttpServer()).options('/vehicles').set('Origin', 'http://localhost:3000').set('Access-Control-Request-Method', 'GET');
+    const allowed = await request(app.getHttpServer())
+      .options('/vehicles')
+      .set('Origin', 'http://localhost:3000')
+      .set('Access-Control-Request-Method', 'GET');
     expect(allowed.headers['access-control-allow-origin']).toBe('http://localhost:3000');
     expect(allowed.headers['access-control-allow-credentials']).toBe('true');
-    const denied = await request(app.getHttpServer()).options('/vehicles').set('Origin', 'https://evil.example').set('Access-Control-Request-Method', 'GET');
+    const denied = await request(app.getHttpServer())
+      .options('/vehicles')
+      .set('Origin', 'https://evil.example')
+      .set('Access-Control-Request-Method', 'GET');
     expect(denied.headers['access-control-allow-origin']).toBeUndefined();
   });
 
   it('unknown route uses the one error shape', async () => {
     const res = await request(app.getHttpServer()).get('/nope').expect(404);
-    expect(Object.keys(res.body).sort()).toEqual(['code', 'message', 'requestId', 'statusCode', 'timestamp']);
+    expect(Object.keys(res.body).sort()).toEqual([
+      'code',
+      'message',
+      'requestId',
+      'statusCode',
+      'timestamp',
+    ]);
     expect(res.body.code).toBe('NOT_FOUND');
   });
 
   it('serves the generated OpenAPI document', async () => {
     const res = await request(app.getHttpServer()).get('/docs-json').expect(200);
     const paths = Object.keys(res.body.paths);
-    for (const p of ['/health', '/vehicles', '/vehicles/{id}', '/auth/login', '/auth/refresh', '/auth/logout', '/users/me']) {
+    for (const p of [
+      '/health',
+      '/vehicles',
+      '/vehicles/{id}',
+      '/auth/login',
+      '/auth/refresh',
+      '/auth/logout',
+      '/users/me',
+    ]) {
       expect(paths).toContain(p);
     }
   });

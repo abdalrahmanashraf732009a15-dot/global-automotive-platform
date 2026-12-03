@@ -11,7 +11,9 @@ mkdirSync(outDir, { recursive: true });
 
 // ---------- minimal geometry helpers (positions, normals, indices) ----------
 function merge(parts) {
-  const pos = [], nor = [], idx = [];
+  const pos = [],
+    nor = [],
+    idx = [];
   let base = 0;
   for (const p of parts) {
     pos.push(...p.positions);
@@ -22,40 +24,58 @@ function merge(parts) {
   return { positions: pos, normals: nor, indices: idx };
 }
 function transform(part, fn) {
-  const pos = [], nor = [];
+  const pos = [],
+    nor = [];
   for (let i = 0; i < part.positions.length; i += 3) {
     const [x, y, z, nx, ny, nz] = fn(
-      part.positions[i], part.positions[i + 1], part.positions[i + 2],
-      part.normals[i], part.normals[i + 1], part.normals[i + 2],
+      part.positions[i],
+      part.positions[i + 1],
+      part.positions[i + 2],
+      part.normals[i],
+      part.normals[i + 1],
+      part.normals[i + 2],
     );
-    pos.push(x, y, z); nor.push(nx, ny, nz);
+    pos.push(x, y, z);
+    nor.push(nx, ny, nz);
   }
   return { positions: pos, normals: nor, indices: part.indices };
 }
 const translate = (part, tx, ty, tz) =>
   transform(part, (x, y, z, nx, ny, nz) => [x + tx, y + ty, z + tz, nx, ny, nz]);
 const rotateX = (part, a) => {
-  const c = Math.cos(a), s = Math.sin(a);
+  const c = Math.cos(a),
+    s = Math.sin(a);
   return transform(part, (x, y, z, nx, ny, nz) => [
-    x, y * c - z * s, y * s + z * c,
-    nx, ny * c - nz * s, ny * s + nz * c,
+    x,
+    y * c - z * s,
+    y * s + z * c,
+    nx,
+    ny * c - nz * s,
+    ny * s + nz * c,
   ]);
 };
 
 // Torus with its axis along X (ring lies in the YZ plane).
 function torusX(R, r, radial = 36, tube = 14) {
-  const pos = [], nor = [], idx = [];
+  const pos = [],
+    nor = [],
+    idx = [];
   for (let i = 0; i <= radial; i++) {
-    const u = (i / radial) * Math.PI * 2, cu = Math.cos(u), su = Math.sin(u);
+    const u = (i / radial) * Math.PI * 2,
+      cu = Math.cos(u),
+      su = Math.sin(u);
     for (let j = 0; j <= tube; j++) {
-      const v = (j / tube) * Math.PI * 2, cv = Math.cos(v), sv = Math.sin(v);
+      const v = (j / tube) * Math.PI * 2,
+        cv = Math.cos(v),
+        sv = Math.sin(v);
       pos.push(r * sv, (R + r * cv) * cu, (R + r * cv) * su);
       nor.push(sv, cv * cu, cv * su);
     }
   }
   for (let i = 0; i < radial; i++)
     for (let j = 0; j < tube; j++) {
-      const a = i * (tube + 1) + j, b = a + tube + 1;
+      const a = i * (tube + 1) + j,
+        b = a + tube + 1;
       idx.push(a, b, a + 1, b, b + 1, a + 1);
     }
   return { positions: pos, normals: nor, indices: idx };
@@ -63,25 +83,36 @@ function torusX(R, r, radial = 36, tube = 14) {
 
 // Cylinder (with caps) along X, centred on the origin.
 function cylinderX(r, len, seg = 28) {
-  const pos = [], nor = [], idx = [];
+  const pos = [],
+    nor = [],
+    idx = [];
   const h = len / 2;
   for (let i = 0; i <= seg; i++) {
-    const u = (i / seg) * Math.PI * 2, cu = Math.cos(u), su = Math.sin(u);
-    pos.push(-h, r * cu, r * su); nor.push(0, cu, su);
-    pos.push(h, r * cu, r * su); nor.push(0, cu, su);
+    const u = (i / seg) * Math.PI * 2,
+      cu = Math.cos(u),
+      su = Math.sin(u);
+    pos.push(-h, r * cu, r * su);
+    nor.push(0, cu, su);
+    pos.push(h, r * cu, r * su);
+    nor.push(0, cu, su);
   }
   for (let i = 0; i < seg; i++) {
     const a = i * 2;
     idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
   }
   // caps
-  for (const [x, n] of [[-h, -1], [h, 1]]) {
+  for (const [x, n] of [
+    [-h, -1],
+    [h, 1],
+  ]) {
     const centre = pos.length / 3;
-    pos.push(x, 0, 0); nor.push(n, 0, 0);
+    pos.push(x, 0, 0);
+    nor.push(n, 0, 0);
     const start = pos.length / 3;
     for (let i = 0; i <= seg; i++) {
       const u = (i / seg) * Math.PI * 2;
-      pos.push(x, r * Math.cos(u), r * Math.sin(u)); nor.push(n, 0, 0);
+      pos.push(x, r * Math.cos(u), r * Math.sin(u));
+      nor.push(n, 0, 0);
     }
     for (let i = 0; i < seg; i++) {
       if (n > 0) idx.push(centre, start + i, start + i + 1);
@@ -93,19 +124,74 @@ function cylinderX(r, len, seg = 28) {
 
 // Box centred on the origin.
 function box(w, h, d) {
-  const x = w / 2, y = h / 2, z = d / 2;
+  const x = w / 2,
+    y = h / 2,
+    z = d / 2;
   const faces = [
-    [[1, 0, 0], [[x, -y, -z], [x, y, -z], [x, y, z], [x, -y, z]]],
-    [[-1, 0, 0], [[-x, -y, z], [-x, y, z], [-x, y, -z], [-x, -y, -z]]],
-    [[0, 1, 0], [[-x, y, -z], [-x, y, z], [x, y, z], [x, y, -z]]],
-    [[0, -1, 0], [[-x, -y, z], [-x, -y, -z], [x, -y, -z], [x, -y, z]]],
-    [[0, 0, 1], [[-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]]],
-    [[0, 0, -1], [[x, -y, -z], [-x, -y, -z], [-x, y, -z], [x, y, -z]]],
+    [
+      [1, 0, 0],
+      [
+        [x, -y, -z],
+        [x, y, -z],
+        [x, y, z],
+        [x, -y, z],
+      ],
+    ],
+    [
+      [-1, 0, 0],
+      [
+        [-x, -y, z],
+        [-x, y, z],
+        [-x, y, -z],
+        [-x, -y, -z],
+      ],
+    ],
+    [
+      [0, 1, 0],
+      [
+        [-x, y, -z],
+        [-x, y, z],
+        [x, y, z],
+        [x, y, -z],
+      ],
+    ],
+    [
+      [0, -1, 0],
+      [
+        [-x, -y, z],
+        [-x, -y, -z],
+        [x, -y, -z],
+        [x, -y, z],
+      ],
+    ],
+    [
+      [0, 0, 1],
+      [
+        [-x, -y, z],
+        [x, -y, z],
+        [x, y, z],
+        [-x, y, z],
+      ],
+    ],
+    [
+      [0, 0, -1],
+      [
+        [x, -y, -z],
+        [-x, -y, -z],
+        [-x, y, -z],
+        [x, y, -z],
+      ],
+    ],
   ];
-  const pos = [], nor = [], idx = [];
+  const pos = [],
+    nor = [],
+    idx = [];
   for (const [n, verts] of faces) {
     const base = pos.length / 3;
-    for (const v of verts) { pos.push(...v); nor.push(...n); }
+    for (const v of verts) {
+      pos.push(...v);
+      nor.push(...n);
+    }
     idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
   }
   return { positions: pos, normals: nor, indices: idx };
@@ -115,10 +201,16 @@ function box(w, h, d) {
 function buildWheel(name, rimParts, rimColor, rimRough) {
   const doc = new Document();
   const buffer = doc.createBuffer();
-  const tireMat = doc.createMaterial('WheelTire')
-    .setBaseColorFactor([0.08, 0.08, 0.08, 1]).setRoughnessFactor(0.95).setMetallicFactor(0);
-  const rimMat = doc.createMaterial('WheelRim')
-    .setBaseColorFactor(rimColor).setRoughnessFactor(rimRough).setMetallicFactor(0.9);
+  const tireMat = doc
+    .createMaterial('WheelTire')
+    .setBaseColorFactor([0.08, 0.08, 0.08, 1])
+    .setRoughnessFactor(0.95)
+    .setMetallicFactor(0);
+  const rimMat = doc
+    .createMaterial('WheelRim')
+    .setBaseColorFactor(rimColor)
+    .setRoughnessFactor(rimRough)
+    .setMetallicFactor(0.9);
   const scene = doc.createScene(name);
   const node = doc.createNode(name);
   scene.addChild(node);
@@ -126,12 +218,29 @@ function buildWheel(name, rimParts, rimColor, rimRough) {
   node.setMesh(mesh);
   const addPrim = (part, mat) => {
     const prim = doc.createPrimitive().setMaterial(mat);
-    prim.setAttribute('POSITION', doc.createAccessor().setType('VEC3')
-      .setArray(new Float32Array(part.positions)).setBuffer(buffer));
-    prim.setAttribute('NORMAL', doc.createAccessor().setType('VEC3')
-      .setArray(new Float32Array(part.normals)).setBuffer(buffer));
-    prim.setIndices(doc.createAccessor().setType('SCALAR')
-      .setArray(new Uint32Array(part.indices)).setBuffer(buffer));
+    prim.setAttribute(
+      'POSITION',
+      doc
+        .createAccessor()
+        .setType('VEC3')
+        .setArray(new Float32Array(part.positions))
+        .setBuffer(buffer),
+    );
+    prim.setAttribute(
+      'NORMAL',
+      doc
+        .createAccessor()
+        .setType('VEC3')
+        .setArray(new Float32Array(part.normals))
+        .setBuffer(buffer),
+    );
+    prim.setIndices(
+      doc
+        .createAccessor()
+        .setType('SCALAR')
+        .setArray(new Uint32Array(part.indices))
+        .setBuffer(buffer),
+    );
     mesh.addPrimitive(prim);
   };
   addPrim(torusX(0.3, 0.115), tireMat); // tyre, outer radius 0.415
@@ -161,7 +270,10 @@ function spoke() {
 }
 
 const io = new NodeIO();
-for (const [name, doc] of [['wheel-aero', aero()], ['wheel-spoke', spoke()]]) {
+for (const [name, doc] of [
+  ['wheel-aero', aero()],
+  ['wheel-spoke', spoke()],
+]) {
   await doc.transform(dedup(), prune());
   const out = `${outDir}/${name}.glb`;
   await io.write(out, doc);

@@ -140,6 +140,13 @@ describe('security', () => {
   });
 
   it('SQL injection probes against search and filter params are inert', async () => {
+    // Other spec files run in parallel against the same scratch database and
+    // legitimately suspend users, so compare counts before and after instead of
+    // asserting absolute numbers.
+    const before = await db.query<{ suspended: string; vehicles: string }>(
+      `SELECT (SELECT count(*) FROM users WHERE status = 'suspended')::text AS suspended,
+              (SELECT count(*) FROM vehicle_configurations)::text AS vehicles`,
+    );
     const probes = [
       `make=' OR '1'='1`,
       `make='; DROP TABLE users;--`,
@@ -160,14 +167,11 @@ describe('security', () => {
         expect(res.body.total).toBeLessThanOrEqual(5);
       }
     }
-    // tables still intact afterwards
-    const v = await db.query<{ n: string }>(
-      'SELECT count(*)::text AS n FROM vehicle_configurations',
+    // tables still intact afterwards: nothing the probes sent changed a row
+    const after = await db.query<{ suspended: string; vehicles: string }>(
+      `SELECT (SELECT count(*) FROM users WHERE status = 'suspended')::text AS suspended,
+              (SELECT count(*) FROM vehicle_configurations)::text AS vehicles`,
     );
-    expect(Number(v.rows[0].n)).toBeGreaterThanOrEqual(5);
-    const u = await db.query<{ n: string }>(
-      `SELECT count(*)::text AS n FROM users WHERE status = 'suspended'`,
-    );
-    expect(u.rows[0].n).toBe('0');
+    expect(after.rows[0]).toEqual(before.rows[0]);
   });
 });

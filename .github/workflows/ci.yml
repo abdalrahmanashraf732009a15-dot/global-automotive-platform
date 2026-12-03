@@ -24,6 +24,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
+      - run: pnpm check:licenses
 
   database:
     name: Database (migrations, 51 constraint tests, rollback, seed) in postgres:16 container

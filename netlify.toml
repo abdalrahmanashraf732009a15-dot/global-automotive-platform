@@ -1,0 +1,9 @@
+# Static preview deploy: the Next.js static export is committed at apps/web/out.
+# No build step and no Next.js Runtime plugin - both keep the deploy free and instant.
+[build]
+  command = "echo 'pre-built static export in apps/web/out, nothing to build'"
+  publish = "apps/web/out"
+
+[build.environment]
+  # Opt out of the auto-installed Netlify Next.js Runtime plugin.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"

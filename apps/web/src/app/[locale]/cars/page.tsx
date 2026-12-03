@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { listVehicles } from '@/lib/api';
+import { Badge, LevelBadge } from '@gap/ui';
 
 export async function generateMetadata({
   params,
@@ -60,8 +61,8 @@ export default async function Cars({
                 <p dir="ltr" style={{ margin: '4px 0' }}>
                   {v.trim}
                 </p>
-                <span className="badge">{t('level', { level: v.contentLevel })}</span>
-                <span className="badge">{t('verified')}</span>
+                <LevelBadge level={v.contentLevel} label={t('level', { level: v.contentLevel })} />{' '}
+                <Badge tone="verified">{t('verified')}</Badge>
               </Link>
             </li>
           ))}

@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { routing } from '@/i18n/routing';
+import '@gap/ui/src/tokens.css';
 import '../globals.css';
 
 export function generateStaticParams() {

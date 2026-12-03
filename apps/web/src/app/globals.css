@@ -105,7 +105,7 @@ h1 {
 }
 .btn {
   display: inline-block;
-  background: var(--blue);
+  background: var(--blue-hover);
   color: #fff;
   border-radius: var(--r);
   padding: 10px 20px;
@@ -113,7 +113,7 @@ h1 {
   font-weight: 600;
 }
 .btn:hover {
-  background: var(--blue-hover);
+  background: #0f2a6b;
   color: #fff;
 }
 .note {

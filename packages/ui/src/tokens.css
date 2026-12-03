@@ -29,11 +29,11 @@
   border-radius: var(--gap-radius);
   padding: 10px 20px;
   cursor: pointer;
-  background: var(--gap-blue);
+  background: var(--gap-blue-hover);
   color: #fff;
 }
 .gap-btn:hover {
-  background: var(--gap-blue-hover);
+  background: var(--gap-blue-900);
 }
 .gap-btn[data-variant='secondary'] {
   background: var(--gap-blue-100);

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getVehicle } from '@/lib/api';
+import { SourceLink } from '@gap/ui';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -78,10 +79,13 @@ export default async function Car({ params }: P) {
       <ul>
         {v.sources.map((s) => (
           <li key={s.url}>
-            <a href={s.url} rel="noopener noreferrer" dir="ltr">
-              {s.name}
-            </a>
-            {s.retrievedAt ? ` (${t('retrieved')} ${s.retrievedAt.slice(0, 10)})` : ''}
+            <SourceLink
+              name={s.name}
+              url={s.url}
+              retrieved={
+                s.retrievedAt ? `${t('retrieved')} ${s.retrievedAt.slice(0, 10)}` : undefined
+              }
+            />
           </li>
         ))}
       </ul>

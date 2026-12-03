@@ -107,6 +107,7 @@ export default function StudioViewer({ labels }: Props) {
     envTex?: import('three').Texture;
     tris: number;
     loadMs: number;
+    model?: string;
     glbBytes: number;
     effLod: number;
     tff: number;
@@ -254,7 +255,7 @@ export default function StudioViewer({ labels }: Props) {
           frames = 0;
           last = now;
           window.__studio = {
-            model,
+            model: R.current.model ?? model,
             lod: R.current.effLod,
             loadMs: R.current.loadMs,
             ttfMs: R.current.tff,
@@ -263,7 +264,7 @@ export default function StudioViewer({ labels }: Props) {
             drawCalls: renderer.info.render.calls,
           };
           setStats(
-            `${model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
         }
         raf = requestAnimationFrame(tick);
@@ -280,6 +281,13 @@ export default function StudioViewer({ labels }: Props) {
       renderer?.domElement.remove();
     };
   }, []);
+
+  // Keep the render-loop ref in sync with the selected model. The rAF tick
+  // lives in a mount-only effect, so a bare `model` capture there goes stale
+  // after a model switch (wrong stats label, wrong window.__studio.model).
+  useEffect(() => {
+    R.current.model = model;
+  }, [model]);
 
   // ---------- quality application ----------
   useEffect(() => {

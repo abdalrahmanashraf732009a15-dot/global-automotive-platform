@@ -61,9 +61,7 @@
       "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": [
-        "apps/web/public/models/wheel-aero.glb"
-      ]
+      "files": ["apps/web/public/models/wheel-aero.glb"]
     },
     {
       "id": "wheel-spoke",
@@ -81,9 +79,7 @@
       "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": [
-        "apps/web/public/models/wheel-spoke.glb"
-      ]
+      "files": ["apps/web/public/models/wheel-spoke.glb"]
     },
     {
       "id": "hdri-studio",
@@ -137,10 +133,7 @@
       "version": "3.130",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
-      "files": [
-        "apps/web/public/fonts/Cairo.woff2",
-        "apps/web/public/fonts/Cairo.OFL.txt"
-      ],
+      "files": ["apps/web/public/fonts/Cairo.woff2", "apps/web/public/fonts/Cairo.OFL.txt"],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
       "attributionText": "Cairo font by Mohamed Gaber (Kief Type Foundry), SIL Open Font License 1.1.",
@@ -157,10 +150,7 @@
       "version": "4.001",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
-      "files": [
-        "apps/web/public/fonts/Inter.woff2",
-        "apps/web/public/fonts/Inter.OFL.txt"
-      ],
+      "files": ["apps/web/public/fonts/Inter.woff2", "apps/web/public/fonts/Inter.OFL.txt"],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
       "attributionText": "Inter font by Rasmus Andersson, SIL Open Font License 1.1.",

@@ -9,3 +9,4 @@ packages/db/tests/*.sql
 public/models
 public/hdri
 docs/api/openapi.json
+docs/evidence/

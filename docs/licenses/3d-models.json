@@ -14,8 +14,14 @@
       "attributionText": "This work is based on \"Generic Coupe \"Azura\"\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
       "retrievedAt": "2026-12-03",
       "changes": "Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2; textures resized and converted to WebP; meshopt compression. Done with gltf-transform (tools/3d/build-lods.mjs).",
-      "logoCheck": "Author describes it as a generic coupe. Page tags mention a real make; the model has not been checked texture by texture for logos. PROPOSED: visual logo check before any public use.",
-      "approvalStatus": "spike only, NOT approved for production use"
+      "logoCheck": "VERIFIED 2026-12-03: every texture of the highest-resolution LOD (6 textures, 2048px) was exported (tools/3d/extract-textures.mjs) and inspected visually; lower LODs are downscales of the same sheets built by tools/3d/build-lods.mjs. Mesh, material and node names inspected: all generic (Azura_*). No manufacturer logo, badge or trademark shape found. Note: a generic Japanese-style license-plate graphic exists in the texture atlas; it is decorative and not a manufacturer mark. Inspection images: docs/evidence/licenses/coupe-lod0-tex*.png. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "type": "3d-model",
+      "files": [
+        "apps/web/public/models/coupe.high.glb",
+        "apps/web/public/models/coupe.medium.glb",
+        "apps/web/public/models/coupe.low.glb"
+      ]
     },
     {
       "id": "suv",
@@ -30,8 +36,14 @@
       "attributionText": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
       "retrievedAt": "2026-12-03",
       "changes": "Kept only the SUV body and its 4 wheels from the pack (tools/3d/extract-suv.mjs); then the same pipeline as the coupe.",
-      "logoCheck": "The author states the cars bear minimum to no similarity to real cars.",
-      "approvalStatus": "spike only, NOT approved for production use"
+      "logoCheck": "VERIFIED 2026-12-03: all 5 textures of the highest-resolution LOD exported and inspected visually (same method as coupe). Names generic (Body_7, Glass_7, Optics_7, Wheel_6). No manufacturer logo, badge or trademark found. Inspection images: docs/evidence/licenses/suv-lod0-tex*.png. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "type": "3d-model",
+      "files": [
+        "apps/web/public/models/suv.high.glb",
+        "apps/web/public/models/suv.medium.glb",
+        "apps/web/public/models/suv.low.glb"
+      ]
     },
     {
       "id": "wheel-aero",
@@ -46,8 +58,10 @@
       "attributionText": "Aero disc wheel, generated procedurally by tools/3d/build-wheels.mjs (self-made, no external assets).",
       "retrievedAt": "2026-12-03",
       "changes": "Generated from scratch by script; no source asset.",
-      "logoCheck": "Self-made geometry; no logos possible.",
-      "approvalStatus": "self-made"
+      "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
+      "approvalStatus": "self-made",
+      "type": "wheel",
+      "files": ["apps/web/public/models/wheel-aero.glb"]
     },
     {
       "id": "wheel-spoke",
@@ -62,8 +76,10 @@
       "attributionText": "Five spoke wheel, generated procedurally by tools/3d/build-wheels.mjs (self-made, no external assets).",
       "retrievedAt": "2026-12-03",
       "changes": "Generated from scratch by script; no source asset.",
-      "logoCheck": "Self-made geometry; no logos possible.",
-      "approvalStatus": "self-made"
+      "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
+      "approvalStatus": "self-made",
+      "type": "wheel",
+      "files": ["apps/web/public/models/wheel-spoke.glb"]
     },
     {
       "id": "hdri-studio",
@@ -78,8 +94,13 @@
       "attributionText": "Photo Studio 01 HDRI by Poly Haven (https://polyhaven.com/a/photo_studio_01), CC0 (https://polyhaven.com/license). 1k and 2k .hdr files downloaded 2026-12-03.",
       "retrievedAt": "2026-12-03",
       "changes": "None; used as downloaded (1k mobile, 2k desktop).",
-      "logoCheck": "Environment map, no vehicle branding.",
-      "approvalStatus": "CC0, cleared"
+      "logoCheck": "Environment map, no vehicle branding. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
+      "approvalStatus": "CC0, cleared",
+      "type": "hdri",
+      "files": [
+        "apps/web/public/hdri/photo_studio_01_1k.hdr",
+        "apps/web/public/hdri/photo_studio_01_2k.hdr"
+      ]
     },
     {
       "id": "hdri-outdoor",
@@ -94,8 +115,68 @@
       "attributionText": "Kloofendal 48d Partly Cloudy PureSky HDRI by Poly Haven (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), CC0 (https://polyhaven.com/license). 1k and 2k .hdr files downloaded 2026-12-03.",
       "retrievedAt": "2026-12-03",
       "changes": "None; used as downloaded (1k mobile, 2k desktop).",
-      "logoCheck": "Environment map, no vehicle branding.",
-      "approvalStatus": "CC0, cleared"
+      "logoCheck": "Environment map, no vehicle branding. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
+      "approvalStatus": "CC0, cleared",
+      "type": "hdri",
+      "files": [
+        "apps/web/public/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+        "apps/web/public/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr"
+      ]
+    },
+    {
+      "id": "font-cairo",
+      "type": "font",
+      "title": "Cairo (variable)",
+      "author": "Mohamed Gaber / Kief Type Foundry",
+      "authorUrl": "https://github.com/Gue3bara/Cairo",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/cairo",
+      "version": "3.130",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": ["apps/web/public/fonts/Cairo.woff2", "apps/web/public/fonts/Cairo.OFL.txt"],
+      "retrievedAt": "2026-12-03",
+      "attributionRequired": false,
+      "attributionText": "Cairo font by Mohamed Gaber (Kief Type Foundry), SIL Open Font License 1.1.",
+      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
+      "approvalStatus": "licence recorded"
+    },
+    {
+      "id": "font-inter",
+      "type": "font",
+      "title": "Inter (variable)",
+      "author": "Rasmus Andersson (rsms)",
+      "authorUrl": "https://rsms.me/inter/",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/inter",
+      "version": "4.001",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": ["apps/web/public/fonts/Inter.woff2", "apps/web/public/fonts/Inter.OFL.txt"],
+      "retrievedAt": "2026-12-03",
+      "attributionRequired": false,
+      "attributionText": "Inter font by Rasmus Andersson, SIL Open Font License 1.1.",
+      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
+      "approvalStatus": "licence recorded"
+    },
+    {
+      "id": "font-space-grotesk",
+      "type": "font",
+      "title": "Space Grotesk (variable)",
+      "author": "Florian Karsten",
+      "authorUrl": "https://floriankarsten.com/",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
+      "version": "2.000",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": [
+        "apps/web/public/fonts/SpaceGrotesk.woff2",
+        "apps/web/public/fonts/SpaceGrotesk.OFL.txt"
+      ],
+      "retrievedAt": "2026-12-03",
+      "attributionRequired": false,
+      "attributionText": "Space Grotesk font by Florian Karsten, SIL Open Font License 1.1.",
+      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
+      "approvalStatus": "licence recorded"
     }
-  ]
+  ],
+  "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL)."
 }

@@ -11,7 +11,14 @@ type Quality = 'auto' | 'low' | 'medium' | 'high';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
-type Paint = { key: string; color: string; metal: number; rough: number; cc: number; ccRough: number };
+type Paint = {
+  key: string;
+  color: string;
+  metal: number;
+  rough: number;
+  cc: number;
+  ccRough: number;
+};
 // 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to the body paint material only.
 const PAINTS: Paint[] = [
   { key: 'red', color: '#B00020', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
@@ -100,6 +107,7 @@ export default function StudioViewer({ labels }: Props) {
     envTex?: import('three').Texture;
     tris: number;
     loadMs: number;
+    model?: string;
     glbBytes: number;
     effLod: number;
     tff: number;
@@ -109,7 +117,20 @@ export default function StudioViewer({ labels }: Props) {
     autoCheckUntil: number;
     autoFrames: number[];
     gpu?: string;
-  }>({ paintMats: [], origWheelNodes: [], tris: 0, loadMs: 0, glbBytes: 0, effLod: 0, tff: 0, frameTimes: [], measureDone: false, mountTime: 0, autoCheckUntil: 0, autoFrames: [] });
+  }>({
+    paintMats: [],
+    origWheelNodes: [],
+    tris: 0,
+    loadMs: 0,
+    glbBytes: 0,
+    effLod: 0,
+    tff: 0,
+    frameTimes: [],
+    measureDone: false,
+    mountTime: 0,
+    autoCheckUntil: 0,
+    autoFrames: [],
+  });
 
   const level = quality === 'auto' ? autoLevel : quality;
   const effLod = lodSel === 'auto' ? (level === 'high' ? 0 : level === 'medium' ? 1 : 2) : lodSel;
@@ -194,9 +215,7 @@ export default function StudioViewer({ labels }: Props) {
       // GPU renderer string for the Measure panel
       const gl = renderer.getContext();
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-      const gpu = dbg
-        ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))
-        : 'not available';
+      const gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : 'not available';
 
       const tick = () => {
         controls.update();
@@ -236,15 +255,16 @@ export default function StudioViewer({ labels }: Props) {
           frames = 0;
           last = now;
           window.__studio = {
-            model,
+            model: R.current.model ?? model,
             lod: R.current.effLod,
             loadMs: R.current.loadMs,
+            ttfMs: R.current.tff,
             triangles: Math.round(R.current.tris),
             fps,
             drawCalls: renderer.info.render.calls,
           };
           setStats(
-            `${model} LOD${R.current.effLod}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
         }
         raf = requestAnimationFrame(tick);
@@ -262,15 +282,25 @@ export default function StudioViewer({ labels }: Props) {
     };
   }, []);
 
+  // Keep the render-loop ref in sync with the selected model. The rAF tick
+  // lives in a mount-only effect, so a bare `model` capture there goes stale
+  // after a model switch (wrong stats label, wrong window.__studio.model).
+  useEffect(() => {
+    R.current.model = model;
+  }, [model]);
+
   // ---------- quality application ----------
   useEffect(() => {
     const { renderer, sun } = R.current;
     if (!renderer || !sun) return;
     const dpr = window.devicePixelRatio || 1;
-    renderer.setPixelRatio(level === 'high' ? Math.min(dpr, 2) : level === 'medium' ? Math.min(dpr, 1.5) : 1);
+    renderer.setPixelRatio(
+      level === 'high' ? Math.min(dpr, 2) : level === 'medium' ? Math.min(dpr, 1.5) : 1,
+    );
     renderer.shadowMap.enabled = level !== 'low';
     sun.castShadow = level !== 'low';
-    if (level !== 'low') sun.shadow.mapSize.set(level === 'high' ? 1024 : 512, level === 'high' ? 1024 : 512);
+    if (level !== 'low')
+      sun.shadow.mapSize.set(level === 'high' ? 1024 : 512, level === 'high' ? 1024 : 512);
     sun.shadow.map?.dispose();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (sun.shadow as any).map = null;
@@ -310,7 +340,8 @@ export default function StudioViewer({ labels }: Props) {
       }
       setBusy(true);
       const t0 = performance.now();
-      const url = `/models/${model}.lod${effLod}.glb`;
+      const LOD_NAMES = ['high', 'medium', 'low'] as const;
+      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
       const buf = await fetch(url).then((r) => r.arrayBuffer());
       const loader = new GLTFLoader();
       loader.setMeshoptDecoder(MeshoptDecoder);
@@ -334,7 +365,8 @@ export default function StudioViewer({ labels }: Props) {
       car.traverse((o) => {
         const m = o as import('three').Mesh;
         if (!m.isMesh) return;
-        tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+        tris +=
+          (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
         m.castShadow = true;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
@@ -451,7 +483,9 @@ export default function StudioViewer({ labels }: Props) {
       const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js');
       const res = window.innerWidth >= 768 ? '2k' : '1k';
       const file =
-        env === 'studio' ? `photo_studio_01_${res}.hdr` : `kloofendal_48d_partly_cloudy_puresky_${res}.hdr`;
+        env === 'studio'
+          ? `photo_studio_01_${res}.hdr`
+          : `kloofendal_48d_partly_cloudy_puresky_${res}.hdr`;
       const tex = await new RGBELoader().loadAsync(`/hdri/${file}`);
       if (cancelled) return;
       tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -510,7 +544,11 @@ export default function StudioViewer({ labels }: Props) {
     if (!camera || !controls) return;
     const step = 0.12;
     const off = camera.position.clone().sub(controls.target);
-    const sph = { r: off.length(), theta: Math.atan2(off.x, off.z), phi: Math.acos(off.y / off.length()) };
+    const sph = {
+      r: off.length(),
+      theta: Math.atan2(off.x, off.z),
+      phi: Math.acos(off.y / off.length()),
+    };
     if (e.key === 'ArrowLeft') sph.theta -= step;
     else if (e.key === 'ArrowRight') sph.theta += step;
     else if (e.key === 'ArrowUp') sph.phi = Math.max(0.15, sph.phi - step);
@@ -532,7 +570,11 @@ export default function StudioViewer({ labels }: Props) {
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
         <label>
           {labels.model}{' '}
-          <select style={sel} value={model} onChange={(e) => setModel(e.target.value as 'coupe' | 'suv')}>
+          <select
+            style={sel}
+            value={model}
+            onChange={(e) => setModel(e.target.value as 'coupe' | 'suv')}
+          >
             <option value="coupe">{labels.coupe}</option>
             <option value="suv">{labels.suv}</option>
           </select>
@@ -564,7 +606,11 @@ export default function StudioViewer({ labels }: Props) {
         </label>
         <label>
           {labels.quality}{' '}
-          <select style={sel} value={quality} onChange={(e) => setQuality(e.target.value as Quality)}>
+          <select
+            style={sel}
+            value={quality}
+            onChange={(e) => setQuality(e.target.value as Quality)}
+          >
             <option value="auto">{labels.qAuto}</option>
             <option value="low">{labels.qLow}</option>
             <option value="medium">{labels.qMedium}</option>
@@ -579,9 +625,9 @@ export default function StudioViewer({ labels }: Props) {
             onChange={(e) => setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))}
           >
             <option value="auto">{labels.lodAuto}</option>
-            {[0, 1, 2].map((n) => (
+            {([0, 1, 2] as const).map((n) => (
               <option key={n} value={n}>
-                LOD {n}
+                {[labels.qHigh, labels.qMedium, labels.qLow][n]}
               </option>
             ))}
           </select>
@@ -605,12 +651,13 @@ export default function StudioViewer({ labels }: Props) {
           style={{ border: '1px solid #94a3b8', borderRadius: 8, padding: 12, marginTop: 12 }}
         >
           <h2 style={{ marginTop: 0 }}>{labels.measureTitle}</h2>
-          {!measure || measure.seconds < 20 ? (
-            <p>{labels.measuring}</p>
-          ) : null}
+          {!measure || measure.seconds < 20 ? <p>{labels.measuring}</p> : null}
           {measure && (
             <>
-              <pre dir="ltr" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontSize: 12 }}>
+              <pre
+                dir="ltr"
+                style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontSize: 12 }}
+              >
                 {JSON.stringify(measure, null, 2)}
               </pre>
               <button style={sel} onClick={() => copy(JSON.stringify(measure))}>

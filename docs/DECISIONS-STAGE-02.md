@@ -28,5 +28,5 @@ Status: NOT APPROVED. The owner approves or changes each of these. IDs are stabl
 - `GET /users/me` is an extra endpoint, added so the auth tests have a protected route.
 - Media for a vehicle is filtered by licence. An unlicensed image is omitted (empty list), never a 403.
 - Arabic is the default locale.
-- Fonts (Barlow Condensed, Inter, Cairo) are named in CSS but not bundled, so a licence record is still needed before shipping them.
+- Fonts: RESOLVED in the Stage 02.1 fix round. Cairo 3.130 (AR), Inter 4.001 (EN UI) and Space Grotesk 2.000 (EN display) are self-hosted WOFF2 with OFL-1.1 licence records in `docs/licenses/3d-models.json`, loaded with font-display: swap. Barlow Condensed was dropped (looked dated next to Space Grotesk in the render test; evidence `docs/evidence/fonts/`).
 - Branch work goes through pull requests; nothing is merged to `main` after the first push, because acceptance is the owner's.

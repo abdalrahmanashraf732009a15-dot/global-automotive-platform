@@ -1,14 +1,20 @@
 import type { Meta } from '@storybook/react';
+import { useState } from 'react';
 import {
   Alert,
   Badge,
   Button,
   Card,
+  Footer,
   LevelBadge,
+  Modal,
+  Navbar,
+  Skeleton,
   SourceLink,
   SpecList,
   Tabs,
   TextField,
+  Toast,
 } from './index';
 
 const meta: Meta = { title: 'Components' };
@@ -62,4 +68,40 @@ export const Sources = () => (
     url="https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf"
     retrieved="2026-12-03"
   />
+);
+
+export const ModalStory = () => {
+  const [open, setOpen] = useState(true);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open modal</Button>
+      <Modal open={open} title="مثال / Example" onClose={() => setOpen(false)}>
+        <p>Modal body. محتوى النافذة.</p>
+      </Modal>
+    </>
+  );
+};
+export const NavbarStory = () => (
+  <Navbar
+    brand="المنصة"
+    links={[
+      { href: '#', label: 'الرئيسية' },
+      { href: '#', label: 'Home' },
+    ]}
+  />
+);
+export const FooterStory = () => <Footer note="بيانات أولية من وثائق الشركات. Seed data only." />;
+export const ToastStory = () => (
+  <>
+    <Toast>Saved. تم الحفظ.</Toast>
+    <Toast tone="warning">Check the number. راجع الرقم.</Toast>
+  </>
+);
+export const SkeletonStory = () => (
+  <>
+    <Skeleton lines={3} label="Loading car" />
+    <div dir="rtl">
+      <Skeleton lines={2} label="جارٍ التحميل" />
+    </div>
+  </>
 );

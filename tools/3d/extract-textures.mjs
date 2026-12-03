@@ -11,8 +11,8 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 });
 
 for (const [tag, path] of [
-  ['coupe-lod0', 'apps/web/public/models/coupe.lod0.glb'],
-  ['suv-lod0', 'apps/web/public/models/suv.lod0.glb'],
+  ['coupe-high', 'apps/web/public/models/coupe.high.glb'],
+  ['suv-high', 'apps/web/public/models/suv.high.glb'],
 ]) {
   const doc = await io.read(path);
   const root = doc.getRoot();

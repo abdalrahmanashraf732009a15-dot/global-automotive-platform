@@ -331,7 +331,8 @@ export default function StudioViewer({ labels }: Props) {
       }
       setBusy(true);
       const t0 = performance.now();
-      const url = `/models/${model}.lod${effLod}.glb`;
+      const LOD_NAMES = ['high', 'medium', 'low'] as const;
+      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
       const buf = await fetch(url).then((r) => r.arrayBuffer());
       const loader = new GLTFLoader();
       loader.setMeshoptDecoder(MeshoptDecoder);
@@ -615,9 +616,9 @@ export default function StudioViewer({ labels }: Props) {
             onChange={(e) => setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))}
           >
             <option value="auto">{labels.lodAuto}</option>
-            {[0, 1, 2].map((n) => (
+            {([0, 1, 2] as const).map((n) => (
               <option key={n} value={n}>
-                LOD {n}
+                {[labels.qHigh, labels.qMedium, labels.qLow][n]}
               </option>
             ))}
           </select>

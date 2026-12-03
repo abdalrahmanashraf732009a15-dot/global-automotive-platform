@@ -14,13 +14,13 @@
       "attributionText": "This work is based on \"Generic Coupe \"Azura\"\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
       "retrievedAt": "2026-12-03",
       "changes": "Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2; textures resized and converted to WebP; meshopt compression. Done with gltf-transform (tools/3d/build-lods.mjs).",
-      "logoCheck": "VERIFIED 2026-12-03: every texture of the highest-resolution LOD (6 textures, 2048px) was exported (tools/3d/extract-textures.mjs) and inspected visually; lower LODs are downscales of the same sheets built by tools/3d/build-lods.mjs. Mesh, material and node names inspected: all generic (Azura_*). No manufacturer logo, badge or trademark shape found. Note: a generic Japanese-style license-plate graphic exists in the texture atlas; it is decorative and not a manufacturer mark. Inspection images: docs/evidence/licenses/coupe-lod0-tex*.png.",
+      "logoCheck": "VERIFIED 2026-12-03: every texture of the highest-resolution LOD (6 textures, 2048px) was exported (tools/3d/extract-textures.mjs) and inspected visually; lower LODs are downscales of the same sheets built by tools/3d/build-lods.mjs. Mesh, material and node names inspected: all generic (Azura_*). No manufacturer logo, badge or trademark shape found. Note: a generic Japanese-style license-plate graphic exists in the texture atlas; it is decorative and not a manufacturer mark. Inspection images: docs/evidence/licenses/coupe-lod0-tex*.png. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "spike only, NOT approved for production use",
       "type": "3d-model",
       "files": [
-        "apps/web/public/models/coupe.lod0.glb",
-        "apps/web/public/models/coupe.lod1.glb",
-        "apps/web/public/models/coupe.lod2.glb"
+        "apps/web/public/models/coupe.high.glb",
+        "apps/web/public/models/coupe.medium.glb",
+        "apps/web/public/models/coupe.low.glb"
       ]
     },
     {
@@ -36,13 +36,13 @@
       "attributionText": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
       "retrievedAt": "2026-12-03",
       "changes": "Kept only the SUV body and its 4 wheels from the pack (tools/3d/extract-suv.mjs); then the same pipeline as the coupe.",
-      "logoCheck": "VERIFIED 2026-12-03: all 5 textures of the highest-resolution LOD exported and inspected visually (same method as coupe). Names generic (Body_7, Glass_7, Optics_7, Wheel_6). No manufacturer logo, badge or trademark found. Inspection images: docs/evidence/licenses/suv-lod0-tex*.png.",
+      "logoCheck": "VERIFIED 2026-12-03: all 5 textures of the highest-resolution LOD exported and inspected visually (same method as coupe). Names generic (Body_7, Glass_7, Optics_7, Wheel_6). No manufacturer logo, badge or trademark found. Inspection images: docs/evidence/licenses/suv-lod0-tex*.png. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "spike only, NOT approved for production use",
       "type": "3d-model",
       "files": [
-        "apps/web/public/models/suv.lod0.glb",
-        "apps/web/public/models/suv.lod1.glb",
-        "apps/web/public/models/suv.lod2.glb"
+        "apps/web/public/models/suv.high.glb",
+        "apps/web/public/models/suv.medium.glb",
+        "apps/web/public/models/suv.low.glb"
       ]
     },
     {
@@ -58,10 +58,12 @@
       "attributionText": "Aero disc wheel, generated procedurally by tools/3d/build-wheels.mjs (self-made, no external assets).",
       "retrievedAt": "2026-12-03",
       "changes": "Generated from scratch by script; no source asset.",
-      "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction.",
+      "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": ["apps/web/public/models/wheel-aero.glb"]
+      "files": [
+        "apps/web/public/models/wheel-aero.glb"
+      ]
     },
     {
       "id": "wheel-spoke",
@@ -76,10 +78,12 @@
       "attributionText": "Five spoke wheel, generated procedurally by tools/3d/build-wheels.mjs (self-made, no external assets).",
       "retrievedAt": "2026-12-03",
       "changes": "Generated from scratch by script; no source asset.",
-      "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction.",
+      "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": ["apps/web/public/models/wheel-spoke.glb"]
+      "files": [
+        "apps/web/public/models/wheel-spoke.glb"
+      ]
     },
     {
       "id": "hdri-studio",
@@ -94,7 +98,7 @@
       "attributionText": "Photo Studio 01 HDRI by Poly Haven (https://polyhaven.com/a/photo_studio_01), CC0 (https://polyhaven.com/license). 1k and 2k .hdr files downloaded 2026-12-03.",
       "retrievedAt": "2026-12-03",
       "changes": "None; used as downloaded (1k mobile, 2k desktop).",
-      "logoCheck": "Environment map, no vehicle branding.",
+      "logoCheck": "Environment map, no vehicle branding. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "CC0, cleared",
       "type": "hdri",
       "files": [
@@ -115,7 +119,7 @@
       "attributionText": "Kloofendal 48d Partly Cloudy PureSky HDRI by Poly Haven (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), CC0 (https://polyhaven.com/license). 1k and 2k .hdr files downloaded 2026-12-03.",
       "retrievedAt": "2026-12-03",
       "changes": "None; used as downloaded (1k mobile, 2k desktop).",
-      "logoCheck": "Environment map, no vehicle branding.",
+      "logoCheck": "Environment map, no vehicle branding. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "CC0, cleared",
       "type": "hdri",
       "files": [
@@ -133,7 +137,10 @@
       "version": "3.130",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
-      "files": ["apps/web/public/fonts/Cairo.woff2", "apps/web/public/fonts/Cairo.OFL.txt"],
+      "files": [
+        "apps/web/public/fonts/Cairo.woff2",
+        "apps/web/public/fonts/Cairo.OFL.txt"
+      ],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
       "attributionText": "Cairo font by Mohamed Gaber (Kief Type Foundry), SIL Open Font License 1.1.",
@@ -150,7 +157,10 @@
       "version": "4.001",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
-      "files": ["apps/web/public/fonts/Inter.woff2", "apps/web/public/fonts/Inter.OFL.txt"],
+      "files": [
+        "apps/web/public/fonts/Inter.woff2",
+        "apps/web/public/fonts/Inter.OFL.txt"
+      ],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
       "attributionText": "Inter font by Rasmus Andersson, SIL Open Font License 1.1.",

@@ -3,8 +3,9 @@
  *
  * Steps: create a throwaway database on the server DATABASE_URL points at
  * (default: the docker-compose local Postgres), run every migration into it,
- * run kysely-codegen, print the live table/view count vs the generated type
- * count, drop the throwaway database. Deterministic: same schema, same file.
+ * run kysely-codegen, format with prettier so a CI regeneration is
+ * byte-identical to the committed file, print the live table/view count,
+ * drop the throwaway database. Deterministic: same schema, same file.
  */
 import { execFileSync } from 'node:child_process';
 import { Client } from 'pg';
@@ -45,6 +46,12 @@ async function main(): Promise<void> {
     { env, stdio: 'inherit' },
   );
   execFileSync('pnpm', ['exec', 'kysely-codegen', '--out-file', 'src/generated/db-types.ts'], {
+    env,
+    stdio: 'inherit',
+  });
+  // Format the generated file so the committed copy and a CI regeneration are
+  // byte-identical (raw generator output uses double quotes; prettier single).
+  execFileSync('pnpm', ['exec', 'prettier', '--write', 'src/generated/db-types.ts'], {
     env,
     stdio: 'inherit',
   });

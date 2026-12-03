@@ -1,0 +1,59 @@
+{
+  "note": "Font licence table for J1. Every file under apps/web/public/fonts must be listed here or in 3d-models.json. OFL texts are kept next to the fonts and in docs/licenses/.",
+  "assets": [
+    {
+      "id": "font-cairo",
+      "name": "Cairo",
+      "version": "google/fonts @ 2026-12-03 (variable, subsetted)",
+      "author": "Mohamed Gaber (Kief Type Foundry)",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "apps/web/public/fonts/Cairo.OFL.txt",
+      "source": "google/fonts GitHub repo (OFL), subsetted with pyftsubset 2026-12-03",
+      "retrieved": "2026-12-03",
+      "files": ["apps/web/public/fonts/Cairo.woff2", "apps/web/public/fonts/Cairo.OFL.txt"]
+    },
+    {
+      "id": "font-inter",
+      "name": "Inter",
+      "version": "google/fonts @ 2026-12-03 (variable, subsetted)",
+      "author": "Rasmus Andersson",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "apps/web/public/fonts/Inter.OFL.txt",
+      "source": "google/fonts GitHub repo (OFL), subsetted with pyftsubset 2026-12-03",
+      "retrieved": "2026-12-03",
+      "files": ["apps/web/public/fonts/Inter.woff2", "apps/web/public/fonts/Inter.OFL.txt"]
+    },
+    {
+      "id": "font-space-grotesk",
+      "name": "Space Grotesk",
+      "version": "google/fonts @ 2026-12-03 (variable, subsetted)",
+      "author": "Florian Karsten",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "apps/web/public/fonts/SpaceGrotesk.OFL.txt",
+      "source": "google/fonts GitHub repo (OFL), subsetted with pyftsubset 2026-12-03",
+      "retrieved": "2026-12-03",
+      "files": [
+        "apps/web/public/fonts/SpaceGrotesk.woff2",
+        "apps/web/public/fonts/SpaceGrotesk.OFL.txt"
+      ]
+    },
+    {
+      "id": "font-barlow-condensed",
+      "name": "Barlow Condensed",
+      "version": "@fontsource/barlow-condensed 5.3.0",
+      "author": "The Barlow Project Authors (https://github.com/jpt/barlow)",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "docs/licenses/BarlowCondensed-OFL.txt",
+      "source": "npm package @fontsource/barlow-condensed (latin subset woff2, weights 600+700, the only weights the UI tokens use)",
+      "retrieved": "2026-12-03",
+      "files": [
+        "apps/web/public/fonts/BarlowCondensed-600.woff2",
+        "apps/web/public/fonts/BarlowCondensed-700.woff2"
+      ]
+    }
+  ]
+}

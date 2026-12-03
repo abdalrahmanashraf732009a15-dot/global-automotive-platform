@@ -56,7 +56,6 @@ export default async function LocaleLayout({
             <strong>{m.brand}</strong>
             <nav aria-label="Main">
               <Link href={`/${locale}`}>{m.nav.home}</Link>
-              <Link href={`/${locale}/cars`}>{m.nav.cars}</Link>
               <Link href={`/${locale}/studio`}>{m.nav.studio}</Link>
               <Link href={`/${other}`} lang={other}>
                 {m.nav.language}

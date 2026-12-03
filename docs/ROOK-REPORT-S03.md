@@ -278,8 +278,11 @@ No paid service, no account, no card and no key was added anywhere in Stage 03.
 ## OWNER-ONLY
 
 - Approve or reject Stage 03.
-- The four owner questions in `docs/OWNER-QUESTIONS-S03.md` (none blocks the build;
-  each names options and a recommendation).
+- The one open owner question in `docs/OWNER-QUESTIONS-S03.md`: users cannot report
+  content, because schema v1.3.1 has no reports/flags table. Options: add that table in
+  a later stage, or keep moderator-driven review of all content only. Recommendation in
+  the file. Nothing about it blocks the build. The six decisions listed under "Decisions
+  taken without the owner" above are also his to reverse.
 - Any decision that costs money, creates an account, or changes a public claim.
 - Real-device measurement and the final visual sign-off on the 3D scene.
 

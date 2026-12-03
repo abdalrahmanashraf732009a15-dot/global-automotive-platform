@@ -85,6 +85,15 @@ try {
           .join(', ')}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
       );
     }
+    const bad = new Map();
+    for (const r of runs) {
+      for (const a of Object.values(r.audits)) {
+        if (a.score !== null && a.score < 1 && a.scoreDisplayMode !== 'informative') {
+          bad.set(a.id, `${a.id} (${a.score}) ${a.displayValue ?? ''}`);
+        }
+      }
+    }
+    if (bad.size) console.log(`${path} audits below 1: ${[...bad.values()].join(' | ')}`);
     summary.push(row);
   }
   console.table(summary);

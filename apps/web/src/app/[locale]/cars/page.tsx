@@ -11,8 +11,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'cars' });
+  const home = (await import(`../../../../messages/${locale}.json`)).default as {
+    home: { lead: string };
+  };
   return {
     title: t('title'),
+    // explicit, not inherited from the layout: CI Lighthouse (streaming
+    // metadata) must see a meta description on this route.
+    description: home.home.lead,
     alternates: { canonical: `/${locale}/cars`, languages: { ar: '/ar/cars', en: '/en/cars' } },
   };
 }

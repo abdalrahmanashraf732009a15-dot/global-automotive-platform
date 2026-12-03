@@ -68,7 +68,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @gap/api test
       - uses: actions/upload-artifact@v4
-        with: { name: api-coverage, path: apps/api/coverage/lcov-report }
+        if: always()
+        with: { name: lighthouse-reports, path: apps/web/docs/evidence/lighthouse, retention-days: 30 }
 
   web-build:
     name: Web build + Storybook build (against the real API)

@@ -24,7 +24,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     throw new Error('JWT_ACCESS_SECRET must be set to a random value of at least 32 characters');
   }
   return {
-    port: Number(env.API_PORT ?? 4000),
+    port: Number(env.API_PORT ?? env.PORT ?? 4000),
     databaseUrl: env.DATABASE_URL ?? 'postgresql://gap:gap_local_only@localhost:5432/gap_dev',
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')

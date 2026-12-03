@@ -1,0 +1,27 @@
+# Render Blueprint for a free preview. UNTESTED on Render: it has never been deployed.
+# Both services use the free plan. DATABASE_URL comes from a free Neon database and is entered by the owner in the Render dashboard.
+services:
+  - type: web
+    name: gap-api
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @gap/api build
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DATABASE_URL, sync: false }
+      - { key: JWT_ACCESS_SECRET, generateValue: true }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: TRUST_PROXY_HOPS, value: "1" }
+      - { key: WEB_ORIGIN, sync: false }
+  - type: web
+    name: gap-web
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @gap/web build
+    startCommand: pnpm --filter @gap/web start
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: API_URL, sync: false }
+      - { key: SITE_URL, sync: false }

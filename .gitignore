@@ -10,3 +10,4 @@ storybook-static
 *.log
 /source-models
 /measurements/raw
+.media/

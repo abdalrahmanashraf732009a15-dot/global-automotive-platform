@@ -57,6 +57,7 @@ if (storybook) {
     '/ar/cars',
     '/en/cars',
     '/ar/studio',
+    '/en/studio',
     ...(ids ? [`/ar/cars/${ids}`, `/en/cars/${ids}`] : []),
   ];
   for (const p of paths) await check(base + p, p);

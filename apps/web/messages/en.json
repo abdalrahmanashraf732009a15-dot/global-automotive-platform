@@ -81,7 +81,9 @@
       "green": "Racing green",
       "silver": "Silver metallic",
       "matte": "Matte black"
-    }
+    },
+    "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
+    "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically."
   },
   "admin": {
     "login": {
@@ -170,5 +172,25 @@
         "forbidden": "Your account does not have access to moderation."
       }
     }
+  },
+  "studioMeasure": {
+    "title": "Measure performance on this device",
+    "intro": "This page runs a scripted 30 second scene for each detail level and records the numbers locally. Nothing is sent anywhere; copy the result and share it yourself.",
+    "running": "Measuring: {lod}… (30 seconds per level)",
+    "done": "Measurement complete.",
+    "summaryTitle": "Summary",
+    "copyJson": "Copy result as JSON",
+    "copied": "Copied",
+    "line": "{lod}: median {median} fps, p5 low {p5} fps, frame time p95 {p95} ms, load {loadMs} ms, triangles {tris}",
+    "deviceTitle": "Device",
+    "gpu": "GPU",
+    "dpr": "Device pixel ratio",
+    "screen": "Screen",
+    "battery": "Battery",
+    "offlineNote": "After the first load this page works offline (models are cached locally).",
+    "lodHigh": "High",
+    "lodMedium": "Medium",
+    "lodLow": "Low",
+    "webglUnavailable": "The 3D preview is not available on this device or browser."
   }
 }

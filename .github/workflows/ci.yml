@@ -20,6 +20,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+      - name: LOD budgets (tools/3d/verify-lods.mjs, no deps)
+        run: node tools/3d/verify-lods.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm format:check
@@ -245,7 +247,7 @@ jobs:
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
-      - name: Admin console e2e (login, role change, moderation, audit, CSRF, axe AR+EN)
+      - name: e2e (admin console + studio fallback/leak/LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test
       - uses: actions/upload-artifact@v4
         if: always()

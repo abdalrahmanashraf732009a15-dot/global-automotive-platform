@@ -51,7 +51,8 @@ cfg.urls = cfg.urls.map((u) => u.replace(':first-vehicle', firstId));
 console.log(`Car detail target: vehicle ${firstId}`);
 
 const { proc, port } = await launchChrome();
-mkdirSync(cfg.reportDir, { recursive: true });
+const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
+mkdirSync(reportDir, { recursive: true });
 let failed = false;
 const summary = [];
 try {
@@ -71,7 +72,7 @@ try {
     }
     const last = runs[runs.length - 1];
     const safe = path.replaceAll('/', '_').replace(/^_/, '') || 'root';
-    writeFileSync(join(cfg.reportDir, `lh_${safe}.json`), JSON.stringify(last, null, 2));
+    writeFileSync(join(reportDir, `lh_${safe}.json`), JSON.stringify(last, null, 2));
     const row = { url: path };
     for (const [cat, threshold] of Object.entries(cfg.thresholds)) {
       const scores = runs.map((r) => r.categories[cat].score);

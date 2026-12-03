@@ -26,11 +26,13 @@ const profiles = [
 ];
 const LOD_NAMES = ['high', 'medium', 'low'];
 
-const browser = await puppeteer.launch({
-  executablePath: '/usr/bin/google-chrome',
-  headless: true,
-  args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-});
+const launch = () =>
+  puppeteer.launch({
+    executablePath: '/usr/bin/google-chrome',
+    headless: true,
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'],
+  });
+let browser = await launch();
 
 const runs = [];
 const onlyProfiles = process.env.PROFILE != null ? [profiles[Number(process.env.PROFILE)]] : profiles;
@@ -77,6 +79,8 @@ for (const p of onlyProfiles) {
        } catch (e) {
         runs.push({ profile: p.name, model, version: LOD_NAMES[lod], run, error: String(e?.message ?? e).slice(0, 200) });
         console.log(JSON.stringify(runs.at(-1)));
+        // Chrome died under SwiftShader: relaunch so later runs still measure.
+        try { if (!browser.connected) browser = await launch(); } catch { browser = await launch(); }
        }
       }
     }

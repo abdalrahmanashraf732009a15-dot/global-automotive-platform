@@ -1,0 +1,51 @@
+import { Body, Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
+import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
+import type { CookieOptions, Request, Response } from 'express';
+import { APP_CONFIG, AppConfig } from '../config/env';
+import { AccessTokenResponse, LoginDto } from './auth.dto';
+import { AuthService } from './auth.service';
+
+export const REFRESH_COOKIE = 'gap_rt';
+/** The cookie is only sent to /auth/*, so ordinary API calls never carry the refresh token. */
+export const REFRESH_COOKIE_PATH = '/auth';
+
+@ApiTags('auth')
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly auth: AuthService, @Inject(APP_CONFIG) private readonly cfg: AppConfig) {}
+
+  private cookieOptions(): CookieOptions {
+    return { httpOnly: true, secure: this.cfg.cookieSecure, sameSite: 'lax', path: REFRESH_COOKIE_PATH, maxAge: this.cfg.refreshTtlDays * 864e5 };
+  }
+
+  @Post('login')
+  @HttpCode(200)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @ApiOkResponse({ type: AccessTokenResponse, description: 'Sets the HttpOnly refresh cookie gap_rt' })
+  async login(@Body() dto: LoginDto, @Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<AccessTokenResponse> {
+    const t = await this.auth.login(dto.email, dto.password, req.headers['user-agent']);
+    res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
+    return { access: t.access, expiresIn: t.expiresIn };
+  }
+
+  @Post('refresh')
+  @HttpCode(200)
+  @ApiCookieAuth('gap_rt')
+  @ApiOkResponse({ type: AccessTokenResponse, description: 'Rotates the refresh token and revokes the old one' })
+  async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<AccessTokenResponse> {
+    const t = await this.auth.refresh(req.cookies?.[REFRESH_COOKIE], req.headers['user-agent']);
+    res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
+    return { access: t.access, expiresIn: t.expiresIn };
+  }
+
+  @Post('logout')
+  @HttpCode(204)
+  @ApiCookieAuth('gap_rt')
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
+    await this.auth.logout(req.cookies?.[REFRESH_COOKIE]);
+    const { maxAge: _maxAge, ...clear } = this.cookieOptions();
+    void _maxAge;
+    res.clearCookie(REFRESH_COOKIE, clear);
+  }
+}

@@ -171,3 +171,26 @@ jobs:
         with:
           name: lighthouse-reports
           path: docs/evidence/lighthouse
+
+  compose:
+    name: docker compose (postgres 16 + redis healthy, connection test, migrations)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: docker compose up -d --wait
+      - run: docker compose ps
+      - name: Connection test against compose PostgreSQL
+        run: docker compose exec -T postgres psql -U gap -d gap_dev -c 'select version();'
+      - run: pnpm install --frozen-lockfile
+      - name: Run migrations against the compose database
+        env:
+          DATABASE_URL: postgresql://gap:gap_local_only@localhost:5432/gap_dev
+        run: pnpm db:migrate:deploy
+      - name: Seed against the compose database
+        env:
+          DATABASE_URL: postgresql://gap:gap_local_only@localhost:5432/gap_dev
+        run: pnpm db:seed
+      - run: docker compose down -v

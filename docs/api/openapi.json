@@ -590,7 +590,7 @@
             "type": "string"
           },
           "bodyStyle": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "storedContentLevel": {
@@ -652,11 +652,11 @@
             "type": "string"
           },
           "url": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "retrievedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -690,7 +690,7 @@
             "type": "string"
           },
           "bodyStyle": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "storedContentLevel": {

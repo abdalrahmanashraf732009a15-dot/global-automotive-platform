@@ -8,7 +8,7 @@ export class VehicleSummary {
   @ApiProperty() modelSlug!: string;
   @ApiProperty() year!: number;
   @ApiProperty() trim!: string;
-  @ApiPropertyOptional({ nullable: true }) bodyStyle!: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({
@@ -22,8 +22,8 @@ export class VehicleSummary {
 export class VehicleSource {
   @ApiProperty() name!: string;
   /** Schema-nullable: a source without a printed URL renders as plain text. */
-  @ApiProperty({ nullable: true }) url!: string | null;
-  @ApiPropertyOptional({ nullable: true }) retrievedAt!: string | null;
+  @ApiProperty({ type: String, nullable: true }) url!: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) retrievedAt!: string | null;
 }
 
 export class VehicleDetail extends VehicleSummary {

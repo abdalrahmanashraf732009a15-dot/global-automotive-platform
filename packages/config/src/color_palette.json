@@ -1,0 +1,18 @@
+{
+  "asphalt": "#0A0C10",
+  "graphite": "#1A1D24",
+  "steel": "#2B303A",
+  "white": "#FFFFFF",
+  "mist": "#F2F4F7",
+  "slate": "#9AA3B2",
+  "ash": "#5B6472",
+  "fog": "#D5DAE2",
+  "blue-900": "#0F2A6B",
+  "blue-100": "#E6EDFF",
+  "electric-blue": "#2F6BFF",
+  "blue-hover": "#1F57E0",
+  "signal-yellow": "#FFC400",
+  "yellow-deep": "#E0A800",
+  "verified-green": "#22C55E",
+  "error": "#EF4444"
+}

@@ -1,0 +1,408 @@
+{
+  "retrievedAt": "2026-12-03",
+  "note": "Only numbers printed in the cited manufacturer documents are stored. Unit conversions are computed in src/seed.ts and flagged in each row's notes. A value that no cited source prints is left out (NULL), never estimated.",
+  "sources": {
+    "toyota-gr86-brochure": {
+      "name": "Toyota USA 2022 GR86 eBrochure",
+      "url": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf"
+    },
+    "honda-civic-type-r-us-specs": {
+      "name": "American Honda 2023 Civic Type R Specifications & Features (press release, 2022-10-28)",
+      "url": "https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features"
+    },
+    "honda-civic-type-r-eu-presskit": {
+      "name": "Honda Europe 2023 Civic Type R press release",
+      "url": "https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r"
+    },
+    "mazda-mx5-spec-deck": {
+      "name": "Mazda USA 2024 MX-5 Miata Specification Deck (2024-01-25)",
+      "url": "https://filecache.mediaroom.com/mr5mr_mazdausa2/223524/download/2024%20MX-5%20Spec%20Deck.pdf"
+    },
+    "mazda-mx5-press": {
+      "name": "Mazda USA 2024 Mazda MX-5 Miata: Pricing and Packaging (2024-01-25)",
+      "url": "https://news.mazdausa.com/2024-01-25-24MY-2024-Mazda-MX-5-Miata-Pricing-and-Packaging"
+    },
+    "ford-mustang-eu-spec": {
+      "name": "Ford Europe 2024 Mustang technical specifications (EU)",
+      "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2024/tech-specs/2024_Ford_Mustang_tech_spec_EU.pdf"
+    },
+    "honda-crv-us-specs": {
+      "name": "American Honda 2024 CR-V Specifications and Features (press release, 2023-06-12)",
+      "url": "https://hondanews.com/en-US/releases/release-13f25e90cfe47cd58453f1f710054868-2024-honda-cr-v-specifications-features"
+    }
+  },
+  "vehicles": [
+    {
+      "key": "gr86",
+      "manufacturer": {
+        "name": "Toyota Motor Corporation",
+        "slug": "toyota",
+        "country": "JP"
+      },
+      "brand": {
+        "name": "Toyota",
+        "slug": "toyota"
+      },
+      "model": {
+        "name": "GR86",
+        "slug": "toyota-gr86",
+        "bodyStyle": "coupe"
+      },
+      "generation": {
+        "code": "ZN8",
+        "name": "GR86 (first generation)",
+        "startYear": 2021,
+        "codeNote": "ZN8 is the generation code used publicly for this car; the cited brochure does not print it."
+      },
+      "market": {
+        "code": "US",
+        "name": "United States"
+      },
+      "modelYear": 2022,
+      "trim": {
+        "name": "GR86",
+        "code": null
+      },
+      "engine": {
+        "code": "FA24",
+        "name": "FA24 2.4L naturally aspirated boxer-four",
+        "layout": "flat",
+        "cylinders": 4,
+        "displacementCc": 2387,
+        "aspiration": "naturally_aspirated",
+        "fuel": "petrol"
+      },
+      "engineConfig": {
+        "powerHp": 228,
+        "torqueLbFt": 184,
+        "maxRpm": null,
+        "electrification": "none"
+      },
+      "transmission": {
+        "code": "TL70",
+        "type": "manual",
+        "gears": 6,
+        "name": "6-speed manual (TL70)"
+      },
+      "drivetrain": {
+        "code": "RWD",
+        "name": "Rear-wheel drive"
+      },
+      "specs": [
+        {
+          "code": "compression_ratio",
+          "number": 12.5
+        }
+      ],
+      "dimensions": null,
+      "sourceKeys": [
+        "toyota-gr86-brochure"
+      ],
+      "sourcedFields": "Engine, power, torque, displacement, transmission, drivetrain, compression ratio: Toyota brochure 'Mechanical/Performance' table. Dimensions and weight are not in the brochure, so none are stored."
+    },
+    {
+      "key": "civic-type-r",
+      "manufacturer": {
+        "name": "Honda Motor Co., Ltd.",
+        "slug": "honda",
+        "country": "JP"
+      },
+      "brand": {
+        "name": "Honda",
+        "slug": "honda"
+      },
+      "model": {
+        "name": "Civic Type R",
+        "slug": "honda-civic-type-r",
+        "bodyStyle": "hatchback"
+      },
+      "generation": {
+        "code": "FL5",
+        "name": "Civic Type R (eleventh-generation Civic)",
+        "startYear": 2022,
+        "codeNote": "FL5 is the public chassis code; the cited documents do not print it."
+      },
+      "market": {
+        "code": "US",
+        "name": "United States"
+      },
+      "modelYear": 2023,
+      "trim": {
+        "name": "Touring",
+        "code": null
+      },
+      "engine": {
+        "code": "CIVIC-TYPE-R-2.0T",
+        "name": "2.0L in-line 4-cylinder, turbocharged",
+        "layout": "inline",
+        "cylinders": 4,
+        "displacementCc": 1996,
+        "aspiration": "turbocharged",
+        "fuel": "petrol"
+      },
+      "engineConfig": {
+        "powerHp": 315,
+        "torqueLbFt": 310,
+        "maxRpm": 7000,
+        "electrification": "none",
+        "emissions": "LEV3-ULEV50"
+      },
+      "transmission": {
+        "code": "6MT",
+        "type": "manual",
+        "gears": 6,
+        "name": "6-speed manual with rev-match control"
+      },
+      "drivetrain": {
+        "code": "FWD",
+        "name": "Front-wheel drive"
+      },
+      "specs": [
+        {
+          "code": "redline_rpm",
+          "number": 7000
+        }
+      ],
+      "dimensions": {
+        "wheelbaseIn": 107.7,
+        "lengthIn": 180.9,
+        "widthIn": 74.4,
+        "heightIn": 55.4,
+        "curbLb": 3188,
+        "fuelTankGal": 12.4,
+        "cargoCuFt": 24.5
+      },
+      "sourceKeys": [
+        "honda-civic-type-r-us-specs",
+        "honda-civic-type-r-eu-presskit"
+      ],
+      "sourcedFields": "All numbers: Honda US specifications table. Front-wheel drive: Honda Europe press release ('front-wheel-drive sports car performance'); the US table does not name the drive layout. Note: the same Honda page prints torque rpm as 2,600-4,000 in the table and 2,500-4,500 in a footnote, so no torque rpm is stored."
+    },
+    {
+      "key": "mx5",
+      "manufacturer": {
+        "name": "Mazda Motor Corporation",
+        "slug": "mazda",
+        "country": "JP"
+      },
+      "brand": {
+        "name": "Mazda",
+        "slug": "mazda"
+      },
+      "model": {
+        "name": "MX-5 Miata",
+        "slug": "mazda-mx-5-miata",
+        "bodyStyle": "roadster"
+      },
+      "generation": {
+        "code": "ND",
+        "name": "MX-5 (fourth generation)",
+        "startYear": 2015,
+        "codeNote": "ND is the public generation code; the cited documents do not print it."
+      },
+      "market": {
+        "code": "US",
+        "name": "United States"
+      },
+      "modelYear": 2024,
+      "trim": {
+        "name": "Soft top, 6-speed manual",
+        "code": null
+      },
+      "engine": {
+        "code": "SKYACTIV-G-2.0",
+        "name": "SKYACTIV-G 2.0L DOHC 16-valve 4-cylinder",
+        "layout": "inline",
+        "cylinders": 4,
+        "displacementCc": 1998,
+        "aspiration": "naturally_aspirated",
+        "fuel": "petrol"
+      },
+      "engineConfig": {
+        "powerHp": 181,
+        "torqueLbFt": 151,
+        "maxRpm": 7500,
+        "electrification": "none",
+        "emissions": "ULEV125"
+      },
+      "transmission": {
+        "code": "6MT",
+        "type": "manual",
+        "gears": 6,
+        "name": "SKYACTIV-MT 6-speed manual"
+      },
+      "drivetrain": {
+        "code": "RWD",
+        "name": "Rear-wheel drive"
+      },
+      "specs": [
+        {
+          "code": "redline_rpm",
+          "number": 7500
+        }
+      ],
+      "dimensions": {
+        "wheelbaseIn": 90.9,
+        "lengthIn": null,
+        "widthIn": 68.3,
+        "heightIn": 48.6,
+        "curbLb": 2368,
+        "fuelTankGal": null,
+        "cargoCuFt": 4.59
+      },
+      "sourceKeys": [
+        "mazda-mx5-spec-deck",
+        "mazda-mx5-press"
+      ],
+      "sourcedFields": "Power 181 hp at 7,000 rpm and torque 151 lb-ft: Mazda press release. Displacement, redline, wheelbase, width, height, curb weight (Federal spec, manual, soft top) and cargo: Mazda spec deck (text extracted from a scanned PDF, so overall length was unreadable and is not stored)."
+    },
+    {
+      "key": "mustang-gt",
+      "manufacturer": {
+        "name": "Ford Motor Company",
+        "slug": "ford",
+        "country": "US"
+      },
+      "brand": {
+        "name": "Ford",
+        "slug": "ford"
+      },
+      "model": {
+        "name": "Mustang",
+        "slug": "ford-mustang",
+        "bodyStyle": "coupe"
+      },
+      "generation": {
+        "code": "S650",
+        "name": "Mustang (seventh generation)",
+        "startYear": 2024,
+        "codeNote": "S650 is the public generation code; the cited document does not print it."
+      },
+      "market": {
+        "code": "EU",
+        "name": "Europe"
+      },
+      "modelYear": 2024,
+      "trim": {
+        "name": "GT",
+        "code": "GT"
+      },
+      "engine": {
+        "code": "COYOTE-5.0",
+        "name": "5.0-litre V8, dual port and direct injection, DOHC Ti-VCT",
+        "layout": "v",
+        "cylinders": 8,
+        "displacementCc": 5038,
+        "aspiration": "naturally_aspirated",
+        "fuel": "petrol"
+      },
+      "engineConfig": {
+        "powerPs": 446,
+        "torqueNm": 540,
+        "maxRpm": null,
+        "electrification": "none"
+      },
+      "transmission": {
+        "code": "MT-82",
+        "type": "manual",
+        "gears": 6,
+        "name": "6-speed manual with rev-matching (Getrag MT-82)"
+      },
+      "drivetrain": {
+        "code": "RWD",
+        "name": "Rear-wheel drive"
+      },
+      "specs": [
+        {
+          "code": "compression_ratio",
+          "number": 12
+        }
+      ],
+      "dimensions": {
+        "wheelbaseMm": 2719,
+        "lengthMm": 4810,
+        "widthMm": 1916,
+        "heightMm": null,
+        "curbKg": null,
+        "fuelTankGal": null,
+        "cargoCuFt": null
+      },
+      "sourceKeys": [
+        "ford-mustang-eu-spec"
+      ],
+      "sourcedFields": "European specification (EU market): 446 PS and 540 Nm. US ratings differ and are not stored. Width is the printed 'without mirrors' value. Height is printed as a range (1,394-1,414 mm) and kerb weight is an estimate that includes a 75 kg driver, so neither is stored."
+    },
+    {
+      "key": "crv",
+      "manufacturer": {
+        "name": "Honda Motor Co., Ltd.",
+        "slug": "honda",
+        "country": "JP"
+      },
+      "brand": {
+        "name": "Honda",
+        "slug": "honda"
+      },
+      "model": {
+        "name": "CR-V",
+        "slug": "honda-cr-v",
+        "bodyStyle": "suv"
+      },
+      "generation": {
+        "code": "RS",
+        "name": "CR-V (sixth generation)",
+        "startYear": 2023,
+        "codeNote": "RS is the public generation code; the cited document does not print it."
+      },
+      "market": {
+        "code": "US",
+        "name": "United States"
+      },
+      "modelYear": 2024,
+      "trim": {
+        "name": "LX AWD (1.5L turbo petrol)",
+        "code": "LX"
+      },
+      "engine": {
+        "code": "CRV-1.5T",
+        "name": "1.5L DI VTEC Turbo",
+        "layout": "inline",
+        "cylinders": 4,
+        "displacementCc": 1498,
+        "aspiration": "turbocharged",
+        "fuel": "petrol"
+      },
+      "engineConfig": {
+        "powerHp": 190,
+        "torqueLbFt": 179,
+        "maxRpm": null,
+        "electrification": "none",
+        "emissions": "LEV3-ULEV50 (AWD)"
+      },
+      "transmission": {
+        "code": "M-CVT",
+        "type": "cvt",
+        "gears": null,
+        "name": "Continuously Variable Transmission (M-CVT)"
+      },
+      "drivetrain": {
+        "code": "AWD",
+        "name": "All-wheel drive"
+      },
+      "specs": [],
+      "dimensions": {
+        "wheelbaseIn": 106.3,
+        "lengthIn": 184.8,
+        "widthIn": 73.5,
+        "heightIn": 66.5,
+        "curbLb": 3591,
+        "fuelTankGal": 14,
+        "cargoCuFt": 39.3
+      },
+      "sourceKeys": [
+        "honda-crv-us-specs"
+      ],
+      "sourcedFields": "All numbers: Honda US specifications table, LX column, AWD rows. The 6,000 rpm printed next to 190 hp is the rpm of peak power, not a redline, so max_rpm is not stored."
+    }
+  ]
+}

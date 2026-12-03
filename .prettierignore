@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+packages/db/migrations/*.sql
+packages/db/tests/*.sql
+**/dist
+**/.next
+**/coverage
+public/models
+public/hdri

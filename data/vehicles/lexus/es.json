@@ -424,25 +424,5 @@
       },
       "notes": []
     }
-  ],
-  "needs_second_source": [
-    {
-      "variant": "ES 350 Premium",
-      "field": "displacement_l",
-      "value": 2.5,
-      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
-    },
-    {
-      "variant": "ES 350 Luxury",
-      "field": "displacement_l",
-      "value": 2.5,
-      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
-    },
-    {
-      "variant": "ES 350 Luxury AWD",
-      "field": "displacement_l",
-      "value": 2.5,
-      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
-    }
   ]
 }

@@ -528,19 +528,5 @@
       "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 8
-  },
-  "needs_second_source": [
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "cylinders",
-      "value": 6.0,
-      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "cylinders",
-      "value": 6.0,
-      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    }
-  ]
+  }
 }

@@ -68,12 +68,27 @@ def model_spread(model):
     return flags
 
 
+def tank_conflict(model):
+    """One model, two tank figures: the Land Cruiser 70 pickup publishes 180 L and 130 L."""
+    vals = [(v["name"], float(v["fields"]["fuel_tank_l"]["value"])) for v in model["variants"] if "fuel_tank_l" in v["fields"]]
+    if len(vals) < 2:
+        return []
+    lo = min(vals, key=lambda x: x[1])
+    hi = max(vals, key=lambda x: x[1])
+    if lo[1] > 0 and hi[1] / lo[1] > 1.25:
+        return [
+            {"variant": lo[0], "field": "fuel_tank_l", "value": lo[1], "reason": f"same model also publishes {hi[1]} L ({hi[0]})"},
+            {"variant": hi[0], "field": "fuel_tank_l", "value": hi[1], "reason": f"same model also publishes {lo[1]} L ({lo[0]})"},
+        ]
+    return []
+
+
 def main():
     total = 0
     report = []
     for f in sorted((ROOT / "data" / "vehicles").glob("*/*.json")):
         model = json.loads(f.read_text(encoding="utf-8"))
-        flags = model_spread(model)
+        flags = model_spread(model) + tank_conflict(model)
         for v in model["variants"]:
             r = trim_engine_conflict(v)
             if r:

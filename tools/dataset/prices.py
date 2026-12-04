@@ -38,7 +38,23 @@ def attach(variants, lines):
                 j -= 1
                 continue
             break
+        grade = None
         if label is None:
+            # some pages print the grade and the figure with no label between them
+            k = i - 1
+            while k >= 0 and i - k <= 3:
+                cand = lines[k].strip()
+                if cand and not cand.startswith(("DOWNLOAD", "GET AN", "BOOK A", "SHOW")):
+                    grade = cand
+                    break
+                k -= 1
+            if grade in by_name:
+                v = by_name[grade]
+                ev = f"{grade} ; {ln}"
+                v.put("price_min", amount, ev, cur, basis="single published price")
+                v.put("price_max", amount, ev, cur, basis="single published price")
+                v.put("price_currency", cur, ev)
+                v.notes.append(f"price as published for this grade: {cur} {amount:,}")
             continue
         grade = None
         k = j

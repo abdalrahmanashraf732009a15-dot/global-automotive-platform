@@ -110,8 +110,7 @@
       "the page does not name this trim; no grade was invented"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "tahoe",
@@ -185,8 +184,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "es",
@@ -613,26 +611,6 @@
       "wheelbase_mm": "wheelbase"
      },
      "notes": []
-    }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "ES 350 Premium",
-     "field": "displacement_l",
-     "value": 2.5,
-     "reason": "trim name implies about 3.5 L, the page says 2.5 L"
-    },
-    {
-     "variant": "ES 350 Luxury",
-     "field": "displacement_l",
-     "value": 2.5,
-     "reason": "trim name implies about 3.5 L, the page says 2.5 L"
-    },
-    {
-     "variant": "ES 350 Luxury AWD",
-     "field": "displacement_l",
-     "value": 2.5,
-     "reason": "trim name implies about 3.5 L, the page says 2.5 L"
     }
    ]
   },
@@ -1325,14 +1303,6 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "LX 600 VP",
-     "field": "seats",
-     "value": 4.0,
-     "reason": "4.0 is more than 40 percent away from the median 7.0 for this model"
-    }
    ]
   },
   {
@@ -1890,14 +1860,6 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "RX 350h BH",
-     "field": "torque_nm",
-     "value": 239.0,
-     "reason": "239.0 is more than 40 percent away from the median 430.0 for this model"
-    }
    ]
   },
   {
@@ -2056,8 +2018,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "mg5",
@@ -2146,8 +2107,7 @@
       "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "zs",
@@ -2307,8 +2267,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "l200",
@@ -2586,8 +2545,7 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 3
-   },
-   "needs_second_source": []
+   }
   },
   {
    "id": "montero-sport",
@@ -3119,21 +3077,7 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 8
-   },
-   "needs_second_source": [
-    {
-     "variant": "MODEL-LEVEL",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    },
-    {
-     "variant": "MODEL-LEVEL",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    }
-   ]
+   }
   },
   {
    "id": "outlander",
@@ -3507,8 +3451,7 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 6
-   },
-   "needs_second_source": []
+   }
   },
   {
    "id": "xpander",
@@ -3637,8 +3580,7 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 1
-   },
-   "needs_second_source": []
+   }
   },
   {
    "id": "kicks",
@@ -4074,8 +4016,7 @@
       "price as published for this grade on starting price: SAR 111,399"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "patrol",
@@ -5461,26 +5402,6 @@
       "price as published for this grade on starting price: SAR 450,999"
      ]
     }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "SE T2",
-     "field": "torque_nm",
-     "value": 386.0,
-     "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
-    },
-    {
-     "variant": "SE TITANIUM | SE TITANIUM +",
-     "field": "torque_nm",
-     "value": 386.0,
-     "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
-    },
-    {
-     "variant": "SE PLATINUM CITY",
-     "field": "torque_nm",
-     "value": 386.0,
-     "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
-    }
    ]
   },
   {
@@ -5661,8 +5582,7 @@
       "price as published for this grade on starting from: EGP 1,050,000"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "sunny",
@@ -6313,8 +6233,7 @@
       "price as published for this grade on starting from: EGP 898,000"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "x-trail",
@@ -6469,8 +6388,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "camry",
@@ -6718,8 +6636,7 @@
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "corolla-cross",
@@ -6819,8 +6736,7 @@
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "corolla",
@@ -7085,8 +7001,7 @@
       "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "fortuner",
@@ -7597,20 +7512,6 @@
       "height_mm": "overall height"
      },
      "notes": []
-    }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "VX1 | VX3-S",
-     "field": "displacement_l",
-     "value": 4.0,
-     "reason": "4.0 is more than 40 percent away from the median 2.75 for this model"
-    },
-    {
-     "variant": "VX1 | VX3-S",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
     }
    ]
   },
@@ -9038,44 +8939,6 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "SC-GL-2.7L-4X4 MT",
-     "field": "torque_nm",
-     "value": 245.0,
-     "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
-    },
-    {
-     "variant": "DC-GL 2.7L- 4X4 MT",
-     "field": "torque_nm",
-     "value": 245.0,
-     "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
-    },
-    {
-     "variant": "DC- SGLX -2.7L- 4X4 AT",
-     "field": "torque_nm",
-     "value": 245.0,
-     "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
-    },
-    {
-     "variant": "DC- Premium - 4.0L - 4X4 AT",
-     "field": "displacement_l",
-     "value": 4.0,
-     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
-    },
-    {
-     "variant": "SC-GL- DSL 2.8L-4X4 AT",
-     "field": "seats",
-     "value": 2.0,
-     "reason": "2.0 is more than 40 percent away from the median 5.0 for this model"
-    },
-    {
-     "variant": "DC- Premium - 4.0L - 4X4 AT",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    }
    ]
   },
   {
@@ -9436,8 +9299,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "land-cruiser-300",
@@ -9833,8 +9695,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "land-cruiser-70-pickup",
@@ -10793,50 +10654,6 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": [
-    {
-     "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
-     "field": "displacement_l",
-     "value": 4.0,
-     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
-    },
-    {
-     "variant": "S-DLX - SC 4x4 AT",
-     "field": "displacement_l",
-     "value": 4.0,
-     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
-    },
-    {
-     "variant": "S-DLX - DC 4x4 AT",
-     "field": "displacement_l",
-     "value": 4.0,
-     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
-    },
-    {
-     "variant": "S-DLX - DC 4x4 AT",
-     "field": "seats",
-     "value": 5.0,
-     "reason": "5.0 is more than 40 percent away from the median 2.0 for this model"
-    },
-    {
-     "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    },
-    {
-     "variant": "S-DLX - SC 4x4 AT",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    },
-    {
-     "variant": "S-DLX - DC 4x4 AT",
-     "field": "cylinders",
-     "value": 6.0,
-     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    }
    ]
   },
   {
@@ -11639,8 +11456,7 @@
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "raize",
@@ -11844,8 +11660,7 @@
      },
      "notes": []
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "rav4",
@@ -12230,8 +12045,7 @@
       "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   },
   {
    "id": "yaris",
@@ -12363,8 +12177,7 @@
       "the page does not name this trim; no grade was invented"
      ]
     }
-   ],
-   "needs_second_source": []
+   ]
   }
  ]
 }

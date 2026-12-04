@@ -3,7 +3,7 @@
 Written by `tools/dataset/validate.py`. A flagged value is not published until an
 independent second source agrees with it.
 
-- Flagged values: **25**
+- Flagged values: **27**
 
 - lexus ES | ES 350 Premium | displacement_l = 2.5 | trim name implies about 3.5 L, the page says 2.5 L
 - lexus ES | ES 350 Luxury | displacement_l = 2.5 | trim name implies about 3.5 L, the page says 2.5 L
@@ -30,3 +30,5 @@ independent second source agrees with it.
 - toyota Land Cruiser 70 Pickup | DX - SC 4x4 AT | DLX1 - SC 4x4 AT | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
 - toyota Land Cruiser 70 Pickup | S-DLX - SC 4x4 AT | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
 - toyota Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
+- toyota Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT | fuel_tank_l = 130.0 | same model also publishes 180.0 L (DX - SC 4x4 AT | DLX1 - SC 4x4 AT)
+- toyota Land Cruiser 70 Pickup | DX - SC 4x4 AT | DLX1 - SC 4x4 AT | fuel_tank_l = 180.0 | same model also publishes 130.0 L (S-DLX - DC 4x4 AT)

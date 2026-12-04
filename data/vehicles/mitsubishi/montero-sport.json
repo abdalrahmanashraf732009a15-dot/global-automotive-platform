@@ -1,0 +1,425 @@
+{
+  "id": "montero-sport",
+  "make": "mitsubishi",
+  "model": "Montero Sport",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "unnamed grade 1 (names not reliably matched on page) [3 identical spec blocks on the page]",
+      "fields": {
+        "displacement_l": {
+          "value": 3.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 6-cylinder, 3.0 L (gasoline)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
+        },
+        "engine_description": {
+          "value": "6-cylinder, 3.0 L (gasoline)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
+        },
+        "power_hp": {
+          "value": 215,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 215 hp at 6,000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 285 N·m at 4,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "8-speed automatic",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-speed automatic"
+        },
+        "drivetrain": {
+          "value": "Drivetrain: Super Select 4WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 70 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.3,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 10.3 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "unnamed grade 4 (names not reliably matched on page)",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity V6 3.0L (Petrol)"
+        },
+        "displacement_l": {
+          "value": 3.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity V6 3.0L (Petrol)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity V6 3.0L (Petrol)"
+        },
+        "engine_description": {
+          "value": "V6 3.0L (Petrol)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity V6 3.0L (Petrol)"
+        },
+        "power_hp": {
+          "value": 215,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 215 HP / 6,000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 285 Nm / 4,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "8-speed automatic",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-speed automatic"
+        },
+        "drivetrain": {
+          "value": "Drivetrain: Super Select 4WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 70 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 3.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 10,3 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "unnamed grade 5 (names not reliably matched on page) [2 identical spec blocks on the page]",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)"
+        },
+        "engine_description": {
+          "value": "4-cylinder, 2.4 L turbo (diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 181 hp at 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 430,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 430 N·m at 2,500 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "8-speed automatic",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-speed automatic"
+        },
+        "drivetrain": {
+          "value": "Drivetrain: Super Select 4WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD"
+        },
+        "fuel_tank_l": {
+          "value": 68,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 68 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.3,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 13.3 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "unnamed grade 6 (names not reliably matched on page)",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinders 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 181 hp at 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 430,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 430 N·m at 2,500 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "8-speed automatic",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-speed automatic"
+        },
+        "drivetrain": {
+          "value": "Drivetrain: Super Select 4WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD"
+        },
+        "fuel_tank_l": {
+          "value": 68,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 68 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.3,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 13.3 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "unnamed grade 8 (names not reliably matched on page)",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinders 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 178,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 178 HP / 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 430,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 430 Nm / 2,500 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "8-Speed Automatic",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 8-Speed Automatic"
+        },
+        "drivetrain": {
+          "value": "Drivetrain: Super Select 4WD-II",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD-II"
+        },
+        "fuel_tank_l": {
+          "value": 68,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 68 L",
+          "unit": "L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

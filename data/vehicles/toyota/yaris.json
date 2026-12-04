@@ -1,0 +1,102 @@
+{
+  "id": "yaris",
+  "make": "toyota",
+  "model": "Yaris",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "unnamed trim 1 (name not shown on page) [3 identical spec blocks on the page]",
+      "fields": {
+        "displacement_l": {
+          "value": 1.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 1.3L Engine, 4 Cylinder- 16 Valve DOHC with Dual VVT-I",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 1.3L Engine, 4 Cylinder- 16 Valve DOHC with Dual VVT-I"
+        },
+        "engine_description": {
+          "value": "1.3L Engine, 4 Cylinder- 16 Valve DOHC with Dual VVT-I",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 1.3L Engine, 4 Cylinder- 16 Valve DOHC with Dual VVT-I"
+        },
+        "power_hp": {
+          "value": 97,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 97 HP/6,000 RPM",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 122,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 122 Nm/4,200 RPM",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT) With Manual Sequential Mode",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT) With Manual Sequential Mode"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions : L - W - H (mm):4425 -1740 - 1480",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1740,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions : L - W - H (mm):4425 -1740 - 1480",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1480,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions : L - W - H (mm):4425 -1740 - 1480",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 40,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 40 L",
+          "unit": "L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

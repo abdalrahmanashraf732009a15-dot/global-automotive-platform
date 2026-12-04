@@ -1,0 +1,130 @@
+{
+  "id": "sentra",
+  "make": "nissan",
+  "model": "Sentra",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Nissan Egypt (en.nissan.com.eg)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Premium",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine size / Displacement 1598",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "No. of cylinders 4"
+        },
+        "engine_description": {
+          "value": "1.6 Litre 4 cylinder in-line 16-Valve Petrol",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine type 1.6 Litre 4 cylinder in-line 16-Valve Petrol"
+        },
+        "power_hp": {
+          "value": 118,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power (hp/rpm) 118/5,600",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 154,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque (Nm/rpm) 154/4,000",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "Automatic - Xtronic CVT, CVT gears",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic - Xtronic CVT ; Forward Gears CVT"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive (FWD)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheels Driven Front-Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4615,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall length (mm) 4615",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1760,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall width (mm) 1760",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1495,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall height (mm) 1495",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) 2700",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 52,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Capacity (litres) 52",
+          "unit": "L"
+        },
+        "kerb_weight_kg": {
+          "value": 1218,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Kerb Weight (kg) 1218",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 510,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage volume (litres) 510",
+          "unit": "L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_l",
+        "power_ps",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

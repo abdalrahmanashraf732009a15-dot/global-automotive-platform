@@ -1,0 +1,130 @@
+{
+  "id": "hs",
+  "make": "mg",
+  "model": "HS",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.mgmotor.com.eg/model/new-hs",
+      "retrieved_at": "2026-12-04",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Hybrid",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L Turbo | 1.5L Turbo |",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "1.5L Turbo",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L Turbo | 1.5L Turbo |"
+        },
+        "power_hp": {
+          "value": 200,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Power (hp) | 200 | 170 |",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Torque (N.m) | 340 | 275 |",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "EDU Gen 3",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "Luxury",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L Turbo | 1.5L Turbo |",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "1.5L Turbo",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L Turbo | 1.5L Turbo |"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Power (hp) | 200 | 170 |",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 275,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Torque (N.m) | 340 | 275 |",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "7 Speed Wet Dual Clutch",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

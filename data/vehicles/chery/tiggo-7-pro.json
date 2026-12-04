@@ -1,0 +1,91 @@
+{
+  "id": "tiggo-7-pro",
+  "make": "chery",
+  "model": "Tiggo 7 Pro",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Chery Egypt (chery-eg.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "spec block shown on page (trim name not shown)",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity (L) 1.5L T",
+          "unit": "L"
+        },
+        "power_hp": {
+          "value": 145,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power (HP/ RPM) 145/",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 210,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque (NM/ RPM) 210/",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain FWD"
+        },
+        "length_mm": {
+          "value": 4500,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Length (mm) 4,500",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2670,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) 2,670",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 51,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (L) 51",
+          "unit": "L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "width_mm",
+        "height_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

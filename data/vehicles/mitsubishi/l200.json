@@ -1,0 +1,312 @@
+{
+  "id": "l200",
+  "make": "mitsubishi",
+  "model": "L200",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 (name matched to spec block by page order)",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinder 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 148 HP / 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 330 Nm / 1,500-3,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6AT",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT"
+        },
+        "drivetrain": {
+          "value": "Easy Select 4WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Easy Select 4WD"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1865,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 75,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 75 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel consumption : 13.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (HL) 2026 (name matched to spec block by page order)",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinder 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 148 HP / 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 330 Nm / 1,500-3,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6AT",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1865,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1775,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 75,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 75 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.7,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel consumption : 13.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 (name matched to spec block by page order)",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinder 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 148 HP / 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 330 Nm / 1,500-3,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6AT",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1865,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1775,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 75,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 75 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.7,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel consumption : 13.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

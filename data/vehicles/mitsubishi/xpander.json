@@ -1,0 +1,90 @@
+{
+  "id": "xpander",
+  "make": "mitsubishi",
+  "model": "Xpander",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 (name matched to spec block by page order)",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 1.5 L",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 1.5 L"
+        },
+        "engine_description": {
+          "value": "4-cylinder, 1.5 L",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 1.5 L"
+        },
+        "power_hp": {
+          "value": 103,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 103 hp at 6,000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 141,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 141 N·m at 4,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "4-speed automatic",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 4-speed automatic"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 45 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.7,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 15.7 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1146 @@
+{
+  "id": "hilux",
+  "make": "toyota",
+  "model": "Hilux",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "SC-GL-2.7L-4X4 MT",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "displacement_l": {
+          "value": 2.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "engine_description": {
+          "value": "2.7L , 4 cylinders, Petrol, VVT-I",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 164,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 164 HP / 5200 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 245,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 245 NM / 4000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "5 Speed Manual Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1855",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1855",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1855",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "3 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.1,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 10.1 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1830,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 1830",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "SC-GL-DSL 2.8L-4X4 MT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3400 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 420,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 420 NM / 1400 - 3400 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Manual Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "3 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 15.3 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1905,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 1905",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "SC-GL- DSL 2.8L-4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 2,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "2 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 14.7 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1910,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 1910",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC-GL 2.7L- 4X4 MT",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "displacement_l": {
+          "value": 2.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "engine_description": {
+          "value": "2.7L , 4 cylinders, Petrol, VVT-I",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 164,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 164 HP / 5200 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 245,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 245 NM / 4000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "5 Speed Manual Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1865,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 6,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.1,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 10.1 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1900,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 1900",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC- SGLX -2.7L- 4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "displacement_l": {
+          "value": 2.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "engine_description": {
+          "value": "2.7L , 4 cylinders, Petrol, VVT-I",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 164,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 164 HP / 5200 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 245,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 245 NM / 4000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1865,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.0,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 10.0 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1940,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 1940",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC- Premium - 4.0L - 4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
+        },
+        "displacement_l": {
+          "value": 4.0,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 4.0L , 6 cylinders ,Petrol, VVT-I",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
+        },
+        "engine_description": {
+          "value": "4.0L , 6 cylinders ,Petrol, VVT-I",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 235,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 235 HP / 5200 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 376,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 376 NM / 3800 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1865",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1885,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1865",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1865,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1865",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 9.5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 9.5 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1980,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 1980",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC-GL-DSL 2.8L-4X4 MT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3400 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 420,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 420 NM / 1400 - 3400 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Manual Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 6,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 15.3 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 2045,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 2045",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC-GL-DSL 2.8L-4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 14.7 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 2060,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 2060",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC-GLX-DSL 2.8L-4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 14.7 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 2065,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 2065",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "DC-SGLX-DSL 2.8L-4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1815",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1885,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1815",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 14.7 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 2050,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (KG) - 2050",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

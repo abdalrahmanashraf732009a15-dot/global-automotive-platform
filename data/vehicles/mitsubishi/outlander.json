@@ -1,0 +1,292 @@
+{
+  "id": "outlander",
+  "make": "mitsubishi",
+  "model": "Outlander",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "unnamed grade 1 (names not reliably matched on page)",
+      "fields": {
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine 4-cylinder, 2.5 L",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine 4-cylinder, 2.5 L"
+        },
+        "engine_description": {
+          "value": "4-cylinder, 2.5 L",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine 4-cylinder, 2.5 L"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 181 hp at 6,000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 244 N·m at 3,600 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "Continuously Variable (CVT)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable (CVT)"
+        },
+        "length_mm": {
+          "value": 4720,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1862,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1742,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 55 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.6,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 14.6 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "unnamed grade 2 (names not reliably matched on page)",
+      "fields": {
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine 4-cylinder, 2.5 L",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine 4-cylinder, 2.5 L"
+        },
+        "engine_description": {
+          "value": "4-cylinder, 2.5 L",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine 4-cylinder, 2.5 L"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 181 hp at 6,000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 244 N·m at 3,600 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "Continuously Variable (CVT)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable (CVT)"
+        },
+        "length_mm": {
+          "value": 4720,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1862,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1742,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 55 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 14.4 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "unnamed grade 3 (names not reliably matched on page) [4 identical spec blocks on the page]",
+      "fields": {
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.5 L",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.5 L"
+        },
+        "engine_description": {
+          "value": "4-cylinder, 2.5 L",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Displacement: 4-cylinder, 2.5 L"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power: 181 hp at 6,000 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque: 244 N·m at 3,600 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "Continuously Variable (CVT)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable (CVT)"
+        },
+        "length_mm": {
+          "value": 4720,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "width_mm": {
+          "value": 1862,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1742,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 55 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.7,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Consumption: 13.7 km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "drivetrain",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

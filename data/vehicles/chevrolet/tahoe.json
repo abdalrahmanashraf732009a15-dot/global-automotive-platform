@@ -1,0 +1,61 @@
+{
+  "id": "tahoe",
+  "make": "chevrolet",
+  "model": "Tahoe",
+  "market": "Middle East (Arabia)",
+  "sources": [
+    {
+      "url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Chevrolet Arabia (chevroletarabia.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "model-level (page lists no per-trim spec table)",
+      "fields": {
+        "engine_description": {
+          "value": "Available 5.3L & 6.2L V8",
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "V8 Engine Available 5.3L & 6.2L"
+        },
+        "torque_nm": {
+          "value": 623.7,
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "623.7 Nm Max available torque",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "10-speed automatic",
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

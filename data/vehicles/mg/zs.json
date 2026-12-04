@@ -1,0 +1,187 @@
+{
+  "id": "zs",
+  "make": "mg",
+  "model": "ZS",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+      "retrieved_at": "2026-12-04",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Comfort",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "1.5L",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |"
+        },
+        "power_hp": {
+          "value": 110,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 140,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | CVT | CVT | CVT |"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "Luxury",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "1.5L",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |"
+        },
+        "power_hp": {
+          "value": 110,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 140,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | CVT | CVT | CVT |"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    },
+    {
+      "name": "Luxury Turbo",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "1.5L Turbo",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 275,
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | CVT | CVT | CVT |"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "drivetrain",
+        "length_mm",
+        "width_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ]
+    }
+  ]
+}

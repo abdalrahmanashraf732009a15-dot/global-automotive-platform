@@ -151,5 +151,20 @@
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+      "status": "published",
+      "price_min": 88456,
+      "price_max": 88456,
+      "price_currency": "SAR",
+      "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+  }
 }

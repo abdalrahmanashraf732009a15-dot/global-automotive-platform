@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-04",
+  "method": "each source page was searched for an importer name; a page that names one is treated as importer/distributor-operated, a page that names none is treated as the brand's own site, and the evidence line is recorded either way",
+  "operators": {
+    "toyota": {
+      "operator": "Abdul Latif Jameel (ALJ)",
+      "source_type": "distributor",
+      "evidence": "page titles read \"Toyota Camry 2025 Full Specs | Toyota KSA - ALJ\", \"Toyota Hilux 2027| Toyota Saudi Arabia - ALJ\", \"Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel\""
+    },
+    "lexus": {
+      "operator": "Abdul Latif Jameel (ALJ)",
+      "source_type": "distributor",
+      "evidence": "the Lexus KSA pages name ALJ in the page text (lexus.com.sa/en/vehicles/lx/full-specs and the ES and RX pages)"
+    }
+  },
+  "brand_own_sites": {
+    "evidence": "no importer or distributor is named anywhere in the fetched page text for chery-eg.com, chevroletarabia.com, mgmotor.com.eg, mitsubishi-motors.com.sa, nissan-saudiarabia.com or nissan.com.eg",
+    "makes": ["chery", "chevrolet", "mg", "mitsubishi", "nissan"]
+  }
+}

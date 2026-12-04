@@ -173,5 +173,20 @@
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+      "status": "published",
+      "price_min": 108006,
+      "price_max": 161011,
+      "price_currency": "SAR",
+      "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+  }
 }

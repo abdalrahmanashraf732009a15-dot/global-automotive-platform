@@ -178,6 +178,18 @@
       "checked_at": "2026-12-04",
       "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Nissan Egypt (en.nissan.com.eg)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
     }
   },
   "needs_second_source": [

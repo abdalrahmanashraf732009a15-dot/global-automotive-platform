@@ -929,5 +929,19 @@
       "value": 386.0,
       "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
 }

@@ -331,5 +331,20 @@
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+      "status": "published",
+      "price_min": 113011,
+      "price_max": 121061,
+      "price_currency": "SAR",
+      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+  }
 }

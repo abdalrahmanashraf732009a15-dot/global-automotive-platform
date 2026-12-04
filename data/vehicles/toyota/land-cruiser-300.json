@@ -468,5 +468,19 @@
       "value": 98.0,
       "reason": "the same page publishes 110.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "distributor",
+      "distributor": "Abdul Latif Jameel (ALJ)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
 }

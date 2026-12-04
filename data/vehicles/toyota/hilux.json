@@ -1526,5 +1526,19 @@
       "value": 2.0,
       "reason": "the same page publishes 6.0 for DC-GL 2.7L- 4X4 MT, seats should not differ between rows of one model"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "distributor",
+      "distributor": "Abdul Latif Jameel (ALJ)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
 }

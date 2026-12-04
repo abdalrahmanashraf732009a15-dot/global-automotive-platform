@@ -375,5 +375,19 @@
       "value": 2.5,
       "reason": "trim name implies about 3.5 L, the page says 2.5 L"
     }
-  ]
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "distributor",
+      "distributor": "Abdul Latif Jameel (ALJ)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
 }

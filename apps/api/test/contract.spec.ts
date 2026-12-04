@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import Ajv from 'ajv';
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Pool } from 'pg';
@@ -70,6 +71,9 @@ describe('API contract vs docs/api/openapi.json', () => {
   const covered = new Set<string>();
   const exercised = new Set<string>();
   let plainTok: string;
+  let presetModelId: string;
+  let buildModelId: string;
+  let buildIds: string[] = [];
 
   beforeAll(async () => {
     app = await createApp();
@@ -95,9 +99,63 @@ describe('API contract vs docs/api/openapi.json', () => {
     adminTok = await login('j7-admin@example.test');
     userTok = await login('j7-user@example.test');
     plainTok = await login('j7-plain@example.test');
+
+    // Studio camera presets: the seeded database has generations but no 3D models, so the
+    // model and its four named views are created here and removed in afterAll.
+    const gen = await db.query<{ id: string }>(
+      'SELECT id FROM generations ORDER BY sort_order LIMIT 1',
+    );
+    presetModelId = randomUUID();
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, status)
+       VALUES ($1, $2, 'contract test model', 'draft')`,
+      [presetModelId, gen.rows[0].id],
+    );
+    for (const [code, kind, sort] of [
+      ['exterior_front_quarter', 'exterior', 0],
+      ['interior_driver', 'interior', 1],
+      ['interior_dashboard', 'interior', 2],
+      ['interior_seats', 'interior', 3],
+    ] as [string, string, number][]) {
+      await db.query(
+        `INSERT INTO camera_presets (vehicle_3d_model_id, code, kind, position, target, sort_order)
+         VALUES ($1, $2, $3, '[5,2.2,6]'::jsonb, '[0,1,0]'::jsonb, $4)`,
+        [presetModelId, code, kind, sort],
+      );
+    }
+
+    // A-B comparison needs two stored builds, and the 0004 trigger requires each build's
+    // 3D model to belong to the generation its configuration belongs to.
+    const cfg = await db.query<{ config_id: string; generation_id: string }>(
+      `SELECT vc.id AS config_id, py.generation_id
+         FROM vehicle_configurations vc
+         JOIN trims t ON t.id = vc.trim_id
+         JOIN production_years py ON py.id = t.production_year_id
+        ORDER BY vc.created_at
+        LIMIT 1`,
+    );
+    buildModelId = randomUUID();
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, status)
+       VALUES ($1, $2, 'contract compare model', 'draft')`,
+      [buildModelId, cfg.rows[0].generation_id],
+    );
+    buildIds = [];
+    for (const name of ['contract build A', 'contract build B']) {
+      const b = await db.query<{ id: string }>(
+        `INSERT INTO saved_builds (user_id, vehicle_configuration_id, vehicle_3d_model_id, name)
+         VALUES ($1, $2, $3, $4) RETURNING id`,
+        [userId, cfg.rows[0].config_id, buildModelId, name],
+      );
+      buildIds.push(b.rows[0].id);
+    }
   }, 120_000);
 
   afterAll(async () => {
+    await db.query('DELETE FROM saved_builds WHERE id = ANY($1::uuid[])', [buildIds]);
+    await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [
+      [presetModelId, buildModelId],
+    ]);
     await db.end();
     await app.close();
   });
@@ -138,6 +196,37 @@ describe('API contract vs docs/api/openapi.json', () => {
     const vid = list.body.items[0].id as string;
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
+
+    // Stage 04 criterion 3: the studio's named camera views, interior included.
+    const presets = await request(http)
+      .get(`/studio/models/${presetModelId}/camera-presets`)
+      .expect(200);
+    check('GET', '/studio/models/{modelId}/camera-presets', 200, presets.body);
+    expect(presets.body.interiorCount).toBe(3);
+    const badKind = await request(http)
+      .get(`/studio/models/${presetModelId}/camera-presets?kind=cabin`)
+      .expect(400);
+    check('GET', '/studio/models/{modelId}/camera-presets', 400, badKind.body);
+    const noModel = await request(http)
+      .get(`/studio/models/${randomUUID()}/camera-presets`)
+      .expect(404);
+    check('GET', '/studio/models/{modelId}/camera-presets', 404, noModel.body);
+
+    // Stage 04 criterion 3: A-B comparison refuses what the SQL function cannot.
+    const badCompare = await request(http)
+      .get(`/builds/not-a-uuid/compare/${randomUUID()}`)
+      .expect(400);
+    check('GET', '/builds/{id}/compare/{otherId}', 400, badCompare.body);
+    const missingCompare = await request(http)
+      .get(`/builds/${randomUUID()}/compare/${randomUUID()}`)
+      .expect(404);
+    check('GET', '/builds/{id}/compare/{otherId}', 404, missingCompare.body);
+    const compare = await request(http)
+      .get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`)
+      .expect(200);
+    check('GET', '/builds/{id}/compare/{otherId}', 200, compare.body);
+    expect(compare.body.buildA).toBe(buildIds[0]);
+    expect(Array.isArray(compare.body.rows)).toBe(true);
 
     const loginRes = await request(http)
       .post('/auth/login')

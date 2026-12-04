@@ -37,10 +37,10 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 33,
-  "variants": 80,
-  "values_present": 1282,
-  "values_possible": 2720,
+  "models": 34,
+  "variants": 81,
+  "values_present": 1304,
+  "values_possible": 2754,
   "values_without_source": 0,
   "partial_records": [
     {
@@ -165,6 +165,15 @@
       "model": "C-Class",
       "market": "Egypt",
       "variant": "C 180 - MY26",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "market": "Egypt",
+      "variant": "GLE 450 4MATIC - MY26",
       "published": 22,
       "of": 34,
       "level": "partial"
@@ -766,140 +775,140 @@
   ],
   "per_field": {
     "body_style": {
-      "variants": 14,
-      "of": 80
+      "variants": 15,
+      "of": 81
     },
     "fuel_type": {
-      "variants": 41,
-      "of": 80
+      "variants": 42,
+      "of": 81
     },
     "electrification": {
-      "variants": 3,
-      "of": 80
+      "variants": 4,
+      "of": 81
     },
     "displacement_l": {
       "variants": 71,
-      "of": 80
+      "of": 81
     },
     "displacement_cc": {
-      "variants": 7,
-      "of": 80
+      "variants": 8,
+      "of": 81
     },
     "cylinders": {
-      "variants": 56,
-      "of": 80
+      "variants": 57,
+      "of": 81
     },
     "engine_description": {
       "variants": 77,
-      "of": 80
+      "of": 81
     },
     "power_hp": {
-      "variants": 76,
-      "of": 80
+      "variants": 77,
+      "of": 81
     },
     "power_basis": {
-      "variants": 53,
-      "of": 80
+      "variants": 54,
+      "of": 81
     },
     "power_ps": {
       "variants": 3,
-      "of": 80
+      "of": 81
     },
     "torque_nm": {
-      "variants": 74,
-      "of": 80
+      "variants": 75,
+      "of": 81
     },
     "torque_basis": {
-      "variants": 50,
-      "of": 80
+      "variants": 51,
+      "of": 81
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 80
+      "of": 81
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 80
+      "of": 81
     },
     "transmission": {
-      "variants": 76,
-      "of": 80
+      "variants": 77,
+      "of": 81
     },
     "transmission_code": {
       "variants": 74,
-      "of": 80
+      "of": 81
     },
     "drivetrain": {
-      "variants": 51,
-      "of": 80
+      "variants": 52,
+      "of": 81
     },
     "drivetrain_code": {
       "variants": 48,
-      "of": 80
+      "of": 81
     },
     "length_mm": {
-      "variants": 61,
-      "of": 80
+      "variants": 62,
+      "of": 81
     },
     "width_body_mm": {
-      "variants": 54,
-      "of": 80
+      "variants": 55,
+      "of": 81
     },
     "width_with_mirrors_mm": {
-      "variants": 9,
-      "of": 80
+      "variants": 10,
+      "of": 81
     },
     "height_mm": {
-      "variants": 59,
-      "of": 80
+      "variants": 60,
+      "of": 81
     },
     "wheelbase_mm": {
       "variants": 21,
-      "of": 80
+      "of": 81
     },
     "fuel_tank_l": {
-      "variants": 65,
-      "of": 80
+      "variants": 66,
+      "of": 81
     },
     "seats": {
-      "variants": 48,
-      "of": 80
+      "variants": 49,
+      "of": 81
     },
     "fuel_consumption_km_per_l": {
       "variants": 45,
-      "of": 80
+      "of": 81
     },
     "kerb_weight_kg": {
-      "variants": 23,
-      "of": 80
+      "variants": 24,
+      "of": 81
     },
     "boot_capacity_l": {
-      "variants": 19,
-      "of": 80
+      "variants": 20,
+      "of": 81
     },
     "acceleration_0_100_kph_s": {
-      "variants": 4,
-      "of": 80
+      "variants": 5,
+      "of": 81
     },
     "top_speed_kph": {
-      "variants": 12,
-      "of": 80
+      "variants": 13,
+      "of": 81
     },
     "model_year": {
-      "variants": 62,
-      "of": 80
+      "variants": 63,
+      "of": 81
     },
     "price_min": {
       "variants": 8,
-      "of": 80
+      "of": 81
     },
     "price_max": {
       "variants": 8,
-      "of": 80
+      "of": 81
     },
     "price_currency": {
       "variants": 8,
-      "of": 80
+      "of": 81
     }
   },
   "per_model": [
@@ -962,6 +971,13 @@
     {
       "make": "mercedes-benz",
       "model": "C-Class",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 22
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLE",
       "market": "Egypt",
       "variants": 1,
       "values_present": 22

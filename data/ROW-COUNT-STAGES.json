@@ -302,14 +302,24 @@
       "spec_blocks": 1,
       "after_identical_collapse": 1,
       "post_d3": true
+    },
+    "gle": {
+      "id": "gle",
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
     }
   },
   "totals": {
-    "parsed": 146,
-    "named": 137,
-    "spec_blocks": 89,
-    "collapsed": 97,
-    "pre_d3": 97,
-    "final": 80
+    "parsed": 147,
+    "named": 138,
+    "spec_blocks": 90,
+    "collapsed": 98,
+    "pre_d3": 98,
+    "final": 81
   }
 }

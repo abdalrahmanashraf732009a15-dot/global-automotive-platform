@@ -219,6 +219,28 @@ mercedes-benz,C-Class,Egypt,C 180 - MY26,boot_capacity_l,455,l,https://www.merce
 mercedes-benz,C-Class,Egypt,C 180 - MY26,acceleration_0_100_kph_s,8.6,s,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Acceleration (0-62 mph) 8.6 s
 mercedes-benz,C-Class,Egypt,C 180 - MY26,top_speed_kph,231,km/h,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Top speed 231 km/h
 mercedes-benz,C-Class,Egypt,C 180 - MY26,model_year,2026,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,the variant is listed on the page as 'C 180 - MY26'
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,body_style,SUV,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,the model is published under /passengercars/models/suv/gle/ on the same site
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,fuel_type,Super,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Fuel type | Super
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,electrification,Mild Hybrid,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Hybrid type | Mild Hybrid
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,displacement_cc,2998,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"Engine size | 2,998 cc"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,cylinders,6,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Cylinder | 6
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,power_hp,381,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Power | 280 kW + 15 kW (381 hp + 20 HP)
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,power_basis,engine,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,the 381 hp figure is the engine output; the +20 hp in the same cell is the mild-hybrid boost
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,torque_nm,500,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Torque | 500 Nm
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,torque_basis,engine,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"the torque row sits with the engine data, not the electric boost"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,transmission,9G-TRONIC,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Transmission | 9G-TRONIC
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,drivetrain,All-wheel drive,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Drive type | All-wheel drive
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,length_mm,4924,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"Length | 4,924 mm"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,width_body_mm,2010,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"Width (without mirrors) | 2,010 mm"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,width_with_mirrors_mm,2157,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"Width (with mirrors) | 2,157 mm"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,height_mm,1797,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"Height | 1,797 mm"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,fuel_tank_l,85,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Tank capacity (series) | 85 L
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,seats,5,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Seats | 5
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,kerb_weight_kg,2330,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,"Kerb weight (EU) | 2,330 kg"
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,boot_capacity_l,630,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Boot capacity | 630 l
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,acceleration_0_100_kph_s,5.6,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Acceleration (0-62 mph) | 5.6 s
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,top_speed_kph,250,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Top speed | 250 km/h
+mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,model_year,2026,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,column header 'GLE 450 4MATIC - MY26'
 mg,HS,Egypt,Hybrid,displacement_l,1.5,L,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Engine | 1.5L Turbo | 1.5L Turbo |
 mg,HS,Egypt,Hybrid,engine_description,1.5L Turbo,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Engine | 1.5L Turbo | 1.5L Turbo |
 mg,HS,Egypt,Hybrid,power_hp,200,hp,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Max Power (hp) | 200 | 170 |

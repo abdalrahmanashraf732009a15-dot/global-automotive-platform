@@ -6,50 +6,50 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **33**
-- Variants (trims / engine versions as listed on the source page): **80**
-- Field values present: **1282** of 2720 possible (47.1%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1282 of 1282** (100.0%)
+- Models (one file each): **34**
+- Variants (trims / engine versions as listed on the source page): **81**
+- Field values present: **1304** of 2754 possible (47.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1304 of 1304** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
 | Field                     | Variants |   % |
 | ------------------------- | -------: | --: |
-| body_style                |  14 / 80 | 18% |
-| fuel_type                 |  41 / 80 | 51% |
-| electrification           |   3 / 80 |  4% |
-| displacement_l            |  71 / 80 | 89% |
-| displacement_cc           |   7 / 80 |  9% |
-| cylinders                 |  56 / 80 | 70% |
-| engine_description        |  77 / 80 | 96% |
-| power_hp                  |  76 / 80 | 95% |
-| power_basis               |  53 / 80 | 66% |
-| power_ps                  |   3 / 80 |  4% |
-| torque_nm                 |  74 / 80 | 92% |
-| torque_basis              |  50 / 80 | 62% |
-| torque_front_nm           |   1 / 80 |  1% |
-| torque_rear_nm            |   1 / 80 |  1% |
-| transmission              |  76 / 80 | 95% |
-| transmission_code         |  74 / 80 | 92% |
-| drivetrain                |  51 / 80 | 64% |
-| drivetrain_code           |  48 / 80 | 60% |
-| length_mm                 |  61 / 80 | 76% |
-| width_body_mm             |  54 / 80 | 68% |
-| width_with_mirrors_mm     |   9 / 80 | 11% |
-| height_mm                 |  59 / 80 | 74% |
-| wheelbase_mm              |  21 / 80 | 26% |
-| fuel_tank_l               |  65 / 80 | 81% |
-| seats                     |  48 / 80 | 60% |
-| fuel_consumption_km_per_l |  45 / 80 | 56% |
-| kerb_weight_kg            |  23 / 80 | 29% |
-| boot_capacity_l           |  19 / 80 | 24% |
-| acceleration_0_100_kph_s  |   4 / 80 |  5% |
-| top_speed_kph             |  12 / 80 | 15% |
-| model_year                |  62 / 80 | 78% |
-| price_min                 |   8 / 80 | 10% |
-| price_max                 |   8 / 80 | 10% |
-| price_currency            |   8 / 80 | 10% |
+| body_style                |  15 / 81 | 19% |
+| fuel_type                 |  42 / 81 | 52% |
+| electrification           |   4 / 81 |  5% |
+| displacement_l            |  71 / 81 | 88% |
+| displacement_cc           |   8 / 81 | 10% |
+| cylinders                 |  57 / 81 | 70% |
+| engine_description        |  77 / 81 | 95% |
+| power_hp                  |  77 / 81 | 95% |
+| power_basis               |  54 / 81 | 67% |
+| power_ps                  |   3 / 81 |  4% |
+| torque_nm                 |  75 / 81 | 93% |
+| torque_basis              |  51 / 81 | 63% |
+| torque_front_nm           |   1 / 81 |  1% |
+| torque_rear_nm            |   1 / 81 |  1% |
+| transmission              |  77 / 81 | 95% |
+| transmission_code         |  74 / 81 | 91% |
+| drivetrain                |  52 / 81 | 64% |
+| drivetrain_code           |  48 / 81 | 59% |
+| length_mm                 |  62 / 81 | 77% |
+| width_body_mm             |  55 / 81 | 68% |
+| width_with_mirrors_mm     |  10 / 81 | 12% |
+| height_mm                 |  60 / 81 | 74% |
+| wheelbase_mm              |  21 / 81 | 26% |
+| fuel_tank_l               |  66 / 81 | 81% |
+| seats                     |  49 / 81 | 60% |
+| fuel_consumption_km_per_l |  45 / 81 | 56% |
+| kerb_weight_kg            |  24 / 81 | 30% |
+| boot_capacity_l           |  20 / 81 | 25% |
+| acceleration_0_100_kph_s  |   5 / 81 |  6% |
+| top_speed_kph             |  13 / 81 | 16% |
+| model_year                |  63 / 81 | 78% |
+| price_min                 |   8 / 81 | 10% |
+| price_max                 |   8 / 81 | 10% |
+| price_currency            |   8 / 81 | 10% |
 
 ## Coverage per model
 
@@ -64,6 +64,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | lexus         | LX                     | Saudi Arabia         |        3 |             53 |           52% |
 | lexus         | RX                     | Saudi Arabia         |        3 |             55 |           54% |
 | mercedes-benz | C-Class                | Egypt                |        1 |             22 |           65% |
+| mercedes-benz | GLE                    | Egypt                |        1 |             22 |           65% |
 | mg            | HS                     | Egypt                |        2 |             14 |           21% |
 | mg            | MG5                    | Egypt                |        1 |              9 |           26% |
 | mg            | ZS                     | Egypt                |        2 |             16 |           24% |
@@ -111,6 +112,7 @@ It is never presented as a full spec sheet.
 | lexus         | RX                     | RX 350h BH                                      |        19 |  34 | partial |
 | lexus         | RX                     | RX 500h FH                                      |        17 |  34 | partial |
 | mercedes-benz | C-Class                | C 180 - MY26                                    |        22 |  34 | partial |
+| mercedes-benz | GLE                    | GLE 450 4MATIC - MY26                           |        22 |  34 | partial |
 | mg            | HS                     | Hybrid                                          |         7 |  34 | partial |
 | mg            | HS                     | Luxury                                          |         7 |  34 | partial |
 | mg            | MG5                    | MODEL-LEVEL                                     |         9 |  34 | partial |

@@ -239,3 +239,9 @@ th {
   cursor: pointer;
   font: inherit;
 }
+/* Attribution text carries long, unbreakable licence URLs; without this the studio
+   page is wider than a phone viewport and scrolls sideways on mobile. */
+.credits li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

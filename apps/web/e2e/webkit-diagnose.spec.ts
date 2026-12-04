@@ -73,3 +73,26 @@ test('diagnose: EN sign-in click, then what the page does for eight seconds', as
   }
   expect(1).toBe(1);
 });
+
+test('diagnose: how late the login form hydrates, per engine', async ({ page, browserName }) => {
+  test.skip(!PW, 'needs SEED_TEST_PASSWORD');
+  await page.route('**/api/auth/login', (route) => route.abort('connectionrefused'));
+  const started = Date.now();
+  await page.goto('/ar/login');
+  const read = async (label: string) =>
+    console.log(
+      `[${browserName}] ${label} t+${Date.now() - started}ms hydrated=${await page.locator('form').getAttribute('data-hydrated')} url=${page.url()}`,
+    );
+  await read('after-goto');
+  await page.getByLabel('البريد الإلكتروني').fill(EMAIL);
+  await read('after-email-fill');
+  await page.getByLabel('كلمة المرور').fill(PW);
+  await read('after-password-fill');
+  await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
+  await page.waitForTimeout(1500);
+  await read('after-click');
+  console.log(
+    `[${browserName}] alert-visible=${await page.locator('.gap-alert[data-tone="error"]').isVisible()}`,
+  );
+  expect(1).toBe(1);
+});

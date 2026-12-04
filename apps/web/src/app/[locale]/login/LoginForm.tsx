@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Alert, Button, TextField } from '@gap/ui';
@@ -11,6 +11,12 @@ export function LoginForm({ locale }: { locale: string }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Until React has hydrated this form, clicking submit makes the browser do a native
+  // GET submit of the form: the handler never runs, so no request is made, no error is
+  // shown, and the email and password end up in the URL. Keep the button disabled until
+  // the handler is actually attached, and mark the form so tests can wait for it.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +44,7 @@ export function LoginForm({ locale }: { locale: string }) {
   };
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} data-hydrated={hydrated ? 'true' : 'false'}>
       {error ? <Alert tone="error">{error}</Alert> : null}
       <TextField
         label={t('email' as never)}
@@ -56,7 +62,7 @@ export function LoginForm({ locale }: { locale: string }) {
         required
         autoComplete="current-password"
       />
-      <Button type="submit" disabled={busy}>
+      <Button type="submit" disabled={busy || !hydrated}>
         {busy ? t('signingIn' as never) : t('signIn' as never)}
       </Button>
     </form>

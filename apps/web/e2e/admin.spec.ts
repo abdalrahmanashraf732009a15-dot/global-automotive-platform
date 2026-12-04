@@ -15,6 +15,11 @@ async function login(page: Page, locale: string) {
 }
 
 async function axeClean(page: Page, label: string) {
+  // The <title> is applied by the client-side navigation. Sampling the document in the
+  // instant between the old title being removed and the new one being set reads an empty
+  // document.title, and axe then reports document-title. Wait for a non-empty title
+  // first; a page that never gets one still fails, just with a wait.
+  await expect(page).toHaveTitle(/\S/);
   await page.evaluate(axeSrc);
   const r = await page.evaluate(
     async () =>

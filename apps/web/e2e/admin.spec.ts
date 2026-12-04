@@ -8,13 +8,38 @@ const axeSrc = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 async function login(page: Page, locale: string) {
   await page.goto(`/${locale}/login`);
+  // React hydration replaces the server-rendered inputs with its own state, so anything
+  // typed before it lands is wiped (failure screenshots show an empty email field with the
+  // password still filled). Wait for the form to say it is hydrated, then type.
+  await page.locator('form[data-hydrated="true"]').waitFor({ timeout: 15_000 });
   await page.getByLabel(locale === 'ar' ? 'البريد الإلكتروني' : 'Email').fill(ADMIN_EMAIL);
   await page.getByLabel(locale === 'ar' ? 'كلمة المرور' : 'Password').fill(ADMIN_PASSWORD);
-  await page.getByRole('button', { name: locale === 'ar' ? 'تسجيل الدخول' : 'Sign in' }).click();
-  await page.waitForURL(`**/${locale}/admin**`, { timeout: 30_000 });
+  const submit = page.getByRole('button', {
+    name: locale === 'ar' ? 'تسجيل الدخول' : 'Sign in',
+  });
+  await submit.click();
+  try {
+    await page.waitForURL(`**/${locale}/admin**`, { timeout: 30_000 });
+  } catch (e) {
+    // Diagnostics only; the wait above still decides pass or fail. Without this the
+    // failure page never leaves the runner: test-results is not uploaded otherwise.
+    const alert = await page
+      .locator('.gap-alert[data-tone="error"]')
+      .innerText()
+      .catch(() => '(no alert)');
+    console.log(
+      `login(${locale}) did not reach /${locale}/admin. url=${page.url()} title=${await page.title()} submitDisabled=${await submit.isDisabled().catch(() => 'n/a')} alert=${alert} cookies=${JSON.stringify((await page.context().cookies()).map((c) => [c.name, c.path]))} body=${(await page.locator('body').innerText()).slice(0, 300).replace(/\s+/g, ' ')}`,
+    );
+    throw e;
+  }
 }
 
 async function axeClean(page: Page, label: string) {
+  // The <title> is applied by the client-side navigation. Sampling the document in the
+  // instant between the old title being removed and the new one being set reads an empty
+  // document.title, and axe then reports document-title. Wait for a non-empty title
+  // first; a page that never gets one still fails, just with a wait.
+  await expect(page).toHaveTitle(/\S/);
   await page.evaluate(axeSrc);
   const r = await page.evaluate(
     async () =>
@@ -48,7 +73,15 @@ test.skip(!ADMIN_PASSWORD, 'needs SEED_TEST_PASSWORD');
 test('admin flow: login, users, role change, moderation action, audit entry', async ({ page }) => {
   // --- AR, desktop ---
   await login(page, 'ar');
-  await expect(page.getByRole('heading', { name: 'لوحة التحكم' })).toBeVisible();
+  try {
+    await expect(page.getByRole('heading', { name: 'لوحة التحكم' })).toBeVisible();
+  } catch (e) {
+    // Diagnostics only; the assertion above still decides pass or fail.
+    console.log(
+      `ar/admin not rendered. url=${page.url()} title=${await page.title()} cookies=${JSON.stringify((await page.context().cookies()).map((c) => [c.name, c.path]))} text=${(await page.locator('body').innerText()).slice(0, 300)}`,
+    );
+    throw e;
+  }
   await axeClean(page, 'ar/admin');
   await shot(page, 'dashboard', 'ar', 1280);
 

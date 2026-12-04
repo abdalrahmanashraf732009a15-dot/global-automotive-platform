@@ -254,9 +254,22 @@ jobs:
             sleep 2
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
-      - run: pnpm --filter @gap/web exec playwright install --with-deps chromium
-      - name: e2e (admin console + studio fallback/leak/LOD policy, axe AR+EN)
-        run: pnpm --filter @gap/web exec playwright test
+      - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
+      - name: e2e Chromium (admin console + studio fallback/leak/LOD policy, axe AR+EN)
+        run: pnpm --filter @gap/web exec playwright test --project=chromium
+      # Runs even when the Chromium step failed, so one engine's flake never hides the other
+      # engine's result. The job still fails if either step fails.
+      - name: e2e WebKit (same specs, Safari engine)
+        if: always()
+        run: pnpm --filter @gap/web exec playwright test --project=webkit
+      # The failure page and Playwright's own report only exist on the runner. Uploading
+      # them is what makes the next WebKit failure diagnosable instead of a guess.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: apps/web/test-results
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:

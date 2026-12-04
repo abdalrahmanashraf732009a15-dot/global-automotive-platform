@@ -16,7 +16,15 @@ export const REFRESH_COOKIE_WEB = 'gap_rt';
 export const CSRF_HEADER = 'x-requested-with';
 
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
-const secure = () => process.env.NODE_ENV === 'production';
+// COOKIE_SECURE wins when set (CI and local http runs set it to "false"), exactly as the
+// API reads it. Without this the web app marked the session cookies Secure whenever it ran
+// a production build, even over http, and a browser that refuses to send a Secure cookie on
+// a plain-http origin (WebKit does; Chromium treats localhost as trustworthy) then never
+// presents the session, so the login bounces back to the login page.
+const secure = () =>
+  process.env.COOKIE_SECURE !== undefined
+    ? process.env.COOKIE_SECURE !== 'false'
+    : process.env.NODE_ENV === 'production';
 
 export async function setSessionCookies(access: string, refresh: string | null) {
   const jar = await cookies();

@@ -3,6 +3,11 @@ import { resolve } from 'node:path';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
+/** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved).
+ *  Exported so the multipart parser can reject an oversized part before it is
+ *  buffered, using the same default the service-level check uses. */
+export const MEDIA_MAX_BYTES_DEFAULT = 10_485_760;
+
 export interface AppConfig {
   port: number;
   databaseUrl: string;
@@ -55,7 +60,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       1,
     ),
     mediaDir: env.MEDIA_DIR ?? './.media',
-    mediaMaxBytes: intAtLeast('MEDIA_MAX_BYTES', env.MEDIA_MAX_BYTES, 10_485_760, 1024),
+    mediaMaxBytes: intAtLeast(
+      'MEDIA_MAX_BYTES',
+      env.MEDIA_MAX_BYTES,
+      MEDIA_MAX_BYTES_DEFAULT,
+      1024,
+    ),
     redisUrl: env.REDIS_URL?.trim() ? env.REDIS_URL.trim() : null,
     rateLimitOnStoreError: storeErrorMode(env.RATE_LIMIT_ON_STORE_ERROR),
     trustProxyHops: intRange('TRUST_PROXY_HOPS', env.TRUST_PROXY_HOPS, 0, 0, 5),

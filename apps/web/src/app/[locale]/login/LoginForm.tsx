@@ -28,6 +28,10 @@ export function LoginForm({ locale }: { locale: string }) {
       }
       router.push(`/${locale}/admin`);
       router.refresh();
+    } catch {
+      // Network failure / API unreachable: show the same error instead of
+      // leaving the form silent.
+      setError(t('failed' as never));
     } finally {
       setBusy(false);
     }

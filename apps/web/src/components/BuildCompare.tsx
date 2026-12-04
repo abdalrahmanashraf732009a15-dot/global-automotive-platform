@@ -1,0 +1,69 @@
+import { compareBuilds } from '@/lib/api';
+
+/**
+ * Two saved builds, side by side. Only the slots that differ are worth a row, so the
+ * changed ones come first and the identical ones are collapsed to a count - the same
+ * decision compare_builds makes in SQL, shown rather than re-derived here.
+ */
+export default async function BuildCompare({
+  a,
+  b,
+  labels,
+}: {
+  a: string;
+  b: string;
+  labels: {
+    title: string;
+    changed: string;
+    same: string;
+    none: string;
+    slot: string;
+    buildA: string;
+    buildB: string;
+    state: string;
+  };
+}) {
+  const cmp = await compareBuilds(a, b);
+  if (!cmp) {
+    return (
+      <section className="compare" data-compare="missing">
+        <h2>{labels.title}</h2>
+        <p className="note">{labels.none}</p>
+      </section>
+    );
+  }
+  const changed = cmp.rows.filter((r) => r.state !== 'same');
+  const same = cmp.rows.length - changed.length;
+  return (
+    <section className="compare" data-compare={cmp.changedCount}>
+      <h2>{labels.title}</h2>
+      <p className="note">
+        {labels.changed}: {cmp.changedCount} · {labels.same}: {same}
+      </p>
+      {changed.length === 0 ? (
+        <p className="note">{labels.none}</p>
+      ) : (
+        <table className="compare-table">
+          <thead>
+            <tr>
+              <th>{labels.slot}</th>
+              <th>{labels.buildA}</th>
+              <th>{labels.buildB}</th>
+              <th>{labels.state}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {changed.map((r) => (
+              <tr key={r.slotId} data-state={r.state}>
+                <td dir="ltr">{r.slotId.slice(0, 8)}</td>
+                <td dir="ltr">{(r.optionA ?? r.materialA ?? '—').slice(0, 8)}</td>
+                <td dir="ltr">{(r.optionB ?? r.materialB ?? '—').slice(0, 8)}</td>
+                <td>{r.state}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}

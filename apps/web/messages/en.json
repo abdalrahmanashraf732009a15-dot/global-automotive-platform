@@ -85,7 +85,23 @@
     "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
     "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
     "placeholder": "PLACEHOLDER",
-    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle."
+    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle.",
+    "presets": {
+      "title": "Camera views",
+      "interior": "Interior",
+      "exterior": "Exterior",
+      "none": "No camera views are stored for this model."
+    },
+    "compare": {
+      "title": "Build comparison",
+      "changed": "Changed",
+      "same": "Identical",
+      "none": "No recorded differences between these two builds.",
+      "slot": "Slot",
+      "buildA": "Build A",
+      "buildB": "Build B",
+      "state": "State"
+    }
   },
   "admin": {
     "login": {

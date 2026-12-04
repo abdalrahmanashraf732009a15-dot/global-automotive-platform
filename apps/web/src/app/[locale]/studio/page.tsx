@@ -2,10 +2,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
+import StudioPresets from '@/components/StudioPresets';
 import StudioViewer from '@/components/StudioViewer';
 
-export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Studio({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ model?: string }>;
+}) {
   const { locale } = await params;
+  const { model } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('studio');
   /* The badge is data-driven: it stays on for every asset whose licence record does
@@ -35,6 +43,19 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           </strong>{' '}
           <span className="note">{t('placeholderNote')}</span>
         </p>
+      )}
+      {/* Standard 3: only rendered when the page is given a model id, because a row of
+          camera buttons with no model behind it cannot do anything. */}
+      {model && (
+        <StudioPresets
+          modelId={model}
+          labels={{
+            title: t('presets.title'),
+            interior: t('presets.interior'),
+            exterior: t('presets.exterior'),
+            none: t('presets.none'),
+          }}
+        />
       )}
       <StudioViewer
         labels={{

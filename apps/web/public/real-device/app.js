@@ -27805,6 +27805,18 @@ var PAINTS = [
   ['silver', '#C8C8CC', 1, 0.3, 0.6, 0.15],
   ['matte', '#151517', 0, 0.85, 0, 0.5],
 ];
+var EMBEDDED = typeof window.__ASSETS === 'object' && window.__ASSETS !== null;
+var blobCache = {};
+function assetUrl(path) {
+  if (!EMBEDDED) return `${BASE}${path}`;
+  if (!blobCache[path]) {
+    const bin = atob(window.__ASSETS[path]);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    blobCache[path] = URL.createObjectURL(new Blob([u8]));
+  }
+  return blobCache[path];
+}
 var $ = (id) => document.getElementById(id);
 var nextFrame = () => new Promise((r) => requestAnimationFrame(r));
 var pct = (a, p) => (a.length ? a[Math.min(a.length - 1, Math.floor((p / 100) * a.length))] : 0);
@@ -27916,8 +27928,8 @@ async function run() {
   const errors = [];
   log('HDRI...');
   try {
-    const res = innerWidth >= 768 ? '2k' : '1k';
-    const tex = await new RGBELoader().loadAsync(`${BASE}hdri/photo_studio_01_${res}.hdr`);
+    const res = EMBEDDED || innerWidth < 768 ? '1k' : '2k';
+    const tex = await new RGBELoader().loadAsync(assetUrl(`hdri/photo_studio_01_${res}.hdr`));
     tex.mapping = EquirectangularReflectionMapping;
     scene.environment = tex;
     scene.background = tex;
@@ -27925,6 +27937,7 @@ async function run() {
     scene.backgroundIntensity = 0.3;
     scene.environmentIntensity = 0.9;
     out.hdri = res;
+    out.assetsEmbedded = EMBEDDED;
   } catch (e) {
     errors.push('hdri: ' + e);
   }
@@ -27946,7 +27959,7 @@ async function run() {
       wheelClones = null;
     }
     const t0 = performance.now();
-    const buf = await fetch(`${BASE}models/${model}.${lod}.glb`, { cache: 'reload' }).then((r) =>
+    const buf = await fetch(assetUrl(`models/${model}.${lod}.glb`), { cache: 'reload' }).then((r) =>
       r.arrayBuffer(),
     );
     const t1 = performance.now();
@@ -28017,7 +28030,7 @@ async function run() {
     const c = box.getCenter(new Vector3());
     const scale = box.getSize(new Vector3()).y / 2 / 0.415;
     wheelNodes.forEach((n) => (n.visible = false));
-    const gltf = await new GLTFLoader().loadAsync(`${BASE}models/wheel-${kind}.glb`);
+    const gltf = await new GLTFLoader().loadAsync(assetUrl(`models/wheel-${kind}.glb`));
     const group = new Group();
     for (const sx of [1, -1])
       for (const sz of [1, -1]) {

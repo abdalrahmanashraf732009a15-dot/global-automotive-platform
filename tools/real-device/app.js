@@ -23,6 +23,21 @@ const PAINTS = [
   ['silver', '#C8C8CC', 1.0, 0.3, 0.6, 0.15],
   ['matte', '#151517', 0.0, 0.85, 0, 0.5],
 ];
+
+// Asset URL: when the page is the single-file build, assets are embedded (base64) in window.__ASSETS
+// and no network is used (TTFV then does NOT include real network time). Otherwise normal URLs.
+const EMBEDDED = typeof window.__ASSETS === 'object' && window.__ASSETS !== null;
+const blobCache = {};
+function assetUrl(path) {
+  if (!EMBEDDED) return `${BASE}${path}`;
+  if (!blobCache[path]) {
+    const bin = atob(window.__ASSETS[path]);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    blobCache[path] = URL.createObjectURL(new Blob([u8]));
+  }
+  return blobCache[path];
+}
 const $ = (id) => document.getElementById(id);
 const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
 const pct = (a, p) => (a.length ? a[Math.min(a.length - 1, Math.floor((p / 100) * a.length))] : 0);
@@ -145,8 +160,8 @@ async function run() {
 
   log('HDRI...');
   try {
-    const res = innerWidth >= 768 ? '2k' : '1k';
-    const tex = await new RGBELoader().loadAsync(`${BASE}hdri/photo_studio_01_${res}.hdr`);
+    const res = EMBEDDED || innerWidth < 768 ? '1k' : '2k';
+    const tex = await new RGBELoader().loadAsync(assetUrl(`hdri/photo_studio_01_${res}.hdr`));
     tex.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = tex;
     scene.background = tex;
@@ -154,6 +169,7 @@ async function run() {
     scene.backgroundIntensity = 0.3;
     scene.environmentIntensity = 0.9;
     out.hdri = res;
+    out.assetsEmbedded = EMBEDDED;
   } catch (e) {
     errors.push('hdri: ' + e);
   }
@@ -177,7 +193,7 @@ async function run() {
       wheelClones = null;
     }
     const t0 = performance.now();
-    const buf = await fetch(`${BASE}models/${model}.${lod}.glb`, { cache: 'reload' }).then((r) =>
+    const buf = await fetch(assetUrl(`models/${model}.${lod}.glb`), { cache: 'reload' }).then((r) =>
       r.arrayBuffer(),
     );
     const t1 = performance.now();
@@ -249,7 +265,7 @@ async function run() {
     const c = box.getCenter(new THREE.Vector3());
     const scale = box.getSize(new THREE.Vector3()).y / 2 / 0.415;
     wheelNodes.forEach((n) => (n.visible = false));
-    const gltf = await new GLTFLoader().loadAsync(`${BASE}models/wheel-${kind}.glb`);
+    const gltf = await new GLTFLoader().loadAsync(assetUrl(`models/wheel-${kind}.glb`));
     const group = new THREE.Group();
     for (const sx of [1, -1])
       for (const sz of [1, -1]) {

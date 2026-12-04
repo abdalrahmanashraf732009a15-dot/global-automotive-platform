@@ -132,6 +132,9 @@ test.describe('login', () => {
   test('API down shows an error, not a silent failure', async ({ page }) => {
     await page.route('**/api/auth/login', (route) => route.abort('connectionrefused'));
     await page.goto('/ar/login');
+    // Type only after hydration: React's own state replaces the server-rendered inputs and a
+    // value typed before that is wiped.
+    await page.locator('form[data-hydrated="true"]').waitFor({ timeout: 15_000 });
     await page.getByLabel('البريد الإلكتروني').fill(ADMIN_EMAIL);
     await page.getByLabel('كلمة المرور').fill(ADMIN_PASSWORD || 'x');
     await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
@@ -145,6 +148,7 @@ test.describe('login', () => {
   }) => {
     test.skip(!ADMIN_PASSWORD, 'SEED_TEST_PASSWORD is not set');
     await page.goto('/ar/login');
+    await page.locator('form[data-hydrated="true"]').waitFor({ timeout: 15_000 });
     await page.getByLabel('البريد الإلكتروني').fill(ADMIN_EMAIL);
     await page.getByLabel('كلمة المرور').fill(ADMIN_PASSWORD);
     await page.getByRole('button', { name: 'تسجيل الدخول' }).click();

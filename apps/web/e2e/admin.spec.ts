@@ -8,6 +8,10 @@ const axeSrc = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 async function login(page: Page, locale: string) {
   await page.goto(`/${locale}/login`);
+  // React hydration replaces the server-rendered inputs with its own state, so anything
+  // typed before it lands is wiped (failure screenshots show an empty email field with the
+  // password still filled). Wait for the form to say it is hydrated, then type.
+  await page.locator('form[data-hydrated="true"]').waitFor({ timeout: 15_000 });
   await page.getByLabel(locale === 'ar' ? 'البريد الإلكتروني' : 'Email').fill(ADMIN_EMAIL);
   await page.getByLabel(locale === 'ar' ? 'كلمة المرور' : 'Password').fill(ADMIN_PASSWORD);
   const submit = page.getByRole('button', {

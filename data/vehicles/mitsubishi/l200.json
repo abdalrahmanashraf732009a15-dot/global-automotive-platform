@@ -1,0 +1,348 @@
+{
+  "id": "l200",
+  "make": "mitsubishi",
+  "model": "L200",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "MODEL-LEVEL",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinder 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 148 HP / 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 330 Nm / 1,500-3,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6AT",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT"
+        },
+        "drivetrain": {
+          "value": "Easy Select 4WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Easy Select 4WD"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 75,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 75 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel consumption : 13.4 KM/L",
+          "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Easy Select 4WD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_basis",
+        "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": ["the page does not name this trim; no grade was invented"]
+    },
+    {
+      "name": "MODEL-LEVEL",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "displacement_l": {
+          "value": 2.4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "engine_description": {
+          "value": "4-Cylinder 2.4L Turbo (Diesel)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Power: 148 HP / 3,500 rpm",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 330 Nm / 1,500-3,000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "6AT",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1775,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 75,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity: 75 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.7,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel consumption : 13.7 KM/L",
+          "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT",
+          "derived_from": "transmission"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_basis",
+        "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "drivetrain",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": [
+        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
+        "the page does not name this trim; no grade was invented"
+      ]
+    }
+  ],
+  "model_fields": {
+    "price_min": {
+      "value": 113011,
+      "currency": "SAR",
+      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_max": {
+      "value": 121061,
+      "currency": "SAR",
+      "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_currency": {
+      "value": "SAR",
+      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "trims_priced": 3
+  },
+  "needs_second_source": [
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+      "status": "published",
+      "price_min": 113011,
+      "price_max": 121061,
+      "price_currency": "SAR",
+      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+  }
+}

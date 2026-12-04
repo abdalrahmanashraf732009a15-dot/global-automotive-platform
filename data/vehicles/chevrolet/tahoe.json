@@ -1,0 +1,113 @@
+{
+  "id": "tahoe",
+  "make": "chevrolet",
+  "model": "Tahoe",
+  "market": "Middle East (Arabia)",
+  "sources": [
+    {
+      "url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Chevrolet Arabia (chevroletarabia.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "model-level (page lists no per-trim spec table)",
+      "fields": {
+        "engine_description": {
+          "value": "Available 5.3L & 6.2L V8",
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "V8 Engine Available 5.3L & 6.2L"
+        },
+        "torque_nm": {
+          "value": 623.7,
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "623.7 Nm Max available torque",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "10-speed automatic",
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission"
+        },
+        "transmission_code": {
+          "value": "10at",
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission",
+          "derived_from": "transmission"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "drivetrain",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "torque_nm": "engine torque"
+      },
+      "notes": [],
+      "unavailable_reason": {
+        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      },
+      "trim_list": ["model-level (page lists no per-trim spec table)"]
+    }
+  ],
+  "field_status": {
+    "model_year": {
+      "state": "not_published",
+      "checked_at": "2026-12-04",
+      "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Chevrolet Arabia (chevroletarabia.com)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  },
+  "needs_second_source": [
+    {
+      "variant": "model-level (page lists no per-trim spec table)",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+  ]
+}

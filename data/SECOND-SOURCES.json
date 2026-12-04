@@ -1,0 +1,205 @@
+{
+  "generated_by": "tools/dataset/second_source.py",
+  "checked_at": "2026-12-04",
+  "note": "D7. Every entry names the publisher, the page, the fetch date and the text the value was read from. Fills only add a value that was blank; nothing existing is overwritten.",
+  "fills": [
+    {
+      "make": "chery",
+      "model": "Tiggo 7 Pro",
+      "field": "kerb_weight_kg",
+      "value": 1465,
+      "unit": "kg",
+      "variants": ["*"],
+      "evidence_label": "Curb Weight (kg.)",
+      "evidence_value": "1465",
+      "source": {
+        "url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+        "publisher": "Chery Egypt (chery-eg.com)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the row's own primary page publishes the figure; it was missed by the first extraction pass"
+    },
+    {
+      "make": "mg",
+      "model": "MG5",
+      "field": "boot_capacity_l",
+      "value": 512,
+      "unit": "L",
+      "variants": ["*"],
+      "evidence_label": "Luggage capacity(L)",
+      "evidence_value": "512",
+      "source": {
+        "url": "https://www.mgmotor.com.eg/model/mg5/",
+        "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page prints one luggage figure for the model, so it is recorded as model-level"
+    },
+    {
+      "make": "mg",
+      "model": "MG5",
+      "field": "kerb_weight_kg",
+      "value": 1230,
+      "unit": "kg",
+      "variants": ["*"],
+      "evidence_label": "Kerb weight (kg)",
+      "evidence_value": "1230",
+      "source": {
+        "url": "https://www.mgmotor.com.eg/model/mg5/",
+        "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page prints one kerb weight for the model, so it is recorded as model-level"
+    },
+    {
+      "make": "mg",
+      "model": "MG5",
+      "field": "fuel_tank_l",
+      "value": 45,
+      "unit": "L",
+      "variants": ["*"],
+      "evidence_label": "Fuel tank capacity(L)",
+      "evidence_value": "45",
+      "source": {
+        "url": "https://www.mgmotor.com.eg/model/mg5/",
+        "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page prints one fuel tank figure for the model, so it is recorded as model-level"
+    },
+    {
+      "make": "mg",
+      "model": "ZS",
+      "field": "boot_capacity_l",
+      "value": 443,
+      "unit": "L",
+      "variants": ["*"],
+      "evidence_label": "Luggage capacity(L)",
+      "evidence_value": "443L",
+      "source": {
+        "url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+        "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page prints one luggage figure for the model, so it is recorded as model-level"
+    },
+    {
+      "make": "mg",
+      "model": "ZS",
+      "field": "wheelbase_mm",
+      "value": 2610,
+      "unit": "mm",
+      "variants": ["*"],
+      "evidence_label": "Wheelbase (mm)",
+      "evidence_value": "2610",
+      "source": {
+        "url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+        "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page prints one wheelbase for the model, so it is recorded as model-level"
+    },
+    {
+      "make": "mg",
+      "model": "HS",
+      "field": "boot_capacity_l",
+      "value": 507,
+      "unit": "L",
+      "variants": ["*"],
+      "evidence_label": "Luggage capacity(L)",
+      "evidence_value": "507/1484",
+      "source": {
+        "url": "https://www.mgmotor.com.eg/model/new-hs",
+        "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page prints the pair 507/1484 (seats up / seats down) once for the model and prints no per-grade luggage column; the seats-up figure is recorded and the pair is kept in evidence"
+    },
+    {
+      "make": "nissan",
+      "model": "X-Trail",
+      "field": "boot_capacity_l",
+      "value": 575,
+      "unit": "L",
+      "variants": ["*"],
+      "evidence_label": "Luggage capacity 5 seats version (Seats Up), litres",
+      "evidence_value": "575",
+      "source": {
+        "url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+        "publisher": "Nissan Egypt (en.nissan.com.eg)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "the page also prints 485 for the 7-seat version and 1,396 / 1,298 with the seats folded; the row is the 5-seat grade, so 575 is recorded"
+    }
+  ],
+  "corroborations": [
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "fields": ["body_style", "wheelbase_mm", "width_with_mirrors_mm", "fuel_tank_l", "seats"],
+      "labels": {
+        "body_style": "Body Type",
+        "wheelbase_mm": "Wheelbase, mm",
+        "width_with_mirrors_mm": "Overall Width with mirrors, mm",
+        "fuel_tank_l": "Fuel Tank Capacity, L",
+        "seats": "Seating Capacity"
+      },
+      "source": {
+        "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+        "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+        "retrieved_at": "2026-12-04",
+        "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      },
+      "note": "a second regional Nissan site, independent of the Saudi page the rows were built from"
+    }
+  ],
+  "rejections": [
+    {
+      "make": "nissan",
+      "model": "X-Trail",
+      "field": "kerb_weight_kg, boot_capacity_l",
+      "source": {
+        "url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+        "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+        "retrieved_at": "2026-12-04"
+      },
+      "reason": "the Dubai page describes a different grade of the same generation: it prints curb weight 1,528 kg and overall height 1,730 mm, while the Egyptian row carries 1,729 kg and 1,695 mm. The wheelbase agrees (2,705 mm) but the weight and luggage figures cannot be mapped onto this row, so nothing from it is used"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "L200",
+      "field": "boot_capacity_l",
+      "source": {
+        "url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+        "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+        "retrieved_at": "2026-12-04"
+      },
+      "reason": "the only match is the cargo-bed hook count (inner hook x 4, outer hook x 8), not a load volume; a pickup bed volume is not the same measurement as a boot capacity, so it is left blank"
+    }
+  ],
+  "blank_reasons": {
+    "acceleration_0_100_kph_s": "no 0-100 km/h time in the captured text of the row's primary page, and no independent second source for the same grade was verified in this pass",
+    "electrification": "fuel_type already carries the publisher's own hybrid wording; turning that into a normalised electrification value would be an inference, not a published fact",
+    "torque_front_nm": "per-axle torque is published only where the maker prints front and rear motor figures separately; none of the pages captured in this pass does, and torque_nm already carries the combined figure",
+    "torque_rear_nm": "per-axle torque is published only where the maker prints front and rear motor figures separately; none of the pages captured in this pass does, and torque_nm already carries the combined figure",
+    "power_ps": "power_hp is already published for these rows; PS would be a unit duplicate of the same measurement, not new information",
+    "displacement_cc": "displacement_l is already published for these rows; cc would be a unit duplicate of the same measurement, not new information",
+    "width_with_mirrors_mm": "the row's primary page prints body width only (width_body_mm) and no with-mirrors figure, and no independent second source for the same grade was verified in this pass",
+    "price_min": "D6 records the price position per publisher: a blank means the publisher prints no price, which is a decision already taken and evidenced there",
+    "price_max": "D6 records the price position per publisher: a blank means the publisher prints no price, which is a decision already taken and evidenced there",
+    "price_currency": "D6 records the price position per publisher: a blank means the publisher prints no price, which is a decision already taken and evidenced there",
+    "top_speed_kph": "no top speed in the captured text of the row's primary page, and no independent second source for the same grade was verified in this pass",
+    "boot_capacity_l": "no boot or luggage volume in the captured text of the row's primary page, and no independent second source for the same grade was verified in this pass",
+    "body_style": "the publisher prints no body-style label on the page; the segment a model belongs to is a taxonomy decision, not a value the source states",
+    "wheelbase_mm": "no wheelbase in the captured text of the row's primary page (several publishers print it only inside a spec image or PDF that the capture does not read), and no independent second source for the same grade was verified in this pass",
+    "kerb_weight_kg": "no kerb weight in the captured text of the row's primary page, and no independent second source for the same grade was verified in this pass"
+  }
+}

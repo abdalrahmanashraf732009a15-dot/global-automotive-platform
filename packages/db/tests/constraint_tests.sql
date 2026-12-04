@@ -210,4 +210,70 @@ SELECT expect_accept('audit view is empty when data is consistent',
 -- ---------- 4. partial index exists ----------
 INSERT INTO test_results SELECT 'ix_compat_verified_only is a partial index', 'exists', (SELECT indexdef LIKE '%WHERE%verified%' FROM pg_indexes WHERE indexname='ix_compat_verified_only'), 'pg_indexes';
 
+-- ---------- 5. spec-block uniqueness: migration 0003 ----------
+-- One configuration per spec block (engine configuration, transmission, drivetrain,
+-- dimensions) inside a production year, with trim_id deliberately out of the key.
+SELECT expect_accept('second config with a different spec block is accepted (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d1','30000000-0000-0000-0000-000000000006','Long wheelbase') RETURNING id),
+   c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+     SELECT '30000000-0000-0000-0000-0000000000e1', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     RETURNING id)
+   INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
+   SELECT id, 4600, 1800, 1450, 2700 FROM c$$);
+SELECT expect_reject_msg('second config with the same spec block is rejected (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d2','30000000-0000-0000-0000-000000000006','Same spec, other trim') RETURNING id),
+   c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+     SELECT '30000000-0000-0000-0000-0000000000e2', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     RETURNING id)
+   INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
+   SELECT id, 4600, 1800, 1450, 2700 FROM c$$, 'spec block already stored');
+
+-- ---------- 6. the spec block is compared on content, and nothing is skipped ----------
+-- Two engine_configurations rows can point at two engines rows that describe the same engine,
+-- so comparing engine_configuration_id alone would let the same vehicle be stored twice.
+INSERT INTO engines (id,engine_code,cylinders,displacement_cc,fuel_type,aspiration) VALUES
+ ('30000000-0000-0000-0000-0000000000f1','E2',6,2998,'petrol','naturally aspirated'),
+ ('30000000-0000-0000-0000-0000000000f2','E3',6,2998,'petrol','naturally aspirated');
+INSERT INTO engine_configurations (id,engine_id,power_hp,torque_nm) VALUES
+ ('30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-0000000000f1',280,400),
+ ('30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-0000000000f2',280,400);
+SELECT expect_accept('first config on a content-identified engine is accepted (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d3','30000000-0000-0000-0000-000000000006','Content engine') RETURNING id),
+   c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+     SELECT '30000000-0000-0000-0000-0000000000e3', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     RETURNING id)
+   INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
+   SELECT id, 4700, 1850, 1460, 2750 FROM c$$);
+SELECT expect_reject_msg('a different engine_configuration id with the same engine content is rejected (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d4','30000000-0000-0000-0000-000000000006','Same engine content') RETURNING id),
+   c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+     SELECT '30000000-0000-0000-0000-0000000000e4', id, '30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     RETURNING id)
+   INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
+   SELECT id, 4700, 1850, 1460, 2750 FROM c$$, 'spec block already stored');
+SELECT expect_accept('a configuration with no dimensions row is accepted (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d5','30000000-0000-0000-0000-000000000006','No dimensions yet') RETURNING id)
+   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+   SELECT '30000000-0000-0000-0000-0000000000e5', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$);
+SELECT expect_reject_msg('a second configuration with no dimensions row is rejected (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d6','30000000-0000-0000-0000-000000000006','No dimensions either') RETURNING id)
+   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+   SELECT '30000000-0000-0000-0000-0000000000e6', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$, 'spec block already stored');
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

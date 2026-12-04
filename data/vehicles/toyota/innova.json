@@ -1,0 +1,411 @@
+{
+  "id": "innova",
+  "make": "toyota",
+  "model": "Innova",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "MODEL-LEVEL",
+      "fields": {
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder"
+        },
+        "engine_description": {
+          "value": "2.0L 4-Cylinder",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder"
+        },
+        "power_hp": {
+          "value": 172,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 172",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 172"
+        },
+        "torque_nm": {
+          "value": 205,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 205 N.m / 4500-4900 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 205 N.m / 4500-4900 RPM"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)"
+        },
+        "length_mm": {
+          "value": 4760,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1785,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 52,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (Liter): 52",
+          "unit": "L"
+        },
+        "model_year": {
+          "value": 2024,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+          "derived_from": "transmission"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "drivetrain",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": ["the page does not name this trim; no grade was invented"]
+    },
+    {
+      "name": "GL HEV",
+      "fields": {
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder"
+        },
+        "engine_description": {
+          "value": "2.0L 4-Cylinder",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder"
+        },
+        "power_hp": {
+          "value": 184,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 184 Compined",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 184 Compined"
+        },
+        "torque_nm": {
+          "value": 188,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)"
+        },
+        "length_mm": {
+          "value": 4760,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1785,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 52,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (Liter): 52",
+          "unit": "L"
+        },
+        "model_year": {
+          "value": 2024,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+          "derived_from": "transmission"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "drivetrain",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": [],
+      "trim_list": ["GL HEV"]
+    },
+    {
+      "name": "VIP7 HEV",
+      "fields": {
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder"
+        },
+        "engine_description": {
+          "value": "2.0L 4-Cylinder",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.0L 4-Cylinder"
+        },
+        "power_hp": {
+          "value": 184,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 184 Compined",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 184 Compined"
+        },
+        "torque_nm": {
+          "value": 188,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)"
+        },
+        "length_mm": {
+          "value": 4760,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1850 - 1795",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1850,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1850 - 1795",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L W H (mm): 4760 - 1850 - 1795",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 52,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (Liter): 52",
+          "unit": "L"
+        },
+        "model_year": {
+          "value": 2024,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+          "derived_from": "transmission"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "drivetrain",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": [],
+      "trim_list": ["VIP7 HEV"]
+    }
+  ],
+  "needs_second_source": [],
+  "field_status": {
+    "price": {
+      "price_source_type": "distributor",
+      "distributor": "Abdul Latif Jameel (ALJ)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
+}

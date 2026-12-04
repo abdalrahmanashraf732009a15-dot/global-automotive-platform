@@ -31,8 +31,40 @@ jobs:
         continue-on-error: true
         run: pnpm audit --prod || true
 
+  dataset:
+    name: Dataset invariants (schema, coverage, row counts, dedupe provenance)
+    runs-on: ubuntu-24.04
+    steps:
+      # the row-count and dedupe checks read the pre-D3 tree out of git history,
+      # so this job needs the full history, not the default single commit
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pnpm install --frozen-lockfile
+      - name: Validation flags match the committed baseline
+        run: python3 tools/dataset/validate.py --baseline
+      - name: Every value has a source, and the totals match the baseline
+        run: python3 tools/dataset/invariants.py
+      - name: Row counts add up (142 -> 133 -> 93 -> 76)
+        run: python3 tools/dataset/rowcounts.py --check
+      - name: Dedupe provenance still matches the tree
+        run: python3 tools/dataset/dedupe.py --check
+      - name: Regenerating the dataset changes nothing
+        run: |
+          python3 tools/dataset/export.py
+          drift="$(git status --porcelain -- data ':!data/export/dataset.xlsx')"
+          if [ -n "$drift" ]; then
+            echo "the dataset tools do not reproduce the committed files:"
+            echo "$drift"
+            exit 1
+          fi
+
   database:
-    name: Database (migrations, 51 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 57 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     services:
       postgres:

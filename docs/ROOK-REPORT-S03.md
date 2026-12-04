@@ -188,7 +188,7 @@ done, listed under UNVERIFIED.
 | SQL-injection probes               | `security.spec.ts`: 10 probes, results never widen past 5 rows, tables intact                         | pass   |
 
 **Dependency audit (`pnpm audit --json`, run 2026-12-04 02:30 Cairo on head
-`04c6dae`):** 0 critical, **9 high**, **27 moderate**, **1 low** (33 advisories). Every high finding sits in a build/dev tool chain, not in the running API or
+`04c6dae`; the lockfile has not changed since):** 0 critical, **9 high**, **27 moderate**, **1 low** (33 advisories). Every high finding sits in a build/dev tool chain, not in the running API or
 web server: `glob` (via `node-pg-migrate`), `postcss` (via `next`, build-time),
 `extract-zip`, `basic-ftp` and `zod` (via `lighthouse` -> `puppeteer-core`, a dev
 tool), `vite` (Storybook in `packages/ui`). None is imported by application code.
@@ -230,16 +230,21 @@ version rule and the step is listed as NOT VERIFIED.
 ### 7. API suite totals and coverage
 
 From the API job of CI run
-[47222181471](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/actions/runs/47222181471)
-(head `04c6dae`): **9 of 9 test suites passed, 73 tests passed, 0 failed.** Coverage,
-by metric, against the 80% gate:
+[47237105128](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/actions/runs/47237105128)
+(head `eaafcbb`, the commit that added the upload size limit and its 413 test):
+**9 of 9 test suites passed, 74 tests passed, 0 failed.** The only later code change
+is one contract-test line (the logout 204 now goes through the schema check so the log
+reports 10, not 9, operations without a response schema); it does not change
+coverage. The run for the head that carries this report is cited in the PR's CI
+section, never in this file, so this file does not chase its own commit. Coverage, by
+metric, against the 80% gate:
 
 | Metric     | This head (J7)       | Stage 02 (`eada339`, run 47158315474) |
 | ---------- | -------------------- | ------------------------------------- |
-| Statements | **94.41%** (812/860) | 98.75%                                |
+| Statements | **94.43%** (814/862) | 98.75%                                |
 | Branches   | **82.14%** (299/364) | 94.61%                                |
 | Functions  | **89.55%** (120/134) | 96.66%                                |
-| Lines      | **95.31%** (732/768) | 99.16%                                |
+| Lines      | **95.32%** (734/770) | 99.16%                                |
 
 The drop from Stage 02 is new code, not lost coverage: J3 to J5 added the generated
 types, the media path and the admin console, which the Stage 02 suite never saw. Any

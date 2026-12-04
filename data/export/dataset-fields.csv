@@ -195,6 +195,8 @@ mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,height_mm,1775,mm,https://mitsubishi-mo
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,75,L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel Tank Capacity: 75 L
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,13.7,km/L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel consumption : 13.7 KM/L
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026
+mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,model_price_min,113011,SAR,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,"Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,model_price_max,121061,SAR,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,"Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_type,Petrol,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity V6 3.0L (Petrol)
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,displacement_l,3.0,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity V6 3.0L (Petrol)
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,cylinders,6,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity V6 3.0L (Petrol)
@@ -227,6 +229,8 @@ mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,transmission,8-Speed Automatic
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,drivetrain,Drivetrain: Super Select 4WD-II,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Drivetrain: Super Select 4WD-II
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,68,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Fuel Tank Capacity: 68 L
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,model_year,2025,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,### Montero Sport 3.0L Petrol 4WD 8AT ML 2025
+mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,model_price_min,136861,SAR,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,model_price_max,185161,SAR,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,displacement_l,2.5,L,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Engine 4-cylinder, 2.5 L"
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Engine 4-cylinder, 2.5 L"
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,engine_description,"4-cylinder, 2.5 L",,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Engine 4-cylinder, 2.5 L"
@@ -239,6 +243,8 @@ mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,height_mm,1742,mm,https://mitsubis
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,55,L,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,Fuel Tank Capacity: 55 L
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,14.6,km/L,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,Fuel Consumption: 14.6 km/L
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,model_year,2027,,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,### Outlander 2.5L 2WD LL 7S 2027
+mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,model_price_min,108006,SAR,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,model_price_max,161011,SAR,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,displacement_l,1.5,L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Engine Displacement: 4-cylinder, 1.5 L"
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Engine Displacement: 4-cylinder, 1.5 L"
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,engine_description,"4-cylinder, 1.5 L",,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Engine Displacement: 4-cylinder, 1.5 L"
@@ -248,6 +254,8 @@ mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,transmission,4-speed automatic,,http
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,45,L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Tank Capacity: 45 L
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,15.7,km/L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Consumption: 15.7 km/L
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
+mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_price_min,88456,SAR,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_price_max,88456,SAR,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
 nissan,Kicks,Saudi Arabia,S,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,S,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,S,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"

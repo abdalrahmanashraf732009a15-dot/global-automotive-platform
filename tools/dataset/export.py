@@ -35,6 +35,14 @@ with open(out / "dataset-fields.csv", "w", newline="", encoding="utf-8-sig") as 
                 f = v["fields"].get(k)
                 if f:
                     w.writerow([m["make"], m["model"], m["market"], v["name"], k, f["value"], f.get("unit", ""), f["source_url"], f["retrieved_at"], f["evidence"]])
+        # D2: a model-level price is a published value too, so it gets its own Fields row with its
+        # own evidence, instead of existing only as a column on the model. The variant column says
+        # MODEL-LEVEL because the page ties the figure to the model, not to a spec block.
+        for k in ("price_min", "price_max"):
+            mf = m.get("model_fields", {}).get(k)
+            if not mf:
+                continue
+            w.writerow([m["make"], m["model"], m["market"], "MODEL-LEVEL", f"model_{k}", mf["value"], mf.get("currency", ""), m["sources"][0]["url"], m["sources"][0]["retrieved_at"], mf.get("evidence", "")])
 
 # 3. one row per variant, one column per field; a blank cell means NOT published on the source page
 with open(out / "dataset-variants.csv", "w", newline="", encoding="utf-8-sig") as fh:

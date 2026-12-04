@@ -124,10 +124,18 @@ try:
     vrows = [
         [m["make"], m["model"], m["market"], v["name"], m["sources"][0]["url"], m["sources"][0]["retrieved_at"]]
         + [v["fields"][k]["value"] if k in v["fields"] else None for k in FIELDS]
+        + [m.get("model_fields", {}).get("price_min", {}).get("value"), m.get("model_fields", {}).get("price_max", {}).get("value")]
         for m in models
         for v in m["variants"]
     ]
-    sheet("Variants", ["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS, vrows, {"variant": 40, "source_url": 60})
+    sheet("Variants", ["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS + ["model_price_min", "model_price_max"], vrows, {"variant": 40, "source_url": 60})
+    mrows = [
+        [m["make"], m["model"], m["market"], mf.get("price_min", {}).get("value"), mf.get("price_max", {}).get("value"), mf.get("price_currency", {}).get("value"), mf.get("trims_priced"), mf.get("price_min", {}).get("note")]
+        for m in models
+        for mf in [m.get("model_fields", {})]
+        if mf
+    ]
+    sheet("Model prices", ["make", "model", "market", "price_min", "price_max", "currency", "trims_priced", "note"], mrows, {"note": 70})
     frows = [
         [m["make"], m["model"], m["market"], v["name"], k, v["fields"][k]["value"], v["fields"][k].get("unit", ""), v["fields"][k]["source_url"], v["fields"][k]["retrieved_at"], v["fields"][k]["evidence"]]
         for m in models

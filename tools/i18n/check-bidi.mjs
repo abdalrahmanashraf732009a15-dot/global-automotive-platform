@@ -3,13 +3,21 @@
  * Standard 6: unisolated Latin tokens inside Arabic strings.
  *
  * Reads every messages/<locale>.json and fails when a string that contains Arabic
- * letters also contains Latin letters outside an isolation range. Two spellings of
- * isolation are accepted, and the code below accepts exactly these two:
+ * letters also contains Latin letters outside an isolation range. Exactly three
+ * spellings of isolation are accepted, and the code below accepts exactly these three:
  *
  *   LRI U+2066 .. PDI U+2069   the Unicode isolate characters, which is what
  *                              Mixed.tsx emits for <bdi dir="ltr" lang="en">
- *   LRM U+200E .. RLM U+200F   the older directional-mark pair, and LRM .. LRM,
- *                              which a translation file can carry by hand
+ *   LRM U+200E .. RLM U+200F   the older directional-mark pair, opening mark LRM,
+ *                              closing mark RLM
+ *   LRM U+200E .. LRM U+200E   the same opening mark closed by itself, which a
+ *                              translation file can carry by hand
+ *
+ * The opening and closing characters are not interchangeable: an RLM on its own does
+ * not open a range, and an LRI that is never closed isolates everything after it. An
+ * unbalanced LRI is reported as a violation rather than silently swallowing the rest
+ * of the string, because that is exactly the case where the Latin token would slip
+ * through unexamined.
  *
  * A term that legitimately stays in English must use one of those, or the component
  * must render it inside <bdi>/dir="ltr".
@@ -34,20 +42,31 @@ const LRM = '\u200E';
 const RLM = '\u200F';
 
 function stripIsolated(value) {
-  // 1. drop every LRI .. PDI range
+  // 1. drop every LRI .. PDI range. An LRI that never closes is not isolation: it is a
+  // broken string, so the remainder is kept for inspection and flagged by unbalanced().
   let out = '';
   let depth = 0;
+  let opened = 0;
+  let closed = 0;
   for (const ch of value) {
     if (ch === LRI) {
       depth += 1;
+      opened += 1;
       continue;
     }
     if (ch === PDI && depth > 0) {
       depth -= 1;
+      closed += 1;
       continue;
     }
     if (depth === 0) out += ch;
   }
+  if (depth > 0) {
+    // keep whatever the unclosed isolate was hiding, so its Latin tokens are examined
+    const tail = value.slice(value.lastIndexOf(LRI) + 1).replaceAll(PDI, '');
+    out += ' ' + tail;
+  }
+  stripIsolated.unbalanced = opened !== closed;
   // 2. drop every run the directional marks bracket: LRM .. RLM and LRM .. LRM
   const marked = new RegExp(`${LRM}[^${LRM}${RLM}]*[${LRM}${RLM}]`, 'g');
   return out.replace(marked, ' ');
@@ -55,9 +74,15 @@ function stripIsolated(value) {
 
 function walk(node, path, out) {
   if (typeof node === 'string') {
-    if (ARABIC.test(node) && LATIN.test(stripIsolated(node))) {
-      const token = (stripIsolated(node).match(/[A-Za-z][A-Za-z0-9 .x\/-]*/) ?? [''])[0].trim();
-      out.push({ path, token, value: node });
+    const stripped = stripIsolated(node);
+    if (ARABIC.test(node) && (LATIN.test(stripped) || stripIsolated.unbalanced)) {
+      const token = (stripped.match(/[A-Za-z][A-Za-z0-9 .x\/-]*/) ?? [''])[0].trim();
+      out.push({
+        path,
+        token: token || 'unbalanced isolate',
+        value: node,
+        unbalanced: stripIsolated.unbalanced,
+      });
     }
     return;
   }
@@ -84,6 +109,10 @@ function selfTest() {
     ['bare Latin after Arabic', 'مرسيدس-بنز Mercedes-Benz', 1],
     ['bare Latin inside Arabic', 'أودي Audi', 1],
     ['only part of the string isolated', `مرسيدس ${LRI}Benz${PDI} AMG`, 1],
+    ['two isolated tokens', `أودي ${LRI}Audi${PDI} و ${LRI}Q8${PDI}`, 0],
+    ['an unclosed LRI does not isolate', `مرسيدس ${LRI}Mercedes-Benz`, 1],
+    ['a PDI with no LRI before it', `مرسيدس ${PDI}Mercedes-Benz`, 1],
+    ['an RLM alone does not open a range', `مرسيدس ${RLM}Mercedes-Benz`, 1],
     ['Arabic only', 'عربية', 0],
     ['Latin only', 'Mercedes-Benz', 0],
   ];
@@ -121,7 +150,11 @@ for (const file of files) {
   walk(json, '', found);
   for (const f of found) {
     violations += 1;
-    console.log(`${file}: ${f.path}: unisolated Latin token "${f.token}" in an Arabic string`);
+    console.log(
+      f.unbalanced
+        ? `${file}: ${f.path}: unbalanced LRI/PDI isolate in an Arabic string (Latin token "${f.token}")`
+        : `${file}: ${f.path}: unisolated Latin token "${f.token}" in an Arabic string`,
+    );
   }
 }
 

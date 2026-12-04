@@ -1,6 +1,6 @@
 # Stage 04 technical review: response
 
-Status: **NOT APPROVED.** This document answers the owner's review of 4 December 2026. Acceptance is the owner's decision alone. Nothing here is tagged, and nothing was merged to `main` for this review.
+Status: **NOT APPROVED.** This document answers the owner's review of 4 December 2026. Acceptance is the owner's decision alone. Nothing is tagged. The pull requests this review produced are now merged to `main`, each with a merge commit, and every merge commit and the CI run that cleared it is listed under "Merge record" below.
 
 Base of everything below: `main` at `0d0e84a5b5af833ad797f92a5a97e5db5f879a25` (the tip when the review arrived).
 
@@ -14,18 +14,33 @@ How to read the labels used throughout:
 
 ## Summary of what changed
 
-Eight pull requests, all open, none merged, each one thing:
+Six pull requests, all merged to `main` as merge commits, each one thing. One pull request (#31) stays out on the owner's decision, and this document (#30) merges last.
 
-| #   | What                                             | Branch                     | Latest head | CI on that head                                                |
-| --- | ------------------------------------------------ | -------------------------- | ----------- | -------------------------------------------------------------- |
-| 25  | Real-device 3D measurement page                  | `feat/real-device-measure` | `c17de80`   | green (run 47348992700)                                        |
-| 26  | Dependency audit: 37 advisories down to 11       | `fix/deps-audit`           | `0a5cadc`   | green (run 47346971199, **re-run** of the same code)           |
-| 27  | Response and error schemas for all 16 operations | `feat/api-contracts`       | `a496449`   | green (run 47348390152, **re-run** of the same code)           |
-| 28  | Playwright WebKit project                        | `feat/webkit`              | `b866716`   | green (run 47356427359): Chromium and WebKit both pass         |
-| 29  | Backup and restore test on PostgreSQL 16         | `test/backup-restore`      | `4fc316b`   | green (run 47347307465)                                        |
-| 30  | This document                                    | `docs/s04-review-response` | this commit | read on the final head                                         |
-| 31  | Dataset hold-back enforced, dataset formatted    | `data/s04-holdback`        | `74afee1`   | no run: the base branch has no workflow trigger                |
-| 32  | Studio switch race fixed (the flaky e2e)         | `fix/studio-switch-race`   | `a3f63e1`   | green on `14077bac` (run 47363405483); cleanup head re-running |
+| #   | What                                             | Branch                     | Head cleared by CI | CI run on that head                             | Merge commit on `main`                     |
+| --- | ------------------------------------------------ | -------------------------- | ------------------ | ----------------------------------------------- | ------------------------------------------ |
+| 26  | Dependency audit: 37 advisories down to 11       | `fix/deps-audit`           | `0a5cadc`          | 47346971199 (**re-run**)                        | `848236bdaa9b28cb75d8138fe9e15deb303e0ea4` |
+| 27  | Response and error schemas for all 16 operations | `feat/api-contracts`       | `a496449`          | 47348390152 (**re-run**)                        | `acf01b768a489b36937c6aa8c3e015f2f9d977c3` |
+| 25  | Real-device 3D measurement page                  | `feat/real-device-measure` | `c17de80`          | 47348992700                                     | `5aa37f2ea7ec5c04b01a2df1d35802a05951b7c6` |
+| 29  | Backup and restore test on PostgreSQL 16         | `test/backup-restore`      | `4fc316b`          | 47347307465                                     | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` |
+| 28  | Playwright WebKit project                        | `feat/webkit`              | `5086d9f`          | 47387094958 (Chromium 29/29 and WebKit 29/29)   | `027756fca79dfbe9e56b62e972c2528572c3d796` |
+| 32  | Studio switch race fixed (the flaky e2e)         | `fix/studio-switch-race`   | `fc99ffc`          | 47388682357                                     | `894504476f8308b2969f4c284eefa10d6c6c7585` |
+| 30  | This document                                    | `docs/s04-review-response` | this commit        | read on the final head                          | the last merge                             |
+| 31  | Dataset hold-back enforced, dataset formatted    | `data/s04-holdback`        | `74afee1`          | no run: the base branch has no workflow trigger | **not merged, on the owner's decision**    |
+
+## Merge record
+
+Every merge below is a merge commit on `main`, not a squash, and each was made only after a green run on the exact head it names.
+
+| Pull request | Merge commit                               | Parents                                                                                                         |
+| ------------ | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| #26          | `848236bdaa9b28cb75d8138fe9e15deb303e0ea4` | `0d0e84a5b5af833ad797f92a5a97e5db5f879a25` (main before) + `0a5cadcaa97842dc3101a86406f931cf1320f79e` (PR head) |
+| #27          | `acf01b768a489b36937c6aa8c3e015f2f9d977c3` | `848236bdaa9b28cb75d8138fe9e15deb303e0ea4` + `a4964496355bd08f6019ee71218f8df59249ab8c`                         |
+| #25          | `5aa37f2ea7ec5c04b01a2df1d35802a05951b7c6` | `acf01b768a489b36937c6aa8c3e015f2f9d977c3` + `c17de80449337aee3e197bf3cde32c340e0d5e71`                         |
+| #29          | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` | `5aa37f2ea7ec5c04b01a2df1d35802a05951b7c6` + `4fc316b508b4519354134efd851cda621477245a`                         |
+| #28          | `027756fca79dfbe9e56b62e972c2528572c3d796` | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` + `5086d9f`                                                          |
+| #32          | `894504476f8308b2969f4c284eefa10d6c6c7585` | `027756fca79dfbe9e56b62e972c2528572c3d796` + `fc99ffc`                                                          |
+
+CI on the tip after the first four merges (`914197aa`): run **47374505622**, all seven jobs green (docker compose; lint, format, types; API tests with the 80% coverage gate; database with the 51 constraint tests, rollback and seed; axe WCAG 2.2 and Lighthouse; web and Storybook build; admin e2e with axe and screenshots).
 
 No tag exists. `v0.2.0` was not created, per "Nothing is tagged until I say so."
 
@@ -134,7 +149,7 @@ The harness is not changed, so the cold number stays honest and comparable.
 
 **Done. WebKit is green, and the work found a real product defect.**
 
-PR #28 runs the whole e2e suite on Playwright WebKit as a separate CI step, so an engine difference cannot hide inside a Chromium result. CI run 47356427359 on head `b866716`: Chromium and WebKit both pass, WebKit 30 of 30, including the login, the admin flow, the studio fallback and the studio memory test.
+PR #28 runs the whole e2e suite on Playwright WebKit as a separate CI step, so an engine difference cannot hide inside a Chromium result. The head that was merged is `5086d9f`, cleared by CI run **47387094958**: all seven jobs green, Chromium 29 of 29 and WebKit 29 of 29, including the login, the admin flow, the CSRF check, the studio fallback and the studio memory test.
 
 Getting there took three real fixes, none of them in the tests:
 
@@ -143,6 +158,8 @@ Getting there took three real fixes, none of them in the tests:
 3. **The studio memory-leak e2e was flaky, and that cause was ours too.** `StudioViewer` published its `loads` counter only on a once-a-second stats tick and had no in-flight signal, so a reader could see a completed load while another was still in flight and sample the geometry count mid-teardown. The viewer now publishes `loads` and a new `inFlight` counter the moment they change; the test waits for a completed load with nothing in flight. The assertion is unchanged (geometries and textures back to baseline), with no tolerance, retry, skip or removal. **Proof: the same spec ran ten times in a row on one head, run 47363405483, 10 of 10 passed**, and the WebKit project passed it on the same head too.
 
 Nothing was removed, skipped, marked expected-failure or given a tolerance to reach this. The two product fixes (the cookie flag and the switch reporting) are product changes, not test changes, and are named here as such.
+
+4. **The e2e login typed before React had hydrated, and that was the last WebKit failure.** After the cookie fix the WebKit run still failed two tests: the admin CSRF test timed out waiting for `/en/admin`, and the API-down test could not find its error alert. Playwright's own failure screenshots from run 47381957539 show why: the email field was **empty** while the password was still filled, so the submitted form carried no email. The tests filled the server-rendered inputs before React hydrated, and React's first render replaced those inputs with its own empty state. The fix is in the tests, not in the app: both specs wait for `form[data-hydrated="true"]` before typing. No timeout was raised, no test was skipped, and no assertion was changed. Proof: run 47387094958, WebKit 29 of 29, with the CSRF test passing in 1.0s (it had been a 90-second timeout) and the API-down test in 760ms.
 
 Still **UNVERIFIED**: real Safari and real iOS. Playwright's WebKit is a Linux build; it shows engine behaviour, not Safari on a phone. No iPhone was used.
 
@@ -183,7 +200,7 @@ This document. The seven points above are answered in order, each with what was 
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | LOD policy                                                | OPEN: the real number is in (all three LODs ~60 FPS on this device); the policy is a product call | owner                               |
 | `next` 16 upgrade to clear the postcss advisories         | OPEN: recommended as its own stage                                                                | owner decides                       |
-| WebKit cookie and admin-console failures                  | FIXED: `COOKIE_SECURE` honoured, test setup fixed; WebKit 30/30 green                             | agent, proven                       |
+| WebKit cookie, login and admin-console failures           | FIXED and MERGED (#28, merge `027756f`): three separate causes, WebKit 29/29 green on `5086d9f`   | agent, proven                       |
 | Arabic Lighthouse flake                                   | OPEN: numbers recorded, cause UNVERIFIED, gate untouched                                          | owner decides whether it needs more |
 | Stage 04 dataset hold-back rule, formatting, reuse rights | hold-back enforced and formatted (PR #31); reuse rights UNVERIFIED                                | owner decides on rights             |
 | Windows and Mac verification                              | NOT DONE                                                                                          | needs a machine of each             |

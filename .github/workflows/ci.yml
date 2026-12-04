@@ -262,6 +262,14 @@ jobs:
       - name: e2e WebKit (same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit
+      # The failure page and Playwright's own report only exist on the runner. Uploading
+      # them is what makes the next WebKit failure diagnosable instead of a guess.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: apps/web/test-results
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:

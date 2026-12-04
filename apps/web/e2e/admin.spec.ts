@@ -10,8 +10,24 @@ async function login(page: Page, locale: string) {
   await page.goto(`/${locale}/login`);
   await page.getByLabel(locale === 'ar' ? 'البريد الإلكتروني' : 'Email').fill(ADMIN_EMAIL);
   await page.getByLabel(locale === 'ar' ? 'كلمة المرور' : 'Password').fill(ADMIN_PASSWORD);
-  await page.getByRole('button', { name: locale === 'ar' ? 'تسجيل الدخول' : 'Sign in' }).click();
-  await page.waitForURL(`**/${locale}/admin**`, { timeout: 30_000 });
+  const submit = page.getByRole('button', {
+    name: locale === 'ar' ? 'تسجيل الدخول' : 'Sign in',
+  });
+  await submit.click();
+  try {
+    await page.waitForURL(`**/${locale}/admin**`, { timeout: 30_000 });
+  } catch (e) {
+    // Diagnostics only; the wait above still decides pass or fail. Without this the
+    // failure page never leaves the runner: test-results is not uploaded otherwise.
+    const alert = await page
+      .locator('.gap-alert[data-tone="error"]')
+      .innerText()
+      .catch(() => '(no alert)');
+    console.log(
+      `login(${locale}) did not reach /${locale}/admin. url=${page.url()} title=${await page.title()} submitDisabled=${await submit.isDisabled().catch(() => 'n/a')} alert=${alert} cookies=${JSON.stringify((await page.context().cookies()).map((c) => [c.name, c.path]))} body=${(await page.locator('body').innerText()).slice(0, 300).replace(/\s+/g, ' ')}`,
+    );
+    throw e;
+  }
 }
 
 async function axeClean(page: Page, label: string) {

@@ -14,6 +14,10 @@ export interface AppConfig {
   rateLimitPerMinute: number;
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
+  /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
+  mediaDir: string;
+  /** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved). */
+  mediaMaxBytes: number;
   /** Redis connection string for the shared rate limit store. Null = in-memory store (local dev / tests). */
   redisUrl: string | null;
   /**
@@ -50,6 +54,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       10,
       1,
     ),
+    mediaDir: env.MEDIA_DIR ?? './.media',
+    mediaMaxBytes: intAtLeast('MEDIA_MAX_BYTES', env.MEDIA_MAX_BYTES, 10_485_760, 1024),
     redisUrl: env.REDIS_URL?.trim() ? env.REDIS_URL.trim() : null,
     rateLimitOnStoreError: storeErrorMode(env.RATE_LIMIT_ON_STORE_ERROR),
     trustProxyHops: intRange('TRUST_PROXY_HOPS', env.TRUST_PROXY_HOPS, 0, 0, 5),

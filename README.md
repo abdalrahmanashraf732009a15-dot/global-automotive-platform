@@ -33,6 +33,7 @@ docker compose up -d            # or: point DATABASE_URL in .env at any PostgreS
 set -a; . ./.env; set +a
 pnpm db:migrate:deploy
 pnpm db:seed
+CREATE_USER_PASSWORD='choose-12-or-more-chars' pnpm --filter @gap/api create-user -- you@example.com admin
 pnpm --filter @gap/api dev      # http://localhost:4000
 pnpm --filter @gap/web dev      # http://localhost:3000/ar and /en
 ```

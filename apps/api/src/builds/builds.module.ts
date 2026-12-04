@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
+import { BuildsController } from './builds.controller';
+import { BuildsService } from './builds.service';
 
-/** Empty module shell. Intentionally has no controllers or providers in Stage 02. */
-@Module({})
+/** Stage 04: the A-B comparison surface over the compare_builds SQL function. */
+@Module({ controllers: [BuildsController], providers: [BuildsService] })
 export class BuildsModule {}

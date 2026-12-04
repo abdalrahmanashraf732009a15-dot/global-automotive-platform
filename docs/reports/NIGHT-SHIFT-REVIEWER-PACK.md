@@ -272,8 +272,8 @@ main                        fca6428  (#39 merged under the owner's approval; not
 #40 data/s04-holdback       bf0c5f2   1 commit   31 files   +214/-0     mergeable null  open
 #41 data/wave1-c            ed18c29   1 commit   12 files  +2761/-202   mergeable true  open
 #42 ci/cost                 24350a4   2 commits   1 file      +81/-2     mergeable null  open
-#43 feat/s04-studio-compare-fitment b739482  7 commits 31 files +1500/-20  mergeable true  open, DRAFT
-#44 docs/s04-night-pack      5612c6a  2 commits   2 files   +311/-0     mergeable null  open, DRAFT
+#43 feat/s04-studio-compare-fitment b739482  7 commits 33 files +1394/-6  mergeable true  open, DRAFT
+#44 docs/s04-night-pack      a204633  3 commits   2 files   +311/-0     mergeable null  open, DRAFT
 ```
 
 `mergeable: null` means GitHub had not finished computing it at read time; it is not a conflict

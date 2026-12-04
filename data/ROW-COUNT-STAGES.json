@@ -292,14 +292,24 @@
       "spec_blocks": 1,
       "after_identical_collapse": 1,
       "post_d3": true
+    },
+    "3-series": {
+      "id": "3-series",
+      "make": "bmw",
+      "model": "3 Series",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
     }
   },
   "totals": {
-    "parsed": 145,
-    "named": 136,
-    "spec_blocks": 88,
-    "collapsed": 96,
-    "pre_d3": 96,
-    "final": 79
+    "parsed": 146,
+    "named": 137,
+    "spec_blocks": 89,
+    "collapsed": 97,
+    "pre_d3": 97,
+    "final": 80
   }
 }

@@ -1,0 +1,140 @@
+{
+  "id": "3-series",
+  "make": "bmw",
+  "model": "3 Series",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+      "retrieved_at": "2026-12-05",
+      "publisher": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+      "terms_of_use": {
+        "position": "unverified",
+        "source_url": null,
+        "retrieved_at": "2026-12-05",
+        "note": "Not read, so nothing is claimed. bmw-saudiarabia.com robots.txt disallows */site/*, and its legal pages sit under that path, so the terms were not fetched."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "320i",
+      "fields": {
+        "engine_description": {
+          "value": "BMW TwinPower Turbo engine",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "section heading over the engine rows: 'BMW TwinPower Turbo engine5'",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "Cylinders/valves 4/4",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "displacement_cc": {
+          "value": 1998,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "Capacity cm3 1998",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "power_hp": {
+          "value": 184,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "Max. output/engine speed 135 (184)/ at 5000 - 6500 rpm",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "the output row is engine output; the mild-hybrid row below it reads '-' for this column",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "torque_nm": {
+          "value": 300,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "Max. torque/engine speed 300/ at 1350 - 4000 rpm",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "same row as the engine output figure",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "electrification": {
+          "value": "none",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "With mild hybrid technology: '-'",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "fuel_tank_l": {
+          "value": 59,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "Tank capacity, approx. 59",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        }
+      },
+      "unavailable": {
+        "fuel_type": "The technical data table has no fuel-type row for this column, and 'petrol' appears only in marketing copy about other engines, so it is not recorded.",
+        "transmission": "No transmission row was read from the table.",
+        "drivetrain": "No drivetrain row was read from the table; this brochure prints xDrive variants as separate columns.",
+        "acceleration_0_100_kph_s": "Not read.",
+        "top_speed_kph": "The row exists but no value sits in this column on page 22.",
+        "length_mm": "Dimensions were not read from this document.",
+        "width_body_mm": "Dimensions were not read from this document.",
+        "height_mm": "Dimensions were not read from this document.",
+        "wheelbase_mm": "Dimensions were not read from this document.",
+        "kerb_weight_kg": "Weight rows were not read.",
+        "boot_capacity_l": "Not read.",
+        "seats": "Not stated in the technical data table.",
+        "model_year": "The brochure states no model year for this column.",
+        "price_min": "No price in this document.",
+        "price_max": "No price in this document.",
+        "price_currency": "No price in this document."
+      },
+      "measurement_definition": "Values as printed in the BMW 3 Series Saloon brochure technical data table, read from the column whose x-position matches the '320i' header. No conversion applied.",
+      "notes": "Only the rows this reading could place unambiguously in the 320i column are recorded. Column assignment was checked against the x-position of every value rather than the visual order, because the header labels are printed vertically.",
+      "provenance": {
+        "hand_entered": true,
+        "reader": "agent",
+        "method": "pdftotext -bbox word positions, page 22, column x 235-275"
+      }
+    }
+  ],
+  "needs_second_source": [],
+  "generation": {
+    "code": null,
+    "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+    "retrieved_at": "2026-12-05",
+    "note": "Not published: THE-3.pdf contains no generation code (G20 does not appear in the document), so no generation is recorded rather than assumed."
+  }
+}

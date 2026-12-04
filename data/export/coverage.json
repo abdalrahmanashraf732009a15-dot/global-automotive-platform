@@ -37,10 +37,10 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 32,
-  "variants": 79,
-  "values_present": 1273,
-  "values_possible": 2686,
+  "models": 33,
+  "variants": 80,
+  "values_present": 1282,
+  "values_possible": 2720,
   "values_without_source": 0,
   "partial_records": [
     {
@@ -49,6 +49,15 @@
       "market": "Germany",
       "variant": "A6 Sedan TFSI quattro 200 kW S tronic",
       "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "variant": "320i",
+      "published": 9,
       "of": 34,
       "level": "partial"
     },
@@ -758,139 +767,139 @@
   "per_field": {
     "body_style": {
       "variants": 14,
-      "of": 79
+      "of": 80
     },
     "fuel_type": {
       "variants": 41,
-      "of": 79
+      "of": 80
     },
     "electrification": {
-      "variants": 2,
-      "of": 79
+      "variants": 3,
+      "of": 80
     },
     "displacement_l": {
       "variants": 71,
-      "of": 79
+      "of": 80
     },
     "displacement_cc": {
-      "variants": 6,
-      "of": 79
+      "variants": 7,
+      "of": 80
     },
     "cylinders": {
-      "variants": 55,
-      "of": 79
+      "variants": 56,
+      "of": 80
     },
     "engine_description": {
-      "variants": 76,
-      "of": 79
+      "variants": 77,
+      "of": 80
     },
     "power_hp": {
-      "variants": 75,
-      "of": 79
+      "variants": 76,
+      "of": 80
     },
     "power_basis": {
-      "variants": 52,
-      "of": 79
+      "variants": 53,
+      "of": 80
     },
     "power_ps": {
       "variants": 3,
-      "of": 79
+      "of": 80
     },
     "torque_nm": {
-      "variants": 73,
-      "of": 79
+      "variants": 74,
+      "of": 80
     },
     "torque_basis": {
-      "variants": 49,
-      "of": 79
+      "variants": 50,
+      "of": 80
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 79
+      "of": 80
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 79
+      "of": 80
     },
     "transmission": {
       "variants": 76,
-      "of": 79
+      "of": 80
     },
     "transmission_code": {
       "variants": 74,
-      "of": 79
+      "of": 80
     },
     "drivetrain": {
       "variants": 51,
-      "of": 79
+      "of": 80
     },
     "drivetrain_code": {
       "variants": 48,
-      "of": 79
+      "of": 80
     },
     "length_mm": {
       "variants": 61,
-      "of": 79
+      "of": 80
     },
     "width_body_mm": {
       "variants": 54,
-      "of": 79
+      "of": 80
     },
     "width_with_mirrors_mm": {
       "variants": 9,
-      "of": 79
+      "of": 80
     },
     "height_mm": {
       "variants": 59,
-      "of": 79
+      "of": 80
     },
     "wheelbase_mm": {
       "variants": 21,
-      "of": 79
+      "of": 80
     },
     "fuel_tank_l": {
-      "variants": 64,
-      "of": 79
+      "variants": 65,
+      "of": 80
     },
     "seats": {
       "variants": 48,
-      "of": 79
+      "of": 80
     },
     "fuel_consumption_km_per_l": {
       "variants": 45,
-      "of": 79
+      "of": 80
     },
     "kerb_weight_kg": {
       "variants": 23,
-      "of": 79
+      "of": 80
     },
     "boot_capacity_l": {
       "variants": 19,
-      "of": 79
+      "of": 80
     },
     "acceleration_0_100_kph_s": {
       "variants": 4,
-      "of": 79
+      "of": 80
     },
     "top_speed_kph": {
       "variants": 12,
-      "of": 79
+      "of": 80
     },
     "model_year": {
       "variants": 62,
-      "of": 79
+      "of": 80
     },
     "price_min": {
       "variants": 8,
-      "of": 79
+      "of": 80
     },
     "price_max": {
       "variants": 8,
-      "of": 79
+      "of": 80
     },
     "price_currency": {
       "variants": 8,
-      "of": 79
+      "of": 80
     }
   },
   "per_model": [
@@ -900,6 +909,13 @@
       "market": "Germany",
       "variants": 1,
       "values_present": 17
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 9
     },
     {
       "make": "bmw",

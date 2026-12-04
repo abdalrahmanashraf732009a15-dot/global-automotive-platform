@@ -1,0 +1,104 @@
+// Lighthouse CI gate: runs each URL N times, takes the median per category,
+// and fails if any median is below the thresholds in lighthouse.config.json.
+// Usage: node scripts/lighthouse-ci.mjs [path/to/lighthouse.config.json]
+// Chrome flags below run WebGL through SwiftShader (software), so /studio
+// scores stay labelled EMULATED and are not a production performance claim.
+import lighthouse from 'lighthouse';
+import { spawn } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const configPath =
+  process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
+const cfg = JSON.parse(readFileSync(configPath, 'utf8'));
+const chromePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
+
+async function launchChrome() {
+  const proc = spawn(chromePath, [
+    '--headless=new',
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--enable-unsafe-swiftshader',
+    '--use-angle=swiftshader',
+    '--remote-debugging-port=0',
+    'about:blank',
+  ]);
+  const port = await new Promise((resolve, reject) => {
+    let buf = '';
+    proc.stderr.on('data', (d) => {
+      buf += d.toString();
+      const m = buf.match(/DevTools listening on ws:\/\/\S+:(\d+)\//);
+      if (m) resolve(Number(m[1]));
+    });
+    proc.on('exit', () => reject(new Error('chrome exited before DevTools was ready')));
+    setTimeout(() => reject(new Error('chrome DevTools port timeout')), 30000);
+  });
+  return { proc, port };
+}
+
+function median(nums) {
+  const s = [...nums].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+}
+
+// Resolve ":first-vehicle" to the first seeded vehicle id from the running API,
+// so CI never hardcodes a UUID.
+const apiBase = (process.env.API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
+const vehicles = await (await fetch(`${apiBase}/vehicles`)).json();
+const firstId = vehicles.items?.[0]?.id;
+if (!firstId) throw new Error(`no vehicles returned by ${apiBase}/vehicles`);
+cfg.urls = cfg.urls.map((u) => u.replace(':first-vehicle', firstId));
+console.log(`Car detail target: vehicle ${firstId}`);
+
+const { proc, port } = await launchChrome();
+const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
+mkdirSync(reportDir, { recursive: true });
+let failed = false;
+const summary = [];
+try {
+  for (const path of cfg.urls) {
+    const url = cfg.baseUrl.replace(/\/$/, '') + path;
+    const runs = [];
+    for (let i = 0; i < cfg.runs; i++) {
+      const res = await lighthouse(url, {
+        port,
+        output: 'json',
+        formFactor: 'mobile',
+        screenEmulation: { mobile: true },
+        onlyCategories: Object.keys(cfg.thresholds),
+        logLevel: 'error',
+      });
+      runs.push(res.lhr);
+    }
+    const last = runs[runs.length - 1];
+    const safe = path.replaceAll('/', '_').replace(/^_/, '') || 'root';
+    writeFileSync(join(reportDir, `lh_${safe}.json`), JSON.stringify(last, null, 2));
+    const row = { url: path };
+    for (const [cat, threshold] of Object.entries(cfg.thresholds)) {
+      const scores = runs.map((r) => r.categories[cat].score);
+      const med = median(scores);
+      row[cat] = med.toFixed(2);
+      const ok = med >= threshold - 1e-9;
+      if (!ok) failed = true;
+      console.log(
+        `${path} ${cat}: median ${med.toFixed(3)} (runs: ${scores
+          .map((s) => s.toFixed(2))
+          .join(', ')}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
+      );
+    }
+    const bad = new Map();
+    for (const r of runs) {
+      for (const a of Object.values(r.audits)) {
+        if (a.score !== null && a.score < 1 && a.scoreDisplayMode !== 'informative') {
+          bad.set(a.id, `${a.id} (${a.score}) ${a.displayValue ?? ''}`);
+        }
+      }
+    }
+    if (bad.size) console.log(`${path} audits below 1: ${[...bad.values()].join(' | ')}`);
+    summary.push(row);
+  }
+  console.table(summary);
+} finally {
+  proc.kill('SIGKILL');
+}
+process.exit(failed ? 1 : 0);

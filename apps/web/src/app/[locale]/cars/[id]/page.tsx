@@ -1,0 +1,109 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
+import { getVehicle, listVehicles } from '@/lib/api';
+import { SourceLink } from '@gap/ui';
+
+type P = { params: Promise<{ locale: string; id: string }> };
+
+// Static generation with 60s revalidation: metadata must be in the initial
+// <head> (a slow async generateMetadata gets streamed into <body>, which
+// Lighthouse and crawlers do not count). CI builds the web app with the API
+// already running; unknown ids still render on demand (dynamicParams default).
+export const revalidate = 60;
+export async function generateStaticParams() {
+  const { items } = await listVehicles();
+  return items.flatMap((v) => [
+    { locale: 'ar', id: v.id },
+    { locale: 'en', id: v.id },
+  ]);
+}
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { locale, id } = await params;
+  const v = await getVehicle(id);
+  if (!v) return {};
+  const title = `${v.year} ${v.make} ${v.model}`;
+  return {
+    title,
+    // No page-level description: this generateMetadata awaits the API, so Next
+    // streams it and the meta tag lands in <body>, where Lighthouse (and some
+    // crawlers) do not count it. The layout's description stays in <head>.
+    alternates: {
+      canonical: `/${locale}/cars/${id}`,
+      languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
+    },
+  };
+}
+
+export default async function Car({ params }: P) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+  const v = await getVehicle(id);
+  if (!v) notFound();
+  const t = await getTranslations('car');
+  const val = (x: unknown) => (x === null || x === undefined ? t('unknown') : String(x));
+  const e = v.engine,
+    d = v.dimensions ?? {};
+  const rows: [string, unknown][] = [
+    [t('power'), e.powerHp],
+    [t('torque'), e.torqueNm],
+    [t('displacement'), e.displacementCc],
+    [t('cylinders'), e.cylinders],
+    [t('length'), d.lengthMm],
+    [t('width'), d.widthMm],
+    [t('height'), d.heightMm],
+    [t('wheelbase'), d.wheelbaseMm],
+  ];
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Car',
+    name: `${v.year} ${v.make} ${v.model}`,
+    brand: { '@type': 'Brand', name: v.make },
+    model: v.model,
+    vehicleModelDate: String(v.year),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <p>
+        <Link href={`/${locale}/cars`}>{t('back')}</Link>
+      </p>
+      <h1 dir="ltr">
+        {v.year} {v.make} {v.model}
+      </h1>
+      <p dir="ltr">
+        {v.trim} · {v.market}
+      </p>
+      <p>{t('noMedia')}</p>
+      <table>
+        <caption style={{ textAlign: 'start', fontWeight: 600 }}>
+          {t('engine')} / {t('dimensions')}
+        </caption>
+        <tbody>
+          {rows.map(([k, x]) => (
+            <tr key={k}>
+              <th scope="row">{k}</th>
+              <td dir="ltr">{val(x)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>{t('sources')}</h2>
+      <ul>
+        {v.sources.map((s) => (
+          <li key={s.url}>
+            <SourceLink
+              name={s.name}
+              url={s.url}
+              retrieved={
+                s.retrievedAt ? `${t('retrieved')} ${s.retrievedAt.slice(0, 10)}` : undefined
+              }
+            />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

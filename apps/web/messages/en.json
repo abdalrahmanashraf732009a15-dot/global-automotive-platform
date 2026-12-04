@@ -1,0 +1,86 @@
+{
+  "brand": "Global Automotive Platform",
+  "nav": {
+    "home": "Home",
+    "cars": "Cars",
+    "language": "العربية",
+    "studio": "Studio"
+  },
+  "home": {
+    "title": "Verified car data, with the source on every number",
+    "lead": "Specs come from manufacturer documents. Photos and 3D models appear only when their licence is approved.",
+    "cta": "Browse cars",
+    "stage": "Stage 02 foundation preview. Not approved."
+  },
+  "cars": {
+    "title": "Cars",
+    "count": "{count} cars",
+    "empty": "No cars match.",
+    "level": "Content level {level}",
+    "verified": "Verified",
+    "year": "Year",
+    "make": "Make",
+    "all": "All"
+  },
+  "car": {
+    "back": "All cars",
+    "engine": "Engine",
+    "dimensions": "Dimensions",
+    "sources": "Sources",
+    "retrieved": "Retrieved",
+    "noMedia": "No licensed photo or 3D model yet.",
+    "unknown": "Not published by the manufacturer",
+    "power": "Power (hp)",
+    "torque": "Torque (Nm)",
+    "displacement": "Displacement (cc)",
+    "cylinders": "Cylinders",
+    "length": "Length (mm)",
+    "width": "Width (mm)",
+    "height": "Height (mm)",
+    "wheelbase": "Wheelbase (mm)",
+    "notFound": "Car not found"
+  },
+  "footer": {
+    "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
+  },
+  "studio": {
+    "title": "Studio (3D spike)",
+    "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
+    "model": "Model",
+    "lod": "Detail level",
+    "coupe": "Generic coupe",
+    "suv": "Generic SUV",
+    "loading": "Loading model…",
+    "stats": "Stats",
+    "credits": "3D model credits",
+    "paint": "Paint",
+    "wheels": "Wheels",
+    "wheelOriginal": "Original wheels",
+    "wheelAero": "Aero disc (self-made)",
+    "wheelSpoke": "Five spoke (self-made)",
+    "env": "Lighting",
+    "envStudio": "Studio HDRI",
+    "envOutdoor": "Outdoor HDRI",
+    "quality": "Quality",
+    "qAuto": "Auto",
+    "qLow": "Low",
+    "qMedium": "Medium",
+    "qHigh": "High",
+    "lodAuto": "Auto",
+    "active": "Active quality",
+    "measureTitle": "Measure on this device",
+    "copyJson": "Copy result as JSON",
+    "copyRow": "Copy row for the sheet",
+    "copied": "Copied",
+    "measuring": "Measuring for 20 seconds… keep the page open.",
+    "canvasHint": "Drag to orbit. Keyboard: focus the viewer and use the arrow keys.",
+    "paints": {
+      "red": "Gloss red",
+      "blue": "Gloss blue",
+      "yellow": "Gloss yellow",
+      "green": "Racing green",
+      "silver": "Silver metallic",
+      "matte": "Matte black"
+    }
+  }
+}

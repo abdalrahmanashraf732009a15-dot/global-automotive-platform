@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+    <script>
+      // Runs first. Any error anywhere on the page is printed in plain text on screen.
+      (function () {
+        function show(msg) {
+          var el = document.getElementById('status');
+          if (el) el.textContent = 'ERROR: ' + msg;
+        }
+        window.addEventListener('error', function (e) {
+          show((e.message || 'script error') + (e.lineno ? ' (line ' + e.lineno + ')' : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          show(String((e.reason && e.reason.message) || e.reason));
+        });
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>قياس أداء الـ 3D على الموبايل / Real-device 3D measurement</title>
@@ -81,8 +96,10 @@
     </p>
     <div id="class"></div>
     <div id="view"></div>
-    <button id="start">ابدأ القياس / Start</button>
-    <p id="status" aria-live="polite"></p>
+    <button id="start" disabled>جاري تحميل كود الصفحة... / Loading page code...</button>
+    <p id="status" aria-live="polite">
+      Page code not started yet. If this line never changes, the page script did not run.
+    </p>
     <div id="result" hidden>
       <button id="copy">انسخ النتيجة / Copy results</button>
       <button id="share">شارك / Share</button>

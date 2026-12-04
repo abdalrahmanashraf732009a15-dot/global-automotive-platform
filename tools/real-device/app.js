@@ -484,6 +484,8 @@ function show(o) {
 }
 
 $('start').addEventListener('click', () => {
+  // First thing on a tap: say so on screen, before any WebGL work.
+  $('status').textContent = 'Start tapped. Starting... / تم الضغط، جاري البدء...';
   run().catch((e) => {
     $('status').textContent = 'FAILED: ' + e;
     $('start').disabled = false;
@@ -505,3 +507,29 @@ $('share')?.addEventListener('click', async () => {
   const t = $('summary').textContent;
   if (navigator.share) await navigator.share({ title: 'Real-device 3D measurement', text: t });
 });
+
+// The page code is loaded and the handler above is attached: only now allow a tap.
+$('start').disabled = false;
+$('start').textContent = 'ابدأ القياس / Start';
+// Probe WebGL now and print the result, so a device without WebGL is visible before Start.
+(function probeWebgl() {
+  let line = 'WebGL: ';
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (!gl) line += 'context is NULL (WebGL not available in this browser)';
+    else {
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      line +=
+        ('WebGL2RenderingContext' in window && gl instanceof window.WebGL2RenderingContext
+          ? 'WebGL2'
+          : 'WebGL1') +
+        ' ok, renderer: ' +
+        r;
+    }
+  } catch (e) {
+    line += 'probe threw: ' + e;
+  }
+  $('status').textContent = 'Ready. Tap Start. / جاهز، اضغط ابدأ. ' + line;
+})();

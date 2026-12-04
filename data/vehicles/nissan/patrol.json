@@ -53,13 +53,6 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400"
         },
-        "torque_nm": {
-          "value": 386,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400",
-          "unit": "Nm"
-        },
         "torque_basis": {
           "value": "engine",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -141,18 +134,19 @@
         }
       },
       "unavailable": [
-        "displacement_cc",
+        "acceleration_0_100_kph_s",
+        "boot_capacity_l",
         "cylinders",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "width_body_mm",
+        "displacement_cc",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
+        "model_year",
+        "power_ps",
         "top_speed_kph",
-        "model_year"
+        "torque_front_nm",
+        "torque_nm",
+        "torque_rear_nm",
+        "width_body_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -165,9 +159,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 270,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 270,999"]
     },
     {
       "name": "SE TITANIUM | SE TITANIUM +",
@@ -209,13 +201,6 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400"
-        },
-        "torque_nm": {
-          "value": 386,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400",
-          "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
@@ -298,18 +283,19 @@
         }
       },
       "unavailable": [
-        "displacement_cc",
+        "acceleration_0_100_kph_s",
+        "boot_capacity_l",
         "cylinders",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "width_body_mm",
+        "displacement_cc",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
+        "model_year",
+        "power_ps",
         "top_speed_kph",
-        "model_year"
+        "torque_front_nm",
+        "torque_nm",
+        "torque_rear_nm",
+        "width_body_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -367,13 +353,6 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400"
-        },
-        "torque_nm": {
-          "value": 386,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400",
-          "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
@@ -456,18 +435,19 @@
         }
       },
       "unavailable": [
-        "displacement_cc",
+        "acceleration_0_100_kph_s",
+        "boot_capacity_l",
         "cylinders",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "width_body_mm",
+        "displacement_cc",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
+        "model_year",
+        "power_ps",
         "top_speed_kph",
-        "model_year"
+        "torque_front_nm",
+        "torque_nm",
+        "torque_rear_nm",
+        "width_body_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -480,9 +460,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 338,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 338,999"]
     },
     {
       "name": "LE T1",
@@ -637,9 +615,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 307,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 307,999"]
     },
     {
       "name": "LE T2",
@@ -794,9 +770,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 332,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 332,999"]
     },
     {
       "name": "LE TITANIUM | PRO-4X",
@@ -1109,9 +1083,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 380,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 380,999"]
     },
     {
       "name": "LE PLATINUM CITY",
@@ -1266,9 +1238,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 422,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 422,999"]
     },
     {
       "name": "NISMO",
@@ -1423,9 +1393,39 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 450,999"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 450,999"]
+    }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "SE T2",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model",
+      "held_value": 386,
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Max. torque, Nm @ rpm 386 @ 4,400"
+    },
+    {
+      "variant": "SE TITANIUM | SE TITANIUM +",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model",
+      "held_value": 386,
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Max. torque, Nm @ rpm 386 @ 4,400"
+    },
+    {
+      "variant": "SE PLATINUM CITY",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model",
+      "held_value": 386,
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Max. torque, Nm @ rpm 386 @ 4,400"
     }
   ]
 }

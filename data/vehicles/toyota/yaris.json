@@ -124,9 +124,8 @@
         "height_mm": "overall height",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     }
-  ]
+  ],
+  "needs_second_source": []
 }

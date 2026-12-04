@@ -102,9 +102,8 @@
         "power_hp": "engine output",
         "torque_nm": "engine torque"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     }
-  ]
+  ],
+  "needs_second_source": []
 }

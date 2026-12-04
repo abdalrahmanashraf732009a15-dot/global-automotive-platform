@@ -124,9 +124,7 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "GL HEV",
@@ -356,5 +354,6 @@
       },
       "notes": []
     }
-  ]
+  ],
+  "needs_second_source": []
 }

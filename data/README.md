@@ -27,7 +27,6 @@ Each model file has `variants[]` (the trims or engine versions the source page l
 5. Where a page lists grade names separately from the spec blocks (Mitsubishi), names are matched by page order and the variant name says so. Where no name is shown the variant says so.
 6. Pages were fetched politely (one request per page, robots.txt read first). Sites whose robots.txt could not be read or whose terms restrict reuse were left out (Hyundai UAE, Kia UAE).
 
-
 ## Fields added after the first review (4 Dec 2026)
 
 - `width_body_mm` and `width_with_mirrors_mm` are separate fields. The Nissan Patrol page

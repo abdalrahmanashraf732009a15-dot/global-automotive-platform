@@ -135,9 +135,7 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R",
@@ -392,5 +390,6 @@
       },
       "notes": []
     }
-  ]
+  ],
+  "needs_second_source": []
 }

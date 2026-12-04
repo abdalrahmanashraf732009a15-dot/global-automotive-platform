@@ -103,9 +103,7 @@
         "torque_nm": "engine torque (engine torque)",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "Limited",
@@ -200,5 +198,6 @@
       },
       "notes": []
     }
-  ]
+  ],
+  "needs_second_source": []
 }

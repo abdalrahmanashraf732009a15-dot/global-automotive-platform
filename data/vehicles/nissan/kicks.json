@@ -153,9 +153,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 89,599"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 89,599"]
     },
     {
       "name": "SV+",
@@ -298,9 +296,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 101,399"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 101,399"]
     },
     {
       "name": "SL",
@@ -443,9 +439,8 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 111,399"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 111,399"]
     }
-  ]
+  ],
+  "needs_second_source": []
 }

@@ -93,11 +93,29 @@ def main():
             r = trim_engine_conflict(v)
             if r:
                 flags.append({"variant": v["name"], "field": "displacement_l", "value": v["fields"].get("displacement_l", {}).get("value"), "reason": r})
+        # Enforce the hold-back: a flagged value is moved out of `fields` (so no export,
+        # page or downstream consumer can publish it) and its evidence is kept in the flag
+        # record, so nothing is lost and the doc still says where it came from.
+        for fl in flags:
+            v = next((x for x in model["variants"] if x["name"] == fl["variant"]), None)
+            if not v or fl["field"] not in v["fields"]:
+                continue
+            held = v["fields"].pop(fl["field"])
+            fl["held_value"] = held.get("value")
+            fl["source_url"] = held.get("source_url")
+            fl["retrieved_at"] = held.get("retrieved_at")
+            fl["evidence"] = held.get("evidence")
+            if fl["field"] not in v["unavailable"]:
+                v["unavailable"].append(fl["field"])
+                v["unavailable"].sort()
         model["needs_second_source"] = flags
         f.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         total += len(flags)
         for fl in flags:
-            report.append(f"- {model['make']} {model['model']} | {fl['variant']} | {fl['field']} = {fl['value']} | {fl['reason']}")
+            report.append(
+                f"- {model['make']} {model['model']} | {fl['variant']} | {fl['field']} = {fl['value']} | {fl['reason']}"
+                f" | source: {fl.get('source_url')} | held out of the model file"
+            )
     lines = ["# Values waiting for a second source", "",
              "Written by `tools/dataset/validate.py`. A flagged value is not published until an",
              "independent second source agrees with it.", "",

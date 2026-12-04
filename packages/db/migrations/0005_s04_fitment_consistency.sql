@@ -1,3 +1,4 @@
+-- Up Migration
 -- ---------------------------------------------------------------------------
 -- Standard 4, the other direction: a fitment that is offered must not lose the
 -- record that justified it.
@@ -42,3 +43,7 @@ DROP TRIGGER IF EXISTS trg_compat_record_stays_offered ON compatibility_records;
 CREATE TRIGGER trg_compat_record_stays_offered
   BEFORE UPDATE OF verification_status OR DELETE ON compatibility_records
   FOR EACH ROW EXECUTE FUNCTION assert_compat_record_stays_offered();
+
+-- Down Migration
+DROP TRIGGER IF EXISTS trg_compat_record_stays_offered ON compatibility_records;
+DROP FUNCTION IF EXISTS assert_compat_record_stays_offered();

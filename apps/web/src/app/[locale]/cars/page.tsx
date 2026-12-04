@@ -38,13 +38,13 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   const { items } = await listVehicles();
   const makes = [...new Set(items.map((v) => v.make))];
   return (
-    <>
+    <div className="wrap page">
       <h1>{t('title')}</h1>
       <Suspense
         fallback={<CarsListView locale={locale} items={items} makes={makes} activeMake={null} />}
       >
         <CarsBrowser locale={locale} items={items} makes={makes} />
       </Suspense>
-    </>
+    </div>
   );
 }

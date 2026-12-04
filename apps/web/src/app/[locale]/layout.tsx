@@ -31,6 +31,20 @@ export async function generateMetadata({
   };
 }
 
+type WerksMessages = {
+  brand: string;
+  nav: { home: string; cars: string; studio: string; language: string };
+  footer: { note: string };
+  werks: {
+    brand: string;
+    skip: string;
+    nav: { catalog: string; studio: string; mods: string; garage: string };
+    langShort: string;
+    langLabel: string;
+    footer: { truth: string; sources: string; real: string; credits: string; rights: string };
+  };
+};
+
 export default async function LocaleLayout({
   children,
   params,
@@ -42,29 +56,56 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  const m = messages as unknown as {
-    brand: string;
-    nav: { home: string; cars: string; studio: string; language: string };
-    footer: { note: string };
-  };
+  const m = messages as unknown as WerksMessages;
+  const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
+  const otherDir = other === 'ar' ? 'rtl' : 'ltr';
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <header>
-            <strong>{m.brand}</strong>
-            <nav aria-label="Main">
-              <Link href={`/${locale}`}>{m.nav.home}</Link>
-              <Link href={`/${locale}/cars`}>{m.nav.cars}</Link>
-              <Link href={`/${locale}/studio`}>{m.nav.studio}</Link>
-              <Link href={`/${other}`} lang={other} dir="auto">
-                {m.nav.language}
+          <a className="skip" href="#content">
+            {w.skip}
+          </a>
+          <header className="top">
+            <div className="wrap inner">
+              <Link className="brand" href={`/${locale}`}>
+                {w.brand}
               </Link>
-            </nav>
+              <nav className="links" aria-label={w.brand}>
+                <Link href={`/${locale}/cars`}>{w.nav.catalog}</Link>
+                <Link href={`/${locale}/studio`}>{w.nav.studio}</Link>
+                <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
+                <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
+              </nav>
+              {/* The language switch sits outside the nav so it stays reachable
+                  when the nav links are hidden on narrow screens. */}
+              <Link
+                className="lang"
+                href={`/${other}`}
+                hrefLang={other}
+                lang={other}
+                dir={otherDir}
+                aria-label={w.langLabel}
+              >
+                {w.langShort}
+              </Link>
+            </div>
           </header>
           <main id="content">{children}</main>
-          <footer>{m.footer.note}</footer>
+          <footer>
+            <div className="wrap foot">
+              <p style={{ margin: 0, maxWidth: '46ch' }}>{w.footer.truth}</p>
+              <ul className="foot-links">
+                <li>{w.footer.sources}</li>
+                <li>{w.footer.real}</li>
+                <li>
+                  <Link href={`/${locale}/studio#credits`}>{w.footer.credits}</Link>
+                </li>
+                <li>© 2026</li>
+              </ul>
+            </div>
+          </footer>
         </NextIntlClientProvider>
       </body>
     </html>

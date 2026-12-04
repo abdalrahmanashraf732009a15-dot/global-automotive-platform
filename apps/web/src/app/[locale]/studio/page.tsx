@@ -8,7 +8,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   setRequestLocale(locale);
   const t = await getTranslations('studio');
   return (
-    <>
+    <div className="wrap page">
       <h1>{t('title')}</h1>
       <p>
         <span className="note">{t('spike')}</span>
@@ -62,6 +62,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

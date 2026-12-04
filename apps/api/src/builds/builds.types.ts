@@ -13,6 +13,17 @@ export class BuildComparisonRow {
   materialB!: string | null;
   @ApiProperty({ enum: ['same', 'changed', 'only_in_a', 'only_in_b'] })
   state!: 'same' | 'changed' | 'only_in_a' | 'only_in_b';
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description:
+      'Slot name for display. Null when the slot row is gone; the id is then the fallback.',
+  })
+  slotName!: string | null;
+  @ApiProperty({ type: String, nullable: true, description: 'Option A name, null when unset' })
+  optionAName!: string | null;
+  @ApiProperty({ type: String, nullable: true, description: 'Option B name, null when unset' })
+  optionBName!: string | null;
 }
 
 export class BuildComparison {

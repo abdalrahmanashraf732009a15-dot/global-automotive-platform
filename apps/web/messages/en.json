@@ -90,7 +90,13 @@
       "title": "Camera views",
       "interior": "Interior",
       "exterior": "Exterior",
-      "none": "No camera views are stored for this model."
+      "none": "No camera views are stored for this model.",
+      "codes": {
+        "exterior_front_quarter": "Front quarter",
+        "interior_driver": "Driver",
+        "interior_dashboard": "Dashboard",
+        "interior_seats": "Rear seats"
+      }
     },
     "compare": {
       "title": "Build comparison",
@@ -98,9 +104,15 @@
       "same": "Identical",
       "none": "No recorded differences between these two builds.",
       "slot": "Slot",
-      "buildA": "Build A",
-      "buildB": "Build B",
-      "state": "State"
+      "buildA": "A",
+      "buildB": "B",
+      "state": "State",
+      "states": {
+        "changed": "changed",
+        "same": "identical",
+        "only_in_a": "only in A",
+        "only_in_b": "only in B"
+      }
     }
   },
   "admin": {

@@ -11,7 +11,13 @@ export default async function StudioPresets({
   labels,
 }: {
   modelId: string;
-  labels: { title: string; interior: string; exterior: string; none: string };
+  labels: {
+    title: string;
+    interior: string;
+    exterior: string;
+    none: string;
+    codes: Record<string, string>;
+  };
 }) {
   const presets = await listCameraPresets(modelId);
   if (!presets) {

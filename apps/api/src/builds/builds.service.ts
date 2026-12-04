@@ -9,6 +9,9 @@ interface Row {
   material_a: string | null;
   material_b: string | null;
   state: BuildComparisonRow['state'];
+  slot_name: string | null;
+  option_a_name: string | null;
+  option_b_name: string | null;
 }
 
 /**
@@ -52,9 +55,17 @@ export class BuildsService {
       this.configurationOf(buildA),
       this.configurationOf(buildB),
     ]);
+    /* The function answers with ids. A comparison a person reads needs the slot and option
+       names, so they are joined here and the ids stay as the fallback. */
     const rows = await this.db.query<Row>(
-      `SELECT slot_id, option_a, option_b, material_a, material_b, state
-         FROM compare_builds($1, $2)`,
+      `SELECT cb.slot_id, cb.option_a, cb.option_b, cb.material_a, cb.material_b, cb.state,
+              s.node_name       AS slot_name,
+              oa.name           AS option_a_name,
+              ob.name           AS option_b_name
+         FROM compare_builds($1, $2) cb
+         LEFT JOIN vehicle_customization_slots s ON s.id = cb.slot_id
+         LEFT JOIN customization_options oa ON oa.id = cb.option_a
+         LEFT JOIN customization_options ob ON ob.id = cb.option_b`,
       [configA, configB],
     );
     const mapped: BuildComparisonRow[] = rows.map((r) => ({
@@ -64,6 +75,9 @@ export class BuildsService {
       materialA: r.material_a,
       materialB: r.material_b,
       state: r.state,
+      slotName: r.slot_name,
+      optionAName: r.option_a_name,
+      optionBName: r.option_b_name,
     }));
     return {
       buildA,

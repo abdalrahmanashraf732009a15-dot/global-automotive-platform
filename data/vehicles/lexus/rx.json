@@ -309,13 +309,6 @@
           "evidence": "Horsepower : 247 hp",
           "unit": "hp"
         },
-        "torque_nm": {
-          "value": 239,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 239 Nm/4300-4500 rpm",
-          "unit": "Nm"
-        },
         "transmission": {
           "value": "E-CVT",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -392,21 +385,22 @@
         }
       },
       "unavailable": [
-        "fuel_type",
-        "displacement_cc",
+        "acceleration_0_100_kph_s",
         "cylinders",
+        "displacement_cc",
+        "fuel_type",
+        "kerb_weight_kg",
+        "model_year",
         "power_basis",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
         "torque_basis",
         "torque_front_nm",
+        "torque_nm",
         "torque_rear_nm",
-        "width_with_mirrors_mm",
-        "kerb_weight_kg",
-        "acceleration_0_100_kph_s",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "width_with_mirrors_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output",
@@ -552,6 +546,18 @@
         "wheelbase_mm": "wheelbase"
       },
       "notes": []
+    }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "RX 350h BH",
+      "field": "torque_nm",
+      "value": 239.0,
+      "reason": "239.0 is more than 40 percent away from the median 430.0 for this model",
+      "held_value": 239,
+      "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Torque : 239 Nm/4300-4500 rpm"
     }
   ]
 }

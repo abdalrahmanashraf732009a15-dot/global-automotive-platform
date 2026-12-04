@@ -22,12 +22,6 @@
           "evidence": "Engine Displacement: 6-cylinder, 3.0 L (gasoline)",
           "unit": "L"
         },
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
-        },
         "engine_description": {
           "value": "6-cylinder, 3.0 L (gasoline)",
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
@@ -76,37 +70,36 @@
         }
       },
       "unavailable": [
+        "acceleration_0_100_kph_s",
         "body_style",
-        "fuel_type",
+        "boot_capacity_l",
+        "cylinders",
         "displacement_cc",
+        "fuel_type",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
         "power_basis",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
         "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "width_body_mm",
+        "width_with_mirrors_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -205,9 +198,7 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -306,9 +297,7 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -407,9 +396,7 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -502,9 +489,7 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     }
   ],
   "model_fields": {
@@ -528,5 +513,23 @@
       "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 8
-  }
+  },
+  "needs_second_source": [
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model",
+      "held_value": 6,
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    }
+  ]
 }

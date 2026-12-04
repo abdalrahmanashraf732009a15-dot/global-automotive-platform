@@ -21,19 +21,6 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
         },
-        "displacement_l": {
-          "value": 4.0,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
-        },
         "engine_description": {
           "value": "4.0L, 6-CYLINDER, PETROL, VVT-I",
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
@@ -99,13 +86,6 @@
           "evidence": "Dimensions L - W - H (mm): 5405 - 1800 - 1970",
           "unit": "mm"
         },
-        "fuel_tank_l": {
-          "value": 180,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 180L",
-          "unit": "L"
-        },
         "seats": {
           "value": 2,
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
@@ -128,20 +108,23 @@
         }
       },
       "unavailable": [
+        "acceleration_0_100_kph_s",
         "body_style",
+        "boot_capacity_l",
+        "cylinders",
         "displacement_cc",
+        "displacement_l",
+        "fuel_tank_l",
+        "model_year",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
         "torque_front_nm",
         "torque_rear_nm",
-        "width_with_mirrors_mm",
         "wheelbase_mm",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "width_with_mirrors_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -160,19 +143,6 @@
       "fields": {
         "fuel_type": {
           "value": "Petrol",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
-        },
-        "displacement_l": {
-          "value": 4.0,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 6,
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
@@ -271,20 +241,22 @@
         }
       },
       "unavailable": [
+        "acceleration_0_100_kph_s",
         "body_style",
+        "boot_capacity_l",
+        "cylinders",
         "displacement_cc",
+        "displacement_l",
+        "model_year",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
         "torque_front_nm",
         "torque_rear_nm",
-        "width_with_mirrors_mm",
         "wheelbase_mm",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "width_with_mirrors_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -301,19 +273,6 @@
       "fields": {
         "fuel_type": {
           "value": "Petrol",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
-        },
-        "displacement_l": {
-          "value": 4.0,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 6,
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
@@ -383,19 +342,6 @@
           "evidence": "Dimensions L - W - H (mm): 5405 - 1870 - 1945 (mm)",
           "unit": "mm"
         },
-        "fuel_tank_l": {
-          "value": 130,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 130 L",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Number of Passenegrs: 5 Passengers (including Driver)"
-        },
         "fuel_consumption_km_per_l": {
           "value": 8.0,
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
@@ -412,20 +358,24 @@
         }
       },
       "unavailable": [
+        "acceleration_0_100_kph_s",
         "body_style",
+        "boot_capacity_l",
+        "cylinders",
         "displacement_cc",
+        "displacement_l",
+        "fuel_tank_l",
+        "model_year",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
         "torque_front_nm",
         "torque_rear_nm",
-        "width_with_mirrors_mm",
         "wheelbase_mm",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "width_with_mirrors_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -954,6 +904,98 @@
         "height_mm": "overall height"
       },
       "notes": []
+    }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+      "field": "displacement_l",
+      "value": 4.0,
+      "reason": "4.0 is more than 40 percent away from the median 2.8 for this model",
+      "held_value": 4.0,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
+    },
+    {
+      "variant": "S-DLX - SC 4x4 AT",
+      "field": "displacement_l",
+      "value": 4.0,
+      "reason": "4.0 is more than 40 percent away from the median 2.8 for this model",
+      "held_value": 4.0,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
+    },
+    {
+      "variant": "S-DLX - DC 4x4 AT",
+      "field": "displacement_l",
+      "value": 4.0,
+      "reason": "4.0 is more than 40 percent away from the median 2.8 for this model",
+      "held_value": 4.0,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
+    },
+    {
+      "variant": "S-DLX - DC 4x4 AT",
+      "field": "seats",
+      "value": 5.0,
+      "reason": "5.0 is more than 40 percent away from the median 2.0 for this model",
+      "held_value": 5,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Number of Passenegrs: 5 Passengers (including Driver)"
+    },
+    {
+      "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model",
+      "held_value": 6,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
+    },
+    {
+      "variant": "S-DLX - SC 4x4 AT",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model",
+      "held_value": 6,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
+    },
+    {
+      "variant": "S-DLX - DC 4x4 AT",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model",
+      "held_value": 6,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
+    },
+    {
+      "variant": "S-DLX - DC 4x4 AT",
+      "field": "fuel_tank_l",
+      "value": 130.0,
+      "reason": "same model also publishes 180.0 L (DX - SC 4x4 AT | DLX1 - SC 4x4 AT)",
+      "held_value": 130,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Fuel Tank Capacity (Liter): 130 L"
+    },
+    {
+      "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+      "field": "fuel_tank_l",
+      "value": 180.0,
+      "reason": "same model also publishes 130.0 L (S-DLX - DC 4x4 AT)",
+      "held_value": 180,
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "retrieved_at": "2026-12-04",
+      "evidence": "Fuel Tank Capacity (Liter): 180L"
     }
   ]
 }

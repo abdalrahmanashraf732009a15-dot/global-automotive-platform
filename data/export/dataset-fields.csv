@@ -11,7 +11,6 @@ chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec ta
 chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),torque_nm,623.7,Nm,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,623.7 Nm Max available torque
 chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),transmission,10-speed automatic,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission
 lexus,ES,Saudi Arabia,ES 350 Premium,body_style,Luxury Medium Sedan,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Body Style : Luxury Medium Sedan
-lexus,ES,Saudi Arabia,ES 350 Premium,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,ES,Saudi Arabia,ES 350 Premium,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine : I4 Hybrid
 lexus,ES,Saudi Arabia,ES 350 Premium,power_hp,244,hp,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Horsepower : 244 hp
 lexus,ES,Saudi Arabia,ES 350 Premium,torque_nm,237,Nm,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Torque : 237 Nm/3600-5000 rpm
@@ -27,7 +26,6 @@ lexus,ES,Saudi Arabia,ES 350 Premium,fuel_consumption_km_per_l,27.7,km/L,https:/
 lexus,ES,Saudi Arabia,ES 350 Premium,boot_capacity_l,441,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Cargo Capacity (L) : 441
 lexus,ES,Saudi Arabia,ES 350 Premium,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Top Speed : 200 KM
 lexus,ES,Saudi Arabia,ES 350 Luxury,body_style,Luxury Medium Sedan,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Body Style : Luxury Medium Sedan
-lexus,ES,Saudi Arabia,ES 350 Luxury,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,ES,Saudi Arabia,ES 350 Luxury,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine : I4 Hybrid
 lexus,ES,Saudi Arabia,ES 350 Luxury,power_hp,244,hp,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Horsepower : 244 hp
 lexus,ES,Saudi Arabia,ES 350 Luxury,torque_nm,237,Nm,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Torque : 237 Nm/3600-5000 rpm
@@ -42,7 +40,6 @@ lexus,ES,Saudi Arabia,ES 350 Luxury,fuel_consumption_km_per_l,27.7,km/L,https://
 lexus,ES,Saudi Arabia,ES 350 Luxury,boot_capacity_l,441,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Cargo Capacity (L) : 441
 lexus,ES,Saudi Arabia,ES 350 Luxury,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Top Speed : 200 KM
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,body_style,Luxury Medium Sedan,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Body Style : Luxury Medium Sedan
-lexus,ES,Saudi Arabia,ES 350 Luxury AWD,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine : I4 Hybrid
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,power_hp,244,hp,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Horsepower : 244 hp
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,torque_nm,237,Nm,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Torque : 237 Nm/3600-5000 rpm
@@ -100,7 +97,6 @@ lexus,LX,Saudi Arabia,LX 600 VP,width_body_mm,1990,mm,https://www.lexus.com.sa/e
 lexus,LX,Saudi Arabia,LX 600 VP,height_mm,1895,mm,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Height (mm) : 1895
 lexus,LX,Saudi Arabia,LX 600 VP,wheelbase_mm,2850,mm,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Wheelbase (mm) : 2850
 lexus,LX,Saudi Arabia,LX 600 VP,fuel_tank_l,110,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Fuel Tank Capacity (L) : 110
-lexus,LX,Saudi Arabia,LX 600 VP,seats,4,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Seating Capacity : 4
 lexus,LX,Saudi Arabia,LX 600 VP,fuel_consumption_km_per_l,10.1,km/L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Fuel Economy Combined : 10.1 KM/L
 lexus,LX,Saudi Arabia,LX 600 VP,boot_capacity_l,767,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Cargo Capacity (L) : 767
 lexus,LX,Saudi Arabia,LX 600 VP,top_speed_kph,210,km/h,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Top Speed : 210 KM
@@ -167,7 +163,6 @@ lexus,RX,Saudi Arabia,RX 350h BH,body_style,Luxury Medium SUV,,https://www.lexus
 lexus,RX,Saudi Arabia,RX 350h BH,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,RX,Saudi Arabia,RX 350h BH,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine : I4 Hybrid
 lexus,RX,Saudi Arabia,RX 350h BH,power_hp,247,hp,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Horsepower : 247 hp
-lexus,RX,Saudi Arabia,RX 350h BH,torque_nm,239,Nm,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Torque : 239 Nm/4300-4500 rpm
 lexus,RX,Saudi Arabia,RX 350h BH,transmission,E-CVT,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Transmission : E-CVT
 lexus,RX,Saudi Arabia,RX 350h BH,drivetrain,All-Wheel Drive,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Drivetrain : All-Wheel Drive
 lexus,RX,Saudi Arabia,RX 350h BH,length_mm,4890,mm,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Length (mm) : 4890
@@ -245,7 +240,6 @@ mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,height_mm,1775,mm,https://mitsubishi-mo
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,75,L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel Tank Capacity: 75 L
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,13.7,km/L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel consumption : 13.7 KM/L
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,displacement_l,3.0,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
-mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,cylinders,6,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,engine_description,"6-cylinder, 3.0 L (gasoline)",,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Engine Displacement: 6-cylinder, 3.0 L (gasoline)"
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,power_hp,215,hp,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Maximum Power: 215 hp at 6,000 rpm"
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,torque_nm,285,Nm,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Maximum Torque: 285 N·m at 4,000 rpm"
@@ -390,7 +384,6 @@ nissan,Patrol,Saudi Arabia,SE T2,displacement_l,3.8,L,https://en.nissan-saudiara
 nissan,Patrol,Saudi Arabia,SE T2,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
 nissan,Patrol,Saudi Arabia,SE T2,power_hp,316,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
 nissan,Patrol,Saudi Arabia,SE T2,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
-nissan,Patrol,Saudi Arabia,SE T2,torque_nm,386,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,Saudi Arabia,SE T2,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,Saudi Arabia,SE T2,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,Saudi Arabia,SE T2,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
@@ -409,7 +402,6 @@ nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,displacement_l,3.8,L,http
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,power_hp,316,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
-nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,torque_nm,386,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
@@ -428,7 +420,6 @@ nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,displacement_l,3.8,L,https://en.niss
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,power_hp,316,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
-nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,torque_nm,386,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
@@ -749,8 +740,6 @@ toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,height_mm,1835,mm,https://www.toyota.co
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,seats,7,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Number of Passengers: 7 Passengers (including Driver)
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,fuel_consumption_km_per_l,14.2,km/L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Fuel Consumption (Km/L): 14.2 Km/L
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,fuel_type,Gasoline,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
-toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
-toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,cylinders,6,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,engine_description,"4.0 L, 6-Cylinder (Gasoline)",,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,power_hp,235,hp,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Max Output (hp): 235 HP
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Max Output (hp): 235 HP
@@ -782,7 +771,6 @@ toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,cylinders,4,,https://www.toyota.com.
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,engine_description,"2.7L , 4 cylinders, Petrol, VVT-I",,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,power_hp,164,hp,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 164 HP / 5200 rpm
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 164 HP / 5200 rpm
-toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,torque_nm,245,Nm,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Torque : 245 NM / 4000 rpm
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Torque : 245 NM / 4000 rpm
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,transmission,5 Speed Manual Transmission,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,5 Speed Manual Transmission
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Four Wheel Drive (4x4)
@@ -824,7 +812,6 @@ toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,length_mm,5320,mm,https://www.t
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,width_body_mm,1855,mm,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Dimensions L - W - H (mm): 5320 - 1855 - 1795
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,height_mm,1795,mm,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Dimensions L - W - H (mm): 5320 - 1855 - 1795
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,fuel_tank_l,80,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Tank: 80 L
-toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,2 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,fuel_consumption_km_per_l,14.7,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 14.7 Km/L
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,kerb_weight_kg,1910,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1910
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
@@ -833,7 +820,6 @@ toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,cylinders,4,,https://www.toyota.com
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,engine_description,"2.7L , 4 cylinders, Petrol, VVT-I",,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,power_hp,164,hp,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 164 HP / 5200 rpm
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 164 HP / 5200 rpm
-toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,torque_nm,245,Nm,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Torque : 245 NM / 4000 rpm
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Torque : 245 NM / 4000 rpm
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,transmission,5 Speed Manual Transmission,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,5 Speed Manual Transmission
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Four Wheel Drive (4x4)
@@ -850,7 +836,6 @@ toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,cylinders,4,,https://www.toyota
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,engine_description,"2.7L , 4 cylinders, Petrol, VVT-I",,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,power_hp,164,hp,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 164 HP / 5200 rpm
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 164 HP / 5200 rpm
-toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,torque_nm,245,Nm,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Torque : 245 NM / 4000 rpm
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Torque : 245 NM / 4000 rpm
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,transmission,6 Speed Automatic Transmission,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,6 Speed Automatic Transmission
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Four Wheel Drive (4x4)
@@ -862,8 +847,6 @@ toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,seats,5,,https://www.toyota.com
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,fuel_consumption_km_per_l,10.0,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 10.0 Km/L
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,kerb_weight_kg,1940,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1940
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
-toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
-toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,engine_description,"4.0L , 6 cylinders ,Petrol, VVT-I",,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,power_hp,235,hp,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 235 HP / 5200 rpm
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Max Output : 235 HP / 5200 rpm
@@ -1025,8 +1008,6 @@ toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,fuel_tank_l,98,L,https://www.
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,seats,7,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,fuel_consumption_km_per_l,11.7,km/L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Consumption: 11.7 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,engine_description,"4.0L, 6-CYLINDER, PETROL, VVT-I",,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,power_hp,228,hp,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 228 HP / 5200 RPM (170 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 228 HP / 5200 RPM (170 KW)
@@ -1037,13 +1018,10 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,dri
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,width_body_mm,1800,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,height_mm,1970,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,fuel_tank_l,180,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 180L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passengers: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,fuel_consumption_km_per_l,8.0,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 8.0 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,kerb_weight_kg,2085,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2085
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,engine_description,"4.0 L, 6-CYLINDER, PETROL, VVT-I",,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,power_hp,228,hp,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 228 HP / 5200 RPM (170 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 228 HP / 5200 RPM (170 KW)
@@ -1059,8 +1037,6 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,seats,2,,https://ww
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,fuel_consumption_km_per_l,8.0,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 8.0 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,kerb_weight_kg,2085,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2085 KG
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,engine_description,"4.0 L, 6-CYLINDER, PETROL, VVT-I",,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,power_hp,228,hp,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 228 HP / 5200 RPM (170 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 228 HP / 5200 RPM (170 KW)
@@ -1071,8 +1047,6 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,drivetrain,Power Tr
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1945 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,width_body_mm,1870,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1945 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,height_mm,1945,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1945 (mm)
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,fuel_tank_l,130,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 130 L
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,seats,5,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 5 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,fuel_consumption_km_per_l,8.0,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 8.0 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,kerb_weight_kg,2285,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2285 KG
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"

@@ -315,9 +315,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting from: EGP 820,000"
-      ]
+      "notes": ["price as published for this grade on starting from: EGP 820,000"]
     },
     {
       "name": "SUNNY Mid",
@@ -479,9 +477,7 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting from: EGP 858,000"
-      ]
+      "notes": ["price as published for this grade on starting from: EGP 858,000"]
     },
     {
       "name": "SUNNY Super Saloon",
@@ -643,9 +639,8 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting from: EGP 898,000"
-      ]
+      "notes": ["price as published for this grade on starting from: EGP 898,000"]
     }
-  ]
+  ],
+  "needs_second_source": []
 }

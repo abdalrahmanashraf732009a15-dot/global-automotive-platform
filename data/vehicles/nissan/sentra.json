@@ -172,9 +172,8 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting from: EGP 1,050,000"
-      ]
+      "notes": ["price as published for this grade on starting from: EGP 1,050,000"]
     }
-  ]
+  ],
+  "needs_second_source": []
 }

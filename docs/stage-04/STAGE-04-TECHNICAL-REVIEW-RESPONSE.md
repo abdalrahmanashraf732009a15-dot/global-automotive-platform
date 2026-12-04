@@ -91,13 +91,32 @@ What one run records: first-load TTFV and a TTI proxy (5 consecutive frames of 5
 
 What the page refuses to do: it prints "REAL DEVICE" only on an Android phone browser with a non-software GPU. Everywhere else it prints "NOT A REAL-DEVICE RESULT" in red, and the result is stored with `realDevice: false`.
 
-Testing so far: headless Chrome with software rendering only, which correctly printed "NOT A REAL-DEVICE RESULT". Those numbers are EMULATED and are not quoted anywhere as a result.
+**PROVEN on the owner's own phone.** The page was served from the deployed site (real network, streamed assets, no inlining) and the run below is a genuine real-device result. The page itself classified it as such: `isRealDevice: true`, `errors: []`.
 
-**OPEN: the owner's own phone did not produce a run.** He tapped Start and nothing happened. The diagnostic version now live prints, on screen, the loading state, a WebGL probe with the renderer string, "Start tapped" the moment the handler is entered, and any uncaught error as plain text. The most likely cause, **UNVERIFIED**: the 7.3 MB page script is injected after the page is painted, and on a phone it can take several seconds to parse, during which the button has no handler. An empty 3D area before Start is normal: the canvas is created inside the handler.
+|         |                                                                                      |
+| ------- | ------------------------------------------------------------------------------------ |
+| Device  | Samsung SM-A155F, Android 16, Chrome 158                                             |
+| GPU     | ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2), DPR 2.8125, 384x832 CSS, 8 GB RAM, 8 cores |
+| Network | reported 3g, downlink 1.5 Mbps, RTT 300 ms                                           |
+| Battery | 24%                                                                                  |
 
-There is **no** measurement without WebGL. If the probe reports a null context, the device or that browser setting cannot produce the number, and that is the honest answer.
+First load, coupe at high LOD: TTFV **10,962 ms** from navigation start and **6,488 ms** from the Start tap; TTI proxy 11,036 ms; GLB 2,053,300 bytes, 36,178 triangles; fetch 4,633 ms, parse 268 ms.
 
-**OPEN: LOD policy.** No final LOD policy is set and none will be set from EMULATED numbers.
+FPS, 12 s orbit at each LOD: high median **60.2** (p5 56.2, frame p95 17.8 ms), medium median **59.9** (p5 55.9), low median **59.9** (p5 55.2). Geometries and textures at high: 29 and 9.
+
+Model switches, time to first frame: suv 2,284 ms, coupe 6,187 ms, suv 2,401 ms, coupe 14,155 ms. Worst frame in the following 20 frames was 17 to 19 ms in all four, so the switch does not stutter once it lands.
+
+Wheel switches: aero 619 ms, spoke 720 ms, original 20 ms, aero 369 ms, original 20 ms. Colour switches: 19 to 22 ms, all six. JS heap 9.5 MB before and after every switch, no growth. GPU memory **NOT MEASURED** (the page cannot read it).
+
+### Finding: repeat model switches re-download the model
+
+The 6,187 ms and 14,155 ms coupe switches are not a leak and not re-parsing: parse is 268 ms. The measurement page fetches every model with `cache: 'reload'` (`tools/real-device/app.js`), which bypasses the HTTP cache, so bringing back a model already used once downloads its 2 MB again over the phone's 1.5 Mbps link. That is about 11 s of network, which is the measured time. The production viewer does not do this: `StudioViewer.tsx` fetches with a plain `fetch(url)`, so a repeat switch there is served by the HTTP cache according to the host's cache headers.
+
+So the switch figure measures cold-load behaviour on a slow link, which is a legitimate worst case but not what a returning user experiences. **OPEN, for the owner to decide:** report both numbers (cold, as measured, and warm with the HTTP cache) or change the harness. Not changed here, because it changes what the number means.
+
+**TTFV: quote it with the network.** 10,962 ms from navigation start was measured at 1.5 Mbps with 300 ms RTT on 3G, and 4,633 ms of it is the GLB download alone. On Wi-Fi or 4G the same page will be several seconds faster and the number will look better; on a worse link, worse. Quoting it bare would read as a page property when it is mostly a link property. Quote it as: "10.9 s first load on 3G at 1.5 Mbps, of which 4.6 s is downloading the 2 MB model."
+
+**OPEN: LOD policy.** No final LOD policy is set. The real-device run shows all three LODs holding about 60 FPS on this device, so LOD choice is not currently driven by frame rate on a Mali-G57; it should be decided on load time and visual quality, which is the owner's call.
 
 ## 4. Browser compatibility
 
@@ -149,18 +168,17 @@ This document. The seven points above are answered in order, each with what was 
 
 ## What is still open
 
-| Item                                                      | State                                       | Owner or agent                  |
-| --------------------------------------------------------- | ------------------------------------------- | ------------------------------- |
-| Real-device measurement number                            | OPEN: diagnostic page live, no real run yet | owner (run it)                  |
-| LOD policy                                                | OPEN: waits on the real number              | owner                           |
-| `next` 16 upgrade to clear the postcss advisories         | OPEN: recommended as its own stage          | owner decides                   |
-| WebKit cookie and admin-console failures                  | OPEN: cause being investigated              | agent                           |
-| Arabic Lighthouse flake                                   | OPEN: investigation in progress             | agent                           |
-| Stage 04 dataset hold-back rule, formatting, reuse rights | OPEN: fixes in progress, no merge           | agent, owner decides on rights  |
-| Windows and Mac verification                              | NOT DONE                                    | needs a machine of each         |
-| Netlify preview verification                              | UNVERIFIED: behind the owner's login        | owner, or a deploy he can share |
-| Tag `v0.2.0`                                              | NOT CREATED, waiting for the owner's word   | owner                           |
-| Stage acceptance                                          | NOT APPROVED                                | owner                           |
+| Item                                                      | State                                     | Owner or agent                  |
+| --------------------------------------------------------- | ----------------------------------------- | ------------------------------- |
+| LOD policy                                                | OPEN: waits on the real number            | owner                           |
+| `next` 16 upgrade to clear the postcss advisories         | OPEN: recommended as its own stage        | owner decides                   |
+| WebKit cookie and admin-console failures                  | OPEN: cause being investigated            | agent                           |
+| Arabic Lighthouse flake                                   | OPEN: investigation in progress           | agent                           |
+| Stage 04 dataset hold-back rule, formatting, reuse rights | OPEN: fixes in progress, no merge         | agent, owner decides on rights  |
+| Windows and Mac verification                              | NOT DONE                                  | needs a machine of each         |
+| Netlify preview verification                              | UNVERIFIED: behind the owner's login      | owner, or a deploy he can share |
+| Tag `v0.2.0`                                              | NOT CREATED, waiting for the owner's word | owner                           |
+| Stage acceptance                                          | NOT APPROVED                              | owner                           |
 
 ## What was not done, on purpose
 

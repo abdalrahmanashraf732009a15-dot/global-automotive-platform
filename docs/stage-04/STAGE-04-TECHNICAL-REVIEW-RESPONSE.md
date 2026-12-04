@@ -14,18 +14,20 @@ How to read the labels used throughout:
 
 ## Summary of what changed
 
-Six pull requests, all merged to `main` as merge commits, each one thing. One pull request (#31) stays out on the owner's decision, and this document (#30) merges last.
+Eight pull requests, all merged to `main` as merge commits, each one thing. One pull request (#31) stays out on the owner's decision, and this document (#30) merges last.
 
-| #   | What                                             | Branch                     | Head cleared by CI | CI run on that head                             | Merge commit on `main`                     |
-| --- | ------------------------------------------------ | -------------------------- | ------------------ | ----------------------------------------------- | ------------------------------------------ |
-| 26  | Dependency audit: 37 advisories down to 11       | `fix/deps-audit`           | `0a5cadc`          | 47346971199 (**re-run**)                        | `848236bdaa9b28cb75d8138fe9e15deb303e0ea4` |
-| 27  | Response and error schemas for all 16 operations | `feat/api-contracts`       | `a496449`          | 47348390152 (**re-run**)                        | `acf01b768a489b36937c6aa8c3e015f2f9d977c3` |
-| 25  | Real-device 3D measurement page                  | `feat/real-device-measure` | `c17de80`          | 47348992700                                     | `5aa37f2ea7ec5c04b01a2df1d35802a05951b7c6` |
-| 29  | Backup and restore test on PostgreSQL 16         | `test/backup-restore`      | `4fc316b`          | 47347307465                                     | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` |
-| 28  | Playwright WebKit project                        | `feat/webkit`              | `5086d9f`          | 47387094958 (Chromium 29/29 and WebKit 29/29)   | `027756fca79dfbe9e56b62e972c2528572c3d796` |
-| 32  | Studio switch race fixed (the flaky e2e)         | `fix/studio-switch-race`   | `fc99ffc`          | 47388682357                                     | `894504476f8308b2969f4c284eefa10d6c6c7585` |
-| 30  | This document                                    | `docs/s04-review-response` | this commit        | read on the final head                          | the last merge                             |
-| 31  | Dataset hold-back enforced, dataset formatted    | `data/s04-holdback`        | `74afee1`          | no run: the base branch has no workflow trigger | **not merged, on the owner's decision**    |
+| #   | What                                                      | Branch                     | Head cleared by CI | CI run on that head                             | Merge commit on `main`                     |
+| --- | --------------------------------------------------------- | -------------------------- | ------------------ | ----------------------------------------------- | ------------------------------------------ |
+| 26  | Dependency audit: 37 advisories down to 11                | `fix/deps-audit`           | `0a5cadc`          | 47346971199 (**re-run**)                        | `848236bdaa9b28cb75d8138fe9e15deb303e0ea4` |
+| 27  | Response and error schemas for all 16 operations          | `feat/api-contracts`       | `a496449`          | 47348390152 (**re-run**)                        | `acf01b768a489b36937c6aa8c3e015f2f9d977c3` |
+| 25  | Real-device 3D measurement page                           | `feat/real-device-measure` | `c17de80`          | 47348992700                                     | `5aa37f2ea7ec5c04b01a2df1d35802a05951b7c6` |
+| 29  | Backup and restore test on PostgreSQL 16                  | `test/backup-restore`      | `4fc316b`          | 47347307465                                     | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` |
+| 28  | Playwright WebKit project                                 | `feat/webkit`              | `5086d9f`          | 47387094958 (Chromium 29/29 and WebKit 29/29)   | `027756fca79dfbe9e56b62e972c2528572c3d796` |
+| 32  | Studio switch race fixed (the flaky e2e)                  | `fix/studio-switch-race`   | `fc99ffc`          | 47388682357                                     | `894504476f8308b2969f4c284eefa10d6c6c7585` |
+| 33  | Studio leak baseline taken at a settled LOD               | `test/studio-lod-baseline` | `81819c1`          | 47396901100                                     | `81e65cac729e3c4c022a692307bdbf2b52d9ccae` |
+| 34  | Dataset defect fixes D1-D10, with the tool and the report | `data/s04-defect-fixes`    | `96a73f1`          | 47416908424                                     | `636ff1936b46a6d0d48e3888903042f69c35a846` |
+| 30  | This document                                             | `docs/s04-review-response` | this commit        | read on the final head                          | the last merge                             |
+| 31  | Dataset hold-back enforced, dataset formatted             | `data/s04-holdback`        | `74afee1`          | no run: the base branch has no workflow trigger | **not merged, on the owner's decision**    |
 
 ## Merge record
 
@@ -39,8 +41,12 @@ Every merge below is a merge commit on `main`, not a squash, and each was made o
 | #29          | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` | `5aa37f2ea7ec5c04b01a2df1d35802a05951b7c6` + `4fc316b508b4519354134efd851cda621477245a`                         |
 | #28          | `027756fca79dfbe9e56b62e972c2528572c3d796` | `914197aa1c99ec1a56f7c9fa4998bd37cf99ef67` + `5086d9f`                                                          |
 | #32          | `894504476f8308b2969f4c284eefa10d6c6c7585` | `027756fca79dfbe9e56b62e972c2528572c3d796` + `fc99ffc`                                                          |
+| #33          | `81e65cac729e3c4c022a692307bdbf2b52d9ccae` | `894504476f8308b2969f4c284eefa10d6c6c7585` + `81819c1619a30b274fe3640f7a12a219987e8c02`                         |
+| #34          | `636ff1936b46a6d0d48e3888903042f69c35a846` | `81e65cac729e3c4c022a692307bdbf2b52d9ccae` + `96a73f113e827b68c2c08064d7d088507e9e23e3`                         |
 
 CI on the tip after the first four merges (`914197aa`): run **47374505622**, all seven jobs green (docker compose; lint, format, types; API tests with the 80% coverage gate; database with the 51 constraint tests, rollback and seed; axe WCAG 2.2 and Lighthouse; web and Storybook build; admin e2e with axe and screenshots).
+
+CI on the tip after the last merge (`636ff19`, which is `main` now): run **47418769811**, all eight jobs green (docker compose; lint, format, types; API tests with the 80% coverage gate; database with the 57 constraint tests, rollback and seed; dataset invariants; axe WCAG 2.2 and Lighthouse; web and Storybook build; admin e2e with axe and screenshots).
 
 No tag exists. `v0.2.0` was not created, per "Nothing is tagged until I say so."
 

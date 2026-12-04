@@ -25,8 +25,8 @@ sys.path.insert(0, str(ROOT / "tools" / "dataset"))
 from common import FIELDS  # noqa: E402
 
 EXPECTED = {
-    "models": 31,
-    "variants": 78,
+    "models": 32,
+    "variants": 79,
     "values_without_source": 0,
 }
 

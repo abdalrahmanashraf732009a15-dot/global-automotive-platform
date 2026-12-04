@@ -3,6 +3,172 @@
   "retrieved_at": "2026-12-04",
   "models": [
     {
+      "id": "a6",
+      "make": "audi",
+      "model": "A6 Sedan",
+      "market": "Germany",
+      "sources": [
+        {
+          "url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+          "retrieved_at": "2026-12-04",
+          "publisher": "Audi AG technical data sheet (uploads.audi.com)",
+          "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+          "robots_basis": "public official Audi technical data sheet for the German program; the host serves no robots.txt (the file is absent, not restrictive) and audi.com's own robots.txt disallows only /admin"
+        }
+      ],
+      "variants": [
+        {
+          "name": "A6 Sedan TFSI quattro 200 kW S tronic",
+          "fields": {
+            "fuel_type": {
+              "value": "Gasoline / 95 octane / DIN EN 228",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Gasoline / 95 / DIN EN 228"
+            },
+            "displacement_cc": {
+              "value": 1984,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "1984 / 82.5 x 92.8 / 10.5",
+              "unit": "cc"
+            },
+            "cylinders": {
+              "value": 4,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Inline 4-cylinder engine"
+            },
+            "engine_description": {
+              "value": "Inline 4-cylinder engine",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Inline 4-cylinder engine"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "200 (272) / 5000 – 6500"
+            },
+            "power_ps": {
+              "value": 272,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "200 (272) / 5000 – 6500",
+              "unit": "PS"
+            },
+            "torque_nm": {
+              "value": 400,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "400 (295.0) / 1600 – 4500",
+              "unit": "Nm"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "400 (295.0) / 1600 – 4500"
+            },
+            "transmission": {
+              "value": "7-speed S tronic",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "7-speed S tronic"
+            },
+            "drivetrain": {
+              "value": "AWD",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "quattro all-wheel drive with ultra technology"
+            },
+            "width_body_mm": {
+              "value": 1875,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "1875 – 1875 (6.2 – 6.2)",
+              "unit": "mm"
+            },
+            "width_with_mirrors_mm": {
+              "value": 2099,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "2099 (6.9)",
+              "unit": "mm"
+            },
+            "fuel_tank_l": {
+              "value": 56,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Fuel tank capacity / optional in l (US gal) 56 (14.8) / -",
+              "unit": "L"
+            },
+            "seats": {
+              "value": 5,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Unitary steel/aluminum composite construction / 4 / 5"
+            },
+            "boot_capacity_l": {
+              "value": 452,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "452 (16.0)",
+              "unit": "l"
+            },
+            "acceleration_0_100_kph_s": {
+              "value": 5.8,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Acceleration, 0-100 km/h (0-62.1 mph) 5.8",
+              "unit": "s"
+            },
+            "top_speed_kph": {
+              "value": 250,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "250 (155.3) (governed)",
+              "unit": "km/h"
+            }
+          },
+          "unavailable": [
+            "body_style",
+            "electrification",
+            "displacement_l",
+            "power_hp",
+            "torque_front_nm",
+            "torque_rear_nm",
+            "transmission_code",
+            "drivetrain_code",
+            "length_mm",
+            "height_mm",
+            "wheelbase_mm",
+            "fuel_consumption_km_per_l",
+            "kerb_weight_kg",
+            "model_year",
+            "price_min",
+            "price_max",
+            "price_currency"
+          ],
+          "measurement_definition": {
+            "power_ps": "engine output",
+            "torque_nm": "engine torque",
+            "fuel_tank_l": "published tank capacity for that body",
+            "width_with_mirrors_mm": "overall width including mirrors",
+            "width_body_mm": "body width, excluding mirrors"
+          },
+          "notes": [
+            "published as ranges across equipment lines, not recorded as single values: vehicle length \"4999 – 5003\" mm, vehicle height \"1418 – 1470\" mm, wheelbase \"2927 – 2932\" mm",
+            "power is published as 200 kW (272 PS) plus up to 18 kW (24 PS) MHEV; the PS figure is recorded, no hp figure is published",
+            "top speed is published as governed",
+            "unladen weight is published as a detached row (\"1925 / 2000 / 2550\") whose label the extracted text does not carry, so kerb_weight_kg is left unavailable rather than guessed"
+          ]
+        }
+      ],
+      "needs_second_source": []
+    },
+    {
       "id": "x6",
       "make": "bmw",
       "model": "X6",

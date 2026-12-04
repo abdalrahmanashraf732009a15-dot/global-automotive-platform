@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from common import FIELDS, RETRIEVED_AT, Variant, read_snapshot, write_model, collapse_identical, model_level  # noqa
 import toyota_sa, nissan, mitsubishi, mg, manual, prices, model_prices  # noqa
-import bmw, mercedes_eg  # noqa
+import bmw, mercedes_eg, audi_td  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -55,6 +55,9 @@ BMW = ("Saudi Arabia", "BMW Saudi Arabia (bmw-saudiarabia.com)")
 add("x6", "bmw", "x6", "X6", *BMW, "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf", bmw)
 MBE = ("Egypt", "Mercedes-Benz Egypt (mercedes-benz.com.eg)")
 add("cclass", "mercedes-benz", "c-class", "C-Class", *MBE, "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html", mercedes_eg)
+
+AUD = ("Germany", "Audi AG technical data sheet (uploads.audi.com)")
+add("a6", "audi", "a6", "A6 Sedan", *AUD, "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf", audi_td)
 
 try:
     from extra import EXTRA  # additional sources added later

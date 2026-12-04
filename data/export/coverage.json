@@ -37,150 +37,157 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 31,
-  "variants": 78,
-  "values_present": 1255,
-  "values_possible": 2652,
+  "models": 32,
+  "variants": 79,
+  "values_present": 1272,
+  "values_possible": 2686,
   "values_without_source": 0,
   "per_field": {
     "body_style": {
       "variants": 14,
-      "of": 78
+      "of": 79
     },
     "fuel_type": {
-      "variants": 40,
-      "of": 78
+      "variants": 41,
+      "of": 79
     },
     "electrification": {
       "variants": 2,
-      "of": 78
+      "of": 79
     },
     "displacement_l": {
       "variants": 71,
-      "of": 78
+      "of": 79
     },
     "displacement_cc": {
-      "variants": 5,
-      "of": 78
+      "variants": 6,
+      "of": 79
     },
     "cylinders": {
-      "variants": 54,
-      "of": 78
+      "variants": 55,
+      "of": 79
     },
     "engine_description": {
-      "variants": 75,
-      "of": 78
+      "variants": 76,
+      "of": 79
     },
     "power_hp": {
       "variants": 75,
-      "of": 78
+      "of": 79
     },
     "power_basis": {
-      "variants": 51,
-      "of": 78
+      "variants": 52,
+      "of": 79
     },
     "power_ps": {
-      "variants": 2,
-      "of": 78
+      "variants": 3,
+      "of": 79
     },
     "torque_nm": {
-      "variants": 72,
-      "of": 78
+      "variants": 73,
+      "of": 79
     },
     "torque_basis": {
-      "variants": 48,
-      "of": 78
+      "variants": 49,
+      "of": 79
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 78
+      "of": 79
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 78
+      "of": 79
     },
     "transmission": {
-      "variants": 75,
-      "of": 78
+      "variants": 76,
+      "of": 79
     },
     "transmission_code": {
       "variants": 74,
-      "of": 78
+      "of": 79
     },
     "drivetrain": {
-      "variants": 50,
-      "of": 78
+      "variants": 51,
+      "of": 79
     },
     "drivetrain_code": {
       "variants": 48,
-      "of": 78
+      "of": 79
     },
     "length_mm": {
       "variants": 61,
-      "of": 78
+      "of": 79
     },
     "width_body_mm": {
-      "variants": 53,
-      "of": 78
+      "variants": 54,
+      "of": 79
     },
     "width_with_mirrors_mm": {
-      "variants": 8,
-      "of": 78
+      "variants": 9,
+      "of": 79
     },
     "height_mm": {
       "variants": 59,
-      "of": 78
+      "of": 79
     },
     "wheelbase_mm": {
       "variants": 21,
-      "of": 78
+      "of": 79
     },
     "fuel_tank_l": {
-      "variants": 63,
-      "of": 78
+      "variants": 64,
+      "of": 79
     },
     "seats": {
-      "variants": 47,
-      "of": 78
+      "variants": 48,
+      "of": 79
     },
     "fuel_consumption_km_per_l": {
       "variants": 45,
-      "of": 78
+      "of": 79
     },
     "kerb_weight_kg": {
       "variants": 23,
-      "of": 78
+      "of": 79
     },
     "boot_capacity_l": {
-      "variants": 18,
-      "of": 78
+      "variants": 19,
+      "of": 79
     },
     "acceleration_0_100_kph_s": {
-      "variants": 3,
-      "of": 78
+      "variants": 4,
+      "of": 79
     },
     "top_speed_kph": {
-      "variants": 11,
-      "of": 78
+      "variants": 12,
+      "of": 79
     },
     "model_year": {
       "variants": 61,
-      "of": 78
+      "of": 79
     },
     "price_min": {
       "variants": 8,
-      "of": 78
+      "of": 79
     },
     "price_max": {
       "variants": 8,
-      "of": 78
+      "of": 79
     },
     "price_currency": {
       "variants": 8,
-      "of": 78
+      "of": 79
     }
   },
   "per_model": [
+    {
+      "make": "audi",
+      "model": "A6 Sedan",
+      "market": "Germany",
+      "variants": 1,
+      "values_present": 17
+    },
     {
       "make": "bmw",
       "model": "X6",

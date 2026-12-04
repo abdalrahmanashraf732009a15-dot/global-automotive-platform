@@ -25,6 +25,16 @@ SOURCES = {
         publisher="BMW Saudi Arabia (bmw-saudiarabia.com)",
         url="https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
     ),
+    "a6": dict(
+        module="audi_td",
+        make="audi",
+        id="a6",
+        model="A6 Sedan",
+        market="Germany",
+        publisher="Audi AG technical data sheet (uploads.audi.com)",
+        url="https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+        source_note="public official Audi technical data sheet for the German program; the host serves no robots.txt (the file is absent, not restrictive) and audi.com's own robots.txt disallows only /admin",
+    ),
     "cclass": dict(
         module="mercedes_eg",
         make="mercedes-benz",
@@ -63,6 +73,7 @@ def main(key, snap_path):
                 "retrieved_at": RETRIEVED_AT,
                 "publisher": spec["publisher"],
                 "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+                **({"robots_basis": spec["source_note"]} if spec.get("source_note") else {}),
             }
         ],
         "variants": [v.as_json() for v in vs],

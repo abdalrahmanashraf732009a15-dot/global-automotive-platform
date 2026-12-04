@@ -6,55 +6,56 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **31**
-- Variants (trims / engine versions as listed on the source page): **78**
-- Field values present: **1255** of 2652 possible (47.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1255 of 1255** (100.0%)
+- Models (one file each): **32**
+- Variants (trims / engine versions as listed on the source page): **79**
+- Field values present: **1272** of 2686 possible (47.4%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1272 of 1272** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
 | Field                     | Variants |   % |
 | ------------------------- | -------: | --: |
-| body_style                |  14 / 78 | 18% |
-| fuel_type                 |  40 / 78 | 51% |
-| electrification           |   2 / 78 |  3% |
-| displacement_l            |  71 / 78 | 91% |
-| displacement_cc           |   5 / 78 |  6% |
-| cylinders                 |  54 / 78 | 69% |
-| engine_description        |  75 / 78 | 96% |
-| power_hp                  |  75 / 78 | 96% |
-| power_basis               |  51 / 78 | 65% |
-| power_ps                  |   2 / 78 |  3% |
-| torque_nm                 |  72 / 78 | 92% |
-| torque_basis              |  48 / 78 | 62% |
-| torque_front_nm           |   1 / 78 |  1% |
-| torque_rear_nm            |   1 / 78 |  1% |
-| transmission              |  75 / 78 | 96% |
-| transmission_code         |  74 / 78 | 95% |
-| drivetrain                |  50 / 78 | 64% |
-| drivetrain_code           |  48 / 78 | 62% |
-| length_mm                 |  61 / 78 | 78% |
-| width_body_mm             |  53 / 78 | 68% |
-| width_with_mirrors_mm     |   8 / 78 | 10% |
-| height_mm                 |  59 / 78 | 76% |
-| wheelbase_mm              |  21 / 78 | 27% |
-| fuel_tank_l               |  63 / 78 | 81% |
-| seats                     |  47 / 78 | 60% |
-| fuel_consumption_km_per_l |  45 / 78 | 58% |
-| kerb_weight_kg            |  23 / 78 | 29% |
-| boot_capacity_l           |  18 / 78 | 23% |
-| acceleration_0_100_kph_s  |   3 / 78 |  4% |
-| top_speed_kph             |  11 / 78 | 14% |
-| model_year                |  61 / 78 | 78% |
-| price_min                 |   8 / 78 | 10% |
-| price_max                 |   8 / 78 | 10% |
-| price_currency            |   8 / 78 | 10% |
+| body_style                |  14 / 79 | 18% |
+| fuel_type                 |  41 / 79 | 52% |
+| electrification           |   2 / 79 |  3% |
+| displacement_l            |  71 / 79 | 90% |
+| displacement_cc           |   6 / 79 |  8% |
+| cylinders                 |  55 / 79 | 70% |
+| engine_description        |  76 / 79 | 96% |
+| power_hp                  |  75 / 79 | 95% |
+| power_basis               |  52 / 79 | 66% |
+| power_ps                  |   3 / 79 |  4% |
+| torque_nm                 |  73 / 79 | 92% |
+| torque_basis              |  49 / 79 | 62% |
+| torque_front_nm           |   1 / 79 |  1% |
+| torque_rear_nm            |   1 / 79 |  1% |
+| transmission              |  76 / 79 | 96% |
+| transmission_code         |  74 / 79 | 94% |
+| drivetrain                |  51 / 79 | 65% |
+| drivetrain_code           |  48 / 79 | 61% |
+| length_mm                 |  61 / 79 | 77% |
+| width_body_mm             |  54 / 79 | 68% |
+| width_with_mirrors_mm     |   9 / 79 | 11% |
+| height_mm                 |  59 / 79 | 75% |
+| wheelbase_mm              |  21 / 79 | 27% |
+| fuel_tank_l               |  64 / 79 | 81% |
+| seats                     |  48 / 79 | 61% |
+| fuel_consumption_km_per_l |  45 / 79 | 57% |
+| kerb_weight_kg            |  23 / 79 | 29% |
+| boot_capacity_l           |  19 / 79 | 24% |
+| acceleration_0_100_kph_s  |   4 / 79 |  5% |
+| top_speed_kph             |  12 / 79 | 15% |
+| model_year                |  61 / 79 | 77% |
+| price_min                 |   8 / 79 | 10% |
+| price_max                 |   8 / 79 | 10% |
+| price_currency            |   8 / 79 | 10% |
 
 ## Coverage per model
 
 | Make          | Model                  | Market               | Variants | Fields present | % of possible |
 | ------------- | ---------------------- | -------------------- | -------: | -------------: | ------------: |
+| audi          | A6 Sedan               | Germany              |        1 |             17 |           50% |
 | bmw           | X6                     | Saudi Arabia         |        1 |             11 |           32% |
 | chery         | Tiggo 7 Pro            | Egypt                |        1 |             11 |           32% |
 | chevrolet     | Tahoe                  | Middle East (Arabia) |        1 |              4 |           12% |

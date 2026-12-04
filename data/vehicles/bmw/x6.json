@@ -1,0 +1,171 @@
+{
+  "id": "x6",
+  "make": "bmw",
+  "model": "X6",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+      "retrieved_at": "2026-12-04",
+      "publisher": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+      "terms_of_use": {
+        "position": "unverified",
+        "source_url": null,
+        "retrieved_at": "2026-12-04",
+        "note": "Not read, so nothing is claimed. bmw-saudiarabia.com serves its legal pages under /site/, which its own robots.txt disallows (Disallow: */site/*), and a text fetch of /en/site/legal-disclaimer/ returned the dealer landing page with no terms text."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "M50i",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "petrol engine",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "cylinders": {
+          "value": 8,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "M TwinPower Turbo 8-cylinder petrol engine with 390 kW (530 hp) and 750 Nm torque",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "engine_description": {
+          "value": "M TwinPower Turbo 8-cylinder petrol engine",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "M TwinPower Turbo 8-cylinder petrol engine with 390 kW (530 hp) and 750 Nm torque",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "power_hp": {
+          "value": 530,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "390 kW (530 hp)",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "390 kW (530 hp)",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "torque_nm": {
+          "value": 750,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "750 Nm torque",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "750 Nm torque",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "transmission": {
+          "value": "8-speed Steptronic Sport",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "8-speed Steptronic Sport trans mission with Launch Control",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "drivetrain": {
+          "value": "AWD",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "BMW xDrive all-wheel drive system",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.3,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Acceleration 0–100 km/h: 4.3 s",
+          "unit": "s",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Top speed: 250 3 km/h",
+          "unit": "km/h",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque"
+      },
+      "notes": [],
+      "provenance": {
+        "market": "Saudi Arabia",
+        "page_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+        "accessed_at": "2026-12-04",
+        "terms_of_use": "unverified"
+      }
+    }
+  ],
+  "needs_second_source": [],
+  "generation": {
+    "code": null,
+    "source_url": "https://www.bmw-saudiarabia.com/models/the-new-x6/",
+    "retrieved_at": "2026-12-04",
+    "note": "Not published: neither THE-X6.pdf nor bmw-saudiarabia.com/models/the-new-x6/ states a generation code (G06) or a facelift year. The only year on the model page is 2023 inside a banner image filename, which is not a specification, so no generation is recorded."
+  }
+}

@@ -113,9 +113,9 @@ export default async function LocaleLayout({
                 hrefLang={other}
                 lang={other}
                 dir={otherDir}
-                aria-label={`${w.langShort} — ${w.langLabel}`}
               >
                 {w.langShort}
+                <span className="sr-only"> — {w.langLabel}</span>
               </Link>
             </div>
           </header>

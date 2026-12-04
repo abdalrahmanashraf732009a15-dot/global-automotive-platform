@@ -1,6 +1,13 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CarArt } from '@/components/werks/CarArt';
+import { Latin, Mixed } from '@/components/werks/Mixed';
+import {
+  HeightSteps,
+  PaintSwatches,
+  PartCategories,
+  WheelSet,
+} from '@/components/werks/OptionThumb';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -23,6 +30,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
   const parts = t.raw('mods.parts') as string[];
+
+  /* Standard 5: every option card carries a preview of the thing it sells, in the
+     same order as the four studio steps. The previews are the studio's own
+     paints, the three wheel designs it ships, and diagrams for the two steps the
+     3D viewer does not implement yet. */
+  const thumbs = [
+    <PaintSwatches key="paint" label={t('thumbs.paint')} />,
+    <WheelSet key="wheels" label={t('thumbs.wheels')} />,
+    <HeightSteps key="height" label={t('thumbs.height')} />,
+    <PartCategories key="parts" label={t('thumbs.parts')} />,
+  ];
 
   return (
     <>
@@ -72,13 +90,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="label">{t('catalog.label')}</span>
             </p>
             <h2 id="catalog-title">{t('catalog.h2')}</h2>
-            <p>{t('catalog.p')}</p>
+            <p>
+              <Mixed text={t('catalog.p')} />
+            </p>
           </div>
           <ul className="brands">
             {brands.map((b) => (
               <li className="brand-item" key={b}>
-                <span className="bn" lang={b === 'BMW' ? 'en' : undefined}>
-                  {b}
+                <span className="bn">
+                  <Latin>{b}</Latin>
                 </span>
                 <em>{t('catalog.wave')}</em>
               </li>
@@ -99,8 +119,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p>{t('studio.p')}</p>
           </div>
           <div className="grid4">
-            {cards.map((c) => (
+            {cards.map((c, i) => (
               <article key={c.k}>
+                {thumbs[i]}
                 <span className="k">{c.k}</span>
                 <h3>{c.h}</h3>
                 <p>{c.p}</p>
@@ -119,12 +140,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="label">{t('mods.label')}</span>
             </p>
             <h2 id="mods-title">{t('mods.h2')}</h2>
-            <p>{t('mods.p')}</p>
+            <p>
+              <Mixed text={t('mods.p')} />
+            </p>
           </div>
           <ul className="partrow">
             {parts.map((p) => (
               <li key={p}>
-                <span lang="en">{p}</span>
+                <span>
+                  <Latin>{p}</Latin>
+                </span>
               </li>
             ))}
           </ul>

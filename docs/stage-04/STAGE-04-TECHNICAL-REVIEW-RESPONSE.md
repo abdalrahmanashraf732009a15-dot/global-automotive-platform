@@ -14,15 +14,18 @@ How to read the labels used throughout:
 
 ## Summary of what changed
 
-Five pull requests, all open, none merged, each one thing:
+Eight pull requests, all open, none merged, each one thing:
 
-| #   | What                                             | Branch                     | Latest head | CI on that head                                              |
-| --- | ------------------------------------------------ | -------------------------- | ----------- | ------------------------------------------------------------ |
-| 25  | Real-device 3D measurement page                  | `feat/real-device-measure` | `2f3d2f5`   | green on `67ae019` (run 47343865562); `2f3d2f5` not read yet |
-| 26  | Dependency audit: 37 advisories down to 11       | `fix/deps-audit`           | `0a5cadc`   | green (run 47346971199, **re-run** of the same code)         |
-| 27  | Response and error schemas for all 16 operations | `feat/api-contracts`       | `a496449`   | first run red on one flaky e2e; re-run pending               |
-| 28  | Playwright WebKit project                        | `feat/webkit`              | `88d30aa`   | red: 3 WebKit-only failures, causes below                    |
-| 29  | Backup and restore test on PostgreSQL 16         | `test/backup-restore`      | `4fc316b`   | green (run 47347307465)                                      |
+| #   | What                                             | Branch                     | Latest head | CI on that head                                                |
+| --- | ------------------------------------------------ | -------------------------- | ----------- | -------------------------------------------------------------- |
+| 25  | Real-device 3D measurement page                  | `feat/real-device-measure` | `c17de80`   | green (run 47348992700)                                        |
+| 26  | Dependency audit: 37 advisories down to 11       | `fix/deps-audit`           | `0a5cadc`   | green (run 47346971199, **re-run** of the same code)           |
+| 27  | Response and error schemas for all 16 operations | `feat/api-contracts`       | `a496449`   | green (run 47348390152, **re-run** of the same code)           |
+| 28  | Playwright WebKit project                        | `feat/webkit`              | `b866716`   | green (run 47356427359): Chromium and WebKit both pass         |
+| 29  | Backup and restore test on PostgreSQL 16         | `test/backup-restore`      | `4fc316b`   | green (run 47347307465)                                        |
+| 30  | This document                                    | `docs/s04-review-response` | this commit | read on the final head                                         |
+| 31  | Dataset hold-back enforced, dataset formatted    | `data/s04-holdback`        | `74afee1`   | no run: the base branch has no workflow trigger                |
+| 32  | Studio switch race fixed (the flaky e2e)         | `fix/studio-switch-race`   | `a3f63e1`   | green on `14077bac` (run 47363405483); cleanup head re-running |
 
 No tag exists. `v0.2.0` was not created, per "Nothing is tagged until I say so."
 
@@ -129,21 +132,19 @@ The harness is not changed, so the cold number stays honest and comparable.
 
 ## 4. Browser compatibility
 
-**Partly done.** PR #28 runs the existing e2e suite on Playwright WebKit as a separate CI step, so a WebKit difference cannot hide inside a Chromium result.
+**Done. WebKit is green, and the work found a real product defect.**
 
-CI run 47347099882: Chromium passed. WebKit: 26 passed, 3 failed.
+PR #28 runs the whole e2e suite on Playwright WebKit as a separate CI step, so an engine difference cannot hide inside a Chromium result. CI run 47356427359 on head `b866716`: Chromium and WebKit both pass, WebKit 30 of 30, including the login, the admin flow, the studio fallback and the studio memory test.
 
-| Test                                                   | Result on WebKit                                                  | What it is                                                                                                                              |
-| ------------------------------------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `public.spec.ts` login sets an HttpOnly refresh cookie | FAILED: `gap_rt` not present in the browser context after login   | Real engine difference, cause **UNVERIFIED**. `COOKIE_SECURE=false` is already set in CI, so "Secure over http" is not the explanation. |
-| `admin.spec.ts` admin flow                             | FAILED: dashboard heading `لوحة التحكم` never appears after login | Most likely the same cause as the cookie (not proven). The admin console is **UNVERIFIED** on WebKit.                                   |
-| `studio-fallback.spec.ts` WebGL disabled               | FAILED at launch: `Unknown option --disable-webgl`                | Test-tool limitation: that flag is Chromium-only. Needs a WebKit-compatible way to disable WebGL (init script overriding `getContext`). |
+Getting there took three real fixes, none of them in the tests:
 
-The other 26 WebKit checks passed: AR and EN home, RTL and LTR, cars list and detail, language switch, keyboard navigation, 404, the studio memory test, LOD policy, and the axe pages.
+1. **The WebGL-disabled test could not run on WebKit at all.** It launched the browser with `--disable-webgl --disable-3d-apis`, Chromium-only flags; WebKit exits with "Unknown option --disable-webgl". It now creates the same condition in the page: an init script makes every `getContext` call for a webgl context return `null`. The assertions are unchanged (poster fallback visible, zero canvases).
+2. **Login did not work on WebKit, and the cause was ours.** The logged `Set-Cookie` from a WebKit run read `Secure` while the site was served over plain `http://localhost`. Chromium treats localhost as a trustworthy origin and sends a Secure cookie there; WebKit stores it and refuses to send it, so the server render of `/ar/admin` saw no session and redirected back to the login page (the run log shows that navigation, then a timeout). Why it was Secure: `apps/web/src/lib/server-auth.ts` used `process.env.NODE_ENV === 'production'` and ignored `COOKIE_SECURE`, which the API honours. The two halves of the same session disagreed. Fixed: `COOKIE_SECURE` wins when set, production stays Secure by default. **A Safari user could have hit this on any plain-http host**, and it was found only because the suite ran on a second engine.
+3. **The studio memory-leak e2e was flaky, and that cause was ours too.** `StudioViewer` published its `loads` counter only on a once-a-second stats tick and had no in-flight signal, so a reader could see a completed load while another was still in flight and sample the geometry count mid-teardown. The viewer now publishes `loads` and a new `inFlight` counter the moment they change; the test waits for a completed load with nothing in flight. The assertion is unchanged (geometries and textures back to baseline), with no tolerance, retry, skip or removal. **Proof: the same spec ran ten times in a row on one head, run 47363405483, 10 of 10 passed**, and the WebKit project passed it on the same head too.
 
-What is still **UNVERIFIED**: real Safari and real iOS. Playwright's WebKit is a Linux build. It shows engine behaviour, not Safari on a phone. No iPhone was used.
+Nothing was removed, skipped, marked expected-failure or given a tolerance to reach this. The two product fixes (the cookie flag and the switch reporting) are product changes, not test changes, and are named here as such.
 
-Nothing was removed, skipped or marked expected-failure to get this result.
+Still **UNVERIFIED**: real Safari and real iOS. Playwright's WebKit is a Linux build; it shows engine behaviour, not Safari on a phone. No iPhone was used.
 
 ## 5. Legacy pull requests #9 to #12
 

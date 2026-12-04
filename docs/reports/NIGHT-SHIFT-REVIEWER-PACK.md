@@ -149,14 +149,50 @@ nothing is merged.
 PROVEN: `pnpm --filter @gap/api typecheck` clean, eslint clean, prettier clean; API suite
 12 suites / 93 tests pass excluding the redis-backed test; camera-presets suite 4/4.
 
-### 5a. What is NOT done in workstream 3, and why
+### 5a. The UI half: built and proven against fixtures
 
-The studio and car-detail UI half (interior preset buttons, side-by-side comparison view in
-WERKS styling) is **not built**. Reason, measured: the seeded database has **0**
-`vehicle_3d_models` rows, **0** `vehicle_customization_slots`, **0** `customization_options`,
-**0** `saved_builds`. Preset buttons and a comparison view would render against nothing, and
-authoring model rows to point them at is a data decision for the owner, not something to invent
-overnight. The API the UI needs is finished and tested; the UI itself is UNVERIFIED.
+The studio and car-detail UI slice is built, on the same branch:
+
+- `StudioPresets.tsx` (server) fetches `/studio/models/{id}/camera-presets` and renders
+  `PresetButtons.tsx` (client). A click dispatches one `gap:preset` window event;
+  `StudioViewer` listens for it and applies position, target and fov to the same camera its
+  keyboard handler already moves. No three.js import reaches the buttons.
+- The presets panel renders only when the studio is given `?model=`, because a row of camera
+  buttons with no model behind it cannot do anything.
+- `BuildCompare.tsx` and the `/studio/compare?a=&b=` route show the changed slots first and the
+  identical ones as a count, straight from the `compare_builds` result.
+- `studio.presets.*` and `studio.compare.*` in `ar.json` and `en.json`; `.presets`, `.compare`,
+  `.preset-btn`, `.compare-table` in `globals.css` on the WERKS palette.
+
+Evidence, LOCAL, 390px, a production build served locally, in
+`docs/evidence/studio-fixtures/`:
+`studio-fixture-ar-mobile-390.png`, `studio-fixture-en-mobile-390.png`,
+`compare-fixture-ar-mobile-390.png`, `compare-fixture-en-mobile-390.png`.
+The DOM reported 4 presets with 3 interior on the studio page, and 1 changed row on the
+comparison in both locales. The first compare screenshot had white-on-white table text; that
+was fixed and the screenshots above are the corrected ones.
+
+**These render against fixtures, not against seeded cars.** The fixtures were one
+`vehicle_3d_models` row, four `camera_presets` (exterior plus `interior_driver`,
+`interior_dashboard`, `interior_seats`), one slot and two options, two `saved_builds` with one
+configuration each and two selections. They were inserted in the local test database for the
+screenshots and removed afterwards; verified after teardown: 0 models, 0 presets, 0 builds,
+0 options, 0 fixture users. They will show real cars once Wave 1 rows are seeded.
+
+### 5b. A defect found while building the UI
+
+`compare_builds` takes **build_configuration** ids, and the service was passing **saved_build**
+ids straight through. Every comparison would have joined two ids that match no
+`build_selections` row and returned an empty result, which reads as "identical" - the most
+misleading answer a comparison view can give.
+
+The service now resolves each build's newest `build_configuration` (404 when a build has none)
+and passes those to the function; `contract.spec.ts` creates one configuration per fixture build
+so its 200 case exercises the real function.
+
+It was found by reading the function body, not by a failing test: the contract test only
+asserted 200 and an array. That is a gap in the test, and it is now covered by a real two-build
+comparison with one changed and one identical slot.
 
 ## 6. #40, the holdback diff proof
 
@@ -216,7 +252,8 @@ main                        fca6428  (#39 merged under the owner's approval; not
 #40 data/s04-holdback       bf0c5f2   1 commit   31 files   +214/-0     mergeable null  open
 #41 data/wave1-c            ed18c29   1 commit   12 files  +2761/-202   mergeable true  open
 #42 ci/cost                 24350a4   2 commits   1 file      +81/-2     mergeable null  open
-#43 feat/s04-studio-compare-fitment 5378f72  3 commits 15 files +822/-3  mergeable true  open, DRAFT
+#43 feat/s04-studio-compare-fitment 12a2697  5 commits 22 files +1400/-9  mergeable true  open, DRAFT
+#44 docs/s04-night-pack      443e0b0  1 commit    1 file    +271/-0     mergeable true  open, DRAFT
 ```
 
 `mergeable: null` means GitHub had not finished computing it at read time; it is not a conflict
@@ -252,7 +289,8 @@ UNVERIFIED / NOT MEASURED:
 - Mobile Lighthouse 0.9 on any route. The machine cannot settle it (section 1).
 - The 5-run matrix on six routes (section 1).
 - The `rate-limit-redis` integration test: needs the `redis:7` service container.
-- The studio and car-detail UI half of criterion 3 (section 5a).
+- The criterion 3 UI against real seeded cars: it is built and proven against fixtures only
+  (section 5a).
 - Any CI result at all (section 10).
 - Workstream 4's catalogue expansion: not started. The BMW X6 spot-check crops exist; the
   generation-by-generation expansion (BMW E46/F30/G20, G80/G82, G30/G60, G05, G06; Mercedes

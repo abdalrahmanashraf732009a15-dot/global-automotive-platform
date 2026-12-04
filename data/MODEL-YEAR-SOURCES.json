@@ -1,143 +1,143 @@
 {
- "checked_at": "2026-12-04",
- "method": "each source page fetched once on 2026-12-04 and searched for a model-year statement in the page title, in the grade headings, and anywhere in the page text after image links and URLs were stripped",
- "published": {
-  "lexus/ES": {
-   "model_year": 2026,
-   "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA",
-   "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs"
+  "checked_at": "2026-12-04",
+  "method": "each source page fetched once on 2026-12-04 and searched for a model-year statement in the page title, in the grade headings, and anywhere in the page text after image links and URLs were stripped",
+  "published": {
+    "lexus/ES": {
+      "model_year": 2026,
+      "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA",
+      "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs"
+    },
+    "lexus/LX": {
+      "model_year": 2026,
+      "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA",
+      "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs"
+    },
+    "lexus/RX": {
+      "model_year": 2026,
+      "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA",
+      "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs"
+    },
+    "nissan/Kicks": {
+      "model_year": 2025,
+      "evidence": "# All-New Kicks 2025 prices & specs",
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html"
+    },
+    "nissan/Patrol": {
+      "model_year": 2026,
+      "evidence": "# All-New Patrol 2026 prices & specs",
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
+    },
+    "toyota/Camry": {
+      "model_year": 2025,
+      "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs"
+    },
+    "toyota/Corolla": {
+      "model_year": 2025,
+      "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs"
+    },
+    "toyota/Fortuner": {
+      "model_year": 2025,
+      "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs"
+    },
+    "toyota/Hilux": {
+      "model_year": 2027,
+      "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs"
+    },
+    "toyota/Innova": {
+      "model_year": 2024,
+      "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs"
+    },
+    "toyota/Land Cruiser 300": {
+      "model_year": 2026,
+      "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs"
+    },
+    "toyota/Land Cruiser 70 Pickup": {
+      "model_year": 2025,
+      "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs"
+    },
+    "toyota/Land Cruiser Prado": {
+      "model_year": 2025,
+      "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs"
+    },
+    "toyota/Raize": {
+      "model_year": 2024,
+      "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs"
+    },
+    "toyota/Yaris": {
+      "model_year": 2026,
+      "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs"
+    },
+    "mitsubishi/L200": {
+      "model_year": 2026,
+      "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/"
+    },
+    "mitsubishi/Montero Sport": {
+      "model_year": 2025,
+      "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/"
+    },
+    "mitsubishi/Outlander": {
+      "model_year": 2027,
+      "evidence": "### Outlander 2.5L 2WD LL 7S 2027",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/"
+    },
+    "mitsubishi/Xpander": {
+      "model_year": 2026,
+      "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/"
+    }
   },
-  "lexus/LX": {
-   "model_year": 2026,
-   "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA",
-   "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs"
-  },
-  "lexus/RX": {
-   "model_year": 2026,
-   "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA",
-   "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs"
-  },
-  "nissan/Kicks": {
-   "model_year": 2025,
-   "evidence": "# All-New Kicks 2025 prices & specs",
-   "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html"
-  },
-  "nissan/Patrol": {
-   "model_year": 2026,
-   "evidence": "# All-New Patrol 2026 prices & specs",
-   "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
-  },
-  "toyota/Camry": {
-   "model_year": 2025,
-   "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs"
-  },
-  "toyota/Corolla": {
-   "model_year": 2025,
-   "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs"
-  },
-  "toyota/Fortuner": {
-   "model_year": 2025,
-   "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs"
-  },
-  "toyota/Hilux": {
-   "model_year": 2027,
-   "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs"
-  },
-  "toyota/Innova": {
-   "model_year": 2024,
-   "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs"
-  },
-  "toyota/Land Cruiser 300": {
-   "model_year": 2026,
-   "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs"
-  },
-  "toyota/Land Cruiser 70 Pickup": {
-   "model_year": 2025,
-   "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs"
-  },
-  "toyota/Land Cruiser Prado": {
-   "model_year": 2025,
-   "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs"
-  },
-  "toyota/Raize": {
-   "model_year": 2024,
-   "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs"
-  },
-  "toyota/Yaris": {
-   "model_year": 2026,
-   "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs"
-  },
-  "mitsubishi/L200": {
-   "model_year": 2026,
-   "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026",
-   "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/"
-  },
-  "mitsubishi/Montero Sport": {
-   "model_year": 2025,
-   "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025",
-   "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/"
-  },
-  "mitsubishi/Outlander": {
-   "model_year": 2027,
-   "evidence": "### Outlander 2.5L 2WD LL 7S 2027",
-   "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/"
-  },
-  "mitsubishi/Xpander": {
-   "model_year": 2026,
-   "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026",
-   "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/"
+  "not_published": {
+    "chery/Tiggo 7 Pro": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro"
+    },
+    "chevrolet/Tahoe": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html"
+    },
+    "mg/HS": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.mgmotor.com.eg/model/new-hs"
+    },
+    "mg/MG5": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.mgmotor.com.eg/model/mg5/"
+    },
+    "mg/ZS": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/"
+    },
+    "nissan/Sentra": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html"
+    },
+    "nissan/Sunny": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html"
+    },
+    "nissan/X-Trail": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html"
+    },
+    "toyota/Corolla Cross": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs"
+    },
+    "toyota/RAV4": {
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
+      "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs"
+    }
   }
- },
- "not_published": {
-  "chery/Tiggo 7 Pro": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro"
-  },
-  "chevrolet/Tahoe": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html"
-  },
-  "mg/HS": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.mgmotor.com.eg/model/new-hs"
-  },
-  "mg/MG5": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.mgmotor.com.eg/model/mg5/"
-  },
-  "mg/ZS": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/"
-  },
-  "nissan/Sentra": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html"
-  },
-  "nissan/Sunny": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html"
-  },
-  "nissan/X-Trail": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html"
-  },
-  "toyota/Corolla Cross": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs"
-  },
-  "toyota/RAV4": {
-   "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
-   "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs"
-  }
- }
 }

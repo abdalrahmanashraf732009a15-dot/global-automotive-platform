@@ -171,10 +171,7 @@
       "notes": [
         "merged with the row published as 'ES 350 Luxury': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "ES 350 Luxury",
-        "ES 350 Premium"
-      ]
+      "trim_list": ["ES 350 Luxury", "ES 350 Premium"]
     },
     {
       "name": "ES 350 Luxury AWD",
@@ -333,9 +330,7 @@
         "wheelbase_mm": "wheelbase"
       },
       "notes": [],
-      "trim_list": [
-        "ES 350 Luxury AWD"
-      ]
+      "trim_list": ["ES 350 Luxury AWD"]
     }
   ],
   "needs_second_source": [

@@ -16,6 +16,7 @@ import json
 import re
 import statistics
 from pathlib import Path
+from common import format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -198,3 +199,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    format_dataset()

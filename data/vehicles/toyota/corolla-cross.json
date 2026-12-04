@@ -105,11 +105,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "Limited HEV",
-        "Limited Plus HEV",
-        "XLE HEV"
-      ]
+      "trim_list": ["Limited HEV", "Limited Plus HEV", "XLE HEV"]
     }
   ],
   "field_status": {

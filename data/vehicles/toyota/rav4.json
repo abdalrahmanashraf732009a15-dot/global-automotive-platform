@@ -143,10 +143,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "LE 4X4",
-        "XLE 4x4"
-      ]
+      "trim_list": ["LE 4X4", "XLE 4x4"]
     },
     {
       "name": "LE 4X2 HEV",
@@ -276,9 +273,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "LE 4X2 HEV"
-      ]
+      "trim_list": ["LE 4X2 HEV"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -417,13 +412,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "ADV 4x4 HEV",
-        "LE 4X4 HEV",
-        "LTD 4X4 HEV",
-        "XLE 4x4 HEV",
-        "XSE 4x4 HEV"
-      ]
+      "trim_list": ["ADV 4x4 HEV", "LE 4X4 HEV", "LTD 4X4 HEV", "XLE 4x4 HEV", "XSE 4x4 HEV"]
     }
   ],
   "field_status": {

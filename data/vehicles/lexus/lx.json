@@ -171,10 +171,7 @@
       "notes": [
         "merged with the row published as 'LX 600 VP': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "LX 600 BB",
-        "LX 600 VP"
-      ]
+      "trim_list": ["LX 600 BB", "LX 600 VP"]
     },
     {
       "name": "LX 600 FF",
@@ -321,9 +318,7 @@
         "wheelbase_mm": "wheelbase"
       },
       "notes": [],
-      "trim_list": [
-        "LX 600 FF"
-      ]
+      "trim_list": ["LX 600 FF"]
     },
     {
       "name": "LX 700h OH",
@@ -472,10 +467,7 @@
       "notes": [
         "merged with the row published as 'LX 700h BH': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "LX 700h BH",
-        "LX 700h OH"
-      ]
+      "trim_list": ["LX 700h BH", "LX 700h OH"]
     }
   ],
   "needs_second_source": [

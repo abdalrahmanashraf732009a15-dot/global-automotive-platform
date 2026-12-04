@@ -10,6 +10,7 @@ Usage: python3 tools/dataset/model_year.py
 """
 import json
 from pathlib import Path
+from common import format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data" / "MODEL-YEAR-SOURCES.json"
@@ -63,3 +64,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    format_dataset()

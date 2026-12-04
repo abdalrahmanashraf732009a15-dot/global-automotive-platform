@@ -223,10 +223,7 @@
         "price as published for this grade on starting price: SAR 270,999",
         "merged with the row published as 'SE TITANIUM | SE TITANIUM +': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "SE T2",
-        "SE TITANIUM | SE TITANIUM +"
-      ]
+      "trim_list": ["SE T2", "SE TITANIUM | SE TITANIUM +"]
     },
     {
       "name": "SE PLATINUM CITY",
@@ -435,12 +432,8 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 338,999"
-      ],
-      "trim_list": [
-        "SE PLATINUM CITY"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 338,999"],
+      "trim_list": ["SE PLATINUM CITY"]
     },
     {
       "name": "LE T1",
@@ -655,12 +648,7 @@
         "merged with the row published as 'LE TITANIUM | PRO-4X': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'LE PLATINUM CITY': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "LE PLATINUM CITY",
-        "LE T1",
-        "LE T2",
-        "LE TITANIUM | PRO-4X"
-      ]
+      "trim_list": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM | PRO-4X"]
     },
     {
       "name": "LE TITANIUM+",
@@ -869,12 +857,8 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 380,999"
-      ],
-      "trim_list": [
-        "LE TITANIUM+"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 380,999"],
+      "trim_list": ["LE TITANIUM+"]
     },
     {
       "name": "NISMO",
@@ -1083,12 +1067,8 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting price: SAR 450,999"
-      ],
-      "trim_list": [
-        "NISMO"
-      ]
+      "notes": ["price as published for this grade on starting price: SAR 450,999"],
+      "trim_list": ["NISMO"]
     }
   ],
   "needs_second_source": [

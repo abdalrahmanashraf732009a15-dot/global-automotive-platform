@@ -148,10 +148,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "GX2 4X2",
-        "GX2 4X4"
-      ]
+      "trim_list": ["GX2 4X2", "GX2 4X4"]
     },
     {
       "name": "GX2 4X4 DSL",
@@ -287,9 +284,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "GX2 4X4 DSL"
-      ]
+      "trim_list": ["GX2 4X4 DSL"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -427,10 +422,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "VX1",
-        "VX3-S"
-      ]
+      "trim_list": ["VX1", "VX3-S"]
     },
     {
       "name": "VX2-S DSL",
@@ -566,9 +558,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "VX2-S DSL"
-      ]
+      "trim_list": ["VX2-S DSL"]
     }
   ],
   "needs_second_source": [

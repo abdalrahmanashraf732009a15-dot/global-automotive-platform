@@ -171,9 +171,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "SC-GL-2.7L-4X4 MT"
-      ]
+      "trim_list": ["SC-GL-2.7L-4X4 MT"]
     },
     {
       "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -334,9 +332,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "SC-GL-DSL 2.8L-4X4 MT"
-      ]
+      "trim_list": ["SC-GL-DSL 2.8L-4X4 MT"]
     },
     {
       "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -497,9 +493,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "SC-GL- DSL 2.8L-4X4 AT"
-      ]
+      "trim_list": ["SC-GL- DSL 2.8L-4X4 AT"]
     },
     {
       "name": "DC-GL 2.7L- 4X4 MT",
@@ -660,9 +654,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DC-GL 2.7L- 4X4 MT"
-      ]
+      "trim_list": ["DC-GL 2.7L- 4X4 MT"]
     },
     {
       "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -823,9 +815,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DC- SGLX -2.7L- 4X4 AT"
-      ]
+      "trim_list": ["DC- SGLX -2.7L- 4X4 AT"]
     },
     {
       "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -986,9 +976,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DC- Premium - 4.0L - 4X4 AT"
-      ]
+      "trim_list": ["DC- Premium - 4.0L - 4X4 AT"]
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -1149,9 +1137,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DC-GL-DSL 2.8L-4X4 MT"
-      ]
+      "trim_list": ["DC-GL-DSL 2.8L-4X4 MT"]
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -1314,10 +1300,7 @@
       "notes": [
         "merged with the row published as 'DC-GLX-DSL 2.8L-4X4 AT': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "DC-GL-DSL 2.8L-4X4 AT",
-        "DC-GLX-DSL 2.8L-4X4 AT"
-      ]
+      "trim_list": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"]
     },
     {
       "name": "DC-SGLX-DSL 2.8L-4X4 AT",
@@ -1478,9 +1461,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DC-SGLX-DSL 2.8L-4X4 AT"
-      ]
+      "trim_list": ["DC-SGLX-DSL 2.8L-4X4 AT"]
     }
   ],
   "needs_second_source": [

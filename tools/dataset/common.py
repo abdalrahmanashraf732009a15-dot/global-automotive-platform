@@ -226,3 +226,27 @@ def collapse_identical(variants):
         )
         out.append(first)
     return out
+
+def format_dataset():
+    """Run the repo's own formatter over every generated dataset file.
+
+    CI gates on `prettier --check .`, so each generator formats what it wrote
+    instead of the repo carrying an ignore rule for generated output.
+    """
+    import glob
+    import shutil
+    import subprocess
+
+    base = Path(__file__).resolve().parents[2]
+    files = sorted(
+        glob.glob(str(base / "data" / "**" / "*.md"), recursive=True)
+        + glob.glob(str(base / "data" / "**" / "*.json"), recursive=True)
+    )
+    npx = shutil.which("npx")
+    if not npx:
+        print("format: npx not found, run `npx prettier --write data` by hand")
+        return
+    done = subprocess.run([npx, "--no-install", "prettier", "--write", *files], capture_output=True, text=True)
+    if done.returncode != 0:
+        print("format: prettier failed, run `npx prettier --write data` by hand")
+        print((done.stderr or done.stdout).strip()[:400])

@@ -139,9 +139,7 @@
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
         "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
       ],
-      "trim_list": [
-        "Grande"
-      ]
+      "trim_list": ["Grande"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -270,12 +268,7 @@
         "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
         "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
       ],
-      "trim_list": [
-        "E HEV",
-        "E Plus HEV",
-        "LE HEV",
-        "Lumiere HEV"
-      ]
+      "trim_list": ["E HEV", "E Plus HEV", "LE HEV", "Lumiere HEV"]
     }
   ],
   "needs_second_source": [],

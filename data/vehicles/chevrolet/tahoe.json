@@ -79,9 +79,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "model-level (page lists no per-trim spec table)"
-      ]
+      "trim_list": ["model-level (page lists no per-trim spec table)"]
     }
   ],
   "field_status": {

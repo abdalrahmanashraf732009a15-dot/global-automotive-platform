@@ -101,9 +101,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "Hybrid"
-      ]
+      "trim_list": ["Hybrid"]
     },
     {
       "name": "Luxury",
@@ -194,9 +192,7 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "Luxury"
-      ]
+      "trim_list": ["Luxury"]
     }
   ],
   "field_status": {

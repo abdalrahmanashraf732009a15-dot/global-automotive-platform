@@ -106,10 +106,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "1.5L XLI",
-        "1.5L XLI Executive"
-      ]
+      "trim_list": ["1.5L XLI", "1.5L XLI Executive"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -205,10 +202,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "1.8L XLI EXECUTIVE HEV M/R",
-        "1.8L XLI Hybrid"
-      ]
+      "trim_list": ["1.8L XLI EXECUTIVE HEV M/R", "1.8L XLI Hybrid"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -304,12 +298,7 @@
       "notes": [
         "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "2.0L GLI MR",
-        "2.0L XLI",
-        "2.0L XLI Executive",
-        "2.0L XLI Executive MR"
-      ]
+      "trim_list": ["2.0L GLI MR", "2.0L XLI", "2.0L XLI Executive", "2.0L XLI Executive MR"]
     }
   ],
   "needs_second_source": [

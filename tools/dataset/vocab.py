@@ -13,6 +13,7 @@ Usage: python3 tools/dataset/vocab.py
 import json
 import re
 from pathlib import Path
+from common import format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -98,3 +99,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    format_dataset()

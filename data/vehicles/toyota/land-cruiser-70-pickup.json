@@ -173,10 +173,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "DLX1 - SC 4x4 AT",
-        "DX - SC 4x4 AT"
-      ]
+      "trim_list": ["DLX1 - SC 4x4 AT", "DX - SC 4x4 AT"]
     },
     {
       "name": "S-DLX - SC 4x4 AT",
@@ -337,9 +334,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "S-DLX - SC 4x4 AT"
-      ]
+      "trim_list": ["S-DLX - SC 4x4 AT"]
     },
     {
       "name": "S-DLX - DC 4x4 AT",
@@ -500,9 +495,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "S-DLX - DC 4x4 AT"
-      ]
+      "trim_list": ["S-DLX - DC 4x4 AT"]
     },
     {
       "name": "DX DSL - SC 4x4 MT",
@@ -651,9 +644,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DX DSL - SC 4x4 MT"
-      ]
+      "trim_list": ["DX DSL - SC 4x4 MT"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -804,10 +795,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "DLX2 DSL - SC 4x4 AT",
-        "DX DSL - SC 4x4 AT"
-      ]
+      "trim_list": ["DLX2 DSL - SC 4x4 AT", "DX DSL - SC 4x4 AT"]
     },
     {
       "name": "DLX3 DSL - SC 4x4 MT",
@@ -956,9 +944,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "DLX3 DSL - SC 4x4 MT"
-      ]
+      "trim_list": ["DLX3 DSL - SC 4x4 MT"]
     },
     {
       "name": "S-DLX DSL - SC 4x4 AT",
@@ -1107,9 +1093,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "S-DLX DSL - SC 4x4 AT"
-      ]
+      "trim_list": ["S-DLX DSL - SC 4x4 AT"]
     }
   ],
   "needs_second_source": [

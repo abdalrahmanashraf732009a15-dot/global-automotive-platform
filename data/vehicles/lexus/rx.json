@@ -171,10 +171,7 @@
       "notes": [
         "merged with the row published as 'RX 350 FF': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "RX 350 BB",
-        "RX 350 FF"
-      ]
+      "trim_list": ["RX 350 BB", "RX 350 FF"]
     },
     {
       "name": "RX 350h BH",
@@ -333,9 +330,7 @@
         "wheelbase_mm": "wheelbase"
       },
       "notes": [],
-      "trim_list": [
-        "RX 350h BH"
-      ]
+      "trim_list": ["RX 350h BH"]
     },
     {
       "name": "RX 500h FH",
@@ -482,9 +477,7 @@
         "wheelbase_mm": "wheelbase"
       },
       "notes": [],
-      "trim_list": [
-        "RX 500h FH"
-      ]
+      "trim_list": ["RX 500h FH"]
     }
   ],
   "needs_second_source": [

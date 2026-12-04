@@ -3,7 +3,6 @@
 Each source page was fetched once on 2026-12-04.
 Rows with a published year: 61. Rows that record why there is none: 15.
 
-
 - chery/Tiggo 7 Pro: not published (https://www.chery-eg.com/en/car/tiggo-7-pro)
 - chevrolet/Tahoe: not published (https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html)
 - lexus/ES: 2026 (evidence: [1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA)

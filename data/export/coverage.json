@@ -1,388 +1,388 @@
 {
- "generated_by": "tools/dataset/export.py",
- "schema_fields": [
-  "body_style",
-  "fuel_type",
-  "electrification",
-  "displacement_l",
-  "displacement_cc",
-  "cylinders",
-  "engine_description",
-  "power_hp",
-  "power_basis",
-  "power_ps",
-  "torque_nm",
-  "torque_basis",
-  "torque_front_nm",
-  "torque_rear_nm",
-  "transmission",
-  "transmission_code",
-  "drivetrain",
-  "drivetrain_code",
-  "length_mm",
-  "width_body_mm",
-  "width_with_mirrors_mm",
-  "height_mm",
-  "wheelbase_mm",
-  "fuel_tank_l",
-  "seats",
-  "fuel_consumption_km_per_l",
-  "kerb_weight_kg",
-  "boot_capacity_l",
-  "acceleration_0_100_kph_s",
-  "top_speed_kph",
-  "model_year",
-  "price_min",
-  "price_max",
-  "price_currency"
- ],
- "retrieved_at": "2026-12-04",
- "models": 29,
- "variants": 76,
- "values_present": 1223,
- "values_possible": 2584,
- "values_without_source": 0,
- "per_field": {
-  "body_style": {
-   "variants": 14,
-   "of": 76
+  "generated_by": "tools/dataset/export.py",
+  "schema_fields": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "wheelbase_mm",
+    "fuel_tank_l",
+    "seats",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency"
+  ],
+  "retrieved_at": "2026-12-04",
+  "models": 29,
+  "variants": 76,
+  "values_present": 1223,
+  "values_possible": 2584,
+  "values_without_source": 0,
+  "per_field": {
+    "body_style": {
+      "variants": 14,
+      "of": 76
+    },
+    "fuel_type": {
+      "variants": 38,
+      "of": 76
+    },
+    "electrification": {
+      "variants": 1,
+      "of": 76
+    },
+    "displacement_l": {
+      "variants": 71,
+      "of": 76
+    },
+    "displacement_cc": {
+      "variants": 4,
+      "of": 76
+    },
+    "cylinders": {
+      "variants": 52,
+      "of": 76
+    },
+    "engine_description": {
+      "variants": 74,
+      "of": 76
+    },
+    "power_hp": {
+      "variants": 73,
+      "of": 76
+    },
+    "power_basis": {
+      "variants": 49,
+      "of": 76
+    },
+    "power_ps": {
+      "variants": 2,
+      "of": 76
+    },
+    "torque_nm": {
+      "variants": 70,
+      "of": 76
+    },
+    "torque_basis": {
+      "variants": 46,
+      "of": 76
+    },
+    "torque_front_nm": {
+      "variants": 1,
+      "of": 76
+    },
+    "torque_rear_nm": {
+      "variants": 1,
+      "of": 76
+    },
+    "transmission": {
+      "variants": 73,
+      "of": 76
+    },
+    "transmission_code": {
+      "variants": 73,
+      "of": 76
+    },
+    "drivetrain": {
+      "variants": 48,
+      "of": 76
+    },
+    "drivetrain_code": {
+      "variants": 48,
+      "of": 76
+    },
+    "length_mm": {
+      "variants": 60,
+      "of": 76
+    },
+    "width_body_mm": {
+      "variants": 52,
+      "of": 76
+    },
+    "width_with_mirrors_mm": {
+      "variants": 7,
+      "of": 76
+    },
+    "height_mm": {
+      "variants": 58,
+      "of": 76
+    },
+    "wheelbase_mm": {
+      "variants": 21,
+      "of": 76
+    },
+    "fuel_tank_l": {
+      "variants": 62,
+      "of": 76
+    },
+    "seats": {
+      "variants": 46,
+      "of": 76
+    },
+    "fuel_consumption_km_per_l": {
+      "variants": 45,
+      "of": 76
+    },
+    "kerb_weight_kg": {
+      "variants": 22,
+      "of": 76
+    },
+    "boot_capacity_l": {
+      "variants": 17,
+      "of": 76
+    },
+    "acceleration_0_100_kph_s": {
+      "variants": 1,
+      "of": 76
+    },
+    "top_speed_kph": {
+      "variants": 9,
+      "of": 76
+    },
+    "model_year": {
+      "variants": 61,
+      "of": 76
+    },
+    "price_min": {
+      "variants": 8,
+      "of": 76
+    },
+    "price_max": {
+      "variants": 8,
+      "of": 76
+    },
+    "price_currency": {
+      "variants": 8,
+      "of": 76
+    }
   },
-  "fuel_type": {
-   "variants": 38,
-   "of": 76
-  },
-  "electrification": {
-   "variants": 1,
-   "of": 76
-  },
-  "displacement_l": {
-   "variants": 71,
-   "of": 76
-  },
-  "displacement_cc": {
-   "variants": 4,
-   "of": 76
-  },
-  "cylinders": {
-   "variants": 52,
-   "of": 76
-  },
-  "engine_description": {
-   "variants": 74,
-   "of": 76
-  },
-  "power_hp": {
-   "variants": 73,
-   "of": 76
-  },
-  "power_basis": {
-   "variants": 49,
-   "of": 76
-  },
-  "power_ps": {
-   "variants": 2,
-   "of": 76
-  },
-  "torque_nm": {
-   "variants": 70,
-   "of": 76
-  },
-  "torque_basis": {
-   "variants": 46,
-   "of": 76
-  },
-  "torque_front_nm": {
-   "variants": 1,
-   "of": 76
-  },
-  "torque_rear_nm": {
-   "variants": 1,
-   "of": 76
-  },
-  "transmission": {
-   "variants": 73,
-   "of": 76
-  },
-  "transmission_code": {
-   "variants": 73,
-   "of": 76
-  },
-  "drivetrain": {
-   "variants": 48,
-   "of": 76
-  },
-  "drivetrain_code": {
-   "variants": 48,
-   "of": 76
-  },
-  "length_mm": {
-   "variants": 60,
-   "of": 76
-  },
-  "width_body_mm": {
-   "variants": 52,
-   "of": 76
-  },
-  "width_with_mirrors_mm": {
-   "variants": 7,
-   "of": 76
-  },
-  "height_mm": {
-   "variants": 58,
-   "of": 76
-  },
-  "wheelbase_mm": {
-   "variants": 21,
-   "of": 76
-  },
-  "fuel_tank_l": {
-   "variants": 62,
-   "of": 76
-  },
-  "seats": {
-   "variants": 46,
-   "of": 76
-  },
-  "fuel_consumption_km_per_l": {
-   "variants": 45,
-   "of": 76
-  },
-  "kerb_weight_kg": {
-   "variants": 22,
-   "of": 76
-  },
-  "boot_capacity_l": {
-   "variants": 17,
-   "of": 76
-  },
-  "acceleration_0_100_kph_s": {
-   "variants": 1,
-   "of": 76
-  },
-  "top_speed_kph": {
-   "variants": 9,
-   "of": 76
-  },
-  "model_year": {
-   "variants": 61,
-   "of": 76
-  },
-  "price_min": {
-   "variants": 8,
-   "of": 76
-  },
-  "price_max": {
-   "variants": 8,
-   "of": 76
-  },
-  "price_currency": {
-   "variants": 8,
-   "of": 76
-  }
- },
- "per_model": [
-  {
-   "make": "chery",
-   "model": "Tiggo 7 Pro",
-   "market": "Egypt",
-   "variants": 1,
-   "values_present": 11
-  },
-  {
-   "make": "chevrolet",
-   "model": "Tahoe",
-   "market": "Middle East (Arabia)",
-   "variants": 1,
-   "values_present": 4
-  },
-  {
-   "make": "lexus",
-   "model": "ES",
-   "market": "Saudi Arabia",
-   "variants": 2,
-   "values_present": 38
-  },
-  {
-   "make": "lexus",
-   "model": "LX",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 53
-  },
-  {
-   "make": "lexus",
-   "model": "RX",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 55
-  },
-  {
-   "make": "mg",
-   "model": "HS",
-   "market": "Egypt",
-   "variants": 2,
-   "values_present": 14
-  },
-  {
-   "make": "mg",
-   "model": "MG5",
-   "market": "Egypt",
-   "variants": 1,
-   "values_present": 9
-  },
-  {
-   "make": "mg",
-   "model": "ZS",
-   "market": "Egypt",
-   "variants": 2,
-   "values_present": 16
-  },
-  {
-   "make": "mitsubishi",
-   "model": "L200",
-   "market": "Saudi Arabia",
-   "variants": 2,
-   "values_present": 30
-  },
-  {
-   "make": "mitsubishi",
-   "model": "Montero Sport",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 38
-  },
-  {
-   "make": "mitsubishi",
-   "model": "Outlander",
-   "market": "Saudi Arabia",
-   "variants": 1,
-   "values_present": 13
-  },
-  {
-   "make": "mitsubishi",
-   "model": "Xpander",
-   "market": "Saudi Arabia",
-   "variants": 1,
-   "values_present": 10
-  },
-  {
-   "make": "nissan",
-   "model": "Kicks",
-   "market": "Saudi Arabia",
-   "variants": 1,
-   "values_present": 20
-  },
-  {
-   "make": "nissan",
-   "model": "Patrol",
-   "market": "Saudi Arabia",
-   "variants": 5,
-   "values_present": 110
-  },
-  {
-   "make": "nissan",
-   "model": "Sentra",
-   "market": "Egypt",
-   "variants": 1,
-   "values_present": 22
-  },
-  {
-   "make": "nissan",
-   "model": "Sunny",
-   "market": "Egypt",
-   "variants": 2,
-   "values_present": 41
-  },
-  {
-   "make": "nissan",
-   "model": "X-Trail",
-   "market": "Egypt",
-   "variants": 1,
-   "values_present": 20
-  },
-  {
-   "make": "toyota",
-   "model": "Camry",
-   "market": "Saudi Arabia",
-   "variants": 2,
-   "values_present": 28
-  },
-  {
-   "make": "toyota",
-   "model": "Corolla",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 27
-  },
-  {
-   "make": "toyota",
-   "model": "Corolla Cross",
-   "market": "Saudi Arabia",
-   "variants": 1,
-   "values_present": 8
-  },
-  {
-   "make": "toyota",
-   "model": "Fortuner",
-   "market": "Saudi Arabia",
-   "variants": 4,
-   "values_present": 64
-  },
-  {
-   "make": "toyota",
-   "model": "Hilux",
-   "market": "Saudi Arabia",
-   "variants": 9,
-   "values_present": 180
-  },
-  {
-   "make": "toyota",
-   "model": "Innova",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 42
-  },
-  {
-   "make": "toyota",
-   "model": "Land Cruiser 300",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 51
-  },
-  {
-   "make": "toyota",
-   "model": "Land Cruiser 70 Pickup",
-   "market": "Saudi Arabia",
-   "variants": 7,
-   "values_present": 132
-  },
-  {
-   "make": "toyota",
-   "model": "Land Cruiser Prado",
-   "market": "Saudi Arabia",
-   "variants": 6,
-   "values_present": 108
-  },
-  {
-   "make": "toyota",
-   "model": "RAV4",
-   "market": "Saudi Arabia",
-   "variants": 3,
-   "values_present": 43
-  },
-  {
-   "make": "toyota",
-   "model": "Raize",
-   "market": "Saudi Arabia",
-   "variants": 2,
-   "values_present": 22
-  },
-  {
-   "make": "toyota",
-   "model": "Yaris",
-   "market": "Saudi Arabia",
-   "variants": 1,
-   "values_present": 14
-  }
- ]
+  "per_model": [
+    {
+      "make": "chery",
+      "model": "Tiggo 7 Pro",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 11
+    },
+    {
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "market": "Middle East (Arabia)",
+      "variants": 1,
+      "values_present": 4
+    },
+    {
+      "make": "lexus",
+      "model": "ES",
+      "market": "Saudi Arabia",
+      "variants": 2,
+      "values_present": 38
+    },
+    {
+      "make": "lexus",
+      "model": "LX",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 53
+    },
+    {
+      "make": "lexus",
+      "model": "RX",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 55
+    },
+    {
+      "make": "mg",
+      "model": "HS",
+      "market": "Egypt",
+      "variants": 2,
+      "values_present": 14
+    },
+    {
+      "make": "mg",
+      "model": "MG5",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 9
+    },
+    {
+      "make": "mg",
+      "model": "ZS",
+      "market": "Egypt",
+      "variants": 2,
+      "values_present": 16
+    },
+    {
+      "make": "mitsubishi",
+      "model": "L200",
+      "market": "Saudi Arabia",
+      "variants": 2,
+      "values_present": 30
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 38
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 13
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Xpander",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 10
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 20
+    },
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "variants": 5,
+      "values_present": 110
+    },
+    {
+      "make": "nissan",
+      "model": "Sentra",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 22
+    },
+    {
+      "make": "nissan",
+      "model": "Sunny",
+      "market": "Egypt",
+      "variants": 2,
+      "values_present": 41
+    },
+    {
+      "make": "nissan",
+      "model": "X-Trail",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 20
+    },
+    {
+      "make": "toyota",
+      "model": "Camry",
+      "market": "Saudi Arabia",
+      "variants": 2,
+      "values_present": 28
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 27
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla Cross",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 8
+    },
+    {
+      "make": "toyota",
+      "model": "Fortuner",
+      "market": "Saudi Arabia",
+      "variants": 4,
+      "values_present": 64
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variants": 9,
+      "values_present": 180
+    },
+    {
+      "make": "toyota",
+      "model": "Innova",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 42
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 51
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variants": 7,
+      "values_present": 132
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variants": 6,
+      "values_present": 108
+    },
+    {
+      "make": "toyota",
+      "model": "RAV4",
+      "market": "Saudi Arabia",
+      "variants": 3,
+      "values_present": 43
+    },
+    {
+      "make": "toyota",
+      "model": "Raize",
+      "market": "Saudi Arabia",
+      "variants": 2,
+      "values_present": 22
+    },
+    {
+      "make": "toyota",
+      "model": "Yaris",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 14
+    }
+  ]
 }

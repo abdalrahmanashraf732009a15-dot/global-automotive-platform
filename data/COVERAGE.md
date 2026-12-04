@@ -14,73 +14,73 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 ## Coverage per field (variants that have it)
 
-| Field | Variants | % |
-| --- | ---: | ---: |
-| body_style | 14 / 76 | 18% |
-| fuel_type | 38 / 76 | 50% |
-| electrification | 1 / 76 | 1% |
-| displacement_l | 71 / 76 | 93% |
-| displacement_cc | 4 / 76 | 5% |
-| cylinders | 52 / 76 | 68% |
-| engine_description | 74 / 76 | 97% |
-| power_hp | 73 / 76 | 96% |
-| power_basis | 49 / 76 | 64% |
-| power_ps | 2 / 76 | 3% |
-| torque_nm | 70 / 76 | 92% |
-| torque_basis | 46 / 76 | 61% |
-| torque_front_nm | 1 / 76 | 1% |
-| torque_rear_nm | 1 / 76 | 1% |
-| transmission | 73 / 76 | 96% |
-| transmission_code | 73 / 76 | 96% |
-| drivetrain | 48 / 76 | 63% |
-| drivetrain_code | 48 / 76 | 63% |
-| length_mm | 60 / 76 | 79% |
-| width_body_mm | 52 / 76 | 68% |
-| width_with_mirrors_mm | 7 / 76 | 9% |
-| height_mm | 58 / 76 | 76% |
-| wheelbase_mm | 21 / 76 | 28% |
-| fuel_tank_l | 62 / 76 | 82% |
-| seats | 46 / 76 | 61% |
-| fuel_consumption_km_per_l | 45 / 76 | 59% |
-| kerb_weight_kg | 22 / 76 | 29% |
-| boot_capacity_l | 17 / 76 | 22% |
-| acceleration_0_100_kph_s | 1 / 76 | 1% |
-| top_speed_kph | 9 / 76 | 12% |
-| model_year | 61 / 76 | 80% |
-| price_min | 8 / 76 | 11% |
-| price_max | 8 / 76 | 11% |
-| price_currency | 8 / 76 | 11% |
+| Field                     | Variants |   % |
+| ------------------------- | -------: | --: |
+| body_style                |  14 / 76 | 18% |
+| fuel_type                 |  38 / 76 | 50% |
+| electrification           |   1 / 76 |  1% |
+| displacement_l            |  71 / 76 | 93% |
+| displacement_cc           |   4 / 76 |  5% |
+| cylinders                 |  52 / 76 | 68% |
+| engine_description        |  74 / 76 | 97% |
+| power_hp                  |  73 / 76 | 96% |
+| power_basis               |  49 / 76 | 64% |
+| power_ps                  |   2 / 76 |  3% |
+| torque_nm                 |  70 / 76 | 92% |
+| torque_basis              |  46 / 76 | 61% |
+| torque_front_nm           |   1 / 76 |  1% |
+| torque_rear_nm            |   1 / 76 |  1% |
+| transmission              |  73 / 76 | 96% |
+| transmission_code         |  73 / 76 | 96% |
+| drivetrain                |  48 / 76 | 63% |
+| drivetrain_code           |  48 / 76 | 63% |
+| length_mm                 |  60 / 76 | 79% |
+| width_body_mm             |  52 / 76 | 68% |
+| width_with_mirrors_mm     |   7 / 76 |  9% |
+| height_mm                 |  58 / 76 | 76% |
+| wheelbase_mm              |  21 / 76 | 28% |
+| fuel_tank_l               |  62 / 76 | 82% |
+| seats                     |  46 / 76 | 61% |
+| fuel_consumption_km_per_l |  45 / 76 | 59% |
+| kerb_weight_kg            |  22 / 76 | 29% |
+| boot_capacity_l           |  17 / 76 | 22% |
+| acceleration_0_100_kph_s  |   1 / 76 |  1% |
+| top_speed_kph             |   9 / 76 | 12% |
+| model_year                |  61 / 76 | 80% |
+| price_min                 |   8 / 76 | 11% |
+| price_max                 |   8 / 76 | 11% |
+| price_currency            |   8 / 76 | 11% |
 
 ## Coverage per model
 
-| Make | Model | Market | Variants | Fields present | % of possible |
-| --- | --- | --- | ---: | ---: | ---: |
-| chery | Tiggo 7 Pro | Egypt | 1 | 11 | 32% |
-| chevrolet | Tahoe | Middle East (Arabia) | 1 | 4 | 12% |
-| lexus | ES | Saudi Arabia | 2 | 38 | 56% |
-| lexus | LX | Saudi Arabia | 3 | 53 | 52% |
-| lexus | RX | Saudi Arabia | 3 | 55 | 54% |
-| mg | HS | Egypt | 2 | 14 | 21% |
-| mg | MG5 | Egypt | 1 | 9 | 26% |
-| mg | ZS | Egypt | 2 | 16 | 24% |
-| mitsubishi | L200 | Saudi Arabia | 2 | 30 | 44% |
-| mitsubishi | Montero Sport | Saudi Arabia | 3 | 38 | 37% |
-| mitsubishi | Outlander | Saudi Arabia | 1 | 13 | 38% |
-| mitsubishi | Xpander | Saudi Arabia | 1 | 10 | 29% |
-| nissan | Kicks | Saudi Arabia | 1 | 20 | 59% |
-| nissan | Patrol | Saudi Arabia | 5 | 110 | 65% |
-| nissan | Sentra | Egypt | 1 | 22 | 65% |
-| nissan | Sunny | Egypt | 2 | 41 | 60% |
-| nissan | X-Trail | Egypt | 1 | 20 | 59% |
-| toyota | Camry | Saudi Arabia | 2 | 28 | 41% |
-| toyota | Corolla | Saudi Arabia | 3 | 27 | 26% |
-| toyota | Corolla Cross | Saudi Arabia | 1 | 8 | 24% |
-| toyota | Fortuner | Saudi Arabia | 4 | 64 | 47% |
-| toyota | Hilux | Saudi Arabia | 9 | 180 | 59% |
-| toyota | Innova | Saudi Arabia | 3 | 42 | 41% |
-| toyota | Land Cruiser 300 | Saudi Arabia | 3 | 51 | 50% |
-| toyota | Land Cruiser 70 Pickup | Saudi Arabia | 7 | 132 | 55% |
-| toyota | Land Cruiser Prado | Saudi Arabia | 6 | 108 | 53% |
-| toyota | RAV4 | Saudi Arabia | 3 | 43 | 42% |
-| toyota | Raize | Saudi Arabia | 2 | 22 | 32% |
-| toyota | Yaris | Saudi Arabia | 1 | 14 | 41% |
+| Make       | Model                  | Market               | Variants | Fields present | % of possible |
+| ---------- | ---------------------- | -------------------- | -------: | -------------: | ------------: |
+| chery      | Tiggo 7 Pro            | Egypt                |        1 |             11 |           32% |
+| chevrolet  | Tahoe                  | Middle East (Arabia) |        1 |              4 |           12% |
+| lexus      | ES                     | Saudi Arabia         |        2 |             38 |           56% |
+| lexus      | LX                     | Saudi Arabia         |        3 |             53 |           52% |
+| lexus      | RX                     | Saudi Arabia         |        3 |             55 |           54% |
+| mg         | HS                     | Egypt                |        2 |             14 |           21% |
+| mg         | MG5                    | Egypt                |        1 |              9 |           26% |
+| mg         | ZS                     | Egypt                |        2 |             16 |           24% |
+| mitsubishi | L200                   | Saudi Arabia         |        2 |             30 |           44% |
+| mitsubishi | Montero Sport          | Saudi Arabia         |        3 |             38 |           37% |
+| mitsubishi | Outlander              | Saudi Arabia         |        1 |             13 |           38% |
+| mitsubishi | Xpander                | Saudi Arabia         |        1 |             10 |           29% |
+| nissan     | Kicks                  | Saudi Arabia         |        1 |             20 |           59% |
+| nissan     | Patrol                 | Saudi Arabia         |        5 |            110 |           65% |
+| nissan     | Sentra                 | Egypt                |        1 |             22 |           65% |
+| nissan     | Sunny                  | Egypt                |        2 |             41 |           60% |
+| nissan     | X-Trail                | Egypt                |        1 |             20 |           59% |
+| toyota     | Camry                  | Saudi Arabia         |        2 |             28 |           41% |
+| toyota     | Corolla                | Saudi Arabia         |        3 |             27 |           26% |
+| toyota     | Corolla Cross          | Saudi Arabia         |        1 |              8 |           24% |
+| toyota     | Fortuner               | Saudi Arabia         |        4 |             64 |           47% |
+| toyota     | Hilux                  | Saudi Arabia         |        9 |            180 |           59% |
+| toyota     | Innova                 | Saudi Arabia         |        3 |             42 |           41% |
+| toyota     | Land Cruiser 300       | Saudi Arabia         |        3 |             51 |           50% |
+| toyota     | Land Cruiser 70 Pickup | Saudi Arabia         |        7 |            132 |           55% |
+| toyota     | Land Cruiser Prado     | Saudi Arabia         |        6 |            108 |           53% |
+| toyota     | RAV4                   | Saudi Arabia         |        3 |             43 |           42% |
+| toyota     | Raize                  | Saudi Arabia         |        2 |             22 |           32% |
+| toyota     | Yaris                  | Saudi Arabia         |        1 |             14 |           41% |

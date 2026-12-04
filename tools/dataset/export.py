@@ -7,10 +7,11 @@ import csv
 import json
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import FIELDS, RETRIEVED_AT  # noqa
+from common import FIELDS, RETRIEVED_AT, format_dataset  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
 files = sorted((ROOT / "data" / "vehicles").glob("*/*.json"))
@@ -126,6 +127,12 @@ try:
     from openpyxl.utils import get_column_letter
 
     wb = Workbook()
+    # fixed document properties, so the workbook does not carry a build timestamp in its
+    # metadata; the zip entry timestamps still differ, so the file is not byte-identical
+    wb.properties.creator = "tools/dataset/export.py"
+    wb.properties.lastModifiedBy = "tools/dataset/export.py"
+    wb.properties.created = datetime(2026, 12, 4)
+    wb.properties.modified = datetime(2026, 12, 4)
     ws = wb.active
     ws.title = "Read me"
     for row in [
@@ -183,3 +190,5 @@ try:
     wb.save(out / "dataset.xlsx")
 except ImportError:
     pass
+
+format_dataset()

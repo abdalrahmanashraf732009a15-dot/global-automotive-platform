@@ -29,6 +29,8 @@ import os
 import re
 import sys
 
+from common import format_dataset
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
 VEHICLES = os.path.join(DATA, "vehicles")
@@ -311,6 +313,8 @@ def main() -> int:
         return 0
     with open(REPORT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
+
+    format_dataset()
 
     print(f"rows={after[0]['rows']} fields={len(after)} thin_before={len(thin(before))} thin_after={len(thin_after)}")
     print(f"fills cells={len(applied)} newly_written={sum(1 for a in applied if a['state'] == 'filled')} already_present={sum(1 for a in applied if a['state'] != 'filled')}")

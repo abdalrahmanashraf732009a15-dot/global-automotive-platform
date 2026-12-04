@@ -177,11 +177,7 @@
         "merged with the row published as 'SV+': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'SL': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": [
-        "S",
-        "SL",
-        "SV+"
-      ]
+      "trim_list": ["S", "SL", "SV+"]
     }
   ],
   "needs_second_source": [

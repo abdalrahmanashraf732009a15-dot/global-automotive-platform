@@ -186,15 +186,11 @@
         "price_min": "published price, lowest figure for that variant (single published price)",
         "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": [
-        "price as published for this grade on starting from: EGP 1,050,000"
-      ],
+      "notes": ["price as published for this grade on starting from: EGP 1,050,000"],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": [
-        "Premium"
-      ]
+      "trim_list": ["Premium"]
     }
   ],
   "field_status": {

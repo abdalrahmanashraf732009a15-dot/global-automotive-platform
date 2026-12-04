@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from common import format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 FUEL_WORDS = (("diesel", "diesel"), ("petrol", "petrol"), ("gasoline", "petrol"), ("hybrid", "hybrid"))
@@ -187,3 +188,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    format_dataset()

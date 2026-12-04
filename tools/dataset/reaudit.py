@@ -16,6 +16,7 @@ without an entry here. Usage: python3 tools/dataset/reaudit.py
 import json
 import re
 from pathlib import Path
+from common import format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 ABBREV = re.compile(r"\(([^)]{1,12})\)\s*$")
@@ -96,3 +97,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    format_dataset()

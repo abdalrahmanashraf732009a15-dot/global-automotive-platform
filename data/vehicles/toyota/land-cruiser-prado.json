@@ -159,9 +159,7 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     },
     {
       "name": "TXL-1",
@@ -311,9 +309,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "TXL-1"
-      ]
+      "trim_list": ["TXL-1"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -465,13 +461,7 @@
       "notes": [
         "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "ADV-2",
-        "ADV-2 C",
-        "ADV-2 DualTone",
-        "ADV-2C DualTone",
-        "TXL-3"
-      ]
+      "trim_list": ["ADV-2", "ADV-2 C", "ADV-2 DualTone", "ADV-2C DualTone", "TXL-3"]
     },
     {
       "name": "VXL-3",
@@ -621,9 +611,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "VXL-3"
-      ]
+      "trim_list": ["VXL-3"]
     },
     {
       "name": "TX-2 DSL",
@@ -773,9 +761,7 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": [
-        "TX-2 DSL"
-      ]
+      "trim_list": ["TX-2 DSL"]
     },
     {
       "name": "MODEL-LEVEL",
@@ -927,10 +913,7 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": [
-        "ADV-1 DSL",
-        "TXL-2 DSL"
-      ]
+      "trim_list": ["ADV-1 DSL", "TXL-2 DSL"]
     }
   ],
   "needs_second_source": [],

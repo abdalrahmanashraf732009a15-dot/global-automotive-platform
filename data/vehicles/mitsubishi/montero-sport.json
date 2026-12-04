@@ -364,9 +364,7 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": [
-        "the page does not name this trim; no grade was invented"
-      ]
+      "notes": ["the page does not name this trim; no grade was invented"]
     }
   ],
   "model_fields": {

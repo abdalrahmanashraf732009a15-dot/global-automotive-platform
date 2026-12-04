@@ -112,6 +112,10 @@
         "same": "identical",
         "only_in_a": "only in A",
         "only_in_b": "only in B"
+      },
+      "slots": {
+        "paint_body": "Body paint",
+        "trim_badge": "Trim badge"
       }
     }
   },

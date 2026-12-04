@@ -24,6 +24,7 @@ export default async function StudioCompare({
     slot: t('compare.slot'),
     buildA: t('compare.buildA'),
     buildB: t('compare.buildB'),
+    slots: t.raw('compare.slots') as Record<string, string>,
     states: {
       changed: t('compare.states.changed'),
       same: t('compare.states.same'),

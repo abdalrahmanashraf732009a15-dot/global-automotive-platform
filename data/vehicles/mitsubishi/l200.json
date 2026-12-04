@@ -124,6 +124,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -250,6 +251,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -257,6 +259,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "drivetrain",
+        "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",

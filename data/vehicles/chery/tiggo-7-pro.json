@@ -97,6 +97,7 @@
       "unavailable": [
         "body_style",
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "engine_description",

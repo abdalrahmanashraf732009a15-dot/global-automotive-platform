@@ -148,6 +148,7 @@
         }
       },
       "unavailable": [
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_hp",

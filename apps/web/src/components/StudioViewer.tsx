@@ -165,6 +165,7 @@ export default function StudioViewer({ labels }: Props) {
     autoCheckUntil: number;
     autoFrames: number[];
     loads: number;
+    inFlight: number;
     gpu?: string;
   }>({
     paintMats: [],
@@ -180,6 +181,7 @@ export default function StudioViewer({ labels }: Props) {
     autoCheckUntil: 0,
     autoFrames: [],
     loads: 0,
+    inFlight: 0,
   });
 
   const level = quality === 'auto' ? autoLevel : quality;
@@ -365,6 +367,7 @@ export default function StudioViewer({ labels }: Props) {
             textures: rnd.info.memory.textures,
             ready: R.current.tff > 0 ? 1 : 0,
             loads: R.current.loads,
+            inFlight: R.current.inFlight,
           };
           setStats(
             `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
@@ -472,6 +475,11 @@ export default function StudioViewer({ labels }: Props) {
         R.current.wheelClones = undefined;
       }
       setBusy(true);
+      // Publish the in-flight state immediately: the stats tick only runs once a second, so
+      // a reader could otherwise sample while a load is still in flight and see the previous
+      // model's geometries beside the new one. This changes only what the viewer reports.
+      R.current.inFlight += 1;
+      if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
       const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
@@ -482,6 +490,8 @@ export default function StudioViewer({ labels }: Props) {
       if (cancelled) {
         // loaded but already superseded: free what we parsed before dropping it
         disposeObjectDeep(gltf.scene);
+        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
         return;
       }
       R.current.loadMs = Math.round(performance.now() - t0);
@@ -546,6 +556,11 @@ export default function StudioViewer({ labels }: Props) {
       R.current.car = car;
       scene.add(car);
       R.current.loads += 1;
+      R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+      if (window.__studio) {
+        window.__studio.loads = R.current.loads;
+        window.__studio.inFlight = R.current.inFlight;
+      }
       setBusy(false);
     })().catch((e) => console.error('studio load failed', e));
     return () => {

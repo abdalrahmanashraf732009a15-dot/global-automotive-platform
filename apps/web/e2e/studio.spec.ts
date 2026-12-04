@@ -25,12 +25,20 @@ test.describe('memory leaks', () => {
       const next = i % 2 === 0 ? 'suv' : 'coupe';
       const prevLoads = await page.evaluate(() => Number(window.__studio?.loads ?? 0));
       await modelSel.selectOption(next);
-      // wait until the freshly loaded model reports a new completed load
-      await page.waitForFunction((n) => Number(window.__studio?.loads ?? 0) > n, prevLoads, {
-        timeout: 30_000,
-      });
+      // Wait for the switch to be finished, not merely started: a new completed load AND
+      // nothing still in flight, so the geometry count is never sampled mid-teardown. The
+      // assertion at the end is unchanged.
+      await page.waitForFunction(
+        (n) =>
+          Number(window.__studio?.loads ?? 0) > n && Number(window.__studio?.inFlight ?? 0) === 0,
+        prevLoads,
+        { timeout: 30_000 },
+      );
     }
-    // let the stats tick flush the latest counters
+    // Settled state, not a sleep: no load in flight and the counters republished.
+    await page.waitForFunction(() => Number(window.__studio?.inFlight ?? 0) === 0, null, {
+      timeout: 30_000,
+    });
     await page.waitForTimeout(1500);
     const after = await read();
     expect(after.geometries).toBe(baseline.geometries);

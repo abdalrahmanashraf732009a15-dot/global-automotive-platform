@@ -12,7 +12,7 @@ export interface VehicleDetail extends VehicleSummary {
   market: string;
   engine: Record<string, number | string | null>;
   dimensions: Record<string, number | null> | null;
-  sources: { name: string; url: string; retrievedAt: string | null }[];
+  sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];
 }
 const base = () => process.env.API_URL ?? 'http://localhost:4000';

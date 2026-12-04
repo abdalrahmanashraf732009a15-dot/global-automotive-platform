@@ -21,7 +21,8 @@ export class VehicleSummary {
 
 export class VehicleSource {
   @ApiProperty() name!: string;
-  @ApiProperty() url!: string;
+  /** Schema-nullable: a source without a printed URL renders as plain text. */
+  @ApiProperty({ nullable: true }) url!: string | null;
   @ApiPropertyOptional({ nullable: true }) retrievedAt!: string | null;
 }
 

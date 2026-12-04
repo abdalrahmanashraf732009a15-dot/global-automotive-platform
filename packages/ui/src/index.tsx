@@ -123,9 +123,17 @@ export function SourceLink({
   retrieved,
 }: {
   name: string;
-  url: string;
+  url: string | null;
   retrieved?: string;
 }) {
+  if (!url) {
+    return (
+      <span dir="ltr">
+        {name}
+        {retrieved ? ` (${retrieved})` : ''}
+      </span>
+    );
+  }
   return (
     <a href={url} rel="noopener noreferrer" dir="ltr">
       {name}

@@ -93,7 +93,7 @@ export default async function Car({ params }: P) {
       <h2>{t('sources')}</h2>
       <ul>
         {v.sources.map((s) => (
-          <li key={s.url}>
+          <li key={s.url ?? s.name}>
             <SourceLink
               name={s.name}
               url={s.url}

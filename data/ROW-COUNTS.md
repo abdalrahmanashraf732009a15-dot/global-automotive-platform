@@ -13,15 +13,15 @@ python3 tools/dataset/rowcounts.py --snapshots /tmp/snap --rendered /tmp/js
 
 | stage                                              | rows | what it means                                                                |
 | -------------------------------------------------- | ---: | ---------------------------------------------------------------------------- |
-| 1. parsed                                          |  147 | variant blocks the 29 page parsers read, before any merge                    |
-| 2. exact duplicate trim names removed              |  138 | two blocks with the same trim name on one page are one trim                  |
-| 3. identical spec blocks collapsed, prices ignored |   90 | the count `data/DUPLICATES.md` reports                                       |
-| 4. state before D3 (`b894337^`)                    |   98 | stage 3 plus the grades that keep a row because each publishes its own price |
-| 5. after D3                                        |   81 | rows that describe one configuration merged                                  |
+| 1. parsed                                          |  148 | variant blocks the 29 page parsers read, before any merge                    |
+| 2. exact duplicate trim names removed              |  139 | two blocks with the same trim name on one page are one trim                  |
+| 3. identical spec blocks collapsed, prices ignored |   91 | the count `data/DUPLICATES.md` reports                                       |
+| 4. state before D3 (`b894337^`)                    |   99 | stage 3 plus the grades that keep a row because each publishes its own price |
+| 5. after D3                                        |   82 | rows that describe one configuration merged                                  |
 
 ## Why 93 and not 85
 
-`data/DUPLICATES.md` counts **spec blocks**: 90 of the 138 rows, removing
+`data/DUPLICATES.md` counts **spec blocks**: 91 of the 139 rows, removing
 48 trims that sit inside an identical block. The dataset keeps 8 of
 those rows because the page publishes a different price for each grade, and a price is
 part of a row. Two grades with the same spec block and a different published price are
@@ -31,7 +31,7 @@ two rows, not one. Every one of those rows is in these models:
 - nissan Sunny: 2 spec block(s), 4 rows with prices (+2)
 - nissan Kicks: 1 spec block(s), 3 rows with prices (+2)
 
-90 + 8 = 98, which is the state D3 started from.
+91 + 8 = 99, which is the state D3 started from.
 
 ## Per model
 
@@ -71,10 +71,11 @@ two rows, not one. Every one of those rows is in these models:
 | mercedes-benz | C-Class                |       1 |                 1 |           1 |         1 |        1 |
 | bmw           | 3 Series               |       1 |                 1 |           1 |         1 |        1 |
 | mercedes-benz | GLE                    |       1 |                 1 |           1 |         1 |        1 |
-| **total**     | **34 models**          | **147** |           **138** |      **90** |    **98** |   **81** |
+| audi          | Q5                     |       1 |                 1 |           1 |         1 |        1 |
+| **total**     | **35 models**          | **148** |           **139** |      **91** |    **99** |   **82** |
 
 ## How the D3 merges are accounted for
 
-98 rows before D3 minus 17 absorbed rows = 81 rows.
+99 rows before D3 minus 17 absorbed rows = 82 rows.
 `python3 tools/dataset/dedupe.py` recomputes those merges from the same git ref, prints the
 count, and writes every merge with its inherited values and sources to `data/DEDUPE-LOG.md`.

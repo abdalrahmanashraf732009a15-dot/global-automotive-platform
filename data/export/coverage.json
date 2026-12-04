@@ -37,10 +37,10 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 34,
-  "variants": 81,
-  "values_present": 1304,
-  "values_possible": 2754,
+  "models": 35,
+  "variants": 82,
+  "values_present": 1316,
+  "values_possible": 2788,
   "values_without_source": 0,
   "partial_records": [
     {
@@ -49,6 +49,15 @@
       "market": "Germany",
       "variant": "A6 Sedan TFSI quattro 200 kW S tronic",
       "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "variant": "Q5",
+      "published": 12,
       "of": 34,
       "level": "partial"
     },
@@ -775,140 +784,140 @@
   ],
   "per_field": {
     "body_style": {
-      "variants": 15,
-      "of": 81
+      "variants": 16,
+      "of": 82
     },
     "fuel_type": {
-      "variants": 42,
-      "of": 81
+      "variants": 43,
+      "of": 82
     },
     "electrification": {
       "variants": 4,
-      "of": 81
+      "of": 82
     },
     "displacement_l": {
       "variants": 71,
-      "of": 81
+      "of": 82
     },
     "displacement_cc": {
-      "variants": 8,
-      "of": 81
+      "variants": 9,
+      "of": 82
     },
     "cylinders": {
-      "variants": 57,
-      "of": 81
+      "variants": 58,
+      "of": 82
     },
     "engine_description": {
       "variants": 77,
-      "of": 81
+      "of": 82
     },
     "power_hp": {
-      "variants": 77,
-      "of": 81
+      "variants": 78,
+      "of": 82
     },
     "power_basis": {
-      "variants": 54,
-      "of": 81
+      "variants": 55,
+      "of": 82
     },
     "power_ps": {
       "variants": 3,
-      "of": 81
+      "of": 82
     },
     "torque_nm": {
-      "variants": 75,
-      "of": 81
+      "variants": 76,
+      "of": 82
     },
     "torque_basis": {
-      "variants": 51,
-      "of": 81
+      "variants": 52,
+      "of": 82
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 81
+      "of": 82
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 81
+      "of": 82
     },
     "transmission": {
-      "variants": 77,
-      "of": 81
+      "variants": 78,
+      "of": 82
     },
     "transmission_code": {
       "variants": 74,
-      "of": 81
+      "of": 82
     },
     "drivetrain": {
-      "variants": 52,
-      "of": 81
+      "variants": 53,
+      "of": 82
     },
     "drivetrain_code": {
       "variants": 48,
-      "of": 81
+      "of": 82
     },
     "length_mm": {
       "variants": 62,
-      "of": 81
+      "of": 82
     },
     "width_body_mm": {
       "variants": 55,
-      "of": 81
+      "of": 82
     },
     "width_with_mirrors_mm": {
       "variants": 10,
-      "of": 81
+      "of": 82
     },
     "height_mm": {
       "variants": 60,
-      "of": 81
+      "of": 82
     },
     "wheelbase_mm": {
       "variants": 21,
-      "of": 81
+      "of": 82
     },
     "fuel_tank_l": {
       "variants": 66,
-      "of": 81
+      "of": 82
     },
     "seats": {
       "variants": 49,
-      "of": 81
+      "of": 82
     },
     "fuel_consumption_km_per_l": {
       "variants": 45,
-      "of": 81
+      "of": 82
     },
     "kerb_weight_kg": {
       "variants": 24,
-      "of": 81
+      "of": 82
     },
     "boot_capacity_l": {
       "variants": 20,
-      "of": 81
+      "of": 82
     },
     "acceleration_0_100_kph_s": {
-      "variants": 5,
-      "of": 81
+      "variants": 6,
+      "of": 82
     },
     "top_speed_kph": {
-      "variants": 13,
-      "of": 81
+      "variants": 14,
+      "of": 82
     },
     "model_year": {
       "variants": 63,
-      "of": 81
+      "of": 82
     },
     "price_min": {
       "variants": 8,
-      "of": 81
+      "of": 82
     },
     "price_max": {
       "variants": 8,
-      "of": 81
+      "of": 82
     },
     "price_currency": {
       "variants": 8,
-      "of": 81
+      "of": 82
     }
   },
   "per_model": [
@@ -918,6 +927,13 @@
       "market": "Germany",
       "variants": 1,
       "values_present": 17
+    },
+    {
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "variants": 1,
+      "values_present": 12
     },
     {
       "make": "bmw",

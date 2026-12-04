@@ -90,8 +90,10 @@ describe('API contract vs docs/api/openapi.json', () => {
     expect(res).toBeDefined();
     const schema = res?.content?.['application/json']?.schema;
     if (!schema) {
-      // e.g. 204, or an operation whose response is not documented yet
-      if (status !== 204) undocumented.push(`${method} ${path} -> ${status}`);
+      // No documented response schema: either a 204 with no body, or an operation
+      // whose response is simply not documented yet. Both are counted, so the list
+      // adds up to the documented operations minus the schema-validated ones.
+      undocumented.push(`${method} ${path} -> ${status}`);
       return;
     }
     const ok = ajv.validate(rewriteRefs(schema) as object, body);

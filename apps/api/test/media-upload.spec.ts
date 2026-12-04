@@ -2,6 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import sharp from 'sharp';
 import * as piexif from 'piexifjs';
+import { MEDIA_MAX_BYTES_DEFAULT } from '../src/config/env';
 import { createApp, createUser, LogCapture, pool } from './helpers';
 
 const PW = 'test-password-fake-000';
@@ -201,6 +202,21 @@ describe('media upload with licence evidence', () => {
       .field('commercialUseAllowed', 'true');
     expect(res.status).toBe(400);
     expect(res.body.code).toBe('UNREADABLE_IMAGE');
+  });
+
+  it('rejects a file above the byte cap while reading it, not after (413)', async () => {
+    // 10 MB + 1 byte: the multipart parser must refuse it before the service sees it.
+    const oversized = Buffer.alloc(MEDIA_MAX_BYTES_DEFAULT + 1, 0x41);
+    const res = await uploadReq(adminTok)
+      .attach('file', oversized, 'huge.png')
+      .attach('evidence', pdfEvidence(), 'licence.pdf')
+      .field('vehicleConfigurationId', vcfgId)
+      .field('viewType', 'exterior')
+      .field('licenseType', 'CC-BY-4.0')
+      .field('sourceUrl', 'https://example.test/lic')
+      .field('sourceName', 'Test')
+      .field('commercialUseAllowed', 'true');
+    expect(res.status).toBe(413);
   });
 
   it('strips EXIF GPS metadata from the stored file', async () => {

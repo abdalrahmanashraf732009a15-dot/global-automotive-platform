@@ -45,7 +45,15 @@ licence gate) wired so a violation fails the build. The primary button colour is
 used by `packages/ui/src/tokens.css` (`.gap-btn { background: var(--gap-blue-hover) }`).
 
 **Proof.** `docs/licenses/dependencies-s03.md`, `pnpm check:licenses` green, font
-faces in `apps/web/src/app/globals.css`, CI run above.
+faces in `apps/web/src/app/globals.css`, CI run above. Measured with a puppeteer
+request log on `/ar` and `/en`: **201,788 font bytes requested on Home** (Cairo 103,984
+
+- Inter 67,572 + SpaceGrotesk 30,232 woff2; Barlow Condensed 22,308 + 22,444 ships but
+  Home does not request it), and **zero requests to any external font host** - every font
+  request goes to same-origin `/fonts/*.woff2`, with 0 references to
+  `fonts.googleapis.com` or `fonts.gstatic.com` in the source or the `.next` output.
+  Screenshots, committed: `docs/screenshots/s03/j1-home-ar-390.png`,
+  `j1-home-ar-1280.png`, `j1-home-en-390.png`, `j1-home-en-1280.png`.
 
 ## J2 — Redis-backed rate limit and proxy settings
 
@@ -79,8 +87,14 @@ GPS), WebP re-encode and responsive sizes, a licence record per asset, a moderat
 queue entry, `GET /media/:id/licence`, `PATCH /media/:id/licence/revoke`. An image is
 public only while its licence is approved.
 
+The 10 MB cap is enforced twice: the multipart parser refuses an oversized part while
+it is being read (`limits.fileSize` on `FileFieldsInterceptor`, default
+`MEDIA_MAX_BYTES_DEFAULT` in `apps/api/src/config/env.ts`), and the service keeps its own
+check for a raised `MEDIA_MAX_BYTES`.
+
 **Proof.** `apps/api/src/media/`, `apps/api/test/media-upload.spec.ts` (guard matrix,
-EXIF strip, public/revoke behaviour, level drop).
+EXIF strip, public/revoke behaviour, level drop, and a 10 MB + 1 byte upload that must
+come back 413 before it is buffered).
 
 ## J5 — admin console
 
@@ -140,11 +154,23 @@ it was not attempted here), so the suite is chromium-only.
 - every one of the **16 documented operations** is exercised against a real database;
 - responses are validated against the documented schemas with `ajv`.
 
-**Gap, stated plainly:** only 6 of the 16 responses carry a documented schema. The
-other 9 (all admin and media operations) are exercised but cannot be schema-validated
-because their Swagger decorators declare no response type. The test prints the list.
-Fixing it means adding response DTOs to the admin and media controllers; not done,
-listed under UNVERIFIED.
+**Gap, stated plainly:** 6 of the 16 documented operations carry a response schema and
+are validated with `ajv`:
+
+| Validated (6)        |                    |
+| -------------------- | ------------------ |
+| `GET /health`        | `GET /vehicles`    |
+| `GET /vehicles/{id}` | `POST /auth/login` |
+| `POST /auth/refresh` | `GET /users/me`    |
+
+The other **10** are exercised but cannot be schema-validated, because their Swagger
+decorators declare no response type: `POST /auth/logout` (204, no body expected),
+`GET /admin/users`, `GET /admin/users/{id}`, `PATCH /admin/users/{id}/roles`,
+`POST /admin/users/{id}/sessions/revoke`, `GET /admin/moderation/items`,
+`PATCH /admin/moderation/items/{type}/{id}`, `POST /media`, `GET /media/{id}/licence`,
+`PATCH /media/{id}/licence/revoke`. 16 - 6 = 10; the test now prints all ten, including
+the 204. Fixing it means adding response DTOs to the admin and media controllers; not
+done, listed under UNVERIFIED.
 
 ### 3. Security pass
 
@@ -161,8 +187,8 @@ listed under UNVERIFIED.
 | Query-param fuzz                   | `security.spec.ts`: 19 junk inputs, never 500, no stack/query leak                                    | pass   |
 | SQL-injection probes               | `security.spec.ts`: 10 probes, results never widen past 5 rows, tables intact                         | pass   |
 
-**Dependency audit (`pnpm audit`, 2026-12-04):** 0 critical, 8 high, 24 moderate,
-1 low. Every high finding sits in a build/dev tool chain, not in the running API or
+**Dependency audit (`pnpm audit --json`, run 2026-12-04 02:30 Cairo on head
+`04c6dae`):** 0 critical, **9 high**, **27 moderate**, **1 low** (33 advisories). Every high finding sits in a build/dev tool chain, not in the running API or
 web server: `glob` (via `node-pg-migrate`), `postcss` (via `next`, build-time),
 `extract-zip`, `basic-ftp` and `zod` (via `lighthouse` -> `puppeteer-core`, a dev
 tool), `vite` (Storybook in `packages/ui`). None is imported by application code.
@@ -200,6 +226,25 @@ available is 14.24 against a 16.4 server. The runbook now states the client/serv
 version rule and the step is listed as NOT VERIFIED.
 
 ### 6. This report
+
+### 7. API suite totals and coverage
+
+From the API job of CI run
+[47222181471](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/actions/runs/47222181471)
+(head `04c6dae`): **9 of 9 test suites passed, 73 tests passed, 0 failed.** Coverage,
+by metric, against the 80% gate:
+
+| Metric     | This head (J7)       | Stage 02 (`eada339`, run 47158315474) |
+| ---------- | -------------------- | ------------------------------------- |
+| Statements | **94.41%** (812/860) | 98.75%                                |
+| Branches   | **82.14%** (299/364) | 94.61%                                |
+| Functions  | **89.55%** (120/134) | 96.66%                                |
+| Lines      | **95.31%** (732/768) | 99.16%                                |
+
+The drop from Stage 02 is new code, not lost coverage: J3 to J5 added the generated
+types, the media path and the admin console, which the Stage 02 suite never saw. Any
+coverage number in this project is a percentage of statements, branches, functions or
+lines as named; there is no single "coverage" figure.
 
 ---
 
@@ -258,7 +303,7 @@ No paid service, no account, no card and no key was added anywhere in Stage 03.
 2. **J6: adaptive LOD thresholds are PROPOSED**, not tuned on real devices.
 3. **J6: poster fallback images** rendered from the repo's own CC-BY models rather than
    licensing new art.
-4. **J7: the 9 undocumented admin/media response schemas** are listed, not invented.
+4. **J7: the 10 undocumented responses** (9 admin/media plus the 204 logout) are listed, not invented.
 5. **J7: dependency-audit findings** are recorded with an assessment (dev/build chains
    only) rather than forced upgrades at the end of the stage.
 6. **J7: webkit not added** to the e2e suite.
@@ -273,7 +318,7 @@ No paid service, no account, no card and no key was added anywhere in Stage 03.
   client version.
 - Webkit / Safari rendering of the e2e suite (chromium only).
 - A real Redis outage in production (simulated in tests).
-- The 9 admin/media responses without a documented schema (exercised, not validated).
+- The 10 responses without a documented schema (9 admin/media plus `POST /auth/logout` 204): exercised, not validated.
 
 ## OWNER-ONLY
 

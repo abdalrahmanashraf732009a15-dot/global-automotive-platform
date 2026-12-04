@@ -11,3 +11,4 @@ public/hdri
 docs/api/openapi.json
 docs/evidence/
 apps/web/test-results/
+apps/web/public/real-device/app.js

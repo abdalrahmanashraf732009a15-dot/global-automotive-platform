@@ -1,0 +1,36 @@
+# Mutation proof, LOCAL run, 2026-12-04T23:47:16Z, clean scratch databases built from migrations 0001-0005 only
+# command: DATABASE_URL=postgresql://gap@127.0.0.1:54329/gap_dev pnpm --filter @gap/db test:mutations
+BASELINE (all triggers enabled): 85/85 passed (expected 85)
+
+MUTATION trg_assets_3d_publishable disabled: 83/83 passed
+  MISSING standard 1: publish assets_3d without compression
+  MISSING standard 1: publishing an asset whose model has no poly_count
+
+MUTATION trg_vehicle_3d_models_publishable disabled: 84/84 passed
+  MISSING standard 1: a published model without poly_count is refused
+
+MUTATION trg_saved_builds_model_generation disabled: 83/83 passed
+  MISSING standard 2: a saved build whose 3D model is from another generation
+  MISSING standard 2: a saved build whose 3D model is pinned to another production year
+
+MUTATION trg_vehicle_slot_options_fitment disabled: 72/72 passed
+  MISSING standard 4: a wheel with no diameter_in is refused
+  MISSING standard 4: a wheel with no width_in is refused
+  MISSING standard 4: a wheel with no bolt_pattern is refused
+  MISSING standard 4: a wheel with no offset_mm is refused
+  MISSING standard 4: a verified record for another generation does not count
+  MISSING standard 4: a product with no compatibility record at all is refused
+  MISSING standard 4: a wheel with diameter_in of 0 is refused
+  MISSING standard 4: a wheel with diameter_in above 30 is refused
+  MISSING standard 4: a wheel with width_in of 0 is refused
+  MISSING standard 4: a wheel with width_in above 20 is refused
+  MISSING standard 4: a wheel with a malformed bolt pattern (5-120) is refused
+  MISSING standard 4: a wheel with offset_mm below -60 is refused
+  MISSING standard 4: a wheel with offset_mm above 80 is refused
+
+MUTATION trg_compat_record_stays_offered disabled: 84/84 passed
+  MISSING standard 4: revoking the record behind an offered fitment is refused
+
+RESTORED (fresh clean database, all triggers enabled): 85/85 passed (expected 85)
+
+RESULT: every disabled guard was caught, baseline and restore are 100 percent

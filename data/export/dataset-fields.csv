@@ -333,6 +333,7 @@ mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,torque_nm,141,Nm,https://mitsubishi-
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,transmission,4-speed automatic,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Transmission: 4-speed automatic
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,45,L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Tank Capacity: 45 L
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,15.7,km/L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Consumption: 15.7 km/L
+nissan,Kicks,Saudi Arabia,S,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,S,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,S,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
 nissan,Kicks,Saudi Arabia,S,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
@@ -349,6 +350,7 @@ nissan,Kicks,Saudi Arabia,S,seats,5,,https://en.nissan-saudiarabia.com/vehicles/
 nissan,Kicks,Saudi Arabia,S,price_min,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
 nissan,Kicks,Saudi Arabia,S,price_max,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
 nissan,Kicks,Saudi Arabia,S,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
+nissan,Kicks,Saudi Arabia,SV+,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,SV+,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,SV+,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
 nissan,Kicks,Saudi Arabia,SV+,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
@@ -365,6 +367,7 @@ nissan,Kicks,Saudi Arabia,SV+,seats,5,,https://en.nissan-saudiarabia.com/vehicle
 nissan,Kicks,Saudi Arabia,SV+,price_min,101399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR101,399"
 nissan,Kicks,Saudi Arabia,SV+,price_max,101399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR101,399"
 nissan,Kicks,Saudi Arabia,SV+,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR101,399"
+nissan,Kicks,Saudi Arabia,SL,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,SL,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,SL,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
 nissan,Kicks,Saudi Arabia,SL,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
@@ -381,6 +384,7 @@ nissan,Kicks,Saudi Arabia,SL,seats,5,,https://en.nissan-saudiarabia.com/vehicles
 nissan,Kicks,Saudi Arabia,SL,price_min,111399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR111,399"
 nissan,Kicks,Saudi Arabia,SL,price_max,111399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR111,399"
 nissan,Kicks,Saudi Arabia,SL,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR111,399"
+nissan,Patrol,Saudi Arabia,SE T2,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,SE T2,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,SE T2,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
 nissan,Patrol,Saudi Arabia,SE T2,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
@@ -399,6 +403,7 @@ nissan,Patrol,Saudi Arabia,SE T2,seats,8,,https://en.nissan-saudiarabia.com/vehi
 nissan,Patrol,Saudi Arabia,SE T2,price_min,270999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
 nissan,Patrol,Saudi Arabia,SE T2,price_max,270999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
 nissan,Patrol,Saudi Arabia,SE T2,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
@@ -417,6 +422,7 @@ nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,seats,8,,https://en.nissa
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,price_min,316999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR316,999"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,price_max,316999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR316,999"
 nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR316,999"
+nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
@@ -435,6 +441,7 @@ nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,seats,8,,https://en.nissan-saudiarab
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_min,338999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_max,338999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
+nissan,Patrol,Saudi Arabia,LE T1,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,LE T1,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,LE T1,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,LE T1,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -453,6 +460,7 @@ nissan,Patrol,Saudi Arabia,LE T1,seats,8,,https://en.nissan-saudiarabia.com/vehi
 nissan,Patrol,Saudi Arabia,LE T1,price_min,307999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
 nissan,Patrol,Saudi Arabia,LE T1,price_max,307999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
 nissan,Patrol,Saudi Arabia,LE T1,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
+nissan,Patrol,Saudi Arabia,LE T2,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,LE T2,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,LE T2,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,LE T2,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -471,6 +479,7 @@ nissan,Patrol,Saudi Arabia,LE T2,seats,8,,https://en.nissan-saudiarabia.com/vehi
 nissan,Patrol,Saudi Arabia,LE T2,price_min,332999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR332,999"
 nissan,Patrol,Saudi Arabia,LE T2,price_max,332999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR332,999"
 nissan,Patrol,Saudi Arabia,LE T2,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR332,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -489,6 +498,7 @@ nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,seats,8,,https://en.nissan-saudi
 nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,price_min,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,price_max,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM+,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -507,6 +517,7 @@ nissan,Patrol,Saudi Arabia,LE TITANIUM+,seats,8,,https://en.nissan-saudiarabia.c
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_min,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_max,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -525,6 +536,7 @@ nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,seats,8,,https://en.nissan-saudiarab
 nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,price_min,422999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR422,999"
 nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,price_max,422999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR422,999"
 nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR422,999"
+nissan,Patrol,Saudi Arabia,NISMO,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,NISMO,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,NISMO,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,NISMO,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"

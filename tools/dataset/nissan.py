@@ -44,7 +44,9 @@ def parse(lines, url):
             ev = f"{l} {val}"
             ll = l.lower()
             n = first_num(val)
-            if ll == "fuel type":
+            if ll == "body type":
+                v.put("body_style", val, ev)
+            elif ll == "fuel type":
                 v.put("fuel_type", val, ev)
             elif ll in ("driven wheels", "wheels driven", "drivetrain"):
                 v.put("drivetrain", val, ev)

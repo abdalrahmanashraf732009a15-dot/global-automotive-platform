@@ -15,6 +15,12 @@
     {
       "name": "SE T2",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -135,7 +141,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -167,6 +172,12 @@
     {
       "name": "SE TITANIUM | SE TITANIUM +",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -287,7 +298,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -320,6 +330,12 @@
     {
       "name": "SE PLATINUM CITY",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -440,7 +456,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -472,6 +487,12 @@
     {
       "name": "LE T1",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -592,7 +613,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -624,6 +644,12 @@
     {
       "name": "LE T2",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -744,7 +770,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -776,6 +801,12 @@
     {
       "name": "LE TITANIUM | PRO-4X",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -896,7 +927,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -929,6 +959,12 @@
     {
       "name": "LE TITANIUM+",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -1049,7 +1085,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -1081,6 +1116,12 @@
     {
       "name": "LE PLATINUM CITY",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -1201,7 +1242,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -1233,6 +1273,12 @@
     {
       "name": "NISMO",
       "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -1353,7 +1399,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_ps",

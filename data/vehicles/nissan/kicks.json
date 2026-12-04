@@ -15,6 +15,12 @@
     {
       "name": "S",
       "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type Crossover"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -122,7 +128,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_hp",
@@ -155,6 +160,12 @@
     {
       "name": "SV+",
       "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type Crossover"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -262,7 +273,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_hp",
@@ -295,6 +305,12 @@
     {
       "name": "SL",
       "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type Crossover"
+        },
         "fuel_type": {
           "value": "Petrol",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -402,7 +418,6 @@
         }
       },
       "unavailable": [
-        "body_style",
         "displacement_cc",
         "cylinders",
         "power_hp",

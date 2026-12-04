@@ -13,11 +13,34 @@ export default tseslint.config(
       '**/scripts/**/*.mjs',
       'tools/**/*.mjs',
       '**/public/sw-*.js',
+      // generated esbuild bundle of tools/real-device/app.js (the source is linted)
+      'apps/web/public/real-device/app.js',
       '**/*.cjs',
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  {
+    files: ['tools/real-device/app.js'],
+    languageOptions: {
+      globals: {
+        window: 'readonly',
+        document: 'readonly',
+        navigator: 'readonly',
+        performance: 'readonly',
+        location: 'readonly',
+        screen: 'readonly',
+        innerWidth: 'readonly',
+        innerHeight: 'readonly',
+        devicePixelRatio: 'readonly',
+        requestAnimationFrame: 'readonly',
+        setTimeout: 'readonly',
+        fetch: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+      },
+    },
+  },
   {
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',

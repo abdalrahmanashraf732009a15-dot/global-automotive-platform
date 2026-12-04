@@ -17,6 +17,10 @@ All changes for Stage 02. Status: NOT APPROVED.
 
 - Primary button colour `#2F6BFF` to `#1F57E0` for 4.5:1 contrast (D-02-01).
 
+### Known risks
+
+- Lighthouse CI on `/ar` (mobile, median of 3) is flaky. Performance failed once on PR #15 and passed on rerun, on the same web code: run 47187301252 (head 1bf4cb46d3a0cf317f718159bcd81c087b78ca53) failed with `/ar` performance median 0.890 (runs 0.89, 0.81, 0.97) against a 0.9 threshold. The rerun on the next head passed. Cause not yet found. To be investigated after the merge chain (UNVERIFIED: runner variance is the commit message's explanation, not shown by the logs).
+
 ### Not in this stage
 
 Marketplace, community, payments, parts catalogue. Screens 07 to 12 are direction only.

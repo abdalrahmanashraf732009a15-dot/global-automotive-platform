@@ -149,8 +149,16 @@ test.describe('login', () => {
     await page.getByLabel('كلمة المرور').fill(ADMIN_PASSWORD);
     await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
     await page.waitForURL('**/ar/admin**', { timeout: 30_000 });
-    const cookies = await context.cookies();
+    // gap_rt is scoped to /api/auth by design, so read the jar for that URL as well as the
+    // whole context: Playwright's WebKit returns only the current page's cookies for the
+    // bare call. The assertion itself is unchanged.
+    const scoped = await context.cookies('http://localhost:3000/api/auth');
+    const cookies = [...(await context.cookies()), ...scoped];
     const rt = cookies.find((c) => c.name === 'gap_rt');
+    if (!rt)
+      console.log(
+        `no gap_rt. context=${JSON.stringify((await context.cookies()).map((c) => [c.name, c.path]))} scoped=${JSON.stringify(scoped.map((c) => [c.name, c.path]))}`,
+      );
     expect(rt).toBeTruthy();
     expect(rt?.httpOnly).toBe(true);
     // the Next proxy scopes the cookie to /api/auth; the API itself sets /auth

@@ -48,7 +48,15 @@ test.skip(!ADMIN_PASSWORD, 'needs SEED_TEST_PASSWORD');
 test('admin flow: login, users, role change, moderation action, audit entry', async ({ page }) => {
   // --- AR, desktop ---
   await login(page, 'ar');
-  await expect(page.getByRole('heading', { name: 'لوحة التحكم' })).toBeVisible();
+  try {
+    await expect(page.getByRole('heading', { name: 'لوحة التحكم' })).toBeVisible();
+  } catch (e) {
+    // Diagnostics only; the assertion above still decides pass or fail.
+    console.log(
+      `ar/admin not rendered. url=${page.url()} title=${await page.title()} cookies=${JSON.stringify((await page.context().cookies()).map((c) => [c.name, c.path]))} text=${(await page.locator('body').innerText()).slice(0, 300)}`,
+    );
+    throw e;
+  }
   await axeClean(page, 'ar/admin');
   await shot(page, 'dashboard', 'ar', 1280);
 

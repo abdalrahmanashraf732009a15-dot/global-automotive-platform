@@ -62,9 +62,11 @@ def parse(lines, url):
                 if m:
                     v.put("fuel_tank_l", int(m.group(1)), b, "L")
             elif low.startswith("fuel consumption"):
-                m = re.search(r"([\d.]+)\s*KM/L", b, re.I)
+                m = re.search(r"(\d+(?:[.,]\d+)?)\s*KM/L", b, re.I)
                 if m:
-                    v.put("fuel_consumption_km_per_l", float(m.group(1)), b, "km/L")
+                    # the page prints "10.3 km/L" three times and "10,3 km/L" once; a comma is a
+                    # decimal separator here, not a thousands separator, so it must not split the number
+                    v.put("fuel_consumption_km_per_l", float(m.group(1).replace(",", ".")), b, "km/L")
             elif low.startswith("dimension"):
                 m = re.search(r"([\d,]{4,5})\s*L\s*-\s*([\d,]{4,5})\s*W\s*-\s*([\d,]{4,5})\s*H", b)
                 if m:

@@ -74,11 +74,12 @@
           "unit": "L"
         },
         "fuel_consumption_km_per_l": {
-          "value": 3.0,
+          "value": 10.3,
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
           "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption: 10,3 km/L",
-          "unit": "km/L"
+          "evidence": "Fuel Consumption: 10.3 km/L",
+          "unit": "km/L",
+          "note": "the page also prints the same figure once as \"10,3 km/L\"; the comma is a decimal separator, and the earlier build read the digits after it as 3.0"
         },
         "model_year": {
           "value": 2025,
@@ -497,5 +498,18 @@
       "price_currency": "SAR",
       "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
     }
-  }
+  },
+  "corrections": [
+    {
+      "field": "fuel_consumption_km_per_l",
+      "from": 3.0,
+      "to": 10.3,
+      "reason": "the source prints \"Fuel Consumption: 10.3 km/L\" for the 3.0L petrol grades and \"10,3 km/L\" once; the parser stopped at the comma and stored 3.0, which is the displacement, not the consumption",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+      "evidence": "Fuel Consumption: 10.3 km/L",
+      "unit": "km/L",
+      "applied_at": "2026-12-04",
+      "review": "reviewer finding B on PR #34"
+    }
+  ]
 }

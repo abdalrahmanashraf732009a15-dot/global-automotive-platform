@@ -1,10 +1,12 @@
 'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Alert, Button, TextField } from '@gap/ui';
 
 export function LoginForm({ locale }: { locale: string }) {
   const t = useTranslations('admin.login' as never);
+  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -24,11 +26,8 @@ export function LoginForm({ locale }: { locale: string }) {
         setError(t('failed' as never));
         return;
       }
-      // Full navigation, not router.push: the session cookies were just set on the
-      // login response, and a client-side transition can reach the server before the
-      // browser has committed them (seen on WebKit, where /ar/admin then bounces back
-      // to /ar/login). A document request always carries the committed cookies.
-      window.location.assign(`/${locale}/admin`);
+      router.push(`/${locale}/admin`);
+      router.refresh();
     } catch {
       // Network failure / API unreachable: show the same error instead of
       // leaving the form silent.

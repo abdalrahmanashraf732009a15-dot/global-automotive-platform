@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import FIELDS, RETRIEVED_AT, Variant, read_snapshot, write_model, collapse_identical, model_level  # noqa
-import toyota_sa, nissan, mitsubishi, mg, manual, prices  # noqa
+import toyota_sa, nissan, mitsubishi, mg, manual, prices, model_prices  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -100,6 +100,11 @@ def main(snap):
                 for seg in f["evidence"].split(" ; "):
                     assert flat(seg) in text or (rtext and flat(seg) in rtext), (
                         s["key"], v.name, k, f["evidence"])
+        model_fields = {}
+        if s["parser"] is mitsubishi:
+            mp = model_prices.model_prices(lines)
+            if mp:
+                model_fields = mp
         doc = {
             "id": s["id"],
             "make": s["make"],
@@ -115,6 +120,8 @@ def main(snap):
             ],
             "variants": [v.as_json() for v in vs],
         }
+        if model_fields:
+            doc["model_fields"] = model_fields
         write_model(ROOT, s["make"], s["id"], doc)
         total["models"] += 1
         total["variants"] += len(vs)

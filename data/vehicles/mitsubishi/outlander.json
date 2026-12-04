@@ -348,5 +348,28 @@
         "the page does not name this trim; no grade was invented"
       ]
     }
-  ]
+  ],
+  "model_fields": {
+    "price_min": {
+      "value": 108006,
+      "currency": "SAR",
+      "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Outlander 2.5L 2WD LL 5S 2027 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_max": {
+      "value": 161011,
+      "currency": "SAR",
+      "evidence": "Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_currency": {
+      "value": "SAR",
+      "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "trims_priced": 6
+  },
+  "needs_second_source": []
 }

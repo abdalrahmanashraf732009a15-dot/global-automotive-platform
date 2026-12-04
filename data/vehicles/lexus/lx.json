@@ -687,5 +687,13 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "LX 600 VP",
+      "field": "seats",
+      "value": 4.0,
+      "reason": "4.0 is more than 40 percent away from the median 7.0 for this model"
+    }
   ]
 }

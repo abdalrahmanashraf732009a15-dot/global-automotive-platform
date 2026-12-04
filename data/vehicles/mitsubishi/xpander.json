@@ -103,5 +103,28 @@
         "the page does not name this trim; no grade was invented"
       ]
     }
-  ]
+  ],
+  "model_fields": {
+    "price_min": {
+      "value": 88456,
+      "currency": "SAR",
+      "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_max": {
+      "value": 88456,
+      "currency": "SAR",
+      "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_currency": {
+      "value": "SAR",
+      "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "trims_priced": 1
+  },
+  "needs_second_source": []
 }

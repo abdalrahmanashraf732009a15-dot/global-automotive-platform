@@ -506,5 +506,41 @@
         "the page does not name this trim; no grade was invented"
       ]
     }
+  ],
+  "model_fields": {
+    "price_min": {
+      "value": 136861,
+      "currency": "SAR",
+      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_max": {
+      "value": 185161,
+      "currency": "SAR",
+      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Montero Sport 2.4L Diesel 4WD 8AT Premium A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_currency": {
+      "value": "SAR",
+      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "trims_priced": 8
+  },
+  "needs_second_source": [
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    }
   ]
 }

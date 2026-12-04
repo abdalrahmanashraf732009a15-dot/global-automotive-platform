@@ -508,5 +508,19 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "VX1 | VX3-S",
+      "field": "displacement_l",
+      "value": 4.0,
+      "reason": "4.0 is more than 40 percent away from the median 2.75 for this model"
+    },
+    {
+      "variant": "VX1 | VX3-S",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    }
   ]
 }

@@ -553,5 +553,13 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "RX 350h BH",
+      "field": "torque_nm",
+      "value": 239.0,
+      "reason": "239.0 is more than 40 percent away from the median 430.0 for this model"
+    }
   ]
 }

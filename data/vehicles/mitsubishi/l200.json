@@ -252,5 +252,28 @@
         "the page does not name this trim; no grade was invented"
       ]
     }
-  ]
+  ],
+  "model_fields": {
+    "price_min": {
+      "value": 113011,
+      "currency": "SAR",
+      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_max": {
+      "value": 121061,
+      "currency": "SAR",
+      "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "trim": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "price_currency": {
+      "value": "SAR",
+      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
+    },
+    "trims_priced": 3
+  },
+  "needs_second_source": []
 }

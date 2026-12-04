@@ -1,0 +1,196 @@
+{
+  "brand": "Global Automotive Platform",
+  "nav": {
+    "home": "Home",
+    "cars": "Cars",
+    "language": "العربية",
+    "studio": "Studio"
+  },
+  "home": {
+    "title": "Verified car data, with the source on every number",
+    "lead": "Specs come from manufacturer documents. Photos and 3D models appear only when their licence is approved.",
+    "cta": "Browse cars",
+    "stage": "Stage 03 preview in progress. Not approved."
+  },
+  "cars": {
+    "title": "Cars",
+    "count": "{count} cars",
+    "empty": "No cars match.",
+    "level": "Content level {level}",
+    "verified": "Verified",
+    "year": "Year",
+    "make": "Make",
+    "all": "All"
+  },
+  "car": {
+    "back": "All cars",
+    "engine": "Engine",
+    "dimensions": "Dimensions",
+    "sources": "Sources",
+    "retrieved": "Retrieved",
+    "noMedia": "No licensed photo or 3D model yet.",
+    "unknown": "Not published by the manufacturer",
+    "power": "Power (hp)",
+    "torque": "Torque (Nm)",
+    "displacement": "Displacement (cc)",
+    "cylinders": "Cylinders",
+    "length": "Length (mm)",
+    "width": "Width (mm)",
+    "height": "Height (mm)",
+    "wheelbase": "Wheelbase (mm)",
+    "notFound": "Car not found"
+  },
+  "footer": {
+    "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
+  },
+  "studio": {
+    "title": "Studio (3D spike)",
+    "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
+    "model": "Model",
+    "lod": "Detail level",
+    "coupe": "Generic coupe",
+    "suv": "Generic SUV",
+    "loading": "Loading model…",
+    "stats": "Stats",
+    "credits": "3D model credits",
+    "paint": "Paint",
+    "wheels": "Wheels",
+    "wheelOriginal": "Original wheels",
+    "wheelAero": "Aero disc (self-made)",
+    "wheelSpoke": "Five spoke (self-made)",
+    "env": "Lighting",
+    "envStudio": "Studio HDRI",
+    "envOutdoor": "Outdoor HDRI",
+    "quality": "Quality",
+    "qAuto": "Auto",
+    "qLow": "Low",
+    "qMedium": "Medium",
+    "qHigh": "High",
+    "lodAuto": "Auto",
+    "active": "Active quality",
+    "measureTitle": "Measure on this device",
+    "copyJson": "Copy result as JSON",
+    "copyRow": "Copy row for the sheet",
+    "copied": "Copied",
+    "measuring": "Measuring for 20 seconds… keep the page open.",
+    "canvasHint": "Drag to orbit. Keyboard: focus the viewer and use the arrow keys.",
+    "paints": {
+      "red": "Gloss red",
+      "blue": "Gloss blue",
+      "yellow": "Gloss yellow",
+      "green": "Racing green",
+      "silver": "Silver metallic",
+      "matte": "Matte black"
+    },
+    "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
+    "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically."
+  },
+  "admin": {
+    "login": {
+      "title": "Admin sign in",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign in",
+      "signingIn": "Signing in…",
+      "failed": "Sign-in failed. Check the email and password."
+    },
+    "nav": {
+      "label": "Admin sections",
+      "dashboard": "Dashboard",
+      "parts": "Parts catalogue",
+      "users": "Users",
+      "moderation": "Moderation"
+    },
+    "forbidden": "Your account does not have access to the admin area.",
+    "dashboard": {
+      "title": "Dashboard",
+      "usersTotal": "Registered users",
+      "moderationTotal": "Moderation items"
+    },
+    "parts": {
+      "title": "Parts catalogue",
+      "placeholder": "This section will host the parts catalogue admin. It is a placeholder in this stage."
+    },
+    "users": {
+      "title": "Users",
+      "search": "Search by email",
+      "filterRole": "Role",
+      "allRoles": "All roles",
+      "colEmail": "Email",
+      "colStatus": "Status",
+      "colRoles": "Roles",
+      "colCreated": "Joined",
+      "empty": "No users match these filters.",
+      "loading": "Loading users",
+      "prev": "Previous",
+      "next": "Next",
+      "activeSessions": "active sessions",
+      "saveRoles": "Save roles",
+      "revokeSessions": "Revoke all sessions",
+      "errors": {
+        "load": "Could not load users.",
+        "save": "Could not save the change.",
+        "forbidden": "Your account does not have access to users admin.",
+        "lastAdmin": "This would remove the last admin. The change was refused.",
+        "ownRole": "You cannot change your own roles."
+      }
+    },
+    "moderation": {
+      "title": "Moderation",
+      "filterType": "Type",
+      "allTypes": "All types",
+      "typePost": "Post",
+      "typeComment": "Comment",
+      "filterStatus": "Status",
+      "allStatuses": "All statuses",
+      "status": {
+        "published": "Published",
+        "hidden": "Hidden",
+        "removed": "Removed"
+      },
+      "action": {
+        "published": "Publish",
+        "hidden": "Hide",
+        "removed": "Remove"
+      },
+      "colType": "Type",
+      "colContent": "Content",
+      "colStatus": "Status",
+      "colCreated": "Created",
+      "colActions": "Actions",
+      "empty": "The queue is empty for these filters.",
+      "loading": "Loading the queue",
+      "prev": "Previous",
+      "next": "Next",
+      "reason": "Reason",
+      "reasonRequired": "A reason is required. It is stored in the audit log.",
+      "confirm": "Confirm",
+      "errors": {
+        "load": "Could not load the queue.",
+        "save": "Could not apply the action.",
+        "transition": "That status change is not allowed from the current state.",
+        "forbidden": "Your account does not have access to moderation."
+      }
+    }
+  },
+  "studioMeasure": {
+    "title": "Measure performance on this device",
+    "intro": "This page runs a scripted 30 second scene for each detail level and records the numbers locally. Nothing is sent anywhere; copy the result and share it yourself.",
+    "running": "Measuring: {lod}… (30 seconds per level)",
+    "done": "Measurement complete.",
+    "summaryTitle": "Summary",
+    "copyJson": "Copy result as JSON",
+    "copied": "Copied",
+    "line": "{lod}: median {median} fps, p5 low {p5} fps, frame time p95 {p95} ms, load {loadMs} ms, triangles {tris}",
+    "deviceTitle": "Device",
+    "gpu": "GPU",
+    "dpr": "Device pixel ratio",
+    "screen": "Screen",
+    "battery": "Battery",
+    "offlineNote": "After the first load this page works offline (models are cached locally).",
+    "lodHigh": "High",
+    "lodMedium": "Medium",
+    "lodLow": "Low",
+    "webglUnavailable": "The 3D preview is not available on this device or browser."
+  }
+}

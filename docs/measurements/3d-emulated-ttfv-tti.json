@@ -1,0 +1,992 @@
+{
+  "measuredAt": "2026-12-03",
+  "note": "EMULATED: headless Chrome, software WebGL (SwiftShader), network + CPU emulation. NOT real devices. No FPS reported (order P8c). Definitions: wallTtfvMs = navigation to first rendered frame (script wall clock); appTtfMs = component mount to first frame (app instrumentation); ttiMs = navigation until the controls are hydrated (React props present on the detail-level select; a proxy for interactive). 5 runs per combination; median with min-max spread.",
+  "sources": {
+    "desktop coupe": "RUNS=5",
+    "desktop suv": "RUNS=3",
+    "phone profile 1 (4x CPU, 4G)": "RUNS=3",
+    "phone profile 2 (6x CPU, slow 4G)": "RUNS=3"
+  },
+  "summary": [
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "high",
+      "runs": 5,
+      "wallTtfvMs": {
+        "median": 1666,
+        "min": 1501,
+        "max": 2658
+      },
+      "appTtfMs": {
+        "median": 53,
+        "min": 33,
+        "max": 138
+      },
+      "ttiMs": {
+        "median": 452,
+        "min": 364,
+        "max": 466
+      }
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "medium",
+      "runs": 5,
+      "wallTtfvMs": {
+        "median": 3988,
+        "min": 3444,
+        "max": 5008
+      },
+      "appTtfMs": {
+        "median": 54,
+        "min": 48,
+        "max": 127
+      },
+      "ttiMs": {
+        "median": 423,
+        "min": 374,
+        "max": 458
+      }
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "low",
+      "runs": 5,
+      "wallTtfvMs": {
+        "median": 3954,
+        "min": 3445,
+        "max": 4318
+      },
+      "appTtfMs": {
+        "median": 126,
+        "min": 47,
+        "max": 138
+      },
+      "ttiMs": {
+        "median": 403,
+        "min": 386,
+        "max": 482
+      }
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "high",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 2274,
+        "min": 1712,
+        "max": 5828
+      },
+      "appTtfMs": {
+        "median": 40,
+        "min": 39,
+        "max": 122
+      },
+      "ttiMs": {
+        "median": 848,
+        "min": 401,
+        "max": 1082
+      }
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "medium",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 5056,
+        "min": 4718,
+        "max": 6108
+      },
+      "appTtfMs": {
+        "median": 39,
+        "min": 37,
+        "max": 39
+      },
+      "ttiMs": {
+        "median": 692,
+        "min": 365,
+        "max": 1386
+      }
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "low",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 4996,
+        "min": 4773,
+        "max": 5032
+      },
+      "appTtfMs": {
+        "median": 39,
+        "min": 39,
+        "max": 39
+      },
+      "ttiMs": {
+        "median": 390,
+        "min": 368,
+        "max": 892
+      }
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "high",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 2548,
+        "min": 2515,
+        "max": 3647
+      },
+      "appTtfMs": {
+        "median": 416,
+        "min": 126,
+        "max": 432
+      },
+      "ttiMs": {
+        "median": 1361,
+        "min": 1288,
+        "max": 1835
+      }
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "medium",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 9999,
+        "min": 8084,
+        "max": 10059
+      },
+      "appTtfMs": {
+        "median": 426,
+        "min": 392,
+        "max": 432
+      },
+      "ttiMs": {
+        "median": 1250,
+        "min": 1236,
+        "max": 1255
+      }
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "low",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 6077,
+        "min": 5991,
+        "max": 7906
+      },
+      "appTtfMs": {
+        "median": 426,
+        "min": 417,
+        "max": 430
+      },
+      "ttiMs": {
+        "median": 1307,
+        "min": 1285,
+        "max": 1338
+      }
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "high",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 3540,
+        "min": 2677,
+        "max": 3652
+      },
+      "appTtfMs": {
+        "median": 144,
+        "min": 108,
+        "max": 469
+      },
+      "ttiMs": {
+        "median": 1680,
+        "min": 1362,
+        "max": 1774
+      }
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "medium",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 5999,
+        "min": 5992,
+        "max": 6071
+      },
+      "appTtfMs": {
+        "median": 405,
+        "min": 401,
+        "max": 445
+      },
+      "ttiMs": {
+        "median": 1311,
+        "min": 1284,
+        "max": 1365
+      }
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "low",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 4861,
+        "min": 4849,
+        "max": 4892
+      },
+      "appTtfMs": {
+        "median": 418,
+        "min": 404,
+        "max": 418
+      },
+      "ttiMs": {
+        "median": 1281,
+        "min": 1230,
+        "max": 1329
+      }
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "high",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 4208,
+        "min": 4161,
+        "max": 4285
+      },
+      "appTtfMs": {
+        "median": 163,
+        "min": 146,
+        "max": 185
+      },
+      "ttiMs": {
+        "median": 2168,
+        "min": 2105,
+        "max": 2431
+      }
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "medium",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 22833,
+        "min": 16862,
+        "max": 24294
+      },
+      "appTtfMs": {
+        "median": 154,
+        "min": 148,
+        "max": 175
+      },
+      "ttiMs": {
+        "median": 2216,
+        "min": 2207,
+        "max": 2437
+      }
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "low",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 24110,
+        "min": 23855,
+        "max": 24790
+      },
+      "appTtfMs": {
+        "median": 158,
+        "min": 155,
+        "max": 160
+      },
+      "ttiMs": {
+        "median": 2160,
+        "min": 2128,
+        "max": 2207
+      }
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "high",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 4168,
+        "min": 4157,
+        "max": 4193
+      },
+      "appTtfMs": {
+        "median": 157,
+        "min": 152,
+        "max": 157
+      },
+      "ttiMs": {
+        "median": 2218,
+        "min": 2094,
+        "max": 2223
+      }
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "medium",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 22646,
+        "min": 22535,
+        "max": 24745
+      },
+      "appTtfMs": {
+        "median": 155,
+        "min": 149,
+        "max": 159
+      },
+      "ttiMs": {
+        "median": 2239,
+        "min": 2200,
+        "max": 2391
+      }
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "low",
+      "runs": 3,
+      "wallTtfvMs": {
+        "median": 24093,
+        "min": 23724,
+        "max": 24358
+      },
+      "appTtfMs": {
+        "median": 155,
+        "min": 152,
+        "max": 166
+      },
+      "ttiMs": {
+        "median": 2166,
+        "min": 2082,
+        "max": 2202
+      }
+    }
+  ],
+  "runs": [
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "high",
+      "run": 1,
+      "wallTtfvMs": 1666,
+      "appTtfMs": 53,
+      "loadMs": 0,
+      "ttiMs": 466
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "high",
+      "run": 2,
+      "wallTtfvMs": 1501,
+      "appTtfMs": 33,
+      "loadMs": 0,
+      "ttiMs": 426
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "high",
+      "run": 3,
+      "wallTtfvMs": 2658,
+      "appTtfMs": 138,
+      "loadMs": 0,
+      "ttiMs": 459
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "high",
+      "run": 4,
+      "wallTtfvMs": 1763,
+      "appTtfMs": 42,
+      "loadMs": 0,
+      "ttiMs": 364
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "high",
+      "run": 5,
+      "wallTtfvMs": 1516,
+      "appTtfMs": 125,
+      "loadMs": 0,
+      "ttiMs": 452
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 1,
+      "wallTtfvMs": 3988,
+      "appTtfMs": 48,
+      "loadMs": 1776,
+      "ttiMs": 374
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 2,
+      "wallTtfvMs": 5008,
+      "appTtfMs": 54,
+      "loadMs": 1922,
+      "ttiMs": 458
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 3,
+      "wallTtfvMs": 4031,
+      "appTtfMs": 127,
+      "loadMs": 1810,
+      "ttiMs": 391
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 4,
+      "wallTtfvMs": 3632,
+      "appTtfMs": 49,
+      "loadMs": 538,
+      "ttiMs": 423
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 5,
+      "wallTtfvMs": 3444,
+      "appTtfMs": 60,
+      "loadMs": 850,
+      "ttiMs": 437
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "low",
+      "run": 1,
+      "wallTtfvMs": 3999,
+      "appTtfMs": 138,
+      "loadMs": 1708,
+      "ttiMs": 407
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "low",
+      "run": 2,
+      "wallTtfvMs": 3954,
+      "appTtfMs": 134,
+      "loadMs": 1758,
+      "ttiMs": 386
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "low",
+      "run": 3,
+      "wallTtfvMs": 3523,
+      "appTtfMs": 47,
+      "loadMs": 528,
+      "ttiMs": 403
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "low",
+      "run": 4,
+      "wallTtfvMs": 3445,
+      "appTtfMs": 50,
+      "loadMs": 449,
+      "ttiMs": 403
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "coupe",
+      "version": "low",
+      "run": 5,
+      "wallTtfvMs": 4318,
+      "appTtfMs": 126,
+      "loadMs": 2075,
+      "ttiMs": 482
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "high",
+      "run": 1,
+      "wallTtfvMs": 5828,
+      "appTtfMs": 122,
+      "loadMs": 0,
+      "ttiMs": 1082
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "high",
+      "run": 2,
+      "wallTtfvMs": 2274,
+      "appTtfMs": 39,
+      "loadMs": 0,
+      "ttiMs": 848
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "high",
+      "run": 3,
+      "wallTtfvMs": 1712,
+      "appTtfMs": 40,
+      "loadMs": 0,
+      "ttiMs": 401
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "medium",
+      "run": 1,
+      "wallTtfvMs": 5056,
+      "appTtfMs": 37,
+      "loadMs": 677,
+      "ttiMs": 365
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "medium",
+      "run": 2,
+      "wallTtfvMs": 4718,
+      "appTtfMs": 39,
+      "loadMs": 1142,
+      "ttiMs": 692
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "medium",
+      "run": 3,
+      "wallTtfvMs": 6108,
+      "appTtfMs": 39,
+      "loadMs": 937,
+      "ttiMs": 1386
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "low",
+      "run": 1,
+      "wallTtfvMs": 4773,
+      "appTtfMs": 39,
+      "loadMs": 1292,
+      "ttiMs": 892
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "low",
+      "run": 2,
+      "wallTtfvMs": 4996,
+      "appTtfMs": 39,
+      "loadMs": 844,
+      "ttiMs": 368
+    },
+    {
+      "profile": "desktop (no throttling)",
+      "model": "suv",
+      "version": "low",
+      "run": 3,
+      "wallTtfvMs": 5032,
+      "appTtfMs": 39,
+      "loadMs": 858,
+      "ttiMs": 390
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "high",
+      "run": 1,
+      "wallTtfvMs": 3647,
+      "appTtfMs": 126,
+      "loadMs": 0,
+      "ttiMs": 1835
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "high",
+      "run": 2,
+      "wallTtfvMs": 2515,
+      "appTtfMs": 416,
+      "loadMs": 0,
+      "ttiMs": 1361
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "high",
+      "run": 3,
+      "wallTtfvMs": 2548,
+      "appTtfMs": 432,
+      "loadMs": 0,
+      "ttiMs": 1288
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 1,
+      "wallTtfvMs": 9999,
+      "appTtfMs": 432,
+      "loadMs": 1973,
+      "ttiMs": 1255
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 2,
+      "wallTtfvMs": 10059,
+      "appTtfMs": 392,
+      "loadMs": 1984,
+      "ttiMs": 1236
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 3,
+      "wallTtfvMs": 8084,
+      "appTtfMs": 426,
+      "loadMs": 2024,
+      "ttiMs": 1250
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "low",
+      "run": 1,
+      "wallTtfvMs": 5991,
+      "appTtfMs": 417,
+      "loadMs": 1047,
+      "ttiMs": 1285
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "low",
+      "run": 2,
+      "wallTtfvMs": 6077,
+      "appTtfMs": 426,
+      "loadMs": 1061,
+      "ttiMs": 1338
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "coupe",
+      "version": "low",
+      "run": 3,
+      "wallTtfvMs": 7906,
+      "appTtfMs": 430,
+      "loadMs": 1247,
+      "ttiMs": 1307
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "high",
+      "run": 1,
+      "wallTtfvMs": 2677,
+      "appTtfMs": 469,
+      "loadMs": 0,
+      "ttiMs": 1362
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "high",
+      "run": 2,
+      "wallTtfvMs": 3652,
+      "appTtfMs": 144,
+      "loadMs": 0,
+      "ttiMs": 1680
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "high",
+      "run": 3,
+      "wallTtfvMs": 3540,
+      "appTtfMs": 108,
+      "loadMs": 0,
+      "ttiMs": 1774
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "medium",
+      "run": 1,
+      "wallTtfvMs": 6071,
+      "appTtfMs": 405,
+      "loadMs": 1238,
+      "ttiMs": 1284
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "medium",
+      "run": 2,
+      "wallTtfvMs": 5999,
+      "appTtfMs": 445,
+      "loadMs": 1226,
+      "ttiMs": 1365
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "medium",
+      "run": 3,
+      "wallTtfvMs": 5992,
+      "appTtfMs": 401,
+      "loadMs": 1232,
+      "ttiMs": 1311
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "low",
+      "run": 1,
+      "wallTtfvMs": 4892,
+      "appTtfMs": 418,
+      "loadMs": 738,
+      "ttiMs": 1329
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "low",
+      "run": 2,
+      "wallTtfvMs": 4861,
+      "appTtfMs": 418,
+      "loadMs": 760,
+      "ttiMs": 1281
+    },
+    {
+      "profile": "emulated mid phone (4x CPU, 4G 9Mbps/170ms)",
+      "model": "suv",
+      "version": "low",
+      "run": 3,
+      "wallTtfvMs": 4849,
+      "appTtfMs": 404,
+      "loadMs": 731,
+      "ttiMs": 1230
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "high",
+      "run": 1,
+      "wallTtfvMs": 4285,
+      "appTtfMs": 185,
+      "loadMs": 0,
+      "ttiMs": 2431
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "high",
+      "run": 2,
+      "wallTtfvMs": 4161,
+      "appTtfMs": 163,
+      "loadMs": 0,
+      "ttiMs": 2105
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "high",
+      "run": 3,
+      "wallTtfvMs": 4208,
+      "appTtfMs": 146,
+      "loadMs": 0,
+      "ttiMs": 2168
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 1,
+      "wallTtfvMs": 24294,
+      "appTtfMs": 148,
+      "loadMs": 7628,
+      "ttiMs": 2207
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 2,
+      "wallTtfvMs": 22833,
+      "appTtfMs": 154,
+      "loadMs": 7689,
+      "ttiMs": 2216
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "medium",
+      "run": 3,
+      "wallTtfvMs": 16862,
+      "appTtfMs": 175,
+      "loadMs": 7800,
+      "ttiMs": 2437
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "low",
+      "run": 1,
+      "wallTtfvMs": 24790,
+      "appTtfMs": 155,
+      "loadMs": 3522,
+      "ttiMs": 2128
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "low",
+      "run": 2,
+      "wallTtfvMs": 23855,
+      "appTtfMs": 160,
+      "loadMs": 3468,
+      "ttiMs": 2207
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "coupe",
+      "version": "low",
+      "run": 3,
+      "wallTtfvMs": 24110,
+      "appTtfMs": 158,
+      "loadMs": 3556,
+      "ttiMs": 2160
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "high",
+      "run": 1,
+      "wallTtfvMs": 4157,
+      "appTtfMs": 157,
+      "loadMs": 0,
+      "ttiMs": 2094
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "high",
+      "run": 2,
+      "wallTtfvMs": 4193,
+      "appTtfMs": 157,
+      "loadMs": 0,
+      "ttiMs": 2223
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "high",
+      "run": 3,
+      "wallTtfvMs": 4168,
+      "appTtfMs": 152,
+      "loadMs": 0,
+      "ttiMs": 2218
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "medium",
+      "run": 1,
+      "wallTtfvMs": 22646,
+      "appTtfMs": 159,
+      "loadMs": 4010,
+      "ttiMs": 2239
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "medium",
+      "run": 2,
+      "wallTtfvMs": 22535,
+      "appTtfMs": 155,
+      "loadMs": 4060,
+      "ttiMs": 2200
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "medium",
+      "run": 3,
+      "wallTtfvMs": 24745,
+      "appTtfMs": 149,
+      "loadMs": 4020,
+      "ttiMs": 2391
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "low",
+      "run": 1,
+      "wallTtfvMs": 24358,
+      "appTtfMs": 166,
+      "loadMs": 2044,
+      "ttiMs": 2166
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "low",
+      "run": 2,
+      "wallTtfvMs": 24093,
+      "appTtfMs": 152,
+      "loadMs": 2037,
+      "ttiMs": 2202
+    },
+    {
+      "profile": "emulated low phone (6x CPU, slow 4G 1.6Mbps/150ms)",
+      "model": "suv",
+      "version": "low",
+      "run": 3,
+      "wallTtfvMs": 23724,
+      "appTtfMs": 155,
+      "loadMs": 2012,
+      "ttiMs": 2082
+    }
+  ]
+}

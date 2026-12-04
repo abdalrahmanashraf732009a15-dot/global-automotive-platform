@@ -1,0 +1,312 @@
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  PayloadTooLargeException,
+  UnsupportedMediaTypeException,
+} from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { PoolClient } from 'pg';
+import { APP_CONFIG, AppConfig } from '../config/env';
+import { Db } from '../db/db.module';
+import { processImage, sniffImageFormat } from './image-processing';
+import { StorageDriver, sha256Hex } from './storage';
+
+/** Licence types accepted at upload. PROPOSED list (the schema constrains only length):
+ *  free licences with terms the platform can honour. Owner can widen it. */
+export const ALLOWED_LICENSE_TYPES = [
+  'CC0-1.0',
+  'CC-BY-4.0',
+  'CC-BY-SA-4.0',
+  'OFL-1.1',
+  'MIT',
+  'PUBLIC-DOMAIN',
+] as const;
+
+export interface UploadInput {
+  image: Buffer;
+  evidence: Buffer;
+  vehicleConfigurationId: string;
+  viewType: 'exterior' | 'interior' | 'detail';
+  angle?: string;
+  colorName?: string;
+  altText?: string;
+  license: {
+    licenseType: string;
+    sourceUrl: string;
+    sourceName: string;
+    commercialUseAllowed: boolean;
+    modificationAllowed?: boolean;
+    attributionRequired?: boolean;
+    attributionText?: string;
+    redistributionAllowed?: boolean;
+  };
+  actorUserId: string;
+  actorIp?: string;
+}
+
+export const STORAGE_DRIVER = Symbol('STORAGE_DRIVER');
+
+function ipHash(ip: string | undefined): string | null {
+  if (!ip) return null;
+  return sha256Hex(Buffer.from(ip)).slice(0, 32);
+}
+
+@Injectable()
+export class MediaUploadService {
+  constructor(
+    private readonly db: Db,
+    @Inject(APP_CONFIG) private readonly cfg: AppConfig,
+    @Inject(STORAGE_DRIVER) private readonly storage: StorageDriver,
+  ) {}
+
+  async upload(input: UploadInput): Promise<{ mediaAssetId: string; licenseId: string }> {
+    if (input.image.length > this.cfg.mediaMaxBytes)
+      throw new PayloadTooLargeException({
+        code: 'FILE_TOO_LARGE',
+        message: `Image exceeds ${this.cfg.mediaMaxBytes} bytes`,
+      });
+    const format = sniffImageFormat(input.image);
+    if (!format)
+      throw new UnsupportedMediaTypeException({
+        code: 'UNSUPPORTED_IMAGE_TYPE',
+        message: 'Only JPEG, PNG, WebP and AVIF images are accepted (detected by content)',
+      });
+    const evidenceKind = sniffEvidence(input.evidence);
+    if (!evidenceKind)
+      throw new UnsupportedMediaTypeException({
+        code: 'UNSUPPORTED_EVIDENCE_TYPE',
+        message: 'Licence evidence must be a PDF or an image',
+      });
+    if (!(ALLOWED_LICENSE_TYPES as readonly string[]).includes(input.license.licenseType))
+      throw new BadRequestException({
+        code: 'UNKNOWN_LICENSE_TYPE',
+        message: `license_type must be one of ${ALLOWED_LICENSE_TYPES.join(', ')}`,
+      });
+
+    let processed;
+    try {
+      processed = await processImage(input.image);
+    } catch {
+      throw new BadRequestException({
+        code: 'UNREADABLE_IMAGE',
+        message: 'Image could not be decoded or exceeds the pixel limit',
+      });
+    }
+
+    const imageSha = sha256Hex(input.image);
+    const evidenceSha = sha256Hex(input.evidence);
+    // Storage keys carry a random suffix: identical bytes uploaded twice get distinct rows and
+    // distinct keys (media_assets.storage_key is UNIQUE). The content hash stays in the path
+    // prefix for traceability and in checksum_sha256 for provenance.
+    const imageKey = `media/${imageSha.slice(0, 8)}-${randomUUID()}`;
+    const evidenceKey = `evidence/${evidenceSha.slice(0, 8)}-${randomUUID()}${evidenceKind === 'pdf' ? '.pdf' : '.webp'}`;
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const cfgRow = await client.query<{ trim_id: string; production_year_id: string }>(
+        `SELECT vc.trim_id, t.production_year_id
+         FROM vehicle_configurations vc JOIN trims t ON t.id = vc.trim_id WHERE vc.id = $1`,
+        [input.vehicleConfigurationId],
+      );
+      const cfg0 = cfgRow.rows[0];
+      if (!cfg0)
+        throw new NotFoundException({ code: 'VEHICLE_NOT_FOUND', message: 'Vehicle not found' });
+
+      const evidenceId = await this.insertAsset(client, {
+        storageKey: evidenceKey,
+        mimeType: evidenceKind === 'pdf' ? 'application/pdf' : 'image/webp',
+        byteSize: input.evidence.length,
+        checksum: evidenceSha,
+        uploadedBy: input.actorUserId,
+      });
+
+      const lic = await client.query<{ id: string }>(
+        `INSERT INTO asset_licenses
+           (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+            attribution_required, attribution_text, redistribution_allowed, verification_status,
+            evidence_media_asset_id)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'unverified',$9) RETURNING id`,
+        [
+          input.license.licenseType,
+          input.license.sourceUrl,
+          input.license.sourceName,
+          input.license.commercialUseAllowed,
+          input.license.modificationAllowed ?? null,
+          input.license.attributionRequired ?? null,
+          input.license.attributionText ?? null,
+          input.license.redistributionAllowed ?? null,
+          evidenceId,
+        ],
+      );
+      const licenseId = lic.rows[0].id;
+
+      const mediaId = await this.insertAsset(client, {
+        storageKey: `${imageKey}/original.webp`,
+        mimeType: 'image/webp',
+        byteSize: processed.webp.length,
+        width: processed.width,
+        height: processed.height,
+        checksum: imageSha, // SHA-256 of the ORIGINAL upload, kept for provenance
+        altText: input.altText,
+        uploadedBy: input.actorUserId,
+        licenseId,
+      });
+
+      await client.query(
+        `INSERT INTO vehicle_images
+           (production_year_id, trim_id, media_asset_id, view_type, angle, color_name, license_id, status)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,'draft')`,
+        [
+          cfg0.production_year_id,
+          cfg0.trim_id,
+          mediaId,
+          input.viewType,
+          input.angle ?? null,
+          input.colorName ?? null,
+          licenseId,
+        ],
+      );
+
+      await this.audit(client, input.actorUserId, 'media.upload', 'media_asset', mediaId, {
+        license_id: licenseId,
+        evidence_media_asset_id: evidenceId,
+        sha256: imageSha,
+        evidence_sha256: evidenceSha,
+        ip_sha256: ipHash(input.actorIp),
+      });
+      await client.query('COMMIT');
+
+      // Files are written AFTER the commit: a disk failure cannot leave DB rows pointing nowhere.
+      await this.storage.put(`${imageKey}/original.webp`, processed.webp);
+      for (const s of processed.sizes)
+        await this.storage.put(`${imageKey}/w${s.width}.webp`, s.data);
+      await this.storage.put(evidenceKey, input.evidence);
+      return { mediaAssetId: mediaId, licenseId };
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  async licenceOf(mediaAssetId: string, actorUserId: string, actorIp?: string) {
+    const rows = await this.db.query<{ license_id: string | null }>(
+      'SELECT license_id FROM media_assets WHERE id = $1',
+      [mediaAssetId],
+    );
+    const licId = rows[0]?.license_id;
+    if (!licId)
+      throw new NotFoundException({ code: 'MEDIA_NOT_FOUND', message: 'Media not found' });
+    const lic = await this.db.query(
+      `SELECT id, license_type, source_url, source_name, commercial_use_allowed,
+              modification_allowed, attribution_required, attribution_text,
+              redistribution_allowed, verification_status, verified_by, verified_at,
+              evidence_media_asset_id, created_at
+       FROM asset_licenses WHERE id = $1`,
+      [licId],
+    );
+    await this.db.query(
+      `INSERT INTO audit_logs (actor_user_id, action, entity_type, entity_id, changes)
+       VALUES ($1,'media.licence.read','asset_licenses',$2,$3)`,
+      [actorUserId, licId, JSON.stringify({ ip_sha256: ipHash(actorIp) })],
+    );
+    return lic[0];
+  }
+
+  async revokeLicence(mediaAssetId: string, actorUserId: string, actorIp?: string) {
+    const client = await this.db.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const found = await client.query<{ license_id: string | null }>(
+        'SELECT license_id FROM media_assets WHERE id = $1 FOR UPDATE',
+        [mediaAssetId],
+      );
+      const licId = found.rows[0]?.license_id;
+      if (!licId)
+        throw new NotFoundException({ code: 'MEDIA_NOT_FOUND', message: 'Media not found' });
+      // Unpublish first: the revocation guard blocks un-verifying a licence that
+      // published content still uses. Then deprecate the licence. The API's
+      // effective content level drops immediately because it is computed live.
+      await client.query(
+        `UPDATE vehicle_images SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+        [licId],
+      );
+      await client.query(
+        `UPDATE media_assets SET status = 'draft', updated_at = now() WHERE license_id = $1`,
+        [licId],
+      );
+      await client.query(
+        `UPDATE asset_licenses SET verification_status = 'deprecated', updated_at = now() WHERE id = $1`,
+        [licId],
+      );
+      await this.audit(client, actorUserId, 'media.licence.revoke', 'asset_licenses', licId, {
+        media_asset_id: mediaAssetId,
+        ip_sha256: ipHash(actorIp),
+      });
+      await client.query('COMMIT');
+      return { licenseId: licId, revoked: true };
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+
+  private async insertAsset(
+    client: PoolClient,
+    a: {
+      storageKey: string;
+      mimeType: string;
+      byteSize: number;
+      width?: number;
+      height?: number;
+      checksum: string;
+      altText?: string;
+      uploadedBy: string;
+      licenseId?: string;
+    },
+  ): Promise<string> {
+    const r = await client.query<{ id: string }>(
+      `INSERT INTO media_assets
+         (storage_key, mime_type, byte_size, width, height, checksum_sha256, alt_text, uploaded_by, license_id, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'draft') RETURNING id`,
+      [
+        a.storageKey,
+        a.mimeType,
+        a.byteSize,
+        a.width ?? null,
+        a.height ?? null,
+        a.checksum,
+        a.altText ?? null,
+        a.uploadedBy,
+        a.licenseId ?? null,
+      ],
+    );
+    return r.rows[0].id;
+  }
+
+  private async audit(
+    client: PoolClient,
+    actor: string,
+    action: string,
+    entityType: string,
+    entityId: string,
+    changes: Record<string, unknown>,
+  ): Promise<void> {
+    await client.query(
+      `INSERT INTO audit_logs (actor_user_id, action, entity_type, entity_id, changes)
+       VALUES ($1,$2,$3,$4,$5)`,
+      [actor, action, entityType, entityId, JSON.stringify(changes)],
+    );
+  }
+}
+
+/** Evidence must be a PDF (%PDF-) or a sniffed image. */
+function sniffEvidence(buf: Buffer): 'pdf' | 'image' | null {
+  if (buf.length >= 5 && buf.toString('ascii', 0, 5) === '%PDF-') return 'pdf';
+  return sniffImageFormat(buf) ? 'image' : null;
+}

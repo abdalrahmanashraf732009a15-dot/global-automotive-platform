@@ -1,0 +1,67 @@
+// Runs axe-core in headless Chrome against a running web app.
+// App mode:      BASE=http://localhost:3000 node scripts/axe.mjs
+// Storybook mode: STORYBOOK=1 BASE=http://localhost:6006 node scripts/axe.mjs
+// Optional: CAR_ID=<id> includes car detail pages in app mode.
+import puppeteer from 'puppeteer-core';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const base = process.env.BASE ?? 'http://localhost:3000';
+const storybook = process.env.STORYBOOK === '1';
+const axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+const RUN_ONLY = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome',
+  headless: true,
+  args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
+});
+
+let bad = 0;
+
+async function check(url, label) {
+  const page = await browser.newPage();
+  await page.goto(url, { waitUntil: 'networkidle0', timeout: 120000 });
+  await page.evaluate(axeSrc);
+  const r = await page.evaluate(
+    async (runOnly) => await globalThis.axe.run(document, { runOnly }),
+    RUN_ONLY,
+  );
+  const serious = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+  console.log(
+    `${label}: ${r.violations.length} violations (${serious.length} serious/critical), ${r.passes.length} rules passed`,
+  );
+  for (const v of r.violations)
+    console.log(
+      `  - ${v.impact} ${v.id}: ${v.help} (${v.nodes.length} nodes) ${v.nodes
+        .map((n) => n.target.join(' ') + ' ' + (n.any[0]?.message ?? ''))
+        .join(' | ')}`,
+    );
+  bad += serious.length;
+  await page.close();
+}
+
+if (storybook) {
+  // Run against every story in the built Storybook (or a dev server on BASE).
+  const index = await (await fetch(`${base}/index.json`)).json();
+  const ids = Object.values(index.entries)
+    .filter((e) => e.type === 'story')
+    .map((e) => e.id);
+  console.log(`Storybook: ${ids.length} stories`);
+  for (const id of ids) await check(`${base}/iframe.html?id=${id}&viewMode=story`, `story ${id}`);
+} else {
+  const ids = process.env.CAR_ID ?? '';
+  const paths = [
+    '/ar',
+    '/en',
+    '/ar/cars',
+    '/en/cars',
+    '/ar/studio',
+    '/en/studio',
+    ...(ids ? [`/ar/cars/${ids}`, `/en/cars/${ids}`] : []),
+  ];
+  for (const p of paths) await check(base + p, p);
+}
+
+await browser.close();
+process.exit(bad ? 1 : 0);

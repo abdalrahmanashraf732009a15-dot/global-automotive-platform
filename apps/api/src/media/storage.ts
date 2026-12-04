@@ -1,0 +1,45 @@
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, normalize } from 'node:path';
+
+/**
+ * File storage abstraction (J4). One implementation exists: LocalDiskDriver.
+ * An S3-compatible driver can be added later behind this interface - that is an
+ * owner decision (no R2/S3 code or credentials are added now).
+ */
+export interface StorageDriver {
+  put(key: string, data: Buffer): Promise<void>;
+  get(key: string): Promise<Buffer>;
+  delete(key: string): Promise<void>;
+  /** Optional: only drivers with remote objects can hand out signed URLs. */
+  signedUrl?(key: string, expiresInSeconds: number): Promise<string>;
+}
+
+/** Stores files under a local directory (MEDIA_DIR, default ./.media, git-ignored). */
+export class LocalDiskDriver implements StorageDriver {
+  constructor(private readonly root: string) {}
+
+  private resolve(key: string): string {
+    const p = normalize(join(this.root, key));
+    if (!p.startsWith(normalize(this.root))) throw new Error('storage key escapes the media dir');
+    return p;
+  }
+
+  async put(key: string, data: Buffer): Promise<void> {
+    const p = this.resolve(key);
+    await mkdir(dirname(p), { recursive: true });
+    await writeFile(p, data);
+  }
+
+  async get(key: string): Promise<Buffer> {
+    return readFile(this.resolve(key));
+  }
+
+  async delete(key: string): Promise<void> {
+    await rm(this.resolve(key), { force: true });
+  }
+}
+
+export function sha256Hex(data: Buffer): string {
+  return createHash('sha256').update(data).digest('hex');
+}

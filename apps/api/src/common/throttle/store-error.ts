@@ -1,0 +1,48 @@
+import { buildLogger } from '../logger';
+
+export type StoreErrorMode = 'open' | 'closed';
+
+/**
+ * Failure policy when the rate limit store (Redis) errors.
+ * Explicit RATE_LIMIT_ON_STORE_ERROR wins; otherwise the default is route-aware:
+ * open for public routes (availability first), closed for /auth/* (credential
+ * endpoints must not lose their brute-force protection silently).
+ */
+export function resolveStoreErrorMode(
+  configured: StoreErrorMode | null,
+  path: string,
+): StoreErrorMode {
+  if (configured) return configured;
+  return path.startsWith('/auth') ? 'closed' : 'open';
+}
+
+const counts = { open: 0, closed: 0, total: 0 };
+
+const logger = buildLogger(process.env.LOG_LEVEL ?? 'info');
+
+/** Loud structured log plus an in-memory counter (test-observable). */
+export function recordStoreError(mode: StoreErrorMode, path: string, error: unknown): void {
+  counts.total += 1;
+  counts[mode] += 1;
+  logger.error(
+    {
+      event: 'rate_limit_store_error',
+      policy: mode,
+      path,
+      error: error instanceof Error ? error.message : String(error),
+      counters: { ...counts },
+    },
+    `rate limit store error - failing ${mode}`,
+  );
+}
+
+export function getStoreErrorCounts(): { open: number; closed: number; total: number } {
+  return { ...counts };
+}
+
+/** Test hook. */
+export function resetStoreErrorCounts(): void {
+  counts.open = 0;
+  counts.closed = 0;
+  counts.total = 0;
+}

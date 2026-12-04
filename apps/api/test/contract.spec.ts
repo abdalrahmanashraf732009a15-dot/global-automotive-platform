@@ -1,0 +1,479 @@
+import { INestApplication } from '@nestjs/common';
+import Ajv from 'ajv';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Pool } from 'pg';
+import request from 'supertest';
+import sharp from 'sharp';
+import { buildOpenApi } from '../src/app.setup';
+import { cookieValue, createApp, createUser, pool } from './helpers';
+
+/**
+ * Stage 03 (J7): contract tests. Every documented route in
+ * docs/api/openapi.json is exercised and its response validated against the
+ * documented schema, and the committed OpenAPI file must match the code
+ * exactly (regenerate with: pnpm --filter @gap/api openapi).
+ */
+
+const PW = 'contract-s5sA8T6tr6YEoK7n';
+const DOC_PATH = resolve(__dirname, '../../../docs/api/openapi.json');
+
+function png(): Promise<Buffer> {
+  return sharp({
+    create: { width: 64, height: 64, channels: 3, background: { r: 30, g: 90, b: 200 } },
+  })
+    .png()
+    .toBuffer();
+}
+const PDF = () => Buffer.from('%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n');
+
+// Rewrite local $refs so they resolve into the registered document.
+function rewriteRefs(schema: unknown): unknown {
+  return JSON.parse(JSON.stringify(schema).replace(/"#\//g, '"doc#/'));
+}
+
+/**
+ * Makes every object schema closed: a field the code returns but the document
+ * does not list fails the test. Without this, a response with extra or renamed
+ * fields would still pass a schema check.
+ */
+function strict<T>(node: T): T {
+  if (Array.isArray(node)) return node.map(strict) as unknown as T;
+  if (node && typeof node === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) out[k] = strict(v);
+    if (out.type === 'object' && out.properties && out.additionalProperties === undefined)
+      out.additionalProperties = false;
+    return out as T;
+  }
+  return node;
+}
+
+/** Documented (operation, status) pairs this suite cannot trigger on purpose. */
+const NOT_EXERCISED = new Set(['GET /health 503']);
+
+describe('API contract vs docs/api/openapi.json', () => {
+  let app: INestApplication;
+  let db: Pool;
+  let adminTok: string;
+  let userTok: string;
+  let userId: string;
+  let postId: string;
+  const committed = JSON.parse(readFileSync(DOC_PATH, 'utf8')) as {
+    paths: Record<string, Record<string, { responses?: Record<string, unknown> }>>;
+  };
+  const ajv = new Ajv({ strict: false, allErrors: true });
+  // Formats are checked for real (ajv ships none by default).
+  ajv.addFormat('date-time', /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/);
+  ajv.addFormat('uuid', /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+  ajv.addSchema(strict(committed), 'doc');
+  const covered = new Set<string>();
+  const exercised = new Set<string>();
+  let plainTok: string;
+
+  beforeAll(async () => {
+    app = await createApp();
+    db = pool();
+    await createUser(db, 'j7-admin@example.test', PW, { role: 'admin' });
+    await createUser(db, 'j7-moderator@example.test', PW, { role: 'moderator' });
+    userId = await createUser(db, 'j7-user@example.test', PW);
+    await createUser(db, 'j7-plain@example.test', PW);
+    const post = await db.query<{ id: string }>(
+      `INSERT INTO community_posts (user_id, post_type, title, body, visibility, status)
+       VALUES ($1,'build','Synthetic contract post','body','public','published') RETURNING id`,
+      [userId],
+    );
+    postId = post.rows[0].id;
+    const login = async (email: string) =>
+      (
+        await request(app.getHttpServer())
+          .post('/auth/login')
+          .set('X-Forwarded-For', `10.9.8.${Math.floor(Math.random() * 200) + 1}`)
+          .send({ email, password: PW })
+          .expect(200)
+      ).body.access as string;
+    adminTok = await login('j7-admin@example.test');
+    userTok = await login('j7-user@example.test');
+    plainTok = await login('j7-plain@example.test');
+  }, 120_000);
+
+  afterAll(async () => {
+    await db.end();
+    await app.close();
+  });
+
+  it('the committed openapi.json is up to date with the running code', () => {
+    const live = buildOpenApi(app);
+    expect(live).toEqual(committed);
+  });
+
+  const check = (method: string, path: string, status: number, body: unknown) => {
+    covered.add(`${method} ${path}`);
+    exercised.add(`${method} ${path} ${status}`);
+    const op = committed.paths[path]?.[method.toLowerCase()];
+    expect(op).toBeDefined();
+    const res = (op?.responses ?? {})[String(status)] as
+      { content?: Record<string, { schema?: unknown }> } | undefined;
+    expect(res).toBeDefined();
+    const schema = res?.content?.['application/json']?.schema;
+    if (status === 204) {
+      expect(body).toEqual({});
+      return;
+    }
+    // Every other documented response must carry a schema, and the body must match it exactly.
+    expect(schema).toBeDefined();
+    const ok = ajv.validate(rewriteRefs(schema) as object, body);
+    expect(ok ? null : `${method} ${path} -> ${status}: ${ajv.errorsText()}`).toBeNull();
+  };
+
+  it('every documented route responds as documented', async () => {
+    const http = app.getHttpServer();
+    const bearer = (t: string) => ({ Authorization: `Bearer ${t}` });
+
+    const health = await request(http).get('/health').expect(200);
+    check('GET', '/health', 200, health.body);
+
+    const list = await request(http).get('/vehicles').expect(200);
+    check('GET', '/vehicles', 200, list.body);
+    const vid = list.body.items[0].id as string;
+    const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
+    check('GET', '/vehicles/{id}', 200, detail.body);
+
+    const loginRes = await request(http)
+      .post('/auth/login')
+      .set('X-Forwarded-For', '10.9.8.7')
+      .send({ email: 'j7-user@example.test', password: PW })
+      .expect(200);
+    check('POST', '/auth/login', 200, loginRes.body);
+    const rt = cookieValue(loginRes.headers['set-cookie'], 'gap_rt') as string;
+
+    const refresh = await request(http)
+      .post('/auth/refresh')
+      .set('Cookie', `gap_rt=${rt}`)
+      .expect(200);
+    check('POST', '/auth/refresh', 200, refresh.body);
+    const rt2 = cookieValue(refresh.headers['set-cookie'], 'gap_rt') as string;
+    const logout = await request(http)
+      .post('/auth/logout')
+      .set('Cookie', `gap_rt=${rt2}`)
+      .expect(204);
+    // 204 has no body schema: recorded in the "no documented schema" list.
+    check('POST', '/auth/logout', 204, logout.body);
+
+    const me = await request(http).get('/users/me').set(bearer(userTok)).expect(200);
+    check('GET', '/users/me', 200, me.body);
+
+    const users = await request(http).get('/admin/users').set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/users', 200, users.body);
+    const userDetail = await request(http)
+      .get(`/admin/users/${userId}`)
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/users/{id}', 200, userDetail.body);
+
+    const roles = await request(http)
+      .patch(`/admin/users/${userId}/roles`)
+      .set(bearer(adminTok))
+      .send({ roles: ['user', 'moderator'] })
+      .expect(200);
+    check('PATCH', '/admin/users/{id}/roles', 200, roles.body);
+    const revoke = await request(http)
+      .post(`/admin/users/${userId}/sessions/revoke`)
+      .set(bearer(adminTok))
+      .expect(200);
+    check('POST', '/admin/users/{id}/sessions/revoke', 200, revoke.body);
+    // restore a working session for the user after the revoke
+    const relogin = await request(http)
+      .post('/auth/login')
+      .set('X-Forwarded-For', '10.9.8.9')
+      .send({ email: 'j7-user@example.test', password: PW })
+      .expect(200);
+    userTok = relogin.body.access;
+
+    const items = await request(http)
+      .get('/admin/moderation/items')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/moderation/items', 200, items.body);
+    const patched = await request(http)
+      .patch(`/admin/moderation/items/post/${postId}`)
+      .set(bearer(adminTok))
+      .send({ status: 'hidden', reason: 'contract test hide' })
+      .expect(200);
+    check('PATCH', '/admin/moderation/items/{type}/{id}', 200, patched.body);
+
+    const vcfg = await db.query<{ id: string }>('SELECT id FROM vehicle_configurations LIMIT 1');
+    const upload = await request(http)
+      .post('/media')
+      .set(bearer(adminTok))
+      .set('X-Forwarded-For', '10.9.8.10')
+      .attach('file', await png(), 'c.png')
+      .attach('evidence', PDF(), 'e.pdf')
+      .field('vehicleConfigurationId', vcfg.rows[0].id)
+      .field('viewType', 'exterior')
+      .field('licenseType', 'CC-BY-4.0')
+      .field('sourceUrl', 'https://example.test/contract-synthetic')
+      .field('sourceName', 'Contract synthetic')
+      .field('commercialUseAllowed', 'true')
+      .expect(201);
+    check('POST', '/media', 201, upload.body);
+    const mediaId = upload.body.mediaAssetId as string;
+    const licence = await request(http)
+      .get(`/media/${mediaId}/licence`)
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/media/{id}/licence', 200, licence.body);
+    const licenceRevoke = await request(http)
+      .patch(`/media/${mediaId}/licence/revoke`)
+      .set(bearer(adminTok))
+      .send({ reason: 'contract test revoke' })
+      .expect(200);
+    check('PATCH', '/media/{id}/licence/revoke', 200, licenceRevoke.body);
+  }, 120_000);
+
+  it('every documented error response is produced by the real API with the documented shape', async () => {
+    const http = app.getHttpServer();
+    const bearer = (t: string) => ({ Authorization: `Bearer ${t}` });
+    const NIL = '00000000-0000-4000-8000-000000000000';
+    const fail = (method: string, path: string, status: number, res: request.Response) => {
+      expect(res.status).toBe(status);
+      check(method, path, status, res.body);
+      expect(res.body.statusCode).toBe(status);
+    };
+
+    // POST /auth/login: 400, 401, then 429 from one client address
+    fail(
+      'POST',
+      '/auth/login',
+      400,
+      await request(http)
+        .post('/auth/login')
+        .set('X-Forwarded-For', '10.7.0.1')
+        .send({ email: 'nope' }),
+    );
+    fail(
+      'POST',
+      '/auth/login',
+      401,
+      await request(http)
+        .post('/auth/login')
+        .set('X-Forwarded-For', '10.7.0.1')
+        .send({ email: 'j7-user@example.test', password: 'wrong-password-1' }),
+    );
+    let last: request.Response | undefined;
+    for (let i = 0; i < 14; i++) {
+      last = await request(http)
+        .post('/auth/login')
+        .set('X-Forwarded-For', '10.7.0.2')
+        .send({ email: 'j7-user@example.test', password: 'wrong-password-1' });
+      if (last.status === 429) break;
+    }
+    fail('POST', '/auth/login', 429, last as request.Response);
+    fail('POST', '/auth/refresh', 401, await request(http).post('/auth/refresh'));
+
+    // GET /users/me
+    fail('GET', '/users/me', 401, await request(http).get('/users/me'));
+    // A valid token for an account that is no longer active gets USER_NOT_FOUND.
+    await createUser(db, 'j7-gone@example.test', PW);
+    const goneTok = (
+      await request(http)
+        .post('/auth/login')
+        .set('X-Forwarded-For', '10.7.0.3')
+        .send({ email: 'j7-gone@example.test', password: PW })
+        .expect(200)
+    ).body.access as string;
+    await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
+    fail('GET', '/users/me', 404, await request(http).get('/users/me').set(bearer(goneTok)));
+
+    // vehicles
+    fail('GET', '/vehicles', 400, await request(http).get('/vehicles?take=-5'));
+    fail('GET', '/vehicles/{id}', 400, await request(http).get('/vehicles/not-a-uuid'));
+    fail('GET', '/vehicles/{id}', 404, await request(http).get(`/vehicles/${NIL}`));
+
+    // admin users
+    fail('GET', '/admin/users', 401, await request(http).get('/admin/users'));
+    fail('GET', '/admin/users', 403, await request(http).get('/admin/users').set(bearer(plainTok)));
+    fail(
+      'GET',
+      '/admin/users',
+      400,
+      await request(http).get('/admin/users?pageSize=0').set(bearer(adminTok)),
+    );
+    fail(
+      'GET',
+      '/admin/users/{id}',
+      400,
+      await request(http).get('/admin/users/x').set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/users/{id}', 401, await request(http).get(`/admin/users/${NIL}`));
+    fail(
+      'GET',
+      '/admin/users/{id}',
+      403,
+      await request(http).get(`/admin/users/${NIL}`).set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/admin/users/{id}',
+      404,
+      await request(http).get(`/admin/users/${NIL}`).set(bearer(adminTok)),
+    );
+    const roleUrl = (id: string) => `/admin/users/${id}/roles`;
+    fail(
+      'PATCH',
+      '/admin/users/{id}/roles',
+      400,
+      await request(http).patch(roleUrl(userId)).set(bearer(adminTok)).send({ roles: [] }),
+    );
+    fail(
+      'PATCH',
+      '/admin/users/{id}/roles',
+      401,
+      await request(http)
+        .patch(roleUrl(userId))
+        .send({ roles: ['user'] }),
+    );
+    fail(
+      'PATCH',
+      '/admin/users/{id}/roles',
+      403,
+      await request(http)
+        .patch(roleUrl(userId))
+        .set(bearer(plainTok))
+        .send({ roles: ['user'] }),
+    );
+    fail(
+      'PATCH',
+      '/admin/users/{id}/roles',
+      404,
+      await request(http)
+        .patch(roleUrl(NIL))
+        .set(bearer(adminTok))
+        .send({ roles: ['user'] }),
+    );
+    const rv = (id: string) => `/admin/users/${id}/sessions/revoke`;
+    fail(
+      'POST',
+      '/admin/users/{id}/sessions/revoke',
+      400,
+      await request(http).post(rv('x')).set(bearer(adminTok)),
+    );
+    fail('POST', '/admin/users/{id}/sessions/revoke', 401, await request(http).post(rv(NIL)));
+    fail(
+      'POST',
+      '/admin/users/{id}/sessions/revoke',
+      403,
+      await request(http).post(rv(NIL)).set(bearer(plainTok)),
+    );
+    fail(
+      'POST',
+      '/admin/users/{id}/sessions/revoke',
+      404,
+      await request(http).post(rv(NIL)).set(bearer(adminTok)),
+    );
+
+    // moderation
+    fail(
+      'GET',
+      '/admin/moderation/items',
+      400,
+      await request(http).get('/admin/moderation/items?type=nope').set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/moderation/items', 401, await request(http).get('/admin/moderation/items'));
+    fail(
+      'GET',
+      '/admin/moderation/items',
+      403,
+      await request(http).get('/admin/moderation/items').set(bearer(plainTok)),
+    );
+    const mod = (type: string, id: string) => `/admin/moderation/items/${type}/${id}`;
+    const body = { status: 'hidden', reason: 'contract error test' };
+    fail(
+      'PATCH',
+      '/admin/moderation/items/{type}/{id}',
+      400,
+      await request(http).patch(mod('widget', NIL)).set(bearer(adminTok)).send(body),
+    );
+    fail(
+      'PATCH',
+      '/admin/moderation/items/{type}/{id}',
+      401,
+      await request(http).patch(mod('post', NIL)).send(body),
+    );
+    fail(
+      'PATCH',
+      '/admin/moderation/items/{type}/{id}',
+      403,
+      await request(http).patch(mod('post', NIL)).set(bearer(plainTok)).send(body),
+    );
+    fail(
+      'PATCH',
+      '/admin/moderation/items/{type}/{id}',
+      404,
+      await request(http).patch(mod('post', NIL)).set(bearer(adminTok)).send(body),
+    );
+
+    // media
+    fail(
+      'POST',
+      '/media',
+      400,
+      await request(http).post('/media').set(bearer(adminTok)).field('viewType', 'exterior'),
+    );
+    fail('POST', '/media', 401, await request(http).post('/media'));
+    fail('POST', '/media', 403, await request(http).post('/media').set(bearer(plainTok)));
+    fail(
+      'POST',
+      '/media',
+      404,
+      await request(http)
+        .post('/media')
+        .set(bearer(adminTok))
+        .set('X-Forwarded-For', '10.9.8.11')
+        .attach('file', await png(), 'c.png')
+        .attach('evidence', PDF(), 'e.pdf')
+        .field('vehicleConfigurationId', NIL)
+        .field('viewType', 'exterior')
+        .field('licenseType', 'CC-BY-4.0')
+        .field('sourceUrl', 'https://example.test/contract-synthetic')
+        .field('sourceName', 'Contract synthetic')
+        .field('commercialUseAllowed', 'true'),
+    );
+    for (const [method, tail] of [
+      ['GET', 'licence'],
+      ['PATCH', 'licence/revoke'],
+    ] as const) {
+      const route = `/media/{id}/${tail}`;
+      const call = (id: string) =>
+        method === 'GET'
+          ? request(http).get(`/media/${id}/${tail}`)
+          : request(http).patch(`/media/${id}/${tail}`);
+      fail(method, route, 400, await call('x').set(bearer(adminTok)));
+      fail(method, route, 401, await call(NIL));
+      fail(method, route, 403, await call(NIL).set(bearer(plainTok)));
+      fail(method, route, 404, await call(NIL).set(bearer(adminTok)));
+    }
+  }, 120_000);
+
+  it('no documented response is left unexercised', () => {
+    const missing: string[] = [];
+    for (const [path, ops] of Object.entries(committed.paths))
+      for (const [method, op] of Object.entries(ops))
+        for (const status of Object.keys(op.responses ?? {})) {
+          const key = `${method.toUpperCase()} ${path} ${status}`;
+          if (!exercised.has(key) && !NOT_EXERCISED.has(key)) missing.push(key);
+        }
+    expect(missing).toEqual([]);
+  });
+
+  it('exercised every documented operation', () => {
+    const missing: string[] = [];
+    for (const [path, ops] of Object.entries(committed.paths)) {
+      for (const method of Object.keys(ops)) {
+        const key = `${method.toUpperCase()} ${path}`;
+        if (!covered.has(key)) missing.push(key);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});

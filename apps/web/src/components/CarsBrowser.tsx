@@ -1,0 +1,67 @@
+'use client';
+
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Badge, LevelBadge } from '@gap/ui';
+import type { VehicleSummary } from '@/lib/api';
+
+type Props = {
+  locale: string;
+  items: VehicleSummary[];
+  makes: string[];
+  activeMake: string | null;
+};
+
+/** Pure presentational list: used by the server Suspense fallback (unfiltered)
+ *  and by CarsBrowser after hydration (filters via ?make=). */
+export function CarsListView({ locale, items, makes, activeMake }: Props) {
+  const t = useTranslations('cars');
+  const filtered = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
+  return (
+    <>
+      <p>{t('count', { count: filtered.length })}</p>
+      <nav aria-label={t('make')}>
+        <Link className="badge" href={`/${locale}/cars`}>
+          {t('all')}
+        </Link>
+        {makes.map((m) => (
+          <Link
+            key={m}
+            className="badge"
+            href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
+          >
+            {m}
+          </Link>
+        ))}
+      </nav>
+      {filtered.length === 0 ? (
+        <p>{t('empty')}</p>
+      ) : (
+        <ul className="grid">
+          {filtered.map((v) => (
+            <li key={v.id}>
+              <Link className="card" href={`/${locale}/cars/${v.id}`}>
+                <h2 style={{ margin: 0 }}>
+                  <bdi>
+                    {v.year} {v.make} {v.model}
+                  </bdi>
+                </h2>
+                <p style={{ margin: '4px 0' }}>
+                  <bdi>{v.trim}</bdi>
+                </p>
+                <LevelBadge level={v.contentLevel} label={t('level', { level: v.contentLevel })} />{' '}
+                <Badge tone="verified">{t('verified')}</Badge>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+export default function CarsBrowser(props: Omit<Props, 'activeMake'>) {
+  const make = useSearchParams().get('make');
+  return <CarsListView {...props} activeMake={make} />;
+}

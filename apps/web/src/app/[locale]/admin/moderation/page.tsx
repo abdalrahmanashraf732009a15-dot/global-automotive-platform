@@ -1,0 +1,19 @@
+import { getTranslations } from 'next-intl/server';
+import { ModerationAdmin } from './ModerationAdmin';
+
+// Session-gated: never prerender this route at build time.
+export const dynamic = 'force-dynamic';
+export default async function AdminModerationPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'admin.moderation' as never });
+  return (
+    <>
+      <h1>{t('title' as never)}</h1>
+      <ModerationAdmin />
+    </>
+  );
+}

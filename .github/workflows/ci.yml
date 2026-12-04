@@ -1,0 +1,301 @@
+name: CI
+on:
+  push:
+    branches: [main, fix/stage-02-1]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, format, types
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - name: LOD budgets (tools/3d/verify-lods.mjs, no deps)
+        run: node tools/3d/verify-lods.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm check:licenses
+      - name: pnpm audit --prod (non-blocking)
+        continue-on-error: true
+        run: pnpm audit --prod || true
+
+  database:
+    name: Database (migrations, 51 constraint tests, rollback, seed) in postgres:16 container
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:db
+      - run: pnpm db:rollback:test
+      - run: pnpm --filter @gap/db test:seed
+      # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
+      # empty database, compare schema and every table's content.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
+      - name: backup and restore test (PostgreSQL 16)
+        run: pnpm --filter @gap/db test:backup-restore
+        env:
+          PG_DUMP: /usr/lib/postgresql/16/bin/pg_dump
+          PG_RESTORE: /usr/lib/postgresql/16/bin/pg_restore
+      # J3 drift check: regenerate the schema types from a throwaway migrated
+      # database and fail if the committed file differs.
+      - run: pnpm db:types
+      - run: git diff --exit-code packages/db/src/generated/db-types.ts
+
+  api:
+    name: API tests with coverage gate (80%)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      TEST_REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @gap/api test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
+
+  web-build:
+    name: Web build + Storybook build (against the real API)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - name: Web build (route sizes captured for the summary)
+        run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+      - name: Bundle-size report (first-load JS per route)
+        run: |
+          {
+            echo '### First-load JS per route (next build output)'
+            echo '```'
+            grep -E '^[├└┌│ ]*[●ƒ○]|First Load JS shared' /tmp/web-build.log || tail -n 40 /tmp/web-build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: pnpm --filter @gap/ui build-storybook
+
+  a11y-lighthouse:
+    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - run: pnpm --filter @gap/web build
+      - name: Start web and wait
+        run: |
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            sleep 2
+          done
+          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      - run: pnpm --filter @gap/ui build-storybook
+      - name: Serve Storybook static build
+        run: |
+          (cd packages/ui && python3 -m http.server 6006 -d storybook-static > /tmp/sb.log 2>&1 &)
+          for i in $(seq 1 15); do
+            curl -sf -o /dev/null http://localhost:6006/index.json && exit 0
+            sleep 1
+          done
+          echo "storybook did not serve"; exit 1
+      - name: axe on app pages (WCAG 2.2 AA tags)
+        run: node apps/web/scripts/axe.mjs
+      - name: axe on every Storybook story (AR/RTL and EN stories included)
+        run: STORYBOOK=1 BASE=http://localhost:6006 node apps/web/scripts/axe.mjs
+      - name: Lighthouse CI (mobile, median of 3, thresholds in apps/web/lighthouse.config.json)
+        run: node apps/web/scripts/lighthouse-ci.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: docs/evidence/lighthouse
+          retention-days: 30
+
+  admin-e2e:
+    name: Admin console e2e (Playwright) with axe and screenshots
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+      WEB_BASE: http://localhost:3000
+      SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: node apps/api/scripts/seed-test-users.mjs
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - run: pnpm --filter @gap/web build
+      - name: Start web and wait
+        run: |
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            sleep 2
+          done
+          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
+      - name: e2e Chromium (admin console + studio fallback/leak/LOD policy, axe AR+EN)
+        run: pnpm --filter @gap/web exec playwright test --project=chromium
+      # Runs even when the Chromium step failed, so one engine's flake never hides the other
+      # engine's result. The job still fails if either step fails.
+      - name: e2e WebKit (same specs, Safari engine)
+        if: always()
+        run: pnpm --filter @gap/web exec playwright test --project=webkit
+      # The failure page and Playwright's own report only exist on the runner. Uploading
+      # them is what makes the next WebKit failure diagnosable instead of a guess.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-test-results
+          path: apps/web/test-results
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admin-screenshots
+          path: docs/screenshots/s03/admin
+          retention-days: 30
+
+  compose:
+    name: docker compose (postgres 16 + redis healthy, connection test, migrations)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: docker compose up -d --wait
+      - run: docker compose ps
+      - name: Connection test against compose PostgreSQL
+        run: docker compose exec -T postgres psql -U gap -d gap_dev -c 'select version();'
+      - run: pnpm install --frozen-lockfile
+      - name: Run migrations against the compose database
+        env:
+          DATABASE_URL: postgresql://gap:gap_local_only@localhost:5432/gap_dev
+        run: pnpm db:migrate:deploy
+      - name: Seed against the compose database
+        env:
+          DATABASE_URL: postgresql://gap:gap_local_only@localhost:5432/gap_dev
+        run: pnpm db:seed
+      - run: docker compose down -v

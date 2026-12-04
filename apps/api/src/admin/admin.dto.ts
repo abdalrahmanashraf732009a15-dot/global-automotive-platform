@@ -1,0 +1,108 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
+import {
+  ArrayMinSize,
+  IsArray,
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsString,
+  Max,
+  MaxLength,
+  Min,
+  MinLength,
+} from 'class-validator';
+
+export class ListUsersQuery {
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
+  @IsOptional() @IsString() @MaxLength(320) search?: string;
+  @IsOptional() @IsString() @MaxLength(30) role?: string;
+}
+
+export class SetRolesDto {
+  /** Full replacement set of role codes for the user (e.g. ["user","moderator"]). */
+  @ApiProperty({ type: [String], minItems: 1, example: ['user', 'moderator'] })
+  @IsArray()
+  @ArrayMinSize(1)
+  @IsString({ each: true })
+  roles!: string[];
+}
+
+export class ModerationListQuery {
+  @IsOptional() @IsIn(['post', 'comment']) type?: 'post' | 'comment';
+  @IsOptional() @IsString() @MaxLength(20) status?: string;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) page?: number = 1;
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) pageSize?: number = 25;
+}
+
+/**
+ * Mechanics only - no policy. The schema stores post/comment status as varchar(15)
+ * with no enum, so the allowed transition set is defined here as pure mechanics:
+ *   published <-> hidden, anything -> removed (terminal).
+ * Thresholds, wording and auto-actions are the owner's decision.
+ */
+export const MODERATION_STATUSES = ['published', 'hidden', 'removed'] as const;
+export type ModerationStatus = (typeof MODERATION_STATUSES)[number];
+
+export class ModerationActionDto {
+  @ApiProperty({ enum: MODERATION_STATUSES }) @IsIn(MODERATION_STATUSES) status!: ModerationStatus;
+  /** Required for every transition so the audit row carries a human reason. */
+  @ApiProperty({ minLength: 3, maxLength: 500 })
+  @IsString()
+  @MinLength(3)
+  @MaxLength(500)
+  reason!: string;
+}
+
+export class AdminUser {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty() email!: string;
+  @ApiProperty({ example: 'active' }) status!: string;
+  @ApiProperty({ type: [String], example: ['user'] }) roles!: string[];
+  @ApiProperty({ type: String, nullable: true, format: 'date-time' }) last_login_at!: string | null;
+  @ApiProperty({ format: 'date-time' }) created_at!: string;
+}
+
+export class AdminUserDetail extends AdminUser {
+  @ApiProperty({ description: 'Sessions that are not revoked and not expired' })
+  active_sessions!: number;
+}
+
+export class AdminUserList {
+  @ApiProperty() total!: number;
+  @ApiProperty({ type: AdminUser, isArray: true }) items!: AdminUser[];
+}
+
+export class SetRolesResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ type: [String] }) roles!: string[];
+}
+
+export class RevokeSessionsResponse {
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ description: 'Number of sessions revoked by this call' }) sessionsRevoked!: number;
+}
+
+export class ModerationItemResponse {
+  @ApiProperty({ enum: ['post', 'comment'] }) type!: 'post' | 'comment';
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ format: 'uuid' }) author_id!: string;
+  @ApiProperty({ type: String, nullable: true }) title!: string | null;
+  @ApiProperty({ type: String, nullable: true }) body!: string | null;
+  @ApiProperty({ example: 'published' }) status!: string;
+  @ApiProperty({ format: 'date-time' }) created_at!: string;
+  @ApiProperty({ format: 'date-time' }) updated_at!: string;
+}
+
+export class ModerationList {
+  @ApiProperty() total!: number;
+  @ApiProperty({ type: ModerationItemResponse, isArray: true }) items!: ModerationItemResponse[];
+}
+
+export class ModerationActionResponse {
+  @ApiProperty({ enum: ['post', 'comment'] }) type!: 'post' | 'comment';
+  @ApiProperty({ format: 'uuid' }) id!: string;
+  @ApiProperty({ enum: ['published', 'hidden', 'removed'] }) status!: string;
+  @ApiProperty() reason!: string;
+}

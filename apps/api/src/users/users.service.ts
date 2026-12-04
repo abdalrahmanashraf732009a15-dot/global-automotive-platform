@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import type { Selectable, Users } from '@gap/db/src/db-types';
 
 export interface UserRecord {
   id: string;
@@ -35,14 +36,13 @@ export class UsersService {
   }
 
   private async find(where: string, param: string): Promise<UserRecord | null> {
-    const rows = await this.db.query<{
-      id: string;
-      email: string;
-      password_hash: string | null;
-      status: UserRecord['status'];
-      locale_code: string | null;
-      created_at: string;
-    }>(
+    // Row shape from the generated schema types; created_at stays string because
+    // the SQL casts it (::text) to keep the API record's ISO string.
+    const rows = await this.db.query<
+      Pick<Selectable<Users>, 'id' | 'email' | 'password_hash' | 'status' | 'locale_code'> & {
+        created_at: string;
+      }
+    >(
       `SELECT id, email, password_hash, status, locale_code, created_at::text FROM users WHERE ${where}`,
       [param],
     );

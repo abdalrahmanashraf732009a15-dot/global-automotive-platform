@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <script>
+      // Runs first. Any error anywhere on the page is printed in plain text on screen.
+      (function () {
+        function show(msg) {
+          var el = document.getElementById('status');
+          if (el) el.textContent = 'ERROR: ' + msg;
+        }
+        window.addEventListener('error', function (e) {
+          show((e.message || 'script error') + (e.lineno ? ' (line ' + e.lineno + ')' : ''));
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          show(String((e.reason && e.reason.message) || e.reason));
+        });
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>قياس أداء الـ 3D على الموبايل / Real-device 3D measurement</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 12px;
+        background: #0f1218;
+        color: #eee;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 6px;
+      }
+      #view {
+        width: 100%;
+        height: 240px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #1a1d24;
+        margin: 8px 0;
+      }
+      button {
+        font-size: 18px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 0;
+        background: #1f57e0;
+        color: #fff;
+        margin: 4px 0;
+        width: 100%;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      #class {
+        font-weight: 700;
+        padding: 8px;
+        border-radius: 8px;
+        margin: 6px 0;
+      }
+      .real {
+        background: #14532d;
+      }
+      .notreal {
+        background: #7f1d1d;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 12px;
+        direction: ltr;
+        text-align: left;
+        background: #1b2030;
+        padding: 8px;
+        border-radius: 8px;
+      }
+      textarea {
+        width: 100%;
+        height: 120px;
+        direction: ltr;
+        font-size: 11px;
+      }
+      .small {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>قياس أداء الـ 3D على جهازك / Real-device 3D measurement</h1>
+    <p class="small">
+      افتح الصفحة دي في Chrome على موبايل الأندرويد. اضغط ابدأ وسيب الشاشة شغالة (حوالي دقيقتين).
+      الصفحة مبتبعتش حاجة لأي مكان. / Open in Chrome on your Android phone. Tap Start and keep the
+      screen on (about 2 minutes). Nothing is sent anywhere.
+    </p>
+    <div id="class"></div>
+    <div id="view"></div>
+    <button id="start" disabled>جاري تحميل كود الصفحة... / Loading page code...</button>
+    <p id="status" aria-live="polite">
+      Page code not started yet. If this line never changes, the page script did not run.
+    </p>
+    <div id="result" hidden>
+      <button id="copy">انسخ النتيجة / Copy results</button>
+      <button id="share">شارك / Share</button>
+      <pre id="summary"></pre>
+      <textarea id="json" hidden readonly></textarea>
+      <p class="small">
+        ابعت لقطة شاشة للنتيجة (أو الصق النص) في الشات. / Send a screenshot of this result, or paste
+        the copied text.
+      </p>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

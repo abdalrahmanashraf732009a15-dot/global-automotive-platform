@@ -14,3 +14,5 @@ storybook-static
 # Python bytecode from the dataset tooling is never tracked
 __pycache__/
 *.pyc
+.media/
+apps/web/test-results/

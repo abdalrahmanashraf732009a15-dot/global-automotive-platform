@@ -1,0 +1,248 @@
+=== coupe.lod0.glb (2053300 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────┐
+│ key                │ value                                                                                      │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ version            │ 2.0                                                                                        │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ generator          │ glTF-Transform v4.5.1                                                                      │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ extensionsUsed     │ EXT_meshopt_compression, EXT_texture_webp, KHR_materials_clearcoat, KHR_materials_specular │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ extensionsRequired │ EXT_meshopt_compression, EXT_texture_webp                                                  │
+└────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────────┬──────────────────────────┬───────────────────────┬───────────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name            │ rootName                 │ bboxMin               │ bboxMax                   │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────────┼──────────────────────────┼───────────────────────┼───────────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ Sketchfab_Scene │ Details_Azura_Textures_0 │ -1.40931, 0, -2.45978 │ 1.40931, 1.17665, 2.45978 │ 108,534            │ 33,638            │ 33,638                 │
+└───┴─────────────────┴──────────────────────────┴───────────────────────┴───────────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌────┬────────────────────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬───────────────────────────────────────────────────────┬───────────┬───────────┐
+=== coupe.lod1.glb (794132 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────┐
+│ key                │ value                                                                                      │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ version            │ 2.0                                                                                        │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ generator          │ glTF-Transform v4.5.1                                                                      │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ extensionsUsed     │ EXT_meshopt_compression, EXT_texture_webp, KHR_materials_clearcoat, KHR_materials_specular │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ extensionsRequired │ EXT_meshopt_compression, EXT_texture_webp                                                  │
+└────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────────┬──────────────────────────┬───────────────────────┬───────────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name            │ rootName                 │ bboxMin               │ bboxMax                   │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────────┼──────────────────────────┼───────────────────────┼───────────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ Sketchfab_Scene │ Details_Azura_Textures_0 │ -1.40931, 0, -2.45978 │ 1.40931, 1.17665, 2.45978 │ 39,711             │ 16,033            │ 16,033                 │
+└───┴─────────────────┴──────────────────────────┴───────────────────────┴───────────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌────┬────────────────────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬───────────────────────────────────────────────────────┬───────────┬───────────┐
+=== coupe.lod2.glb (360840 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────┐
+│ key                │ value                                                                                      │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ version            │ 2.0                                                                                        │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ generator          │ glTF-Transform v4.5.1                                                                      │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ extensionsUsed     │ EXT_meshopt_compression, EXT_texture_webp, KHR_materials_clearcoat, KHR_materials_specular │
+├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────┤
+│ extensionsRequired │ EXT_meshopt_compression, EXT_texture_webp                                                  │
+└────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────────┬──────────────────────────┬───────────────────────┬───────────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name            │ rootName                 │ bboxMin               │ bboxMax                   │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────────┼──────────────────────────┼───────────────────────┼───────────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ Sketchfab_Scene │ Details_Azura_Textures_0 │ -1.40931, 0, -2.45978 │ 1.40931, 1.05025, 2.45978 │ 16,350             │ 8,947             │ 8,947                  │
+└───┴─────────────────┴──────────────────────────┴───────────────────────┴───────────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌────┬────────────────────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬───────────────────────────────────────────────────────┬───────────┬───────────┐
+=== suv.lod0.glb (564408 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬───────────────────────────────────────────┐
+│ key                │ value                                     │
+├────────────────────┼───────────────────────────────────────────┤
+│ version            │ 2.0                                       │
+├────────────────────┼───────────────────────────────────────────┤
+│ generator          │ glTF-Transform v4.5.1                     │
+├────────────────────┼───────────────────────────────────────────┤
+│ extensionsUsed     │ EXT_meshopt_compression, EXT_texture_webp │
+├────────────────────┼───────────────────────────────────────────┤
+│ extensionsRequired │ EXT_meshopt_compression, EXT_texture_webp │
+└────────────────────┴───────────────────────────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────────┬─────────────────┬───────────────────────┬───────────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name            │ rootName        │ bboxMin               │ bboxMax                   │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────────┼─────────────────┼───────────────────────┼───────────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ Sketchfab_Scene │ Wheel_E_Wheel_0 │ -2.32559, 0, -1.42201 │ 2.32559, 1.73323, 1.42201 │ 23,853             │ 8,444             │ 8,444                  │
+└───┴─────────────────┴─────────────────┴───────────────────────┴───────────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌───┬───────────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬──────────────────────────────────────────┬───────────┬───────────┐
+=== suv.lod1.glb (368960 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬───────────────────────────────────────────┐
+│ key                │ value                                     │
+├────────────────────┼───────────────────────────────────────────┤
+│ version            │ 2.0                                       │
+├────────────────────┼───────────────────────────────────────────┤
+│ generator          │ glTF-Transform v4.5.1                     │
+├────────────────────┼───────────────────────────────────────────┤
+│ extensionsUsed     │ EXT_meshopt_compression, EXT_texture_webp │
+├────────────────────┼───────────────────────────────────────────┤
+│ extensionsRequired │ EXT_meshopt_compression, EXT_texture_webp │
+└────────────────────┴───────────────────────────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────────┬─────────────────┬───────────────────────┬───────────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name            │ rootName        │ bboxMin               │ bboxMax                   │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────────┼─────────────────┼───────────────────────┼───────────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ Sketchfab_Scene │ Wheel_E_Wheel_0 │ -2.32252, 0, -1.42201 │ 2.31648, 1.73323, 1.42201 │ 8,766              │ 4,184             │ 4,184                  │
+└───┴─────────────────┴─────────────────┴───────────────────────┴───────────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌───┬───────────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬──────────────────────────────────────────┬───────────┬───────────┐
+=== suv.lod2.glb (176004 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬───────────────────────────────────────────┐
+│ key                │ value                                     │
+├────────────────────┼───────────────────────────────────────────┤
+│ version            │ 2.0                                       │
+├────────────────────┼───────────────────────────────────────────┤
+│ generator          │ glTF-Transform v4.5.1                     │
+├────────────────────┼───────────────────────────────────────────┤
+│ extensionsUsed     │ EXT_meshopt_compression, EXT_texture_webp │
+├────────────────────┼───────────────────────────────────────────┤
+│ extensionsRequired │ EXT_meshopt_compression, EXT_texture_webp │
+└────────────────────┴───────────────────────────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────────┬─────────────────┬───────────────────────┬───────────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name            │ rootName        │ bboxMin               │ bboxMax                   │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────────┼─────────────────┼───────────────────────┼───────────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ Sketchfab_Scene │ Wheel_E_Wheel_0 │ -2.31976, 0, -1.42201 │ 2.31648, 1.73323, 1.42201 │ 6,258              │ 3,240             │ 3,240                  │
+└───┴─────────────────┴─────────────────┴───────────────────────┴───────────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌───┬───────────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬──────────────────────────────────────────┬───────────┬──────────┐
+=== wheel-aero.glb (44820 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬───────────────────────┐
+│ key                │ value                 │
+├────────────────────┼───────────────────────┤
+│ version            │ 2.0                   │
+├────────────────────┼───────────────────────┤
+│ generator          │ glTF-Transform v4.5.1 │
+├────────────────────┼───────────────────────┤
+│ extensionsUsed     │ none                  │
+├────────────────────┼───────────────────────┤
+│ extensionsRequired │ none                  │
+└────────────────────┴───────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬────────────┬────────────┬───────────────────────┬────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name       │ rootName   │ bboxMin               │ bboxMax            │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼────────────┼────────────┼───────────────────────┼────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ wheel-aero │ wheel-aero │ -0.12, -0.415, -0.415 │ 0.12, 0.415, 0.415 │ 4,416              │ 1,061             │ 1,061                  │
+└───┴────────────┴────────────┴───────────────────────┴────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌───┬────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬──────────────────────────┬───────────┬──────────┐
+=== wheel-spoke.glb (51280 bytes) ===
+ OVERVIEW
+ ────────────────────────────────────────────
+┌────────────────────┬───────────────────────┐
+│ key                │ value                 │
+├────────────────────┼───────────────────────┤
+│ version            │ 2.0                   │
+├────────────────────┼───────────────────────┤
+│ generator          │ glTF-Transform v4.5.1 │
+├────────────────────┼───────────────────────┤
+│ extensionsUsed     │ none                  │
+├────────────────────┼───────────────────────┤
+│ extensionsRequired │ none                  │
+└────────────────────┴───────────────────────┘
+ SCENES
+ ────────────────────────────────────────────
+┌───┬─────────────┬─────────────┬──────────────────────────┬───────────────────────┬────────────────────┬───────────────────┬────────────────────────┐
+│ # │ name        │ rootName    │ bboxMin                  │ bboxMax               │ renderVertexCount¹ │ uploadVertexCount │ uploadNaiveVertexCount │
+├───┼─────────────┼─────────────┼──────────────────────────┼───────────────────────┼────────────────────┼───────────────────┼────────────────────────┤
+│ 0 │ wheel-spoke │ wheel-spoke │ -0.11212, -0.415, -0.415 │ 0.11212, 0.415, 0.415 │ 5,460              │ 1,156             │ 1,156                  │
+└───┴─────────────┴─────────────┴──────────────────────────┴───────────────────────┴────────────────────┴───────────────────┴────────────────────────┘
+¹ Expected number of vertices processed by the vertex shader for one render
+  pass, without considering the vertex cache.
+² Expected number of vertices uploaded to GPU, assuming each Accessor
+  is uploaded only once. Actual number uploaded may be higher, 
+  dependent on the implementation and vertex buffer layout.
+³ Expected number of vertices uploaded to GPU, assuming each Primitive
+  is uploaded once, duplicating vertex attributes shared among Primitives.
+ MESHES
+ ────────────────────────────────────────────
+┌───┬─────────────┬───────────┬────────────────┬──────────────┬──────────┬─────────┬──────────────────────────┬───────────┬──────────┐

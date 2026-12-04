@@ -5,6 +5,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { APP_CONFIG, AppConfig } from '../config/env';
 import { Db } from '../db/db.module';
 import { UsersService } from '../users/users.service';
+import type { AuthSessions, Selectable } from '@gap/db/src/db-types';
 
 /** argon2id, 19 MiB memory, 2 passes, 1 lane. The same numbers appear in image 16 and the README. */
 export const ARGON = {
@@ -63,13 +64,9 @@ export class AuthService {
     const client = await this.db.pool.connect();
     try {
       await client.query('BEGIN');
-      const found = await client.query<{
-        id: string;
-        user_id: string;
-        family_id: string;
-        expires_at: Date;
-        revoked_at: Date | null;
-      }>(
+      const found = await client.query<
+        Pick<Selectable<AuthSessions>, 'id' | 'user_id' | 'family_id' | 'expires_at' | 'revoked_at'>
+      >(
         'SELECT id, user_id, family_id, expires_at, revoked_at FROM auth_sessions WHERE token_hash = $1 FOR UPDATE',
         [sha256(token)],
       );
@@ -112,7 +109,7 @@ export class AuthService {
         });
       }
       const fresh = randomBytes(48).toString('base64url');
-      const inserted = await client.query<{ id: string }>(
+      const inserted = await client.query<Pick<Selectable<AuthSessions>, 'id'>>(
         `INSERT INTO auth_sessions (user_id, family_id, token_hash, expires_at, user_agent)
          VALUES ($1,$2,$3, now() + make_interval(days => $4), $5) RETURNING id`,
         [

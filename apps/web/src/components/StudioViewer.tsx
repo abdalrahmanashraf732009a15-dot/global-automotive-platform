@@ -1,0 +1,872 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { chooseInitialLod } from '@/lib/lod-policy';
+import { isWebGLAvailable } from '@/lib/webgl';
+
+declare global {
+  interface Window {
+    __studio?: Record<string, number | string>;
+  }
+}
+
+type Quality = 'auto' | 'low' | 'medium' | 'high';
+type Wheels = 'original' | 'aero' | 'spoke';
+type Env = 'studio' | 'outdoor';
+
+type Paint = {
+  key: string;
+  color: string;
+  metal: number;
+  rough: number;
+  cc: number;
+  ccRough: number;
+};
+// 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to the body paint material only.
+const PAINTS: Paint[] = [
+  { key: 'red', color: '#B00020', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
+  { key: 'blue', color: '#144EA6', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
+  { key: 'yellow', color: '#E0A800', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
+  { key: 'green', color: '#0E5A34', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
+  { key: 'silver', color: '#C8C8CC', metal: 1.0, rough: 0.3, cc: 0.6, ccRough: 0.15 },
+  { key: 'matte', color: '#151517', metal: 0.0, rough: 0.85, cc: 0, ccRough: 0.5 },
+];
+
+// Textures a material can hold; dispose() on a material does NOT free them.
+const MATERIAL_TEXTURE_KEYS = [
+  'map',
+  'metalnessMap',
+  'roughnessMap',
+  'normalMap',
+  'aoMap',
+  'emissiveMap',
+  'envMap',
+  'alphaMap',
+  'bumpMap',
+  'displacementMap',
+  'clearcoatMap',
+  'clearcoatRoughnessMap',
+  'clearcoatNormalMap',
+] as const;
+
+function disposeMaterial(mat: import('three').Material) {
+  const anyMat = mat as unknown as Record<string, unknown>;
+  for (const k of MATERIAL_TEXTURE_KEYS) {
+    const t = anyMat[k] as { isTexture?: boolean; dispose?: () => void } | null | undefined;
+    if (t && t.isTexture && typeof t.dispose === 'function') t.dispose();
+  }
+  mat.dispose();
+}
+
+function disposeObjectDeep(root: import('three').Object3D) {
+  root.traverse((o) => {
+    const m = o as import('three').Mesh;
+    if (m.isMesh) {
+      m.geometry.dispose();
+      const mat = m.material as import('three').Material | import('three').Material[];
+      (Array.isArray(mat) ? mat : [mat]).forEach(disposeMaterial);
+    }
+  });
+}
+
+type Props = {
+  labels: {
+    model: string;
+    lod: string;
+    coupe: string;
+    suv: string;
+    loading: string;
+    stats: string;
+    paint: string;
+    paints: Record<string, string>;
+    wheels: string;
+    wheelOriginal: string;
+    wheelAero: string;
+    wheelSpoke: string;
+    env: string;
+    envStudio: string;
+    envOutdoor: string;
+    quality: string;
+    qAuto: string;
+    qLow: string;
+    qMedium: string;
+    qHigh: string;
+    lodAuto: string;
+    active: string;
+    measureTitle: string;
+    copyJson: string;
+    copyRow: string;
+    copied: string;
+    measuring: string;
+    canvasHint: string;
+    webglUnavailable: string;
+    contextLost: string;
+  };
+};
+
+type Three = typeof import('three');
+type MeasureData = {
+  userAgent: string;
+  gpu: string;
+  devicePixelRatio: number;
+  model: string;
+  lod: number;
+  glbBytes: number;
+  timeToFirstFrameMs: number;
+  medianFps: number;
+  worstFps: number;
+  onePercentLowFps: number;
+  qualityChosen: string;
+  seconds: number;
+};
+
+export default function StudioViewer({ labels }: Props) {
+  const mount = useRef<HTMLDivElement>(null);
+  const [model, setModel] = useState<'coupe' | 'suv'>('coupe');
+  const [lodSel, setLodSel] = useState<'auto' | number>('auto');
+  const [paint, setPaint] = useState(0);
+  const [wheels, setWheels] = useState<Wheels>('original');
+  const [env, setEnv] = useState<Env>('studio');
+  const [quality, setQuality] = useState<Quality>('auto');
+  const [autoLevel, setAutoLevel] = useState<'high' | 'medium' | 'low'>('high');
+  const [stats, setStats] = useState('');
+  const [busy, setBusy] = useState(true);
+  const [copied, setCopied] = useState(false);
+  const [measureOn, setMeasureOn] = useState(false);
+  const [measure, setMeasure] = useState<MeasureData | null>(null);
+  // null = WebGL works; 'unsupported' = no WebGL at all; 'lost' = context lost,
+  // waiting for the browser to restore it (viewer rebuilds on restore).
+  const [glState, setGlState] = useState<null | 'unsupported' | 'lost'>(null);
+  const [glEpoch, setGlEpoch] = useState(0);
+  // bumped when the renderer+scene are created: makes the model-load effect
+  // deterministic instead of relying on the 1s stats re-render to notice
+  const [rendererReady, setRendererReady] = useState(0);
+
+  const R = useRef<{
+    THREE?: Three;
+    renderer?: import('three').WebGLRenderer;
+    scene?: import('three').Scene;
+    camera?: import('three').PerspectiveCamera;
+    controls?: import('three/examples/jsm/controls/OrbitControls.js').OrbitControls;
+    sun?: import('three').DirectionalLight;
+    car?: import('three').Group;
+    paintMats: import('three').MeshPhysicalMaterial[];
+    origWheelNodes: import('three').Object3D[];
+    wheelClones?: import('three').Object3D;
+    envTex?: import('three').Texture;
+    tris: number;
+    loadMs: number;
+    model?: string;
+    glbBytes: number;
+    effLod: number;
+    tff: number;
+    frameTimes: number[];
+    measureDone: boolean;
+    mountTime: number;
+    autoCheckUntil: number;
+    autoFrames: number[];
+    loads: number;
+    inFlight: number;
+    gpu?: string;
+  }>({
+    paintMats: [],
+    origWheelNodes: [],
+    tris: 0,
+    loadMs: 0,
+    glbBytes: 0,
+    effLod: 0,
+    tff: 0,
+    frameTimes: [],
+    measureDone: false,
+    mountTime: 0,
+    autoCheckUntil: 0,
+    autoFrames: [],
+    loads: 0,
+    inFlight: 0,
+  });
+
+  const level = quality === 'auto' ? autoLevel : quality;
+  const effLod = lodSel === 'auto' ? (level === 'high' ? 0 : level === 'medium' ? 1 : 2) : lodSel;
+
+  // one-time: measure flag, optional LOD pin from the URL, else adaptive policy.
+  // The policy starts low (docs/3d-spike.md: ship LOD2 first, upgrade later) and
+  // its thresholds are PROPOSED until real-device runs tune them.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    setMeasureOn(q.get('measure') === '1');
+    const l = q.get('lod');
+    if (l === '0' || l === '1' || l === '2') {
+      setLodSel(Number(l));
+      return;
+    }
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { effectiveType?: 'slow-2g' | '2g' | '3g' | '4g'; saveData?: boolean };
+    };
+    setLodSel(
+      chooseInitialLod({
+        deviceMemory: nav.deviceMemory,
+        hardwareConcurrency: nav.hardwareConcurrency,
+        effectiveType: nav.connection?.effectiveType,
+        saveData: nav.connection?.saveData,
+      }),
+    );
+  }, []);
+
+  // ---------- renderer + scene, created once per GL epoch ----------
+  useEffect(() => {
+    if (!isWebGLAvailable()) {
+      setGlState('unsupported');
+      return;
+    }
+    let disposed = false;
+    let raf = 0;
+    let frames = 0;
+    let last = performance.now();
+    let fps = 0;
+    let renderer: import('three').WebGLRenderer | null = null;
+    let onLost: ((e: Event) => void) | null = null;
+    let onRestored: (() => void) | null = null;
+    let onVis: (() => void) | null = null;
+    (async () => {
+      const THREE = await import('three');
+      const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
+      const el = mount.current;
+      if (!el || disposed) return;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+      } catch {
+        setGlState('unsupported');
+        return;
+      }
+      const rnd = renderer;
+      rnd.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      rnd.setSize(w, h);
+      // P1d: ACES filmic tone mapping, sRGB output (three default), soft shadows.
+      rnd.toneMapping = THREE.ACESFilmicToneMapping;
+      rnd.toneMappingExposure = 1.0;
+      rnd.shadowMap.enabled = true;
+      rnd.shadowMap.type = THREE.PCFSoftShadowMap;
+      el.appendChild(rnd.domElement);
+
+      // GPU context loss: show the poster fallback, rebuild on restore.
+      onLost = (e: Event) => {
+        e.preventDefault();
+        setGlState('lost');
+      };
+      onRestored = () => {
+        setGlState(null);
+        setGlEpoch((x) => x + 1);
+      };
+      rnd.domElement.addEventListener('webglcontextlost', onLost);
+      rnd.domElement.addEventListener('webglcontextrestored', onRestored);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#1A1D24');
+      scene.add(new THREE.HemisphereLight('#ffffff', '#2B303A', 0.6));
+      const sun = new THREE.DirectionalLight('#ffffff', 2.4);
+      sun.position.set(4, 6, 3);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = -5;
+      sun.shadow.camera.right = 5;
+      sun.shadow.camera.top = 5;
+      sun.shadow.camera.bottom = -5;
+      sun.shadow.bias = -0.0005;
+      scene.add(sun);
+      // ground: dark disc + a shadow-catcher plane just above it
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(7, 48),
+        new THREE.MeshStandardMaterial({ color: '#0A0C10', roughness: 0.9 }),
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+      const catcher = new THREE.Mesh(
+        new THREE.CircleGeometry(7, 48),
+        new THREE.ShadowMaterial({ opacity: 0.35 }),
+      );
+      catcher.rotation.x = -Math.PI / 2;
+      catcher.position.y = 0.002;
+      catcher.receiveShadow = true;
+      scene.add(catcher);
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+      camera.position.set(5, 2.2, 6);
+      const controls = new OrbitControls(camera, rnd.domElement);
+      controls.target.set(0, 0.7, 0);
+      controls.enableDamping = true;
+      controls.maxPolarAngle = Math.PI / 2 - 0.05;
+      // No auto-rotate anywhere in this viewer, so prefers-reduced-motion is
+      // respected by construction. The scripted rotating scene lives only on
+      // the opt-in /studio/measure page.
+      R.current = {
+        ...R.current,
+        THREE,
+        renderer: rnd,
+        scene,
+        camera,
+        controls,
+        sun,
+        mountTime: performance.now(),
+      };
+
+      // GPU renderer string for the Measure panel
+      const gl = rnd.getContext();
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : 'not available';
+
+      const tick = () => {
+        controls.update();
+        rnd.render(scene, camera);
+        const now = performance.now();
+        const dt = now - last;
+        frames++;
+        // first frame timestamp
+        if (R.current.tff === 0) R.current.tff = Math.round(now - R.current.mountTime);
+        // measure-mode frame times (first 20 s after first frame)
+        if (R.current.frameTimes.length >= 0 && !R.current.measureDone && R.current.tff > 0) {
+          const elapsed = now - R.current.mountTime - R.current.tff;
+          if (elapsed <= 20000) R.current.frameTimes.push(dt);
+          else R.current.measureDone = true;
+        }
+        // auto quality ladder: judge the first 3 s, then re-judge every 2 s
+        if (R.current.autoCheckUntil > 0) {
+          R.current.autoFrames.push(dt);
+          if (now >= R.current.autoCheckUntil) {
+            const a = [...R.current.autoFrames].sort((x, y) => x - y);
+            const med = a[Math.floor(a.length / 2)] ?? 16;
+            R.current.autoFrames = [];
+            if (med > 22) {
+              setAutoLevel((p) => {
+                const next = p === 'high' ? 'medium' : 'low';
+                if (next !== 'low') R.current.autoCheckUntil = performance.now() + 2000;
+                else R.current.autoCheckUntil = 0;
+                return next;
+              });
+            } else {
+              R.current.autoCheckUntil = 0;
+            }
+          }
+        }
+        if (dt >= 1000) {
+          fps = Math.round((frames * 1000) / dt);
+          frames = 0;
+          last = now;
+          window.__studio = {
+            model: R.current.model ?? model,
+            lod: R.current.effLod,
+            loadMs: R.current.loadMs,
+            ttfMs: R.current.tff,
+            triangles: Math.round(R.current.tris),
+            fps,
+            drawCalls: rnd.info.render.calls,
+            // memory counters for the leak test (geometries/textures return to
+            // baseline after model switches when disposal is complete)
+            geometries: rnd.info.memory.geometries,
+            textures: rnd.info.memory.textures,
+            ready: R.current.tff > 0 ? 1 : 0,
+            loads: R.current.loads,
+            inFlight: R.current.inFlight,
+          };
+          setStats(
+            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+          );
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+
+      // Pause rendering while the tab is hidden; resume on return with a fresh
+      // clock so the pause is not counted as one giant frame.
+      onVis = () => {
+        if (document.hidden) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        } else if (!raf) {
+          last = performance.now();
+          frames = 0;
+          raf = requestAnimationFrame(tick);
+        }
+      };
+      document.addEventListener('visibilitychange', onVis);
+      R.current.gpu = gpu;
+      setRendererReady((x) => x + 1);
+    })();
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(raf);
+      if (onVis) document.removeEventListener('visibilitychange', onVis);
+      if (renderer) {
+        if (onLost) renderer.domElement.removeEventListener('webglcontextlost', onLost);
+        if (onRestored) renderer.domElement.removeEventListener('webglcontextrestored', onRestored);
+      }
+      const { renderer: rnd, controls, scene, car, wheelClones, envTex, sun } = R.current;
+      // full GPU cleanup: car, wheel clones, environment texture, then renderer
+      if (car && scene) {
+        scene.remove(car);
+        disposeObjectDeep(car);
+        R.current.car = undefined;
+      }
+      if (wheelClones && scene) {
+        scene.remove(wheelClones);
+        disposeObjectDeep(wheelClones);
+        R.current.wheelClones = undefined;
+      }
+      if (envTex) {
+        envTex.dispose();
+        R.current.envTex = undefined;
+      }
+      sun?.shadow.map?.dispose();
+      controls?.dispose();
+      rnd?.dispose();
+      rnd?.forceContextLoss();
+      rnd?.domElement.remove();
+      R.current.renderer = undefined;
+      R.current.scene = undefined;
+      R.current.controls = undefined;
+    };
+  }, [glEpoch]);
+
+  // Keep the render-loop ref in sync with the selected model. The rAF tick
+  // lives in a mount-only effect, so a bare `model` capture there goes stale
+  // after a model switch (wrong stats label, wrong window.__studio.model).
+  useEffect(() => {
+    R.current.model = model;
+  }, [model]);
+
+  // ---------- quality application ----------
+  useEffect(() => {
+    const { renderer, sun } = R.current;
+    if (!renderer || !sun) return;
+    const dpr = window.devicePixelRatio || 1;
+    renderer.setPixelRatio(
+      level === 'high' ? Math.min(dpr, 2) : level === 'medium' ? Math.min(dpr, 1.5) : 1,
+    );
+    renderer.shadowMap.enabled = level !== 'low';
+    sun.castShadow = level !== 'low';
+    if (level !== 'low')
+      sun.shadow.mapSize.set(level === 'high' ? 1024 : 512, level === 'high' ? 1024 : 512);
+    sun.shadow.map?.dispose();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (sun.shadow as any).map = null;
+    if (quality === 'auto') R.current.autoCheckUntil = performance.now() + 3000;
+  }, [level, quality, glEpoch]);
+
+  // ---------- model load (model or effective LOD change) ----------
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { THREE, scene } = R.current;
+      if (!THREE || !scene) return;
+      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+      const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
+      // remove previous car, freeing geometry, materials AND their textures
+      if (R.current.car) {
+        scene.remove(R.current.car);
+        disposeObjectDeep(R.current.car);
+        R.current.car = undefined;
+        R.current.paintMats = [];
+        R.current.origWheelNodes = [];
+      }
+      if (R.current.wheelClones) {
+        scene.remove(R.current.wheelClones);
+        disposeObjectDeep(R.current.wheelClones);
+        R.current.wheelClones = undefined;
+      }
+      setBusy(true);
+      // Publish the in-flight state immediately: the stats tick only runs once a second, so
+      // a reader could otherwise sample while a load is still in flight and see the previous
+      // model's geometries beside the new one. This changes only what the viewer reports.
+      R.current.inFlight += 1;
+      if (window.__studio) window.__studio.inFlight = R.current.inFlight;
+      const t0 = performance.now();
+      const LOD_NAMES = ['high', 'medium', 'low'] as const;
+      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      const buf = await fetch(url).then((r) => r.arrayBuffer());
+      const loader = new GLTFLoader();
+      loader.setMeshoptDecoder(MeshoptDecoder);
+      const gltf = await loader.parseAsync(buf, '');
+      if (cancelled) {
+        // loaded but already superseded: free what we parsed before dropping it
+        disposeObjectDeep(gltf.scene);
+        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
+        return;
+      }
+      R.current.loadMs = Math.round(performance.now() - t0);
+      R.current.glbBytes = buf.byteLength;
+      R.current.effLod = effLod;
+      const car = new THREE.Group();
+      car.add(gltf.scene);
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const size = box.getSize(new THREE.Vector3());
+      const s = 4.6 / Math.max(size.x, size.z);
+      car.scale.setScalar(s);
+      const b2 = new THREE.Box3().setFromObject(car);
+      const c = b2.getCenter(new THREE.Vector3());
+      car.position.set(-c.x, -b2.min.y, -c.z);
+      let tris = 0;
+      const paintMats: import('three').MeshPhysicalMaterial[] = [];
+      const wheelNodes: import('three').Object3D[] = [];
+      car.traverse((o) => {
+        const m = o as import('three').Mesh;
+        if (!m.isMesh) return;
+        tris +=
+          (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+        m.castShadow = true;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          const n = (mat.name || '').toLowerCase();
+          if (/shadow/.test(n)) {
+            m.visible = false; // baked shadow quad replaced by real shadows
+          } else if (/body/.test(n) && !/glass|optics/.test(n)) {
+            // normalise to MeshPhysicalMaterial so clearcoat always works
+            let phys = mat as import('three').MeshPhysicalMaterial;
+            if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
+              const std = mat as import('three').MeshStandardMaterial;
+              phys = new THREE.MeshPhysicalMaterial({
+                color: std.color.clone(),
+                map: std.map ?? null,
+                metalness: std.metalness,
+                roughness: std.roughness,
+                metalnessMap: std.metalnessMap ?? null,
+                roughnessMap: std.roughnessMap ?? null,
+                aoMap: std.aoMap ?? null,
+              });
+              phys.name = mat.name;
+              m.material = phys;
+              mat.dispose(); // replaced standard material no longer needed
+            }
+            paintMats.push(phys);
+          }
+        }
+        const namedLikeWheel =
+          /^(wh_|wheel_)/i.test(m.name) || /^(wh_|wheel_)/i.test(o.parent?.name ?? '');
+        // Some exports group the whole car under a "Wheel_" node (suv.lod*). A mesh is
+        // only a wheel when its material is not a body/glass/optics material.
+        const matNames = mats.map((x) => (x.name || '').toLowerCase()).join(' ');
+        if (namedLikeWheel && !/body|glass|optics/.test(matNames)) {
+          wheelNodes.push(m);
+        }
+      });
+      R.current.tris = tris;
+      R.current.paintMats = paintMats;
+      R.current.origWheelNodes = wheelNodes;
+      R.current.car = car;
+      scene.add(car);
+      R.current.loads += 1;
+      R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+      if (window.__studio) {
+        window.__studio.loads = R.current.loads;
+        window.__studio.inFlight = R.current.inFlight;
+      }
+      setBusy(false);
+    })().catch((e) => console.error('studio load failed', e));
+    return () => {
+      cancelled = true;
+    };
+  }, [model, effLod, rendererReady, glEpoch]);
+
+  // ---------- paint ----------
+  useEffect(() => {
+    const p = PAINTS[paint];
+    for (const m of R.current.paintMats) {
+      m.color.set(p.color);
+      m.metalness = p.metal;
+      m.roughness = p.rough;
+      m.clearcoat = p.cc;
+      m.clearcoatRoughness = p.ccRough;
+      m.needsUpdate = true;
+    }
+  }, [paint, busy]);
+
+  // ---------- wheels ----------
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { THREE, scene, car, origWheelNodes } = R.current;
+      if (!THREE || !scene || !car) return;
+      // remove previous clones, restore originals
+      if (R.current.wheelClones) {
+        scene.remove(R.current.wheelClones);
+        disposeObjectDeep(R.current.wheelClones);
+        R.current.wheelClones = undefined;
+      }
+      origWheelNodes.forEach((n) => (n.visible = true));
+      if (wheels === 'original' || origWheelNodes.length === 0) return;
+      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+      const loader = new GLTFLoader();
+      // anchors from the original wheel meshes (world space, after normalisation)
+      car.updateMatrixWorld(true);
+      const box = new THREE.Box3();
+      origWheelNodes.forEach((n) => box.expandByObject(n));
+      const c = box.getCenter(new THREE.Vector3());
+      const diameter = box.getSize(new THREE.Vector3()).y;
+      const scale = diameter / 2 / 0.415;
+      origWheelNodes.forEach((n) => (n.visible = false));
+      const gltf = await loader.loadAsync(`/models/wheel-${wheels}.glb`);
+      if (cancelled) {
+        disposeObjectDeep(gltf.scene);
+        return;
+      }
+      const group = new THREE.Group();
+      // mirror the single anchor across x=0 and z=0 to get all four corners
+      for (const sx of [1, -1])
+        for (const sz of [1, -1]) {
+          const w = gltf.scene.clone(true);
+          w.scale.setScalar(scale);
+          w.position.set(c.x * sx, c.y, c.z * sz);
+          if (sx < 0) w.rotation.y = Math.PI;
+          w.traverse((o) => {
+            const m = o as import('three').Mesh;
+            if (m.isMesh) m.castShadow = true;
+          });
+          group.add(w);
+        }
+      R.current.wheelClones = group;
+      scene.add(group);
+    })().catch((e) => console.error('wheel swap failed', e));
+    return () => {
+      cancelled = true;
+    };
+  }, [wheels, busy]);
+
+  // ---------- HDRI environment ----------
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { THREE, scene } = R.current;
+      if (!THREE || !scene) return;
+      const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js');
+      const res = window.innerWidth >= 768 ? '2k' : '1k';
+      const file =
+        env === 'studio'
+          ? `photo_studio_01_${res}.hdr`
+          : `kloofendal_48d_partly_cloudy_puresky_${res}.hdr`;
+      const tex = await new RGBELoader().loadAsync(`/hdri/${file}`);
+      if (cancelled) {
+        tex.dispose();
+        return;
+      }
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      scene.environment = tex;
+      scene.background = tex;
+      scene.backgroundBlurriness = 0.4;
+      scene.backgroundIntensity = 0.3;
+      scene.environmentIntensity = 0.9;
+      R.current.envTex?.dispose();
+      R.current.envTex = tex;
+    })().catch((e) => console.error('hdri load failed', e));
+    return () => {
+      cancelled = true;
+    };
+  }, [env, R.current.renderer, glEpoch]);
+
+  // ---------- measure panel data ----------
+  useEffect(() => {
+    if (!measureOn) return;
+    const id = setInterval(() => {
+      const r = R.current;
+      if (r.frameTimes.length < 30) return;
+      const ft = [...r.frameTimes];
+      const fpsList = ft.slice(1).map((d) => 1000 / d);
+      const sorted = [...fpsList].sort((a, b) => a - b);
+      const median = sorted[Math.floor(sorted.length / 2)];
+      const worst = sorted[0];
+      const oneLow = sorted[Math.max(0, Math.floor(sorted.length * 0.01))];
+      setMeasure({
+        userAgent: navigator.userAgent,
+        gpu: R.current.gpu ?? 'not available',
+        devicePixelRatio: window.devicePixelRatio,
+        model,
+        lod: r.effLod,
+        glbBytes: r.glbBytes,
+        timeToFirstFrameMs: r.tff,
+        medianFps: Math.round(median * 10) / 10,
+        worstFps: Math.round(worst * 10) / 10,
+        onePercentLowFps: Math.round(oneLow * 10) / 10,
+        qualityChosen: level,
+        seconds: Math.min(20, Math.round((performance.now() - r.mountTime - r.tff) / 1000)),
+      });
+      if (r.measureDone) clearInterval(id);
+    }, 500);
+    return () => clearInterval(id);
+  }, [measureOn, model, level]);
+
+  const copy = useCallback(async (text: string) => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, []);
+
+  const onCanvasKey = useCallback((e: React.KeyboardEvent) => {
+    const { camera, controls } = R.current;
+    if (!camera || !controls) return;
+    const step = 0.12;
+    const off = camera.position.clone().sub(controls.target);
+    const sph = {
+      r: off.length(),
+      theta: Math.atan2(off.x, off.z),
+      phi: Math.acos(off.y / off.length()),
+    };
+    if (e.key === 'ArrowLeft') sph.theta -= step;
+    else if (e.key === 'ArrowRight') sph.theta += step;
+    else if (e.key === 'ArrowUp') sph.phi = Math.max(0.15, sph.phi - step);
+    else if (e.key === 'ArrowDown') sph.phi = Math.min(Math.PI / 2 - 0.06, sph.phi + step);
+    else return;
+    e.preventDefault();
+    camera.position.set(
+      controls.target.x + sph.r * Math.sin(sph.phi) * Math.sin(sph.theta),
+      controls.target.y + sph.r * Math.cos(sph.phi),
+      controls.target.z + sph.r * Math.sin(sph.theta),
+    );
+    controls.update();
+  }, []);
+
+  const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
+  const posterSrc = `/models/poster-${model}.webp`;
+
+  return (
+    <div>
+      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
+        <label>
+          {labels.model}{' '}
+          <select
+            style={sel}
+            value={model}
+            onChange={(e) => setModel(e.target.value as 'coupe' | 'suv')}
+          >
+            <option value="coupe">{labels.coupe}</option>
+            <option value="suv">{labels.suv}</option>
+          </select>
+        </label>
+        <label>
+          {labels.paint}{' '}
+          <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+            {PAINTS.map((p, i) => (
+              <option key={p.key} value={i}>
+                {labels.paints[p.key] ?? p.key}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {labels.wheels}{' '}
+          <select style={sel} value={wheels} onChange={(e) => setWheels(e.target.value as Wheels)}>
+            <option value="original">{labels.wheelOriginal}</option>
+            <option value="aero">{labels.wheelAero}</option>
+            <option value="spoke">{labels.wheelSpoke}</option>
+          </select>
+        </label>
+        <label>
+          {labels.env}{' '}
+          <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
+            <option value="studio">{labels.envStudio}</option>
+            <option value="outdoor">{labels.envOutdoor}</option>
+          </select>
+        </label>
+        <label>
+          {labels.quality}{' '}
+          <select
+            style={sel}
+            value={quality}
+            onChange={(e) => setQuality(e.target.value as Quality)}
+          >
+            <option value="auto">{labels.qAuto}</option>
+            <option value="low">{labels.qLow}</option>
+            <option value="medium">{labels.qMedium}</option>
+            <option value="high">{labels.qHigh}</option>
+          </select>
+        </label>
+        <label>
+          {labels.lod}{' '}
+          <select
+            style={sel}
+            value={String(lodSel)}
+            onChange={(e) => setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))}
+          >
+            <option value="auto">{labels.lodAuto}</option>
+            {([0, 1, 2] as const).map((n) => (
+              <option key={n} value={n}>
+                {[labels.qHigh, labels.qMedium, labels.qLow][n]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {glState === null ? (
+        <>
+          <div
+            ref={mount}
+            role="img"
+            aria-label="3D viewer"
+            tabIndex={0}
+            onKeyDown={onCanvasKey}
+            style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}
+          />
+          <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
+          <p aria-live="polite" dir="ltr">
+            {busy ? labels.loading : stats} — {labels.active}: {level}
+          </p>
+        </>
+      ) : (
+        <div data-testid="studio-webgl-fallback">
+          {/* static poster: a rendered still of the repo's own CC-BY model, no
+              third-party asset; localized message explains the fallback */}
+          <img
+            src={posterSrc}
+            alt={model === 'coupe' ? labels.coupe : labels.suv}
+            style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 12 }}
+          />
+          <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
+        </div>
+      )}
+      {measureOn && glState === null && (
+        <section
+          aria-label={labels.measureTitle}
+          style={{ border: '1px solid #94a3b8', borderRadius: 8, padding: 12, marginTop: 12 }}
+        >
+          <h2 style={{ marginTop: 0 }}>{labels.measureTitle}</h2>
+          {!measure || measure.seconds < 20 ? <p>{labels.measuring}</p> : null}
+          {measure && (
+            <>
+              <pre
+                dir="ltr"
+                style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontSize: 12 }}
+              >
+                {JSON.stringify(measure, null, 2)}
+              </pre>
+              <button style={sel} onClick={() => copy(JSON.stringify(measure))}>
+                {labels.copyJson}
+              </button>{' '}
+              <button
+                style={sel}
+                onClick={() =>
+                  copy(
+                    [
+                      measure.userAgent,
+                      measure.gpu,
+                      measure.devicePixelRatio,
+                      measure.model,
+                      measure.lod,
+                      measure.glbBytes,
+                      measure.timeToFirstFrameMs,
+                      measure.medianFps,
+                      measure.worstFps,
+                      measure.onePercentLowFps,
+                      measure.qualityChosen,
+                    ].join('\t'),
+                  )
+                }
+              >
+                {labels.copyRow}
+              </button>{' '}
+              {copied && <span>{labels.copied}</span>}
+            </>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}

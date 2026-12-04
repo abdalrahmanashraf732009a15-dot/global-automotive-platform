@@ -10,16 +10,21 @@
     "test:constraints": "tsx src/test-constraints.ts",
     "test:rollback": "tsx src/test-rollback.ts",
     "test:seed": "tsx src/test-seed.ts",
-    "typecheck": "tsc --noEmit"
+    "test:backup-restore": "tsx src/test-backup-restore.ts",
+    "typecheck": "tsc --noEmit",
+    "db:types": "tsx src/gen-types.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
-    "node-pg-migrate": "^7.9.0",
+    "node-pg-migrate": "^8.0.4",
     "pg": "^8.13.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@types/pg": "^8.11.10",
+    "expect-type": "^1.4.0",
+    "kysely": "^0.29.9",
+    "kysely-codegen": "^0.20.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }

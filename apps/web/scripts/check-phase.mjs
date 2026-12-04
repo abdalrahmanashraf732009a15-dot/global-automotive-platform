@@ -19,7 +19,9 @@ const isLocal = (host) =>
   host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.localhost');
 const hostOf = (origin) => {
   try {
-    return new URL(origin).hostname;
+    const host = new URL(origin).hostname;
+    // An IPv6 literal keeps its brackets in URL.hostname (mirrors phase.ts).
+    return host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host;
   } catch {
     return null;
   }
@@ -49,6 +51,9 @@ if (phase === 'public') {
     if (notHttps.length > 0)
       missing.push(`https for every public origin (not https: ${notHttps.join(', ')})`);
   }
+  const unparseable = origins.filter((o) => hostOf(o) === null);
+  if (unparseable.length > 0)
+    missing.push(`an absolute URL for every WEB_ORIGIN (not parseable: ${unparseable.join(', ')})`);
   if (missing.length > 0) {
     console.error(
       'phase gate: public/commercial mode refused. GAP_PHASE=public requires:\n  - ' +

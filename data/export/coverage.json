@@ -15,7 +15,9 @@
   "torque_front_nm",
   "torque_rear_nm",
   "transmission",
+  "transmission_code",
   "drivetrain",
+  "drivetrain_code",
   "length_mm",
   "width_body_mm",
   "width_with_mirrors_mm",
@@ -36,8 +38,8 @@
  "retrieved_at": "2026-12-04",
  "models": 29,
  "variants": 76,
- "values_present": 1090,
- "values_possible": 2356,
+ "values_present": 1211,
+ "values_possible": 2508,
  "values_without_source": 0,
  "per_field": {
   "body_style": {
@@ -96,7 +98,15 @@
    "variants": 73,
    "of": 76
   },
+  "transmission_code": {
+   "variants": 73,
+   "of": 76
+  },
   "drivetrain": {
+   "variants": 48,
+   "of": 76
+  },
+  "drivetrain_code": {
    "variants": 48,
    "of": 76
   },
@@ -171,203 +181,203 @@
    "model": "Tiggo 7 Pro",
    "market": "Egypt",
    "variants": 1,
-   "values_present": 8
+   "values_present": 10
   },
   {
    "make": "chevrolet",
    "model": "Tahoe",
    "market": "Middle East (Arabia)",
    "variants": 1,
-   "values_present": 3
+   "values_present": 4
   },
   {
    "make": "lexus",
    "model": "ES",
    "market": "Saudi Arabia",
    "variants": 2,
-   "values_present": 34
+   "values_present": 38
   },
   {
    "make": "lexus",
    "model": "LX",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 49
+   "values_present": 53
   },
   {
    "make": "lexus",
    "model": "RX",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 50
+   "values_present": 55
   },
   {
    "make": "mg",
    "model": "HS",
    "market": "Egypt",
    "variants": 2,
-   "values_present": 10
+   "values_present": 12
   },
   {
    "make": "mg",
    "model": "MG5",
    "market": "Egypt",
    "variants": 1,
-   "values_present": 5
+   "values_present": 6
   },
   {
    "make": "mg",
    "model": "ZS",
    "market": "Egypt",
    "variants": 2,
-   "values_present": 10
+   "values_present": 12
   },
   {
    "make": "mitsubishi",
    "model": "L200",
    "market": "Saudi Arabia",
    "variants": 2,
-   "values_present": 27
+   "values_present": 30
   },
   {
    "make": "mitsubishi",
    "model": "Montero Sport",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 32
+   "values_present": 38
   },
   {
    "make": "mitsubishi",
    "model": "Outlander",
    "market": "Saudi Arabia",
    "variants": 1,
-   "values_present": 12
+   "values_present": 13
   },
   {
    "make": "mitsubishi",
    "model": "Xpander",
    "market": "Saudi Arabia",
    "variants": 1,
-   "values_present": 9
+   "values_present": 10
   },
   {
    "make": "nissan",
    "model": "Kicks",
    "market": "Saudi Arabia",
    "variants": 1,
-   "values_present": 18
+   "values_present": 20
   },
   {
    "make": "nissan",
    "model": "Patrol",
    "market": "Saudi Arabia",
    "variants": 5,
-   "values_present": 100
+   "values_present": 110
   },
   {
    "make": "nissan",
    "model": "Sentra",
    "market": "Egypt",
    "variants": 1,
-   "values_present": 20
+   "values_present": 22
   },
   {
    "make": "nissan",
    "model": "Sunny",
    "market": "Egypt",
    "variants": 2,
-   "values_present": 37
+   "values_present": 41
   },
   {
    "make": "nissan",
    "model": "X-Trail",
    "market": "Egypt",
    "variants": 1,
-   "values_present": 16
+   "values_present": 18
   },
   {
    "make": "toyota",
    "model": "Camry",
    "market": "Saudi Arabia",
    "variants": 2,
-   "values_present": 26
+   "values_present": 28
   },
   {
    "make": "toyota",
    "model": "Corolla",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 24
+   "values_present": 27
   },
   {
    "make": "toyota",
    "model": "Corolla Cross",
    "market": "Saudi Arabia",
    "variants": 1,
-   "values_present": 7
+   "values_present": 8
   },
   {
    "make": "toyota",
    "model": "Fortuner",
    "market": "Saudi Arabia",
    "variants": 4,
-   "values_present": 60
+   "values_present": 64
   },
   {
    "make": "toyota",
    "model": "Hilux",
    "market": "Saudi Arabia",
    "variants": 9,
-   "values_present": 162
+   "values_present": 180
   },
   {
    "make": "toyota",
    "model": "Innova",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 39
+   "values_present": 42
   },
   {
    "make": "toyota",
    "model": "Land Cruiser 300",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 45
+   "values_present": 51
   },
   {
    "make": "toyota",
    "model": "Land Cruiser 70 Pickup",
    "market": "Saudi Arabia",
    "variants": 7,
-   "values_present": 118
+   "values_present": 132
   },
   {
    "make": "toyota",
    "model": "Land Cruiser Prado",
    "market": "Saudi Arabia",
    "variants": 6,
-   "values_present": 96
+   "values_present": 108
   },
   {
    "make": "toyota",
    "model": "RAV4",
    "market": "Saudi Arabia",
    "variants": 3,
-   "values_present": 40
+   "values_present": 43
   },
   {
    "make": "toyota",
    "model": "Raize",
    "market": "Saudi Arabia",
    "variants": 2,
-   "values_present": 20
+   "values_present": 22
   },
   {
    "make": "toyota",
    "model": "Yaris",
    "market": "Saudi Arabia",
    "variants": 1,
-   "values_present": 13
+   "values_present": 14
   }
  ]
 }

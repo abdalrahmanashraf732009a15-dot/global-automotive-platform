@@ -131,6 +131,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "# All-New Kicks 2025 prices & specs"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels FWD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [

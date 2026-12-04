@@ -127,6 +127,20 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : Front Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -277,6 +291,20 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -304,7 +332,10 @@
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "ES 350 Luxury AWD"
+      ]
     }
   ],
   "needs_second_source": [

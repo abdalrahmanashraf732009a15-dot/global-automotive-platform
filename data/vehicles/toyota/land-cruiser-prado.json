@@ -118,6 +118,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -255,6 +269,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -282,10 +310,13 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "TXL-1"
+      ]
     },
     {
-      "name": "TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.4,
@@ -390,6 +421,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -419,6 +464,13 @@
       },
       "notes": [
         "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "ADV-2",
+        "ADV-2 C",
+        "ADV-2 DualTone",
+        "ADV-2C DualTone",
+        "TXL-3"
       ]
     },
     {
@@ -527,6 +579,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -554,7 +620,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "VXL-3"
+      ]
     },
     {
       "name": "TX-2 DSL",
@@ -662,6 +731,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -689,10 +772,13 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "TX-2 DSL"
+      ]
     },
     {
-      "name": "TXL-2 DSL | ADV-1 DSL",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.8,
@@ -797,6 +883,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -826,6 +926,10 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "ADV-1 DSL",
+        "TXL-2 DSL"
       ]
     }
   ],

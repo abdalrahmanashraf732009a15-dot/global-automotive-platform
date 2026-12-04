@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "Classic | Comfort | Luxury",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 1.5,
@@ -47,6 +47,13 @@
           "source_url": "https://www.mgmotor.com.eg/model/mg5/",
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | CVT | CVT | CVT |"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | CVT | CVT | CVT |",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -86,7 +93,12 @@
       ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Classic",
+        "Comfort",
+        "Luxury"
+      ]
     }
   ],
   "field_status": {

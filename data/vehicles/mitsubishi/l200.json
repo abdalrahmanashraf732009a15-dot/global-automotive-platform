@@ -106,6 +106,20 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Easy Select 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -227,6 +241,13 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 6AT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [

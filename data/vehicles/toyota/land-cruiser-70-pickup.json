@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Petrol",
@@ -131,6 +131,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -158,6 +172,10 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "DLX1 - SC 4x4 AT",
+        "DX - SC 4x4 AT"
       ]
     },
     {
@@ -279,6 +297,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -304,7 +336,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "S-DLX - SC 4x4 AT"
+      ]
     },
     {
       "name": "S-DLX - DC 4x4 AT",
@@ -425,6 +460,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -450,7 +499,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "S-DLX - DC 4x4 AT"
+      ]
     },
     {
       "name": "DX DSL - SC 4x4 MT",
@@ -558,6 +610,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "5mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 5 Speed Manual",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -584,10 +650,13 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DX DSL - SC 4x4 MT"
+      ]
     },
     {
-      "name": "DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -692,6 +761,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -720,6 +803,10 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "DLX2 DSL - SC 4x4 AT",
+        "DX DSL - SC 4x4 AT"
       ]
     },
     {
@@ -828,6 +915,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "5mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 5 Speed Manual",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -854,7 +955,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DLX3 DSL - SC 4x4 MT"
+      ]
     },
     {
       "name": "S-DLX DSL - SC 4x4 AT",
@@ -962,6 +1066,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power Train: Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -988,7 +1106,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "S-DLX DSL - SC 4x4 AT"
+      ]
     }
   ],
   "needs_second_source": [

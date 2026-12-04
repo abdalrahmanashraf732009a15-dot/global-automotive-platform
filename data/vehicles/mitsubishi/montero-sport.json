@@ -85,6 +85,20 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-speed automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -192,6 +206,20 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-speed automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -292,6 +320,20 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 8-Speed Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd-ii",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain: Super Select 4WD-II",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [

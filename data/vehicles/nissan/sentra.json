@@ -146,6 +146,20 @@
           "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Starting from ; EGP 1,050,000"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic - Xtronic CVT ; Forward Gears CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheels Driven Front-Wheel Drive (FWD)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -177,7 +191,10 @@
       ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Premium"
+      ]
     }
   ],
   "field_status": {

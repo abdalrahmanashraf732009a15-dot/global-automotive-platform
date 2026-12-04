@@ -8,8 +8,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **29**
 - Variants (trims / engine versions as listed on the source page): **76**
-- Field values present: **1090** of 2356 possible (46.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1090 of 1090** (100.0%)
+- Field values present: **1211** of 2508 possible (48.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1211 of 1211** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
@@ -30,7 +30,9 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | torque_front_nm | 1 / 76 | 1% |
 | torque_rear_nm | 1 / 76 | 1% |
 | transmission | 73 / 76 | 96% |
+| transmission_code | 73 / 76 | 96% |
 | drivetrain | 48 / 76 | 63% |
+| drivetrain_code | 48 / 76 | 63% |
 | length_mm | 60 / 76 | 79% |
 | width_body_mm | 52 / 76 | 68% |
 | width_with_mirrors_mm | 7 / 76 | 9% |
@@ -52,32 +54,32 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 | Make | Model | Market | Variants | Fields present | % of possible |
 | --- | --- | --- | ---: | ---: | ---: |
-| chery | Tiggo 7 Pro | Egypt | 1 | 8 | 26% |
-| chevrolet | Tahoe | Middle East (Arabia) | 1 | 3 | 10% |
-| lexus | ES | Saudi Arabia | 2 | 34 | 55% |
-| lexus | LX | Saudi Arabia | 3 | 49 | 53% |
-| lexus | RX | Saudi Arabia | 3 | 50 | 54% |
-| mg | HS | Egypt | 2 | 10 | 16% |
-| mg | MG5 | Egypt | 1 | 5 | 16% |
-| mg | ZS | Egypt | 2 | 10 | 16% |
-| mitsubishi | L200 | Saudi Arabia | 2 | 27 | 44% |
-| mitsubishi | Montero Sport | Saudi Arabia | 3 | 32 | 34% |
-| mitsubishi | Outlander | Saudi Arabia | 1 | 12 | 39% |
-| mitsubishi | Xpander | Saudi Arabia | 1 | 9 | 29% |
-| nissan | Kicks | Saudi Arabia | 1 | 18 | 58% |
-| nissan | Patrol | Saudi Arabia | 5 | 100 | 65% |
-| nissan | Sentra | Egypt | 1 | 20 | 65% |
-| nissan | Sunny | Egypt | 2 | 37 | 60% |
-| nissan | X-Trail | Egypt | 1 | 16 | 52% |
-| toyota | Camry | Saudi Arabia | 2 | 26 | 42% |
-| toyota | Corolla | Saudi Arabia | 3 | 24 | 26% |
-| toyota | Corolla Cross | Saudi Arabia | 1 | 7 | 23% |
-| toyota | Fortuner | Saudi Arabia | 4 | 60 | 48% |
-| toyota | Hilux | Saudi Arabia | 9 | 162 | 58% |
-| toyota | Innova | Saudi Arabia | 3 | 39 | 42% |
-| toyota | Land Cruiser 300 | Saudi Arabia | 3 | 45 | 48% |
-| toyota | Land Cruiser 70 Pickup | Saudi Arabia | 7 | 118 | 54% |
-| toyota | Land Cruiser Prado | Saudi Arabia | 6 | 96 | 52% |
-| toyota | RAV4 | Saudi Arabia | 3 | 40 | 43% |
-| toyota | Raize | Saudi Arabia | 2 | 20 | 32% |
-| toyota | Yaris | Saudi Arabia | 1 | 13 | 42% |
+| chery | Tiggo 7 Pro | Egypt | 1 | 10 | 30% |
+| chevrolet | Tahoe | Middle East (Arabia) | 1 | 4 | 12% |
+| lexus | ES | Saudi Arabia | 2 | 38 | 58% |
+| lexus | LX | Saudi Arabia | 3 | 53 | 54% |
+| lexus | RX | Saudi Arabia | 3 | 55 | 56% |
+| mg | HS | Egypt | 2 | 12 | 18% |
+| mg | MG5 | Egypt | 1 | 6 | 18% |
+| mg | ZS | Egypt | 2 | 12 | 18% |
+| mitsubishi | L200 | Saudi Arabia | 2 | 30 | 45% |
+| mitsubishi | Montero Sport | Saudi Arabia | 3 | 38 | 38% |
+| mitsubishi | Outlander | Saudi Arabia | 1 | 13 | 39% |
+| mitsubishi | Xpander | Saudi Arabia | 1 | 10 | 30% |
+| nissan | Kicks | Saudi Arabia | 1 | 20 | 61% |
+| nissan | Patrol | Saudi Arabia | 5 | 110 | 67% |
+| nissan | Sentra | Egypt | 1 | 22 | 67% |
+| nissan | Sunny | Egypt | 2 | 41 | 62% |
+| nissan | X-Trail | Egypt | 1 | 18 | 55% |
+| toyota | Camry | Saudi Arabia | 2 | 28 | 42% |
+| toyota | Corolla | Saudi Arabia | 3 | 27 | 27% |
+| toyota | Corolla Cross | Saudi Arabia | 1 | 8 | 24% |
+| toyota | Fortuner | Saudi Arabia | 4 | 64 | 48% |
+| toyota | Hilux | Saudi Arabia | 9 | 180 | 61% |
+| toyota | Innova | Saudi Arabia | 3 | 42 | 42% |
+| toyota | Land Cruiser 300 | Saudi Arabia | 3 | 51 | 52% |
+| toyota | Land Cruiser 70 Pickup | Saudi Arabia | 7 | 132 | 57% |
+| toyota | Land Cruiser Prado | Saudi Arabia | 6 | 108 | 55% |
+| toyota | RAV4 | Saudi Arabia | 3 | 43 | 43% |
+| toyota | Raize | Saudi Arabia | 2 | 22 | 33% |
+| toyota | Yaris | Saudi Arabia | 1 | 14 | 42% |

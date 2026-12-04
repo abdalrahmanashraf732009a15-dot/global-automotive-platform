@@ -68,6 +68,20 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity (L) 51",
           "unit": "L"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain FWD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [

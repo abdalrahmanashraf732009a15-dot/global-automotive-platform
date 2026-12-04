@@ -47,11 +47,11 @@ with open(out / "dataset-fields.csv", "w", newline="", encoding="utf-8-sig") as 
 # 3. one row per variant, one column per field; a blank cell means NOT published on the source page
 with open(out / "dataset-variants.csv", "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.writer(fh)
-    w.writerow(["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS + ["model_price_min", "model_price_max"])
+    w.writerow(["make", "model", "market", "variant", "trim_list", "source_url", "retrieved_at"] + FIELDS + ["model_price_min", "model_price_max"])
     for m in models:
         for v in m["variants"]:
             mf = m.get("model_fields", {})
-            w.writerow([m["make"], m["model"], m["market"], v["name"], m["sources"][0]["url"], m["sources"][0]["retrieved_at"]] + [v["fields"][k]["value"] if k in v["fields"] else "" for k in FIELDS] + [mf.get("price_min", {}).get("value", ""), mf.get("price_max", {}).get("value", "")])
+            w.writerow([m["make"], m["model"], m["market"], v["name"], "; ".join(v.get("trim_list") or []), m["sources"][0]["url"], m["sources"][0]["retrieved_at"]] + [v["fields"][k]["value"] if k in v["fields"] else "" for k in FIELDS] + [mf.get("price_min", {}).get("value", ""), mf.get("price_max", {}).get("value", "")])
 
 # 4. coverage
 nv = sum(len(m["variants"]) for m in models)

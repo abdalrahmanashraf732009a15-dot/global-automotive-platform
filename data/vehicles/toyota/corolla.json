@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "1.5L XLI | 1.5L XLI Executive",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Petrol",
@@ -65,6 +65,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "10mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -98,10 +105,14 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "1.5L XLI",
+        "1.5L XLI Executive"
       ]
     },
     {
-      "name": "1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Petrol",
@@ -153,6 +164,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Electronic Continuously Variable Transmission (E-CVT)",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -186,10 +204,14 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "1.8L XLI EXECUTIVE HEV M/R",
+        "1.8L XLI Hybrid"
       ]
     },
     {
-      "name": "2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Petrol",
@@ -241,6 +263,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "10mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -274,6 +303,12 @@
       },
       "notes": [
         "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "2.0L GLI MR",
+        "2.0L XLI",
+        "2.0L XLI Executive",
+        "2.0L XLI Executive MR"
       ]
     }
   ],

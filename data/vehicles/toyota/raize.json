@@ -78,6 +78,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: CVT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -178,6 +185,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: CVT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -208,7 +222,10 @@
         "torque_nm": "engine torque (engine torque)",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "Limited"
+      ]
     }
   ],
   "needs_second_source": []

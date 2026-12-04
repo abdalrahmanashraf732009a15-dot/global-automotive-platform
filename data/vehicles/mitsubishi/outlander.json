@@ -94,6 +94,13 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Outlander 2.5L 2WD LL 7S 2027"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable (CVT)",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [

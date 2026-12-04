@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "LE 4X4 | XLE 4x4",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.0,
@@ -99,6 +99,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: CVT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -135,7 +142,11 @@
       ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "LE 4X4",
+        "XLE 4x4"
+      ]
     },
     {
       "name": "LE 4X2 HEV",
@@ -224,6 +235,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: E-CVT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -257,10 +275,13 @@
       "notes": [],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "LE 4X2 HEV"
+      ]
     },
     {
-      "name": "LE 4X4 HEV | XLE 4x4 HEV | ADV 4x4 HEV | XSE 4x4 HEV | LTD 4X4 HEV",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -353,6 +374,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: E-CVT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -388,7 +416,14 @@
       ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "ADV 4x4 HEV",
+        "LE 4X4 HEV",
+        "LTD 4X4 HEV",
+        "XLE 4x4 HEV",
+        "XSE 4x4 HEV"
+      ]
     }
   ],
   "field_status": {

@@ -73,6 +73,13 @@
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
           "retrieved_at": "2026-12-04",
           "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
+        },
+        "transmission_code": {
+          "value": "4at",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 4-speed automatic",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [

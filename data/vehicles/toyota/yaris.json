@@ -99,6 +99,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT) With Manual Sequential Mode",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [

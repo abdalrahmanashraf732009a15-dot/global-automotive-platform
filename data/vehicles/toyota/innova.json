@@ -99,6 +99,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -220,6 +227,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -250,7 +264,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "GL HEV"
+      ]
     },
     {
       "name": "VIP7 HEV",
@@ -339,6 +356,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -369,7 +393,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "VIP7 HEV"
+      ]
     }
   ],
   "needs_second_source": []

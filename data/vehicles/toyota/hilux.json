@@ -131,6 +131,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "5mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Speed Manual Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -156,7 +170,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "SC-GL-2.7L-4X4 MT"
+      ]
     },
     {
       "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -277,6 +294,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Manual Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -302,7 +333,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "SC-GL-DSL 2.8L-4X4 MT"
+      ]
     },
     {
       "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -423,6 +457,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -448,7 +496,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "SC-GL- DSL 2.8L-4X4 AT"
+      ]
     },
     {
       "name": "DC-GL 2.7L- 4X4 MT",
@@ -569,6 +620,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "5mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Speed Manual Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -594,7 +659,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DC-GL 2.7L- 4X4 MT"
+      ]
     },
     {
       "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -715,6 +783,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -740,7 +822,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DC- SGLX -2.7L- 4X4 AT"
+      ]
     },
     {
       "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -861,6 +946,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -886,7 +985,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DC- Premium - 4.0L - 4X4 AT"
+      ]
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -1007,6 +1109,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6mt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Manual Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -1032,7 +1148,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DC-GL-DSL 2.8L-4X4 MT"
+      ]
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -1153,6 +1272,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -1305,6 +1438,20 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -1330,7 +1477,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "DC-SGLX-DSL 2.8L-4X4 AT"
+      ]
     }
   ],
   "needs_second_source": [

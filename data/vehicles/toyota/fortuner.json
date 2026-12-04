@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "GX2 4X2 | GX2 4X4",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Gasoline",
@@ -111,6 +111,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic Transmission",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -140,6 +147,10 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "GX2 4X2",
+        "GX2 4X4"
       ]
     },
     {
@@ -241,6 +252,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic Transmission",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -268,10 +286,13 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "GX2 4X4 DSL"
+      ]
     },
     {
-      "name": "VX1 | VX3-S",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Gasoline",
@@ -369,6 +390,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic Transmission",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -398,6 +426,10 @@
       },
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      ],
+      "trim_list": [
+        "VX1",
+        "VX3-S"
       ]
     },
     {
@@ -499,6 +531,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 6-Speed Automatic Transmission",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -526,7 +565,10 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "VX2-S DSL"
+      ]
     }
   ],
   "needs_second_source": [

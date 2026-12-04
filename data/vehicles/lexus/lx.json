@@ -127,6 +127,20 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : 10-Speed Direct-Shift Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -271,6 +285,13 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -299,7 +320,10 @@
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "LX 600 FF"
+      ]
     },
     {
       "name": "LX 700h OH",
@@ -410,6 +434,13 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [

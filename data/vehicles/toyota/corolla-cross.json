@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "XLE HEV | Limited HEV | Limited Plus HEV",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 1.8,
@@ -59,6 +59,13 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity (Liter): 36",
           "unit": "L"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: CVT",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -97,7 +104,12 @@
       ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Limited HEV",
+        "Limited Plus HEV",
+        "XLE HEV"
+      ]
     }
   ],
   "field_status": {

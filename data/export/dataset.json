@@ -72,6 +72,20 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (L) 51",
        "unit": "L"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission CVT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain FWD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -172,6 +186,13 @@
        "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
        "retrieved_at": "2026-12-04",
        "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission"
+      },
+      "transmission_code": {
+       "value": "10at",
+       "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -210,7 +231,10 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "model-level (page lists no per-trim spec table)"
+     ]
     }
    ],
    "field_status": {
@@ -359,6 +383,20 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission : E-CVT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : Front Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -509,6 +547,20 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission : E-CVT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -536,7 +588,10 @@
       "height_mm": "overall height",
       "wheelbase_mm": "wheelbase"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "ES 350 Luxury AWD"
+     ]
     }
    ],
    "needs_second_source": [
@@ -707,6 +762,20 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission : 10-Speed Direct-Shift Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -851,6 +920,13 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -879,7 +955,10 @@
       "height_mm": "overall height",
       "wheelbase_mm": "wheelbase"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "LX 600 FF"
+     ]
     },
     {
      "name": "LX 700h OH",
@@ -990,6 +1069,13 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -1207,6 +1293,20 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission : 8-Speed Sport Direct-Shift Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -1357,6 +1457,20 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission : E-CVT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -1384,7 +1498,10 @@
       "height_mm": "overall height",
       "wheelbase_mm": "wheelbase"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "RX 350h BH"
+     ]
     },
     {
      "name": "RX 500h FH",
@@ -1495,6 +1612,13 @@
        "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
+      },
+      "drivetrain_code": {
+       "value": "awd",
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain : All-Wheel Drive",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -1523,7 +1647,10 @@
       "height_mm": "overall height",
       "wheelbase_mm": "wheelbase"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "RX 500h FH"
+     ]
     }
    ],
    "needs_second_source": [
@@ -1626,6 +1753,13 @@
        "source_url": "https://www.mgmotor.com.eg/model/new-hs",
        "retrieved_at": "2026-12-04",
        "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |"
+      },
+      "transmission_code": {
+       "value": "edu",
+       "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -1663,7 +1797,10 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Hybrid"
+     ]
     },
     {
      "name": "Luxury",
@@ -1700,6 +1837,13 @@
        "source_url": "https://www.mgmotor.com.eg/model/new-hs",
        "retrieved_at": "2026-12-04",
        "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |"
+      },
+      "transmission_code": {
+       "value": "dct",
+       "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -1737,7 +1881,10 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Luxury"
+     ]
     }
    ],
    "field_status": {
@@ -1790,7 +1937,7 @@
    ],
    "variants": [
     {
-     "name": "Classic | Comfort | Luxury",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.5,
@@ -1824,6 +1971,13 @@
        "source_url": "https://www.mgmotor.com.eg/model/mg5/",
        "retrieved_at": "2026-12-04",
        "evidence": "| Transmission | CVT | CVT | CVT |"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "| Transmission | CVT | CVT | CVT |",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -1863,7 +2017,12 @@
      ],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Classic",
+      "Comfort",
+      "Luxury"
+     ]
     }
    ],
    "field_status": {
@@ -1904,7 +2063,7 @@
    ],
    "variants": [
     {
-     "name": "Comfort | Luxury",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.5,
@@ -1938,6 +2097,13 @@
        "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
        "retrieved_at": "2026-12-04",
        "evidence": "| Transmission | CVT | CVT | CVT |"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "| Transmission | CVT | CVT | CVT |",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -1977,7 +2143,11 @@
      ],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Comfort",
+      "Luxury"
+     ]
     },
     {
      "name": "Luxury Turbo",
@@ -2014,6 +2184,13 @@
        "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
        "retrieved_at": "2026-12-04",
        "evidence": "| Transmission | CVT | CVT | CVT |"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "| Transmission | CVT | CVT | CVT |",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -2051,7 +2228,10 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Luxury Turbo"
+     ]
     }
    ],
    "field_status": {
@@ -2197,6 +2377,20 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission 6AT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Easy Select 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -2318,6 +2512,13 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission 6AT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -2490,6 +2691,20 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-speed automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain: Super Select 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -2597,6 +2812,20 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-speed automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain: Super Select 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -2697,6 +2926,20 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission 8-Speed Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd-ii",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain: Super Select 4WD-II",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -2901,6 +3144,13 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Outlander 2.5L 2WD LL 7S 2027"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable (CVT)",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -3050,6 +3300,13 @@
        "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
        "retrieved_at": "2026-12-04",
        "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
+      },
+      "transmission_code": {
+       "value": "4at",
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 4-speed automatic",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -3256,6 +3513,20 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "# All-New Kicks 2025 prices & specs"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type CVT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Driven Wheels FWD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -3450,6 +3721,20 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "# All-New Patrol 2026 prices & specs"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Automatic ; Number of Gears 9",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Driven Wheels 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -3617,6 +3902,20 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "# All-New Patrol 2026 prices & specs"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Automatic ; Number of Gears 9",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Driven Wheels 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -3645,6 +3944,9 @@
      },
      "notes": [
       "price as published for this grade on starting price: SAR 338,999"
+     ],
+     "trim_list": [
+      "SE PLATINUM CITY"
      ]
     },
     {
@@ -3779,6 +4081,20 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "# All-New Patrol 2026 prices & specs"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Automatic ; Number of Gears 9",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Driven Wheels 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -3950,6 +4266,20 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "# All-New Patrol 2026 prices & specs"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Automatic ; Number of Gears 9",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Driven Wheels 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -3978,6 +4308,9 @@
      },
      "notes": [
       "price as published for this grade on starting price: SAR 380,999"
+     ],
+     "trim_list": [
+      "LE TITANIUM+"
      ]
     },
     {
@@ -4112,6 +4445,20 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "# All-New Patrol 2026 prices & specs"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Automatic ; Number of Gears 9",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Driven Wheels 4WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -4140,6 +4487,9 @@
      },
      "notes": [
       "price as published for this grade on starting price: SAR 450,999"
+     ],
+     "trim_list": [
+      "NISMO"
      ]
     }
    ],
@@ -4306,6 +4656,20 @@
        "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting from ; EGP 1,050,000"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Automatic - Xtronic CVT ; Forward Gears CVT",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Wheels Driven Front-Wheel Drive (FWD)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -4337,7 +4701,10 @@
      ],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Premium"
+     ]
     }
    ],
    "field_status": {
@@ -4478,6 +4845,20 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Luggage volume (litres) 490",
        "unit": "L"
+      },
+      "transmission_code": {
+       "value": "mt",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type Manual Transmission ; Forward Gears 4",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Wheels Driven Front-Wheel Drive (FWD)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -4508,7 +4889,10 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "SUNNY Base MT"
+     ]
     },
     {
      "name": "SUNNY Base AT",
@@ -4644,6 +5028,20 @@
        "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting from ; EGP 820,000"
+      },
+      "transmission_code": {
+       "value": "4at",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission Type 4 speed automatic transmission ; Forward Gears 4",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Wheels Driven Front-Wheel Drive (FWD)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -4818,6 +5216,20 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Max. speed, Kph 170",
        "unit": "km/h"
+      },
+      "transmission_code": {
+       "value": "at",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission type Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "fwd",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drivetrain 2WD",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -4849,7 +5261,10 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Acenta Premium"
+     ]
     }
    ],
    "field_status": {
@@ -4970,6 +5385,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5002,10 +5424,13 @@
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
+     ],
+     "trim_list": [
+      "Grande"
      ]
     },
     {
-     "name": "E HEV | E Plus HEV | LE HEV | Lumiere HEV",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -5091,6 +5516,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Electronic Continuous Variable Transmission (E-CVT)",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5123,6 +5555,12 @@
      "notes": [
       "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
+     ],
+     "trim_list": [
+      "E HEV",
+      "E Plus HEV",
+      "LE HEV",
+      "Lumiere HEV"
      ]
     }
    ],
@@ -5143,7 +5581,7 @@
    ],
    "variants": [
     {
-     "name": "XLE HEV | Limited HEV | Limited Plus HEV",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.8,
@@ -5189,6 +5627,13 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (Liter): 36",
        "unit": "L"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: CVT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5227,7 +5672,12 @@
      ],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "Limited HEV",
+      "Limited Plus HEV",
+      "XLE HEV"
+     ]
     }
    ],
    "field_status": {
@@ -5255,7 +5705,7 @@
    ],
    "variants": [
     {
-     "name": "1.5L XLI | 1.5L XLI Executive",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Petrol",
@@ -5307,6 +5757,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "10mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5340,10 +5797,14 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "1.5L XLI",
+      "1.5L XLI Executive"
      ]
     },
     {
-     "name": "1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Petrol",
@@ -5395,6 +5856,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Electronic Continuously Variable Transmission (E-CVT)",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5428,10 +5896,14 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "1.8L XLI EXECUTIVE HEV M/R",
+      "1.8L XLI Hybrid"
      ]
     },
     {
-     "name": "2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Petrol",
@@ -5483,6 +5955,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "10mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5516,6 +5995,12 @@
      },
      "notes": [
       "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "2.0L GLI MR",
+      "2.0L XLI",
+      "2.0L XLI Executive",
+      "2.0L XLI Executive MR"
      ]
     }
    ],
@@ -5573,7 +6058,7 @@
    ],
    "variants": [
     {
-     "name": "GX2 4X2 | GX2 4X4",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Gasoline",
@@ -5671,6 +6156,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic Transmission",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5700,6 +6192,10 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "GX2 4X2",
+      "GX2 4X4"
      ]
     },
     {
@@ -5801,6 +6297,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic Transmission",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5828,10 +6331,13 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "GX2 4X4 DSL"
+     ]
     },
     {
-     "name": "VX1 | VX3-S",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Gasoline",
@@ -5929,6 +6435,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic Transmission",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -5958,6 +6471,10 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "VX1",
+      "VX3-S"
      ]
     },
     {
@@ -6059,6 +6576,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic Transmission",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -6086,7 +6610,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "VX2-S DSL"
+     ]
     }
    ],
    "needs_second_source": [
@@ -6237,6 +6764,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "5mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "5 Speed Manual Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -6262,7 +6803,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "SC-GL-2.7L-4X4 MT"
+     ]
     },
     {
      "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -6383,6 +6927,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Manual Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -6408,7 +6966,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "SC-GL-DSL 2.8L-4X4 MT"
+     ]
     },
     {
      "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -6529,6 +7090,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -6554,7 +7129,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "SC-GL- DSL 2.8L-4X4 AT"
+     ]
     },
     {
      "name": "DC-GL 2.7L- 4X4 MT",
@@ -6675,6 +7253,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "5mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "5 Speed Manual Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -6700,7 +7292,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DC-GL 2.7L- 4X4 MT"
+     ]
     },
     {
      "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -6821,6 +7416,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -6846,7 +7455,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DC- SGLX -2.7L- 4X4 AT"
+     ]
     },
     {
      "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -6967,6 +7579,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -6992,7 +7618,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DC- Premium - 4.0L - 4X4 AT"
+     ]
     },
     {
      "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -7113,6 +7742,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Manual Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -7138,7 +7781,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DC-GL-DSL 2.8L-4X4 MT"
+     ]
     },
     {
      "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -7259,6 +7905,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -7411,6 +8071,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "6 Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -7436,7 +8110,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DC-SGLX-DSL 2.8L-4X4 AT"
+     ]
     }
    ],
    "needs_second_source": [
@@ -7585,6 +8262,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -7706,6 +8390,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -7736,7 +8427,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "GL HEV"
+     ]
     },
     {
      "name": "VIP7 HEV",
@@ -7825,6 +8519,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable Transmission (CVT)",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -7855,7 +8556,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "VIP7 HEV"
+     ]
     }
    ],
    "needs_second_source": []
@@ -7974,6 +8678,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "10at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 10-Speed AT with Sequential Mode",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8007,7 +8725,7 @@
      ]
     },
     {
-     "name": "GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 3.5,
@@ -8106,6 +8824,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "10at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 10-Speed AT with Sequential Mode",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8137,6 +8869,14 @@
      "notes": [
       "identical spec block on the source page for 7 trims; collapsed into one row with the trim list in the name",
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
+     ],
+     "trim_list": [
+      "GXR-S",
+      "GXR2",
+      "GXR3",
+      "GXR4",
+      "VX",
+      "VX-R"
      ]
     },
     {
@@ -8239,6 +8979,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
+      },
+      "transmission_code": {
+       "value": "10at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 10-Speed AT with Sequential Mode",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8267,7 +9021,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "GXR-S HEV MAX"
+     ]
     }
    ],
    "needs_second_source": [
@@ -8294,7 +9051,7 @@
    ],
    "variants": [
     {
-     "name": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Petrol",
@@ -8412,6 +9169,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8439,6 +9210,10 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "DLX1 - SC 4x4 AT",
+      "DX - SC 4x4 AT"
      ]
     },
     {
@@ -8560,6 +9335,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8585,7 +9374,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "S-DLX - SC 4x4 AT"
+     ]
     },
     {
      "name": "S-DLX - DC 4x4 AT",
@@ -8706,6 +9498,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8731,7 +9537,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "S-DLX - DC 4x4 AT"
+     ]
     },
     {
      "name": "DX DSL - SC 4x4 MT",
@@ -8839,6 +9648,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "5mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 5 Speed Manual",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -8865,10 +9688,13 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DX DSL - SC 4x4 MT"
+     ]
     },
     {
-     "name": "DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Diesel",
@@ -8973,6 +9799,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9001,6 +9841,10 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "DLX2 DSL - SC 4x4 AT",
+      "DX DSL - SC 4x4 AT"
      ]
     },
     {
@@ -9109,6 +9953,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "5mt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 5 Speed Manual",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9135,7 +9993,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "DLX3 DSL - SC 4x4 MT"
+     ]
     },
     {
      "name": "S-DLX DSL - SC 4x4 AT",
@@ -9243,6 +10104,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "6at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 6-Speed Automatic",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Power Train: Four Wheel Drive (4x4)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9269,7 +10144,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "S-DLX DSL - SC 4x4 AT"
+     ]
     }
    ],
    "needs_second_source": [
@@ -9461,6 +10339,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9598,6 +10490,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9625,10 +10531,13 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "TXL-1"
+     ]
     },
     {
-     "name": "TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.4,
@@ -9733,6 +10642,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9762,6 +10685,13 @@
      },
      "notes": [
       "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "ADV-2",
+      "ADV-2 C",
+      "ADV-2 DualTone",
+      "ADV-2C DualTone",
+      "TXL-3"
      ]
     },
     {
@@ -9870,6 +10800,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -9897,7 +10841,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "VXL-3"
+     ]
     },
     {
      "name": "TX-2 DSL",
@@ -10005,6 +10952,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -10032,10 +10993,13 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "TX-2 DSL"
+     ]
     },
     {
-     "name": "TXL-2 DSL | ADV-1 DSL",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.8,
@@ -10140,6 +11104,20 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "8at",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: 8-Speed Automatic Transmission",
+       "derived_from": "transmission"
+      },
+      "drivetrain_code": {
+       "value": "4wd",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)",
+       "derived_from": "drivetrain"
       }
      },
      "unavailable": [
@@ -10169,6 +11147,10 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+     ],
+     "trim_list": [
+      "ADV-1 DSL",
+      "TXL-2 DSL"
      ]
     }
    ],
@@ -10254,6 +11236,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: CVT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -10354,6 +11343,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: CVT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -10384,7 +11380,10 @@
       "torque_nm": "engine torque (engine torque)",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [],
+     "trim_list": [
+      "Limited"
+     ]
     }
    ],
    "needs_second_source": []
@@ -10404,7 +11403,7 @@
    ],
    "variants": [
     {
-     "name": "LE 4X4 | XLE 4x4",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.0,
@@ -10490,6 +11489,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: CVT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -10526,7 +11532,11 @@
      ],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "LE 4X4",
+      "XLE 4x4"
+     ]
     },
     {
      "name": "LE 4X2 HEV",
@@ -10615,6 +11625,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: E-CVT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -10648,10 +11665,13 @@
      "notes": [],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "LE 4X2 HEV"
+     ]
     },
     {
-     "name": "LE 4X4 HEV | XLE 4x4 HEV | ADV 4x4 HEV | XSE 4x4 HEV | LTD 4X4 HEV",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -10744,6 +11764,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: E-CVT",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [
@@ -10779,7 +11806,14 @@
      ],
      "unavailable_reason": {
       "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-     }
+     },
+     "trim_list": [
+      "ADV 4x4 HEV",
+      "LE 4X4 HEV",
+      "LTD 4X4 HEV",
+      "XLE 4x4 HEV",
+      "XSE 4x4 HEV"
+     ]
     }
    ],
    "field_status": {
@@ -10893,6 +11927,13 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ"
+      },
+      "transmission_code": {
+       "value": "cvt",
+       "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Transmission: Continuously Variable Transmission (CVT) With Manual Sequential Mode",
+       "derived_from": "transmission"
       }
      },
      "unavailable": [

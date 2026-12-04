@@ -33,6 +33,13 @@
           "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
           "retrieved_at": "2026-12-04",
           "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission"
+        },
+        "transmission_code": {
+          "value": "10at",
+          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -71,7 +78,10 @@
       "notes": [],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "model-level (page lists no per-trim spec table)"
+      ]
     }
   ],
   "field_status": {

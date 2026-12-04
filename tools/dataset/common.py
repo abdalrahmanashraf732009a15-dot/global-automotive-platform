@@ -30,7 +30,9 @@ FIELDS = [
     "torque_front_nm",
     "torque_rear_nm",
     "transmission",
+    "transmission_code",
     "drivetrain",
+    "drivetrain_code",
     "length_mm",
     "width_body_mm",
     "width_with_mirrors_mm",
@@ -65,6 +67,8 @@ DEFINITION = {
     "fuel_tank_l": "published tank capacity for that body",
     "price_min": "published price, lowest figure for that variant",
     "price_max": "published price, highest figure for that variant",
+    "transmission_code": "controlled value of the published transmission",
+    "drivetrain_code": "controlled value of the published drivetrain",
 }
 
 

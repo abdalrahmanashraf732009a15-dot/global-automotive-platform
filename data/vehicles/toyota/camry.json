@@ -99,6 +99,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "8at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: 8-Speed Automatic Transmission",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -131,10 +138,13 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
         "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
+      ],
+      "trim_list": [
+        "Grande"
       ]
     },
     {
-      "name": "E HEV | E Plus HEV | LE HEV | Lumiere HEV",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -220,6 +230,13 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission: Electronic Continuous Variable Transmission (E-CVT)",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -252,6 +269,12 @@
       "notes": [
         "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
         "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
+      ],
+      "trim_list": [
+        "E HEV",
+        "E Plus HEV",
+        "LE HEV",
+        "Lumiere HEV"
       ]
     }
   ],

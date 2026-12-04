@@ -47,6 +47,13 @@
           "source_url": "https://www.mgmotor.com.eg/model/new-hs",
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |"
+        },
+        "transmission_code": {
+          "value": "edu",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -84,7 +91,10 @@
       "notes": [],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Hybrid"
+      ]
     },
     {
       "name": "Luxury",
@@ -121,6 +131,13 @@
           "source_url": "https://www.mgmotor.com.eg/model/new-hs",
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |"
+        },
+        "transmission_code": {
+          "value": "dct",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -158,7 +175,10 @@
       "notes": [],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Luxury"
+      ]
     }
   ],
   "field_status": {

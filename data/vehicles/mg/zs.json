@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "Comfort | Luxury",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 1.5,
@@ -47,6 +47,13 @@
           "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | CVT | CVT | CVT |"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | CVT | CVT | CVT |",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -86,7 +93,11 @@
       ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Comfort",
+        "Luxury"
+      ]
     },
     {
       "name": "Luxury Turbo",
@@ -123,6 +134,13 @@
           "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | CVT | CVT | CVT |"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "| Transmission | CVT | CVT | CVT |",
+          "derived_from": "transmission"
         }
       },
       "unavailable": [
@@ -160,7 +178,10 @@
       "notes": [],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Luxury Turbo"
+      ]
     }
   ],
   "field_status": {

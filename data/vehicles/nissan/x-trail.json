@@ -121,6 +121,20 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Max. speed, Kph 170",
           "unit": "km/h"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission type Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain 2WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -152,7 +166,10 @@
       "notes": [],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      }
+      },
+      "trim_list": [
+        "Acenta Premium"
+      ]
     }
   ],
   "field_status": {

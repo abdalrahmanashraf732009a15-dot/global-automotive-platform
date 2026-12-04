@@ -144,6 +144,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -311,6 +325,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -339,6 +367,9 @@
       },
       "notes": [
         "price as published for this grade on starting price: SAR 338,999"
+      ],
+      "trim_list": [
+        "SE PLATINUM CITY"
       ]
     },
     {
@@ -473,6 +504,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -644,6 +689,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -672,6 +731,9 @@
       },
       "notes": [
         "price as published for this grade on starting price: SAR 380,999"
+      ],
+      "trim_list": [
+        "LE TITANIUM+"
       ]
     },
     {
@@ -806,6 +868,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -834,6 +910,9 @@
       },
       "notes": [
         "price as published for this grade on starting price: SAR 450,999"
+      ],
+      "trim_list": [
+        "NISMO"
       ]
     }
   ],

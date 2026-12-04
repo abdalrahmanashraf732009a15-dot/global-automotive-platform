@@ -127,6 +127,20 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : 8-Speed Sport Direct-Shift Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -277,6 +291,20 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -304,7 +332,10 @@
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "RX 350h BH"
+      ]
     },
     {
       "name": "RX 500h FH",
@@ -415,6 +446,13 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
         }
       },
       "unavailable": [
@@ -443,7 +481,10 @@
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase"
       },
-      "notes": []
+      "notes": [],
+      "trim_list": [
+        "RX 500h FH"
+      ]
     }
   ],
   "needs_second_source": [

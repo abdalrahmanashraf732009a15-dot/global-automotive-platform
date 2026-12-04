@@ -13,6 +13,13 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
       <p>
         <span className="note">{t('spike')}</span>
       </p>
+      {/* Standard 1: a generic model must never read as a real vehicle. */}
+      <p>
+        <strong data-placeholder="true" dir="ltr">
+          {t('placeholder')}
+        </strong>{' '}
+        <span className="note">{t('placeholderNote')}</span>
+      </p>
       <StudioViewer
         labels={{
           model: t('model'),

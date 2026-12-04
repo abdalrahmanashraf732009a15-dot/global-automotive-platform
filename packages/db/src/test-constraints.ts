@@ -9,7 +9,7 @@ import { createScratchDb } from './scratch-db.js';
  * on an empty database built ONLY by the migrations. Fails unless exactly 57 rows
  * exist and every one passed.
  */
-const EXPECTED = 57;
+const EXPECTED = 63;
 const db = await createScratchDb('gap_constraints');
 let failed = true;
 try {

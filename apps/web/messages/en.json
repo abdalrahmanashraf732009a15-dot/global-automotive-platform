@@ -83,7 +83,9 @@
       "matte": "Matte black"
     },
     "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
-    "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically."
+    "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
+    "placeholder": "PLACEHOLDER",
+    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle."
   },
   "admin": {
     "login": {

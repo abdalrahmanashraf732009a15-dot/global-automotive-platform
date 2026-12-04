@@ -199,7 +199,7 @@ SELECT expect_reject('publish assets_3d (part model) with unverified licence',
  $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000002'$$);
 
 -- positive path: approve licence, publish model, then level 4 is allowed
-UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000001' WHERE id='60000000-0000-0000-0000-000000000001';
+UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000001', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
 SELECT expect_accept('content_level 4 allowed with approved photo and published 3D model + approved licence',
  $$UPDATE vehicle_configurations SET content_level = 4$$);
 SELECT expect_reject('licence revocation blocked while published content uses it',
@@ -275,5 +275,22 @@ SELECT expect_reject_msg('a second configuration with no dimensions row is rejec
      VALUES ('30000000-0000-0000-0000-0000000000d6','30000000-0000-0000-0000-000000000006','No dimensions either') RETURNING id)
    INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
    SELECT '30000000-0000-0000-0000-0000000000e6', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$, 'spec block already stored');
+
+-- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
+-- Standard 1: a published asset needs a licence, a poly count and a compression.
+SELECT expect_reject('standard 1: publish assets_3d without compression',
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001' WHERE id='60000000-0000-0000-0000-000000000002'$$);
+SELECT expect_accept('standard 1: publish assets_3d with licence, poly count and compression',
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001', compression='meshopt' WHERE id='60000000-0000-0000-0000-000000000002'$$);
+SELECT expect_reject('standard 1: a published model without poly_count is refused',
+ $$UPDATE vehicle_3d_models SET poly_count=NULL WHERE id='60000000-0000-0000-0000-000000000001'$$);
+-- Standard 3: the interior camera preset table rejects a malformed position vector.
+SELECT expect_reject('standard 3: camera preset with a two-element position',
+ $$INSERT INTO camera_presets (vehicle_3d_model_id,code,kind,position,target) VALUES ('60000000-0000-0000-0000-000000000001','int-dash','interior','[0,1]','[0,0,0]')$$);
+SELECT expect_accept('standard 3: camera preset with position, target and kind',
+ $$INSERT INTO camera_presets (vehicle_3d_model_id,code,kind,position,target,fov) VALUES ('60000000-0000-0000-0000-000000000001','int-dash','interior','[0,1.1,-0.4]','[0,1.0,-1.4]',55)$$);
+-- Standard 3: compare_builds returns the changed slot state for two configurations.
+SELECT expect_accept('standard 3: compare_builds runs on two stored configurations',
+ $$SELECT * FROM compare_builds('00000000-0000-0000-0000-000000000000'::uuid,'00000000-0000-0000-0000-000000000000'::uuid)$$);
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

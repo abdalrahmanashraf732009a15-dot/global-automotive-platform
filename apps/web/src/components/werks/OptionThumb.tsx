@@ -119,8 +119,22 @@ export function HeightSteps({ label }: { label: string }) {
                 stroke="currentColor"
                 strokeWidth="1.2"
               />
-              <circle cx={x + 8} cy={top + 12} r="3" fill="none" stroke="currentColor" strokeWidth="1.1" />
-              <circle cx={x + 27} cy={top + 12} r="3" fill="none" stroke="currentColor" strokeWidth="1.1" />
+              <circle
+                cx={x + 8}
+                cy={top + 12}
+                r="3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.1"
+              />
+              <circle
+                cx={x + 27}
+                cy={top + 12}
+                r="3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.1"
+              />
             </g>
           );
         })}
@@ -155,7 +169,12 @@ function PartGlyph({ kind }: { kind: 'wheel' | 'suspension' | 'brake' | 'exhaust
       {kind === 'suspension' && (
         <>
           <line x1="12" y1="2" x2="12" y2="6" stroke="currentColor" strokeWidth="1.3" />
-          <path d="M6 7 L18 9 L6 11 L18 13 L6 15 L18 17 L12 18" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <path
+            d="M6 7 L18 9 L6 11 L18 13 L6 15 L18 17 L12 18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
           <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" strokeWidth="1.3" />
         </>
       )}
@@ -163,13 +182,34 @@ function PartGlyph({ kind }: { kind: 'wheel' | 'suspension' | 'brake' | 'exhaust
         <>
           <circle cx="11" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.3" />
           <circle cx="11" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.1" />
-          <path d="M18 7 L21 9 L21 15 L18 17 Z" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <path
+            d="M18 7 L21 9 L21 15 L18 17 Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
         </>
       )}
       {kind === 'exhaust' && (
         <>
-          <ellipse cx="8" cy="14" rx="3.2" ry="4.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
-          <ellipse cx="16" cy="14" rx="3.2" ry="4.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <ellipse
+            cx="8"
+            cy="14"
+            rx="3.2"
+            ry="4.6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
+          <ellipse
+            cx="16"
+            cy="14"
+            rx="3.2"
+            ry="4.6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
           <line x1="8" y1="4" x2="8" y2="9" stroke="currentColor" strokeWidth="1.3" />
           <line x1="16" y1="4" x2="16" y2="9" stroke="currentColor" strokeWidth="1.3" />
         </>

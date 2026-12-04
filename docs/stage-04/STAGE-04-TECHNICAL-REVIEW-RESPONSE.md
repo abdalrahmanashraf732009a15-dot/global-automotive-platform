@@ -112,7 +112,16 @@ Wheel switches: aero 619 ms, spoke 720 ms, original 20 ms, aero 369 ms, original
 
 The 6,187 ms and 14,155 ms coupe switches are not a leak and not re-parsing: parse is 268 ms. The measurement page fetches every model with `cache: 'reload'` (`tools/real-device/app.js`), which bypasses the HTTP cache, so bringing back a model already used once downloads its 2 MB again over the phone's 1.5 Mbps link. That is about 11 s of network, which is the measured time. The production viewer does not do this: `StudioViewer.tsx` fetches with a plain `fetch(url)`, so a repeat switch there is served by the HTTP cache according to the host's cache headers.
 
-So the switch figure measures cold-load behaviour on a slow link, which is a legitimate worst case but not what a returning user experiences. **OPEN, for the owner to decide:** report both numbers (cold, as measured, and warm with the HTTP cache) or change the harness. Not changed here, because it changes what the number means.
+So the switch figure measures cold-load behaviour on a slow link, which is a legitimate worst case but not what a returning user experiences.
+
+The production path, checked against the deployed host rather than assumed: `GET /models/coupe.high.glb` returns `cache-control: public, max-age=0, must-revalidate` with an ETag and `content-length: 2053300`, and a conditional request with that ETag returns **304 with 0 bytes**. So a browser may keep the 2 MB model but must revalidate it on every use: a round trip, not a re-download. On the same 300 ms link a repeat switch in production therefore costs about a round trip plus parse, not 11 s.
+
+Both numbers, then, and neither on its own:
+
+- **Cold (as measured, harness with `cache: 'reload'`):** coupe switch 6,187 ms and 14,155 ms on 3G at 1.5 Mbps, essentially all of it network.
+- **Returning user (production viewer, revalidation):** the model is kept and revalidated with a 304, so the cost is one round trip plus the 268 ms parse, not a download. **UNVERIFIED as a measured figure**: this is derived from the host's headers and the measured parse time, not from a run on the device.
+
+The harness is not changed, so the cold number stays honest and comparable.
 
 **TTFV: quote it with the network.** 10,962 ms from navigation start was measured at 1.5 Mbps with 300 ms RTT on 3G, and 4,633 ms of it is the GLB download alone. On Wi-Fi or 4G the same page will be several seconds faster and the number will look better; on a worse link, worse. Quoting it bare would read as a page property when it is mostly a link property. Quote it as: "10.9 s first load on 3G at 1.5 Mbps, of which 4.6 s is downloading the 2 MB model."
 

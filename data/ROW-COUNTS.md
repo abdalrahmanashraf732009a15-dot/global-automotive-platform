@@ -13,15 +13,15 @@ python3 tools/dataset/rowcounts.py --snapshots /tmp/snap --rendered /tmp/js
 
 | stage                                              | rows | what it means                                                                |
 | -------------------------------------------------- | ---: | ---------------------------------------------------------------------------- |
-| 1. parsed                                          |  142 | variant blocks the 29 page parsers read, before any merge                    |
-| 2. exact duplicate trim names removed              |  133 | two blocks with the same trim name on one page are one trim                  |
-| 3. identical spec blocks collapsed, prices ignored |   85 | the count `data/DUPLICATES.md` reports                                       |
-| 4. state before D3 (`b894337^`)                    |   93 | stage 3 plus the grades that keep a row because each publishes its own price |
-| 5. after D3                                        |   76 | rows that describe one configuration merged                                  |
+| 1. parsed                                          |  144 | variant blocks the 29 page parsers read, before any merge                    |
+| 2. exact duplicate trim names removed              |  135 | two blocks with the same trim name on one page are one trim                  |
+| 3. identical spec blocks collapsed, prices ignored |   87 | the count `data/DUPLICATES.md` reports                                       |
+| 4. state before D3 (`b894337^`)                    |   95 | stage 3 plus the grades that keep a row because each publishes its own price |
+| 5. after D3                                        |   78 | rows that describe one configuration merged                                  |
 
 ## Why 93 and not 85
 
-`data/DUPLICATES.md` counts **spec blocks**: 85 of the 133 rows, removing
+`data/DUPLICATES.md` counts **spec blocks**: 87 of the 135 rows, removing
 48 trims that sit inside an identical block. The dataset keeps 8 of
 those rows because the page publishes a different price for each grade, and a price is
 part of a row. Two grades with the same spec block and a different published price are
@@ -31,45 +31,47 @@ two rows, not one. Every one of those rows is in these models:
 - nissan Sunny: 2 spec block(s), 4 rows with prices (+2)
 - nissan Kicks: 1 spec block(s), 3 rows with prices (+2)
 
-85 + 8 = 93, which is the state D3 started from.
+87 + 8 = 95, which is the state D3 started from.
 
 ## Per model
 
-| make       | model                  |  parsed | after name dedupe | spec blocks | before D3 | after D3 |
-| ---------- | ---------------------- | ------: | ----------------: | ----------: | --------: | -------: |
-| toyota     | Land Cruiser 300       |       9 |                 9 |           3 |         3 |        3 |
-| toyota     | Hilux                  |      10 |                10 |          10 |        10 |        9 |
-| toyota     | Camry                  |       8 |                 7 |           2 |         2 |        2 |
-| toyota     | Corolla                |       8 |                 8 |           3 |         3 |        3 |
-| toyota     | Fortuner               |       6 |                 6 |           4 |         4 |        4 |
-| toyota     | Land Cruiser Prado     |      11 |                11 |           6 |         6 |        6 |
-| toyota     | Corolla Cross          |       4 |                 4 |           1 |         1 |        1 |
-| toyota     | Yaris                  |       3 |                 1 |           1 |         1 |        1 |
-| toyota     | RAV4                   |       9 |                 9 |           3 |         3 |        3 |
-| toyota     | Land Cruiser 70 Pickup |       9 |                 9 |           7 |         7 |        7 |
-| nissan     | Patrol                 |      11 |                11 |           5 |         9 |        5 |
-| nissan     | Sunny                  |       4 |                 4 |           2 |         4 |        2 |
-| nissan     | X-Trail                |       1 |                 1 |           1 |         1 |        1 |
-| nissan     | Sentra                 |       1 |                 1 |           1 |         1 |        1 |
-| mg         | ZS                     |       3 |                 3 |           2 |         2 |        2 |
-| mg         | MG5                    |       3 |                 3 |           1 |         1 |        1 |
-| mg         | HS                     |       2 |                 2 |           2 |         2 |        2 |
-| mitsubishi | L200                   |       3 |                 3 |           2 |         2 |        2 |
-| mitsubishi | Outlander              |       6 |                 3 |           3 |         3 |        1 |
-| mitsubishi | Xpander                |       1 |                 1 |           1 |         1 |        1 |
-| mitsubishi | Montero Sport          |       8 |                 5 |           5 |         5 |        3 |
-| chevrolet  | Tahoe                  |       1 |                 1 |           1 |         1 |        1 |
-| lexus      | LX                     |       5 |                 5 |           5 |         5 |        3 |
-| chery      | Tiggo 7 Pro            |       1 |                 1 |           1 |         1 |        1 |
-| lexus      | ES                     |       3 |                 3 |           3 |         3 |        2 |
-| lexus      | RX                     |       4 |                 4 |           4 |         4 |        3 |
-| nissan     | Kicks                  |       3 |                 3 |           1 |         3 |        1 |
-| toyota     | Raize                  |       2 |                 2 |           2 |         2 |        2 |
-| toyota     | Innova                 |       3 |                 3 |           3 |         3 |        3 |
-| **total**  | **29 models**          | **142** |           **133** |      **85** |    **93** |   **76** |
+| make          | model                  |  parsed | after name dedupe | spec blocks | before D3 | after D3 |
+| ------------- | ---------------------- | ------: | ----------------: | ----------: | --------: | -------: |
+| toyota        | Land Cruiser 300       |       9 |                 9 |           3 |         3 |        3 |
+| toyota        | Hilux                  |      10 |                10 |          10 |        10 |        9 |
+| toyota        | Camry                  |       8 |                 7 |           2 |         2 |        2 |
+| toyota        | Corolla                |       8 |                 8 |           3 |         3 |        3 |
+| toyota        | Fortuner               |       6 |                 6 |           4 |         4 |        4 |
+| toyota        | Land Cruiser Prado     |      11 |                11 |           6 |         6 |        6 |
+| toyota        | Corolla Cross          |       4 |                 4 |           1 |         1 |        1 |
+| toyota        | Yaris                  |       3 |                 1 |           1 |         1 |        1 |
+| toyota        | RAV4                   |       9 |                 9 |           3 |         3 |        3 |
+| toyota        | Land Cruiser 70 Pickup |       9 |                 9 |           7 |         7 |        7 |
+| nissan        | Patrol                 |      11 |                11 |           5 |         9 |        5 |
+| nissan        | Sunny                  |       4 |                 4 |           2 |         4 |        2 |
+| nissan        | X-Trail                |       1 |                 1 |           1 |         1 |        1 |
+| nissan        | Sentra                 |       1 |                 1 |           1 |         1 |        1 |
+| mg            | ZS                     |       3 |                 3 |           2 |         2 |        2 |
+| mg            | MG5                    |       3 |                 3 |           1 |         1 |        1 |
+| mg            | HS                     |       2 |                 2 |           2 |         2 |        2 |
+| mitsubishi    | L200                   |       3 |                 3 |           2 |         2 |        2 |
+| mitsubishi    | Outlander              |       6 |                 3 |           3 |         3 |        1 |
+| mitsubishi    | Xpander                |       1 |                 1 |           1 |         1 |        1 |
+| mitsubishi    | Montero Sport          |       8 |                 5 |           5 |         5 |        3 |
+| chevrolet     | Tahoe                  |       1 |                 1 |           1 |         1 |        1 |
+| lexus         | LX                     |       5 |                 5 |           5 |         5 |        3 |
+| chery         | Tiggo 7 Pro            |       1 |                 1 |           1 |         1 |        1 |
+| lexus         | ES                     |       3 |                 3 |           3 |         3 |        2 |
+| lexus         | RX                     |       4 |                 4 |           4 |         4 |        3 |
+| nissan        | Kicks                  |       3 |                 3 |           1 |         3 |        1 |
+| toyota        | Raize                  |       2 |                 2 |           2 |         2 |        2 |
+| toyota        | Innova                 |       3 |                 3 |           3 |         3 |        3 |
+| bmw           | X6                     |       1 |                 1 |           1 |         1 |        1 |
+| mercedes-benz | C-Class                |       1 |                 1 |           1 |         1 |        1 |
+| **total**     | **31 models**          | **144** |           **135** |      **87** |    **95** |   **78** |
 
 ## How the D3 merges are accounted for
 
-93 rows before D3 minus 17 absorbed rows = 76 rows.
+95 rows before D3 minus 17 absorbed rows = 78 rows.
 `python3 tools/dataset/dedupe.py` recomputes those merges from the same git ref, prints the
 count, and writes every merge with its inherited values and sources to `data/DEDUPE-LOG.md`.

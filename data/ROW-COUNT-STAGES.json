@@ -262,6 +262,34 @@
       "after_name_dedupe": 3,
       "spec_blocks": 3,
       "after_identical_collapse": 3
+    },
+    "x6": {
+      "id": "x6",
+      "make": "bmw",
+      "model": "X6",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "c-class": {
+      "id": "c-class",
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
     }
+  },
+  "totals": {
+    "parsed": 144,
+    "named": 135,
+    "spec_blocks": 87,
+    "collapsed": 95,
+    "pre_d3": 95,
+    "final": 78
   }
 }

@@ -20,7 +20,8 @@
     "build": "pnpm -r --if-present build",
     "dev": "pnpm -r --parallel --if-present dev",
     "check:licenses": "node tools/licenses/check-licenses.mjs",
-    "doctor": "node tools/doctor.mjs"
+    "doctor": "node tools/doctor.mjs",
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:licenses"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

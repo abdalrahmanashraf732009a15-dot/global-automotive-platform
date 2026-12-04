@@ -25,6 +25,9 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      - name: pnpm audit --prod (non-blocking)
+        continue-on-error: true
+        run: pnpm audit --prod || true
 
   database:
     name: Database (migrations, 51 constraint tests, rollback, seed) in postgres:16 container
@@ -106,7 +109,16 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
-      - run: pnpm --filter @gap/web build
+      - name: Web build (route sizes captured for the summary)
+        run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+      - name: Bundle-size report (first-load JS per route)
+        run: |
+          {
+            echo '### First-load JS per route (next build output)'
+            echo '```'
+            grep -E '^[├└┌│ ]*[●ƒ○]|First Load JS shared' /tmp/web-build.log || tail -n 40 /tmp/web-build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm --filter @gap/ui build-storybook
 
   a11y-lighthouse:

@@ -1,11 +1,13 @@
 // Licence gate: every asset file under apps/web/public and packages/ui must be
-// listed in docs/licenses/3d-models.json (the licence table). Fails otherwise.
+// listed in a docs/licenses/*.json table (3d-models.json, fonts.json, ...). Fails otherwise.
 // Asset = model, texture, HDRI, font, image, video. Code and JSON are not assets.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
-const TABLE = join(ROOT, 'docs/licenses/3d-models.json');
+const TABLES = readdirSync(join(ROOT, 'docs/licenses'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => join(ROOT, 'docs/licenses', f));
 const SCAN_DIRS = ['apps/web/public', 'packages/ui'];
 const ASSET_EXT = new Set([
   '.glb',
@@ -39,9 +41,11 @@ function* walk(dir) {
   }
 }
 
-const table = JSON.parse(readFileSync(TABLE, 'utf8'));
 const listed = new Map();
-for (const a of table.assets) for (const f of a.files ?? []) listed.set(f, a.id);
+for (const t of TABLES) {
+  const table = JSON.parse(readFileSync(t, 'utf8'));
+  for (const a of table.assets ?? []) for (const f of a.files ?? []) listed.set(f, a.id);
+}
 
 let found = 0;
 const unlisted = [];

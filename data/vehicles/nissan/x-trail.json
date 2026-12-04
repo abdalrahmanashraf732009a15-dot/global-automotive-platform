@@ -142,6 +142,16 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Type Petrol / Electric",
           "derived_from": "fuel_type"
+        },
+        "boot_capacity_l": {
+          "value": 575,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage capacity 5 seats version (Seats Up), litres 575",
+          "unit": "L",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page also prints 485 for the 7-seat version and 1,396 / 1,298 with the seats folded; the row is the 5-seat grade, so 575 is recorded"
         }
       },
       "unavailable": [
@@ -155,7 +165,6 @@
         "width_body_mm",
         "seats",
         "fuel_consumption_km_per_l",
-        "boot_capacity_l",
         "model_year",
         "price_min",
         "price_max",

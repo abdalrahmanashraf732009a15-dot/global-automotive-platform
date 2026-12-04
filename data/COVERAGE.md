@@ -8,8 +8,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **29**
 - Variants (trims / engine versions as listed on the source page): **76**
-- Field values present: **1212** of 2584 possible (46.9%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1212 of 1212** (100.0%)
+- Field values present: **1223** of 2584 possible (47.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1223 of 1223** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
@@ -38,12 +38,12 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | width_body_mm | 52 / 76 | 68% |
 | width_with_mirrors_mm | 7 / 76 | 9% |
 | height_mm | 58 / 76 | 76% |
-| wheelbase_mm | 19 / 76 | 25% |
-| fuel_tank_l | 61 / 76 | 80% |
+| wheelbase_mm | 21 / 76 | 28% |
+| fuel_tank_l | 62 / 76 | 82% |
 | seats | 46 / 76 | 61% |
 | fuel_consumption_km_per_l | 45 / 76 | 59% |
-| kerb_weight_kg | 20 / 76 | 26% |
-| boot_capacity_l | 11 / 76 | 14% |
+| kerb_weight_kg | 22 / 76 | 29% |
+| boot_capacity_l | 17 / 76 | 22% |
 | acceleration_0_100_kph_s | 1 / 76 | 1% |
 | top_speed_kph | 9 / 76 | 12% |
 | model_year | 61 / 76 | 80% |
@@ -55,14 +55,14 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 | Make | Model | Market | Variants | Fields present | % of possible |
 | --- | --- | --- | ---: | ---: | ---: |
-| chery | Tiggo 7 Pro | Egypt | 1 | 10 | 29% |
+| chery | Tiggo 7 Pro | Egypt | 1 | 11 | 32% |
 | chevrolet | Tahoe | Middle East (Arabia) | 1 | 4 | 12% |
 | lexus | ES | Saudi Arabia | 2 | 38 | 56% |
 | lexus | LX | Saudi Arabia | 3 | 53 | 52% |
 | lexus | RX | Saudi Arabia | 3 | 55 | 54% |
-| mg | HS | Egypt | 2 | 12 | 18% |
-| mg | MG5 | Egypt | 1 | 6 | 18% |
-| mg | ZS | Egypt | 2 | 12 | 18% |
+| mg | HS | Egypt | 2 | 14 | 21% |
+| mg | MG5 | Egypt | 1 | 9 | 26% |
+| mg | ZS | Egypt | 2 | 16 | 24% |
 | mitsubishi | L200 | Saudi Arabia | 2 | 30 | 44% |
 | mitsubishi | Montero Sport | Saudi Arabia | 3 | 38 | 37% |
 | mitsubishi | Outlander | Saudi Arabia | 1 | 13 | 38% |
@@ -71,7 +71,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | nissan | Patrol | Saudi Arabia | 5 | 110 | 65% |
 | nissan | Sentra | Egypt | 1 | 22 | 65% |
 | nissan | Sunny | Egypt | 2 | 41 | 60% |
-| nissan | X-Trail | Egypt | 1 | 19 | 56% |
+| nissan | X-Trail | Egypt | 1 | 20 | 59% |
 | toyota | Camry | Saudi Arabia | 2 | 28 | 41% |
 | toyota | Corolla | Saudi Arabia | 3 | 27 | 26% |
 | toyota | Corolla Cross | Saudi Arabia | 1 | 8 | 24% |

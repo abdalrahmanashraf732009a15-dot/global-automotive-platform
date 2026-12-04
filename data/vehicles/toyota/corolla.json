@@ -314,37 +314,37 @@
   ],
   "needs_second_source": [
     {
-      "variant": "1.5L XLI | 1.5L XLI Executive",
+      "variant": "MODEL-LEVEL",
       "field": "power_basis",
       "value": null,
       "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
     },
     {
-      "variant": "1.5L XLI | 1.5L XLI Executive",
+      "variant": "MODEL-LEVEL",
       "field": "torque_basis",
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     },
     {
-      "variant": "1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R",
+      "variant": "MODEL-LEVEL",
       "field": "power_basis",
       "value": null,
       "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
     },
     {
-      "variant": "1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R",
+      "variant": "MODEL-LEVEL",
       "field": "torque_basis",
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     },
     {
-      "variant": "2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR",
+      "variant": "MODEL-LEVEL",
       "field": "power_basis",
       "value": null,
       "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
     },
     {
-      "variant": "2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR",
+      "variant": "MODEL-LEVEL",
       "field": "torque_basis",
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"

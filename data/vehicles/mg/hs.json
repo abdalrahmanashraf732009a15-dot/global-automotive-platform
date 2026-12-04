@@ -54,6 +54,16 @@
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |",
           "derived_from": "transmission"
+        },
+        "boot_capacity_l": {
+          "value": 507,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage capacity(L) 507/1484",
+          "unit": "L",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page prints the pair 507/1484 (seats up / seats down) once for the model and prints no per-grade luggage column; the seats-up figure is recorded and the pair is kept in evidence"
         }
       },
       "unavailable": [
@@ -76,7 +86,6 @@
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
@@ -138,6 +147,16 @@
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |",
           "derived_from": "transmission"
+        },
+        "boot_capacity_l": {
+          "value": 507,
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage capacity(L) 507/1484",
+          "unit": "L",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page prints the pair 507/1484 (seats up / seats down) once for the model and prints no per-grade luggage column; the seats-up figure is recorded and the pair is kept in evidence"
         }
       },
       "unavailable": [
@@ -160,7 +179,6 @@
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",

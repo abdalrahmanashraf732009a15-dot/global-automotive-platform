@@ -54,6 +54,36 @@
           "retrieved_at": "2026-12-04",
           "evidence": "| Transmission | CVT | CVT | CVT |",
           "derived_from": "transmission"
+        },
+        "boot_capacity_l": {
+          "value": 512,
+          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage capacity(L) 512",
+          "unit": "L",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page prints one luggage figure for the model, so it is recorded as model-level"
+        },
+        "kerb_weight_kg": {
+          "value": 1230,
+          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Kerb weight (kg) 1230",
+          "unit": "kg",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page prints one kerb weight for the model, so it is recorded as model-level"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel tank capacity(L) 45",
+          "unit": "L",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page prints one fuel tank figure for the model, so it is recorded as model-level"
         }
       },
       "unavailable": [
@@ -72,11 +102,8 @@
         "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
@@ -123,13 +150,13 @@
   },
   "needs_second_source": [
     {
-      "variant": "Classic | Comfort | Luxury",
+      "variant": "MODEL-LEVEL",
       "field": "power_basis",
       "value": null,
       "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
     },
     {
-      "variant": "Classic | Comfort | Luxury",
+      "variant": "MODEL-LEVEL",
       "field": "torque_basis",
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"

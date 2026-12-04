@@ -82,6 +82,16 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Drivetrain FWD",
           "derived_from": "drivetrain"
+        },
+        "kerb_weight_kg": {
+          "value": 1465,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (kg.) 1465",
+          "unit": "kg",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the row's own primary page publishes the figure; it was missed by the first extraction pass"
         }
       },
       "unavailable": [
@@ -100,7 +110,6 @@
         "height_mm",
         "seats",
         "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",

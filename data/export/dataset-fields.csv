@@ -9,6 +9,7 @@ chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,drivetrain_code,fwd,,https://www.chery-eg.co
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,length_mm,4500,mm,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,"Length (mm) 4,500"
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,wheelbase_mm,2670,mm,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,"Wheelbase (mm) 2,670"
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,fuel_tank_l,51,L,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Fuel Tank Capacity (L) 51
+chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,kerb_weight_kg,1465,kg,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Curb Weight (kg.) 1465
 chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),engine_description,Available 5.3L & 6.2L V8,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,V8 Engine Available 5.3L & 6.2L
 chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),torque_nm,623.7,Nm,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,623.7 Nm Max available torque
 chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),transmission,10-speed automatic,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission
@@ -165,30 +166,39 @@ mg,HS,Egypt,Hybrid,power_hp,200,hp,https://www.mgmotor.com.eg/model/new-hs,2026-
 mg,HS,Egypt,Hybrid,torque_nm,340,Nm,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Max Torque (N.m) | 340 | 275 |
 mg,HS,Egypt,Hybrid,transmission,EDU Gen 3,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |
 mg,HS,Egypt,Hybrid,transmission_code,edu,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |
+mg,HS,Egypt,Hybrid,boot_capacity_l,507,L,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,Luggage capacity(L) 507/1484
 mg,HS,Egypt,Luxury,displacement_l,1.5,L,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Engine | 1.5L Turbo | 1.5L Turbo |
 mg,HS,Egypt,Luxury,engine_description,1.5L Turbo,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Engine | 1.5L Turbo | 1.5L Turbo |
 mg,HS,Egypt,Luxury,power_hp,170,hp,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Max Power (hp) | 200 | 170 |
 mg,HS,Egypt,Luxury,torque_nm,275,Nm,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Max Torque (N.m) | 340 | 275 |
 mg,HS,Egypt,Luxury,transmission,7 Speed Wet Dual Clutch,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |
 mg,HS,Egypt,Luxury,transmission_code,dct,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch |
+mg,HS,Egypt,Luxury,boot_capacity_l,507,L,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,Luggage capacity(L) 507/1484
 mg,MG5,Egypt,MODEL-LEVEL,displacement_l,1.5,L,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,| Engine | 1.5L | 1.5L | 1.5L |
 mg,MG5,Egypt,MODEL-LEVEL,engine_description,1.5L,,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,| Engine | 1.5L | 1.5L | 1.5L |
 mg,MG5,Egypt,MODEL-LEVEL,power_hp,120,hp,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,| Max Power (hp) | 120 @ 6000 | 120 @ 6000 | 120 @ 6000 |
 mg,MG5,Egypt,MODEL-LEVEL,torque_nm,150,Nm,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,| Max Torque (N.m) | 150 @ 4500 | 150 @ 4500 | 150 @ 4500 |
 mg,MG5,Egypt,MODEL-LEVEL,transmission,CVT,,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,| Transmission | CVT | CVT | CVT |
 mg,MG5,Egypt,MODEL-LEVEL,transmission_code,cvt,,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,| Transmission | CVT | CVT | CVT |
+mg,MG5,Egypt,MODEL-LEVEL,fuel_tank_l,45,L,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,Fuel tank capacity(L) 45
+mg,MG5,Egypt,MODEL-LEVEL,kerb_weight_kg,1230,kg,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,Kerb weight (kg) 1230
+mg,MG5,Egypt,MODEL-LEVEL,boot_capacity_l,512,L,https://www.mgmotor.com.eg/model/mg5/,2026-12-04,Luggage capacity(L) 512
 mg,ZS,Egypt,MODEL-LEVEL,displacement_l,1.5,L,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Engine | 1.5L | 1.5L | 1.5L Turbo |
 mg,ZS,Egypt,MODEL-LEVEL,engine_description,1.5L,,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Engine | 1.5L | 1.5L | 1.5L Turbo |
 mg,ZS,Egypt,MODEL-LEVEL,power_hp,110,hp,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |
 mg,ZS,Egypt,MODEL-LEVEL,torque_nm,140,Nm,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |
 mg,ZS,Egypt,MODEL-LEVEL,transmission,CVT,,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Transmission | CVT | CVT | CVT |
 mg,ZS,Egypt,MODEL-LEVEL,transmission_code,cvt,,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Transmission | CVT | CVT | CVT |
+mg,ZS,Egypt,MODEL-LEVEL,wheelbase_mm,2610,mm,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,Wheelbase (mm) 2610
+mg,ZS,Egypt,MODEL-LEVEL,boot_capacity_l,443,L,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,Luggage capacity(L) 443L
 mg,ZS,Egypt,Luxury Turbo,displacement_l,1.5,L,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Engine | 1.5L | 1.5L | 1.5L Turbo |
 mg,ZS,Egypt,Luxury Turbo,engine_description,1.5L Turbo,,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Engine | 1.5L | 1.5L | 1.5L Turbo |
 mg,ZS,Egypt,Luxury Turbo,power_hp,170,hp,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |
 mg,ZS,Egypt,Luxury Turbo,torque_nm,275,Nm,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |
 mg,ZS,Egypt,Luxury Turbo,transmission,CVT,,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Transmission | CVT | CVT | CVT |
 mg,ZS,Egypt,Luxury Turbo,transmission_code,cvt,,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,| Transmission | CVT | CVT | CVT |
+mg,ZS,Egypt,Luxury Turbo,wheelbase_mm,2610,mm,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,Wheelbase (mm) 2610
+mg,ZS,Egypt,Luxury Turbo,boot_capacity_l,443,L,https://www.mgmotor.com.eg/model/all-new-zs/,2026-12-04,Luggage capacity(L) 443L
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_type,Diesel,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,displacement_l,2.4,L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)
@@ -498,6 +508,7 @@ nissan,X-Trail,Egypt,Acenta Premium,height_mm,1695,mm,https://en.nissan.com.eg/v
 nissan,X-Trail,Egypt,Acenta Premium,wheelbase_mm,2705,mm,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Wheelbase, mm 2,705"
 nissan,X-Trail,Egypt,Acenta Premium,fuel_tank_l,55,L,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Fuel tank capacity, litres 55"
 nissan,X-Trail,Egypt,Acenta Premium,kerb_weight_kg,1729,kg,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Kerb Weight (min - max), kg 1,729 - 1,756"
+nissan,X-Trail,Egypt,Acenta Premium,boot_capacity_l,575,L,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Luggage capacity 5 seats version (Seats Up), litres 575"
 nissan,X-Trail,Egypt,Acenta Premium,acceleration_0_100_kph_s,9.4,s,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Acceleration 0 - 100 kph, sec 9.4"
 nissan,X-Trail,Egypt,Acenta Premium,top_speed_kph,170,km/h,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Max. speed, Kph 170"
 toyota,Camry,Saudi Arabia,Grande,displacement_l,2.5,L,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,"Engine: 2.5L Engine, 4 Cylinder"

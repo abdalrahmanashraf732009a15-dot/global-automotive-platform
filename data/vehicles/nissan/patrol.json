@@ -19,7 +19,14 @@
           "value": "SUV",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Body Type SUV"
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
         },
         "fuel_type": {
           "value": "Petrol",
@@ -90,7 +97,14 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Overall Width with mirrors, mm 2,350",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
         },
         "height_mm": {
           "value": 1945,
@@ -104,20 +118,41 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Wheelbase, mm 3,075",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
         },
         "fuel_tank_l": {
           "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity, L 97",
-          "unit": "L"
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
         },
         "seats": {
           "value": 8,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity 8"
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
         },
         "price_min": {
           "value": 270999,
@@ -200,7 +235,14 @@
           "value": "SUV",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Body Type SUV"
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
         },
         "fuel_type": {
           "value": "Petrol",
@@ -271,7 +313,14 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Overall Width with mirrors, mm 2,350",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
         },
         "height_mm": {
           "value": 1955,
@@ -285,20 +334,41 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Wheelbase, mm 3,075",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
         },
         "fuel_tank_l": {
           "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity, L 97",
-          "unit": "L"
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
         },
         "seats": {
           "value": 8,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity 8"
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
         },
         "price_min": {
           "value": 338999,
@@ -379,7 +449,14 @@
           "value": "SUV",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Body Type SUV"
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
         },
         "fuel_type": {
           "value": "Petrol",
@@ -450,7 +527,14 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Overall Width with mirrors, mm 2,350",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
         },
         "height_mm": {
           "value": 1945,
@@ -464,20 +548,41 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Wheelbase, mm 3,075",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
         },
         "fuel_tank_l": {
           "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity, L 97",
-          "unit": "L"
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
         },
         "seats": {
           "value": 8,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity 8"
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
         },
         "price_min": {
           "value": 307999,
@@ -564,7 +669,14 @@
           "value": "SUV",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Body Type SUV"
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
         },
         "fuel_type": {
           "value": "Petrol",
@@ -635,7 +747,14 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Overall Width with mirrors, mm 2,350",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
         },
         "height_mm": {
           "value": 1955,
@@ -649,20 +768,41 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Wheelbase, mm 3,075",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
         },
         "fuel_tank_l": {
           "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity, L 97",
-          "unit": "L"
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
         },
         "seats": {
           "value": 8,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity 8"
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
         },
         "price_min": {
           "value": 380999,
@@ -743,7 +883,14 @@
           "value": "SUV",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Body Type SUV"
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
         },
         "fuel_type": {
           "value": "Petrol",
@@ -814,7 +961,14 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Overall Width with mirrors, mm 2,350",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
         },
         "height_mm": {
           "value": 1945,
@@ -828,20 +982,41 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Wheelbase, mm 3,075",
-          "unit": "mm"
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
         },
         "fuel_tank_l": {
           "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity, L 97",
-          "unit": "L"
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
         },
         "seats": {
           "value": 8,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity 8"
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
         },
         "price_min": {
           "value": 450999,

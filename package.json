@@ -23,7 +23,8 @@
     "doctor": "node tools/doctor.mjs",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:licenses",
     "db:types": "pnpm --filter @gap/db db:types",
-    "check:bidi": "node tools/i18n/check-bidi.mjs"
+    "check:bidi": "node tools/i18n/check-bidi.mjs",
+    "check:phase": "node apps/web/scripts/check-phase.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

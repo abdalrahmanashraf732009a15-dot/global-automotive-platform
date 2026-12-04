@@ -50,6 +50,8 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           copied: t('copied'),
           measuring: t('measuring'),
           canvasHint: t('canvasHint'),
+          webglUnavailable: t('webglUnavailable'),
+          contextLost: t('contextLost'),
         }}
       />
       <h2>{t('credits')}</h2>

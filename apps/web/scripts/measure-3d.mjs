@@ -59,14 +59,25 @@ for (const p of only) {
       await c.send('Emulation.setCPUThrottlingRate', { rate: p.cpu });
       await page.goto(`${base}/en/studio`, { waitUntil: 'networkidle0', timeout: 120000 });
       await page.evaluate(() => null);
-      const sels = await page.$$('select');
-      await sels[0].select(model);
-      await sels[1].select(String(lod));
+      // identify selects by their option values (order-independent)
+      const handles = await page.$$('select');
+      const kinds = await Promise.all(
+        handles.map((h) => h.$$eval('option', (os) => os.map((o) => o.value).join(','))),
+      );
+      const modelSel = handles[kinds.findIndex((k) => k.includes('coupe'))];
+      const lodSel = handles[kinds.findIndex((k) => k === 'auto,0,1,2')];
+      if (!modelSel || !lodSel) throw new Error('viewer selects not found: ' + kinds.join(' | '));
+      await modelSel.select(model);
+      await lodSel.select(String(lod));
       await page.evaluate(() => {
         delete window.__studio;
       });
       let m = null;
-      for (let i = 0; i < 90 && !(m && m.model === model && m.lod === lod && m.fps >= 0); i++) {
+      for (
+        let i = 0;
+        i < 90 && !(m && m.loads >= 1 && m.model === model && m.lod === lod && m.triangles > 0);
+        i++
+      ) {
         await new Promise((r) => setTimeout(r, 1000));
         m = await page.evaluate(() => window.__studio ?? null);
       }

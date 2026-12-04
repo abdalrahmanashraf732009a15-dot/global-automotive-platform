@@ -20,8 +20,10 @@
       "files": [
         "apps/web/public/models/coupe.high.glb",
         "apps/web/public/models/coupe.medium.glb",
-        "apps/web/public/models/coupe.low.glb"
-      ]
+        "apps/web/public/models/coupe.low.glb",
+        "apps/web/public/models/poster-coupe.webp"
+      ],
+      "notes": "Poster webp is a rendered still of the same model (apps/web/scripts/make-posters.mjs), Stage 03 J6 fallback."
     },
     {
       "id": "suv",
@@ -42,8 +44,10 @@
       "files": [
         "apps/web/public/models/suv.high.glb",
         "apps/web/public/models/suv.medium.glb",
-        "apps/web/public/models/suv.low.glb"
-      ]
+        "apps/web/public/models/suv.low.glb",
+        "apps/web/public/models/poster-suv.webp"
+      ],
+      "notes": "Poster webp is a rendered still of the same model (apps/web/scripts/make-posters.mjs), Stage 03 J6 fallback."
     },
     {
       "id": "wheel-aero",

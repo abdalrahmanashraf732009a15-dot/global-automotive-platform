@@ -1,13 +1,14 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import type { BuildComparison, BuildComparisonRow } from './builds.types';
 
-export interface BuildComparisonRow {
+interface Row {
   slot_id: string;
-  option_id: string | null;
-  material_id: string | null;
-  other_option_id: string | null;
-  other_material_id: string | null;
-  state: 'same' | 'changed' | 'only_in_a' | 'only_in_b';
+  option_a: string | null;
+  option_b: string | null;
+  material_a: string | null;
+  material_b: string | null;
+  state: BuildComparisonRow['state'];
 }
 
 /**
@@ -25,14 +26,28 @@ export class BuildsService {
     return rows.length === 1;
   }
 
-  async compare(buildA: string, buildB: string): Promise<BuildComparisonRow[]> {
+  async compare(buildA: string, buildB: string): Promise<BuildComparison> {
     for (const id of [buildA, buildB]) {
       if (!(await this.exists(id))) throw new NotFoundException(`saved build ${id} does not exist`);
     }
-    return this.db.query<BuildComparisonRow>(
-      `SELECT slot_id, option_id, other_option_id, material_id, other_material_id, state
+    const rows = await this.db.query<Row>(
+      `SELECT slot_id, option_a, option_b, material_a, material_b, state
          FROM compare_builds($1, $2)`,
       [buildA, buildB],
     );
+    const mapped: BuildComparisonRow[] = rows.map((r) => ({
+      slotId: r.slot_id,
+      optionA: r.option_a,
+      optionB: r.option_b,
+      materialA: r.material_a,
+      materialB: r.material_b,
+      state: r.state,
+    }));
+    return {
+      buildA,
+      buildB,
+      rows: mapped,
+      changedCount: mapped.filter((r) => r.state !== 'same').length,
+    };
   }
 }

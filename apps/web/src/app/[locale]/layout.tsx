@@ -38,7 +38,7 @@ type WerksMessages = {
   werks: {
     brand: string;
     skip: string;
-    nav: { catalog: string; studio: string; mods: string; garage: string };
+    nav: { catalog: string; studio: string; mods: string; garage: string; menu: string };
     langShort: string;
     langLabel: string;
     footer: { truth: string; sources: string; real: string; credits: string; rights: string };
@@ -78,15 +78,41 @@ export default async function LocaleLayout({
                 <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
                 <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
               </nav>
+              {/* Below 760px the four links live here instead of the hidden nav.
+                  <details> hands the toggle to the keyboard and works with no
+                  JavaScript at all, so the menu costs no hydration. */}
+              <details className="mmenu">
+                <summary>{w.nav.menu}</summary>
+                <div className="mmenu-panel">
+                  <nav aria-label={w.brand}>
+                    <ul>
+                      <li>
+                        <Link href={`/${locale}/cars`}>{w.nav.catalog}</Link>
+                      </li>
+                      <li>
+                        <Link href={`/${locale}/studio`}>{w.nav.studio}</Link>
+                      </li>
+                      <li>
+                        <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
+                      </li>
+                      <li>
+                        <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+              </details>
               {/* The language switch sits outside the nav so it stays reachable
                   when the nav links are hidden on narrow screens. */}
+              {/* The accessible name must contain the visible text, or WCAG 2.5.3
+                  (label in name) fails and axe reports label-content-name-mismatch. */}
               <Link
                 className="lang"
                 href={`/${other}`}
                 hrefLang={other}
                 lang={other}
                 dir={otherDir}
-                aria-label={w.langLabel}
+                aria-label={`${w.langShort} — ${w.langLabel}`}
               >
                 {w.langShort}
               </Link>

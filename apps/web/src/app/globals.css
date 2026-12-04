@@ -214,6 +214,68 @@ svg {
   border-color: var(--gap-fg-dim);
 }
 
+/* ---- Mobile menu: only below 760px ---- */
+.mmenu {
+  display: none;
+}
+.mmenu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--gap-line-strong);
+  font-family: var(--w-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+  cursor: pointer;
+  list-style: none;
+  transition:
+    color var(--gap-dur) var(--gap-ease),
+    border-color var(--gap-dur) var(--gap-ease);
+}
+.mmenu summary::-webkit-details-marker {
+  display: none;
+}
+.mmenu summary:hover,
+.mmenu[open] summary {
+  color: var(--gap-fg);
+  border-color: var(--gap-fg-dim);
+}
+.mmenu-panel {
+  position: fixed;
+  inset-inline: 0;
+  top: 60px;
+  z-index: 6;
+  background: var(--gap-surface);
+  border-bottom: 1px solid var(--gap-line-strong);
+  padding: 6px var(--w-gutter) 14px;
+}
+.mmenu-panel ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mmenu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--gap-line);
+  font-family: var(--w-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gap-fg);
+}
+.mmenu-panel li:last-child a {
+  border-bottom: 0;
+}
+
 /* ---- Hero ---- */
 .hero {
   position: relative;
@@ -761,9 +823,12 @@ th {
   }
 }
 @media (max-width: 760px) {
-  /* Nav links hide on narrow screens; the brand and the language switch stay. */
+  /* Nav links hide on narrow screens; the brand, the menu and the language switch stay. */
   .links {
     display: none;
+  }
+  .mmenu {
+    display: block;
   }
   .top .inner {
     gap: 12px;

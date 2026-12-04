@@ -200,7 +200,8 @@
       "catalog": "Catalog",
       "studio": "Studio",
       "mods": "Modifications",
-      "garage": "Garage"
+      "garage": "Garage",
+      "menu": "Menu"
     },
     "langShort": "ع",
     "langLabel": "Switch to Arabic",

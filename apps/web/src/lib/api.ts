@@ -65,6 +65,9 @@ export interface BuildComparisonRow {
   materialA: string | null;
   materialB: string | null;
   state: 'same' | 'changed' | 'only_in_a' | 'only_in_b';
+  slotName: string | null;
+  optionAName: string | null;
+  optionBName: string | null;
 }
 export interface BuildComparison {
   buildA: string;

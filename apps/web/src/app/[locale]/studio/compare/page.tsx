@@ -24,7 +24,12 @@ export default async function StudioCompare({
     slot: t('compare.slot'),
     buildA: t('compare.buildA'),
     buildB: t('compare.buildB'),
-    state: t('compare.state'),
+    states: {
+      changed: t('compare.states.changed'),
+      same: t('compare.states.same'),
+      only_in_a: t('compare.states.only_in_a'),
+      only_in_b: t('compare.states.only_in_b'),
+    },
   };
   return (
     <>

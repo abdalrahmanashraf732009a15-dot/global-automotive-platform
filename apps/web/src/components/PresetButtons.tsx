@@ -11,7 +11,7 @@ export default function PresetButtons({
   labels,
 }: {
   presets: CameraPreset[];
-  labels: { interior: string; exterior: string };
+  labels: { interior: string; exterior: string; codes: Record<string, string> };
 }) {
   return (
     <ul className="preset-list">
@@ -31,7 +31,7 @@ export default function PresetButtons({
               )
             }
           >
-            {p.code}
+            {labels.codes[p.code] ?? p.code}
           </button>
         </li>
       ))}

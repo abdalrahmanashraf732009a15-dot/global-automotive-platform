@@ -54,6 +54,7 @@ export default async function Studio({
             interior: t('presets.interior'),
             exterior: t('presets.exterior'),
             none: t('presets.none'),
+            codes: t.raw('presets.codes') as Record<string, string>,
           }}
         />
       )}

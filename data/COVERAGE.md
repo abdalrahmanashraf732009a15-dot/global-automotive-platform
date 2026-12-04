@@ -8,8 +8,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **29**
 - Variants (trims / engine versions as listed on the source page): **76**
-- Field values present: **1211** of 2508 possible (48.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1211 of 1211** (100.0%)
+- Field values present: **1212** of 2584 possible (46.9%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1212 of 1212** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
@@ -18,6 +18,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | --- | ---: | ---: |
 | body_style | 14 / 76 | 18% |
 | fuel_type | 38 / 76 | 50% |
+| electrification | 1 / 76 | 1% |
 | displacement_l | 71 / 76 | 93% |
 | displacement_cc | 4 / 76 | 5% |
 | cylinders | 52 / 76 | 68% |
@@ -54,32 +55,32 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 | Make | Model | Market | Variants | Fields present | % of possible |
 | --- | --- | --- | ---: | ---: | ---: |
-| chery | Tiggo 7 Pro | Egypt | 1 | 10 | 30% |
+| chery | Tiggo 7 Pro | Egypt | 1 | 10 | 29% |
 | chevrolet | Tahoe | Middle East (Arabia) | 1 | 4 | 12% |
-| lexus | ES | Saudi Arabia | 2 | 38 | 58% |
-| lexus | LX | Saudi Arabia | 3 | 53 | 54% |
-| lexus | RX | Saudi Arabia | 3 | 55 | 56% |
+| lexus | ES | Saudi Arabia | 2 | 38 | 56% |
+| lexus | LX | Saudi Arabia | 3 | 53 | 52% |
+| lexus | RX | Saudi Arabia | 3 | 55 | 54% |
 | mg | HS | Egypt | 2 | 12 | 18% |
 | mg | MG5 | Egypt | 1 | 6 | 18% |
 | mg | ZS | Egypt | 2 | 12 | 18% |
-| mitsubishi | L200 | Saudi Arabia | 2 | 30 | 45% |
-| mitsubishi | Montero Sport | Saudi Arabia | 3 | 38 | 38% |
-| mitsubishi | Outlander | Saudi Arabia | 1 | 13 | 39% |
-| mitsubishi | Xpander | Saudi Arabia | 1 | 10 | 30% |
-| nissan | Kicks | Saudi Arabia | 1 | 20 | 61% |
-| nissan | Patrol | Saudi Arabia | 5 | 110 | 67% |
-| nissan | Sentra | Egypt | 1 | 22 | 67% |
-| nissan | Sunny | Egypt | 2 | 41 | 62% |
-| nissan | X-Trail | Egypt | 1 | 18 | 55% |
-| toyota | Camry | Saudi Arabia | 2 | 28 | 42% |
-| toyota | Corolla | Saudi Arabia | 3 | 27 | 27% |
+| mitsubishi | L200 | Saudi Arabia | 2 | 30 | 44% |
+| mitsubishi | Montero Sport | Saudi Arabia | 3 | 38 | 37% |
+| mitsubishi | Outlander | Saudi Arabia | 1 | 13 | 38% |
+| mitsubishi | Xpander | Saudi Arabia | 1 | 10 | 29% |
+| nissan | Kicks | Saudi Arabia | 1 | 20 | 59% |
+| nissan | Patrol | Saudi Arabia | 5 | 110 | 65% |
+| nissan | Sentra | Egypt | 1 | 22 | 65% |
+| nissan | Sunny | Egypt | 2 | 41 | 60% |
+| nissan | X-Trail | Egypt | 1 | 19 | 56% |
+| toyota | Camry | Saudi Arabia | 2 | 28 | 41% |
+| toyota | Corolla | Saudi Arabia | 3 | 27 | 26% |
 | toyota | Corolla Cross | Saudi Arabia | 1 | 8 | 24% |
-| toyota | Fortuner | Saudi Arabia | 4 | 64 | 48% |
-| toyota | Hilux | Saudi Arabia | 9 | 180 | 61% |
-| toyota | Innova | Saudi Arabia | 3 | 42 | 42% |
-| toyota | Land Cruiser 300 | Saudi Arabia | 3 | 51 | 52% |
-| toyota | Land Cruiser 70 Pickup | Saudi Arabia | 7 | 132 | 57% |
-| toyota | Land Cruiser Prado | Saudi Arabia | 6 | 108 | 55% |
-| toyota | RAV4 | Saudi Arabia | 3 | 43 | 43% |
-| toyota | Raize | Saudi Arabia | 2 | 22 | 33% |
-| toyota | Yaris | Saudi Arabia | 1 | 14 | 42% |
+| toyota | Fortuner | Saudi Arabia | 4 | 64 | 47% |
+| toyota | Hilux | Saudi Arabia | 9 | 180 | 59% |
+| toyota | Innova | Saudi Arabia | 3 | 42 | 41% |
+| toyota | Land Cruiser 300 | Saudi Arabia | 3 | 51 | 50% |
+| toyota | Land Cruiser 70 Pickup | Saudi Arabia | 7 | 132 | 55% |
+| toyota | Land Cruiser Prado | Saudi Arabia | 6 | 108 | 53% |
+| toyota | RAV4 | Saudi Arabia | 3 | 43 | 42% |
+| toyota | Raize | Saudi Arabia | 2 | 22 | 32% |
+| toyota | Yaris | Saudi Arabia | 1 | 14 | 41% |

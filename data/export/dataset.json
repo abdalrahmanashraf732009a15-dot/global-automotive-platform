@@ -134,6 +134,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Chery Egypt (chery-eg.com)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": [
@@ -243,6 +255,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Chevrolet Arabia (chevroletarabia.com)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": [
@@ -631,7 +655,21 @@
      "value": 2.5,
      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "lx",
@@ -1162,7 +1200,21 @@
      "value": 98.0,
      "reason": "the same page publishes 110.0 for LX 600 BB, fuel_tank_l should not differ between rows of one model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "rx",
@@ -1702,7 +1754,21 @@
      "value": 65.0,
      "reason": "the same page publishes 67.5 for RX 350 BB, fuel_tank_l should not differ between rows of one model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "hs",
@@ -1893,6 +1959,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.mgmotor.com.eg/model/new-hs",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "MG Motor Egypt (mgmotor.com.eg)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": [
@@ -2031,6 +2109,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.mgmotor.com.eg/model/mg5/",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "MG Motor Egypt (mgmotor.com.eg)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": [
@@ -2240,6 +2330,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "MG Motor Egypt (mgmotor.com.eg)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": [
@@ -2602,7 +2704,22 @@
      "value": null,
      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+     "status": "published",
+     "price_min": 113011,
+     "price_max": 121061,
+     "price_currency": "SAR",
+     "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+   }
   },
   {
    "id": "montero-sport",
@@ -3046,7 +3163,22 @@
      "value": 68.0,
      "reason": "the same page publishes 70.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+     "status": "published",
+     "price_min": 136861,
+     "price_max": 185161,
+     "price_currency": "SAR",
+     "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+   }
   },
   {
    "id": "outlander",
@@ -3223,7 +3355,22 @@
      "value": null,
      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+     "status": "published",
+     "price_min": 108006,
+     "price_max": 161011,
+     "price_currency": "SAR",
+     "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+   }
   },
   {
    "id": "xpander",
@@ -3378,7 +3525,22 @@
      "value": null,
      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+     "status": "published",
+     "price_min": 88456,
+     "price_max": 88456,
+     "price_currency": "SAR",
+     "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+    }
+   }
   },
   {
    "id": "kicks",
@@ -3573,7 +3735,21 @@
      "value": null,
      "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "patrol",
@@ -4506,7 +4682,21 @@
      "value": 386.0,
      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "sentra",
@@ -4713,6 +4903,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Nissan Egypt (en.nissan.com.eg)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": []
@@ -5089,6 +5291,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Nissan Egypt (en.nissan.com.eg)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": []
@@ -5230,6 +5444,13 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Drivetrain 2WD",
        "derived_from": "drivetrain"
+      },
+      "electrification": {
+       "value": "hybrid",
+       "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "Fuel Type Petrol / Electric",
+       "derived_from": "fuel_type"
       }
      },
      "unavailable": [
@@ -5273,6 +5494,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "official_brand_site",
+     "distributor": "Nissan Egypt (en.nissan.com.eg)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": [
@@ -5564,7 +5797,21 @@
      ]
     }
    ],
-   "needs_second_source": []
+   "needs_second_source": [],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "corolla-cross",
@@ -5686,6 +5933,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": []
@@ -6041,7 +6300,21 @@
      "value": null,
      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "fortuner",
@@ -6629,7 +6902,21 @@
      "value": 6.0,
      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "hilux",
@@ -8159,7 +8446,21 @@
      "value": 2.0,
      "reason": "the same page publishes 6.0 for DC-GL 2.7L- 4X4 MT, seats should not differ between rows of one model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "innova",
@@ -8562,7 +8863,21 @@
      ]
     }
    ],
-   "needs_second_source": []
+   "needs_second_source": [],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "land-cruiser-300",
@@ -9034,7 +9349,21 @@
      "value": 98.0,
      "reason": "the same page publishes 110.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "land-cruiser-70-pickup",
@@ -10217,7 +10546,21 @@
      "value": 130.0,
      "reason": "the same page publishes 180.0 for DX - SC 4x4 AT | DLX1 - SC 4x4 AT, fuel_tank_l should not differ between rows of one model"
     }
-   ]
+   ],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "land-cruiser-prado",
@@ -11154,7 +11497,21 @@
      ]
     }
    ],
-   "needs_second_source": []
+   "needs_second_source": [],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "raize",
@@ -11386,7 +11743,21 @@
      ]
     }
    ],
-   "needs_second_source": []
+   "needs_second_source": [],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   },
   {
    "id": "rav4",
@@ -11822,6 +12193,18 @@
      "checked_at": "2026-12-04",
      "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
     }
    },
    "needs_second_source": []
@@ -11969,7 +12352,21 @@
      ]
     }
    ],
-   "needs_second_source": []
+   "needs_second_source": [],
+   "field_status": {
+    "price": {
+     "price_source_type": "distributor",
+     "distributor": "Abdul Latif Jameel (ALJ)",
+     "checked_at": "2026-12-04",
+     "expires_at": "2027-01-18",
+     "review_queue_days": 45,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+     "status": "no price published on the source page when checked on 2026-12-04",
+     "price_min": null,
+     "price_max": null,
+     "price_currency": null
+    }
+   }
   }
  ]
 }

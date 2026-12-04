@@ -135,6 +135,13 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Drivetrain 2WD",
           "derived_from": "drivetrain"
+        },
+        "electrification": {
+          "value": "hybrid",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol / Electric",
+          "derived_from": "fuel_type"
         }
       },
       "unavailable": [

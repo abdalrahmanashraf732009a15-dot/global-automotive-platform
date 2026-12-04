@@ -482,6 +482,7 @@ nissan,Sunny,Egypt,SUNNY Base AT,price_min,820000,EGP,https://en.nissan.com.eg/v
 nissan,Sunny,Egypt,SUNNY Base AT,price_max,820000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
 nissan,Sunny,Egypt,SUNNY Base AT,price_currency,EGP,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
 nissan,X-Trail,Egypt,Acenta Premium,fuel_type,Petrol / Electric,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,Fuel Type Petrol / Electric
+nissan,X-Trail,Egypt,Acenta Premium,electrification,hybrid,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,Fuel Type Petrol / Electric
 nissan,X-Trail,Egypt,Acenta Premium,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Engine capacity, cc 1,498"
 nissan,X-Trail,Egypt,Acenta Premium,cylinders,3,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"No. of cylinders, configuration 3, in line"
 nissan,X-Trail,Egypt,Acenta Premium,power_ps,204,PS,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Max. engine power, PS (kW) @ rpm 204 (150) @ 4,600"

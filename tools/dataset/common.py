@@ -18,6 +18,7 @@ RETRIEVED_AT = "2026-12-04"
 FIELDS = [
     "body_style",
     "fuel_type",
+    "electrification",
     "displacement_l",
     "displacement_cc",
     "cylinders",
@@ -67,6 +68,7 @@ DEFINITION = {
     "fuel_tank_l": "published tank capacity for that body",
     "price_min": "published price, lowest figure for that variant",
     "price_max": "published price, highest figure for that variant",
+    "electrification": "whether the published powertrain includes an electric motor",
     "transmission_code": "controlled value of the published transmission",
     "drivetrain_code": "controlled value of the published drivetrain",
 }

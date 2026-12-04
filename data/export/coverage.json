@@ -3,6 +3,7 @@
  "schema_fields": [
   "body_style",
   "fuel_type",
+  "electrification",
   "displacement_l",
   "displacement_cc",
   "cylinders",
@@ -38,8 +39,8 @@
  "retrieved_at": "2026-12-04",
  "models": 29,
  "variants": 76,
- "values_present": 1211,
- "values_possible": 2508,
+ "values_present": 1212,
+ "values_possible": 2584,
  "values_without_source": 0,
  "per_field": {
   "body_style": {
@@ -48,6 +49,10 @@
   },
   "fuel_type": {
    "variants": 38,
+   "of": 76
+  },
+  "electrification": {
+   "variants": 1,
    "of": 76
   },
   "displacement_l": {
@@ -293,7 +298,7 @@
    "model": "X-Trail",
    "market": "Egypt",
    "variants": 1,
-   "values_present": 18
+   "values_present": 19
   },
   {
    "make": "toyota",

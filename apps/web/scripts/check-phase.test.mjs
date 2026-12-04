@@ -63,6 +63,51 @@ test('refusal 3: private mode refuses a production origin', () => {
   assert.match(r.stderr, /https:\/\/yourcar\.example/);
 });
 
+test('refusal 4: NODE_ENV=production with no GAP_PHASE is refused', () => {
+  const r = run({ NODE_ENV: 'production' });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /NODE_ENV=production with no GAP_PHASE set/);
+});
+
+test('production passes once the phase is stated as private', () => {
+  const r = run({
+    NODE_ENV: 'production',
+    GAP_PHASE: 'private',
+    WEB_ORIGIN: 'http://localhost:3000',
+  });
+  assert.equal(r.code, 0);
+  assert.match(r.stdout, /phase gate: ok \(GAP_PHASE=private/);
+});
+
+test('a comma-separated WEB_ORIGIN is split like the API splits it, and a public origin in it is refused', () => {
+  const r = run({
+    GAP_PHASE: 'private',
+    WEB_ORIGIN: 'http://localhost:3000,https://yourcar.example',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /refuses a production origin/);
+  assert.match(r.stderr, /https:\/\/yourcar\.example/);
+});
+
+test('a comma-separated WEB_ORIGIN of only localhost spellings passes', () => {
+  const r = run({
+    GAP_PHASE: 'private',
+    WEB_ORIGIN: ' http://localhost:3000 , http://127.0.0.1:3000 ,http://[::1]:3000 ',
+  });
+  assert.equal(r.code, 0);
+  assert.match(r.stdout, /phase gate: ok \(GAP_PHASE=private, localhost only\)/);
+});
+
+test('public mode with one https origin in a comma list and the assertion passes', () => {
+  const r = run({
+    GAP_PHASE: 'public',
+    GAP_LICENSED_ASSETS_CONFIRMED: 'true',
+    WEB_ORIGIN: 'http://localhost:3000,https://yourcar.example',
+  });
+  assert.equal(r.code, 0);
+  assert.match(r.stdout, /origins https:\/\/yourcar\.example/);
+});
+
 test('the gate still passes for the private localhost demo', () => {
   const r = run({ GAP_PHASE: 'private', WEB_ORIGIN: 'http://localhost:3000' });
   assert.equal(r.code, 0);

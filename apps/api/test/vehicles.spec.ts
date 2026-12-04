@@ -179,7 +179,7 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
 
   it('with an approved licensed 3D model the stored level 4 is shown', async () => {
     await db.query(
-      `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id) VALUES ($1,$2,'Test model','published',$3)`,
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count) VALUES ($1,$2,'Test model','published',$3,250000)`,
       [ids.model, genId, ids.license],
     );
     expect((await detail()).contentLevel).toBe(4);

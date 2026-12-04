@@ -167,7 +167,12 @@ The studio and car-detail UI slice is built, on the same branch:
   service joins `vehicle_customization_slots.node_name` and `customization_options.name`, so a
   row reads `paint_body · Fixture Red · Fixture Blue`, not two UUIDs. The state is localized
   (مختلف / changed) and sits under the slot name; the build headers are A and B (أ / ب) so they
-  render at 390px without clipping. When a name is genuinely absent the id is shown as the
+  render at 390px without clipping. Slot codes are localized through `studio.compare.slots`
+  (طلاء الهيكل / Body paint, شعار الفئة / Trim badge) with underscores turned into spaces as the
+  fallback and the id only when the slot row is gone.
+  **Known limitation:** slot codes are open-ended, so a slot with no label in the message files
+  reads as its code with underscores spaced out. One line per new slot in `ar.json` and
+  `en.json` is the fix, and it is not automated. When a name is genuinely absent the id is shown as the
   fallback - in the fixture screenshots nothing falls back, so no id is visible.
 - `studio.presets.*`, `studio.compare.*` in `ar.json` and `en.json`; `.presets`, `.compare`,
   `.preset-btn`, `.compare-table`, `.compare-state` in `globals.css` on the WERKS palette.

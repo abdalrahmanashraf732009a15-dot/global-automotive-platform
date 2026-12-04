@@ -168,8 +168,13 @@ DECLARE
   opt_category_code text;
   prod_category_code text;
   is_wheel boolean;
-  verified integer;
-  missing_specs integer;
+  v_generation uuid;
+  v_production_year uuid;
+  matched integer;
+  diameter numeric;
+  width numeric;
+  bolt_pattern text;
+  offset_mm numeric;
 BEGIN
   SELECT o.product_id, cc.code
     INTO opt_product, opt_category_code
@@ -181,6 +186,14 @@ BEGIN
     RETURN NEW; -- a purely parametric option (paint, environment) has no fitment
   END IF;
 
+  -- The vehicle this slot belongs to: a slot hangs off a 3D model, and the model
+  -- carries the generation and, when it is year-specific, one production year.
+  SELECT m.generation_id, m.production_year_id
+    INTO v_generation, v_production_year
+  FROM vehicle_customization_slots s
+  JOIN vehicle_3d_models m ON m.id = s.vehicle_3d_model_id
+  WHERE s.id = NEW.slot_id;
+
   SELECT pc.code INTO prod_category_code
   FROM products p JOIN product_categories pc ON pc.id = p.category_id
   WHERE p.id = opt_product;
@@ -188,28 +201,85 @@ BEGIN
   is_wheel := (coalesce(opt_category_code, '') ILIKE '%wheel%')
            OR (coalesce(prod_category_code, '') ILIKE '%wheel%');
 
-  SELECT count(*) INTO verified
+  -- A verified record counts only when its scope actually covers this vehicle: the
+  -- same generation, or a year, trim or configuration that belongs to that
+  -- generation (and to the model's year, when the model pins one). A verified
+  -- record for some other vehicle never satisfies the gate.
+  SELECT count(*) INTO matched
   FROM compatibility_records cr
-  WHERE cr.product_id = opt_product AND cr.verification_status = 'verified';
+  WHERE cr.product_id = opt_product
+    AND cr.verification_status = 'verified'
+    AND (
+      (cr.generation_id IS NOT NULL AND cr.generation_id = v_generation)
+      OR (cr.production_year_id IS NOT NULL AND cr.production_year_id = v_production_year)
+      OR (cr.trim_id IS NOT NULL AND EXISTS (
+            SELECT 1
+            FROM trims t
+            JOIN production_years py ON py.id = t.production_year_id
+            WHERE t.id = cr.trim_id
+              AND py.generation_id = v_generation
+              AND (v_production_year IS NULL OR py.id = v_production_year)))
+      OR (cr.vehicle_configuration_id IS NOT NULL AND EXISTS (
+            SELECT 1
+            FROM vehicle_configurations vc
+            JOIN trims t ON t.id = vc.trim_id
+            JOIN production_years py ON py.id = t.production_year_id
+            WHERE vc.id = cr.vehicle_configuration_id
+              AND py.generation_id = v_generation
+              AND (v_production_year IS NULL OR py.id = v_production_year)))
+    );
 
-  IF verified = 0 THEN
-    RAISE EXCEPTION 'standard 4: option % offers product % with no verified compatibility record',
-      NEW.option_id, opt_product
+  IF matched = 0 THEN
+    RAISE EXCEPTION 'standard 4: option % offers product %, and no verified compatibility record covers vehicle generation % (production year %)',
+      NEW.option_id, opt_product, v_generation, v_production_year
       USING ERRCODE = 'check_violation';
   END IF;
 
   IF is_wheel THEN
-    SELECT count(*) INTO missing_specs
-    FROM (VALUES ('diameter_in'), ('width_in'), ('bolt_pattern'), ('offset_mm')) AS need(code)
-    WHERE NOT EXISTS (
-      SELECT 1 FROM product_specifications ps
-      JOIN specification_definitions sd ON sd.id = ps.definition_id
-      WHERE ps.product_id = opt_product AND sd.scope = 'product' AND sd.code = need.code
-    );
+    -- Presence is not enough: the four values have to be usable. A wheel with no
+    -- diameter, a negative width, a bolt pattern that is not "5x120" shaped, or an
+    -- offset outside what a car can take is not a fitment, whatever rows exist.
+    SELECT ps.value_number INTO diameter
+    FROM product_specifications ps
+    JOIN specification_definitions sd ON sd.id = ps.definition_id
+    WHERE ps.product_id = opt_product AND sd.scope = 'product' AND sd.code = 'diameter_in';
 
-    IF missing_specs > 0 THEN
-      RAISE EXCEPTION 'standard 4: wheel product % is missing % of the four required wheel specs (diameter_in, width_in, bolt_pattern, offset_mm)',
-        opt_product, missing_specs
+    IF diameter IS NULL OR diameter <= 0 OR diameter > 30 THEN
+      RAISE EXCEPTION 'standard 4: wheel product % has no usable diameter_in (needs a positive diameter in inches, at most 30)',
+        opt_product
+        USING ERRCODE = 'check_violation';
+    END IF;
+
+    SELECT ps.value_number INTO width
+    FROM product_specifications ps
+    JOIN specification_definitions sd ON sd.id = ps.definition_id
+    WHERE ps.product_id = opt_product AND sd.scope = 'product' AND sd.code = 'width_in';
+
+    IF width IS NULL OR width <= 0 OR width > 20 THEN
+      RAISE EXCEPTION 'standard 4: wheel product % has no usable width_in (needs a positive width in inches, at most 20)',
+        opt_product
+        USING ERRCODE = 'check_violation';
+    END IF;
+
+    SELECT ps.value_text INTO bolt_pattern
+    FROM product_specifications ps
+    JOIN specification_definitions sd ON sd.id = ps.definition_id
+    WHERE ps.product_id = opt_product AND sd.scope = 'product' AND sd.code = 'bolt_pattern';
+
+    IF bolt_pattern IS NULL OR bolt_pattern !~ '^[0-9]{1,2}x[0-9]{2,3}(\.[0-9]+)?$' THEN
+      RAISE EXCEPTION 'standard 4: wheel product % has no usable bolt_pattern (needs a PCD such as 5x120 or 5x120.65)',
+        opt_product
+        USING ERRCODE = 'check_violation';
+    END IF;
+
+    SELECT ps.value_number INTO offset_mm
+    FROM product_specifications ps
+    JOIN specification_definitions sd ON sd.id = ps.definition_id
+    WHERE ps.product_id = opt_product AND sd.scope = 'product' AND sd.code = 'offset_mm';
+
+    IF offset_mm IS NULL OR offset_mm < -60 OR offset_mm > 80 THEN
+      RAISE EXCEPTION 'standard 4: wheel product % has no usable offset_mm (needs an ET between -60 and 80 mm)',
+        opt_product
         USING ERRCODE = 'check_violation';
     END IF;
   END IF;

@@ -1,13 +1,14 @@
 import { Controller, Get, Inject, ServiceUnavailableException } from '@nestjs/common';
-import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiProperty, ApiTags } from '@nestjs/swagger';
+import { ApiErrors } from '../common/error-response';
 import { APP_CONFIG, AppConfig } from '../config/env';
 import { Db } from '../db/db.module';
 
 class HealthResponse {
-  status!: 'ok';
-  database!: 'up';
-  build!: string;
-  uptimeSeconds!: number;
+  @ApiProperty({ enum: ['ok'] }) status!: 'ok';
+  @ApiProperty({ enum: ['up'] }) database!: 'up';
+  @ApiProperty({ description: 'Git sha of the running build' }) build!: string;
+  @ApiProperty() uptimeSeconds!: number;
 }
 
 @ApiTags('health')
@@ -20,6 +21,7 @@ export class HealthController {
 
   @Get()
   @ApiOkResponse({ type: HealthResponse, description: 'Liveness, database ping and build sha' })
+  @ApiErrors(503)
   async check(): Promise<HealthResponse> {
     try {
       await this.db.query('SELECT 1');

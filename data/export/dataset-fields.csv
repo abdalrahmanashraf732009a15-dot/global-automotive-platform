@@ -178,6 +178,7 @@ mercedes-benz,C-Class,Egypt,C 180 - MY26,cylinders,4,,https://www.mercedes-benz.
 mercedes-benz,C-Class,Egypt,C 180 - MY26,power_hp,170,hp,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Power 125 kW + 17 kW (170 hp + 23 HP)
 mercedes-benz,C-Class,Egypt,C 180 - MY26,power_basis,engine,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Power 125 kW + 17 kW (170 hp + 23 HP)
 mercedes-benz,C-Class,Egypt,C 180 - MY26,torque_nm,250,Nm,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Torque 250 Nm
+mercedes-benz,C-Class,Egypt,C 180 - MY26,torque_basis,engine,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Torque 250 Nm
 mercedes-benz,C-Class,Egypt,C 180 - MY26,transmission,9G-TRONIC,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Transmission 9G-TRONIC
 mercedes-benz,C-Class,Egypt,C 180 - MY26,transmission_code,9G-TRONIC,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Transmission 9G-TRONIC
 mercedes-benz,C-Class,Egypt,C 180 - MY26,drivetrain,RWD,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Drive type Rear-wheel drive

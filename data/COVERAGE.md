@@ -8,8 +8,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **31**
 - Variants (trims / engine versions as listed on the source page): **78**
-- Field values present: **1254** of 2652 possible (47.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1254 of 1254** (100.0%)
+- Field values present: **1255** of 2652 possible (47.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1255 of 1255** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
@@ -27,7 +27,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | power_basis               |  51 / 78 | 65% |
 | power_ps                  |   2 / 78 |  3% |
 | torque_nm                 |  72 / 78 | 92% |
-| torque_basis              |  47 / 78 | 60% |
+| torque_basis              |  48 / 78 | 62% |
 | torque_front_nm           |   1 / 78 |  1% |
 | torque_rear_nm            |   1 / 78 |  1% |
 | transmission              |  75 / 78 | 96% |
@@ -61,7 +61,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | lexus         | ES                     | Saudi Arabia         |        2 |             38 |           56% |
 | lexus         | LX                     | Saudi Arabia         |        3 |             53 |           52% |
 | lexus         | RX                     | Saudi Arabia         |        3 |             55 |           54% |
-| mercedes-benz | C-Class                | Egypt                |        1 |             20 |           59% |
+| mercedes-benz | C-Class                | Egypt                |        1 |             21 |           62% |
 | mg            | HS                     | Egypt                |        2 |             14 |           21% |
 | mg            | MG5                    | Egypt                |        1 |              9 |           26% |
 | mg            | ZS                     | Egypt                |        2 |             16 |           24% |

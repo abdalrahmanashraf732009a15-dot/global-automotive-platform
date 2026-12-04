@@ -149,6 +149,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_front_nm",
@@ -312,6 +313,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_front_nm",
@@ -473,6 +475,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_front_nm",
@@ -621,6 +624,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_nm",
@@ -770,6 +774,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_nm",
@@ -921,6 +926,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_nm",
@@ -1070,6 +1076,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_ps",
         "torque_nm",

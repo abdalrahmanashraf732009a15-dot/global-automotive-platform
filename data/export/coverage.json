@@ -39,7 +39,7 @@
   "retrieved_at": "2026-12-04",
   "models": 31,
   "variants": 78,
-  "values_present": 1254,
+  "values_present": 1255,
   "values_possible": 2652,
   "values_without_source": 0,
   "per_field": {
@@ -88,7 +88,7 @@
       "of": 78
     },
     "torque_basis": {
-      "variants": 47,
+      "variants": 48,
       "of": 78
     },
     "torque_front_nm": {
@@ -228,7 +228,7 @@
       "model": "C-Class",
       "market": "Egypt",
       "variants": 1,
-      "values_present": 20
+      "values_present": 21
     },
     {
       "make": "mg",

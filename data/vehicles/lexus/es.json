@@ -145,6 +145,7 @@
       },
       "unavailable": [
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_basis",
@@ -315,6 +316,7 @@
       },
       "unavailable": [
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_basis",

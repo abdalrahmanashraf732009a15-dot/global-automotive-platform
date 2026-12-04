@@ -55,7 +55,9 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
         }}
       />
       <h2>{t('credits')}</h2>
-      <ul>
+      {/* The attribution text carries long licence URLs. Without this they push the
+          page wider than a phone, and the studio scrolls sideways on mobile. */}
+      <ul className="credits">
         {licenses.assets.map((a) => (
           <li key={a.id} dir="ltr">
             {a.attributionText}

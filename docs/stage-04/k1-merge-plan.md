@@ -11,16 +11,16 @@ order, each as a merge commit (not squash). Main is now `e1777ddb8906957bd7569b5
 (after #20). Heads are the second parent of each merge commit. Runs were attempt 1, every
 job success, on that exact head.
 
-| Order | PR  | Branch                  | Head merged                                | CI run      | Merge commit                               |
-| ----- | --- | ----------------------- | ------------------------------------------ | ----------- | ------------------------------------------ |
-| 1     | #13 | fix/stage-02-1          | 37814498a3b6e54c1e64250a0b94d2482e4755a4   | 47179551243 | b6ac8a7fe1ad5041bdb3bcee312e789399f3e474   |
-| 2     | #14 | feat/s03-j1-fonts-gates | 02ea85b1066c292f2de77502396e30e88f8616aa   | 47322204585 | 5e519bada4b20f71e9caf32dfef68d0bbd472757   |
-| 3     | #15 | feat/s03-j2-ratelimit   | 4955860558436d8c972f851f5ffc0d76e34ec9aa   | 47323722024 | 1401140a81506e6f28e4541a5ab633a5f8c28291   |
-| 4     | #16 | feat/s03-j3-db-types    | 50430b842fd5b77e388a96cfd466a161034090da   | 47328548369 | 809c4c1bc98b1f7efc10285c9bd984db5e62bcb3   |
-| 5     | #17 | feat/s03-j4-media       | da0533ac1349e863d1b53263a55fb7a40fab9c56   | 47330126433 | 1078522c92c01c604aae7dc2974f6769f3c62dfe   |
-| 6     | #18 | feat/s03-j5-admin       | 92f95ce10cb09ef8c70dea8432783eee0704c678   | 47331617841 | 94f16f9b1bd1c0c55c68359f9e809e78c0687123   |
-| 7     | #19 | feat/s03-j6-3d-harness  | 66bbc7bf7be8e04586a5ce6ea819f2fb56367df7   | 47332222355 | 27fd15d2a845c85e28e2285de8248647ced9b635   |
-| 8     | #20 | feat/s03-j7-assurance   | 9f04b5078f25947fc69c2e5c626166a488cedd46   | 47333045455 | e1777ddb8906957bd7569b575bb2028144e85562   |
+| Order | PR  | Branch                  | Head merged                              | CI run      | Merge commit                             |
+| ----- | --- | ----------------------- | ---------------------------------------- | ----------- | ---------------------------------------- |
+| 1     | #13 | fix/stage-02-1          | 37814498a3b6e54c1e64250a0b94d2482e4755a4 | 47179551243 | b6ac8a7fe1ad5041bdb3bcee312e789399f3e474 |
+| 2     | #14 | feat/s03-j1-fonts-gates | 02ea85b1066c292f2de77502396e30e88f8616aa | 47322204585 | 5e519bada4b20f71e9caf32dfef68d0bbd472757 |
+| 3     | #15 | feat/s03-j2-ratelimit   | 4955860558436d8c972f851f5ffc0d76e34ec9aa | 47323722024 | 1401140a81506e6f28e4541a5ab633a5f8c28291 |
+| 4     | #16 | feat/s03-j3-db-types    | 50430b842fd5b77e388a96cfd466a161034090da | 47328548369 | 809c4c1bc98b1f7efc10285c9bd984db5e62bcb3 |
+| 5     | #17 | feat/s03-j4-media       | da0533ac1349e863d1b53263a55fb7a40fab9c56 | 47330126433 | 1078522c92c01c604aae7dc2974f6769f3c62dfe |
+| 6     | #18 | feat/s03-j5-admin       | 92f95ce10cb09ef8c70dea8432783eee0704c678 | 47331617841 | 94f16f9b1bd1c0c55c68359f9e809e78c0687123 |
+| 7     | #19 | feat/s03-j6-3d-harness  | 66bbc7bf7be8e04586a5ce6ea819f2fb56367df7 | 47332222355 | 27fd15d2a845c85e28e2285de8248647ced9b635 |
+| 8     | #20 | feat/s03-j7-assurance   | 9f04b5078f25947fc69c2e5c626166a488cedd46 | 47333045455 | e1777ddb8906957bd7569b575bb2028144e85562 |
 
 Run URL: `https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/actions/runs/<id>`.
 

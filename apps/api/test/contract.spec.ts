@@ -127,8 +127,12 @@ describe('API contract vs docs/api/openapi.json', () => {
       .expect(200);
     check('POST', '/auth/refresh', 200, refresh.body);
     const rt2 = cookieValue(refresh.headers['set-cookie'], 'gap_rt') as string;
-    await request(http).post('/auth/logout').set('Cookie', `gap_rt=${rt2}`).expect(204);
-    covered.add('POST /auth/logout');
+    const logout = await request(http)
+      .post('/auth/logout')
+      .set('Cookie', `gap_rt=${rt2}`)
+      .expect(204);
+    // 204 has no body schema: recorded in the "no documented schema" list.
+    check('POST', '/auth/logout', 204, logout.body);
 
     const me = await request(http).get('/users/me').set(bearer(userTok)).expect(200);
     check('GET', '/users/me', 200, me.body);

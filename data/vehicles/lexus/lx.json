@@ -171,7 +171,39 @@
       "notes": [
         "merged with the row published as 'LX 600 VP': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["LX 600 BB", "LX 600 VP"]
+      "trim_list": ["LX 600 BB", "LX 600 VP"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["LX 600 VP"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "seats",
+            "kept_value": 7,
+            "kept_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+            "dropped_value": 4,
+            "dropped_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+            "dropped_row": "LX 600 VP"
+          },
+          {
+            "field": "boot_capacity_l",
+            "kept_value": 982,
+            "kept_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+            "dropped_value": 767,
+            "dropped_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+            "dropped_row": "LX 600 VP"
+          }
+        ],
+        "trims": ["LX 600 BB", "LX 600 VP"]
+      }
     },
     {
       "name": "LX 600 FF",
@@ -467,7 +499,16 @@
       "notes": [
         "merged with the row published as 'LX 700h BH': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["LX 700h BH", "LX 700h OH"]
+      "trim_list": ["LX 700h BH", "LX 700h OH"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["LX 700h BH"],
+        "inherited_fields": [],
+        "identity_matched_on": ["engine", "power/torque", "dimensions"],
+        "identity_wildcard": ["transmission", "drivetrain"],
+        "conflicting_fields": [],
+        "trims": ["LX 700h BH", "LX 700h OH"]
+      }
     }
   ],
   "needs_second_source": [

@@ -15,6 +15,7 @@ independent second source to agree.
 import json
 import re
 import statistics
+import sys
 from pathlib import Path
 from common import format_dataset
 
@@ -168,9 +169,20 @@ def same_page_contradiction(model):
     return flags
 
 
+BASELINE = ROOT / "data" / "VALIDATION-BASELINE.json"
+
+
+def _fingerprint(keys):
+    import hashlib
+
+    return hashlib.sha256("\n".join(sorted(keys)).encode("utf-8")).hexdigest()
+
+
 def main():
+    args = sys.argv[1:]
     total = 0
     report = []
+    keys = []
     for f in sorted((ROOT / "data" / "vehicles").glob("*/*.json")):
         model = json.loads(f.read_text(encoding="utf-8"))
         flags = (
@@ -188,15 +200,48 @@ def main():
         f.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         total += len(flags)
         for fl in flags:
+            keys.append(f"{model['make']} {model['model']}|{fl['variant']}|{fl['field']}")
             report.append(f"- {model['make']} {model['model']} | {fl['variant']} | {fl['field']} = {fl['value']} | {fl['reason']}")
     lines = ["# Values waiting for a second source", "",
              "Written by `tools/dataset/validate.py`. A flagged value is not published until an",
              "independent second source agrees with it.", "",
              f"- Flagged values: **{total}**", ""] + report
     (ROOT / "data" / "NEEDS-SECOND-SOURCE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    by_model = {}
+    for k in keys:
+        model = k.split("|")[0]
+        by_model[model] = by_model.get(model, 0) + 1
+    state = {"generated_by": "tools/dataset/validate.py", "flagged": total, "by_model": by_model, "fingerprint": _fingerprint(keys)}
+
+    if "--write-baseline" in args:
+        BASELINE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print("flagged", total, "(baseline written)")
+        return 0
+
+    if "--baseline" in args:
+        if not BASELINE.exists():
+            print("no baseline at data/VALIDATION-BASELINE.json; run with --write-baseline and commit it")
+            return 1
+        base = json.loads(BASELINE.read_text(encoding="utf-8"))
+        if base.get("fingerprint") == state["fingerprint"] and base.get("flagged") == total:
+            print(f"flagged {total}, matches the committed baseline")
+            return 0
+        old = set(base.get("by_model", {}))
+        new = set(by_model)
+        print(f"VALIDATION DRIFT: {total} flagged now, {base.get('flagged')} in the baseline")
+        for model in sorted(new | old):
+            a, b = base.get("by_model", {}).get(model, 0), by_model.get(model, 0)
+            if a != b:
+                print(f"  {model}: {a} -> {b}")
+        print("A new flag is a dataset defect, not a baseline update: fix the value or record why it")
+        print("is expected, then run --write-baseline in the same commit that changes the data.")
+        return 1
+
     print("flagged", total)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    code = main()
     format_dataset()
+    sys.exit(code)

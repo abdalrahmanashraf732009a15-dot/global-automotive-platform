@@ -131,7 +131,33 @@
       "notes": [
         "the page does not name this trim; no grade was invented",
         "merged with the row published as 'MODEL-LEVEL': same engine, transmission, drivetrain and dimensions"
-      ]
+      ],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["MODEL-LEVEL"],
+        "inherited_fields": [],
+        "identity_matched_on": ["engine", "power/torque", "transmission", "drivetrain"],
+        "identity_wildcard": ["dimensions"],
+        "conflicting_fields": [
+          {
+            "field": "engine_description",
+            "kept_value": "V6 3.0L (Petrol)",
+            "kept_source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+            "dropped_value": "6-cylinder, 3.0 L (gasoline)",
+            "dropped_source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+            "dropped_row": "MODEL-LEVEL"
+          },
+          {
+            "field": "fuel_consumption_km_per_l",
+            "kept_value": 3.0,
+            "kept_source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+            "dropped_value": 10.3,
+            "dropped_source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+            "dropped_row": "MODEL-LEVEL"
+          }
+        ],
+        "trims": []
+      }
     },
     {
       "name": "MODEL-LEVEL",
@@ -252,7 +278,25 @@
       "notes": [
         "the page does not name this trim; no grade was invented",
         "merged with the row published as 'MODEL-LEVEL': same engine, transmission, drivetrain and dimensions"
-      ]
+      ],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["MODEL-LEVEL"],
+        "inherited_fields": [],
+        "identity_matched_on": ["engine", "power/torque", "transmission", "drivetrain"],
+        "identity_wildcard": ["dimensions"],
+        "conflicting_fields": [
+          {
+            "field": "engine_description",
+            "kept_value": "4-cylinder, 2.4 L turbo (diesel)",
+            "kept_source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+            "dropped_value": "4-Cylinders 2.4L Turbo (Diesel)",
+            "dropped_source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+            "dropped_row": "MODEL-LEVEL"
+          }
+        ],
+        "trims": []
+      }
     },
     {
       "name": "MODEL-LEVEL",

@@ -355,6 +355,38 @@
       "trim_list": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      },
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["SUNNY Mid", "SUNNY Super Saloon"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 820000,
+            "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_value": 898000,
+            "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_row": "SUNNY Super Saloon"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 820000,
+            "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_value": 898000,
+            "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_row": "SUNNY Super Saloon"
+          }
+        ],
+        "trims": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"]
       }
     }
   ],

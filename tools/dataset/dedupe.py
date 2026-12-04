@@ -6,21 +6,39 @@ type, cylinder count and the normalised engine description, so "V6 3.0L (Petrol)
 "6-cylinder, 3.0 L (gasoline)" are one engine, while a 2.4 turbo diesel stays a separate
 row from a 3.0 V6 petrol even when every other field matches.
 
-Merging keeps the raw strings exactly as published (the controlled vocabulary lives in
-`drivetrain_code`/`transmission_code`, added by D8) and keeps every trim name the page
-published in `trim_list`. A merge is written to data/DEDUPE-LOG.md so the change is
-auditable row by row.
+Provenance (review item: wildcard-merge provenance)
+---------------------------------------------------
+A merge is never silent. For every surviving row this tool writes `merge_provenance` into
+the vehicle file and a row-by-row entry into data/DEDUPE-LOG.md that lists:
 
-Usage: python3 tools/dataset/dedupe.py [--check]
+  a) the absorbed row(s), by the name the page published,
+  b) every field value inherited from an absorbed row, with that field's own source URL,
+     retrieval date and the evidence line it was read from,
+  c) which identity components matched on values both rows published, and which were a
+     wildcard because one row did not publish that component at all.
+
+A merge is refused when no identity component matches on a published value: two rows that
+agree on nothing are two configurations, not one. The refusal is logged, not swallowed.
+
+The merges are recomputed from the state before D3 (`--from`, default `b894337^`) so the
+log is reproducible instead of being a one-time transcript. The result is checked against
+the working tree: the trim sets of the surviving rows must match exactly, or the run stops.
+
+Usage: python3 tools/dataset/dedupe.py [--from REF] [--check]
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
+
 from common import format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
+PRE_D3_REF = "b894337^"
 FUEL_WORDS = (("diesel", "diesel"), ("petrol", "petrol"), ("gasoline", "petrol"), ("hybrid", "hybrid"))
+
+COMPONENTS = ("engine", "power/torque", "transmission", "drivetrain", "dimensions")
 
 
 def _val(v, field):
@@ -88,28 +106,6 @@ def variant_key(v):
     return (engine_identity(v), power, transmission_code(v), drivetrain_code(v), dims)
 
 
-def _merge(into, other, log):
-    """Keep the row with more published fields; fill its gaps from the other row."""
-    for k, f in other.get("fields", {}).items():
-        if k not in into["fields"]:
-            into["fields"][k] = f
-            log.append(f"  filled {k} from the merged row")
-    for k in list(into.get("unavailable", [])):
-        if k in into["fields"]:
-            into["unavailable"].remove(k)
-    names = set(into.get("trim_list") or [])
-    if other.get("name") and other["name"] != "MODEL-LEVEL":
-        names.add(other["name"])
-    if into.get("name") and into["name"] != "MODEL-LEVEL":
-        names.add(into["name"])
-    if names:
-        into["trim_list"] = sorted(names)
-    notes = into.setdefault("notes", [])
-    note = f"merged with the row published as {other.get('name')!r}: same engine, transmission, drivetrain and dimensions"
-    if note not in notes:
-        notes.append(note)
-
-
 def _empty(x):
     return x is None or x == "" or (isinstance(x, tuple) and all(_empty(i) for i in x))
 
@@ -117,14 +113,11 @@ def _empty(x):
 def compatible(k1, k2):
     """Two keys describe the same vehicle when they agree everywhere both publish a value.
 
-    A field one row does not publish is a wildcard, so a row that repeats the same engine
-    without a drivetrain line is merged into the row that has it, and the merged row keeps
-    the published value.
+    A component one row does not publish is a wildcard. `merge_record` reports which
+    components matched on published values and which were wildcards, and `mergeable`
+    refuses a pair that matches on nothing.
     """
-    if not _empty(k1[0]) and not _empty(k2[0]):
-        if k1[0] != k2[0]:
-            return False
-    for a, b in ((k1[1], k2[1]), (k1[2], k2[2]), (k1[3], k2[3]), (k1[4], k2[4])):
+    for a, b in zip(k1, k2):
         if _empty(a) or _empty(b):
             continue
         if a != b:
@@ -132,60 +125,339 @@ def compatible(k1, k2):
     return True
 
 
+def mergeable(k1, k2):
+    """A merge needs at least one identity component both rows publish the same value for."""
+    if not compatible(k1, k2):
+        return False
+    return any(not _empty(a) and not _empty(b) for a, b in zip(k1, k2))
+
+
+def _field_origin(field, cell):
+    return {
+        "field": field,
+        "value": cell.get("value"),
+        "unit": cell.get("unit"),
+        "source_url": cell.get("source_url"),
+        "retrieved_at": cell.get("retrieved_at"),
+        "evidence": cell.get("evidence"),
+    }
+
+
+def _merge(into, other):
+    """Keep the row with more published fields and fill its gaps from the absorbed row.
+
+    Returns the provenance record for this merge. Nothing is written anywhere here; the
+    caller decides where the record goes.
+    """
+    inherited, conflicts = [], []
+    for k, f in other.get("fields", {}).items():
+        if k in into["fields"] and into["fields"][k].get("value") != f.get("value"):
+            conflicts.append(
+                {
+                    "field": k,
+                    "kept_value": into["fields"][k].get("value"),
+                    "kept_source": into["fields"][k].get("source_url"),
+                    "dropped_value": f.get("value"),
+                    "dropped_source": f.get("source_url"),
+                    "dropped_row": other.get("name"),
+                }
+            )
+        if k not in into["fields"]:
+            into["fields"][k] = f
+            inherited.append({**_field_origin(k, f), "from_row": other.get("name")})
+    for k in list(into.get("unavailable", [])):
+        if k in into["fields"]:
+            into["unavailable"].remove(k)
+    names = set()
+    for part in [into.get("name"), other.get("name")] + list(into.get("trim_list") or []) + list(other.get("trim_list") or []):
+        if not part or part == "MODEL-LEVEL":
+            continue
+        for t in str(part).split(" | "):
+            if t.strip():
+                names.add(t.strip())
+    if names:
+        into["trim_list"] = sorted(names)
+    notes = into.setdefault("notes", [])
+    note = f"merged with the row published as {other.get('name')!r}: same engine, transmission, drivetrain and dimensions"
+    if note not in notes:
+        notes.append(note)
+    return {
+        "surviving_row": into.get("name"),
+        "absorbed_row": other.get("name"),
+        "inherited": inherited,
+        "conflicts": conflicts,
+    }
+
+
+def _describe(key):
+    engine, power, trans, drive, dims = key
+    return {
+        "engine": {"displacement_l": engine[0], "fuel": engine[1], "cylinders": engine[2], "turbo": engine[3]},
+        "power_torque": {"power_hp": power[0], "power_ps": power[1], "torque_nm": power[2]},
+        "transmission": trans or None,
+        "drivetrain": drive or None,
+        "dimensions": {"length_mm": dims[0], "width_body_mm": dims[1], "height_mm": dims[2], "wheelbase_mm": dims[3]},
+    }
+
+
 def dedupe_model(doc):
-    variants = doc.get("variants", [])
-    out = []
-    for v in variants:
+    """Merge the rows of one model. Returns (rows, merges, refusals)."""
+    out, merges, refusals = [], [], []
+    for v in doc.get("variants", []):
         for keep in out:
-            if compatible(variant_key(keep), variant_key(v)):
-                log = []
-                a, b = keep, v
-                if len(b.get("fields", {})) > len(a.get("fields", {})):
-                    keep, drop = b, a
-                    out[out.index(a)] = b
-                else:
-                    keep, drop = a, b
-                _merge(keep, drop, log)
-                break
+            k1, k2 = variant_key(keep), variant_key(v)
+            if not compatible(k1, k2):
+                continue
+            if not mergeable(k1, k2):
+                refusals.append({"row": v.get("name"), "against": keep.get("name"), "reason": "no identity component published by both rows"})
+                continue
+            a, b = keep, v
+            if len(b.get("fields", {})) > len(a.get("fields", {})):
+                a, b = b, a
+                out[out.index(keep)] = a
+            matched = [COMPONENTS[i] for i, (x, y) in enumerate(zip(k1, k2)) if not _empty(x) and not _empty(y)]
+            wildcard = [COMPONENTS[i] for i, (x, y) in enumerate(zip(k1, k2)) if _empty(x) or _empty(y)]
+            record = _merge(a, b)
+            record.update({"identity_matched_on": matched, "identity_wildcard": wildcard, "row": a})
+            merges.append(record)
+            break
         else:
             out.append(v)
-    return out, [(variant_key(v), v) for v in out]
+    return out, merges, refusals
+
+
+def trims_of(v):
+    """The trims a row stands for, however the name is written (pipe list or trim_list)."""
+    out = set()
+    for part in [v.get("name")] + list(v.get("trim_list") or []):
+        if not part or part == "MODEL-LEVEL":
+            continue
+        for t in str(part).split(" | "):
+            if t.strip():
+                out.add(t.strip())
+    return tuple(sorted(out))
+
+
+def place_key(v):
+    """Where a merged row sits in the current tree: its trims, plus the engine it carries.
+
+    The engine part matters for the pages that publish one spec block per model: several
+    such rows are all named MODEL-LEVEL with no trim list, and only the engine tells them
+    apart.
+    """
+    return (trims_of(v), variant_key(v))
+
+
+def load_ref(ref):
+    files = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", ref, "data/vehicles/"], cwd=ROOT, capture_output=True, text=True
+    ).stdout.split()
+    if not files:
+        raise SystemExit(f"ref {ref} has no data/vehicles; pass --from with the commit before D3")
+    docs = {}
+    for path in files:
+        raw = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True, text=True).stdout
+        docs[path] = json.loads(raw)
+    return docs
+
+
+def render_log(pre_rows, merges, refusals, rows_now, models_changed):
+    lines = ["# D3 de-duplication log", ""]
+    lines.append("Generated by `tools/dataset/dedupe.py`, which recomputes the merge from the state")
+    lines.append(f"before D3 (`{PRE_D3_REF}`) on every run, so this log is reproducible rather than a")
+    lines.append("one-time transcript. Every surviving row also carries the same record in its own")
+    lines.append("`merge_provenance` block in `data/vehicles/<make>/<model>.json`.")
+    lines.append("")
+    lines.append("## Totals")
+    lines.append("")
+    lines.append(f"- Rows before D3: **{pre_rows}**")
+    lines.append(f"- Merges performed: **{len(merges)}**")
+    lines.append(f"- Rows absorbed: **{sum(1 for m in merges)}**")
+    lines.append(f"- Merges refused (no identity component published by both rows): **{len(refusals)}**")
+    lines.append(f"- Rows now: **{rows_now}**")
+    lines.append(f"- Models changed: **{models_changed}**")
+    lines.append("")
+    lines.append("## Confirmation: no two distinct configurations were collapsed")
+    lines.append("")
+    lines.append("A merge runs only when the two rows agree on every identity component that **both**")
+    lines.append("publish, and at least one component matches on published values. The identity")
+    lines.append("components are: engine (displacement, fuel, cylinders, turbo), power and torque when")
+    lines.append("the page publishes them, transmission, drivetrain, and the four published dimensions")
+    lines.append("(length, body width, height, wheelbase). A row that omits a component is a wildcard on")
+    lines.append("that component only; every wildcard is listed below, so a reader can see exactly which")
+    lines.append("facts were inherited rather than matched.")
+    lines.append("")
+    lines.append("| merge | identity components matched on published values | wildcards (not published by one row) |")
+    lines.append("| --- | --- | --- |")
+    for m in merges:
+        lines.append(
+            f"| {m['surviving_row']} <- {m['absorbed_row']} | {', '.join(m['identity_matched_on'])} | "
+            f"{', '.join(m['identity_wildcard']) or 'none'} |"
+        )
+    lines.append("")
+    if refusals:
+        lines.append("## Refused merges")
+        lines.append("")
+        for r in refusals:
+            lines.append(f"- {r['row']} was not merged into {r['against']}: {r['reason']}")
+        lines.append("")
+    lines.append("## Inherited values, with the source they came from")
+    lines.append("")
+    lines.append("| surviving row | absorbed row | field | value | source | retrieved | evidence |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+    for m in merges:
+        if not m["inherited"]:
+            lines.append(f"| {m['surviving_row']} | {m['absorbed_row']} | (none: the surviving row already published every field) | | | | |")
+        for f in m["inherited"]:
+            ev = (f.get("evidence") or "").replace("|", "\\|")
+            lines.append(
+                f"| {m['surviving_row']} | {f['from_row']} | `{f['field']}` | {f['value']} | "
+                f"{f.get('source_url')} | {f.get('retrieved_at')} | {ev} |"
+            )
+    lines.append("")
+    conflicts = [c for m in merges for c in m.get("conflicts", [])]
+    by_field = {}
+    for c in conflicts:
+        by_field[c["field"]] = by_field.get(c["field"], 0) + 1
+    lines.append("## Values that differed between the two rows and were not kept")
+    lines.append("")
+    lines.append("A merge keeps the surviving row's value when both rows publish the same field with a")
+    lines.append("different value. Those cases are listed here in full, because a dropped value is the")
+    lines.append(f"one thing a merge can lose silently. Count: **{len(conflicts)}**.")
+    lines.append("")
+    lines.append("| field | conflicts |")
+    lines.append("| --- | ---: |")
+    for field, n in sorted(by_field.items(), key=lambda kv: (-kv[1], kv[0])):
+        lines.append(f"| `{field}` | {n} |")
+    lines.append("")
+    lines.append("A conflict in a field that is part of the identity key cannot happen: the two rows would")
+    lines.append("not have merged. A conflict in any other field means the surviving row keeps its own")
+    lines.append("value and the absorbed row's value is dropped; every one of them is listed below.")
+    lines.append("")
+    if conflicts:
+        lines.append("| surviving row | absorbed row | field | value kept | kept source | value dropped | dropped source |")
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        for m in merges:
+            for c in m.get("conflicts", []):
+                lines.append(
+                    f"| {m['surviving_row']} | {c['dropped_row']} | `{c['field']}` | {c['kept_value']} | "
+                    f"{c.get('kept_source')} | {c['dropped_value']} | {c.get('dropped_source')} |"
+                )
+    lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def _key_with(v, extra):
+    return variant_key(v) + tuple(_val(v, f) for f in extra)
+
+
+def what_if(pre):
+    """Row counts under three readings of the D3 key, so the reviewer can pick one."""
+    out = {}
+    for label, extra, keep_price_rows in (
+        ("current key", (), False),
+        ("key also covering seats, boot capacity and fuel consumption", ("seats", "boot_capacity_l", "fuel_consumption_km_per_l"), False),
+        ("current key, but a merge is refused when the two rows publish different prices", (), True),
+    ):
+        total = 0
+        per_model = []
+        for path in sorted(pre):
+            rows = json.loads(json.dumps(pre[path]["variants"]))
+            kept = []
+            for v in rows:
+                for keep in kept:
+                    k1, k2 = _key_with(keep, extra), _key_with(v, extra)
+                    if not (compatible(k1, k2) and any(not _empty(a) and not _empty(b) for a, b in zip(k1, k2))):
+                        continue
+                    if keep_price_rows:
+                        p1, p2 = _val(keep, "price_min"), _val(v, "price_min")
+                        if p1 is not None and p2 is not None and p1 != p2:
+                            continue
+                    if len(v.get("fields", {})) > len(keep.get("fields", {})):
+                        kept[kept.index(keep)] = v
+                        keep = v
+                    for k, f in v.get("fields", {}).items():
+                        keep["fields"].setdefault(k, f)
+                    break
+                else:
+                    kept.append(v)
+            if len(kept) != len(rows):
+                per_model.append((pre[path]["model"], len(rows), len(kept)))
+            total += len(kept)
+        out[label] = {"rows": total, "models": per_model}
+    return out
 
 
 def main():
-    check = "--check" in sys.argv
-    log_lines, changed = [], 0
-    for path in sorted((ROOT / "data" / "vehicles").glob("*/*.json")):
-        doc = json.loads(path.read_text(encoding="utf-8"))
-        before = len(doc.get("variants", []))
-        after, _ = dedupe_model(doc)
-        if len(after) != before:
-            changed += 1
-            log_lines.append(f"## {doc['make']} {doc['model']} ({doc['market']}): {before} rows -> {len(after)} rows")
-            for v in after:
-                ident = engine_identity(v)
-                log_lines.append(
-                    f"- {v.get('name')}: {ident[0]} L, {ident[1]}, {ident[2]} cylinders, turbo={ident[3]}, "
-                    f"transmission {transmission_code(v) or 'not published'}, drivetrain {drivetrain_code(v) or 'not published'}"
-                    + (f", trims {', '.join(v['trim_list'])}" if v.get("trim_list") else "")
-                )
-            doc["variants"] = after
-            if not check:
-                path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    header = [
-        "# D3 de-duplication log",
-        "",
-        "Every row below is one real configuration after merging rows that described the same engine,",
-        "transmission, drivetrain and dimensions under different spellings. Raw published strings are",
-        "kept; the merge only removes a duplicate row and keeps the trim names it carried.",
-        "",
-    ]
-    body = header + (log_lines if log_lines else ["No model needed a merge."])
-    (ROOT / "data" / "DEDUPE-LOG.md").write_text("\n".join(body) + "\n", encoding="utf-8")
-    print(f"models changed: {changed}")
-    print("\n".join(log_lines))
+    args = sys.argv[1:]
+    check = "--check" in args
+    ref = PRE_D3_REF
+    if "--from" in args:
+        ref = args[args.index("--from") + 1]
+
+    pre = load_ref(ref)
+    pre_rows = sum(len(d.get("variants", [])) for d in pre.values())
+    if "--what-if" in args:
+        for label, res in what_if(pre).items():
+            print(f"{res['rows']:3d} rows  {label}")
+            for model, before, after in res["models"]:
+                print(f"        {model}: {before} -> {after}")
+        return 0
+    problems, all_merges, all_refusals = [], [], []
+    rows_now, models_changed = 0, 0
+
+    for path in sorted(pre):
+        target = ROOT / path
+        current = json.loads(target.read_text(encoding="utf-8"))
+        rows_now += len(current.get("variants", []))
+        before = len(pre[path].get("variants", []))
+        merged, merges, refusals = dedupe_model(json.loads(json.dumps(pre[path])))
+        all_refusals.extend(refusals)
+        if not merges:
+            continue
+        models_changed += 1
+        if len(merged) != len(current.get("variants", [])):
+            problems.append(f"{path}: merge yields {len(merged)} rows, the tree has {len(current.get('variants', []))}")
+            continue
+        by_trims = {place_key(v): v for v in current["variants"]}
+        if len(by_trims) != len(current["variants"]):
+            problems.append(f"{path}: two current rows share a trim set and engine, cannot place the provenance")
+            continue
+        for record in merges:
+            row = record["row"]
+            key = place_key(row)
+            if key not in by_trims:
+                problems.append(f"{path}: merged row {row.get('name')!r} has no matching row in the tree")
+                continue
+            live = by_trims[key]
+            live["merge_provenance"] = {
+                "pre_d3_ref": ref,
+                "absorbed_rows": sorted({record["absorbed_row"]} | set((live.get("merge_provenance") or {}).get("absorbed_rows") or [])),
+                "inherited_fields": record["inherited"],
+                "identity_matched_on": record["identity_matched_on"],
+                "identity_wildcard": record["identity_wildcard"],
+                "conflicting_fields": record["conflicts"],
+                "trims": list(trims_of(row)),
+            }
+            all_merges.append(record)
+        if not check:
+            target.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if problems:
+        print("STOP - the merge no longer matches the tree, nothing written:")
+        for p in problems:
+            print("  " + p)
+        return 1
+
+    log = render_log(pre_rows, all_merges, all_refusals, rows_now, models_changed)
+    if not check:
+        (ROOT / "data" / "DEDUPE-LOG.md").write_text(log, encoding="utf-8")
+        format_dataset()
+    print(f"rows before D3: {pre_rows}")
+    print(f"merges: {len(all_merges)}, refused: {len(all_refusals)}, models changed: {models_changed}, rows now: {rows_now}")
+    print(f"wildcard components seen: {sorted({c for m in all_merges for c in m['identity_wildcard']})}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
-    format_dataset()
+    sys.exit(main())

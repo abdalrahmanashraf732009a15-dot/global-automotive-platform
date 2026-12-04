@@ -135,7 +135,25 @@
       "notes": [
         "the page does not name this trim; no grade was invented",
         "merged with the row published as 'MODEL-LEVEL': same engine, transmission, drivetrain and dimensions"
-      ]
+      ],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["MODEL-LEVEL"],
+        "inherited_fields": [],
+        "identity_matched_on": ["engine", "power/torque", "transmission", "dimensions"],
+        "identity_wildcard": ["drivetrain"],
+        "conflicting_fields": [
+          {
+            "field": "fuel_consumption_km_per_l",
+            "kept_value": 14.6,
+            "kept_source": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+            "dropped_value": 13.7,
+            "dropped_source": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+            "dropped_row": "MODEL-LEVEL"
+          }
+        ],
+        "trims": []
+      }
     }
   ],
   "model_fields": {

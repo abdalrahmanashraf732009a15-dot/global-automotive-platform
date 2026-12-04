@@ -1,0 +1,267 @@
+{
+  "generated_by": "tools/dataset/rowcounts.py",
+  "pre_d3_ref": "b894337^",
+  "models": {
+    "lc300": {
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "id": "land-cruiser-300",
+      "parsed": 9,
+      "after_name_dedupe": 9,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3
+    },
+    "hilux": {
+      "make": "toyota",
+      "model": "Hilux",
+      "id": "hilux",
+      "parsed": 10,
+      "after_name_dedupe": 10,
+      "spec_blocks": 10,
+      "after_identical_collapse": 10
+    },
+    "camry": {
+      "make": "toyota",
+      "model": "Camry",
+      "id": "camry",
+      "parsed": 8,
+      "after_name_dedupe": 7,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2
+    },
+    "corolla": {
+      "make": "toyota",
+      "model": "Corolla",
+      "id": "corolla",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3
+    },
+    "fortuner": {
+      "make": "toyota",
+      "model": "Fortuner",
+      "id": "fortuner",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4
+    },
+    "prado": {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "id": "land-cruiser-prado",
+      "parsed": 11,
+      "after_name_dedupe": 11,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6
+    },
+    "corollacross": {
+      "make": "toyota",
+      "model": "Corolla Cross",
+      "id": "corolla-cross",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "yaris": {
+      "make": "toyota",
+      "model": "Yaris",
+      "id": "yaris",
+      "parsed": 3,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "rav4": {
+      "make": "toyota",
+      "model": "RAV4",
+      "id": "rav4",
+      "parsed": 9,
+      "after_name_dedupe": 9,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3
+    },
+    "lc70": {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "id": "land-cruiser-70-pickup",
+      "parsed": 9,
+      "after_name_dedupe": 9,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7
+    },
+    "patrol": {
+      "make": "nissan",
+      "model": "Patrol",
+      "id": "patrol",
+      "parsed": 11,
+      "after_name_dedupe": 11,
+      "spec_blocks": 5,
+      "after_identical_collapse": 9
+    },
+    "sunny": {
+      "make": "nissan",
+      "model": "Sunny",
+      "id": "sunny",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 2,
+      "after_identical_collapse": 4
+    },
+    "xtrail": {
+      "make": "nissan",
+      "model": "X-Trail",
+      "id": "x-trail",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "sentra": {
+      "make": "nissan",
+      "model": "Sentra",
+      "id": "sentra",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "zs": {
+      "make": "mg",
+      "model": "ZS",
+      "id": "zs",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2
+    },
+    "mg5": {
+      "make": "mg",
+      "model": "MG5",
+      "id": "mg5",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "mghs": {
+      "make": "mg",
+      "model": "HS",
+      "id": "hs",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2
+    },
+    "l200": {
+      "make": "mitsubishi",
+      "model": "L200",
+      "id": "l200",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2
+    },
+    "outlander": {
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "id": "outlander",
+      "parsed": 6,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3
+    },
+    "xpander": {
+      "make": "mitsubishi",
+      "model": "Xpander",
+      "id": "xpander",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "montero": {
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "id": "montero-sport",
+      "parsed": 8,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5
+    },
+    "tahoe": {
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "id": "tahoe",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "lx": {
+      "make": "lexus",
+      "model": "LX",
+      "id": "lx",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5
+    },
+    "tiggo7": {
+      "make": "chery",
+      "model": "Tiggo 7 Pro",
+      "id": "tiggo-7-pro",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1
+    },
+    "es": {
+      "make": "lexus",
+      "model": "ES",
+      "id": "es",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3
+    },
+    "rx": {
+      "make": "lexus",
+      "model": "RX",
+      "id": "rx",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4
+    },
+    "kicks": {
+      "make": "nissan",
+      "model": "Kicks",
+      "id": "kicks",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 1,
+      "after_identical_collapse": 3
+    },
+    "raize": {
+      "make": "toyota",
+      "model": "Raize",
+      "id": "raize",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2
+    },
+    "innova": {
+      "make": "toyota",
+      "model": "Innova",
+      "id": "innova",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3
+    }
+  }
+}

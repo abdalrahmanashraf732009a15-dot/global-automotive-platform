@@ -177,7 +177,39 @@
         "merged with the row published as 'SV+': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'SL': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["S", "SL", "SV+"]
+      "trim_list": ["S", "SL", "SV+"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["SL", "SV+"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 89599,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+            "dropped_value": 111399,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+            "dropped_row": "SL"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 89599,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+            "dropped_value": 111399,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+            "dropped_row": "SL"
+          }
+        ],
+        "trims": ["S", "SL", "SV+"]
+      }
     }
   ],
   "needs_second_source": [

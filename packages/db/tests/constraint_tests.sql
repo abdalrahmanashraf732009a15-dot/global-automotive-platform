@@ -210,4 +210,28 @@ SELECT expect_accept('audit view is empty when data is consistent',
 -- ---------- 4. partial index exists ----------
 INSERT INTO test_results SELECT 'ix_compat_verified_only is a partial index', 'exists', (SELECT indexdef LIKE '%WHERE%verified%' FROM pg_indexes WHERE indexname='ix_compat_verified_only'), 'pg_indexes';
 
+-- ---------- 5. spec-block uniqueness: migration 0003 ----------
+-- One configuration per spec block (engine configuration, transmission, drivetrain,
+-- dimensions) inside a production year, with trim_id deliberately out of the key.
+SELECT expect_accept('second config with a different spec block is accepted (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d1','30000000-0000-0000-0000-000000000006','Long wheelbase') RETURNING id),
+   c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+     SELECT '30000000-0000-0000-0000-0000000000e1', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     RETURNING id)
+   INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
+   SELECT id, 4600, 1800, 1450, 2700 FROM c$$);
+SELECT expect_reject_msg('second config with the same spec block is rejected (0003)',
+ $$WITH t AS (
+     INSERT INTO trims (id,production_year_id,name)
+     VALUES ('30000000-0000-0000-0000-0000000000d2','30000000-0000-0000-0000-000000000006','Same spec, other trim') RETURNING id),
+   c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+     SELECT '30000000-0000-0000-0000-0000000000e2', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     RETURNING id)
+   INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
+   SELECT id, 4600, 1800, 1450, 2700 FROM c$$, 'spec block already stored');
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

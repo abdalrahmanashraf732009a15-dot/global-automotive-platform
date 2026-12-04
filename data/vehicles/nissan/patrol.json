@@ -223,7 +223,39 @@
         "price as published for this grade on starting price: SAR 270,999",
         "merged with the row published as 'SE TITANIUM | SE TITANIUM +': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["SE T2", "SE TITANIUM | SE TITANIUM +"]
+      "trim_list": ["SE T2", "SE TITANIUM | SE TITANIUM +"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["SE TITANIUM | SE TITANIUM +"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 270999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 316999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "SE TITANIUM | SE TITANIUM +"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 270999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 316999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "SE TITANIUM | SE TITANIUM +"
+          }
+        ],
+        "trims": ["SE T2", "SE TITANIUM", "SE TITANIUM +"]
+      }
     },
     {
       "name": "SE PLATINUM CITY",
@@ -648,7 +680,39 @@
         "merged with the row published as 'LE TITANIUM | PRO-4X': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'LE PLATINUM CITY': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM | PRO-4X"]
+      "trim_list": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM | PRO-4X"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["LE PLATINUM CITY", "LE T2", "LE TITANIUM | PRO-4X"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 307999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 422999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "LE PLATINUM CITY"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 307999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 422999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "LE PLATINUM CITY"
+          }
+        ],
+        "trims": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM", "PRO-4X"]
+      }
     },
     {
       "name": "LE TITANIUM+",

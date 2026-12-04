@@ -1300,7 +1300,31 @@
       "notes": [
         "merged with the row published as 'DC-GLX-DSL 2.8L-4X4 AT': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"]
+      "trim_list": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["DC-GLX-DSL 2.8L-4X4 AT"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "kerb_weight_kg",
+            "kept_value": 2060,
+            "kept_source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+            "dropped_value": 2065,
+            "dropped_source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+            "dropped_row": "DC-GLX-DSL 2.8L-4X4 AT"
+          }
+        ],
+        "trims": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"]
+      }
     },
     {
       "name": "DC-SGLX-DSL 2.8L-4X4 AT",

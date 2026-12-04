@@ -5,11 +5,11 @@ import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 
 /**
- * Runs the 51 Stage 01 constraint tests (packages/db/tests/constraint_tests.sql)
- * on an empty database built ONLY by the migrations. Fails unless exactly 51 rows
+ * Runs the 53 Stage 01 constraint tests (packages/db/tests/constraint_tests.sql)
+ * on an empty database built ONLY by the migrations. Fails unless exactly 53 rows
  * exist and every one passed.
  */
-const EXPECTED = 51;
+const EXPECTED = 53;
 const db = await createScratchDb('gap_constraints');
 let failed = true;
 try {

@@ -171,7 +171,16 @@
       "notes": [
         "merged with the row published as 'ES 350 Luxury': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["ES 350 Luxury", "ES 350 Premium"]
+      "trim_list": ["ES 350 Luxury", "ES 350 Premium"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["ES 350 Luxury"],
+        "inherited_fields": [],
+        "identity_matched_on": ["engine", "power/torque", "drivetrain", "dimensions"],
+        "identity_wildcard": ["transmission"],
+        "conflicting_fields": [],
+        "trims": ["ES 350 Luxury", "ES 350 Premium"]
+      }
     },
     {
       "name": "ES 350 Luxury AWD",

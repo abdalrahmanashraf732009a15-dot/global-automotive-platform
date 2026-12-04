@@ -61,7 +61,9 @@ def parse(lines, url):
             elif ll.startswith("no. of cylinders"):
                 v.put("cylinders", int(n), ev)
             elif "power" in ll and "hp" in ll:
-                v.put("power_hp", int(n), ev, "hp")
+                combined = "combined" in (ll + " " + val.lower())
+                v.put("power_hp", int(n), ev, "hp", basis="combined system output" if combined else "engine output")
+                v.put("power_basis", "combined" if combined else "engine", ev)
             elif "power" in ll and "ps" in ll:
                 v.put("power_ps", int(n), ev, "PS")
             elif ll.startswith("acceleration 0 - 100"):
@@ -69,11 +71,21 @@ def parse(lines, url):
             elif ll.startswith("max. speed"):
                 v.put("top_speed_kph", int(n), ev, "km/h")
             elif "torque" in ll and "nm" in ll:
-                v.put("torque_nm", int(n), ev, "Nm")
+                mp = re.search(r"(\d+)\s*/\s*(\d+)\s*N", val)
+                if mp:
+                    v.put("torque_front_nm", int(mp.group(1)), ev, "Nm", basis="front axle or motor")
+                    v.put("torque_rear_nm", int(mp.group(2)), ev, "Nm", basis="rear axle or motor")
+                    v.put("torque_basis", "front/rear pair published", ev)
+                else:
+                    v.put("torque_nm", int(n), ev, "Nm", basis="engine torque")
+                    v.put("torque_basis", "engine", ev)
             elif ll.startswith("overall length"):
                 v.put("length_mm", int(n), ev, "mm")
             elif ll.startswith("overall width"):
-                v.put("width_mm", int(n), ev, "mm")
+                if "mirror" in ll:
+                    v.put("width_with_mirrors_mm", int(n), ev, "mm", basis="including mirrors")
+                else:
+                    v.put("width_body_mm", int(n), ev, "mm", basis="excluding mirrors")
             elif ll.startswith("overall height"):
                 v.put("height_mm", int(n), ev, "mm")
             elif ll.startswith("wheelbase"):

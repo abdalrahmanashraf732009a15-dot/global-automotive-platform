@@ -48,6 +48,12 @@
           "evidence": "Max. torque, Nm @ rpm 330 @ 2,400 - 4,400",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 330 @ 2,400 - 4,400"
+        },
         "transmission": {
           "value": "Automatic",
           "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
@@ -67,7 +73,7 @@
           "evidence": "Overall length, mm 4,680",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_with_mirrors_mm": {
           "value": 2065,
           "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
           "retrieved_at": "2026-12-04",
@@ -122,10 +128,28 @@
         "displacement_l",
         "engine_description",
         "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
         "seats",
         "fuel_consumption_km_per_l",
-        "boot_capacity_l"
-      ]
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_ps": "engine output",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": []
     }
   ]
 }

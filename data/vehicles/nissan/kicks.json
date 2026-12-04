@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "S",
+      "name": "S | SV+ | SL",
       "fields": {
         "fuel_type": {
           "value": "Petrol",
@@ -48,6 +48,12 @@
           "evidence": "Max. Torque, NM 190",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Torque, NM 190"
+        },
         "transmission": {
           "value": "CVT",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -67,7 +73,7 @@
           "evidence": "Overall Length, mm 4,365",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_with_mirrors_mm": {
           "value": 1800,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
           "retrieved_at": "2026-12-04",
@@ -100,204 +106,31 @@
         "displacement_cc",
         "cylinders",
         "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
         "height_mm",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "SV+",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Type Petrol"
-        },
-        "displacement_l": {
-          "value": 2.0,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Capacity, l 2.0",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Type DIG 16-valve 4-cylinder"
-        },
-        "power_ps": {
-          "value": 142,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. Engine Power, PS 142",
-          "unit": "PS"
-        },
-        "torque_nm": {
-          "value": 190,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. Torque, NM 190",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "CVT",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission Type CVT"
-        },
-        "drivetrain": {
-          "value": "FWD",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Driven Wheels FWD"
-        },
-        "length_mm": {
-          "value": 4365,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Overall Length, mm 4,365",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1800,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Overall Width without mirrors, mm 1,800",
-          "unit": "mm"
-        },
-        "wheelbase_mm": {
-          "value": 2655,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase, mm 2,655",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 45,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity, L 45",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating capacity 5"
-        }
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_ps": "engine output",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body"
       },
-      "unavailable": [
-        "body_style",
-        "displacement_cc",
-        "cylinders",
-        "power_hp",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "SL",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Type Petrol"
-        },
-        "displacement_l": {
-          "value": 2.0,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Capacity, l 2.0",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Type DIG 16-valve 4-cylinder"
-        },
-        "power_ps": {
-          "value": 142,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. Engine Power, PS 142",
-          "unit": "PS"
-        },
-        "torque_nm": {
-          "value": 190,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max. Torque, NM 190",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "CVT",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission Type CVT"
-        },
-        "drivetrain": {
-          "value": "FWD",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Driven Wheels FWD"
-        },
-        "length_mm": {
-          "value": 4365,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Overall Length, mm 4,365",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1800,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Overall Width without mirrors, mm 1,800",
-          "unit": "mm"
-        },
-        "wheelbase_mm": {
-          "value": 2655,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase, mm 2,655",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 45,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity, L 45",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating capacity 5"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "displacement_cc",
-        "cylinders",
-        "power_hp",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
+      "notes": [
+        "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name"
       ]
     }
   ]

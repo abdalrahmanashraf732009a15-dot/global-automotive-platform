@@ -47,12 +47,24 @@
           "evidence": "Maximum Power (hp/rpm) 118/5,600",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power (hp/rpm) 118/5,600"
+        },
         "torque_nm": {
           "value": 154,
           "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Maximum Torque (Nm/rpm) 154/4,000",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque (Nm/rpm) 154/4,000"
         },
         "transmission": {
           "value": "Automatic - Xtronic CVT, CVT gears",
@@ -73,7 +85,7 @@
           "evidence": "Overall length (mm) 4615",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1760,
           "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
           "retrieved_at": "2026-12-04",
@@ -120,11 +132,28 @@
         "body_style",
         "displacement_l",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "torque_nm": "engine torque (engine torque)",
+        "power_hp": "engine output (engine output)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": []
     }
   ]
 }

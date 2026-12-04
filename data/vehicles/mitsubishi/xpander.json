@@ -73,18 +73,33 @@
         "body_style",
         "fuel_type",
         "displacement_cc",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
         "length_mm",
-        "width_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body"
+      },
+      "notes": []
     }
   ]
 }

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from common import FIELDS, RETRIEVED_AT, Variant, read_snapshot, write_model  # noqa
+from common import FIELDS, RETRIEVED_AT, Variant, read_snapshot, write_model, collapse_identical  # noqa
 import toyota_sa, nissan, mitsubishi, mg, manual  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -85,7 +85,7 @@ def main(snap):
     for s in S:
         lines = read_snapshot(snap, s["key"])
         text = flat("\n".join(lines))
-        vs = dedupe(s["parser"].parse(lines, s["url"]))
+        vs = collapse_identical(dedupe(s["parser"].parse(lines, s["url"])))
         assert vs, s["key"]
         for v in vs:
             for k, f in v.fields.items():

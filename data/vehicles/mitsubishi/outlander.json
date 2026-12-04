@@ -61,7 +61,7 @@
           "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1862,
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
           "retrieved_at": "2026-12-04",
@@ -94,15 +94,33 @@
         "body_style",
         "fuel_type",
         "displacement_cc",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "unnamed grade 2 (names not reliably matched on page)",
@@ -153,7 +171,7 @@
           "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1862,
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
           "retrieved_at": "2026-12-04",
@@ -186,15 +204,33 @@
         "body_style",
         "fuel_type",
         "displacement_cc",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "unnamed grade 3 (names not reliably matched on page) [4 identical spec blocks on the page]",
@@ -245,7 +281,7 @@
           "evidence": "Dimension *mm: 4,720 L - 1,862 W - 1,742 H",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1862,
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
           "retrieved_at": "2026-12-04",
@@ -278,15 +314,33 @@
         "body_style",
         "fuel_type",
         "displacement_cc",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     }
   ]
 }

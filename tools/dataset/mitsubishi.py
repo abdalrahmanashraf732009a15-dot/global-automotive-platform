@@ -68,8 +68,9 @@ def parse(lines, url):
             elif low.startswith("dimension"):
                 m = re.search(r"([\d,]{4,5})\s*L\s*-\s*([\d,]{4,5})\s*W\s*-\s*([\d,]{4,5})\s*H", b)
                 if m:
-                    for f, g in zip(("length_mm", "width_mm", "height_mm"), m.groups()):
-                        v.put(f, int(g.replace(",", "")), b, "mm")
+                    for f, g in zip(("length_mm", "width_body_mm", "height_mm"), m.groups()):
+                        v.put(f, int(g.replace(",", "")), b, "mm",
+                              basis="excluding mirrors" if f == "width_body_mm" else None)
             elif low.startswith("wheelbase"):
                 m = re.search(r"([\d,]{4,5})", b)
                 if m:

@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed trim 1 (name not shown on page)",
+      "name": "unnamed trim 1 (name not shown on page) | XLE HEV | Limited HEV | Limited Plus HEV",
       "fields": {
         "displacement_l": {
           "value": 1.8,
@@ -41,67 +41,11 @@
           "evidence": "Max Output (hp): 121",
           "unit": "hp"
         },
-        "transmission": {
-          "value": "CVT",
+        "power_basis": {
+          "value": "engine",
           "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
           "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT"
-        },
-        "fuel_tank_l": {
-          "value": 36,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 36",
-          "unit": "L"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "torque_nm",
-        "drivetrain",
-        "length_mm",
-        "width_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "seats",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "XLE HEV",
-      "fields": {
-        "displacement_l": {
-          "value": 1.8,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders"
-        },
-        "engine_description": {
-          "value": "1.8L HEV, 4-Cylinders",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders"
-        },
-        "power_hp": {
-          "value": 121,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 121",
-          "unit": "hp"
+          "evidence": "Max Output (hp): 121"
         },
         "transmission": {
           "value": "CVT",
@@ -123,9 +67,13 @@
         "displacement_cc",
         "power_ps",
         "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
         "length_mm",
-        "width_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
         "seats",
@@ -133,131 +81,18 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "Limited HEV",
-      "fields": {
-        "displacement_l": {
-          "value": 1.8,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders"
-        },
-        "engine_description": {
-          "value": "1.8L HEV, 4-Cylinders",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders"
-        },
-        "power_hp": {
-          "value": 121,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 121",
-          "unit": "hp"
-        },
-        "transmission": {
-          "value": "CVT",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT"
-        },
-        "fuel_tank_l": {
-          "value": 36,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 36",
-          "unit": "L"
-        }
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "fuel_tank_l": "published tank capacity for that body"
       },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "torque_nm",
-        "drivetrain",
-        "length_mm",
-        "width_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "seats",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "Limited Plus HEV",
-      "fields": {
-        "displacement_l": {
-          "value": 1.8,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders"
-        },
-        "engine_description": {
-          "value": "1.8L HEV, 4-Cylinders",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L HEV, 4-Cylinders"
-        },
-        "power_hp": {
-          "value": 121,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 121",
-          "unit": "hp"
-        },
-        "transmission": {
-          "value": "CVT",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: CVT"
-        },
-        "fuel_tank_l": {
-          "value": 36,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (Liter): 36",
-          "unit": "L"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "torque_nm",
-        "drivetrain",
-        "length_mm",
-        "width_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "seats",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
+      "notes": [
+        "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
       ]
     }
   ]

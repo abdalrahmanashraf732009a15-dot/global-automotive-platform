@@ -27,6 +27,23 @@ Each model file has `variants[]` (the trims or engine versions the source page l
 5. Where a page lists grade names separately from the spec blocks (Mitsubishi), names are matched by page order and the variant name says so. Where no name is shown the variant says so.
 6. Pages were fetched politely (one request per page, robots.txt read first). Sites whose robots.txt could not be read or whose terms restrict reuse were left out (Hyundai UAE, Kia UAE).
 
+
+## Fields added after the first review (4 Dec 2026)
+
+- `width_body_mm` and `width_with_mirrors_mm` are separate fields. The Nissan Patrol page
+  publishes width with mirrors; every other page publishes body width. They are no longer
+  one column.
+- `power_basis` and `torque_basis` say what the figure measures: `engine`, `combined`
+  (the page says Combined, i.e. the hybrid system), or `front/rear pair published`.
+- `torque_front_nm` and `torque_rear_nm` hold a published pair instead of picking one number.
+  The RAV4 hybrid rows used to carry 121 Nm, the rear motor figure, as the engine torque.
+- Every variant carries `measurement_definition`, a plain-language note per field, so two
+  numbers measured differently are never compared.
+- `model_year`, `price_min`, `price_max`, `price_currency` are reserved for the commerce pass
+  and are empty wherever the page publishes nothing.
+- Two trims with an identical spec block on the page are collapsed into one row whose name
+  lists both trims, instead of padding the variant count with rows that differ in nothing.
+
 ## Rebuild and check
 
 ```

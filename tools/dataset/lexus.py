@@ -45,7 +45,7 @@ def parse(lines, url):
         elif ll == "length (mm)" and n:
             v.put("length_mm", int(n), t, "mm")
         elif ll == "width (mm)" and n:
-            v.put("width_mm", int(n), t, "mm")
+            v.put("width_body_mm", int(n), t, "mm", basis="excluding mirrors")
         elif ll == "height (mm)" and n:
             v.put("height_mm", int(n), t, "mm")
         elif ll == "wheelbase (mm)" and n:

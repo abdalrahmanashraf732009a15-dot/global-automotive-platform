@@ -41,12 +41,24 @@
           "evidence": "Max Output (hp): 172",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 172"
+        },
         "torque_nm": {
           "value": 205,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque (Engine): 205 N.m / 4500-4900 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 205 N.m / 4500-4900 RPM"
         },
         "transmission": {
           "value": "Continuously Variable Transmission (CVT)",
@@ -61,7 +73,7 @@
           "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1845,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
@@ -88,15 +100,31 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "GL HEV",
@@ -127,12 +155,24 @@
           "evidence": "Max Output (hp): 184 Compined",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 184 Compined"
+        },
         "torque_nm": {
           "value": 188,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM"
         },
         "transmission": {
           "value": "Continuously Variable Transmission (CVT)",
@@ -147,7 +187,7 @@
           "evidence": "Dimensions L W H (mm): 4760 - 1845 - 1785",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1845,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
@@ -174,15 +214,31 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "VIP7 HEV",
@@ -213,12 +269,24 @@
           "evidence": "Max Output (hp): 184 Compined",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 184 Compined"
+        },
         "torque_nm": {
           "value": 188,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (Engine): 188 N.m / 4400 - 5200 RPM"
         },
         "transmission": {
           "value": "Continuously Variable Transmission (CVT)",
@@ -233,7 +301,7 @@
           "evidence": "Dimensions L W H (mm): 4760 - 1850 - 1795",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1850,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
           "retrieved_at": "2026-12-04",
@@ -260,15 +328,31 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     }
   ]
 }

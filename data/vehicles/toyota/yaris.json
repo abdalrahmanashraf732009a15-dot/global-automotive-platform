@@ -41,12 +41,24 @@
           "evidence": "Max Output (hp): 97 HP/6,000 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 97 HP/6,000 RPM"
+        },
         "torque_nm": {
           "value": 122,
           "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque: 122 Nm/4,200 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque: 122 Nm/4,200 RPM"
         },
         "transmission": {
           "value": "Continuously Variable Transmission (CVT) With Manual Sequential Mode",
@@ -61,7 +73,7 @@
           "evidence": "Dimensions : L - W - H (mm):4425 -1740 - 1480",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1740,
           "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
           "retrieved_at": "2026-12-04",
@@ -88,15 +100,31 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "fuel_tank_l": "published tank capacity for that body"
+      },
+      "notes": []
     }
   ]
 }

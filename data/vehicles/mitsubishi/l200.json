@@ -73,7 +73,7 @@
           "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,795 H",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1865,
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
           "retrieved_at": "2026-12-04",
@@ -105,17 +105,35 @@
       "unavailable": [
         "body_style",
         "displacement_cc",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
-      "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (HL) 2026 (name matched to spec block by page order)",
+      "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (HL) 2026 (name matched to spec block by page order) | Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 (name matched to spec block by page order)",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -169,7 +187,7 @@
           "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1865,
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
           "retrieved_at": "2026-12-04",
@@ -201,111 +219,34 @@
       "unavailable": [
         "body_style",
         "displacement_cc",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 (name matched to spec block by page order)",
-      "fields": {
-        "fuel_type": {
-          "value": "Diesel",
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
-        },
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
-        },
-        "engine_description": {
-          "value": "4-Cylinder 2.4L Turbo (Diesel)",
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)"
-        },
-        "power_hp": {
-          "value": 148,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Power: 148 HP / 3,500 rpm",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 330,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque: 330 Nm / 1,500-3,000 rpm",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "6AT",
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission 6AT"
-        },
-        "length_mm": {
-          "value": 5320,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1865,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1775,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimension *mm: 5,320 L - 1,865 W - 1,775 H",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 75,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity: 75 L",
-          "unit": "L"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 13.7,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel consumption : 13.7 KM/L",
-          "unit": "km/L"
-        }
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
       },
-      "unavailable": [
-        "body_style",
-        "displacement_cc",
-        "power_ps",
-        "drivetrain",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
+      "notes": [
+        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ]
     }
   ]

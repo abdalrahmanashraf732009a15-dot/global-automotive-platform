@@ -41,12 +41,24 @@
           "evidence": "Max Output (hp): 87 HP",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 87 HP"
+        },
         "torque_nm": {
           "value": 113,
           "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque (N.m): 113 N.m / 4500 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (N.m): 113 N.m / 4500 RPM"
         },
         "transmission": {
           "value": "CVT",
@@ -67,9 +79,12 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
         "length_mm",
-        "width_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
         "seats",
@@ -77,8 +92,18 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body"
+      },
+      "notes": []
     },
     {
       "name": "Limited",
@@ -109,12 +134,24 @@
           "evidence": "Max Output (hp): 97 HP",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output (hp): 97 HP"
+        },
         "torque_nm": {
           "value": 140,
           "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque (N.m): 140 N.m / 2400-4000 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque (N.m): 140 N.m / 2400-4000 RPM"
         },
         "transmission": {
           "value": "CVT",
@@ -135,9 +172,12 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
         "drivetrain",
         "length_mm",
-        "width_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
         "seats",
@@ -145,8 +185,18 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body"
+      },
+      "notes": []
     }
   ]
 }

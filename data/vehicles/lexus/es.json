@@ -67,7 +67,7 @@
           "evidence": "Length (mm) : 5140",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1920,
           "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
           "retrieved_at": "2026-12-04",
@@ -127,10 +127,29 @@
         "fuel_type",
         "displacement_cc",
         "cylinders",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "kerb_weight_kg",
-        "acceleration_0_100_kph_s"
-      ]
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": []
     },
     {
       "name": "ES 350 Luxury",
@@ -181,7 +200,7 @@
           "evidence": "Length (mm) : 5140",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1920,
           "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
           "retrieved_at": "2026-12-04",
@@ -241,11 +260,30 @@
         "fuel_type",
         "displacement_cc",
         "cylinders",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
         "transmission",
+        "width_with_mirrors_mm",
         "kerb_weight_kg",
-        "acceleration_0_100_kph_s"
-      ]
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": []
     },
     {
       "name": "ES 350 Luxury AWD",
@@ -302,7 +340,7 @@
           "evidence": "Length (mm) : 5140",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1920,
           "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
           "retrieved_at": "2026-12-04",
@@ -362,10 +400,29 @@
         "fuel_type",
         "displacement_cc",
         "cylinders",
+        "power_basis",
         "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "kerb_weight_kg",
-        "acceleration_0_100_kph_s"
-      ]
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": []
     }
   ]
 }

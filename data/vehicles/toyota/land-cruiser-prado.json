@@ -41,12 +41,24 @@
           "evidence": "Max Output: 267 HP / 6000 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output: 267 HP / 6000 RPM"
+        },
         "torque_nm": {
           "value": 430,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Torque: 430 Nm / 1700-3600 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque: 430 Nm / 1700-3600 RPM"
         },
         "transmission": {
           "value": "8-Speed Automatic Transmission",
@@ -67,7 +79,7 @@
           "evidence": "Dimensions L - W - H (mm): 4990 - 1940 - 1984",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1940,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
@@ -107,12 +119,28 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "TXL-1",
@@ -143,12 +171,24 @@
           "evidence": "Max Output: 267 HP / 6000 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output: 267 HP / 6000 RPM"
+        },
         "torque_nm": {
           "value": 430,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Torque: 430 Nm / 1700-3600 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque: 430 Nm / 1700-3600 RPM"
         },
         "transmission": {
           "value": "8-Speed Automatic Transmission",
@@ -169,7 +209,7 @@
           "evidence": "Dimensions L - W - H (mm): 4930 - 1980 - 1984",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1980,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
@@ -209,15 +249,31 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
-      "name": "TXL-3",
+      "name": "TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone",
       "fields": {
         "displacement_l": {
           "value": 2.4,
@@ -245,12 +301,24 @@
           "evidence": "Max Output: 267 HP / 6000 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output: 267 HP / 6000 RPM"
+        },
         "torque_nm": {
           "value": 430,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Torque: 430 Nm / 1700-3600 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque: 430 Nm / 1700-3600 RPM"
         },
         "transmission": {
           "value": "8-Speed Automatic Transmission",
@@ -271,7 +339,7 @@
           "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1980,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
@@ -311,419 +379,29 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "ADV-2",
-      "fields": {
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "engine_description": {
-          "value": "2.4L Turbo 4-Cylinder",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "power_hp": {
-          "value": 267,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output: 267 HP / 6000 RPM",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 430,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque: 430 Nm / 1700-3600 RPM",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "8-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission"
-        },
-        "drivetrain": {
-          "value": "Full Time 4WD with Transfer Case (HI/LOW)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5005,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1992,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "No. of Passengers: 7 Passengers (Including Driver)"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption: 10.6 Km/L",
-          "unit": "km/L"
-        }
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
       },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "wheelbase_mm",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "ADV-2 DualTone",
-      "fields": {
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "engine_description": {
-          "value": "2.4L Turbo 4-Cylinder",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "power_hp": {
-          "value": 267,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output: 267 HP / 6000 RPM",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 430,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque: 430 Nm / 1700-3600 RPM",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "8-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission"
-        },
-        "drivetrain": {
-          "value": "Full Time 4WD with Transfer Case (HI/LOW)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5005,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1992,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "No. of Passengers: 7 Passengers (Including Driver)"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption: 10.6 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "wheelbase_mm",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "ADV-2 C",
-      "fields": {
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "engine_description": {
-          "value": "2.4L Turbo 4-Cylinder",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "power_hp": {
-          "value": 267,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output: 267 HP / 6000 RPM",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 430,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque: 430 Nm / 1700-3600 RPM",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "8-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission"
-        },
-        "drivetrain": {
-          "value": "Full Time 4WD with Transfer Case (HI/LOW)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5005,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1992,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "No. of Passengers: 7 Passengers (Including Driver)"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption: 10.6 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "wheelbase_mm",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "ADV-2C DualTone",
-      "fields": {
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "engine_description": {
-          "value": "2.4L Turbo 4-Cylinder",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L Turbo 4-Cylinder"
-        },
-        "power_hp": {
-          "value": 267,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output: 267 HP / 6000 RPM",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 430,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque: 430 Nm / 1700-3600 RPM",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "8-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission"
-        },
-        "drivetrain": {
-          "value": "Full Time 4WD with Transfer Case (HI/LOW)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5005,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1992,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "No. of Passengers: 7 Passengers (Including Driver)"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption: 10.6 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "wheelbase_mm",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
+      "notes": [
+        "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
       ]
     },
     {
@@ -755,12 +433,24 @@
           "evidence": "Max Output: 267 HP / 6000 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output: 267 HP / 6000 RPM"
+        },
         "torque_nm": {
           "value": 430,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Torque: 430 Nm / 1700-3600 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque: 430 Nm / 1700-3600 RPM"
         },
         "transmission": {
           "value": "8-Speed Automatic Transmission",
@@ -781,7 +471,7 @@
           "evidence": "Dimensions L - W - H (mm): 5025 - 1980 - 1992",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1980,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
@@ -821,12 +511,28 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "TX-2 DSL",
@@ -857,12 +563,24 @@
           "evidence": "Max Output: 201 HP / 3000 - 3400 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output: 201 HP / 3000 - 3400 RPM"
+        },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Torque: 500 NM / 1600 - 2800 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque: 500 NM / 1600 - 2800 RPM"
         },
         "transmission": {
           "value": "8-Speed Automatic Transmission",
@@ -883,7 +601,7 @@
           "evidence": "Dimensions L - W - H (mm): 4990 - 1940 - 1984",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1940,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
@@ -923,15 +641,31 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
-      "name": "TXL-2 DSL",
+      "name": "TXL-2 DSL | ADV-1 DSL",
       "fields": {
         "displacement_l": {
           "value": 2.8,
@@ -959,12 +693,24 @@
           "evidence": "Max Output: 201 HP / 3000 - 3400 RPM",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output: 201 HP / 3000 - 3400 RPM"
+        },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Torque: 500 NM / 1600 - 2800 RPM",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque: 500 NM / 1600 - 2800 RPM"
         },
         "transmission": {
           "value": "8-Speed Automatic Transmission",
@@ -985,7 +731,7 @@
           "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1980,
           "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
           "retrieved_at": "2026-12-04",
@@ -1025,113 +771,29 @@
         "fuel_type",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
-    },
-    {
-      "name": "ADV-1 DSL",
-      "fields": {
-        "displacement_l": {
-          "value": 2.8,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.8L 4-Cylinder Turbo",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.8L 4-Cylinder Turbo"
-        },
-        "engine_description": {
-          "value": "2.8L 4-Cylinder Turbo",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.8L 4-Cylinder Turbo"
-        },
-        "power_hp": {
-          "value": 201,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output: 201 HP / 3000 - 3400 RPM",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 500,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque: 500 NM / 1600 - 2800 RPM",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "8-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission"
-        },
-        "drivetrain": {
-          "value": "Full Time 4WD with Transfer Case (HI/LOW)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drive Train: Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5005,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "width_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1992,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L - W - H (mm): 5005 - 1980 - 1992",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "No. of Passengers: 7 Passengers (Including Driver)"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 14.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption: 14.1 Km/L",
-          "unit": "km/L"
-        }
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
       },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "power_ps",
-        "wheelbase_mm",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph"
+      "notes": [
+        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ]
     }
   ]

@@ -47,12 +47,24 @@
           "evidence": "Max Output : 164 HP / 5200 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 164 HP / 5200 rpm"
+        },
         "torque_nm": {
           "value": 245,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 245 NM / 4000 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 245 NM / 4000 rpm"
         },
         "transmission": {
           "value": "5 Speed Manual Transmission",
@@ -73,7 +85,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1855",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -119,11 +131,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -160,12 +188,24 @@
           "evidence": "Max Output : 201 HP / 3400 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3400 rpm"
+        },
         "torque_nm": {
           "value": 420,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 420 NM / 1400 - 3400 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 420 NM / 1400 - 3400 rpm"
         },
         "transmission": {
           "value": "6 Speed Manual Transmission",
@@ -186,7 +226,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -232,11 +272,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -273,12 +329,24 @@
           "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm"
+        },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm"
         },
         "transmission": {
           "value": "6 Speed Automatic Transmission",
@@ -299,7 +367,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1795",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -345,11 +413,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC-GL 2.7L- 4X4 MT",
@@ -386,12 +470,24 @@
           "evidence": "Max Output : 164 HP / 5200 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 164 HP / 5200 rpm"
+        },
         "torque_nm": {
           "value": 245,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 245 NM / 4000 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 245 NM / 4000 rpm"
         },
         "transmission": {
           "value": "5 Speed Manual Transmission",
@@ -412,7 +508,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -458,11 +554,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -499,12 +611,24 @@
           "evidence": "Max Output : 164 HP / 5200 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 164 HP / 5200 rpm"
+        },
         "torque_nm": {
           "value": 245,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 245 NM / 4000 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 245 NM / 4000 rpm"
         },
         "transmission": {
           "value": "6 Speed Automatic Transmission",
@@ -525,7 +649,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1865",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -571,11 +695,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -612,12 +752,24 @@
           "evidence": "Max Output : 235 HP / 5200 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 235 HP / 5200 rpm"
+        },
         "torque_nm": {
           "value": 376,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 376 NM / 3800 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 376 NM / 3800 rpm"
         },
         "transmission": {
           "value": "6 Speed Automatic Transmission",
@@ -638,7 +790,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1865",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1885,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -684,11 +836,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -725,12 +893,24 @@
           "evidence": "Max Output : 201 HP / 3400 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3400 rpm"
+        },
         "torque_nm": {
           "value": 420,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 420 NM / 1400 - 3400 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 420 NM / 1400 - 3400 rpm"
         },
         "transmission": {
           "value": "6 Speed Manual Transmission",
@@ -751,7 +931,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -797,11 +977,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -838,12 +1034,24 @@
           "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm"
+        },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm"
         },
         "transmission": {
           "value": "6 Speed Automatic Transmission",
@@ -864,7 +1072,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -910,11 +1118,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC-GLX-DSL 2.8L-4X4 AT",
@@ -951,12 +1175,24 @@
           "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm"
+        },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm"
         },
         "transmission": {
           "value": "6 Speed Automatic Transmission",
@@ -977,7 +1213,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -1023,11 +1259,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     },
     {
       "name": "DC-SGLX-DSL 2.8L-4X4 AT",
@@ -1064,12 +1316,24 @@
           "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm"
+        },
         "torque_nm": {
           "value": 500,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm"
         },
         "transmission": {
           "value": "6 Speed Automatic Transmission",
@@ -1090,7 +1354,7 @@
           "evidence": "Dimensions L - W - H (mm): 5320 - 1885 - 1815",
           "unit": "mm"
         },
-        "width_mm": {
+        "width_body_mm": {
           "value": 1885,
           "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
           "retrieved_at": "2026-12-04",
@@ -1136,11 +1400,27 @@
         "body_style",
         "displacement_cc",
         "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
         "wheelbase_mm",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph"
-      ]
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": []
     }
   ]
 }

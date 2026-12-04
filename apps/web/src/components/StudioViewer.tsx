@@ -724,6 +724,28 @@ export default function StudioViewer({ labels }: Props) {
     controls.update();
   }, []);
 
+  /* Standard 3: the interior preset buttons live outside the canvas, so they reach the
+     camera through one window event. Same camera/controls the keyboard handler moves. */
+  useEffect(() => {
+    const onPreset = (e: Event) => {
+      const detail = (e as CustomEvent<{ position: number[]; target: number[]; fov?: number }>)
+        .detail;
+      const { camera, controls } = R.current;
+      if (!camera || !controls || !detail) return;
+      const [x, y, z] = detail.position;
+      const [tx, ty, tz] = detail.target;
+      camera.position.set(x, y, z);
+      controls.target.set(tx, ty, tz);
+      if (typeof detail.fov === 'number') {
+        camera.fov = detail.fov;
+        camera.updateProjectionMatrix();
+      }
+      controls.update();
+    };
+    window.addEventListener('gap:preset', onPreset);
+    return () => window.removeEventListener('gap:preset', onPreset);
+  }, []);
+
   const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
   const posterSrc = `/models/poster-${model}.webp`;
 

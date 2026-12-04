@@ -259,6 +259,11 @@ jobs:
         run: pnpm --filter @gap/web exec playwright test --project=chromium
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
+      # Proof for the switch-race fix: the same spec ten times in a row on the same head.
+      # A single green run is not evidence; this step exists to be read, then removed.
+      - name: studio switch race, 10 repetitions
+        if: always()
+        run: pnpm --filter @gap/web exec playwright test e2e/studio.spec.ts --project=chromium --repeat-each=10
       - name: e2e WebKit (same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit

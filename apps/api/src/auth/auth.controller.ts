@@ -1,5 +1,6 @@
 import { Body, Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
-import { ApiCookieAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiCookieAuth, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiErrors } from '../common/error-response';
 import { Throttle } from '@nestjs/throttler';
 import { AUTH_THROTTLE } from '../config/auth-throttle';
 import type { CookieOptions, Request, Response } from 'express';
@@ -32,6 +33,7 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   @Throttle({ default: AUTH_THROTTLE })
+  @ApiErrors(400, 401, 429)
   @ApiOkResponse({
     type: AccessTokenResponse,
     description: 'Sets the HttpOnly refresh cookie gap_rt',
@@ -49,6 +51,7 @@ export class AuthController {
   @Post('refresh')
   @HttpCode(200)
   @ApiCookieAuth('gap_rt')
+  @ApiErrors(401)
   @ApiOkResponse({
     type: AccessTokenResponse,
     description: 'Rotates the refresh token and revokes the old one',
@@ -65,6 +68,7 @@ export class AuthController {
   @Post('logout')
   @HttpCode(204)
   @ApiCookieAuth('gap_rt')
+  @ApiNoContentResponse({ description: 'Refresh cookie cleared. No body.' })
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
     await this.auth.logout(req.cookies?.[REFRESH_COOKIE]);
     const { maxAge: _maxAge, ...clear } = this.cookieOptions();

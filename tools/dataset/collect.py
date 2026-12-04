@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from common import FIELDS, RETRIEVED_AT, Variant, read_snapshot, write_model, collapse_identical, model_level  # noqa
 import toyota_sa, nissan, mitsubishi, mg, manual, prices, model_prices  # noqa
+import bmw, mercedes_eg  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -49,6 +50,11 @@ add("outlander", "mitsubishi", "outlander", "Outlander", *MIT, "https://mitsubis
 add("xpander", "mitsubishi", "xpander", "Xpander", *MIT, "https://mitsubishi-motors.com.sa/en/cars/xpander/", mitsubishi)
 add("montero", "mitsubishi", "montero-sport", "Montero Sport", *MIT, "https://mitsubishi-motors.com.sa/en/cars/montero-sport/", mitsubishi)
 add("tahoe", "chevrolet", "tahoe", "Tahoe", "Middle East (Arabia)", "Chevrolet Arabia (chevroletarabia.com)", "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html", manual)
+
+BMW = ("Saudi Arabia", "BMW Saudi Arabia (bmw-saudiarabia.com)")
+add("x6", "bmw", "x6", "X6", *BMW, "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf", bmw)
+MBE = ("Egypt", "Mercedes-Benz Egypt (mercedes-benz.com.eg)")
+add("cclass", "mercedes-benz", "c-class", "C-Class", *MBE, "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html", mercedes_eg)
 
 try:
     from extra import EXTRA  # additional sources added later

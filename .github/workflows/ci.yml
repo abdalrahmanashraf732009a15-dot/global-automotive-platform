@@ -29,6 +29,8 @@ jobs:
       - run: pnpm check:licenses
       - run: pnpm check:bidi
       - run: pnpm check:phase
+      - name: The phase gate refuses what it must (its own tests)
+        run: pnpm test:phase
       - name: pnpm audit --prod (non-blocking)
         continue-on-error: true
         run: pnpm audit --prod || true

@@ -24,7 +24,8 @@
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:licenses",
     "db:types": "pnpm --filter @gap/db db:types",
     "check:bidi": "node tools/i18n/check-bidi.mjs",
-    "check:phase": "node apps/web/scripts/check-phase.mjs"
+    "check:phase": "node apps/web/scripts/check-phase.mjs",
+    "test:phase": "node --test apps/web/scripts/check-phase.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

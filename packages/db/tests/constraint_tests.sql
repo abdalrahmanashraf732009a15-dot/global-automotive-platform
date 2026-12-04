@@ -430,9 +430,100 @@ SELECT expect_reject_msg('standard 4: a wheel with no offset_mm is refused',
  'offset_mm');
 SELECT expect_reject_msg('standard 4: a verified record for another generation does not count',
  $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000036')$$,
- 'no verified compatibility record covers vehicle generation');
+ 'do not cover vehicle generation');
 SELECT expect_reject_msg('standard 4: a product with no compatibility record at all is refused',
  $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000037')$$,
- 'no verified compatibility record covers vehicle generation');
+ 'has no verified compatibility record at all');
+
+-- Standard 4, range and format bounds: a value that is present but unusable is not a
+-- fitment. Each product below is complete except for the one value under test, and each
+-- has a verified compatibility record for this generation, so the only thing that can
+-- reject it is the bound or the shape of that value.
+INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES
+ ('80000000-0000-0000-0000-000000000041','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B1','Wheel diameter zero','wheel-diameter-zero'),
+ ('80000000-0000-0000-0000-000000000042','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B2','Wheel diameter too large','wheel-diameter-large'),
+ ('80000000-0000-0000-0000-000000000043','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B3','Wheel width zero','wheel-width-zero'),
+ ('80000000-0000-0000-0000-000000000044','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B4','Wheel width too large','wheel-width-large'),
+ ('80000000-0000-0000-0000-000000000045','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B5','Wheel malformed PCD','wheel-pcd-malformed'),
+ ('80000000-0000-0000-0000-000000000046','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B6','Wheel offset too small','wheel-offset-small'),
+ ('80000000-0000-0000-0000-000000000047','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B7','Wheel offset too large','wheel-offset-large');
+
+INSERT INTO product_specifications (product_id,definition_id,value_number,value_text)
+SELECT x.pid, sd.id, x.num, x.txt
+FROM (VALUES
+  ('80000000-0000-0000-0000-000000000041'::uuid,'diameter_in',0::numeric,NULL::text),
+  ('80000000-0000-0000-0000-000000000041','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000041','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000041','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000042','diameter_in',31,NULL),
+  ('80000000-0000-0000-0000-000000000042','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000042','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000042','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000043','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000043','width_in',0,NULL),
+  ('80000000-0000-0000-0000-000000000043','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000043','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000044','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000044','width_in',21,NULL),
+  ('80000000-0000-0000-0000-000000000044','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000044','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000045','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000045','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000045','bolt_pattern',NULL,'5-120'),
+  ('80000000-0000-0000-0000-000000000045','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000046','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000046','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000046','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000046','offset_mm',-61,NULL),
+  ('80000000-0000-0000-0000-000000000047','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000047','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000047','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000047','offset_mm',81,NULL)
+) AS x(pid, code, num, txt)
+JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
+
+INSERT INTO compatibility_records (product_id,generation_id,verification_status)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid, 'verified'
+FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
+             ('80000000-0000-0000-0000-000000000042'::uuid),
+             ('80000000-0000-0000-0000-000000000043'::uuid),
+             ('80000000-0000-0000-0000-000000000044'::uuid),
+             ('80000000-0000-0000-0000-000000000045'::uuid),
+             ('80000000-0000-0000-0000-000000000046'::uuid),
+             ('80000000-0000-0000-0000-000000000047'::uuid)) AS x(pid);
+
+INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id)
+SELECT x.oid, '60000000-0000-0000-0000-000000000004'::uuid, x.code, x.name, 'part',
+       '60000000-0000-0000-0000-000000000002'::uuid, x.pid
+FROM (VALUES
+  ('80000000-0000-0000-0000-000000000051'::uuid,'b-1','B1','80000000-0000-0000-0000-000000000041'::uuid),
+  ('80000000-0000-0000-0000-000000000052'::uuid,'b-2','B2','80000000-0000-0000-0000-000000000042'::uuid),
+  ('80000000-0000-0000-0000-000000000053'::uuid,'b-3','B3','80000000-0000-0000-0000-000000000043'::uuid),
+  ('80000000-0000-0000-0000-000000000054'::uuid,'b-4','B4','80000000-0000-0000-0000-000000000044'::uuid),
+  ('80000000-0000-0000-0000-000000000055'::uuid,'b-5','B5','80000000-0000-0000-0000-000000000045'::uuid),
+  ('80000000-0000-0000-0000-000000000056'::uuid,'b-6','B6','80000000-0000-0000-0000-000000000046'::uuid),
+  ('80000000-0000-0000-0000-000000000057'::uuid,'b-7','B7','80000000-0000-0000-0000-000000000047'::uuid)) AS x(oid, code, name, pid);
+
+SELECT expect_reject_msg('standard 4: a wheel with diameter_in of 0 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000051')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with diameter_in above 30 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000052')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with width_in of 0 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000053')$$,
+ 'width_in');
+SELECT expect_reject_msg('standard 4: a wheel with width_in above 20 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000054')$$,
+ 'width_in');
+SELECT expect_reject_msg('standard 4: a wheel with a malformed bolt pattern (5-120) is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000055')$$,
+ 'bolt_pattern');
+SELECT expect_reject_msg('standard 4: a wheel with offset_mm below -60 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000056')$$,
+ 'offset_mm');
+SELECT expect_reject_msg('standard 4: a wheel with offset_mm above 80 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000057')$$,
+ 'offset_mm');
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

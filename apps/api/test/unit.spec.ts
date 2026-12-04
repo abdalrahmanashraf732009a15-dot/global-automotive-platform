@@ -138,6 +138,7 @@ describe('ClientThrottlerGuard tracker', () => {
     {} as never,
     {} as never,
     jwt as never,
+    { rateLimitOnStoreError: null } as never,
   ) as unknown as { getTracker(r: object): Promise<string> };
   it('keys on the user when the token verifies, else on the IP', async () => {
     jwt.verify.mockReturnValueOnce({ sub: 'u1' });

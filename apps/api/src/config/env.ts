@@ -12,6 +12,15 @@ export interface AppConfig {
   accessTtlSeconds: number;
   refreshTtlDays: number;
   rateLimitPerMinute: number;
+  /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
+  authRateLimitPerMinute: number;
+  /** Redis connection string for the shared rate limit store. Null = in-memory store (local dev / tests). */
+  redisUrl: string | null;
+  /**
+   * Explicit store-failure policy. Null = route-aware default:
+   * open for public routes, closed for /auth/* (brute-force protection must not fail silently).
+   */
+  rateLimitOnStoreError: 'open' | 'closed' | null;
   /** Number of reverse proxies in front of the API (0 = none). Needed so rate limits see the real client IP. */
   trustProxyHops: number;
   buildSha: string;
@@ -35,10 +44,65 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
     rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
-    trustProxyHops: Number(env.TRUST_PROXY_HOPS ?? 0),
+    authRateLimitPerMinute: intAtLeast(
+      'AUTH_RATE_LIMIT_PER_MINUTE',
+      env.AUTH_RATE_LIMIT_PER_MINUTE,
+      10,
+      1,
+    ),
+    redisUrl: env.REDIS_URL?.trim() ? env.REDIS_URL.trim() : null,
+    rateLimitOnStoreError: storeErrorMode(env.RATE_LIMIT_ON_STORE_ERROR),
+    trustProxyHops: intRange('TRUST_PROXY_HOPS', env.TRUST_PROXY_HOPS, 0, 0, 5),
     buildSha: env.BUILD_SHA ?? 'dev',
     logLevel: env.LOG_LEVEL ?? 'info',
   };
+}
+
+function intRange(
+  name: string,
+  raw: string | undefined,
+  dflt: number,
+  min: number,
+  max: number,
+): number {
+  if (raw === undefined || raw === '') return dflt;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < min || n > max) {
+    throw new Error(`${name} must be an integer between ${min} and ${max} (got "${raw}")`);
+  }
+  return n;
+}
+
+function intAtLeast(name: string, raw: string | undefined, dflt: number, min: number): number {
+  if (raw === undefined || raw === '') return dflt;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < min) {
+    throw new Error(`${name} must be an integer >= ${min} (got "${raw}")`);
+  }
+  return n;
+}
+
+function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {
+  if (raw === undefined || raw === '') return null;
+  if (raw !== 'open' && raw !== 'closed') {
+    throw new Error(`RATE_LIMIT_ON_STORE_ERROR must be "open" or "closed" (got "${raw}")`);
+  }
+  return raw;
+}
+
+/**
+ * Startup warnings about the proxy posture. With TRUST_PROXY_HOPS=0 in production the
+ * API cannot see real client IPs, so IP rate limits key on the proxy address instead.
+ */
+export function proxyStartupWarnings(cfg: AppConfig, nodeEnv: string | undefined): string[] {
+  if (nodeEnv === 'production' && cfg.trustProxyHops === 0) {
+    return [
+      'TRUST_PROXY_HOPS=0 while NODE_ENV=production: if a reverse proxy fronts this API, ' +
+        'client IPs resolve to the proxy address and rate limits are shared by all proxied traffic. ' +
+        'Set TRUST_PROXY_HOPS to the number of trusted proxies.',
+    ];
+  }
+  return [];
 }
 
 export const APP_CONFIG = Symbol('APP_CONFIG');

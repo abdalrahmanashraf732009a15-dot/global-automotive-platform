@@ -1,9 +1,35 @@
-import { DynamicModule, Module } from '@nestjs/common';
+import {
+  DynamicModule,
+  Inject,
+  Injectable,
+  Module,
+  OnApplicationShutdown,
+  OnModuleInit,
+} from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
+import { RedisThrottlerStorage, createRateLimitRedis } from './common/throttle/redis-store';
+import type Redis from 'ioredis';
+
+export const RATE_LIMIT_REDIS = Symbol('RATE_LIMIT_REDIS');
+
+/** Connects the rate limit Redis client during app init and closes it on shutdown. */
+@Injectable()
+class RateLimitRedisLifecycle implements OnModuleInit, OnApplicationShutdown {
+  constructor(@Inject(RATE_LIMIT_REDIS) private readonly redis: Redis | null) {}
+
+  async onModuleInit(): Promise<void> {
+    // Awaited by app init: requests start only after the client is ready or has failed.
+    if (this.redis) await this.redis.connect().catch(() => {});
+  }
+
+  onApplicationShutdown(): void {
+    if (this.redis) this.redis.disconnect();
+  }
+}
 import { CommunityModule } from './community/community.module';
 import { APP_CONFIG, AppConfig } from './config/env';
 import { DbModule } from './db/db.module';
@@ -18,17 +44,23 @@ import { VehiclesModule } from './vehicles/vehicles.module';
 @Module({})
 export class AppModule {
   static register(cfg: AppConfig): DynamicModule {
+    const rateLimitRedis = cfg.redisUrl ? createRateLimitRedis(cfg.redisUrl) : null;
     return {
       module: AppModule,
       global: true,
       providers: [
         { provide: APP_CONFIG, useValue: cfg },
         { provide: APP_GUARD, useClass: ClientThrottlerGuard },
+        { provide: RATE_LIMIT_REDIS, useValue: rateLimitRedis },
+        RateLimitRedisLifecycle,
       ],
       exports: [APP_CONFIG],
       imports: [
         ThrottlerModule.forRoot({
           throttlers: [{ name: 'default', ttl: 60_000, limit: cfg.rateLimitPerMinute }],
+          // REDIS_URL set -> shared Redis store (two instances count together);
+          // unset -> @nestjs/throttler's in-memory store (local dev and tests).
+          ...(rateLimitRedis ? { storage: new RedisThrottlerStorage(rateLimitRedis) } : {}),
         }),
         DbModule,
         AuthModule,

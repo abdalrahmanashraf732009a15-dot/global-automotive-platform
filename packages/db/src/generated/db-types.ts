@@ -5,7 +5,7 @@
 
 import type { ColumnType } from 'kysely';
 
-export type AccountStatus = 'active' | 'deleted' | 'pending' | 'suspended';
+export type AccountStatus = 'active' | 'deleted' | 'pending' | 'suspended' | 'banned';
 
 export type ArticleType = 'article' | 'guide' | 'news' | 'technical';
 

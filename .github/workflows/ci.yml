@@ -35,7 +35,10 @@ jobs:
     name: Dataset invariants (schema, coverage, row counts, dedupe provenance)
     runs-on: ubuntu-24.04
     steps:
+      # the row-count and dedupe checks read the pre-D3 tree out of git history,
+      # so this job needs the full history, not the default single commit
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }

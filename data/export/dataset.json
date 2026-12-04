@@ -2912,7 +2912,7 @@
               "retrieved_at": "2026-12-04",
               "evidence": "Fuel Consumption: 10.3 km/L",
               "unit": "km/L",
-              "note": "the page also prints the same figure once as \"10,3 km/L\"; the comma is a decimal separator, and the earlier build read the digits after it as 3.0"
+              "note": "the page also prints the same figure 3 times as \"10,3 km/L\"; the comma is a decimal separator, and the earlier build read the digits after it as 3.0"
             },
             "model_year": {
               "value": 2025,

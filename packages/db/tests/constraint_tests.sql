@@ -526,4 +526,16 @@ SELECT expect_reject_msg('standard 4: a wheel with offset_mm above 80 is refused
  $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000057')$$,
  'offset_mm');
 
+-- Standard 4, consistency in the other direction (migration 0005): once a product is
+-- offered, the record that justified the fitment cannot be revoked or deleted underneath it.
+-- Product 21 (W1) is offered by the accept case above, so it is the blocked one; product 22
+-- was never offered, so revoking its record is allowed.
+SELECT expect_reject_msg('standard 4: revoking the record behind an offered fitment is refused',
+ $$UPDATE compatibility_records SET verification_status='unverified'
+   WHERE product_id='80000000-0000-0000-0000-000000000021' AND generation_id='30000000-0000-0000-0000-000000000004'$$,
+ 'cannot be revoked or deleted while');
+SELECT expect_accept('standard 4: revoking a record for a product that is not offered is allowed',
+ $$UPDATE compatibility_records SET verification_status='unverified'
+   WHERE product_id='80000000-0000-0000-0000-000000000022' AND generation_id='30000000-0000-0000-0000-000000000004'$$);
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

@@ -27,9 +27,25 @@ const hostOf = (origin) => {
   }
 };
 
-const phase = (process.env.GAP_PHASE ?? 'private').trim();
+const rawPhase = (process.env.GAP_PHASE ?? '').trim();
+const phase = rawPhase === '' ? 'private' : rawPhase;
 const confirmed = (process.env.GAP_LICENSED_ASSETS_CONFIRMED ?? '').toLowerCase();
-const origins = [process.env.WEB_ORIGIN, process.env.NEXT_PUBLIC_SITE_URL].filter(Boolean);
+// The API splits WEB_ORIGIN on commas (apps/api/src/config/env.ts), so the web mirror has
+// to split it the same way: one comma-separated list means the same thing on both sides.
+const origins = [process.env.WEB_ORIGIN, process.env.NEXT_PUBLIC_SITE_URL]
+  .filter(Boolean)
+  .flatMap((v) => v.split(','))
+  .map((o) => o.trim())
+  .filter((o) => o.length > 0);
+
+// Same rule as assertPhaseAllowed: production must state its phase, never inherit one.
+if (process.env.NODE_ENV === 'production' && rawPhase === '') {
+  console.error(
+    'phase gate: NODE_ENV=production with no GAP_PHASE set. Refusing to guess whether this is a ' +
+      'public deploy; set GAP_PHASE=private (internal demo) or GAP_PHASE=public with the licensed-assets flag.',
+  );
+  process.exit(1);
+}
 
 if (!PHASES.includes(phase)) {
   console.error(`phase gate: GAP_PHASE must be one of ${PHASES.join(' or ')} (got "${phase}")`);

@@ -28,6 +28,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:licenses
       - run: pnpm check:bidi
+      - run: pnpm check:phase
       - name: pnpm audit --prod (non-blocking)
         continue-on-error: true
         run: pnpm audit --prod || true

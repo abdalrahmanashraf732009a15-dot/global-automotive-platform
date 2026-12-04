@@ -3337,7 +3337,7 @@
           "field": "fuel_consumption_km_per_l",
           "from": 3.0,
           "to": 10.3,
-          "reason": "the source prints \"Fuel Consumption: 10.3 km/L\" for the 3.0L petrol grades and \"10,3 km/L\" once; the parser stopped at the comma and stored 3.0, which is the displacement, not the consumption",
+          "reason": "the source prints \"Fuel Consumption: 10.3 km/L\" for the 3.0L petrol grades and \"10,3 km/L\" 3 times; the parser stopped at the comma and stored 3.0, which is the displacement, not the consumption",
           "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
           "evidence": "Fuel Consumption: 10.3 km/L",
           "unit": "km/L",

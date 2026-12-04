@@ -20,7 +20,7 @@ All changes for Stage 02. Status: NOT APPROVED.
 ### Known risks
 
 - Lighthouse CI on `/ar` (mobile, median of 3) is flaky. Performance failed once on PR #15 and passed on rerun, on the same web code: run 47187301252 (head 1bf4cb46d3a0cf317f718159bcd81c087b78ca53) failed with `/ar` performance median 0.890 (runs 0.89, 0.81, 0.97) against a 0.9 threshold. The rerun on the next head passed. Cause not yet found. To be investigated after the merge chain (UNVERIFIED: runner variance is the commit message's explanation, not shown by the logs).
-- The database-types drift check in CI (`pnpm db:types` then `git diff --exit-code packages/db/src/generated/db-types.ts`, added in PR #16) has NOT been tested to fail. Nobody has edited the generated file by hand and watched CI go red, so there is no proof it catches a hand edit. It needs PostgreSQL to regenerate, which was not available locally. The only evidence that it ran at all is commit fc63dcb, which says it caught a raw/prettier mismatch. UNVERIFIED.
+- The database-types drift check in CI (`pnpm db:types` then `git diff --exit-code packages/db/src/generated/db-types.ts`, added in PR #16) is PROVEN to fail on a hand edit. Experiment: draft PR #23 hand-edited `AccountStatus` in `packages/db/src/generated/db-types.ts` (commit f9fcd8c665424800829b51d4705f86ba519d698a, no migration touched). Run 47334708675 failed at the step `Run git diff --exit-code packages/db/src/generated/db-types.ts`. PR #23 was closed without merging and its branch deleted.
 
 ### Not in this stage
 

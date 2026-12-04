@@ -70,11 +70,13 @@ export default async function Car({ params }: P) {
       <p>
         <Link href={`/${locale}/cars`}>{t('back')}</Link>
       </p>
-      <h1 dir="ltr">
-        {v.year} {v.make} {v.model}
+      <h1>
+        <bdi>
+          {v.year} {v.make} {v.model}
+        </bdi>
       </h1>
-      <p dir="ltr">
-        {v.trim} · {v.market}
+      <p>
+        <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
       </p>
       <p>{t('noMedia')}</p>
       <table>
@@ -85,7 +87,9 @@ export default async function Car({ params }: P) {
           {rows.map(([k, x]) => (
             <tr key={k}>
               <th scope="row">{k}</th>
-              <td dir="ltr">{val(x)}</td>
+              <td>
+                <bdi>{val(x)}</bdi>
+              </td>
             </tr>
           ))}
         </tbody>

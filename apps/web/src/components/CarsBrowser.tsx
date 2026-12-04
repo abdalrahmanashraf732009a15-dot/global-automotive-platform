@@ -42,11 +42,13 @@ export function CarsListView({ locale, items, makes, activeMake }: Props) {
           {filtered.map((v) => (
             <li key={v.id}>
               <Link className="card" href={`/${locale}/cars/${v.id}`}>
-                <h2 dir="ltr" style={{ margin: 0 }}>
-                  {v.year} {v.make} {v.model}
+                <h2 style={{ margin: 0 }}>
+                  <bdi>
+                    {v.year} {v.make} {v.model}
+                  </bdi>
                 </h2>
-                <p dir="ltr" style={{ margin: '4px 0' }}>
-                  {v.trim}
+                <p style={{ margin: '4px 0' }}>
+                  <bdi>{v.trim}</bdi>
                 </p>
                 <LevelBadge level={v.contentLevel} label={t('level', { level: v.contentLevel })} />{' '}
                 <Badge tone="verified">{t('verified')}</Badge>

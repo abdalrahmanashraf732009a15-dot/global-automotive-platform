@@ -41,7 +41,10 @@ function isLocal(host: string): boolean {
 
 function hostOf(origin: string): string | null {
   try {
-    return new URL(origin).hostname;
+    const host = new URL(origin).hostname;
+    // An IPv6 literal keeps its brackets in URL.hostname, so "http://[::1]:3000" would
+    // otherwise read as a production origin and be refused in the private phase.
+    return host.startsWith('[') && host.endsWith(']') ? host.slice(1, -1) : host;
   } catch {
     return null;
   }
@@ -79,6 +82,12 @@ export function assertPhaseAllowed(input: PhaseInput): Phase {
       if (notHttps.length > 0) {
         missing.push(`https for every public origin (these are not https: ${notHttps.join(', ')})`);
       }
+    }
+    const unparseable = origins.filter((o) => hostOf(o) === null);
+    if (unparseable.length > 0) {
+      missing.push(
+        `an absolute URL for every WEB_ORIGIN (these could not be parsed: ${unparseable.join(', ')})`,
+      );
     }
     if (missing.length > 0) {
       throw new Error(

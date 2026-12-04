@@ -21,6 +21,7 @@ export default async function BuildCompare({
     buildA: string;
     buildB: string;
     states: Record<string, string>;
+    slots: Record<string, string>;
   };
 }) {
   const cmp = await compareBuilds(a, b);
@@ -55,7 +56,11 @@ export default async function BuildCompare({
             {changed.map((r) => (
               <tr key={r.slotId} data-state={r.state}>
                 <td>
-                  {r.slotName ?? <span dir="ltr">{r.slotId.slice(0, 8)}</span>}
+                  {r.slotName ? (
+                    (labels.slots[r.slotName] ?? r.slotName.replace(/_/g, ' '))
+                  ) : (
+                    <span dir="ltr">{r.slotId.slice(0, 8)}</span>
+                  )}
                   <span className="compare-state">{labels.states[r.state] ?? r.state}</span>
                 </td>
                 <td>

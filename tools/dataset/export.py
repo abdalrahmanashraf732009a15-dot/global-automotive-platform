@@ -82,3 +82,60 @@ for r in sorted(per_model):
     lines.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]:.0f}% |")
 (ROOT / "data" / "COVERAGE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(len(models), nv, total_fields, no_source)
+
+# 5. one workbook for sending to the owner (needs openpyxl; skipped if missing)
+try:
+    from openpyxl import Workbook
+    from openpyxl.styles import Font
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Read me"
+    for row in [
+        ["Vehicle dataset, first batch"],
+        ["Status", "NOT APPROVED - owner decides"],
+        ["Retrieved", RETRIEVED_AT],
+        ["Models", len(models)],
+        ["Variants", nv],
+        ["Field values present", total_fields],
+        ["Field values with source URL + date + page evidence", total_fields - no_source],
+        ["Rule", "A blank cell means the source page does not publish that value. Nothing is estimated."],
+        ["Sheets", "Variants = one row per variant. Fields = one row per value with its own source. Coverage = per field."],
+    ]:
+        ws.append(row)
+    ws["A1"].font = Font(bold=True, size=14)
+    ws.column_dimensions["A"].width = 48
+    ws.column_dimensions["B"].width = 80
+
+    def sheet(name, header, rows, widths=None):
+        s = wb.create_sheet(name)
+        s.append(header)
+        for c in s[1]:
+            c.font = Font(bold=True)
+        for r in rows:
+            s.append(r)
+        s.freeze_panes = "A2"
+        for i, h in enumerate(header, 1):
+            s.column_dimensions[get_column_letter(i)].width = (widths or {}).get(h, max(12, min(40, len(h) + 4)))
+        return s
+
+    vrows = [
+        [m["make"], m["model"], m["market"], v["name"], m["sources"][0]["url"], m["sources"][0]["retrieved_at"]]
+        + [v["fields"][k]["value"] if k in v["fields"] else None for k in FIELDS]
+        for m in models
+        for v in m["variants"]
+    ]
+    sheet("Variants", ["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS, vrows, {"variant": 40, "source_url": 60})
+    frows = [
+        [m["make"], m["model"], m["market"], v["name"], k, v["fields"][k]["value"], v["fields"][k].get("unit", ""), v["fields"][k]["source_url"], v["fields"][k]["retrieved_at"], v["fields"][k]["evidence"]]
+        for m in models
+        for v in m["variants"]
+        for k in FIELDS
+        if k in v["fields"]
+    ]
+    sheet("Fields", ["make", "model", "market", "variant", "field", "value", "unit", "source_url", "retrieved_at", "evidence"], frows, {"variant": 40, "source_url": 60, "evidence": 70})
+    sheet("Coverage", ["field", "variants_with_value", "variants_total", "percent"], [[k, have[k], nv, round(have[k] / nv * 100)] for k in FIELDS])
+    wb.save(out / "dataset.xlsx")
+except ImportError:
+    pass

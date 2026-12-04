@@ -1,56 +1,75 @@
 import { expect, test } from '@playwright/test';
 
 /**
- * Diagnosis only, temporary: where does the refresh cookie go on WebKit?
- * Prints what the login proxy answers and what the browser keeps, so the WebKit
- * failure in public.spec.ts and admin.spec.ts can be attributed to the server or
- * to the browser's cookie store. No assertion on the cookie itself.
+ * Diagnosis only, temporary. Two open questions, no assertion on either: the logs are
+ * the result. Deleted before this branch is merged.
+ *
+ * 1. Where does the <title> live on the session-gated (dynamic) routes? A client-side
+ *    navigation to /ar/admin must end with a non-empty document.title, because axe
+ *    reports `document-title` when it does not.
+ * 2. What does the EN sign-in click do on WebKit? admin.spec.ts:123 waits 30s for
+ *    **\/en/admin** and never gets there.
  */
 const PW = process.env.SEED_TEST_PASSWORD ?? '';
+const EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@example.test';
 
-test('diagnose: login proxy response and stored cookies', async ({
+test('diagnose: title element on /ar/login and after the client-side nav to /ar/admin', async ({
   page,
-  context,
   browserName,
 }) => {
   test.skip(!PW, 'needs SEED_TEST_PASSWORD');
+
+  const rawProbe = async (path: string) => {
+    const raw = await (await page.request.get(path)).text();
+    const t = raw.indexOf('<title');
+    const head = raw.indexOf('</head>');
+    console.log(
+      `[${browserName}] raw ${path}: titleIndex=${t} headEnd=${head} titleInHead=${t > -1 && t < head} bytes=${raw.length}`,
+    );
+  };
+
+  const probe = async (label: string) => {
+    const state = await page.evaluate(() => ({
+      url: location.href,
+      title: document.title,
+      headTitles: Array.from(document.head.querySelectorAll('title')).map((t) => t.textContent),
+      allTitles: Array.from(document.querySelectorAll('title')).map((t) => [
+        t.parentElement?.tagName ?? '?',
+        t.textContent,
+      ]),
+    }));
+    console.log(`[${browserName}] ${label} ${JSON.stringify(state)}`);
+  };
+
+  await rawProbe('/ar/login');
   await page.goto('/ar/login');
-  const res = await page.request.post('/api/auth/login', {
-    data: { email: process.env.SEED_ADMIN_EMAIL ?? 'admin@example.test', password: PW },
-    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-  });
-  console.log(`[${browserName}] proxy status=${res.status()}`);
-  console.log(
-    `[${browserName}] proxy set-cookie=${JSON.stringify(res.headersArray().filter((h) => h.name.toLowerCase() === 'set-cookie'))}`,
-  );
-  console.log(`[${browserName}] body=${(await res.text()).slice(0, 200)}`);
-  console.log(
-    `[${browserName}] jar after request=${JSON.stringify((await context.cookies()).map((c) => [c.name, c.path]))}`,
-  );
+  await probe('login-ssr');
+  await page.getByLabel('البريد الإلكتروني').fill(EMAIL);
+  await page.getByLabel('كلمة المرور').fill(PW);
+  await page.getByRole('button', { name: 'تسجيل الدخول' }).click();
+  await page.waitForURL('**/ar/admin**', { timeout: 30_000 });
+  await probe('admin-nav-immediate');
+  await page.waitForTimeout(1500);
+  await probe('admin-nav-plus-1.5s');
+  await rawProbe('/ar/admin');
+  expect(1).toBe(1);
+});
 
-  // Same call from inside the page, which is how the app logs in.
-  const inPage = await page.evaluate(async (password) => {
-    const r = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ email: 'admin@example.test', password }),
-    });
-    return { status: r.status, body: (await r.text()).slice(0, 200) };
-  }, PW);
-  console.log(`[${browserName}] in-page status=${inPage.status} body=${inPage.body}`);
-  console.log(
-    `[${browserName}] jar after in-page=${JSON.stringify((await context.cookies()).map((c) => [c.name, c.path]))}`,
-  );
-
-  // The CSRF guard: the same call without the header must be refused.
-  const noHeader = await page.evaluate(async (password) => {
-    const r = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'admin@example.test', password }),
-    });
-    return { status: r.status, body: (await r.text()).slice(0, 200) };
-  }, PW);
-  console.log(`[${browserName}] no-csrf-header status=${noHeader.status} body=${noHeader.body}`);
-  expect(res.status()).toBeGreaterThan(0);
+test('diagnose: EN sign-in click, then what the page does for eight seconds', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(!PW, 'needs SEED_TEST_PASSWORD');
+  await page.goto('/en/login');
+  await page.getByLabel('Email').fill(EMAIL);
+  await page.getByLabel('Password').fill(PW);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  for (let i = 1; i <= 8; i += 1) {
+    await page.waitForTimeout(1000);
+    const text = (await page.locator('body').innerText()).slice(0, 160).replace(/\s+/g, ' ');
+    console.log(
+      `[${browserName}] en t+${i}s url=${page.url()} title=${await page.title()} text=${text}`,
+    );
+  }
+  expect(1).toBe(1);
 });

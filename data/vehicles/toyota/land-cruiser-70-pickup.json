@@ -125,6 +125,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2085",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -138,7 +144,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -268,6 +273,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2085 KG",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -281,7 +292,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -409,6 +419,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2285 KG",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -422,7 +438,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -537,6 +552,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2150 KG",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -552,7 +573,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -666,6 +686,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2150 KG",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -681,7 +707,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -797,6 +822,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2135 KG",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -812,7 +843,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -926,6 +956,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG): 2150 KG",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -941,7 +977,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

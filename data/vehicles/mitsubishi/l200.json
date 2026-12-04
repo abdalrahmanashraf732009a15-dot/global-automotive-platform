@@ -100,6 +100,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel consumption : 13.4 KM/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
         }
       },
       "unavailable": [
@@ -117,7 +123,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -216,6 +221,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel consumption : 13.7 KM/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
         }
       },
       "unavailable": [
@@ -234,7 +245,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

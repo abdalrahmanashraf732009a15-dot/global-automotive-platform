@@ -138,6 +138,12 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Starting Price ; SAR270,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
         }
       },
       "unavailable": [
@@ -151,8 +157,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year"
+        "top_speed_kph"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -300,6 +305,12 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Starting Price ; SAR338,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
         }
       },
       "unavailable": [
@@ -313,8 +324,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year"
+        "top_speed_kph"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -457,6 +467,12 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Starting Price ; SAR307,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
         }
       },
       "unavailable": [
@@ -470,8 +486,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year"
+        "top_speed_kph"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -623,6 +638,12 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Starting Price ; SAR380,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
         }
       },
       "unavailable": [
@@ -636,8 +657,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year"
+        "top_speed_kph"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -780,6 +800,12 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-04",
           "evidence": "Starting Price ; SAR450,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
         }
       },
       "unavailable": [
@@ -793,8 +819,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year"
+        "top_speed_kph"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",

@@ -26,6 +26,7 @@ lexus,ES,Saudi Arabia,ES 350 Premium,seats,5,,https://www.lexus.com.sa/en/vehicl
 lexus,ES,Saudi Arabia,ES 350 Premium,fuel_consumption_km_per_l,27.7,km/L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Fuel Economy Combined : 27.7 KM/L
 lexus,ES,Saudi Arabia,ES 350 Premium,boot_capacity_l,441,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Cargo Capacity (L) : 441
 lexus,ES,Saudi Arabia,ES 350 Premium,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Top Speed : 200 KM
+lexus,ES,Saudi Arabia,ES 350 Premium,model_year,2026,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,body_style,Luxury Medium Sedan,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Body Style : Luxury Medium Sedan
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine : I4 Hybrid
@@ -42,6 +43,7 @@ lexus,ES,Saudi Arabia,ES 350 Luxury AWD,seats,5,,https://www.lexus.com.sa/en/veh
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,fuel_consumption_km_per_l,26.8,km/L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Fuel Economy Combined : 26.8 KM/L
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,boot_capacity_l,441,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Cargo Capacity (L) : 441
 lexus,ES,Saudi Arabia,ES 350 Luxury AWD,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Top Speed : 200 KM
+lexus,ES,Saudi Arabia,ES 350 Luxury AWD,model_year,2026,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA
 lexus,LX,Saudi Arabia,LX 600 BB,body_style,Luxury Large High SUV,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Body Style : Luxury Large High SUV
 lexus,LX,Saudi Arabia,LX 600 BB,displacement_l,3.5,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Engine Size : 3.5 L
 lexus,LX,Saudi Arabia,LX 600 BB,engine_description,V6 Twin Turbo,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Engine : V6 Twin Turbo
@@ -58,6 +60,7 @@ lexus,LX,Saudi Arabia,LX 600 BB,seats,7,,https://www.lexus.com.sa/en/vehicles/lx
 lexus,LX,Saudi Arabia,LX 600 BB,fuel_consumption_km_per_l,10.1,km/L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Fuel Economy Combined : 10.1 KM/L
 lexus,LX,Saudi Arabia,LX 600 BB,boot_capacity_l,982,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Cargo Capacity (L) : 982
 lexus,LX,Saudi Arabia,LX 600 BB,top_speed_kph,210,km/h,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Top Speed : 210 KM
+lexus,LX,Saudi Arabia,LX 600 BB,model_year,2026,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA
 lexus,LX,Saudi Arabia,LX 600 FF,body_style,Luxury Large High SUV,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Body Style : Luxury Large High SUV
 lexus,LX,Saudi Arabia,LX 600 FF,displacement_l,3.5,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Engine Size : 3.5 L
 lexus,LX,Saudi Arabia,LX 600 FF,engine_description,V6 Twin Turbo,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Engine : V6 Twin Turbo
@@ -73,6 +76,7 @@ lexus,LX,Saudi Arabia,LX 600 FF,seats,5,,https://www.lexus.com.sa/en/vehicles/lx
 lexus,LX,Saudi Arabia,LX 600 FF,fuel_consumption_km_per_l,10.1,km/L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Fuel Economy Combined : 10.1 KM/L
 lexus,LX,Saudi Arabia,LX 600 FF,boot_capacity_l,1109,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Cargo Capacity (L) : 1109
 lexus,LX,Saudi Arabia,LX 600 FF,top_speed_kph,210,km/h,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Top Speed : 210 KM
+lexus,LX,Saudi Arabia,LX 600 FF,model_year,2026,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA
 lexus,LX,Saudi Arabia,LX 700h OH,body_style,Luxury Large High SUV,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Body Style : Luxury Large High SUV
 lexus,LX,Saudi Arabia,LX 700h OH,displacement_l,3.5,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Engine Size : 3.5 L
 lexus,LX,Saudi Arabia,LX 700h OH,engine_description,V6 Twin Turbo Hybrid,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Engine : V6 Twin Turbo Hybrid
@@ -88,6 +92,7 @@ lexus,LX,Saudi Arabia,LX 700h OH,seats,7,,https://www.lexus.com.sa/en/vehicles/l
 lexus,LX,Saudi Arabia,LX 700h OH,fuel_consumption_km_per_l,10.9,km/L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Fuel Economy Combined : 10.9 KM/L
 lexus,LX,Saudi Arabia,LX 700h OH,boot_capacity_l,833,L,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Cargo Capacity (L) : 833
 lexus,LX,Saudi Arabia,LX 700h OH,top_speed_kph,210,km/h,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,Top Speed : 210 KM
+lexus,LX,Saudi Arabia,LX 700h OH,model_year,2026,,https://www.lexus.com.sa/en/vehicles/lx/full-specs,2026-12-04,[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA
 lexus,RX,Saudi Arabia,RX 350 BB,body_style,Luxury Medium SUV,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Body Style : Luxury Medium SUV
 lexus,RX,Saudi Arabia,RX 350 BB,displacement_l,2.4,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine Size : 2.4 L
 lexus,RX,Saudi Arabia,RX 350 BB,engine_description,I4 Turbo,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine : I4 Turbo
@@ -104,6 +109,7 @@ lexus,RX,Saudi Arabia,RX 350 BB,seats,5,,https://www.lexus.com.sa/en/vehicles/rx
 lexus,RX,Saudi Arabia,RX 350 BB,fuel_consumption_km_per_l,13.4,km/L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Fuel Economy Combined : 13.4 KM/L
 lexus,RX,Saudi Arabia,RX 350 BB,boot_capacity_l,612,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Cargo Capacity (L) : 612
 lexus,RX,Saudi Arabia,RX 350 BB,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Top Speed : 200 KM
+lexus,RX,Saudi Arabia,RX 350 BB,model_year,2026,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA
 lexus,RX,Saudi Arabia,RX 350h BH,body_style,Luxury Medium SUV,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Body Style : Luxury Medium SUV
 lexus,RX,Saudi Arabia,RX 350h BH,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,RX,Saudi Arabia,RX 350h BH,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine : I4 Hybrid
@@ -120,6 +126,7 @@ lexus,RX,Saudi Arabia,RX 350h BH,seats,5,,https://www.lexus.com.sa/en/vehicles/r
 lexus,RX,Saudi Arabia,RX 350h BH,fuel_consumption_km_per_l,20.7,km/L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Fuel Economy Combined : 20.7 KM/L
 lexus,RX,Saudi Arabia,RX 350h BH,boot_capacity_l,612,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Cargo Capacity (L) : 612
 lexus,RX,Saudi Arabia,RX 350h BH,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Top Speed : 200 KM
+lexus,RX,Saudi Arabia,RX 350h BH,model_year,2026,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA
 lexus,RX,Saudi Arabia,RX 500h FH,body_style,Luxury Medium SUV,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Body Style : Luxury Medium SUV
 lexus,RX,Saudi Arabia,RX 500h FH,displacement_l,2.4,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine Size : 2.4 L
 lexus,RX,Saudi Arabia,RX 500h FH,engine_description,I4 Turbo Hybrid,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Engine : I4 Turbo Hybrid
@@ -135,6 +142,7 @@ lexus,RX,Saudi Arabia,RX 500h FH,seats,5,,https://www.lexus.com.sa/en/vehicles/r
 lexus,RX,Saudi Arabia,RX 500h FH,fuel_consumption_km_per_l,16.0,km/L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Fuel Economy Combined : 16 KM/L
 lexus,RX,Saudi Arabia,RX 500h FH,boot_capacity_l,612,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Cargo Capacity (L) : 612
 lexus,RX,Saudi Arabia,RX 500h FH,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Top Speed : 200 KM
+lexus,RX,Saudi Arabia,RX 500h FH,model_year,2026,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA
 mg,HS,Egypt,Hybrid,displacement_l,1.5,L,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Engine | 1.5L Turbo | 1.5L Turbo |
 mg,HS,Egypt,Hybrid,engine_description,1.5L Turbo,,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Engine | 1.5L Turbo | 1.5L Turbo |
 mg,HS,Egypt,Hybrid,power_hp,200,hp,https://www.mgmotor.com.eg/model/new-hs,2026-12-04,| Max Power (hp) | 200 | 170 |
@@ -173,6 +181,7 @@ mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,width_body_mm,1865,mm,https://mitsubish
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,height_mm,1795,mm,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,"Dimension *mm: 5,320 L - 1,865 W - 1,795 H"
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,75,L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel Tank Capacity: 75 L
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,13.4,km/L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel consumption : 13.4 KM/L
+mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_type,Diesel,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,displacement_l,2.4,L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Engine Capacity: 4-Cylinder 2.4L Turbo (Diesel)
@@ -185,6 +194,7 @@ mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,width_body_mm,1865,mm,https://mitsubish
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,height_mm,1775,mm,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,"Dimension *mm: 5,320 L - 1,865 W - 1,775 H"
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,75,L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel Tank Capacity: 75 L
 mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,13.7,km/L,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,Fuel consumption : 13.7 KM/L
+mitsubishi,L200,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/l200/,2026-12-04,### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_type,Petrol,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity V6 3.0L (Petrol)
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,displacement_l,3.0,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity V6 3.0L (Petrol)
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,cylinders,6,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity V6 3.0L (Petrol)
@@ -195,6 +205,7 @@ mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,transmission,8-speed automatic
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,drivetrain,Drivetrain: Super Select 4WD,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Drivetrain: Super Select 4WD
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,70,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Fuel Tank Capacity: 70 L
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,3.0,km/L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Fuel Consumption: 10,3 km/L"
+mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,model_year,2025,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,### Montero Sport 3.0L Petrol 4WD 8AT ML 2025
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_type,Diesel,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)"
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,displacement_l,2.4,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)"
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,"Engine Displacement: 4-cylinder, 2.4 L turbo (diesel)"
@@ -205,6 +216,7 @@ mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,transmission,8-speed automatic
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,drivetrain,Drivetrain: Super Select 4WD,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Drivetrain: Super Select 4WD
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,68,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Fuel Tank Capacity: 68 L
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,13.3,km/L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Fuel Consumption: 13.3 km/L
+mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,model_year,2025,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,### Montero Sport 3.0L Petrol 4WD 8AT ML 2025
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_type,Diesel,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,displacement_l,2.4,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Engine Capacity 4-Cylinders 2.4L Turbo (Diesel)
@@ -214,6 +226,7 @@ mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,torque_nm,430,Nm,https://mitsu
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,transmission,8-Speed Automatic,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Transmission 8-Speed Automatic
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,drivetrain,Drivetrain: Super Select 4WD-II,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Drivetrain: Super Select 4WD-II
 mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,68,L,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,Fuel Tank Capacity: 68 L
+mitsubishi,Montero Sport,Saudi Arabia,MODEL-LEVEL,model_year,2025,,https://mitsubishi-motors.com.sa/en/cars/montero-sport/,2026-12-04,### Montero Sport 3.0L Petrol 4WD 8AT ML 2025
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,displacement_l,2.5,L,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Engine 4-cylinder, 2.5 L"
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Engine 4-cylinder, 2.5 L"
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,engine_description,"4-cylinder, 2.5 L",,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Engine 4-cylinder, 2.5 L"
@@ -225,6 +238,7 @@ mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,width_body_mm,1862,mm,https://mits
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,height_mm,1742,mm,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,"Dimension *mm: 4,720 L - 1,862 W - 1,742 H"
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,55,L,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,Fuel Tank Capacity: 55 L
 mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,14.6,km/L,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,Fuel Consumption: 14.6 km/L
+mitsubishi,Outlander,Saudi Arabia,MODEL-LEVEL,model_year,2027,,https://mitsubishi-motors.com.sa/en/cars/outlander/,2026-12-04,### Outlander 2.5L 2WD LL 7S 2027
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,displacement_l,1.5,L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Engine Displacement: 4-cylinder, 1.5 L"
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Engine Displacement: 4-cylinder, 1.5 L"
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,engine_description,"4-cylinder, 1.5 L",,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Engine Displacement: 4-cylinder, 1.5 L"
@@ -233,6 +247,7 @@ mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,torque_nm,141,Nm,https://mitsubishi-
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,transmission,4-speed automatic,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Transmission: 4-speed automatic
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,45,L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Tank Capacity: 45 L
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,15.7,km/L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Consumption: 15.7 km/L
+mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
 nissan,Kicks,Saudi Arabia,S,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,S,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,S,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
@@ -247,6 +262,7 @@ nissan,Kicks,Saudi Arabia,S,width_with_mirrors_mm,1800,mm,https://en.nissan-saud
 nissan,Kicks,Saudi Arabia,S,wheelbase_mm,2655,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Wheelbase, mm 2,655"
 nissan,Kicks,Saudi Arabia,S,fuel_tank_l,45,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Fuel Tank Capacity, L 45"
 nissan,Kicks,Saudi Arabia,S,seats,5,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Seating capacity 5
+nissan,Kicks,Saudi Arabia,S,model_year,2025,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,# All-New Kicks 2025 prices & specs
 nissan,Kicks,Saudi Arabia,S,price_min,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
 nissan,Kicks,Saudi Arabia,S,price_max,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
 nissan,Kicks,Saudi Arabia,S,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
@@ -266,6 +282,7 @@ nissan,Patrol,Saudi Arabia,SE T2,height_mm,1945,mm,https://en.nissan-saudiarabia
 nissan,Patrol,Saudi Arabia,SE T2,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,SE T2,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,SE T2,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,SE T2,model_year,2026,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,# All-New Patrol 2026 prices & specs
 nissan,Patrol,Saudi Arabia,SE T2,price_min,270999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
 nissan,Patrol,Saudi Arabia,SE T2,price_max,270999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
 nissan,Patrol,Saudi Arabia,SE T2,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
@@ -285,6 +302,7 @@ nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,height_mm,1955,mm,https://en.nissan-
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,model_year,2026,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,# All-New Patrol 2026 prices & specs
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_min,338999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_max,338999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
@@ -304,6 +322,7 @@ nissan,Patrol,Saudi Arabia,LE T1,height_mm,1945,mm,https://en.nissan-saudiarabia
 nissan,Patrol,Saudi Arabia,LE T1,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,LE T1,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,LE T1,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE T1,model_year,2026,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,# All-New Patrol 2026 prices & specs
 nissan,Patrol,Saudi Arabia,LE T1,price_min,307999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
 nissan,Patrol,Saudi Arabia,LE T1,price_max,307999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
 nissan,Patrol,Saudi Arabia,LE T1,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
@@ -323,6 +342,7 @@ nissan,Patrol,Saudi Arabia,LE TITANIUM+,height_mm,1955,mm,https://en.nissan-saud
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE TITANIUM+,model_year,2026,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,# All-New Patrol 2026 prices & specs
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_min,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_max,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
@@ -342,6 +362,7 @@ nissan,Patrol,Saudi Arabia,NISMO,height_mm,1945,mm,https://en.nissan-saudiarabia
 nissan,Patrol,Saudi Arabia,NISMO,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,NISMO,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,NISMO,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,NISMO,model_year,2026,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,# All-New Patrol 2026 prices & specs
 nissan,Patrol,Saudi Arabia,NISMO,price_min,450999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR450,999"
 nissan,Patrol,Saudi Arabia,NISMO,price_max,450999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR450,999"
 nissan,Patrol,Saudi Arabia,NISMO,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR450,999"
@@ -430,6 +451,7 @@ toyota,Camry,Saudi Arabia,Grande,length_mm,4920,mm,https://www.toyota.com.sa/en/
 toyota,Camry,Saudi Arabia,Grande,width_body_mm,1840,mm,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,Dimensions (Length-Width-Height): 4920 - 1840 - 1445
 toyota,Camry,Saudi Arabia,Grande,height_mm,1445,mm,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,Dimensions (Length-Width-Height): 4920 - 1840 - 1445
 toyota,Camry,Saudi Arabia,Grande,fuel_consumption_km_per_l,17.2,km/L,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,Fuel Economy: 17.2 KM/L
+toyota,Camry,Saudi Arabia,Grande,model_year,2025,,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ
 toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,displacement_l,2.5,L,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,"Engine: 2.5L Engine, 4 Cylinder"
 toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,cylinders,4,,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,"Engine: 2.5L Engine, 4 Cylinder"
 toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,engine_description,"2.5L Engine, 4 Cylinder",,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,"Engine: 2.5L Engine, 4 Cylinder"
@@ -442,6 +464,7 @@ toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,length_mm,49
 toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,width_body_mm,1840,mm,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,Dimensions (Length-Width-Height): 4920 - 1840 - 1445
 toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,height_mm,1445,mm,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,Dimensions (Length-Width-Height): 4920 - 1840 - 1445
 toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,fuel_consumption_km_per_l,27.7,km/L,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,Fuel Economy: 27.7 KM/L
+toyota,Camry,Saudi Arabia,E HEV | E Plus HEV | LE HEV | Lumiere HEV,model_year,2025,,https://www.toyota.com.sa/en/vehicles/camry/full-specs,2026-12-04,[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ
 toyota,Corolla Cross,Saudi Arabia,XLE HEV | Limited HEV | Limited Plus HEV,displacement_l,1.8,L,https://www.toyota.com.sa/en/vehicles/corollacross/full-specs,2026-12-04,"Engine: 1.8L HEV, 4-Cylinders"
 toyota,Corolla Cross,Saudi Arabia,XLE HEV | Limited HEV | Limited Plus HEV,cylinders,4,,https://www.toyota.com.sa/en/vehicles/corollacross/full-specs,2026-12-04,"Engine: 1.8L HEV, 4-Cylinders"
 toyota,Corolla Cross,Saudi Arabia,XLE HEV | Limited HEV | Limited Plus HEV,engine_description,"1.8L HEV, 4-Cylinders",,https://www.toyota.com.sa/en/vehicles/corollacross/full-specs,2026-12-04,"Engine: 1.8L HEV, 4-Cylinders"
@@ -456,6 +479,7 @@ toyota,Corolla,Saudi Arabia,1.5L XLI | 1.5L XLI Executive,engine_description,"1.
 toyota,Corolla,Saudi Arabia,1.5L XLI | 1.5L XLI Executive,power_hp,119,hp,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
 toyota,Corolla,Saudi Arabia,1.5L XLI | 1.5L XLI Executive,torque_nm,148,Nm,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
 toyota,Corolla,Saudi Arabia,1.5L XLI | 1.5L XLI Executive,transmission,Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode
+toyota,Corolla,Saudi Arabia,1.5L XLI | 1.5L XLI Executive,model_year,2025,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ
 toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
 toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,displacement_l,1.8,L,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
 toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,cylinders,4,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
@@ -463,6 +487,7 @@ toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,engine_
 toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,power_hp,121,hp,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
 toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,torque_nm,142,Nm,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
 toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,transmission,Electronic Continuously Variable Transmission (E-CVT),,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,Transmission: Electronic Continuously Variable Transmission (E-CVT)
+toyota,Corolla,Saudi Arabia,1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R,model_year,2025,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ
 toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
 toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,displacement_l,2.0,L,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
 toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,cylinders,4,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
@@ -470,6 +495,7 @@ toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive M
 toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,power_hp,168,hp,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
 toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,torque_nm,200,Nm,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
 toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,transmission,Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode
+toyota,Corolla,Saudi Arabia,2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR,model_year,2025,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ
 toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,fuel_type,Gasoline,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
 toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,displacement_l,2.7,L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
 toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,cylinders,4,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
@@ -484,6 +510,7 @@ toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,width_body_mm,1855,mm,https://www
 toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,height_mm,1835,mm,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Dimensions L W H (mm): 4795 - 1855 - 1835
 toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,seats,7,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Number of Passengers: 7 Passengers (including Driver)
 toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,fuel_consumption_km_per_l,10.3,km/L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Fuel Consumption (Km/L): 10.3 Km/L
+toyota,Fortuner,Saudi Arabia,GX2 4X2 | GX2 4X4,model_year,2025,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,[1] Toyota Fortuner 2025 | Toyota Saudi Arabia
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 2.4L, 4-Cylinder (Diesel)"
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,displacement_l,2.4,L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 2.4L, 4-Cylinder (Diesel)"
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,cylinders,4,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 2.4L, 4-Cylinder (Diesel)"
@@ -498,6 +525,7 @@ toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,width_body_mm,1855,mm,https://www.toyot
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,height_mm,1835,mm,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Dimensions L W H (mm): 4795 - 1855 - 1835
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,seats,7,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Number of Passengers: 7 Passengers (including Driver)
 toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,fuel_consumption_km_per_l,14.2,km/L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Fuel Consumption (Km/L): 14.2 Km/L
+toyota,Fortuner,Saudi Arabia,GX2 4X4 DSL,model_year,2025,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,[1] Toyota Fortuner 2025 | Toyota Saudi Arabia
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,fuel_type,Gasoline,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,cylinders,6,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: 4.0 L, 6-Cylinder (Gasoline)"
@@ -512,6 +540,7 @@ toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,width_body_mm,1855,mm,https://www.toyot
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,height_mm,1835,mm,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Dimensions L W H (mm): 4795 - 1855 - 1835
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,seats,7,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Number of Passengers: 7 Passengers (including Driver)
 toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,fuel_consumption_km_per_l,9.6,km/L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Fuel Consumption (Km/L): 9.6 Km/L
+toyota,Fortuner,Saudi Arabia,VX1 | VX3-S,model_year,2025,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,[1] Toyota Fortuner 2025 | Toyota Saudi Arabia
 toyota,Fortuner,Saudi Arabia,VX2-S DSL,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
 toyota,Fortuner,Saudi Arabia,VX2-S DSL,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
 toyota,Fortuner,Saudi Arabia,VX2-S DSL,cylinders,4,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,"Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
@@ -526,6 +555,7 @@ toyota,Fortuner,Saudi Arabia,VX2-S DSL,width_body_mm,1855,mm,https://www.toyota.
 toyota,Fortuner,Saudi Arabia,VX2-S DSL,height_mm,1835,mm,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Dimensions L W H (mm): 4795 - 1855 - 1835
 toyota,Fortuner,Saudi Arabia,VX2-S DSL,seats,7,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Number of Passengers: 7 Passengers (including Driver)
 toyota,Fortuner,Saudi Arabia,VX2-S DSL,fuel_consumption_km_per_l,14.6,km/L,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,Fuel Consumption (Km/L): 14.6 Km/L
+toyota,Fortuner,Saudi Arabia,VX2-S DSL,model_year,2025,,https://www.toyota.com.sa/en/vehicles/fortuner/full-specs,2026-12-04,[1] Toyota Fortuner 2025 | Toyota Saudi Arabia
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,displacement_l,2.7,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
@@ -543,6 +573,7 @@ toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,fuel_tank_l,80,L,https://www.toyota.
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,seats,3,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,3 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,fuel_consumption_km_per_l,10.1,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 10.1 Km/L
 toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,kerb_weight_kg,1830,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1830
+toyota,Hilux,Saudi Arabia,SC-GL-2.7L-4X4 MT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
@@ -560,6 +591,7 @@ toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,fuel_tank_l,80,L,https://www.toy
 toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,seats,3,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,3 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,fuel_consumption_km_per_l,15.3,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 15.3 Km/L
 toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,kerb_weight_kg,1905,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1905
+toyota,Hilux,Saudi Arabia,SC-GL-DSL 2.8L-4X4 MT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
@@ -577,6 +609,7 @@ toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,fuel_tank_l,80,L,https://www.to
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,2 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,fuel_consumption_km_per_l,14.7,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 14.7 Km/L
 toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,kerb_weight_kg,1910,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1910
+toyota,Hilux,Saudi Arabia,SC-GL- DSL 2.8L-4X4 AT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,displacement_l,2.7,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
@@ -594,6 +627,7 @@ toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,fuel_tank_l,80,L,https://www.toyota
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,seats,6,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,6 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,fuel_consumption_km_per_l,10.1,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 10.1 Km/L
 toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,kerb_weight_kg,1900,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1900
+toyota,Hilux,Saudi Arabia,DC-GL 2.7L- 4X4 MT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,displacement_l,2.7,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.7L , 4 cylinders, Petrol, VVT-I"
@@ -611,6 +645,7 @@ toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,fuel_tank_l,80,L,https://www.to
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,seats,5,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,5 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,fuel_consumption_km_per_l,10.0,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 10.0 Km/L
 toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,kerb_weight_kg,1940,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1940
+toyota,Hilux,Saudi Arabia,DC- SGLX -2.7L- 4X4 AT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 4.0L , 6 cylinders ,Petrol, VVT-I"
@@ -628,6 +663,7 @@ toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,fuel_tank_l,80,L,https://w
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,seats,5,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,5 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,fuel_consumption_km_per_l,9.5,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 9.5 Km/L
 toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,kerb_weight_kg,1980,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 1980
+toyota,Hilux,Saudi Arabia,DC- Premium - 4.0L - 4X4 AT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
@@ -645,6 +681,7 @@ toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,fuel_tank_l,80,L,https://www.toy
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,seats,6,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,6 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,fuel_consumption_km_per_l,15.3,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 15.3 Km/L
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,kerb_weight_kg,2045,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 2045
+toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 MT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
@@ -662,6 +699,7 @@ toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,fuel_tank_l,80,L,https://www.toy
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,seats,5,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,5 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,fuel_consumption_km_per_l,14.7,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 14.7 Km/L
 toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,kerb_weight_kg,2060,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 2060
+toyota,Hilux,Saudi Arabia,DC-GL-DSL 2.8L-4X4 AT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
 toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,"Engine: 2.8L, 4 cylinders, Diesel, Turbo"
@@ -679,6 +717,7 @@ toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,fuel_tank_l,80,L,https://www.t
 toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,seats,5,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,5 Passengers (including Driver)
 toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,fuel_consumption_km_per_l,14.7,km/L,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Fuel Economy 14.7 Km/L
 toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,kerb_weight_kg,2050,kg,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,Curb Weight (KG) - 2050
+toyota,Hilux,Saudi Arabia,DC-SGLX-DSL 2.8L-4X4 AT,model_year,2027,,https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs,2026-12-04,[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ
 toyota,Innova,Saudi Arabia,MODEL-LEVEL,displacement_l,2.0,L,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
 toyota,Innova,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
 toyota,Innova,Saudi Arabia,MODEL-LEVEL,engine_description,2.0L 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
@@ -691,6 +730,7 @@ toyota,Innova,Saudi Arabia,MODEL-LEVEL,length_mm,4760,mm,https://www.toyota.com.
 toyota,Innova,Saudi Arabia,MODEL-LEVEL,width_body_mm,1845,mm,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Dimensions L W H (mm): 4760 - 1845 - 1785
 toyota,Innova,Saudi Arabia,MODEL-LEVEL,height_mm,1785,mm,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Dimensions L W H (mm): 4760 - 1845 - 1785
 toyota,Innova,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,52,L,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 52
+toyota,Innova,Saudi Arabia,MODEL-LEVEL,model_year,2024,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel
 toyota,Innova,Saudi Arabia,GL HEV,displacement_l,2.0,L,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
 toyota,Innova,Saudi Arabia,GL HEV,cylinders,4,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
 toyota,Innova,Saudi Arabia,GL HEV,engine_description,2.0L 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
@@ -703,6 +743,7 @@ toyota,Innova,Saudi Arabia,GL HEV,length_mm,4760,mm,https://www.toyota.com.sa/en
 toyota,Innova,Saudi Arabia,GL HEV,width_body_mm,1845,mm,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Dimensions L W H (mm): 4760 - 1845 - 1785
 toyota,Innova,Saudi Arabia,GL HEV,height_mm,1785,mm,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Dimensions L W H (mm): 4760 - 1845 - 1785
 toyota,Innova,Saudi Arabia,GL HEV,fuel_tank_l,52,L,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 52
+toyota,Innova,Saudi Arabia,GL HEV,model_year,2024,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel
 toyota,Innova,Saudi Arabia,VIP7 HEV,displacement_l,2.0,L,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
 toyota,Innova,Saudi Arabia,VIP7 HEV,cylinders,4,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
 toyota,Innova,Saudi Arabia,VIP7 HEV,engine_description,2.0L 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Engine: 2.0L 4-Cylinder
@@ -715,6 +756,7 @@ toyota,Innova,Saudi Arabia,VIP7 HEV,length_mm,4760,mm,https://www.toyota.com.sa/
 toyota,Innova,Saudi Arabia,VIP7 HEV,width_body_mm,1850,mm,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Dimensions L W H (mm): 4760 - 1850 - 1795
 toyota,Innova,Saudi Arabia,VIP7 HEV,height_mm,1795,mm,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Dimensions L W H (mm): 4760 - 1850 - 1795
 toyota,Innova,Saudi Arabia,VIP7 HEV,fuel_tank_l,52,L,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 52
+toyota,Innova,Saudi Arabia,VIP7 HEV,model_year,2024,,https://www.toyota.com.sa/en/vehicles/innova/full-specs,2026-12-04,[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel
 toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,displacement_l,3.5,L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Engine: 3.5L V6 Twin Turbo
 toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,engine_description,3.5L V6 Twin Turbo,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Engine: 3.5L V6 Twin Turbo
 toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,power_hp,409,hp,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Max Output: 409 HP
@@ -729,6 +771,7 @@ toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,height_mm,1905,mm,https://www.t
 toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,seats,7,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,10.1,km/L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Consumption: 10.1 Km/L
+toyota,Land Cruiser 300,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ
 toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,displacement_l,3.5,L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Engine: 3.5L V6 Twin Turbo
 toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,engine_description,3.5L V6 Twin Turbo,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Engine: 3.5L V6 Twin Turbo
 toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,power_hp,409,hp,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Max Output: 409 HP
@@ -743,6 +786,7 @@ toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,heig
 toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,seats,7,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,fuel_consumption_km_per_l,10.1,km/L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Consumption: 10.1 Km/L
+toyota,Land Cruiser 300,Saudi Arabia,GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R,model_year,2026,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,displacement_l,3.5,L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Engine: 3.5L HEV V6 Twin Turbo
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,engine_description,3.5L HEV V6 Twin Turbo,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Engine: 3.5L HEV V6 Twin Turbo
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,power_hp,457,hp,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Max Output: Max Output: 457 HP
@@ -757,6 +801,7 @@ toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,height_mm,1945,mm,https://www
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,fuel_tank_l,98,L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Tank Capacity: 98 Liter
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,seats,7,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,fuel_consumption_km_per_l,11.7,km/L,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,Fuel Consumption: 11.7 Km/L
+toyota,Land Cruiser 300,Saudi Arabia,GXR-S HEV MAX,model_year,2026,,https://www.toyota.com.sa/en/vehicles/lc300/full-specs,2026-12-04,[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0L, 6-CYLINDER, PETROL, VVT-I"
@@ -774,6 +819,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,fue
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passengers: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,fuel_consumption_km_per_l,8.0,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 8.0 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,kerb_weight_kg,2085,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2085
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX - SC 4x4 AT | DLX1 - SC 4x4 AT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
@@ -791,6 +837,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,fuel_tank_l,180,L,h
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,fuel_consumption_km_per_l,8.0,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 8.0 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,kerb_weight_kg,2085,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2085 KG
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,displacement_l,4.0,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,cylinders,6,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 4.0 L, 6-CYLINDER, PETROL, VVT-I"
@@ -808,6 +855,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,fuel_tank_l,130,L,h
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,seats,5,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 5 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,fuel_consumption_km_per_l,8.0,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 8.0 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,kerb_weight_kg,2285,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2285 KG
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
@@ -823,6 +871,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,fuel_tank_l,180,L,
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,fuel_consumption_km_per_l,11.7,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 11.7 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,kerb_weight_kg,2150,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2150 KG
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
@@ -838,6 +887,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,fuel_consumption_km_per_l,11.7,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 11.7 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,kerb_weight_kg,2150,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2150 KG
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 AT | DLX2 DSL - SC 4x4 AT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
@@ -853,6 +903,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,fuel_tank_l,180,
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,fuel_consumption_km_per_l,11.7,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 11.7 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,kerb_weight_kg,2135,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2135 KG
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,fuel_type,Diesel,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,cylinders,4,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,"Engine: 2.8L, 4-CYLINDER, DIESEL, Turbo"
@@ -868,6 +919,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,fuel_tank_l,180
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,seats,2,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Number of Passenegrs: 2 Passengers (including Driver)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,fuel_consumption_km_per_l,11.7,km/L,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Fuel Economy Km/L: 11.7 Km/L
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,kerb_weight_kg,2150,kg,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Curb Weight (KG): 2150 KG
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,model_year,2025,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia
 toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,displacement_l,2.4,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,cylinders,4,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,engine_description,2.4L Turbo 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
@@ -883,6 +935,7 @@ toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,height_mm,1984,mm,https://www
 toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,seats,7,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,10.6,km/L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Consumption: 10.6 Km/L
+toyota,Land Cruiser Prado,Saudi Arabia,MODEL-LEVEL,model_year,2025,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,displacement_l,2.4,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,cylinders,4,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,engine_description,2.4L Turbo 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
@@ -898,6 +951,7 @@ toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,height_mm,1984,mm,https://www.toyot
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,seats,7,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,fuel_consumption_km_per_l,10.6,km/L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Consumption: 10.6 Km/L
+toyota,Land Cruiser Prado,Saudi Arabia,TXL-1,model_year,2025,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,displacement_l,2.4,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,cylinders,4,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,engine_description,2.4L Turbo 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
@@ -913,6 +967,7 @@ toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C 
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,seats,7,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,fuel_consumption_km_per_l,10.6,km/L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Consumption: 10.6 Km/L
+toyota,Land Cruiser Prado,Saudi Arabia,TXL-3 | ADV-2 | ADV-2 DualTone | ADV-2 C | ADV-2C DualTone,model_year,2025,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ
 toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,displacement_l,2.4,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,cylinders,4,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
 toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,engine_description,2.4L Turbo 4-Cylinder,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.4L Turbo 4-Cylinder
@@ -928,6 +983,7 @@ toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,height_mm,1992,mm,https://www.toyot
 toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,seats,7,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,fuel_consumption_km_per_l,10.6,km/L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Consumption: 10.6 Km/L
+toyota,Land Cruiser Prado,Saudi Arabia,VXL-3,model_year,2025,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ
 toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.8L 4-Cylinder Turbo
 toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,cylinders,4,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.8L 4-Cylinder Turbo
 toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,engine_description,2.8L 4-Cylinder Turbo,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.8L 4-Cylinder Turbo
@@ -943,6 +999,7 @@ toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,height_mm,1984,mm,https://www.to
 toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,seats,7,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,fuel_consumption_km_per_l,14.1,km/L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Consumption: 14.1 Km/L
+toyota,Land Cruiser Prado,Saudi Arabia,TX-2 DSL,model_year,2025,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,displacement_l,2.8,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.8L 4-Cylinder Turbo
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,cylinders,4,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.8L 4-Cylinder Turbo
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,engine_description,2.8L 4-Cylinder Turbo,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Engine: 2.8L 4-Cylinder Turbo
@@ -958,6 +1015,7 @@ toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,height_mm,1992,mm,h
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,fuel_tank_l,110,L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Tank Capacity: 110 Liter
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,seats,7,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,No. of Passengers: 7 Passengers (Including Driver)
 toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,fuel_consumption_km_per_l,14.1,km/L,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,Fuel Consumption: 14.1 Km/L
+toyota,Land Cruiser Prado,Saudi Arabia,TXL-2 DSL | ADV-1 DSL,model_year,2025,,https://www.toyota.com.sa/en/vehicles/prado/full-specs,2026-12-04,[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ
 toyota,Raize,Saudi Arabia,MODEL-LEVEL,displacement_l,1.2,L,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,"Engine: 1.2L, 3-Cylinders"
 toyota,Raize,Saudi Arabia,MODEL-LEVEL,cylinders,3,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,"Engine: 1.2L, 3-Cylinders"
 toyota,Raize,Saudi Arabia,MODEL-LEVEL,engine_description,"1.2L, 3-Cylinders",,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,"Engine: 1.2L, 3-Cylinders"
@@ -967,6 +1025,7 @@ toyota,Raize,Saudi Arabia,MODEL-LEVEL,torque_nm,113,Nm,https://www.toyota.com.sa
 toyota,Raize,Saudi Arabia,MODEL-LEVEL,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,Max Torque (N.m): 113 N.m / 4500 RPM
 toyota,Raize,Saudi Arabia,MODEL-LEVEL,transmission,CVT,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,Transmission: CVT
 toyota,Raize,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,36,L,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 36 L
+toyota,Raize,Saudi Arabia,MODEL-LEVEL,model_year,2024,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia
 toyota,Raize,Saudi Arabia,Limited,displacement_l,1.0,L,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,"Engine: 1.0L Turbo, 3-Cylinders"
 toyota,Raize,Saudi Arabia,Limited,cylinders,3,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,"Engine: 1.0L Turbo, 3-Cylinders"
 toyota,Raize,Saudi Arabia,Limited,engine_description,"1.0L Turbo, 3-Cylinders",,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,"Engine: 1.0L Turbo, 3-Cylinders"
@@ -976,6 +1035,7 @@ toyota,Raize,Saudi Arabia,Limited,torque_nm,140,Nm,https://www.toyota.com.sa/en/
 toyota,Raize,Saudi Arabia,Limited,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,Max Torque (N.m): 140 N.m / 2400-4000 RPM
 toyota,Raize,Saudi Arabia,Limited,transmission,CVT,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,Transmission: CVT
 toyota,Raize,Saudi Arabia,Limited,fuel_tank_l,36,L,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 36 L
+toyota,Raize,Saudi Arabia,Limited,model_year,2024,,https://www.toyota.com.sa/en/vehicles/raize/full-specs,2026-12-04,[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia
 toyota,RAV4,Saudi Arabia,LE 4X4 | XLE 4x4,displacement_l,2.0,L,https://www.toyota.com.sa/en/vehicles/rav4/full-specs,2026-12-04,"Engine: 2.0L, 4-Cylinders"
 toyota,RAV4,Saudi Arabia,LE 4X4 | XLE 4x4,cylinders,4,,https://www.toyota.com.sa/en/vehicles/rav4/full-specs,2026-12-04,"Engine: 2.0L, 4-Cylinders"
 toyota,RAV4,Saudi Arabia,LE 4X4 | XLE 4x4,engine_description,"2.0L, 4-Cylinders",,https://www.toyota.com.sa/en/vehicles/rav4/full-specs,2026-12-04,"Engine: 2.0L, 4-Cylinders"
@@ -1028,3 +1088,4 @@ toyota,Yaris,Saudi Arabia,MODEL-LEVEL,length_mm,4425,mm,https://www.toyota.com.s
 toyota,Yaris,Saudi Arabia,MODEL-LEVEL,width_body_mm,1740,mm,https://www.toyota.com.sa/en/vehicles/yaris/full-specs,2026-12-04,Dimensions : L - W - H (mm):4425 -1740 - 1480
 toyota,Yaris,Saudi Arabia,MODEL-LEVEL,height_mm,1480,mm,https://www.toyota.com.sa/en/vehicles/yaris/full-specs,2026-12-04,Dimensions : L - W - H (mm):4425 -1740 - 1480
 toyota,Yaris,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,40,L,https://www.toyota.com.sa/en/vehicles/yaris/full-specs,2026-12-04,Fuel Tank Capacity: 40 L
+toyota,Yaris,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://www.toyota.com.sa/en/vehicles/yaris/full-specs,2026-12-04,[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ

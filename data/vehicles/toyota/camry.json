@@ -93,6 +93,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Economy: 17.2 KM/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
         }
       },
       "unavailable": [
@@ -111,7 +117,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -209,6 +214,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Economy: 27.7 KM/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
         }
       },
       "unavailable": [
@@ -227,7 +238,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

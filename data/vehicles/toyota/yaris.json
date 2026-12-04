@@ -93,6 +93,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity: 40 L",
           "unit": "L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ"
         }
       },
       "unavailable": [
@@ -111,7 +117,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

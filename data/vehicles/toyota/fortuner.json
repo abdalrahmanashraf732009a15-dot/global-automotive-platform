@@ -105,6 +105,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption (Km/L): 10.3 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -121,7 +127,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -230,6 +235,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption (Km/L): 14.2 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -246,7 +257,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -353,6 +363,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption (Km/L): 9.6 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -369,7 +385,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -478,6 +493,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption (Km/L): 14.6 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -494,7 +515,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

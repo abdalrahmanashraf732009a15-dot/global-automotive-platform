@@ -1,0 +1,35 @@
+# D1 model_year status
+
+Each source page was fetched once on 2026-12-04.
+Rows with a published year: 61. Rows that record why there is none: 15.
+
+
+- chery/Tiggo 7 Pro: not published (https://www.chery-eg.com/en/car/tiggo-7-pro)
+- chevrolet/Tahoe: not published (https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html)
+- lexus/ES: 2026 (evidence: [1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA)
+- lexus/LX: 2026 (evidence: [1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA)
+- lexus/RX: 2026 (evidence: [1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA)
+- mg/HS: not published (https://www.mgmotor.com.eg/model/new-hs)
+- mg/MG5: not published (https://www.mgmotor.com.eg/model/mg5/)
+- mg/ZS: not published (https://www.mgmotor.com.eg/model/all-new-zs/)
+- mitsubishi/L200: 2026 (evidence: ### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026)
+- mitsubishi/Montero Sport: 2025 (evidence: ### Montero Sport 3.0L Petrol 4WD 8AT ML 2025)
+- mitsubishi/Outlander: 2027 (evidence: ### Outlander 2.5L 2WD LL 7S 2027)
+- mitsubishi/Xpander: 2026 (evidence: ### Xpander 1.5L Automatic, 7-Seater, HL, 2026)
+- nissan/Kicks: 2025 (evidence: # All-New Kicks 2025 prices & specs)
+- nissan/Patrol: 2026 (evidence: # All-New Patrol 2026 prices & specs)
+- nissan/Sentra: not published (https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html)
+- nissan/Sunny: not published (https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html)
+- nissan/X-Trail: not published (https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html)
+- toyota/Camry: 2025 (evidence: [1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ)
+- toyota/Corolla Cross: not published (https://www.toyota.com.sa/en/vehicles/corollacross/full-specs)
+- toyota/Corolla: 2025 (evidence: [1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ)
+- toyota/Fortuner: 2025 (evidence: [1] Toyota Fortuner 2025 | Toyota Saudi Arabia)
+- toyota/Hilux: 2027 (evidence: [1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ)
+- toyota/Innova: 2024 (evidence: [1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel)
+- toyota/Land Cruiser 300: 2026 (evidence: [1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ)
+- toyota/Land Cruiser 70 Pickup: 2025 (evidence: [1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia)
+- toyota/Land Cruiser Prado: 2025 (evidence: [1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ)
+- toyota/Raize: 2024 (evidence: [1] RAIZE 2024 Full Specs | Toyota Saudi Arabia)
+- toyota/RAV4: not published (https://www.toyota.com.sa/en/vehicles/rav4/full-specs)
+- toyota/Yaris: 2026 (evidence: [1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ)

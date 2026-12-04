@@ -67,6 +67,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 15.7 km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
         }
       },
       "unavailable": [
@@ -89,7 +95,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

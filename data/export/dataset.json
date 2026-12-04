@@ -108,9 +108,20 @@
      },
      "notes": [
       "the page does not name this trim; no grade was invented"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "tahoe",
@@ -182,9 +193,20 @@
      "measurement_definition": {
       "torque_nm": "engine torque"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "es",
@@ -309,6 +331,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 200 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
       }
      },
      "unavailable": [
@@ -323,7 +351,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -454,6 +481,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 200 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
       }
      },
      "unavailable": [
@@ -468,7 +501,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -609,6 +641,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 210 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
       }
      },
      "unavailable": [
@@ -623,7 +661,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -748,6 +785,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 210 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
       }
      },
      "unavailable": [
@@ -763,7 +806,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -882,6 +924,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 210 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
       }
      },
      "unavailable": [
@@ -897,7 +945,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -1044,6 +1091,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 200 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
       }
      },
      "unavailable": [
@@ -1058,7 +1111,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -1189,6 +1241,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 200 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
       }
      },
      "unavailable": [
@@ -1203,7 +1261,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -1322,6 +1379,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Top Speed : 200 KM",
        "unit": "km/h"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
       }
      },
      "unavailable": [
@@ -1337,7 +1400,6 @@
       "width_with_mirrors_mm",
       "kerb_weight_kg",
       "acceleration_0_100_kph_s",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -1438,7 +1500,10 @@
       "power_hp": "engine output",
       "torque_nm": "engine torque"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     },
     {
      "name": "Luxury",
@@ -1509,9 +1574,20 @@
       "power_hp": "engine output",
       "torque_nm": "engine torque"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "mg5",
@@ -1598,9 +1674,20 @@
      },
      "notes": [
       "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "zs",
@@ -1687,7 +1774,10 @@
      },
      "notes": [
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     },
     {
      "name": "Luxury Turbo",
@@ -1758,9 +1848,20 @@
       "power_hp": "engine output",
       "torque_nm": "engine torque"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "l200",
@@ -1864,6 +1965,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel consumption : 13.4 KM/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
       }
      },
      "unavailable": [
@@ -1881,7 +1988,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -1980,6 +2086,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel consumption : 13.7 KM/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
       }
      },
      "unavailable": [
@@ -1998,7 +2110,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -2121,6 +2232,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10,3 km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
       }
      },
      "unavailable": [
@@ -2141,7 +2258,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -2223,6 +2339,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 13.3 km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
       }
      },
      "unavailable": [
@@ -2243,7 +2365,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -2318,6 +2439,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity: 68 L",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
       }
      },
      "unavailable": [
@@ -2339,7 +2466,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -2467,6 +2593,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 14.6 km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Outlander 2.5L 2WD LL 7S 2027"
       }
      },
      "unavailable": [
@@ -2486,7 +2618,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -2597,6 +2728,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 15.7 km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+       "retrieved_at": "2026-12-04",
+       "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
       }
      },
      "unavailable": [
@@ -2619,7 +2756,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -2784,6 +2920,12 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting Price ; SAR89,599"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "# All-New Kicks 2025 prices & specs"
       }
      },
      "unavailable": [
@@ -2799,8 +2941,7 @@
       "kerb_weight_kg",
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
-      "top_speed_kph",
-      "model_year"
+      "top_speed_kph"
      ],
      "measurement_definition": {
       "power_ps": "engine output",
@@ -2965,6 +3106,12 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting Price ; SAR270,999"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "# All-New Patrol 2026 prices & specs"
       }
      },
      "unavailable": [
@@ -2978,8 +3125,7 @@
       "kerb_weight_kg",
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
-      "top_speed_kph",
-      "model_year"
+      "top_speed_kph"
      ],
      "measurement_definition": {
       "power_hp": "engine output (engine output)",
@@ -3127,6 +3273,12 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting Price ; SAR338,999"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "# All-New Patrol 2026 prices & specs"
       }
      },
      "unavailable": [
@@ -3140,8 +3292,7 @@
       "kerb_weight_kg",
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
-      "top_speed_kph",
-      "model_year"
+      "top_speed_kph"
      ],
      "measurement_definition": {
       "power_hp": "engine output (engine output)",
@@ -3284,6 +3435,12 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting Price ; SAR307,999"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "# All-New Patrol 2026 prices & specs"
       }
      },
      "unavailable": [
@@ -3297,8 +3454,7 @@
       "kerb_weight_kg",
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
-      "top_speed_kph",
-      "model_year"
+      "top_speed_kph"
      ],
      "measurement_definition": {
       "power_hp": "engine output (engine output)",
@@ -3450,6 +3606,12 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting Price ; SAR380,999"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "# All-New Patrol 2026 prices & specs"
       }
      },
      "unavailable": [
@@ -3463,8 +3625,7 @@
       "kerb_weight_kg",
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
-      "top_speed_kph",
-      "model_year"
+      "top_speed_kph"
      ],
      "measurement_definition": {
       "power_hp": "engine output (engine output)",
@@ -3607,6 +3768,12 @@
        "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
        "retrieved_at": "2026-12-04",
        "evidence": "Starting Price ; SAR450,999"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+       "retrieved_at": "2026-12-04",
+       "evidence": "# All-New Patrol 2026 prices & specs"
       }
      },
      "unavailable": [
@@ -3620,8 +3787,7 @@
       "kerb_weight_kg",
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
-      "top_speed_kph",
-      "model_year"
+      "top_speed_kph"
      ],
      "measurement_definition": {
       "power_hp": "engine output (engine output)",
@@ -3816,9 +3982,20 @@
      },
      "notes": [
       "price as published for this grade on starting from: EGP 1,050,000"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "sunny",
@@ -3975,7 +4152,10 @@
       "height_mm": "overall height",
       "wheelbase_mm": "wheelbase"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     },
     {
      "name": "SUNNY Base AT",
@@ -4146,9 +4326,20 @@
       "SUNNY Base AT",
       "SUNNY Mid",
       "SUNNY Super Saloon"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "x-trail",
@@ -4301,9 +4492,20 @@
       "height_mm": "overall height",
       "wheelbase_mm": "wheelbase"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "camry",
@@ -4400,6 +4602,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Economy: 17.2 KM/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -4418,7 +4626,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -4516,6 +4723,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Economy: 27.7 KM/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -4534,7 +4747,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -4649,9 +4861,20 @@
      "notes": [
       "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name",
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "corolla",
@@ -4714,6 +4937,12 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -4737,7 +4966,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -4797,6 +5025,12 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "Transmission: Electronic Continuously Variable Transmission (E-CVT)"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -4820,7 +5054,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -4880,6 +5113,12 @@
        "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
        "retrieved_at": "2026-12-04",
        "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -4903,7 +5142,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5025,6 +5263,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption (Km/L): 10.3 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -5041,7 +5285,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5150,6 +5393,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption (Km/L): 14.2 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -5166,7 +5415,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5273,6 +5521,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption (Km/L): 9.6 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -5289,7 +5543,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5398,6 +5651,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption (Km/L): 14.6 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -5414,7 +5673,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5557,6 +5815,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 1830",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -5570,7 +5834,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5698,6 +5961,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 1905",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -5711,7 +5980,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5839,6 +6107,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 1910",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -5852,7 +6126,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -5980,6 +6253,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 1900",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -5993,7 +6272,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6121,6 +6399,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 1940",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -6134,7 +6418,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6262,6 +6545,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 1980",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -6275,7 +6564,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6403,6 +6691,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 2045",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -6416,7 +6710,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6544,6 +6837,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 2060",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -6557,7 +6856,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6691,6 +6989,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG) - 2050",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2027,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -6704,7 +7008,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6816,6 +7119,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (Liter): 52",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2024,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
       }
      },
      "unavailable": [
@@ -6834,7 +7143,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -6932,6 +7240,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (Liter): 52",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2024,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
       }
      },
      "unavailable": [
@@ -6950,7 +7264,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7046,6 +7359,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (Liter): 52",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2024,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel"
       }
      },
      "unavailable": [
@@ -7064,7 +7383,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7189,6 +7507,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10.1 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -7205,7 +7529,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7316,6 +7639,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10.1 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -7332,7 +7661,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7444,6 +7772,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 11.7 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
       }
      },
      "unavailable": [
@@ -7460,7 +7794,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7604,6 +7937,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2085",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -7617,7 +7956,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7747,6 +8085,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2085 KG",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -7760,7 +8104,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -7888,6 +8231,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2285 KG",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -7901,7 +8250,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8016,6 +8364,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2150 KG",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -8031,7 +8385,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8145,6 +8498,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2150 KG",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -8160,7 +8519,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8276,6 +8634,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2135 KG",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -8291,7 +8655,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8405,6 +8768,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Curb Weight (KG): 2150 KG",
        "unit": "kg"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Land Cruiser 2025 | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -8420,7 +8789,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8550,6 +8918,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10.6 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -8565,7 +8939,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8682,6 +9055,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10.6 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -8697,7 +9076,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8812,6 +9190,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10.6 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -8827,7 +9211,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -8944,6 +9327,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 10.6 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -8959,7 +9348,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -9074,6 +9462,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 14.1 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -9089,7 +9483,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -9204,6 +9597,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Consumption: 14.1 Km/L",
        "unit": "km/L"
+      },
+      "model_year": {
+       "value": 2025,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Prado 2025 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -9219,7 +9618,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -9312,6 +9710,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (Liter): 36 L",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2024,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -9333,7 +9737,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -9407,6 +9810,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity (Liter): 36 L",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2024,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
       }
      },
      "unavailable": [
@@ -9428,7 +9837,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"
@@ -9576,7 +9984,10 @@
      "notes": [
       "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name",
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     },
     {
      "name": "LE 4X2 HEV",
@@ -9695,7 +10106,10 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     },
     {
      "name": "LE 4X4 HEV | XLE 4x4 HEV | ADV 4x4 HEV | XSE 4x4 HEV | LTD 4X4 HEV",
@@ -9823,9 +10237,20 @@
      },
      "notes": [
       "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
-     ]
+     ],
+     "unavailable_reason": {
+      "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+     }
     }
-   ]
+   ],
+   "field_status": {
+    "model_year": {
+     "state": "not_published",
+     "checked_at": "2026-12-04",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+     "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+   }
   },
   {
    "id": "yaris",
@@ -9922,6 +10347,12 @@
        "retrieved_at": "2026-12-04",
        "evidence": "Fuel Tank Capacity: 40 L",
        "unit": "L"
+      },
+      "model_year": {
+       "value": 2026,
+       "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
+       "retrieved_at": "2026-12-04",
+       "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ"
       }
      },
      "unavailable": [
@@ -9940,7 +10371,6 @@
       "boot_capacity_l",
       "acceleration_0_100_kph_s",
       "top_speed_kph",
-      "model_year",
       "price_min",
       "price_max",
       "price_currency"

@@ -72,6 +72,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity (Liter): 36 L",
           "unit": "L"
+        },
+        "model_year": {
+          "value": 2024,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -93,7 +99,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -167,6 +172,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity (Liter): 36 L",
           "unit": "L"
+        },
+        "model_year": {
+          "value": 2024,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] RAIZE 2024 Full Specs | Toyota Saudi Arabia"
         }
       },
       "unavailable": [
@@ -188,7 +199,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

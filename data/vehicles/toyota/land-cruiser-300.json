@@ -106,6 +106,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 10.1 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -122,7 +128,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -233,6 +238,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 10.1 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -249,7 +260,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -361,6 +371,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 11.7 Km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Land Cruiser 300- gas 2026 | Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -377,7 +393,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

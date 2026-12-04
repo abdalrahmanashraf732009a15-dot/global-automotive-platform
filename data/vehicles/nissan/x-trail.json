@@ -149,7 +149,18 @@
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase"
       },
-      "notes": []
+      "notes": [],
+      "unavailable_reason": {
+        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      }
     }
-  ]
+  ],
+  "field_status": {
+    "model_year": {
+      "state": "not_published",
+      "checked_at": "2026-12-04",
+      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    }
+  }
 }

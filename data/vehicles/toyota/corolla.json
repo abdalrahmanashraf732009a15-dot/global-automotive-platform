@@ -59,6 +59,12 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -82,7 +88,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -142,6 +147,12 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Transmission: Electronic Continuously Variable Transmission (E-CVT)"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -165,7 +176,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -225,6 +235,12 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
           "retrieved_at": "2026-12-04",
           "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -248,7 +264,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

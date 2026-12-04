@@ -125,6 +125,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 1830",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -138,7 +144,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -266,6 +271,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 1905",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -279,7 +290,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -407,6 +417,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 1910",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -420,7 +436,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -548,6 +563,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 1900",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -561,7 +582,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -689,6 +709,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 1940",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -702,7 +728,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -830,6 +855,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 1980",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -843,7 +874,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -971,6 +1001,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 2045",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -984,7 +1020,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -1112,6 +1147,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 2060",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -1125,7 +1166,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -1259,6 +1299,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Curb Weight (KG) - 2050",
           "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
         }
       },
       "unavailable": [
@@ -1272,7 +1318,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

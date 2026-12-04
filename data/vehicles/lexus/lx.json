@@ -121,6 +121,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Top Speed : 210 KM",
           "unit": "km/h"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
         }
       },
       "unavailable": [
@@ -135,7 +141,6 @@
         "width_with_mirrors_mm",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -260,6 +265,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Top Speed : 210 KM",
           "unit": "km/h"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
         }
       },
       "unavailable": [
@@ -275,7 +286,6 @@
         "width_with_mirrors_mm",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -394,6 +404,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Top Speed : 210 KM",
           "unit": "km/h"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
         }
       },
       "unavailable": [
@@ -409,7 +425,6 @@
         "width_with_mirrors_mm",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

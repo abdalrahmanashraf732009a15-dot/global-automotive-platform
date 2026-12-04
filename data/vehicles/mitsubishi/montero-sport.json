@@ -79,6 +79,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 10,3 km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
         }
       },
       "unavailable": [
@@ -99,7 +105,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -181,6 +186,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 13.3 km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
         }
       },
       "unavailable": [
@@ -201,7 +212,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"
@@ -276,6 +286,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Tank Capacity: 68 L",
           "unit": "L"
+        },
+        "model_year": {
+          "value": 2025,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
         }
       },
       "unavailable": [
@@ -297,7 +313,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

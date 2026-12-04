@@ -88,6 +88,12 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Fuel Consumption: 14.6 km/L",
           "unit": "km/L"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-04",
+          "evidence": "### Outlander 2.5L 2WD LL 7S 2027"
         }
       },
       "unavailable": [
@@ -107,7 +113,6 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency"

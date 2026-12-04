@@ -230,9 +230,18 @@ BEGIN
     );
 
   IF matched = 0 THEN
-    RAISE EXCEPTION 'standard 4: option % offers product %, and no verified compatibility record covers vehicle generation % (production year %)',
-      NEW.option_id, opt_product, v_generation, v_production_year
-      USING ERRCODE = 'check_violation';
+    -- Two different failures, told apart in the message so a reviewer can see which one fired:
+    -- nothing verified for this product at all, or verified records that cover some other vehicle.
+    IF EXISTS (SELECT 1 FROM compatibility_records cr2
+               WHERE cr2.product_id = opt_product AND cr2.verification_status = 'verified') THEN
+      RAISE EXCEPTION 'standard 4: option % offers product %, whose verified compatibility records do not cover vehicle generation % (production year %)',
+        NEW.option_id, opt_product, v_generation, v_production_year
+        USING ERRCODE = 'check_violation';
+    ELSE
+      RAISE EXCEPTION 'standard 4: option % offers product %, which has no verified compatibility record at all',
+        NEW.option_id, opt_product
+        USING ERRCODE = 'check_violation';
+    END IF;
   END IF;
 
   IF is_wheel THEN

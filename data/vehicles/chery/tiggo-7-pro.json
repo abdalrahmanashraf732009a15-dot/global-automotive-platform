@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "spec block shown on page (trim name not shown)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 1.5,
@@ -102,7 +102,9 @@
         "power_hp": "engine output",
         "torque_nm": "engine torque"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     }
   ]
 }

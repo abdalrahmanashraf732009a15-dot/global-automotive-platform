@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed grade 1 (names not reliably matched on page)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -120,10 +120,12 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "unnamed grade 2 (names not reliably matched on page)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -230,10 +232,12 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "unnamed grade 3 (names not reliably matched on page) [4 identical spec blocks on the page]",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -340,7 +344,9 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     }
   ]
 }

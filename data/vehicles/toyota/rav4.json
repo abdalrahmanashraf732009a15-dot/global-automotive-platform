@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed trim 1 (name not shown on page) | LE 4X4 | XLE 4x4",
+      "name": "LE 4X4 | XLE 4x4",
       "fields": {
         "displacement_l": {
           "value": 2.0,
@@ -130,7 +130,8 @@
         "height_mm": "overall height"
       },
       "notes": [
-        "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name"
+        "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name",
+        "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
       ]
     },
     {

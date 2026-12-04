@@ -17,7 +17,7 @@
    ],
    "variants": [
     {
-     "name": "spec block shown on page (trim name not shown)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.5,
@@ -106,7 +106,9 @@
       "power_hp": "engine output",
       "torque_nm": "engine torque"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     }
    ]
   },
@@ -2282,7 +2284,7 @@
    ],
    "variants": [
     {
-     "name": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 (name matched to spec block by page order)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Diesel",
@@ -2399,10 +2401,12 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (HL) 2026 (name matched to spec block by page order) | Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 (name matched to spec block by page order)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Diesel",
@@ -2515,7 +2519,8 @@
       "height_mm": "overall height"
      },
      "notes": [
-      "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
+      "the page does not name this trim; no grade was invented"
      ]
     }
    ]
@@ -2535,7 +2540,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed grade 1 (names not reliably matched on page) [3 identical spec blocks on the page]",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 3.0,
@@ -2626,10 +2631,12 @@
       "torque_nm": "engine torque",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "unnamed grade 4 (names not reliably matched on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Petrol",
@@ -2725,10 +2732,12 @@
       "torque_nm": "engine torque",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "unnamed grade 5 (names not reliably matched on page) [2 identical spec blocks on the page]",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Diesel",
@@ -2824,10 +2833,12 @@
       "torque_nm": "engine torque",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "unnamed grade 6 (names not reliably matched on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Diesel",
@@ -2923,10 +2934,12 @@
       "torque_nm": "engine torque",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "unnamed grade 8 (names not reliably matched on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "fuel_type": {
        "value": "Diesel",
@@ -3016,7 +3029,9 @@
       "torque_nm": "engine torque",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     }
    ]
   },
@@ -3035,7 +3050,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed grade 1 (names not reliably matched on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -3142,10 +3157,12 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "unnamed grade 2 (names not reliably matched on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -3252,10 +3269,12 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "unnamed grade 3 (names not reliably matched on page) [4 identical spec blocks on the page]",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -3362,7 +3381,9 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     }
    ]
   },
@@ -3381,7 +3402,7 @@
    ],
    "variants": [
     {
-     "name": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 (name matched to spec block by page order)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.5,
@@ -3467,7 +3488,9 @@
       "torque_nm": "engine torque",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     }
    ]
   },
@@ -4916,7 +4939,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page) [2 identical spec blocks on the page] | Grande",
+     "name": "Grande",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -5027,11 +5050,12 @@
       "height_mm": "overall height"
      },
      "notes": [
-      "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+      "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
+      "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     },
     {
-     "name": "E HEV | E Plus HEV | LE HEV | Safety & Convenience Features Audio & Entertainment System Technical Features Interior Exterior | Lumiere HEV",
+     "name": "E HEV | E Plus HEV | LE HEV | Lumiere HEV",
      "fields": {
       "displacement_l": {
        "value": 2.5,
@@ -5142,7 +5166,8 @@
       "height_mm": "overall height"
      },
      "notes": [
-      "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
+      "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
+      "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     }
    ]
@@ -5162,7 +5187,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page) | XLE HEV | Limited HEV | Limited Plus HEV",
+     "name": "XLE HEV | Limited HEV | Limited Plus HEV",
      "fields": {
       "displacement_l": {
        "value": 1.8,
@@ -5241,7 +5266,8 @@
       "fuel_tank_l": "published tank capacity for that body"
      },
      "notes": [
-      "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
+      "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name",
+      "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     }
    ]
@@ -7464,7 +7490,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.0,
@@ -7575,7 +7601,9 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
      "name": "GL HEV",
@@ -7822,7 +7850,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 3.5,
@@ -7944,10 +7972,12 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
-     "name": "GXR2 | GXR3 | GXR4 | GXR-S | Safety & Convenience Features Audio & Entertainment System Technical Features Interior Exterior | VX | VX-R",
+     "name": "GXR2 | GXR3 | GXR4 | GXR-S | VX | VX-R",
      "fields": {
       "displacement_l": {
        "value": 3.5,
@@ -8070,7 +8100,8 @@
       "height_mm": "overall height"
      },
      "notes": [
-      "identical spec block on the source page for 7 trims; collapsed into one row with the trim list in the name"
+      "identical spec block on the source page for 7 trims; collapsed into one row with the trim list in the name",
+      "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     },
     {
@@ -9174,7 +9205,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 2.4,
@@ -9301,7 +9332,9 @@
       "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
       "height_mm": "overall height"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
      "name": "TXL-1",
@@ -9974,7 +10007,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page)",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.2,
@@ -10064,7 +10097,9 @@
       "torque_nm": "engine torque (engine torque)",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     },
     {
      "name": "Limited",
@@ -10176,7 +10211,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page) | LE 4X4 | XLE 4x4",
+     "name": "LE 4X4 | XLE 4x4",
      "fields": {
       "displacement_l": {
        "value": 2.0,
@@ -10293,7 +10328,8 @@
       "height_mm": "overall height"
      },
      "notes": [
-      "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name"
+      "identical spec block on the source page for 3 trims; collapsed into one row with the trim list in the name",
+      "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     },
     {
@@ -10560,7 +10596,7 @@
    ],
    "variants": [
     {
-     "name": "unnamed trim 1 (name not shown on page) [3 identical spec blocks on the page]",
+     "name": "MODEL-LEVEL",
      "fields": {
       "displacement_l": {
        "value": 1.3,
@@ -10671,7 +10707,9 @@
       "height_mm": "overall height",
       "fuel_tank_l": "published tank capacity for that body"
      },
-     "notes": []
+     "notes": [
+      "the page does not name this trim; no grade was invented"
+     ]
     }
    ]
   }

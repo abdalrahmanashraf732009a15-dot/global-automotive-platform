@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 (name matched to spec block by page order)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -130,10 +130,12 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (HL) 2026 (name matched to spec block by page order) | Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 (name matched to spec block by page order)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -246,7 +248,8 @@
         "height_mm": "overall height"
       },
       "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
+        "the page does not name this trim; no grade was invented"
       ]
     }
   ]

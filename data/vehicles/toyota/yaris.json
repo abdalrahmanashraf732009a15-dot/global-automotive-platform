@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed trim 1 (name not shown on page) [3 identical spec blocks on the page]",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 1.3,
@@ -124,7 +124,9 @@
         "height_mm": "overall height",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     }
   ]
 }

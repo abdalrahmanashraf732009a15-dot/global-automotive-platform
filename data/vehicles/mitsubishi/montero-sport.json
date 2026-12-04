@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed grade 1 (names not reliably matched on page) [3 identical spec blocks on the page]",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 3.0,
@@ -104,10 +104,12 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "unnamed grade 4 (names not reliably matched on page)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Petrol",
@@ -203,10 +205,12 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "unnamed grade 5 (names not reliably matched on page) [2 identical spec blocks on the page]",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -302,10 +306,12 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "unnamed grade 6 (names not reliably matched on page)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -401,10 +407,12 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
-      "name": "unnamed grade 8 (names not reliably matched on page)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "fuel_type": {
           "value": "Diesel",
@@ -494,7 +502,9 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     }
   ]
 }

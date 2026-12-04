@@ -121,6 +121,58 @@ class Variant:
         }
 
 
+
+GUESS_MARKERS = (
+    "unnamed",
+    "name not shown",
+    "names not reliably matched",
+    "name matched to spec block by page order",
+    "spec block shown on page",
+)
+SECTION_WORDS = (
+    "features",
+    "interior",
+    "exterior",
+    "audio",
+    "entertainment",
+    "technical",
+    "safety",
+    "convenience",
+    "specs",
+)
+
+
+def is_guess(name: str) -> bool:
+    """A name the page did not publish: an unnamed block, a page-order match, or a section header."""
+    low = name.lower()
+    if any(m in low for m in GUESS_MARKERS):
+        return True
+    hits = sum(1 for w in SECTION_WORDS if w in low)
+    return hits >= 2 or len(name.split()) > 9
+
+
+def model_level(variants):
+    """B4: where the page does not name the trim, the variant is MODEL-LEVEL and nothing else.
+
+    Never invent a grade, and never let a page section header stand in for a trim name.
+    """
+    for v in variants:
+        parts = [p.strip() for p in v.name.split("|")]
+        kept = [p for p in parts if p and not is_guess(p)]
+        dropped = [p for p in parts if p and is_guess(p)]
+        if not kept:
+            v.name = "MODEL-LEVEL"
+            if dropped:
+                v.notes.append("the page does not name this trim; no grade was invented")
+        else:
+            v.name = " | ".join(kept)
+            if dropped:
+                v.notes.append(
+                    "a page section header or an unnamed block was removed from this name; "
+                    "only the trims the page names are listed"
+                )
+    return variants
+
 def read_snapshot(snapdir, key):
     p = Path(snapdir) / f"{key}.txt"
     lines = p.read_text(encoding="utf-8").splitlines()

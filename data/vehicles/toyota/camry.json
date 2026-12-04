@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed trim 1 (name not shown on page) [2 identical spec blocks on the page] | Grande",
+      "name": "Grande",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -124,11 +124,12 @@
         "height_mm": "overall height"
       },
       "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
+        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
+        "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
       ]
     },
     {
-      "name": "E HEV | E Plus HEV | LE HEV | Safety & Convenience Features Audio & Entertainment System Technical Features Interior Exterior | Lumiere HEV",
+      "name": "E HEV | E Plus HEV | LE HEV | Lumiere HEV",
       "fields": {
         "displacement_l": {
           "value": 2.5,
@@ -239,7 +240,8 @@
         "height_mm": "overall height"
       },
       "notes": [
-        "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
+        "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
+        "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
       ]
     }
   ]

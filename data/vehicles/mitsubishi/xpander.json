@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 (name matched to spec block by page order)",
+      "name": "MODEL-LEVEL",
       "fields": {
         "displacement_l": {
           "value": 1.5,
@@ -99,7 +99,9 @@
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": []
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     }
   ]
 }

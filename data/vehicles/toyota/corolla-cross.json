@@ -13,7 +13,7 @@
   ],
   "variants": [
     {
-      "name": "unnamed trim 1 (name not shown on page) | XLE HEV | Limited HEV | Limited Plus HEV",
+      "name": "XLE HEV | Limited HEV | Limited Plus HEV",
       "fields": {
         "displacement_l": {
           "value": 1.8,
@@ -92,7 +92,8 @@
         "fuel_tank_l": "published tank capacity for that body"
       },
       "notes": [
-        "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
+        "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name",
+        "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
       ]
     }
   ]

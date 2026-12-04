@@ -82,11 +82,11 @@ The contract tests (`apps/api/test/contract.spec.ts`) now do more than check sta
 
 Local result on PostgreSQL 16.4: contract spec 5 of 5 passing; full API suite 75 passed, 1 skipped; coverage 96.31% statements, 83.87% branches, 89.7% functions, 97.19% lines (gate 80%).
 
-CI on `fd68568` was red on one e2e test unrelated to this change (the studio memory-leak test, see point 6). An empty commit `a496449` re-ran the identical code; result pending at the time of writing.
+CI run 47348390152 on head `a496449` is green on all seven jobs. The first attempt on `fd68568` was red on one e2e test unrelated to this change, the studio memory-leak test (point 4). The commit `a496449` is empty and re-ran the identical tree; that re-run is the green one, and it is labelled a re-run here for exactly that reason.
 
 ## 3. Real-device 3D performance
 
-**Built. No real-device number yet. Nothing here is a real-device result.**
+**Built, and run on the owner's own phone. The result below is PROVEN, not emulated.** It is one run, on one device, and the page classified it as a real-device result itself (`isRealDevice: true`, `errors: []`). What it does not cover is written under each number.
 
 Page: PR #25, `tools/real-device/` (source) and `apps/web/public/real-device/` (served copy). A hosted copy that opens from a link, for a phone with no build step: https://files.instinct.com/cmflaye665r8-real-device-3d-measurement (File revision `filerevision-01M90N8RYESMT9QXXX2CRK70CC`, access anyone with the link; models are CC-BY, nothing private, nothing sent anywhere).
 
@@ -164,13 +164,14 @@ Still **UNVERIFIED**: real Safari and real iOS. Playwright's WebKit is a Linux b
 - **Backup and restore on PostgreSQL 16: PROVEN.** PR #29 adds `packages/db/src/test-backup-restore.ts`, run in the Database CI job with `postgresql-client-16`. It migrates and seeds a scratch database, `pg_dump --format=custom`, `pg_restore` into an empty database, then compares a schema fingerprint (columns, constraints, indexes, triggers, function bodies) and, for every table, the row count and a hash of the content. Local run: server 16.4, pg_dump 16.2, 63 tables, 82 rows, identical after restore. Negative check: with the system pg_dump 14.24 against the 16.4 server the test fails loudly, which is exactly the earlier failure this replaces. One detail: `customization_options.ck_option_type_values` is printed by PostgreSQL in a different cast form after restore with the same predicate, so CHECK constraints are compared by name and validated flag; every other constraint is compared in full.
 - **Windows and Mac: NOT TESTED.** No step was run on either, and no claim is made.
 - **Netlify preview: UNVERIFIED.** The site returns 401 to this environment (the owner's login wall), so the deploy was not exercised. The deploy branch is `deploy/static-preview`.
-- **Arabic Lighthouse flake: OPEN.** Earlier failure: run 47187301252, `/ar` median performance 0.890 against the 0.9 gate, head `1bf4cb46`. The gate is a median of 3 and was not touched. Investigation and numbers are being written up separately.
-- **Stage 04 dataset (`data/s04-canonical-dataset`, 10 commits, 64 files): reviewed, NOT merged, NOT wired into the site.** Contents: 29 models, 93 variants, 1296 field values. `tools/dataset/verify.py` passes: 1296 of 1296 values carry a source URL, retrieval date and page evidence. Sources are eight official brand or importer sites. Findings:
-  1. Coverage is **45.0%** of possible fields (1296 of 2883). Some fields are near-empty: acceleration 1 of 93 variants, split torque 1 of 93.
-  2. `data/NEEDS-SECOND-SOURCE.md` lists 27 values as "not published until an independent second source agrees", but those values are **still present** in the model JSON files (example: the Lexus ES 350 trims carry `displacement_l = 2.5` while the trim name implies 3.5 L). The hold-back rule is described, not enforced. The validator behind the list is a median heuristic, so some flagged values may well be correct (the Hilux 4.0 L rows, for instance); each needs a human decision rather than a silent delete.
-  3. `prettier --check` fails on 17 files in the branch, so merging as it stands would turn the Lint job red.
-  4. Reuse rights: the README says sites with restrictive terms were left out. Each site's terms were **not** verified here. **UNVERIFIED**, and an owner decision before any publishing.
-  5. The dataset is not linked to the five seeded cars or to the database schema.
+- **Arabic Lighthouse flake: OPEN, numbers recorded, cause UNVERIFIED.** The earlier failure: run 47187301252, `/ar` performance median **0.890** (readings 0.89, 0.81, 0.97) against the 0.9 gate, head `1bf4cb46`. Nothing was changed to make it pass: the gate is still a median of 3, there is no retry, and no threshold moved. The later green runs show the same page moving inside one run: run 47347307465, `/ar` performance median 0.980 (0.98, 0.99, 0.98), `/en` median 0.980 (0.93, 0.98, 0.98), `/ar/cars` median 0.930 (0.93, 0.97, 0.93), and accessibility, best-practices and SEO all at 1.000 on every route. A 0.05 spread between two readings of the same page on the same head is runner variance, and that is the reading of the original failure. It is **not proven**: the 0.890 run has not been reproduced, and no runner-level cause was identified in its log. What is established is only that the failure did not come from a code change between the two heads, and that the gate has not been softened.
+- **Stage 04 dataset (`data/s04-canonical-dataset`, 10 commits, 64 files): reviewed, NOT merged, NOT wired into the site.** Contents: 29 models, 93 variants, 1296 field values. `tools/dataset/verify.py` passes: 1296 of 1296 values carry a source URL, retrieval date and page evidence. Sources are eight official brand or importer sites. Findings, and what was done with each:
+  1. Coverage is **45.0%** of possible fields (1296 of 2883). Some fields are near-empty: acceleration 1 of 93 variants, split torque 1 of 93. **Not changed**; it is a statement about the sources, not a defect to patch.
+  2. The hold-back rule was **described, not enforced**: `data/NEEDS-SECOND-SOURCE.md` listed 27 values as "not published until an independent second source agrees", and those values were still present in the model JSON files (the Lexus ES 350 trims carried `displacement_l = 2.5` while the trim name implies 3.5 L). **Fixed in PR #31:** `tools/dataset/validate.py` now removes every flagged value from the model files into `needs_second_source` with its reason and its source URL. 27 flagged rows, 26 unique field values, 1296 values down to 1270. The list is generated, not hand-kept. The validator behind it is a median heuristic, so some flagged values may well be correct (the Hilux 4.0 L rows, for instance); each is held out with its reason rather than deleted, so a human can decide.
+  3. `prettier --check` failed on 17 files in the branch, so merging as it stood would have turned the Lint job red. **Fixed in PR #31:** prettier is clean on the branch.
+  4. Reuse rights: the README says sites with restrictive terms were left out. Each site's terms were **not** verified here. **UNVERIFIED**, and an owner decision before any publishing. PR #31 does not touch this.
+  5. The dataset is not linked to the five seeded cars or to the database schema. **Not changed**, and not to be wired into the site without the owner's word.
+  6. PR #31 also stops tracking `tools/dataset/__pycache__/*.pyc`, which the base branch had committed, and ignores it.
 
 ## 7. Final review
 
@@ -178,17 +179,17 @@ This document. The seven points above are answered in order, each with what was 
 
 ## What is still open
 
-| Item                                                      | State                                     | Owner or agent                  |
-| --------------------------------------------------------- | ----------------------------------------- | ------------------------------- |
-| LOD policy                                                | OPEN: waits on the real number            | owner                           |
-| `next` 16 upgrade to clear the postcss advisories         | OPEN: recommended as its own stage        | owner decides                   |
-| WebKit cookie and admin-console failures                  | OPEN: cause being investigated            | agent                           |
-| Arabic Lighthouse flake                                   | OPEN: investigation in progress           | agent                           |
-| Stage 04 dataset hold-back rule, formatting, reuse rights | OPEN: fixes in progress, no merge         | agent, owner decides on rights  |
-| Windows and Mac verification                              | NOT DONE                                  | needs a machine of each         |
-| Netlify preview verification                              | UNVERIFIED: behind the owner's login      | owner, or a deploy he can share |
-| Tag `v0.2.0`                                              | NOT CREATED, waiting for the owner's word | owner                           |
-| Stage acceptance                                          | NOT APPROVED                              | owner                           |
+| Item                                                      | State                                                                                             | Owner or agent                      |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| LOD policy                                                | OPEN: the real number is in (all three LODs ~60 FPS on this device); the policy is a product call | owner                               |
+| `next` 16 upgrade to clear the postcss advisories         | OPEN: recommended as its own stage                                                                | owner decides                       |
+| WebKit cookie and admin-console failures                  | FIXED: `COOKIE_SECURE` honoured, test setup fixed; WebKit 30/30 green                             | agent, proven                       |
+| Arabic Lighthouse flake                                   | OPEN: numbers recorded, cause UNVERIFIED, gate untouched                                          | owner decides whether it needs more |
+| Stage 04 dataset hold-back rule, formatting, reuse rights | hold-back enforced and formatted (PR #31); reuse rights UNVERIFIED                                | owner decides on rights             |
+| Windows and Mac verification                              | NOT DONE                                                                                          | needs a machine of each             |
+| Netlify preview verification                              | UNVERIFIED: behind the owner's login                                                              | owner, or a deploy he can share     |
+| Tag `v0.2.0`                                              | NOT CREATED, waiting for the owner's word                                                         | owner                               |
+| Stage acceptance                                          | NOT APPROVED                                                                                      | owner                               |
 
 ## What was not done, on purpose
 

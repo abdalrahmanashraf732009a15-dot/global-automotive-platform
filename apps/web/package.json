@@ -28,5 +28,12 @@
     "lighthouse": "^13.7.0",
     "puppeteer-core": "^26.0.0",
     "typescript": "^5.7.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ]
 }

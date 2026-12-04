@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 
-import StudioViewer from '@/components/StudioViewer';
+import StudioViewer from '@/components/StudioViewerLazy';
 
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

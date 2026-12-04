@@ -959,3 +959,11 @@ th {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+/* ---- Lazy studio viewer: hold the box while three.js loads ---- */
+.placeholder-box {
+  width: 100%;
+  height: 420px;
+  border-radius: 12px;
+  background: var(--gap-surface);
+}

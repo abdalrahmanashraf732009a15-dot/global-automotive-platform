@@ -26,14 +26,36 @@ export class BuildsService {
     return rows.length === 1;
   }
 
+  /** The stored configuration a comparison runs on: the build's newest version. */
+  private async configurationOf(buildId: string): Promise<string> {
+    const rows = await this.db.query<{ id: string }>(
+      `SELECT id FROM build_configurations
+        WHERE saved_build_id = $1
+        ORDER BY version_no DESC
+        LIMIT 1`,
+      [buildId],
+    );
+    if (rows.length !== 1) {
+      throw new NotFoundException(`saved build ${buildId} has no stored configuration`);
+    }
+    return rows[0].id;
+  }
+
   async compare(buildA: string, buildB: string): Promise<BuildComparison> {
     for (const id of [buildA, buildB]) {
       if (!(await this.exists(id))) throw new NotFoundException(`saved build ${id} does not exist`);
     }
+    /* compare_builds takes configuration ids, not build ids. Passing the build ids
+       straight through would silently compare two ids that never match a selection and
+       return an empty result that reads as "identical". */
+    const [configA, configB] = await Promise.all([
+      this.configurationOf(buildA),
+      this.configurationOf(buildB),
+    ]);
     const rows = await this.db.query<Row>(
       `SELECT slot_id, option_a, option_b, material_a, material_b, state
          FROM compare_builds($1, $2)`,
-      [buildA, buildB],
+      [configA, configB],
     );
     const mapped: BuildComparisonRow[] = rows.map((r) => ({
       slotId: r.slot_id,

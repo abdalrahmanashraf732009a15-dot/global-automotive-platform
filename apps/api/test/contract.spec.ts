@@ -149,9 +149,21 @@ describe('API contract vs docs/api/openapi.json', () => {
       );
       buildIds.push(b.rows[0].id);
     }
+    // compare_builds takes configuration ids, and the service resolves each build's newest
+    // version, so every build needs one stored configuration to be comparable.
+    for (const id of buildIds) {
+      await db.query(
+        `INSERT INTO build_configurations (saved_build_id, version_no, config_json)
+         VALUES ($1, 1, '{}'::jsonb)`,
+        [id],
+      );
+    }
   }, 120_000);
 
   afterAll(async () => {
+    await db.query('DELETE FROM build_configurations WHERE saved_build_id = ANY($1::uuid[])', [
+      buildIds,
+    ]);
     await db.query('DELETE FROM saved_builds WHERE id = ANY($1::uuid[])', [buildIds]);
     await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [
       [presetModelId, buildModelId],

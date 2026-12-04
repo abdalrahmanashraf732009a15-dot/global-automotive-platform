@@ -157,12 +157,25 @@ The studio and car-detail UI slice is built, on the same branch:
   `PresetButtons.tsx` (client). A click dispatches one `gap:preset` window event;
   `StudioViewer` listens for it and applies position, target and fov to the same camera its
   keyboard handler already moves. No three.js import reaches the buttons.
+- The buttons show localized labels, not database slugs: الزاوية الأمامية / مقعد السائق /
+  لوحة القيادة / المقاعد الخلفية in Arabic, Front quarter / Driver / Dashboard / Rear seats in
+  English, keyed by preset code in `studio.presets.codes`. An unknown code falls back to the
+  slug rather than showing nothing.
 - The presets panel renders only when the studio is given `?model=`, because a row of camera
   buttons with no model behind it cannot do anything.
-- `BuildCompare.tsx` and the `/studio/compare?a=&b=` route show the changed slots first and the
-  identical ones as a count, straight from the `compare_builds` result.
-- `studio.presets.*` and `studio.compare.*` in `ar.json` and `en.json`; `.presets`, `.compare`,
-  `.preset-btn`, `.compare-table` in `globals.css` on the WERKS palette.
+- `BuildCompare.tsx` and `/studio/compare?a=&b=` show the changed slots as **names**: the
+  service joins `vehicle_customization_slots.node_name` and `customization_options.name`, so a
+  row reads `paint_body · Fixture Red · Fixture Blue`, not two UUIDs. The state is localized
+  (مختلف / changed) and sits under the slot name; the build headers are A and B (أ / ب) so they
+  render at 390px without clipping. When a name is genuinely absent the id is shown as the
+  fallback - in the fixture screenshots nothing falls back, so no id is visible.
+- `studio.presets.*`, `studio.compare.*` in `ar.json` and `en.json`; `.presets`, `.compare`,
+  `.preset-btn`, `.compare-table`, `.compare-state` in `globals.css` on the WERKS palette.
+- Arabic corrected: مقارنة بين بناين → مقارنة بين بناءين.
+
+Two process notes worth keeping: a stale `apps/web/.next` served the old strings and the old
+table through two rebuilds, and only `rm -rf apps/web/.next` before the build made the fix
+visible. Screenshots taken before that are not evidence of the current code.
 
 Evidence, LOCAL, 390px, a production build served locally, in
 `docs/evidence/studio-fixtures/`:
@@ -215,6 +228,13 @@ From `docs/evidence/werks/A11Y-AND-DRAWER.md`:
 
 - axe WCAG 2.2 AA, thresholds untouched: 0 violations on all six pages.
   /ar 26 rules, /en 26, /ar/cars 21, /en/cars 21, /ar/studio 25, /en/studio 25.
+- axe on the criterion 3 panels (the gate now covers them: `STUDIO_MODEL_ID`,
+  `COMPARE_A`/`COMPARE_B` in `apps/web/scripts/axe.mjs`), 0 violations in both locales:
+  /ar/studio?model= 26 rules, /en/studio?model= 26, /ar/studio/compare 20, /en/studio/compare 20.
+  Same run re-measured the older pages and /ar now reports 17 rules passed and /en 18, not the
+  26 recorded earlier - the home page applies fewer rules than the studio page. No violations
+  either way; these are the current numbers and the earlier line above is left as it was
+  measured then. Raw output: `docs/evidence/studio-fixtures/AXE-REPORT.txt`.
 - Mobile drawer at 390x844, Playwright: opens on a `<summary>` click in both locales; tab order
   after opening, AR: الكاتالوج > الاستوديو > التعديلات > الجراج > EN — التبديل > الكل; EN:
   Catalog > Studio > Modifications > Garage > ع — Switch to > All; closes when a link inside it
@@ -252,7 +272,7 @@ main                        fca6428  (#39 merged under the owner's approval; not
 #40 data/s04-holdback       bf0c5f2   1 commit   31 files   +214/-0     mergeable null  open
 #41 data/wave1-c            ed18c29   1 commit   12 files  +2761/-202   mergeable true  open
 #42 ci/cost                 24350a4   2 commits   1 file      +81/-2     mergeable null  open
-#43 feat/s04-studio-compare-fitment 12a2697  5 commits 30 files +1262/-6  mergeable true  open, DRAFT
+#43 feat/s04-studio-compare-fitment b739482  7 commits 31 files +1500/-20  mergeable true  open, DRAFT
 #44 docs/s04-night-pack      5612c6a  2 commits   2 files   +311/-0     mergeable null  open, DRAFT
 ```
 

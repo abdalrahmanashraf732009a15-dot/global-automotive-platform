@@ -13,6 +13,26 @@ test.describe('memory leaks', () => {
     await page.waitForFunction(() => window.__studio?.ready === 1, null, { timeout: 60_000 });
     // let the HDRI environment finish loading so texture counts settle
     await page.waitForTimeout(5000);
+    // The viewer's auto quality ladder can drop the LOD in the first seconds, and the
+    // geometry and texture counts depend on the LOD (measured: coupe 15 at LOD high and
+    // 31 at LOD low, suv 19 at LOD low). Take the baseline only once the LOD has stopped
+    // changing, and require the same LOD at the end, so a LOD drop is never reported as a
+    // leak and a real leak can never hide behind one.
+    await page.waitForFunction(
+      () => {
+        const w = window as unknown as { __lodWatch?: { lod: number; since: number } };
+        const lod = Number(window.__studio?.lod ?? -1);
+        const now = Date.now();
+        if (!w.__lodWatch || w.__lodWatch.lod !== lod) {
+          w.__lodWatch = { lod, since: now };
+          return false;
+        }
+        return now - w.__lodWatch.since >= 3000;
+      },
+      null,
+      { timeout: 60_000 },
+    );
+    const baselineLod = await page.evaluate(() => Number(window.__studio?.lod ?? -1));
     const read = () =>
       page.evaluate(() => ({
         geometries: Number(window.__studio?.geometries ?? -1),
@@ -41,6 +61,8 @@ test.describe('memory leaks', () => {
     });
     await page.waitForTimeout(1500);
     const after = await read();
+    const afterLod = await page.evaluate(() => Number(window.__studio?.lod ?? -1));
+    expect(afterLod).toBe(baselineLod);
     expect(after.geometries).toBe(baseline.geometries);
     expect(after.textures).toBe(baseline.textures);
   });

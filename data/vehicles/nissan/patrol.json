@@ -1,0 +1,1166 @@
+{
+  "id": "patrol",
+  "make": "nissan",
+  "model": "Patrol",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "SE T2",
+      "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 3.8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Capacity, l 3.8",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DOHC, V6, CVTCS DIG Engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Type DOHC, V6, CVTCS DIG Engine"
+        },
+        "power_hp": {
+          "value": 316,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400"
+        },
+        "torque_nm": {
+          "value": 386,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400"
+        },
+        "transmission": {
+          "value": "Automatic, 9 gears",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD"
+        },
+        "length_mm": {
+          "value": 5350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Length with Pintle Hook, mm 5,350",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Width with mirrors, mm 2,350",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
+        },
+        "height_mm": {
+          "value": 1945,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Height (unladen), mm 1,945",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3075,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase, mm 3,075",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity, L 97",
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
+        },
+        "price_min": {
+          "value": 270999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR270,999",
+          "unit": "SAR"
+        },
+        "price_max": {
+          "value": 270999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR270,999",
+          "unit": "SAR"
+        },
+        "price_currency": {
+          "value": "SAR",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR270,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": [
+        "price as published for this grade on starting price: SAR 270,999",
+        "merged with the row published as 'SE TITANIUM | SE TITANIUM +': same engine, transmission, drivetrain and dimensions"
+      ],
+      "trim_list": ["SE T2", "SE TITANIUM | SE TITANIUM +"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["SE TITANIUM | SE TITANIUM +"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 270999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 316999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "SE TITANIUM | SE TITANIUM +"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 270999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 316999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "SE TITANIUM | SE TITANIUM +"
+          }
+        ],
+        "trims": ["SE T2", "SE TITANIUM", "SE TITANIUM +"]
+      }
+    },
+    {
+      "name": "SE PLATINUM CITY",
+      "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 3.8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Capacity, l 3.8",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DOHC, V6, CVTCS DIG Engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Type DOHC, V6, CVTCS DIG Engine"
+        },
+        "power_hp": {
+          "value": 316,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 316 @ 6,400"
+        },
+        "torque_nm": {
+          "value": 386,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 386 @ 4,400"
+        },
+        "transmission": {
+          "value": "Automatic, 9 gears",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD"
+        },
+        "length_mm": {
+          "value": 5350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Length with Pintle Hook, mm 5,350",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Width with mirrors, mm 2,350",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
+        },
+        "height_mm": {
+          "value": 1955,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Height (unladen), mm 1,955",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3075,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase, mm 3,075",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity, L 97",
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
+        },
+        "price_min": {
+          "value": 338999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR338,999",
+          "unit": "SAR"
+        },
+        "price_max": {
+          "value": 338999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR338,999",
+          "unit": "SAR"
+        },
+        "price_currency": {
+          "value": "SAR",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR338,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade on starting price: SAR 338,999"],
+      "trim_list": ["SE PLATINUM CITY"]
+    },
+    {
+      "name": "LE T1",
+      "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 3.5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Capacity, l 3.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DOHC, V6, CVTCS, DIG Twin Turbo Engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+        },
+        "power_hp": {
+          "value": 425,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 425 @ 5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 425 @ 5,600"
+        },
+        "torque_nm": {
+          "value": 700,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 700 @ 3,600",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 700 @ 3,600"
+        },
+        "transmission": {
+          "value": "Automatic, 9 gears",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD"
+        },
+        "length_mm": {
+          "value": 5350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Length with Pintle Hook, mm 5,350",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Width with mirrors, mm 2,350",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
+        },
+        "height_mm": {
+          "value": 1945,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Height (unladen), mm 1,945",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3075,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase, mm 3,075",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity, L 97",
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
+        },
+        "price_min": {
+          "value": 307999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR307,999",
+          "unit": "SAR"
+        },
+        "price_max": {
+          "value": 307999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR307,999",
+          "unit": "SAR"
+        },
+        "price_currency": {
+          "value": "SAR",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR307,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": [
+        "price as published for this grade on starting price: SAR 307,999",
+        "merged with the row published as 'LE T2': same engine, transmission, drivetrain and dimensions",
+        "merged with the row published as 'LE TITANIUM | PRO-4X': same engine, transmission, drivetrain and dimensions",
+        "merged with the row published as 'LE PLATINUM CITY': same engine, transmission, drivetrain and dimensions"
+      ],
+      "trim_list": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM | PRO-4X"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["LE PLATINUM CITY", "LE T2", "LE TITANIUM | PRO-4X"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 307999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 422999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "LE PLATINUM CITY"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 307999,
+            "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_value": 422999,
+            "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+            "dropped_row": "LE PLATINUM CITY"
+          }
+        ],
+        "trims": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM", "PRO-4X"]
+      }
+    },
+    {
+      "name": "LE TITANIUM+",
+      "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 3.5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Capacity, l 3.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DOHC, V6, CVTCS, DIG Twin Turbo Engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+        },
+        "power_hp": {
+          "value": 425,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 425 @ 5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 425 @ 5,600"
+        },
+        "torque_nm": {
+          "value": 700,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 700 @ 3,600",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 700 @ 3,600"
+        },
+        "transmission": {
+          "value": "Automatic, 9 gears",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD"
+        },
+        "length_mm": {
+          "value": 5350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Length with Pintle Hook, mm 5,350",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Width with mirrors, mm 2,350",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
+        },
+        "height_mm": {
+          "value": 1955,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Height (unladen), mm 1,955",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3075,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase, mm 3,075",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity, L 97",
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
+        },
+        "price_min": {
+          "value": 380999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR380,999",
+          "unit": "SAR"
+        },
+        "price_max": {
+          "value": 380999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR380,999",
+          "unit": "SAR"
+        },
+        "price_currency": {
+          "value": "SAR",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR380,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade on starting price: SAR 380,999"],
+      "trim_list": ["LE TITANIUM+"]
+    },
+    {
+      "name": "NISMO",
+      "fields": {
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Type SUV",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Body Type SUV",
+            "agrees": true
+          }
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 3.5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Capacity, l 3.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DOHC, V6, CVTCS, DIG Twin Turbo Engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+        },
+        "power_hp": {
+          "value": 495,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 495 @ 5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. Engine Power, hp @ rpm 495 @ 5,600"
+        },
+        "torque_nm": {
+          "value": 700,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 700 @ 3,600",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 700 @ 3,600"
+        },
+        "transmission": {
+          "value": "Automatic, 9 gears",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD"
+        },
+        "length_mm": {
+          "value": 5295,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Length, mm 5295",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2350,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Width with mirrors, mm 2,350",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Overall Width with mirrors, mm 2,350",
+            "agrees": true
+          }
+        },
+        "height_mm": {
+          "value": 1945,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall Height (unladen), mm 1,945",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3075,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase, mm 3,075",
+          "unit": "mm",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Wheelbase, mm 3,075",
+            "agrees": true
+          }
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity, L 97",
+          "unit": "L",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Fuel Tank Capacity, L 97",
+            "agrees": true
+          }
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity 8",
+          "second_source": {
+            "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+            "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+            "retrieved_at": "2026-12-04",
+            "evidence": "Seating Capacity 8",
+            "agrees": true
+          }
+        },
+        "price_min": {
+          "value": 450999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR450,999",
+          "unit": "SAR"
+        },
+        "price_max": {
+          "value": 450999,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR450,999",
+          "unit": "SAR"
+        },
+        "price_currency": {
+          "value": "SAR",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting Price ; SAR450,999"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "# All-New Patrol 2026 prices & specs"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Automatic ; Number of Gears 9",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Driven Wheels 4WD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade on starting price: SAR 450,999"],
+      "trim_list": ["NISMO"]
+    }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "SE T2",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
+    },
+    {
+      "variant": "SE PLATINUM CITY",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
+    }
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
+}

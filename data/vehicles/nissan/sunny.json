@@ -1,0 +1,414 @@
+{
+  "id": "sunny",
+  "make": "nissan",
+  "model": "Sunny",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Nissan Egypt (en.nissan.com.eg)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "SUNNY Base MT",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine size / Displacement 1498",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "No. of cylinders 4"
+        },
+        "engine_description": {
+          "value": "1.5 Litre 4 cylinder in-line 16-Valve Petrol",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine type 1.5 Litre 4 cylinder in-line 16-Valve Petrol"
+        },
+        "power_hp": {
+          "value": 108,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power (hp/rpm) 108/6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power (hp/rpm) 108/6,000"
+        },
+        "torque_nm": {
+          "value": 134,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque (Nm/rpm) 134/4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque (Nm/rpm) 134/4,000"
+        },
+        "transmission": {
+          "value": "Manual Transmission, 4 gears",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Manual Transmission ; Forward Gears 4"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive (FWD)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheels Driven Front-Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall length (mm) 4425",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall width (mm) 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1500,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall height (mm) 1500",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2600,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) 2600",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 41,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Capacity (litres) 41",
+          "unit": "L"
+        },
+        "kerb_weight_kg": {
+          "value": 1029,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Kerb Weight (kg) 1029",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage volume (litres) 490",
+          "unit": "L"
+        },
+        "transmission_code": {
+          "value": "mt",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type Manual Transmission ; Forward Gears 4",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheels Driven Front-Wheel Drive (FWD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "torque_nm": "engine torque (engine torque)",
+        "power_hp": "engine output (engine output)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": [],
+      "unavailable_reason": {
+        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      },
+      "trim_list": ["SUNNY Base MT"]
+    },
+    {
+      "name": "SUNNY Base AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine size / Displacement 1498",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "No. of cylinders 4"
+        },
+        "engine_description": {
+          "value": "1.5 Litre 4 cylinder in-line 16-Valve Petrol",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine type 1.5 Litre 4 cylinder in-line 16-Valve Petrol"
+        },
+        "power_hp": {
+          "value": 108,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power (hp/rpm) 108/6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Power (hp/rpm) 108/6,000"
+        },
+        "torque_nm": {
+          "value": 134,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque (Nm/rpm) 134/4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Maximum Torque (Nm/rpm) 134/4,000"
+        },
+        "transmission": {
+          "value": "4 speed automatic transmission, 4 gears",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type 4 speed automatic transmission ; Forward Gears 4"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive (FWD)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheels Driven Front-Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall length (mm) 4425",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall width (mm) 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1500,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall height (mm) 1500",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2600,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) 2600",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 41,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Capacity (litres) 41",
+          "unit": "L"
+        },
+        "kerb_weight_kg": {
+          "value": 1029,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Kerb Weight (kg) 1029",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage volume (litres) 490",
+          "unit": "L"
+        },
+        "price_min": {
+          "value": 820000,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting from ; EGP 820,000",
+          "unit": "EGP"
+        },
+        "price_max": {
+          "value": 820000,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting from ; EGP 820,000",
+          "unit": "EGP"
+        },
+        "price_currency": {
+          "value": "EGP",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting from ; EGP 820,000"
+        },
+        "transmission_code": {
+          "value": "4at",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission Type 4 speed automatic transmission ; Forward Gears 4",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheels Driven Front-Wheel Drive (FWD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "torque_nm": "engine torque (engine torque)",
+        "power_hp": "engine output (engine output)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": [
+        "price as published for this grade on starting from: EGP 820,000",
+        "merged with the row published as 'SUNNY Mid': same engine, transmission, drivetrain and dimensions",
+        "merged with the row published as 'SUNNY Super Saloon': same engine, transmission, drivetrain and dimensions"
+      ],
+      "trim_list": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"],
+      "unavailable_reason": {
+        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      },
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["SUNNY Mid", "SUNNY Super Saloon"],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "price_min",
+            "kept_value": 820000,
+            "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_value": 898000,
+            "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_row": "SUNNY Super Saloon"
+          },
+          {
+            "field": "price_max",
+            "kept_value": 820000,
+            "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_value": 898000,
+            "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+            "dropped_row": "SUNNY Super Saloon"
+          }
+        ],
+        "trims": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"]
+      }
+    }
+  ],
+  "field_status": {
+    "model_year": {
+      "state": "not_published",
+      "checked_at": "2026-12-04",
+      "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Nissan Egypt (en.nissan.com.eg)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  },
+  "needs_second_source": []
+}

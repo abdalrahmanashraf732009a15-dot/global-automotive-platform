@@ -1,0 +1,397 @@
+{
+  "id": "es",
+  "make": "lexus",
+  "model": "ES",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Lexus Saudi Arabia (lexus.com.sa)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "ES 350 Premium",
+      "fields": {
+        "body_style": {
+          "value": "Luxury Medium Sedan",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Style : Luxury Medium Sedan"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Size : 2.5 L",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "I4 Hybrid",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine : I4 Hybrid"
+        },
+        "power_hp": {
+          "value": 244,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Horsepower : 244 hp",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 237,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque : 237 Nm/3600-5000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT"
+        },
+        "drivetrain": {
+          "value": "Front Wheel Drive",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : Front Wheel Drive"
+        },
+        "length_mm": {
+          "value": 5140,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Length (mm) : 5140",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1920,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Width (mm) : 1920",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1555,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Height (mm) : 1555",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2950,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) : 2950",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (L) : 55",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity : 5"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 27.7,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy Combined : 27.7 KM/L",
+          "unit": "km/L"
+        },
+        "boot_capacity_l": {
+          "value": 441,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Cargo Capacity (L) : 441",
+          "unit": "L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Top Speed : 200 KM",
+          "unit": "km/h"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : Front Wheel Drive",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_basis",
+        "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": [
+        "merged with the row published as 'ES 350 Luxury': same engine, transmission, drivetrain and dimensions"
+      ],
+      "trim_list": ["ES 350 Luxury", "ES 350 Premium"],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": ["ES 350 Luxury"],
+        "inherited_fields": [],
+        "identity_matched_on": ["engine", "power/torque", "drivetrain", "dimensions"],
+        "identity_wildcard": ["transmission"],
+        "conflicting_fields": [],
+        "trims": ["ES 350 Luxury", "ES 350 Premium"]
+      }
+    },
+    {
+      "name": "ES 350 Luxury AWD",
+      "fields": {
+        "body_style": {
+          "value": "Luxury Medium Sedan",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Body Style : Luxury Medium Sedan"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Size : 2.5 L",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "I4 Hybrid",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine : I4 Hybrid"
+        },
+        "power_hp": {
+          "value": 244,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Horsepower : 244 hp",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 237,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque : 237 Nm/3600-5000 rpm",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT"
+        },
+        "drivetrain": {
+          "value": "All-Wheel Drive",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive"
+        },
+        "length_mm": {
+          "value": 5140,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Length (mm) : 5140",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1920,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Width (mm) : 1920",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1555,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Height (mm) : 1555",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2950,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) : 2950",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (L) : 55",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seating Capacity : 5"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 26.8,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy Combined : 26.8 KM/L",
+          "unit": "km/L"
+        },
+        "boot_capacity_l": {
+          "value": 441,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Cargo Capacity (L) : 441",
+          "unit": "L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Top Speed : 200 KM",
+          "unit": "km/h"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Lexus ES 2026 - Luxury Sedan with Hybrid Options | Lexus KSA"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission : E-CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain : All-Wheel Drive",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "power_basis",
+        "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": [],
+      "trim_list": ["ES 350 Luxury AWD"]
+    }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "ES 350 Premium",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Premium",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Luxury AWD",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Luxury AWD",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Premium",
+      "field": "displacement_l",
+      "value": 2.5,
+      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
+    },
+    {
+      "variant": "ES 350 Luxury AWD",
+      "field": "displacement_l",
+      "value": 2.5,
+      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
+    }
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "distributor",
+      "distributor": "Abdul Latif Jameel (ALJ)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "tiggo-7-pro",
+  "make": "chery",
+  "model": "Tiggo 7 Pro",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Chery Egypt (chery-eg.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "MODEL-LEVEL",
+      "fields": {
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine Capacity (L) 1.5L T",
+          "unit": "L"
+        },
+        "power_hp": {
+          "value": 145,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power (HP/ RPM) 145/",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 210,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque (NM/ RPM) 210/",
+          "unit": "Nm"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain FWD"
+        },
+        "length_mm": {
+          "value": 4500,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Length (mm) 4,500",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2670,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase (mm) 2,670",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 51,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank Capacity (L) 51",
+          "unit": "L"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain FWD",
+          "derived_from": "drivetrain"
+        },
+        "kerb_weight_kg": {
+          "value": 1465,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Curb Weight (kg.) 1465",
+          "unit": "kg",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the row's own primary page publishes the figure; it was missed by the first extraction pass"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_basis",
+        "power_ps",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "length_mm": "overall length",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "power_hp": "engine output",
+        "torque_nm": "engine torque"
+      },
+      "notes": ["the page does not name this trim; no grade was invented"],
+      "unavailable_reason": {
+        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      }
+    }
+  ],
+  "field_status": {
+    "model_year": {
+      "state": "not_published",
+      "checked_at": "2026-12-04",
+      "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Chery Egypt (chery-eg.com)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
+  },
+  "needs_second_source": [
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+  ]
+}

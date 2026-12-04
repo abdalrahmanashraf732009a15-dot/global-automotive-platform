@@ -31,7 +31,7 @@ All eight were rebased before merge. The old pre-rebase heads and runs do not co
   old head `731b1e692e9db1be01da6c8f4911673561beec44`, new head
   `8a85aec7881acff8c8ad7bd32969243a16b6b935`, run
   [47334795274](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/actions/runs/47334795274)
-  green. Merge commit: to be recorded at merge. Not merged when this file was written.
+  green. Merged as merge commit `4966507d5f807e4d5dbb2c317e5cbbf8577de755`.
 - #22 K1 merge plan and record (docs only). To be recorded at merge.
 
 ### Stage 03 content (from the PR titles)

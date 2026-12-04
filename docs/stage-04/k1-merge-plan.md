@@ -75,7 +75,9 @@ changes have not been compared with #13. None is closed without the owner's appr
 #21 (feat/s03-product-fixes-rtl-badge) was rebased onto main `e1777ddb`, with no conflict.
 Old head `731b1e692e9db1be01da6c8f4911673561beec44`, new head
 `8a85aec7881acff8c8ad7bd32969243a16b6b935`, run 47334795274 green. It sits on main, not on
-#20. #22 is this document. Neither is merged at the time this file was written.
+#20. #21 was then merged as a merge commit `4966507d5f807e4d5dbb2c317e5cbbf8577de755`
+(parents `e1777ddb8906957bd7569b575bb2028144e85562` and `8a85aec7881acff8c8ad7bd32969243a16b6b935`).
+#22 is this document and was not merged when this file was written.
 
 ## Tag
 

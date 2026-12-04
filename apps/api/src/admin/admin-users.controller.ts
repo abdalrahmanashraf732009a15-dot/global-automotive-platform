@@ -11,12 +11,20 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiErrors } from '../common/error-response';
 import { JwtAuthGuard, AuthedRequest } from '../auth/jwt-auth.guard';
 import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
 import { AdminUsersService } from './admin-users.service';
-import { ListUsersQuery, SetRolesDto } from './admin.dto';
+import {
+  AdminUserDetail,
+  AdminUserList,
+  ListUsersQuery,
+  RevokeSessionsResponse,
+  SetRolesDto,
+  SetRolesResponse,
+} from './admin.dto';
 
 @ApiTags('admin')
 @ApiBearerAuth()
@@ -26,16 +34,22 @@ import { ListUsersQuery, SetRolesDto } from './admin.dto';
 export class AdminUsersController {
   constructor(private readonly users: AdminUsersService) {}
 
+  @ApiOkResponse({ type: AdminUserList })
+  @ApiErrors(400, 401, 403)
   @Get()
   list(@Query() q: ListUsersQuery) {
     return this.users.list(q);
   }
 
+  @ApiOkResponse({ type: AdminUserDetail })
+  @ApiErrors(400, 401, 403, 404)
   @Get(':id')
   get(@Param('id', ParseUUIDPipe) id: string) {
     return this.users.getById(id);
   }
 
+  @ApiOkResponse({ type: SetRolesResponse })
+  @ApiErrors(400, 401, 403, 404)
   @Patch(':id/roles')
   setRoles(
     @Param('id', ParseUUIDPipe) id: string,
@@ -45,6 +59,8 @@ export class AdminUsersController {
     return this.users.setRoles(req.user.sub, id, dto.roles, req.ip ?? '');
   }
 
+  @ApiOkResponse({ type: RevokeSessionsResponse })
+  @ApiErrors(400, 401, 403, 404)
   @Post(':id/sessions/revoke')
   @HttpCode(200)
   revokeSessions(@Param('id', ParseUUIDPipe) id: string, @Req() req: AuthedRequest) {

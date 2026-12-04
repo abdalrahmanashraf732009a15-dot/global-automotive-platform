@@ -13,7 +13,16 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiConsumes,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger';
+import { ApiErrors } from '../common/error-response';
+import { LicenceRecord, MediaUploadResponse, RevokeLicenceResponse } from './media.dto';
 import { IsBoolean, IsIn, IsOptional, IsString, IsUrl, IsUUID, MaxLength } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { JwtAuthGuard, AuthedRequest } from '../auth/jwt-auth.guard';
@@ -66,6 +75,8 @@ class UploadMediaDto {
 export class MediaController {
   constructor(private readonly uploads: MediaUploadService) {}
 
+  @ApiCreatedResponse({ type: MediaUploadResponse })
+  @ApiErrors(400, 401, 403, 404)
   @Post()
   @ApiConsumes('multipart/form-data')
   @ApiBody({ description: 'image + evidence files plus licence fields' })
@@ -116,11 +127,15 @@ export class MediaController {
     });
   }
 
+  @ApiOkResponse({ type: LicenceRecord })
+  @ApiErrors(400, 401, 403, 404)
   @Get(':id/licence')
   licence(@Param('id', ParseUUIDPipe) id: string, @Req() req: AuthedRequest) {
     return this.uploads.licenceOf(id, req.user.sub, req.ip);
   }
 
+  @ApiOkResponse({ type: RevokeLicenceResponse })
+  @ApiErrors(400, 401, 403, 404)
   @Patch(':id/licence/revoke')
   revoke(@Param('id', ParseUUIDPipe) id: string, @Req() req: AuthedRequest) {
     return this.uploads.revokeLicence(id, req.user.sub, req.ip);

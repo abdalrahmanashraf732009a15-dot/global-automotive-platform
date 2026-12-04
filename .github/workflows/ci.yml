@@ -52,6 +52,14 @@ jobs:
       - run: pnpm test:db
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
+      # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
+      # empty database, compare schema and every table's content.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
+      - name: backup and restore test (PostgreSQL 16)
+        run: pnpm --filter @gap/db test:backup-restore
+        env:
+          PG_DUMP: /usr/lib/postgresql/16/bin/pg_dump
+          PG_RESTORE: /usr/lib/postgresql/16/bin/pg_restore
       # J3 drift check: regenerate the schema types from a throwaway migrated
       # database and fail if the committed file differs.
       - run: pnpm db:types

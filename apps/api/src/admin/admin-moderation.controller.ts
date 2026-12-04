@@ -10,12 +10,18 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { ApiErrors } from '../common/error-response';
 import { JwtAuthGuard, AuthedRequest } from '../auth/jwt-auth.guard';
 import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
 import { AdminModerationService } from './admin-moderation.service';
-import { ModerationActionDto, ModerationListQuery } from './admin.dto';
+import {
+  ModerationActionDto,
+  ModerationActionResponse,
+  ModerationList,
+  ModerationListQuery,
+} from './admin.dto';
 
 @ApiTags('admin')
 @ApiBearerAuth()
@@ -25,11 +31,15 @@ import { ModerationActionDto, ModerationListQuery } from './admin.dto';
 export class AdminModerationController {
   constructor(private readonly moderation: AdminModerationService) {}
 
+  @ApiOkResponse({ type: ModerationList })
+  @ApiErrors(400, 401, 403)
   @Get('items')
   list(@Query() q: ModerationListQuery) {
     return this.moderation.list(q);
   }
 
+  @ApiOkResponse({ type: ModerationActionResponse })
+  @ApiErrors(400, 401, 403, 404)
   @Patch('items/:type/:id')
   setStatus(
     @Param('type') type: 'post' | 'comment',

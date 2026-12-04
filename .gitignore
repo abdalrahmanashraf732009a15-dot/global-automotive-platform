@@ -11,3 +11,4 @@ storybook-static
 /source-models
 /measurements/raw
 .media/
+apps/web/test-results/

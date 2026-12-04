@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
@@ -64,6 +65,7 @@ export class AppModule {
         }),
         DbModule,
         AuthModule,
+        AdminModule,
         UsersModule,
         VehiclesModule,
         MediaModule,

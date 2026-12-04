@@ -1,0 +1,95 @@
+import { cookies } from 'next/headers';
+
+/**
+ * Web-side session handling (Stage 03, J5).
+ * - The access token lives in an HttpOnly cookie (gap_access, path=/). It never
+ *   reaches JavaScript, so XSS cannot steal it and nothing uses localStorage.
+ * - The refresh token lives in a separate HttpOnly cookie (gap_rt, path=/api/auth)
+ *   so it is only ever sent to our own auth route handlers, mirroring the API's
+ *   /auth scoping.
+ * - State-changing route handlers require the X-Requested-With header
+ *   (cross-site forms cannot set custom headers without a CORS preflight) and the
+ *   cookies are SameSite=Lax. See docs/web-auth.md.
+ */
+export const ACCESS_COOKIE = 'gap_access';
+export const REFRESH_COOKIE_WEB = 'gap_rt';
+export const CSRF_HEADER = 'x-requested-with';
+
+const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const secure = () => process.env.NODE_ENV === 'production';
+
+export async function setSessionCookies(access: string, refresh: string | null) {
+  const jar = await cookies();
+  jar.set(ACCESS_COOKIE, access, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: secure(),
+    path: '/',
+    maxAge: 60 * 60 * 24, // access token itself expires sooner; cookie outlives it so refresh can run
+  });
+  if (refresh !== null)
+    jar.set(REFRESH_COOKIE_WEB, refresh, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: secure(),
+      path: '/api/auth',
+      maxAge: 60 * 60 * 24 * 30,
+    });
+}
+
+export async function clearSessionCookies() {
+  const jar = await cookies();
+  jar.delete(ACCESS_COOKIE);
+  jar.delete(REFRESH_COOKIE_WEB);
+}
+
+export function parseRefreshFromSetCookie(setCookie: string | null): string | null {
+  if (!setCookie) return null;
+  const m = /(?:^|,\s*)gap_rt=([^;]*)/.exec(setCookie);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+/** Rotate via the API's /auth/refresh using the stored refresh cookie. Returns true on success. */
+export async function refreshSession(): Promise<boolean> {
+  const jar = await cookies();
+  const rt = jar.get(REFRESH_COOKIE_WEB)?.value;
+  if (!rt) return false;
+  const res = await fetch(`${base()}/auth/refresh`, {
+    method: 'POST',
+    headers: { Cookie: `gap_rt=${encodeURIComponent(rt)}` },
+    cache: 'no-store',
+  });
+  if (!res.ok) return false;
+  const body = (await res.json()) as { access?: string };
+  if (!body.access) return false;
+  const newRt = parseRefreshFromSetCookie(res.headers.get('set-cookie'));
+  if (!newRt) return false;
+  await setSessionCookies(body.access, newRt);
+  return true;
+}
+
+export async function getAccessToken(): Promise<string | null> {
+  const jar = await cookies();
+  return jar.get(ACCESS_COOKIE)?.value ?? null;
+}
+
+/**
+ * Authenticated call to the API from the web server. On 401 it refreshes once
+ * (rotating both cookies) and retries once.
+ */
+export async function apiWithAuth(path: string, init: RequestInit = {}): Promise<Response> {
+  const call = async () => {
+    const token = await getAccessToken();
+    const headers = new Headers(init.headers);
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+    if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    return fetch(`${base()}${path}`, { ...init, headers, cache: 'no-store' });
+  };
+  let res = await call();
+  if (res.status === 401 && (await refreshSession())) res = await call();
+  return res;
+}
+
+export function csrfOk(req: Request): boolean {
+  return req.headers.get(CSRF_HEADER) === 'XMLHttpRequest';
+}

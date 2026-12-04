@@ -82,5 +82,93 @@
       "silver": "Silver metallic",
       "matte": "Matte black"
     }
+  },
+  "admin": {
+    "login": {
+      "title": "Admin sign in",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign in",
+      "signingIn": "Signing in…",
+      "failed": "Sign-in failed. Check the email and password."
+    },
+    "nav": {
+      "label": "Admin sections",
+      "dashboard": "Dashboard",
+      "parts": "Parts catalogue",
+      "users": "Users",
+      "moderation": "Moderation"
+    },
+    "forbidden": "Your account does not have access to the admin area.",
+    "dashboard": {
+      "title": "Dashboard",
+      "usersTotal": "Registered users",
+      "moderationTotal": "Moderation items"
+    },
+    "parts": {
+      "title": "Parts catalogue",
+      "placeholder": "This section will host the parts catalogue admin. It is a placeholder in this stage."
+    },
+    "users": {
+      "title": "Users",
+      "search": "Search by email",
+      "filterRole": "Role",
+      "allRoles": "All roles",
+      "colEmail": "Email",
+      "colStatus": "Status",
+      "colRoles": "Roles",
+      "colCreated": "Joined",
+      "empty": "No users match these filters.",
+      "loading": "Loading users",
+      "prev": "Previous",
+      "next": "Next",
+      "activeSessions": "active sessions",
+      "saveRoles": "Save roles",
+      "revokeSessions": "Revoke all sessions",
+      "errors": {
+        "load": "Could not load users.",
+        "save": "Could not save the change.",
+        "forbidden": "Your account does not have access to users admin.",
+        "lastAdmin": "This would remove the last admin. The change was refused.",
+        "ownRole": "You cannot change your own roles."
+      }
+    },
+    "moderation": {
+      "title": "Moderation",
+      "filterType": "Type",
+      "allTypes": "All types",
+      "typePost": "Post",
+      "typeComment": "Comment",
+      "filterStatus": "Status",
+      "allStatuses": "All statuses",
+      "status": {
+        "published": "Published",
+        "hidden": "Hidden",
+        "removed": "Removed"
+      },
+      "action": {
+        "published": "Publish",
+        "hidden": "Hide",
+        "removed": "Remove"
+      },
+      "colType": "Type",
+      "colContent": "Content",
+      "colStatus": "Status",
+      "colCreated": "Created",
+      "colActions": "Actions",
+      "empty": "The queue is empty for these filters.",
+      "loading": "Loading the queue",
+      "prev": "Previous",
+      "next": "Next",
+      "reason": "Reason",
+      "reasonRequired": "A reason is required. It is stored in the audit log.",
+      "confirm": "Confirm",
+      "errors": {
+        "load": "Could not load the queue.",
+        "save": "Could not apply the action.",
+        "transition": "That status change is not allowed from the current state.",
+        "forbidden": "Your account does not have access to moderation."
+      }
+    }
   }
 }

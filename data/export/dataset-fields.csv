@@ -333,34 +333,90 @@ mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,torque_nm,141,Nm,https://mitsubishi-
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,transmission,4-speed automatic,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Transmission: 4-speed automatic
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,45,L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Tank Capacity: 45 L
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,15.7,km/L,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,Fuel Consumption: 15.7 km/L
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,power_ps,142,PS,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Engine Power, PS 142"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,torque_nm,190,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,transmission,CVT,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Transmission Type CVT
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,drivetrain,FWD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Driven Wheels FWD
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,length_mm,4365,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Length, mm 4,365"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,width_with_mirrors_mm,1800,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Width without mirrors, mm 1,800"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,wheelbase_mm,2655,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Wheelbase, mm 2,655"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,fuel_tank_l,45,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Fuel Tank Capacity, L 45"
-nissan,Kicks,Saudi Arabia,S | SV+ | SL,seats,5,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Seating capacity 5
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,power_hp,316,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,torque_nm,386,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
-nissan,Patrol,Saudi Arabia,SE T2 | SE TITANIUM | SE TITANIUM +,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Kicks,Saudi Arabia,S,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Kicks,Saudi Arabia,S,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
+nissan,Kicks,Saudi Arabia,S,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
+nissan,Kicks,Saudi Arabia,S,power_ps,142,PS,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Engine Power, PS 142"
+nissan,Kicks,Saudi Arabia,S,torque_nm,190,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
+nissan,Kicks,Saudi Arabia,S,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
+nissan,Kicks,Saudi Arabia,S,transmission,CVT,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Transmission Type CVT
+nissan,Kicks,Saudi Arabia,S,drivetrain,FWD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Driven Wheels FWD
+nissan,Kicks,Saudi Arabia,S,length_mm,4365,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Length, mm 4,365"
+nissan,Kicks,Saudi Arabia,S,width_with_mirrors_mm,1800,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,Saudi Arabia,S,wheelbase_mm,2655,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Wheelbase, mm 2,655"
+nissan,Kicks,Saudi Arabia,S,fuel_tank_l,45,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Fuel Tank Capacity, L 45"
+nissan,Kicks,Saudi Arabia,S,seats,5,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Seating capacity 5
+nissan,Kicks,Saudi Arabia,S,price_min,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
+nissan,Kicks,Saudi Arabia,S,price_max,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
+nissan,Kicks,Saudi Arabia,S,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
+nissan,Kicks,Saudi Arabia,SV+,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Kicks,Saudi Arabia,SV+,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
+nissan,Kicks,Saudi Arabia,SV+,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
+nissan,Kicks,Saudi Arabia,SV+,power_ps,142,PS,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Engine Power, PS 142"
+nissan,Kicks,Saudi Arabia,SV+,torque_nm,190,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
+nissan,Kicks,Saudi Arabia,SV+,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
+nissan,Kicks,Saudi Arabia,SV+,transmission,CVT,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Transmission Type CVT
+nissan,Kicks,Saudi Arabia,SV+,drivetrain,FWD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Driven Wheels FWD
+nissan,Kicks,Saudi Arabia,SV+,length_mm,4365,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Length, mm 4,365"
+nissan,Kicks,Saudi Arabia,SV+,width_with_mirrors_mm,1800,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,Saudi Arabia,SV+,wheelbase_mm,2655,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Wheelbase, mm 2,655"
+nissan,Kicks,Saudi Arabia,SV+,fuel_tank_l,45,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Fuel Tank Capacity, L 45"
+nissan,Kicks,Saudi Arabia,SV+,seats,5,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Seating capacity 5
+nissan,Kicks,Saudi Arabia,SV+,price_min,101399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR101,399"
+nissan,Kicks,Saudi Arabia,SV+,price_max,101399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR101,399"
+nissan,Kicks,Saudi Arabia,SV+,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR101,399"
+nissan,Kicks,Saudi Arabia,SL,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Kicks,Saudi Arabia,SL,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
+nissan,Kicks,Saudi Arabia,SL,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Type DIG 16-valve 4-cylinder
+nissan,Kicks,Saudi Arabia,SL,power_ps,142,PS,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Engine Power, PS 142"
+nissan,Kicks,Saudi Arabia,SL,torque_nm,190,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
+nissan,Kicks,Saudi Arabia,SL,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Max. Torque, NM 190"
+nissan,Kicks,Saudi Arabia,SL,transmission,CVT,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Transmission Type CVT
+nissan,Kicks,Saudi Arabia,SL,drivetrain,FWD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Driven Wheels FWD
+nissan,Kicks,Saudi Arabia,SL,length_mm,4365,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Length, mm 4,365"
+nissan,Kicks,Saudi Arabia,SL,width_with_mirrors_mm,1800,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,Saudi Arabia,SL,wheelbase_mm,2655,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Wheelbase, mm 2,655"
+nissan,Kicks,Saudi Arabia,SL,fuel_tank_l,45,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Fuel Tank Capacity, L 45"
+nissan,Kicks,Saudi Arabia,SL,seats,5,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Seating capacity 5
+nissan,Kicks,Saudi Arabia,SL,price_min,111399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR111,399"
+nissan,Kicks,Saudi Arabia,SL,price_max,111399,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR111,399"
+nissan,Kicks,Saudi Arabia,SL,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR111,399"
+nissan,Patrol,Saudi Arabia,SE T2,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Patrol,Saudi Arabia,SE T2,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
+nissan,Patrol,Saudi Arabia,SE T2,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
+nissan,Patrol,Saudi Arabia,SE T2,power_hp,316,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,Saudi Arabia,SE T2,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,Saudi Arabia,SE T2,torque_nm,386,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,Saudi Arabia,SE T2,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,Saudi Arabia,SE T2,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,Saudi Arabia,SE T2,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
+nissan,Patrol,Saudi Arabia,SE T2,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,Saudi Arabia,SE T2,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,Saudi Arabia,SE T2,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,Saudi Arabia,SE T2,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
+nissan,Patrol,Saudi Arabia,SE T2,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
+nissan,Patrol,Saudi Arabia,SE T2,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,SE T2,price_min,270999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
+nissan,Patrol,Saudi Arabia,SE T2,price_max,270999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
+nissan,Patrol,Saudi Arabia,SE T2,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR270,999"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,power_hp,316,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,torque_nm,386,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,price_min,316999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR316,999"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,price_max,316999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR316,999"
+nissan,Patrol,Saudi Arabia,SE TITANIUM | SE TITANIUM +,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR316,999"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS DIG Engine"
@@ -376,21 +432,63 @@ nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,height_mm,1955,mm,https://en.nissan-
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,power_hp,425,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,torque_nm,700,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
-nissan,Patrol,Saudi Arabia,LE T1 | LE T2 | LE TITANIUM | PRO-4X | LE PLATINUM CITY,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_min,338999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
+nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_max,338999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
+nissan,Patrol,Saudi Arabia,SE PLATINUM CITY,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR338,999"
+nissan,Patrol,Saudi Arabia,LE T1,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Patrol,Saudi Arabia,LE T1,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
+nissan,Patrol,Saudi Arabia,LE T1,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,Saudi Arabia,LE T1,power_hp,425,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE T1,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE T1,torque_nm,700,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE T1,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE T1,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,Saudi Arabia,LE T1,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
+nissan,Patrol,Saudi Arabia,LE T1,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,Saudi Arabia,LE T1,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,Saudi Arabia,LE T1,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,Saudi Arabia,LE T1,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
+nissan,Patrol,Saudi Arabia,LE T1,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
+nissan,Patrol,Saudi Arabia,LE T1,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE T1,price_min,307999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
+nissan,Patrol,Saudi Arabia,LE T1,price_max,307999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
+nissan,Patrol,Saudi Arabia,LE T1,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR307,999"
+nissan,Patrol,Saudi Arabia,LE T2,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Patrol,Saudi Arabia,LE T2,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
+nissan,Patrol,Saudi Arabia,LE T2,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,Saudi Arabia,LE T2,power_hp,425,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE T2,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE T2,torque_nm,700,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE T2,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE T2,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,Saudi Arabia,LE T2,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
+nissan,Patrol,Saudi Arabia,LE T2,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,Saudi Arabia,LE T2,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,Saudi Arabia,LE T2,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,Saudi Arabia,LE T2,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
+nissan,Patrol,Saudi Arabia,LE T2,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
+nissan,Patrol,Saudi Arabia,LE T2,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE T2,price_min,332999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR332,999"
+nissan,Patrol,Saudi Arabia,LE T2,price_max,332999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR332,999"
+nissan,Patrol,Saudi Arabia,LE T2,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR332,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,power_hp,425,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,torque_nm,700,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,price_min,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,price_max,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM | PRO-4X,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -406,6 +504,27 @@ nissan,Patrol,Saudi Arabia,LE TITANIUM+,height_mm,1955,mm,https://en.nissan-saud
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,LE TITANIUM+,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_min,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_max,380999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE TITANIUM+,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR380,999"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,power_hp,425,hp,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,power_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,torque_nm,700,Nm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,torque_basis,engine,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Driven Wheels 4WD
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,length_mm,5350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,width_with_mirrors_mm,2350,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,height_mm,1945,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,price_min,422999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR422,999"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,price_max,422999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR422,999"
+nissan,Patrol,Saudi Arabia,LE PLATINUM CITY,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR422,999"
 nissan,Patrol,Saudi Arabia,NISMO,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,NISMO,displacement_l,3.5,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.5"
 nissan,Patrol,Saudi Arabia,NISMO,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
@@ -421,6 +540,9 @@ nissan,Patrol,Saudi Arabia,NISMO,height_mm,1945,mm,https://en.nissan-saudiarabia
 nissan,Patrol,Saudi Arabia,NISMO,wheelbase_mm,3075,mm,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Wheelbase, mm 3,075"
 nissan,Patrol,Saudi Arabia,NISMO,fuel_tank_l,97,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Fuel Tank Capacity, L 97"
 nissan,Patrol,Saudi Arabia,NISMO,seats,8,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Seating Capacity 8
+nissan,Patrol,Saudi Arabia,NISMO,price_min,450999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR450,999"
+nissan,Patrol,Saudi Arabia,NISMO,price_max,450999,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR450,999"
+nissan,Patrol,Saudi Arabia,NISMO,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Starting Price ; SAR450,999"
 nissan,Sentra,Egypt,Premium,fuel_type,Petrol,,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,Fuel Type Petrol
 nissan,Sentra,Egypt,Premium,displacement_cc,1598,cc,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,Engine size / Displacement 1598
 nissan,Sentra,Egypt,Premium,cylinders,4,,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,No. of cylinders 4
@@ -438,6 +560,9 @@ nissan,Sentra,Egypt,Premium,wheelbase_mm,2700,mm,https://en.nissan.com.eg/vehicl
 nissan,Sentra,Egypt,Premium,fuel_tank_l,52,L,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,Fuel Capacity (litres) 52
 nissan,Sentra,Egypt,Premium,kerb_weight_kg,1218,kg,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,Kerb Weight (kg) 1218
 nissan,Sentra,Egypt,Premium,boot_capacity_l,510,L,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,Luggage volume (litres) 510
+nissan,Sentra,Egypt,Premium,price_min,1050000,EGP,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,"Starting from ; EGP 1,050,000"
+nissan,Sentra,Egypt,Premium,price_max,1050000,EGP,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,"Starting from ; EGP 1,050,000"
+nissan,Sentra,Egypt,Premium,price_currency,EGP,,https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html,2026-12-04,"Starting from ; EGP 1,050,000"
 nissan,Sunny,Egypt,SUNNY Base MT,fuel_type,Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Type Petrol
 nissan,Sunny,Egypt,SUNNY Base MT,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine size / Displacement 1498
 nissan,Sunny,Egypt,SUNNY Base MT,cylinders,4,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,No. of cylinders 4
@@ -455,23 +580,66 @@ nissan,Sunny,Egypt,SUNNY Base MT,wheelbase_mm,2600,mm,https://en.nissan.com.eg/v
 nissan,Sunny,Egypt,SUNNY Base MT,fuel_tank_l,41,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Capacity (litres) 41
 nissan,Sunny,Egypt,SUNNY Base MT,kerb_weight_kg,1029,kg,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Kerb Weight (kg) 1029
 nissan,Sunny,Egypt,SUNNY Base MT,boot_capacity_l,490,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Luggage volume (litres) 490
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,fuel_type,Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Type Petrol
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine size / Displacement 1498
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,cylinders,4,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,No. of cylinders 4
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,engine_description,1.5 Litre 4 cylinder in-line 16-Valve Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine type 1.5 Litre 4 cylinder in-line 16-Valve Petrol
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,power_hp,108,hp,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,power_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,torque_nm,134,Nm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,torque_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,transmission,"4 speed automatic transmission, 4 gears",,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Transmission Type 4 speed automatic transmission ; Forward Gears 4
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheels Driven Front-Wheel Drive (FWD)
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,length_mm,4425,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall length (mm) 4425
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,width_body_mm,1695,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall width (mm) 1695
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,height_mm,1500,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall height (mm) 1500
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,wheelbase_mm,2600,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheelbase (mm) 2600
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,fuel_tank_l,41,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Capacity (litres) 41
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,kerb_weight_kg,1029,kg,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Kerb Weight (kg) 1029
-nissan,Sunny,Egypt,SUNNY Base AT | SUNNY Mid | SUNNY Super Saloon,boot_capacity_l,490,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Luggage volume (litres) 490
+nissan,Sunny,Egypt,SUNNY Base AT,fuel_type,Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Type Petrol
+nissan,Sunny,Egypt,SUNNY Base AT,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine size / Displacement 1498
+nissan,Sunny,Egypt,SUNNY Base AT,cylinders,4,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,No. of cylinders 4
+nissan,Sunny,Egypt,SUNNY Base AT,engine_description,1.5 Litre 4 cylinder in-line 16-Valve Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine type 1.5 Litre 4 cylinder in-line 16-Valve Petrol
+nissan,Sunny,Egypt,SUNNY Base AT,power_hp,108,hp,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
+nissan,Sunny,Egypt,SUNNY Base AT,power_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
+nissan,Sunny,Egypt,SUNNY Base AT,torque_nm,134,Nm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
+nissan,Sunny,Egypt,SUNNY Base AT,torque_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
+nissan,Sunny,Egypt,SUNNY Base AT,transmission,"4 speed automatic transmission, 4 gears",,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Transmission Type 4 speed automatic transmission ; Forward Gears 4
+nissan,Sunny,Egypt,SUNNY Base AT,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheels Driven Front-Wheel Drive (FWD)
+nissan,Sunny,Egypt,SUNNY Base AT,length_mm,4425,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall length (mm) 4425
+nissan,Sunny,Egypt,SUNNY Base AT,width_body_mm,1695,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall width (mm) 1695
+nissan,Sunny,Egypt,SUNNY Base AT,height_mm,1500,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall height (mm) 1500
+nissan,Sunny,Egypt,SUNNY Base AT,wheelbase_mm,2600,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheelbase (mm) 2600
+nissan,Sunny,Egypt,SUNNY Base AT,fuel_tank_l,41,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Capacity (litres) 41
+nissan,Sunny,Egypt,SUNNY Base AT,kerb_weight_kg,1029,kg,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Kerb Weight (kg) 1029
+nissan,Sunny,Egypt,SUNNY Base AT,boot_capacity_l,490,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Luggage volume (litres) 490
+nissan,Sunny,Egypt,SUNNY Base AT,price_min,820000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
+nissan,Sunny,Egypt,SUNNY Base AT,price_max,820000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
+nissan,Sunny,Egypt,SUNNY Base AT,price_currency,EGP,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
+nissan,Sunny,Egypt,SUNNY Mid,fuel_type,Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Type Petrol
+nissan,Sunny,Egypt,SUNNY Mid,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine size / Displacement 1498
+nissan,Sunny,Egypt,SUNNY Mid,cylinders,4,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,No. of cylinders 4
+nissan,Sunny,Egypt,SUNNY Mid,engine_description,1.5 Litre 4 cylinder in-line 16-Valve Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine type 1.5 Litre 4 cylinder in-line 16-Valve Petrol
+nissan,Sunny,Egypt,SUNNY Mid,power_hp,108,hp,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
+nissan,Sunny,Egypt,SUNNY Mid,power_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
+nissan,Sunny,Egypt,SUNNY Mid,torque_nm,134,Nm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
+nissan,Sunny,Egypt,SUNNY Mid,torque_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
+nissan,Sunny,Egypt,SUNNY Mid,transmission,"4 speed automatic transmission, 4 gears",,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Transmission Type 4 speed automatic transmission ; Forward Gears 4
+nissan,Sunny,Egypt,SUNNY Mid,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheels Driven Front-Wheel Drive (FWD)
+nissan,Sunny,Egypt,SUNNY Mid,length_mm,4425,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall length (mm) 4425
+nissan,Sunny,Egypt,SUNNY Mid,width_body_mm,1695,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall width (mm) 1695
+nissan,Sunny,Egypt,SUNNY Mid,height_mm,1500,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall height (mm) 1500
+nissan,Sunny,Egypt,SUNNY Mid,wheelbase_mm,2600,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheelbase (mm) 2600
+nissan,Sunny,Egypt,SUNNY Mid,fuel_tank_l,41,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Capacity (litres) 41
+nissan,Sunny,Egypt,SUNNY Mid,kerb_weight_kg,1029,kg,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Kerb Weight (kg) 1029
+nissan,Sunny,Egypt,SUNNY Mid,boot_capacity_l,490,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Luggage volume (litres) 490
+nissan,Sunny,Egypt,SUNNY Mid,price_min,858000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 858,000"
+nissan,Sunny,Egypt,SUNNY Mid,price_max,858000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 858,000"
+nissan,Sunny,Egypt,SUNNY Mid,price_currency,EGP,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 858,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,fuel_type,Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Type Petrol
+nissan,Sunny,Egypt,SUNNY Super Saloon,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine size / Displacement 1498
+nissan,Sunny,Egypt,SUNNY Super Saloon,cylinders,4,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,No. of cylinders 4
+nissan,Sunny,Egypt,SUNNY Super Saloon,engine_description,1.5 Litre 4 cylinder in-line 16-Valve Petrol,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Engine type 1.5 Litre 4 cylinder in-line 16-Valve Petrol
+nissan,Sunny,Egypt,SUNNY Super Saloon,power_hp,108,hp,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,power_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Power (hp/rpm) 108/6,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,torque_nm,134,Nm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,torque_basis,engine,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Maximum Torque (Nm/rpm) 134/4,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,transmission,"4 speed automatic transmission, 4 gears",,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Transmission Type 4 speed automatic transmission ; Forward Gears 4
+nissan,Sunny,Egypt,SUNNY Super Saloon,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheels Driven Front-Wheel Drive (FWD)
+nissan,Sunny,Egypt,SUNNY Super Saloon,length_mm,4425,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall length (mm) 4425
+nissan,Sunny,Egypt,SUNNY Super Saloon,width_body_mm,1695,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall width (mm) 1695
+nissan,Sunny,Egypt,SUNNY Super Saloon,height_mm,1500,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Overall height (mm) 1500
+nissan,Sunny,Egypt,SUNNY Super Saloon,wheelbase_mm,2600,mm,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Wheelbase (mm) 2600
+nissan,Sunny,Egypt,SUNNY Super Saloon,fuel_tank_l,41,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Fuel Capacity (litres) 41
+nissan,Sunny,Egypt,SUNNY Super Saloon,kerb_weight_kg,1029,kg,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Kerb Weight (kg) 1029
+nissan,Sunny,Egypt,SUNNY Super Saloon,boot_capacity_l,490,L,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,Luggage volume (litres) 490
+nissan,Sunny,Egypt,SUNNY Super Saloon,price_min,898000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 898,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,price_max,898000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 898,000"
+nissan,Sunny,Egypt,SUNNY Super Saloon,price_currency,EGP,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 898,000"
 nissan,X-Trail,Egypt,Acenta Premium,fuel_type,Petrol / Electric,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,Fuel Type Petrol / Electric
 nissan,X-Trail,Egypt,Acenta Premium,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Engine capacity, cc 1,498"
 nissan,X-Trail,Egypt,Acenta Premium,cylinders,3,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"No. of cylinders, configuration 3, in line"

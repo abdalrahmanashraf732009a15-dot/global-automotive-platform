@@ -126,6 +126,26 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Luggage volume (litres) 510",
           "unit": "L"
+        },
+        "price_min": {
+          "value": 1050000,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting from ; EGP 1,050,000",
+          "unit": "EGP"
+        },
+        "price_max": {
+          "value": 1050000,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting from ; EGP 1,050,000",
+          "unit": "EGP"
+        },
+        "price_currency": {
+          "value": "EGP",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Starting from ; EGP 1,050,000"
         }
       },
       "unavailable": [
@@ -139,10 +159,7 @@
         "fuel_consumption_km_per_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "model_year"
       ],
       "measurement_definition": {
         "torque_nm": "engine torque (engine torque)",
@@ -151,9 +168,13 @@
         "length_mm": "overall length",
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
+        "wheelbase_mm": "wheelbase",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
       },
-      "notes": []
+      "notes": [
+        "price as published for this grade on starting from: EGP 1,050,000"
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import FIELDS, RETRIEVED_AT, Variant, read_snapshot, write_model, collapse_identical, model_level  # noqa
-import toyota_sa, nissan, mitsubishi, mg, manual  # noqa
+import toyota_sa, nissan, mitsubishi, mg, manual, prices  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -85,12 +85,21 @@ def main(snap):
     for s in S:
         lines = read_snapshot(snap, s["key"])
         text = flat("\n".join(lines))
-        vs = model_level(collapse_identical(dedupe(s["parser"].parse(lines, s["url"]))))
+        vs = dedupe(s["parser"].parse(lines, s["url"]))
+        rendered_path = Path("/tmp/js") / f"{s['key']}.txt"
+        rendered = []
+        if rendered_path.exists():
+            rendered = rendered_path.read_text(encoding="utf-8").splitlines()
+            if s["parser"] is nissan:
+                prices.attach(vs, rendered)
+        vs = model_level(collapse_identical(vs))
         assert vs, s["key"]
+        rtext = flat("\n".join(rendered)) if rendered else ""
         for v in vs:
             for k, f in v.fields.items():
                 for seg in f["evidence"].split(" ; "):
-                    assert flat(seg) in text, (s["key"], v.name, k, f["evidence"])
+                    assert flat(seg) in text or (rtext and flat(seg) in rtext), (
+                        s["key"], v.name, k, f["evidence"])
         doc = {
             "id": s["id"],
             "make": s["make"],

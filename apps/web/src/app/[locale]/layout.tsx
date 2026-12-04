@@ -56,6 +56,10 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
+  const clientMessages = {
+    cars: (messages as Record<string, unknown>).cars,
+    admin: (messages as Record<string, unknown>).admin,
+  };
   const m = messages as unknown as WerksMessages;
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
@@ -63,7 +67,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
-        <NextIntlClientProvider messages={messages}>
+        {/* Only the namespaces a client component actually reads are handed to the
+            browser. The pages themselves are server components: they take their
+            strings from getTranslations on the server, so shipping the whole
+            message file (13 kB of Arabic, including the long werks arrays) was
+            payload the client never used and had to parse before it could hydrate. */}
+        <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#content">
             {w.skip}
           </a>

@@ -200,3 +200,157 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     expect((await detail()).media).toHaveLength(1);
   });
 });
+
+/**
+ * Review item 2c: fitment must be scoped to the generation, not to the model.
+ *
+ * Two records of the SAME model in the SAME market, differing only by generation. A licensed
+ * 3D model is fitted to the first generation alone. The first record may show level 5; the
+ * second must stay at 2, because the model belongs to a different generation. If the query
+ * ever dropped the generation_id condition, the second record would rise to 5 and this fails.
+ */
+describe('fitment is scoped to the generation, not the model (generation_id)', () => {
+  let app: INestApplication;
+  let db: Pool;
+  const ids = {
+    evidence: randomUUID(),
+    license: randomUUID(),
+    imageA: randomUUID(),
+    imageB: randomUUID(),
+    model: randomUUID(),
+    user: randomUUID(),
+    genB: randomUUID(),
+    pyB: randomUUID(),
+    trimB: randomUUID(),
+    vcB: randomUUID(),
+  };
+  let vcA = '';
+  let genA = '';
+
+  beforeAll(async () => {
+    app = await createApp();
+    db = pool();
+    const r = await db.query<{
+      vc: string;
+      gen: string;
+      py: string;
+      trim: string;
+      market: string;
+      model: string;
+      engine: string;
+      transmission: string;
+      drivetrain: string;
+    }>(
+      `SELECT vc.id vc, g.id gen, py.id py, t.id trim, py.market_id market, g.model_id model,
+              vc.engine_configuration_id engine, vc.transmission_id transmission, vc.drivetrain_id drivetrain
+         FROM vehicle_configurations vc
+         JOIN trims t ON t.id = vc.trim_id
+         JOIN production_years py ON py.id = t.production_year_id
+         JOIN generations g ON g.id = py.generation_id
+         JOIN vehicle_models m ON m.id = g.model_id
+        WHERE m.slug = 'mazda-mx-5-miata'`,
+    );
+    const row = r.rows[0];
+    vcA = row.vc;
+    genA = row.gen;
+
+    // A second generation of the same model, same market: the generation is the only difference.
+    await db.query(
+      `INSERT INTO generations (id, model_id, code, name, start_year) VALUES ($1,$2,'ND-TEST','Test generation',2026)`,
+      [ids.genB, row.model],
+    );
+    await db.query(
+      `INSERT INTO production_years (id, generation_id, market_id, model_year) VALUES ($1,$2,$3,2026)`,
+      [ids.pyB, ids.genB, row.market],
+    );
+    await db.query(
+      `INSERT INTO trims (id, production_year_id, name, status) VALUES ($1,$2,'Test trim','published')`,
+      [ids.trimB, ids.pyB],
+    );
+
+    await db.query(`INSERT INTO users (id, email) VALUES ($1,'fitment@example.test')`, [ids.user]);
+    await db.query(
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256) VALUES ($1,'k/fitment.pdf','application/pdf',1,repeat('c',64))`,
+      [ids.evidence],
+    );
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, verification_status, verified_by, verified_at, evidence_media_asset_id)
+       VALUES ($1,'CC-BY-4.0','https://example.test/fitment-license','Test author',true,true,'Photo by Test author, CC BY 4.0','verified',$2,now(),$3)`,
+      [ids.license, ids.user, ids.evidence],
+    );
+    for (const [asset, py, trim, letter] of [
+      [ids.imageA, row.py, row.trim, 'a'],
+      [ids.imageB, ids.pyB, ids.trimB, 'b'],
+    ] as const) {
+      await db.query(
+        `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id, status)
+         VALUES ($1,$2,'image/jpeg',1,repeat('d',64),'Test photo',$3,'published')`,
+        [asset, `k/fitment-${letter}.jpg`, ids.license],
+      );
+      await db.query(
+        `INSERT INTO vehicle_images (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status)
+         VALUES ($1,$2,$3,'exterior',false,$4,'published')`,
+        [py, trim, asset, ids.license],
+      );
+    }
+
+    // The second record stores 2, which is what its own evidence allows.
+    await db.query(
+      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status)
+       VALUES ($1,$2,$3,$4,$5,true,2,'verified')`,
+      [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain],
+    );
+
+    // One licensed model, fitted to generation A with no trim restriction.
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count) VALUES ($1,$2,'Generation A model','published',$3,250000)`,
+      [ids.model, genA, ids.license],
+    );
+
+    // Both records store 5. That is the only way this test can catch the regression it exists
+    // for: if the fitment query ever stopped filtering on generation_id, the second record would
+    // be computed as 5 and stay 5, instead of being capped at the 2 its own evidence allows.
+    await db.query('ALTER TABLE vehicle_configurations DISABLE TRIGGER trg_vcfg_level_guard');
+    await db.query(`UPDATE vehicle_configurations SET content_level = 5 WHERE id = ANY($1)`, [
+      [vcA, ids.vcB],
+    ]);
+    await db.query('ALTER TABLE vehicle_configurations ENABLE TRIGGER trg_vcfg_level_guard');
+  });
+
+  afterAll(async () => {
+    await db.query('ALTER TABLE vehicle_configurations DISABLE TRIGGER trg_vcfg_level_guard');
+    await db.query(`UPDATE vehicle_configurations SET content_level = 1 WHERE id = $1`, [vcA]);
+    await db.query('ALTER TABLE vehicle_configurations ENABLE TRIGGER trg_vcfg_level_guard');
+    await db.query('ALTER TABLE asset_licenses DISABLE TRIGGER trg_license_revocation_guard');
+    await db.query('DELETE FROM vehicle_3d_models WHERE id = $1', [ids.model]);
+    await db.query('DELETE FROM vehicle_images WHERE media_asset_id = ANY($1)', [
+      [ids.imageA, ids.imageB],
+    ]);
+    await db.query('DELETE FROM vehicle_configurations WHERE id = $1', [ids.vcB]);
+    await db.query('DELETE FROM media_assets WHERE id = ANY($1)', [[ids.imageA, ids.imageB]]);
+    await db.query('DELETE FROM asset_licenses WHERE id = $1', [ids.license]);
+    await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
+    await db.query('DELETE FROM media_assets WHERE id = $1', [ids.evidence]);
+    await db.query('DELETE FROM trims WHERE id = $1', [ids.trimB]);
+    await db.query('DELETE FROM production_years WHERE id = $1', [ids.pyB]);
+    await db.query('DELETE FROM generations WHERE id = $1', [ids.genB]);
+    await db.query('DELETE FROM users WHERE id = $1', [ids.user]);
+    await db.end();
+    await app.close();
+  });
+
+  const levelOf = async (id: string) =>
+    (await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200)).body;
+
+  it('a model fitted to generation A raises generation A to its stored level', async () => {
+    const a = await levelOf(vcA);
+    expect(a.storedContentLevel).toBe(5);
+    expect(a.contentLevel).toBe(5);
+  });
+
+  it('the same model does NOT raise the other generation of the same model', async () => {
+    const b = await levelOf(ids.vcB);
+    expect(b.storedContentLevel).toBe(5);
+    expect(b.contentLevel).toBe(2);
+  });
+});

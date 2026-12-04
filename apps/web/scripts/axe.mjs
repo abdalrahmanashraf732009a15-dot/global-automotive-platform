@@ -2,6 +2,8 @@
 // App mode:      BASE=http://localhost:3000 node scripts/axe.mjs
 // Storybook mode: STORYBOOK=1 BASE=http://localhost:6006 node scripts/axe.mjs
 // Optional: CAR_ID=<id> includes car detail pages in app mode.
+// Optional: STUDIO_MODEL_ID=<id> and COMPARE_A/COMPARE_B=<ids> include the camera preset
+// panel and the A-B comparison page - the two Stage 04 criterion 3 surfaces.
 import puppeteer from 'puppeteer-core';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -51,6 +53,9 @@ if (storybook) {
   for (const id of ids) await check(`${base}/iframe.html?id=${id}&viewMode=story`, `story ${id}`);
 } else {
   const ids = process.env.CAR_ID ?? '';
+  const modelId = process.env.STUDIO_MODEL_ID ?? '';
+  const cmpA = process.env.COMPARE_A ?? '';
+  const cmpB = process.env.COMPARE_B ?? '';
   const paths = [
     '/ar',
     '/en',
@@ -59,6 +64,10 @@ if (storybook) {
     '/ar/studio',
     '/en/studio',
     ...(ids ? [`/ar/cars/${ids}`, `/en/cars/${ids}`] : []),
+    ...(modelId ? [`/ar/studio?model=${modelId}`, `/en/studio?model=${modelId}`] : []),
+    ...(cmpA && cmpB
+      ? [`/ar/studio/compare?a=${cmpA}&b=${cmpB}`, `/en/studio/compare?a=${cmpA}&b=${cmpB}`]
+      : []),
   ];
   for (const p of paths) await check(base + p, p);
 }

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { routing } from '@/i18n/routing';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
+import { MobileMenu } from '@/components/MobileMenu';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -88,29 +89,20 @@ export default async function LocaleLayout({
                 <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
               </nav>
               {/* Below 760px the four links live here instead of the hidden nav.
-                  <details> hands the toggle to the keyboard and works with no
-                  JavaScript at all, so the menu costs no hydration. */}
-              <details className="mmenu">
-                <summary>{w.nav.menu}</summary>
-                <div className="mmenu-panel">
-                  <nav aria-label={w.brand}>
-                    <ul>
-                      <li>
-                        <Link href={`/${locale}/cars`}>{w.nav.catalog}</Link>
-                      </li>
-                      <li>
-                        <Link href={`/${locale}/studio`}>{w.nav.studio}</Link>
-                      </li>
-                      <li>
-                        <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
-                      </li>
-                      <li>
-                        <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
-                      </li>
-                    </ul>
-                  </nav>
-                </div>
-              </details>
+                  It is still a <details>/<summary>, so it toggles from the
+                  keyboard and works with JavaScript off; see
+                  components/MobileMenu.tsx for the small client wrapper that
+                  closes it when a link is followed. */}
+              <MobileMenu
+                label={w.nav.menu}
+                navLabel={w.brand}
+                links={[
+                  { href: `/${locale}/cars`, label: w.nav.catalog },
+                  { href: `/${locale}/studio`, label: w.nav.studio },
+                  { href: `/${locale}#modifications`, label: w.nav.mods },
+                  { href: `/${locale}#garage`, label: w.nav.garage },
+                ]}
+              />
               {/* The language switch sits outside the nav so it stays reachable
                   when the nav links are hidden on narrow screens. */}
               {/* The accessible name must contain the visible text, or WCAG 2.5.3

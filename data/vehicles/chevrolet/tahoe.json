@@ -81,5 +81,13 @@
       "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-  }
+  },
+  "needs_second_source": [
+    {
+      "variant": "model-level (page lists no per-trim spec table)",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+  ]
 }

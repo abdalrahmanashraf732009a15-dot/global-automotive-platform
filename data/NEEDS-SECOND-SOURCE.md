@@ -3,18 +3,69 @@
 Written by `tools/dataset/validate.py`. A flagged value is not published until an
 independent second source agrees with it.
 
-- Flagged values: **27**
+- Flagged values: **82**
 
+- chery Tiggo 7 Pro | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- chery Tiggo 7 Pro | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- chevrolet Tahoe | model-level (page lists no per-trim spec table) | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus ES | ES 350 Premium | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus ES | ES 350 Premium | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus ES | ES 350 Luxury AWD | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus ES | ES 350 Luxury AWD | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
 - lexus ES | ES 350 Premium | displacement_l = 2.5 | trim name implies about 3.5 L, the page says 2.5 L
-- lexus ES | ES 350 Luxury | displacement_l = 2.5 | trim name implies about 3.5 L, the page says 2.5 L
 - lexus ES | ES 350 Luxury AWD | displacement_l = 2.5 | trim name implies about 3.5 L, the page says 2.5 L
-- lexus LX | LX 600 VP | seats = 4.0 | 4.0 is more than 40 percent away from the median 7.0 for this model
+- lexus LX | LX 600 BB | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus LX | LX 600 BB | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus LX | LX 600 FF | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus LX | LX 600 FF | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus LX | LX 700h OH | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus LX | LX 700h OH | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus LX | LX 600 FF | seats = 5.0 | the same page publishes 7.0 for LX 600 BB, seats should not differ between rows of one model
+- lexus LX | LX 700h OH | fuel_tank_l = 98.0 | the same page publishes 110.0 for LX 600 BB, fuel_tank_l should not differ between rows of one model
 - lexus RX | RX 350h BH | torque_nm = 239.0 | 239.0 is more than 40 percent away from the median 430.0 for this model
+- lexus RX | RX 350 BB | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus RX | RX 350 BB | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus RX | RX 350h BH | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus RX | RX 350h BH | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus RX | RX 500h FH | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- lexus RX | RX 500h FH | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- lexus RX | RX 350h BH | fuel_tank_l = 65.0 | the same page publishes 67.5 for RX 350 BB, fuel_tank_l should not differ between rows of one model
+- mg HS | Hybrid | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mg HS | Hybrid | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mg HS | Luxury | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mg HS | Luxury | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mg MG5 | Classic | Comfort | Luxury | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mg MG5 | Classic | Comfort | Luxury | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mg ZS | Comfort | Luxury | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mg ZS | Comfort | Luxury | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mg ZS | Luxury Turbo | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mg ZS | Luxury Turbo | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mitsubishi L200 | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi L200 | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mitsubishi L200 | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi L200 | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
 - mitsubishi Montero Sport | MODEL-LEVEL | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
-- mitsubishi Montero Sport | MODEL-LEVEL | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
+- mitsubishi Montero Sport | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi Montero Sport | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mitsubishi Montero Sport | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi Montero Sport | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mitsubishi Montero Sport | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi Montero Sport | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mitsubishi Montero Sport | MODEL-LEVEL | fuel_tank_l = 68.0 | the same page publishes 70.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model
+- mitsubishi Outlander | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi Outlander | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- mitsubishi Xpander | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- mitsubishi Xpander | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- nissan Kicks | S | power_basis = None | power_ps is published but power_basis is not, so the figure cannot be compared
 - nissan Patrol | SE T2 | torque_nm = 386.0 | 386.0 is more than 40 percent away from the median 700.0 for this model
-- nissan Patrol | SE TITANIUM | SE TITANIUM + | torque_nm = 386.0 | 386.0 is more than 40 percent away from the median 700.0 for this model
 - nissan Patrol | SE PLATINUM CITY | torque_nm = 386.0 | 386.0 is more than 40 percent away from the median 700.0 for this model
+- nissan X-Trail | Acenta Premium | power_basis = None | power_ps is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | 1.5L XLI | 1.5L XLI Executive | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | 1.5L XLI | 1.5L XLI Executive | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- toyota Corolla | 1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | 1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- toyota Corolla | 2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | 2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
 - toyota Fortuner | VX1 | VX3-S | displacement_l = 4.0 | 4.0 is more than 40 percent away from the median 2.75 for this model
 - toyota Fortuner | VX1 | VX3-S | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
 - toyota Hilux | SC-GL-2.7L-4X4 MT | torque_nm = 245.0 | 245.0 is more than 40 percent away from the median 420.0 for this model
@@ -23,6 +74,8 @@ independent second source agrees with it.
 - toyota Hilux | DC- Premium - 4.0L - 4X4 AT | displacement_l = 4.0 | 4.0 is more than 40 percent away from the median 2.8 for this model
 - toyota Hilux | SC-GL- DSL 2.8L-4X4 AT | seats = 2.0 | 2.0 is more than 40 percent away from the median 5.0 for this model
 - toyota Hilux | DC- Premium - 4.0L - 4X4 AT | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
+- toyota Hilux | SC-GL- DSL 2.8L-4X4 AT | seats = 2.0 | the same page publishes 6.0 for DC-GL 2.7L- 4X4 MT, seats should not differ between rows of one model
+- toyota Land Cruiser 300 | GXR-S HEV MAX | fuel_tank_l = 98.0 | the same page publishes 110.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model
 - toyota Land Cruiser 70 Pickup | DX - SC 4x4 AT | DLX1 - SC 4x4 AT | displacement_l = 4.0 | 4.0 is more than 40 percent away from the median 2.8 for this model
 - toyota Land Cruiser 70 Pickup | S-DLX - SC 4x4 AT | displacement_l = 4.0 | 4.0 is more than 40 percent away from the median 2.8 for this model
 - toyota Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT | displacement_l = 4.0 | 4.0 is more than 40 percent away from the median 2.8 for this model
@@ -32,3 +85,5 @@ independent second source agrees with it.
 - toyota Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT | cylinders = 6.0 | 6.0 is more than 40 percent away from the median 4.0 for this model
 - toyota Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT | fuel_tank_l = 130.0 | same model also publishes 180.0 L (DX - SC 4x4 AT | DLX1 - SC 4x4 AT)
 - toyota Land Cruiser 70 Pickup | DX - SC 4x4 AT | DLX1 - SC 4x4 AT | fuel_tank_l = 180.0 | same model also publishes 130.0 L (S-DLX - DC 4x4 AT)
+- toyota Land Cruiser 70 Pickup | DX - SC 4x4 AT | DLX1 - SC 4x4 AT | seats = 2.0 | the same page publishes 5.0 for S-DLX - DC 4x4 AT, seats should not differ between rows of one model
+- toyota Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT | fuel_tank_l = 130.0 | the same page publishes 180.0 for DX - SC 4x4 AT | DLX1 - SC 4x4 AT, fuel_tank_l should not differ between rows of one model

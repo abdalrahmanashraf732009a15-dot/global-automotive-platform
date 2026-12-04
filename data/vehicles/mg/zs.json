@@ -170,5 +170,31 @@
       "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-  }
+  },
+  "needs_second_source": [
+    {
+      "variant": "Comfort | Luxury",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Comfort | Luxury",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Luxury Turbo",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Luxury Turbo",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+  ]
 }

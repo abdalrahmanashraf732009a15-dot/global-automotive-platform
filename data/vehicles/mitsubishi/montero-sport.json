@@ -348,5 +348,55 @@
       "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 8
-  }
+  },
+  "needs_second_source": [
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "MODEL-LEVEL",
+      "field": "fuel_tank_l",
+      "value": 68.0,
+      "reason": "the same page publishes 70.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
+    }
+  ]
 }

@@ -169,5 +169,13 @@
         "SV+"
       ]
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "S",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
+    }
   ]
 }

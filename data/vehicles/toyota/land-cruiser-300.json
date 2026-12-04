@@ -407,5 +407,13 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "GXR-S HEV MAX",
+      "field": "fuel_tank_l",
+      "value": 98.0,
+      "reason": "the same page publishes 110.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
+    }
   ]
 }

@@ -446,5 +446,55 @@
         "LX 700h OH"
       ]
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "LX 600 BB",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "LX 600 BB",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "LX 600 FF",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "LX 600 FF",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "LX 700h OH",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "LX 700h OH",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "LX 600 FF",
+      "field": "seats",
+      "value": 5.0,
+      "reason": "the same page publishes 7.0 for LX 600 BB, seats should not differ between rows of one model"
+    },
+    {
+      "variant": "LX 700h OH",
+      "field": "fuel_tank_l",
+      "value": 98.0,
+      "reason": "the same page publishes 110.0 for LX 600 BB, fuel_tank_l should not differ between rows of one model"
+    }
   ]
 }

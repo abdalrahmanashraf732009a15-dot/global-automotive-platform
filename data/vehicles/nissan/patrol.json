@@ -836,5 +836,19 @@
         "price as published for this grade on starting price: SAR 450,999"
       ]
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "SE T2",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
+    },
+    {
+      "variant": "SE PLATINUM CITY",
+      "field": "torque_nm",
+      "value": 386.0,
+      "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
+    }
   ]
 }

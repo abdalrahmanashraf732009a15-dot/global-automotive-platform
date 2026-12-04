@@ -121,7 +121,21 @@
      "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "tahoe",
@@ -206,7 +220,15 @@
      "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "model-level (page lists no per-trim spec table)",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "es",
@@ -515,6 +537,44 @@
       "wheelbase_mm": "wheelbase"
      },
      "notes": []
+    }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "ES 350 Premium",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "ES 350 Premium",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "ES 350 Luxury AWD",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "ES 350 Luxury AWD",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "ES 350 Premium",
+     "field": "displacement_l",
+     "value": 2.5,
+     "reason": "trim name implies about 3.5 L, the page says 2.5 L"
+    },
+    {
+     "variant": "ES 350 Luxury AWD",
+     "field": "displacement_l",
+     "value": 2.5,
+     "reason": "trim name implies about 3.5 L, the page says 2.5 L"
     }
    ]
   },
@@ -966,6 +1026,56 @@
       "LX 700h OH"
      ]
     }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "LX 600 BB",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "LX 600 BB",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "LX 600 FF",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "LX 600 FF",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "LX 700h OH",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "LX 700h OH",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "LX 600 FF",
+     "field": "seats",
+     "value": 5.0,
+     "reason": "the same page publishes 7.0 for LX 600 BB, seats should not differ between rows of one model"
+    },
+    {
+     "variant": "LX 700h OH",
+     "field": "fuel_tank_l",
+     "value": 98.0,
+     "reason": "the same page publishes 110.0 for LX 600 BB, fuel_tank_l should not differ between rows of one model"
+    }
    ]
   },
   {
@@ -1415,6 +1525,56 @@
      },
      "notes": []
     }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "RX 350h BH",
+     "field": "torque_nm",
+     "value": 239.0,
+     "reason": "239.0 is more than 40 percent away from the median 430.0 for this model"
+    },
+    {
+     "variant": "RX 350 BB",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "RX 350 BB",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "RX 350h BH",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "RX 350h BH",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "RX 500h FH",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "RX 500h FH",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "RX 350h BH",
+     "field": "fuel_tank_l",
+     "value": 65.0,
+     "reason": "the same page publishes 67.5 for RX 350 BB, fuel_tank_l should not differ between rows of one model"
+    }
    ]
   },
   {
@@ -1587,7 +1747,33 @@
      "source_url": "https://www.mgmotor.com.eg/model/new-hs",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "Hybrid",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Hybrid",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Luxury",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Luxury",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "mg5",
@@ -1687,7 +1873,21 @@
      "source_url": "https://www.mgmotor.com.eg/model/mg5/",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "Classic | Comfort | Luxury",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Classic | Comfort | Luxury",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "zs",
@@ -1861,7 +2061,33 @@
      "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "Comfort | Luxury",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Comfort | Luxury",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Luxury Turbo",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "Luxury Turbo",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "l200",
@@ -2149,7 +2375,33 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 3
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "montero-sport",
@@ -2501,7 +2753,57 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 8
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "cylinders",
+     "value": 6.0,
+     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "fuel_tank_l",
+     "value": 68.0,
+     "reason": "the same page publishes 70.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
+    }
+   ]
   },
   {
    "id": "outlander",
@@ -2657,7 +2959,21 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 6
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "xpander",
@@ -2791,7 +3107,21 @@
      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
     },
     "trims_priced": 1
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "MODEL-LEVEL",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "kicks",
@@ -2963,6 +3293,14 @@
       "SL",
       "SV+"
      ]
+    }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "S",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
     }
    ]
   },
@@ -3804,6 +4142,20 @@
       "price as published for this grade on starting price: SAR 450,999"
      ]
     }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "SE T2",
+     "field": "torque_nm",
+     "value": 386.0,
+     "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
+    },
+    {
+     "variant": "SE PLATINUM CITY",
+     "field": "torque_nm",
+     "value": 386.0,
+     "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
+    }
    ]
   },
   {
@@ -3995,7 +4347,8 @@
      "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": []
   },
   {
    "id": "sunny",
@@ -4339,7 +4692,8 @@
      "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": []
   },
   {
    "id": "x-trail",
@@ -4505,7 +4859,15 @@
      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": [
+    {
+     "variant": "Acenta Premium",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
+    }
+   ]
   },
   {
    "id": "camry",
@@ -4763,7 +5125,8 @@
       "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
      ]
     }
-   ]
+   ],
+   "needs_second_source": []
   },
   {
    "id": "corolla-cross",
@@ -4874,7 +5237,8 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": []
   },
   {
    "id": "corolla",
@@ -5153,6 +5517,44 @@
      "notes": [
       "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
      ]
+    }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "1.5L XLI | 1.5L XLI Executive",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "1.5L XLI | 1.5L XLI Executive",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "1.8L XLI Hybrid | 1.8L XLI EXECUTIVE HEV M/R",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR",
+     "field": "power_basis",
+     "value": null,
+     "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+     "variant": "2.0L XLI | 2.0L XLI Executive | 2.0L XLI Executive MR | 2.0L GLI MR",
+     "field": "torque_basis",
+     "value": null,
+     "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
    ]
   },
@@ -5685,6 +6087,20 @@
       "height_mm": "overall height"
      },
      "notes": []
+    }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "VX1 | VX3-S",
+     "field": "displacement_l",
+     "value": 4.0,
+     "reason": "4.0 is more than 40 percent away from the median 2.75 for this model"
+    },
+    {
+     "variant": "VX1 | VX3-S",
+     "field": "cylinders",
+     "value": 6.0,
+     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
     }
    ]
   },
@@ -7022,6 +7438,50 @@
      },
      "notes": []
     }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "SC-GL-2.7L-4X4 MT",
+     "field": "torque_nm",
+     "value": 245.0,
+     "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
+    },
+    {
+     "variant": "DC-GL 2.7L- 4X4 MT",
+     "field": "torque_nm",
+     "value": 245.0,
+     "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
+    },
+    {
+     "variant": "DC- SGLX -2.7L- 4X4 AT",
+     "field": "torque_nm",
+     "value": 245.0,
+     "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
+    },
+    {
+     "variant": "DC- Premium - 4.0L - 4X4 AT",
+     "field": "displacement_l",
+     "value": 4.0,
+     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
+    },
+    {
+     "variant": "SC-GL- DSL 2.8L-4X4 AT",
+     "field": "seats",
+     "value": 2.0,
+     "reason": "2.0 is more than 40 percent away from the median 5.0 for this model"
+    },
+    {
+     "variant": "DC- Premium - 4.0L - 4X4 AT",
+     "field": "cylinders",
+     "value": 6.0,
+     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+     "variant": "SC-GL- DSL 2.8L-4X4 AT",
+     "field": "seats",
+     "value": 2.0,
+     "reason": "the same page publishes 6.0 for DC-GL 2.7L- 4X4 MT, seats should not differ between rows of one model"
+    }
    ]
   },
   {
@@ -7397,7 +7857,8 @@
      },
      "notes": []
     }
-   ]
+   ],
+   "needs_second_source": []
   },
   {
    "id": "land-cruiser-300",
@@ -7807,6 +8268,14 @@
       "height_mm": "overall height"
      },
      "notes": []
+    }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "GXR-S HEV MAX",
+     "field": "fuel_tank_l",
+     "value": 98.0,
+     "reason": "the same page publishes 110.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
     }
    ]
   },
@@ -8802,6 +9271,74 @@
      },
      "notes": []
     }
+   ],
+   "needs_second_source": [
+    {
+     "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+     "field": "displacement_l",
+     "value": 4.0,
+     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
+    },
+    {
+     "variant": "S-DLX - SC 4x4 AT",
+     "field": "displacement_l",
+     "value": 4.0,
+     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
+    },
+    {
+     "variant": "S-DLX - DC 4x4 AT",
+     "field": "displacement_l",
+     "value": 4.0,
+     "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
+    },
+    {
+     "variant": "S-DLX - DC 4x4 AT",
+     "field": "seats",
+     "value": 5.0,
+     "reason": "5.0 is more than 40 percent away from the median 2.0 for this model"
+    },
+    {
+     "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+     "field": "cylinders",
+     "value": 6.0,
+     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+     "variant": "S-DLX - SC 4x4 AT",
+     "field": "cylinders",
+     "value": 6.0,
+     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+     "variant": "S-DLX - DC 4x4 AT",
+     "field": "cylinders",
+     "value": 6.0,
+     "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+     "variant": "S-DLX - DC 4x4 AT",
+     "field": "fuel_tank_l",
+     "value": 130.0,
+     "reason": "same model also publishes 180.0 L (DX - SC 4x4 AT | DLX1 - SC 4x4 AT)"
+    },
+    {
+     "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+     "field": "fuel_tank_l",
+     "value": 180.0,
+     "reason": "same model also publishes 130.0 L (S-DLX - DC 4x4 AT)"
+    },
+    {
+     "variant": "DX - SC 4x4 AT | DLX1 - SC 4x4 AT",
+     "field": "seats",
+     "value": 2.0,
+     "reason": "the same page publishes 5.0 for S-DLX - DC 4x4 AT, seats should not differ between rows of one model"
+    },
+    {
+     "variant": "S-DLX - DC 4x4 AT",
+     "field": "fuel_tank_l",
+     "value": 130.0,
+     "reason": "the same page publishes 180.0 for DX - SC 4x4 AT | DLX1 - SC 4x4 AT, fuel_tank_l should not differ between rows of one model"
+    }
    ]
   },
   {
@@ -9634,7 +10171,8 @@
       "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
      ]
     }
-   ]
+   ],
+   "needs_second_source": []
   },
   {
    "id": "raize",
@@ -9848,7 +10386,8 @@
      },
      "notes": []
     }
-   ]
+   ],
+   "needs_second_source": []
   },
   {
    "id": "rav4",
@@ -10250,7 +10789,8 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-   }
+   },
+   "needs_second_source": []
   },
   {
    "id": "yaris",
@@ -10387,7 +10927,8 @@
       "the page does not name this trim; no grade was invented"
      ]
     }
-   ]
+   ],
+   "needs_second_source": []
   }
  ]
 }

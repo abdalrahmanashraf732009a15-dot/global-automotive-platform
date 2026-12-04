@@ -27,8 +27,13 @@ NUMERIC = [
 
 
 def trim_engine_conflict(variant):
-    """Only the documented case: a Lexus ES 350 whose page describes a 2.5 four."""
-    if "ES 350" not in variant["name"]:
+    """A trim name that states a displacement must agree with the published displacement.
+
+    The documented case is a Lexus ES 350 whose page describes a 2.5 four, but the check is
+    general: any name carrying "2.5", "3.0" or a three-digit badge such as "350" is compared
+    with the page's displacement_l.
+    """
+    if not variant.get("name"):
         return None
     m = re.search(r"\b(\d)\s?\.\s?(\d)\b", variant["name"])
     if m:
@@ -83,12 +88,97 @@ def tank_conflict(model):
     return []
 
 
+# D5: a published figure outside these bounds is flagged for a second source, per segment.
+# The bounds are deliberately wide: they catch a unit or column mix-up, not a fast car.
+SEGMENT_BOUNDS = {
+    "power_hp": (40, 800),
+    "torque_nm": (60, 900),
+    "displacement_l": (0.6, 8.0),
+    "length_mm": (2500, 6600),
+    "width_body_mm": (1300, 2300),
+    "height_mm": (1100, 2300),
+    "wheelbase_mm": (1800, 4200),
+    "fuel_tank_l": (20, 220),
+    "seats": (2, 9),
+    "kerb_weight_kg": (600, 3500),
+    "fuel_consumption_km_per_l": (2, 40),
+}
+
+# Fields a single model should publish identically on every row unless the body differs.
+SAME_PAGE_FIELDS = ("wheelbase_mm", "seats", "fuel_tank_l")
+
+
+def segment_norms(model):
+    """A value outside the segment bounds for that field is flagged with its exact bounds."""
+    flags = []
+    for v in model["variants"]:
+        for field, (lo, hi) in SEGMENT_BOUNDS.items():
+            f = v["fields"].get(field)
+            if not f:
+                continue
+            try:
+                val = float(f["value"])
+            except (TypeError, ValueError):
+                continue
+            if val < lo or val > hi:
+                flags.append({
+                    "variant": v["name"],
+                    "field": field,
+                    "value": f["value"],
+                    "reason": f"{val} is outside the segment bounds {lo} to {hi} for {field}",
+                })
+    return flags
+
+
+def required_basis(model):
+    """D5: a power or torque figure without its basis cannot be compared with any other figure."""
+    flags = []
+    for v in model["variants"]:
+        for value_field, basis_field in (("power_hp", "power_basis"), ("power_ps", "power_basis"), ("torque_nm", "torque_basis")):
+            if value_field in v["fields"] and basis_field not in v["fields"]:
+                flags.append({
+                    "variant": v["name"],
+                    "field": basis_field,
+                    "value": None,
+                    "reason": f"{value_field} is published but {basis_field} is not, so the figure cannot be compared",
+                })
+    return flags
+
+
+def same_page_contradiction(model):
+    """D5: one page, one model, two different values for a field that should not differ."""
+    flags = []
+    variants = model["variants"]
+    if len(variants) < 2:
+        return flags
+    for field in SAME_PAGE_FIELDS:
+        vals = [(v["name"], float(v["fields"][field]["value"])) for v in variants if field in v["fields"]]
+        if len(vals) < 2:
+            continue
+        lo = min(vals, key=lambda x: x[1])
+        hi = max(vals, key=lambda x: x[1])
+        if lo[1] > 0 and (hi[1] - lo[1]) / lo[1] > 0.02:
+            flags.append({
+                "variant": lo[0],
+                "field": field,
+                "value": lo[1],
+                "reason": f"the same page publishes {hi[1]} for {hi[0]}, {field} should not differ between rows of one model",
+            })
+    return flags
+
+
 def main():
     total = 0
     report = []
     for f in sorted((ROOT / "data" / "vehicles").glob("*/*.json")):
         model = json.loads(f.read_text(encoding="utf-8"))
-        flags = model_spread(model) + tank_conflict(model)
+        flags = (
+            model_spread(model)
+            + tank_conflict(model)
+            + segment_norms(model)
+            + required_basis(model)
+            + same_page_contradiction(model)
+        )
         for v in model["variants"]:
             r = trim_engine_conflict(v)
             if r:

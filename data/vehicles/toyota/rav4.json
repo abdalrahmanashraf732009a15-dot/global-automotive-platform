@@ -398,5 +398,6 @@
       "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-  }
+  },
+  "needs_second_source": []
 }

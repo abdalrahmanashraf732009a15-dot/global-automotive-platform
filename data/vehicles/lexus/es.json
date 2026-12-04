@@ -306,5 +306,43 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "ES 350 Premium",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Premium",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Luxury AWD",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Luxury AWD",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "ES 350 Premium",
+      "field": "displacement_l",
+      "value": 2.5,
+      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
+    },
+    {
+      "variant": "ES 350 Luxury AWD",
+      "field": "displacement_l",
+      "value": 2.5,
+      "reason": "trim name implies about 3.5 L, the page says 2.5 L"
+    }
   ]
 }

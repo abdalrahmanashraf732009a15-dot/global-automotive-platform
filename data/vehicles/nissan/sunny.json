@@ -340,5 +340,6 @@
       "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-  }
+  },
+  "needs_second_source": []
 }

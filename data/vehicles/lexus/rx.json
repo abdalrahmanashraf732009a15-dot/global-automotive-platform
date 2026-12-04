@@ -445,5 +445,55 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "RX 350h BH",
+      "field": "torque_nm",
+      "value": 239.0,
+      "reason": "239.0 is more than 40 percent away from the median 430.0 for this model"
+    },
+    {
+      "variant": "RX 350 BB",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "RX 350 BB",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "RX 350h BH",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "RX 350h BH",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "RX 500h FH",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "RX 500h FH",
+      "field": "torque_basis",
+      "value": null,
+      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "RX 350h BH",
+      "field": "fuel_tank_l",
+      "value": 65.0,
+      "reason": "the same page publishes 67.5 for RX 350 BB, fuel_tank_l should not differ between rows of one model"
+    }
   ]
 }

@@ -162,5 +162,13 @@
       "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
     }
-  }
+  },
+  "needs_second_source": [
+    {
+      "variant": "Acenta Premium",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
+    }
+  ]
 }

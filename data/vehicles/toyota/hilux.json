@@ -1332,5 +1332,49 @@
       },
       "notes": []
     }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "SC-GL-2.7L-4X4 MT",
+      "field": "torque_nm",
+      "value": 245.0,
+      "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
+    },
+    {
+      "variant": "DC-GL 2.7L- 4X4 MT",
+      "field": "torque_nm",
+      "value": 245.0,
+      "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
+    },
+    {
+      "variant": "DC- SGLX -2.7L- 4X4 AT",
+      "field": "torque_nm",
+      "value": 245.0,
+      "reason": "245.0 is more than 40 percent away from the median 420.0 for this model"
+    },
+    {
+      "variant": "DC- Premium - 4.0L - 4X4 AT",
+      "field": "displacement_l",
+      "value": 4.0,
+      "reason": "4.0 is more than 40 percent away from the median 2.8 for this model"
+    },
+    {
+      "variant": "SC-GL- DSL 2.8L-4X4 AT",
+      "field": "seats",
+      "value": 2.0,
+      "reason": "2.0 is more than 40 percent away from the median 5.0 for this model"
+    },
+    {
+      "variant": "DC- Premium - 4.0L - 4X4 AT",
+      "field": "cylinders",
+      "value": 6.0,
+      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
+    },
+    {
+      "variant": "SC-GL- DSL 2.8L-4X4 AT",
+      "field": "seats",
+      "value": 2.0,
+      "reason": "the same page publishes 6.0 for DC-GL 2.7L- 4X4 MT, seats should not differ between rows of one model"
+    }
   ]
 }

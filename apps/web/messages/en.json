@@ -20,7 +20,8 @@
     "verified": "Verified",
     "year": "Year",
     "make": "Make",
-    "all": "All"
+    "all": "All",
+    "specsComplete": "specs complete"
   },
   "car": {
     "back": "All cars",

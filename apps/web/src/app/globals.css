@@ -986,3 +986,11 @@ th {
   /* visible at every width: nothing below hides it */
   display: inline-block;
 }
+
+/* ---- Partial completeness (honest labelling): 11/34, never a rounded percentage ---- */
+.spec-count {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  opacity: 0.85;
+  unicode-bidi: isolate;
+}

@@ -20,6 +20,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           coupe: t('coupe'),
           suv: t('suv'),
           loading: t('loading'),
+          placeholder: t('placeholder'),
           stats: t('stats'),
           paint: t('paint'),
           paints: {

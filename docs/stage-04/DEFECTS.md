@@ -9,7 +9,7 @@ build** · **fixed in `<commit>`, rendering unverified**.
 
 | id    | area                  | summary                                                                                                           | seen in                                                                                                                       | status                                                                                              |
 | ----- | --------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                          | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendering of the fixed build unverified |
+| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                          | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge |
 | UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — no cause claimed; needs a repeat on a real build with a named head                           |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
@@ -53,9 +53,28 @@ git merge-base --is-ancestor 9305b13 7a7bec1   -> no
 git merge-base --is-ancestor 9305b13 9d273b8   -> yes
 ```
 
-**Still to prove.** The fixed rendering itself has not been looked at. Producing a static export
-needs the API and Postgres running at build time, so it is not a screenshot that can be taken on
-demand; the next build from a branch that contains `9305b13` closes this row.
+**Rendered on the fixed build, 2026-12-06.** Looked at `main` at
+`996f78a5c67253662ff5bd51d0c94075475ca195`, which contains `9305b13`
+(`git merge-base --is-ancestor 9305b13 996f78a5` exits 0). Built from a checkout of that commit
+(`git status` clean), served locally against the local API on 2026-12-06 at 00:16 EET, and captured
+with headless Chromium at 1440x900, locale `ar-EG`. Boxes come from `Range.getBoundingClientRect()`
+on the text itself, not from the element's box and not by eye:
+
+```
+/ar/cars/f1ee9d85-.../  <bdi> "2024 Ford Mustang"   dir=(none)  align=start  text x=1171 right=1440
+/ar/cars/f1ee9d85-.../  <bdi> "GT"                 dir=(none)  align=start  text x=1422 right=1440
+/ar/cars/f1ee9d85-.../  <bdi> "EU"                 dir=(none)  align=start  text x=1390 right=1408
+/ar/cars/               card <bdi> "2024 Ford Mustang"  dir=(none)  align=start  text right=1315
+```
+
+The name and the trim/market line now end at the right edge of their column, in the `<bdi>`
+elements the fix introduced, with no `dir` attribute on them. Two screenshots at 1440x900 were taken
+of that build, `/ar/cars` and the 2024 Ford Mustang detail page.
+
+**What this does not cover.** The 1440x900 captures are the only rendering checked; 390 was not
+re-shot for this row. And on the detail page the column has no gutter at all (`main` and the `<h1>`
+both compute `padding: 0` and span the full 1440), so "right edge" there is the viewport edge. That
+is a layout observation about the detail page, separate from this defect, and it is not fixed here.
 
 ## UI-02 — the coupe switch is slow, and slower the second time
 

@@ -20,6 +20,24 @@ describe('loadConfig', () => {
       /JWT_ACCESS_SECRET/,
     );
   });
+  it('refuses to start in production without an explicit DATABASE_URL', () => {
+    expect(() => loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production' })).toThrow(
+      /DATABASE_URL/,
+    );
+    expect(() =>
+      loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production', DATABASE_URL: '   ' }),
+    ).toThrow(/DATABASE_URL/);
+  });
+  it('accepts an explicit DATABASE_URL in production and keeps the local fallback elsewhere', () => {
+    const prod = loadConfig({
+      JWT_ACCESS_SECRET: GOOD,
+      NODE_ENV: 'production',
+      DATABASE_URL: 'postgresql://u@h/db',
+    });
+    expect(prod.databaseUrl).toBe('postgresql://u@h/db');
+    const dev = loadConfig({ JWT_ACCESS_SECRET: GOOD });
+    expect(dev.databaseUrl).toMatch(/^postgresql:\/\//);
+  });
   it('applies safe defaults', () => {
     const c = loadConfig({ JWT_ACCESS_SECRET: GOOD });
     expect(c).toMatchObject({

@@ -50,8 +50,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="hero-copy">
             <p className="eyebrow">{t('hero.eyebrow')}</p>
             <h1 id="hero-title">
-              {t('hero.title1')}
-              <br />
+              {/* A line break renders no space, so the accessible name of the
+                  headline read "exactlyas". The explicit space keeps the two
+                  lines one sentence for screen readers and for copy and paste. */}
+              {t('hero.title1')} <br />
               {t('hero.title2')}
             </h1>
             <p className="lede">{t('hero.lede')}</p>

@@ -208,6 +208,7 @@
         "acceleration_0_100_kph_s",
         "top_speed_kph"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -453,6 +454,7 @@
         "acceleration_0_100_kph_s",
         "top_speed_kph"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -663,6 +665,7 @@
         "acceleration_0_100_kph_s",
         "top_speed_kph"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -910,6 +913,7 @@
         "acceleration_0_100_kph_s",
         "top_speed_kph"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -1120,6 +1124,7 @@
         "acceleration_0_100_kph_s",
         "top_speed_kph"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",

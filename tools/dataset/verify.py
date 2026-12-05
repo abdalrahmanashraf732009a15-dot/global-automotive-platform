@@ -18,6 +18,13 @@ for f in sorted(root.glob("*/*.json")):
             if k not in FIELDS or not (x.get("source_url", "").startswith("https://") and x.get("retrieved_at") and x.get("evidence")):
                 print("MISSING PROVENANCE", f, v["name"], k)
                 bad += 1
-        assert set(v["unavailable"]) == set(FIELDS) - set(v["fields"]), f
+        absent = set(FIELDS) - set(v["fields"])
+        declared = set(v["unavailable"])
+        pending = set(v.get("not_recorded", []))
+        assert not (declared & pending), f"{f}: {v['name']} lists {sorted(declared & pending)} as both unavailable and not_recorded"
+        assert declared | pending == absent, (
+            f"{f}: {v['name']} accounts for {len(declared | pending)} of {len(absent)} absent fields; "
+            f"neither read nor recorded: {sorted(absent - declared - pending)}"
+        )
 print(f"{n} fields checked, {bad} without provenance")
 sys.exit(1 if bad else 0)

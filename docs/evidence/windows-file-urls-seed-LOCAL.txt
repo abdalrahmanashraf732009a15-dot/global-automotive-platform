@@ -14,8 +14,8 @@ nothing failed, nothing reported it.
   argv[1] on Linux      /home/runner/.../packages/db/src/seed.ts
   `file://${argv[1]}`   file:///home/runner/.../packages/db/src/seed.ts   == import.meta.url
 
-  argv[1] on Windows    C:\Users\ashraf.ezdan.MQ\gap\packages\db\src\seed.ts
-  `file://${argv[1]}`   file://C:\Users\ashraf.ezdan.MQ\gap\...\seed.ts   != file:///C:/Users/...
+  argv[1] on Windows    C:\Users\owner\gap\packages\db\src\seed.ts
+  `file://${argv[1]}`   file://C:\Users\owner\gap\...\seed.ts   != file:///C:/Users/...
 
 ## The fix
 

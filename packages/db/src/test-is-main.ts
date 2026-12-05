@@ -21,8 +21,8 @@ assert.equal(isDirectInvocation(pathToFileURL(other).href, self), false, 'a diff
 // Why the old spelling passed CI on Linux and could never pass on Windows.
 const oldForm = `file://${self}`;
 assert.equal(oldForm === selfUrl, true, 'on posix the hand-built string happens to match');
-const windowsArgv1: string = 'C:\\Users\\ashraf.ezdan.MQ\\gap\\packages\\db\\src\\seed.ts';
-const windowsMeta: string = 'file:///C:/Users/ashraf.ezdan.MQ/gap/packages/db/src/seed.ts';
+const windowsArgv1: string = 'C:\\Users\\owner\\gap\\packages\\db\\src\\seed.ts';
+const windowsMeta: string = 'file:///C:/Users/owner/gap/packages/db/src/seed.ts';
 const builtWindows: string = `file://${windowsArgv1}`;
 assert.equal(builtWindows === windowsMeta, false, 'on Windows the hand-built string never matches');
 

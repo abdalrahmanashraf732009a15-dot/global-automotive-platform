@@ -10,6 +10,13 @@ test.describe('memory leaks', () => {
   test('20 model switches return renderer.info.memory to baseline', async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto('/en/studio');
+    // The studio now opens on a poster with a launch control, and the viewer is mounted only
+    // after the control is pressed. Without this the viewer never mounts, window.__studio
+    // never appears and the wait below times out on a page that is working correctly. The
+    // leak assertions themselves are unchanged.
+    const launch = page.locator('section').getByRole('button').first();
+    await expect(launch).toBeVisible({ timeout: 30_000 });
+    await launch.click();
     await page.waitForFunction(() => window.__studio?.ready === 1, null, { timeout: 60_000 });
     // let the HDRI environment finish loading so texture counts settle
     await page.waitForTimeout(5000);

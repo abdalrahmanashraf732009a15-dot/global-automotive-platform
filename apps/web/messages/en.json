@@ -180,6 +180,17 @@
         "forbidden": "Your account does not have access to users admin.",
         "lastAdmin": "This would remove the last admin. The change was refused.",
         "ownRole": "You cannot change your own roles."
+      },
+      "roles": {
+        "user": "User",
+        "moderator": "Moderator",
+        "admin": "Administrator"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "active": "Active",
+        "suspended": "Suspended",
+        "deleted": "Deleted"
       }
     },
     "moderation": {

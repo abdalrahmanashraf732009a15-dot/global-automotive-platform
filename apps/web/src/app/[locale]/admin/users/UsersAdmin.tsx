@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Alert, Badge, Button, Modal, Skeleton, TextField } from '@gap/ui';
+import adminEnums from '@/lib/admin-enums.json';
 
 interface UserRow {
   id: string;
@@ -15,7 +16,7 @@ interface UserDetail extends UserRow {
   active_sessions: number;
 }
 
-const ALL_ROLES = ['user', 'moderator', 'admin'];
+const ALL_ROLES: string[] = adminEnums.roles;
 
 async function api(path: string, init: RequestInit = {}): Promise<Response> {
   return fetch(`/api/admin/${path}`, {
@@ -139,7 +140,7 @@ export function UsersAdmin() {
             <option value="">{t('allRoles' as never)}</option>
             {ALL_ROLES.map((r) => (
               <option key={r} value={r}>
-                {r}
+                {t(`roles.${r}` as never)}
               </option>
             ))}
           </select>
@@ -165,11 +166,11 @@ export function UsersAdmin() {
                     {u.email}
                   </button>
                 </td>
-                <td>{u.status}</td>
+                <td>{t(`statuses.${u.status}` as never)}</td>
                 <td>
                   {u.roles.map((r) => (
                     <Badge key={r} tone={r === 'admin' ? 'warning' : 'neutral'}>
-                      {r}
+                      {t(`roles.${r}` as never)}
                     </Badge>
                   ))}
                 </td>
@@ -200,8 +201,8 @@ export function UsersAdmin() {
           <div>
             {detailError ? <Alert tone="error">{detailError}</Alert> : null}
             <p>
-              {t('colStatus' as never)}: {detail.status} · {t('activeSessions' as never)}:{' '}
-              {detail.active_sessions}
+              {t('colStatus' as never)}: {t(`statuses.${detail.status}` as never)} ·{' '}
+              {t('activeSessions' as never)}: {detail.active_sessions}
             </p>
             <fieldset>
               <legend>{t('colRoles' as never)}</legend>
@@ -212,7 +213,7 @@ export function UsersAdmin() {
                     checked={detail.roles.includes(r)}
                     onChange={() => toggleRole(r)}
                   />{' '}
-                  {r}
+                  {t(`roles.${r}` as never)}
                 </label>
               ))}
             </fieldset>

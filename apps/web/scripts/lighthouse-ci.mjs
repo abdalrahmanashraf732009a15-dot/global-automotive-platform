@@ -5,7 +5,7 @@
 // scores stay labelled EMULATED and are not a production performance claim.
 import lighthouse from 'lighthouse';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const configPath =
@@ -53,6 +53,12 @@ console.log(`Car detail target: vehicle ${firstId}`);
 const { proc, port } = await launchChrome();
 const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
 mkdirSync(reportDir, { recursive: true });
+// A report left over from an earlier run used to ride along in the CI artifact
+// and read as if this run had measured it. The directory is emptied first, so
+// every lh_*.json in the artifact was produced by the run that uploaded it.
+for (const f of readdirSync(reportDir)) {
+  if (/^lh_.*\.json$/.test(f)) unlinkSync(join(reportDir, f));
+}
 let failed = false;
 const summary = [];
 try {

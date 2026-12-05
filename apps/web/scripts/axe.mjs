@@ -5,7 +5,8 @@
 // Optional: STUDIO_MODEL_ID=<id> and COMPARE_A/COMPARE_B=<ids> include the camera preset
 // panel and the A-B comparison page - the two Stage 04 criterion 3 surfaces.
 import puppeteer from 'puppeteer-core';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 
@@ -91,7 +92,8 @@ if (storybook) {
   for (const p of paths) await check(base + p, p);
 }
 
-if (process.env.AXE_JSON_OUT)
+if (process.env.AXE_JSON_OUT) {
+  mkdirSync(dirname(process.env.AXE_JSON_OUT), { recursive: true });
   writeFileSync(
     process.env.AXE_JSON_OUT,
     JSON.stringify(
@@ -105,5 +107,6 @@ if (process.env.AXE_JSON_OUT)
       2,
     ),
   );
+}
 await browser.close();
 process.exit(bad ? 1 : 0);

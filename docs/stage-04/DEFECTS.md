@@ -7,10 +7,10 @@ looked at; until then it stays "fixed in code, rendering unverified".
 Status values: **open** · **fixed in `<commit>`** · **fixed in `<commit>`, still visible in an older
 build** · **fixed in `<commit>`, rendering unverified**.
 
-| id    | area                  | summary                                                                                                           | seen in                                                                                                                       | status                                                                                                                                      |
-| ----- | --------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                          | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge |
-| UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — no cause claimed; needs a repeat on a real build with a named head                                                                   |
+| id    | area                  | summary                                                                                                           | seen in                                                                                                                       | status                                                                                                                                                                            |
+| ----- | --------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                          | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                       |
+| UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — cost reproduced on `777a192` (EMULATED host); `firstFrameMs` under-reports when the stall lands past the boundary, so the 2.3x is a placement artifact, not a device trait |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
 
@@ -97,16 +97,65 @@ coupe switch is 14155 ms against the first's 6187 ms, 2.3 times as long again. T
 each switch are normal, 17 to 19 ms. The JS heap is flat at 9.5 MB across the run, so this is not
 memory growth.
 
-**Cause.** None claimed. The run does not separate fetch time from render time: the load figures
-include a GLB fetch (4633 ms on first load at High, 4195 ms at High LOD) and the switch
-figures do not say how much of their ms was network and how much was upload and draw.
+**Cause.** None claimed for the A15 numbers. The 2026-12-04 run does not separate fetch time from
+render time: the load figures include a GLB fetch (4633 ms on first load at High, 4195 ms at High
+LOD) and the switch figures do not say how much of their ms was network and how much was upload and
+draw. The current harness does log `fetchMs` and `parseMs` beside `firstFrameMs` (see the repeat
+below), so that gap belongs to the older run, not to the tool.
 
 **What this row is not.** The numbers came from a Drive-hosted file, not from a checkout, so no head
 SHA can be named for them. Whether that file's bundle matches `apps/web/public/real-device/app.js`
 on main is not verified.
 
-**Still to prove.** A repeat on a real build with a named head, with fetch time logged separately
-from render time, on the coupe switch twice in a row. Until that exists the row stays open.
+**Repeat on a build with a named head, 2026-12-06.** The real-device page
+(`apps/web/public/real-device`) served from the web build of
+`777a1921ca709c9ebfa08ba858075962e30c8a14` at `localhost:3000`, 384x832 at DPR 1, 00:31-00:32 EET,
+one full scripted pass. The harness classified the run itself, in its own words: "NOT A REAL-DEVICE
+RESULT (not an Android phone browser; software renderer)". Renderer
+`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`, one
+vCPU, no GPU. These are software-rasterised numbers and are not comparable with the A15 row above.
+
+`steps.switchModel`, in the order the harness ran them, `firstFrameMs` / `worstFrameNext20Ms`:
+
+```
+suv    6425 / 209
+coupe  6136 / 174
+suv    1052 / 9411
+coupe  6209 / 205
+```
+
+**What the four numbers say when read as one sequence.** The coupe switch costs about six seconds
+every time it happens, and that cost is real and repeatable. The third switch shows the measurement
+problem: its first frame is 1052 ms but the worst frame in the next twenty is 9411 ms, so the stall
+did not go away, it landed just outside the window the harness was watching. `firstFrameMs` therefore
+under-reports a switch whenever the stall falls after the boundary, and the same switch can be scored
+as 6209 ms or as 1052 ms. Read that way, the A15 pair 6187 / 14155 is most likely the same split
+rather than a switch that got slower: one measurement swallowed the stall and the other did not. The
+2.3x ratio should not be used as a device characteristic, because it is an artifact of where the
+stall falls relative to the boundary. Separating the two would need instrumentation past the
+twenty-frame window, which this run does not have, and this host cannot settle the phone's number
+either way.
+
+**Fetch against render, which the A15 run left open.** GLB fetch and parse, against a switch of about
+6.2 s:
+
+```
+high    2.05 MB   fetch 164-170 ms   parse 307-396 ms
+medium  794 KB    fetch 72 ms        parse 145 ms
+low     361 KB    fetch 35 ms        parse 51 ms
+first load: time to first frame 4254 ms from navigation start, 2531 ms from the start tap
+```
+
+So network is about 3 percent of a coupe switch on this build, and the cost is in the frame path, not
+the fetch.
+
+**Memory, kept as an observation and not as a cause.** The JS heap is flat at 9.5 MB across every
+switch, and geometries go 13 (start) -> 17 (suv) -> 29 (coupe) -> 17 -> 29, i.e. stable and not
+accumulating across repeats. The coupe carrying 12 more geometries than the SUV is the next thing to
+test; GPU buffer memory is not readable from a web page, so this run cannot attribute the cost to it.
+
+**Still to prove.** The A15 row's own number, on the phone, with the stall measured past the
+twenty-frame window. Until that exists this row stays open.
 
 ## Earlier dataset defects
 

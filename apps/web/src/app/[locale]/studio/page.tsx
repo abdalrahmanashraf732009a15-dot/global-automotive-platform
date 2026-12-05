@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
+import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioViewer from '@/components/StudioViewerLazy';
 
@@ -7,12 +8,34 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('studio');
+  /* The badge is data-driven: it stays on for every asset whose licence record does
+     not say it is approved for production, which is every asset today. It is not a
+     lock anyone can forget to remove - approving the asset in docs/licenses/3d-models.json
+     is what turns it off. */
+  const assets = (licenses as { assets: { id: string; type?: string; approvalStatus?: string }[] })
+    .assets;
+  /* Only the 3D models decide the badge: the badge says the model is not a catalogue
+     vehicle, and the font and environment records in the same file are not vehicles. */
+  const placeholders = assets.filter(
+    (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
+  );
   return (
     <div className="wrap page">
       <h1>{t('title')}</h1>
       <p>
         <span className="note">{t('spike')}</span>
       </p>
+      {/* Standard 1: a generic model must never read as a real vehicle. The badge
+          comes from the licence record (see lib/asset-approval.ts), not from a
+          constant, so it disappears only when the asset is approved for production. */}
+      {placeholders.length > 0 && (
+        <p data-placeholder-assets={placeholders.map((a) => a.id).join(' ')}>
+          <strong data-placeholder="true" dir="ltr">
+            {t('placeholder')}
+          </strong>{' '}
+          <span className="note">{t('placeholderNote')}</span>
+        </p>
+      )}
       <StudioViewer
         labels={{
           model: t('model'),
@@ -20,7 +43,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           coupe: t('coupe'),
           suv: t('suv'),
           loading: t('loading'),
-          placeholder: t('placeholder'),
           stats: t('stats'),
           paint: t('paint'),
           paints: {

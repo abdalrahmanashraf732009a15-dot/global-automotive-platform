@@ -1,6 +1,9 @@
 -- constraint_tests.sql | run AFTER DATABASE_SCHEMA_postgres.sql on an EMPTY database.
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
+-- Row count: 76 results. 75 come from expect_reject / expect_accept / expect_reject_msg
+-- calls; one more is inserted directly by the partial-index test below, so grepping for
+-- the three helpers finds 75 calls and not 76 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -199,7 +202,7 @@ SELECT expect_reject('publish assets_3d (part model) with unverified licence',
  $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000002'$$);
 
 -- positive path: approve licence, publish model, then level 4 is allowed
-UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000001' WHERE id='60000000-0000-0000-0000-000000000001';
+UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000001', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
 SELECT expect_accept('content_level 4 allowed with approved photo and published 3D model + approved licence',
  $$UPDATE vehicle_configurations SET content_level = 4$$);
 SELECT expect_reject('licence revocation blocked while published content uses it',
@@ -275,5 +278,285 @@ SELECT expect_reject_msg('a second configuration with no dimensions row is rejec
      VALUES ('30000000-0000-0000-0000-0000000000d6','30000000-0000-0000-0000-000000000006','No dimensions either') RETURNING id)
    INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
    SELECT '30000000-0000-0000-0000-0000000000e6', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$, 'spec block already stored');
+
+-- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
+-- Standard 1: a published asset needs a licence, a poly count and a compression.
+SELECT expect_reject_msg('standard 1: publish assets_3d without compression',
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001' WHERE id='60000000-0000-0000-0000-000000000002'$$,
+ 'needs compression');
+SELECT expect_accept('standard 1: publish assets_3d with licence, poly count and compression',
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001', compression='meshopt' WHERE id='60000000-0000-0000-0000-000000000002'$$);
+SELECT expect_reject_msg('standard 1: a published model without poly_count is refused',
+ $$UPDATE vehicle_3d_models SET poly_count=NULL WHERE id='60000000-0000-0000-0000-000000000001'$$,
+ 'needs poly_count');
+-- Standard 3: the interior camera preset table rejects a malformed position vector.
+SELECT expect_reject('standard 3: camera preset with a two-element position',
+ $$INSERT INTO camera_presets (vehicle_3d_model_id,code,kind,position,target) VALUES ('60000000-0000-0000-0000-000000000001','int-dash','interior','[0,1]','[0,0,0]')$$);
+SELECT expect_accept('standard 3: camera preset with position, target and kind',
+ $$INSERT INTO camera_presets (vehicle_3d_model_id,code,kind,position,target,fov) VALUES ('60000000-0000-0000-0000-000000000001','int-dash','interior','[0,1.1,-0.4]','[0,1.0,-1.4]',55)$$);
+-- Standard 3: compare_builds returns the changed slot state for two configurations.
+SELECT expect_accept('standard 3: compare_builds runs on two stored configurations',
+ $$SELECT * FROM compare_builds('00000000-0000-0000-0000-000000000000'::uuid,'00000000-0000-0000-0000-000000000000'::uuid)$$);
+
+
+-- ---------- 7. Stage 04 gates: the failing cases the standards name ----------
+-- Sections 1-6 prove a constraint exists. This section proves the rejection the
+-- standard asks for, by checking WHICH rule fired through the message, and it
+-- checks the vehicle the fitment gate is talking about rather than just a count.
+--
+-- Standard 1, through the asset path. A publish arrives as an assets_3d row, so
+-- the licence and the model's poly count are both checked from there.
+INSERT INTO vehicle_3d_models (id,generation_id,name) VALUES
+ ('80000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','Model with no poly count'),
+ ('80000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000004','Model with a poly count');
+UPDATE vehicle_3d_models SET poly_count=95000 WHERE id='80000000-0000-0000-0000-000000000004';
+INSERT INTO assets_3d (id,vehicle_3d_model_id,kind,media_asset_id) VALUES
+ ('80000000-0000-0000-0000-000000000050','80000000-0000-0000-0000-000000000003','part','10000000-0000-0000-0000-000000000002'),
+ ('80000000-0000-0000-0000-000000000051','80000000-0000-0000-0000-000000000004','part','10000000-0000-0000-0000-000000000002'),
+ ('80000000-0000-0000-0000-000000000052','80000000-0000-0000-0000-000000000004','part','10000000-0000-0000-0000-000000000002');
+
+-- The licence rule on assets_3d is the baseline guard from 0001 and it fires before the
+-- 0004 trigger; the needle names that rule so the test proves the licence check, not
+-- just "something" rejected the row.
+SELECT expect_reject_msg('standard 1: publishing an asset with no license_id',
+ $$UPDATE assets_3d SET status='published', compression='meshopt' WHERE id='80000000-0000-0000-0000-000000000051'$$,
+ 'is missing or not approved');
+SELECT expect_reject_msg('standard 1: publishing an asset whose model has no poly_count',
+ $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000001' WHERE id='80000000-0000-0000-0000-000000000050'$$,
+ 'has no poly_count');
+SELECT expect_accept('standard 1: publishing an asset whose model has a poly count',
+ $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000001' WHERE id='80000000-0000-0000-0000-000000000052'$$);
+
+-- Standard 2: the model on a saved build must belong to the configuration's
+-- generation, and to its production year when the model pins one.
+INSERT INTO generations (id,model_id,code,start_year) VALUES
+ ('80000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000003','T2',2021);
+INSERT INTO production_years (id,generation_id,market_id,model_year) VALUES
+ ('80000000-0000-0000-0000-000000000002','30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000005',2022);
+INSERT INTO vehicle_3d_models (id,generation_id,name) VALUES
+ ('80000000-0000-0000-0000-000000000005','80000000-0000-0000-0000-000000000001','Other generation model'),
+ ('80000000-0000-0000-0000-000000000006','30000000-0000-0000-0000-000000000004','Year-pinned model');
+UPDATE vehicle_3d_models SET production_year_id='80000000-0000-0000-0000-000000000002'
+ WHERE id='80000000-0000-0000-0000-000000000006';
+
+SELECT expect_reject_msg('standard 2: a saved build whose 3D model is from another generation',
+ $$INSERT INTO saved_builds (user_id,vehicle_configuration_id,vehicle_3d_model_id,name)
+   VALUES ('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-00000000000c','80000000-0000-0000-0000-000000000005','wrong generation')$$,
+ 'standard 2: 3D model');
+SELECT expect_reject_msg('standard 2: a saved build whose 3D model is pinned to another production year',
+ $$INSERT INTO saved_builds (user_id,vehicle_configuration_id,vehicle_3d_model_id,name)
+   VALUES ('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-00000000000c','80000000-0000-0000-0000-000000000006','wrong year')$$,
+ 'is pinned to production year');
+SELECT expect_accept('standard 2: a saved build on the matching generation',
+ $$INSERT INTO saved_builds (user_id,vehicle_configuration_id,vehicle_3d_model_id,name)
+   VALUES ('00000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-00000000000c','80000000-0000-0000-0000-000000000004','right generation')$$);
+
+-- Standard 4: a product-backed option needs a verified compatibility record that
+-- actually covers this vehicle, and a wheel needs four usable values, not four rows.
+INSERT INTO vehicle_customization_slots (id,vehicle_3d_model_id,category_id,node_name) VALUES
+ ('80000000-0000-0000-0000-000000000010','60000000-0000-0000-0000-000000000001','60000000-0000-0000-0000-000000000004','wheels.front');
+INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES
+ ('80000000-0000-0000-0000-000000000021','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W1','Wheel complete','wheel-complete'),
+ ('80000000-0000-0000-0000-000000000022','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W2','Wheel no diameter','wheel-no-diameter'),
+ ('80000000-0000-0000-0000-000000000023','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W3','Wheel no width','wheel-no-width'),
+ ('80000000-0000-0000-0000-000000000024','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W4','Wheel no bolt pattern','wheel-no-bolt'),
+ ('80000000-0000-0000-0000-000000000025','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W5','Wheel no offset','wheel-no-offset'),
+ ('80000000-0000-0000-0000-000000000026','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W6','Wheel unrelated record','wheel-unrelated'),
+ ('80000000-0000-0000-0000-000000000027','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W7','Wheel no record','wheel-no-record');
+
+INSERT INTO product_specifications (product_id,definition_id,value_number,value_text)
+SELECT x.pid, sd.id, x.num, x.txt
+FROM (VALUES
+  ('80000000-0000-0000-0000-000000000021'::uuid,'diameter_in',19::numeric,NULL::text),
+  ('80000000-0000-0000-0000-000000000021','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000021','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000021','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000022','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000022','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000022','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000023','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000023','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000023','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000024','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000024','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000024','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000025','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000025','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000025','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000026','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000026','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000026','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000026','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000027','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000027','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000027','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000027','offset_mm',35,NULL)
+) AS x(pid, code, num, txt)
+JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
+
+-- W1-W5 are verified for this generation; W6 is verified for a different one; W7 has none.
+INSERT INTO compatibility_records (product_id,generation_id,verification_status) VALUES
+ ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','verified'),
+ ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','verified'),
+ ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','verified'),
+ ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','verified'),
+ ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','verified'),
+ ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','verified');
+
+-- A product-backed option is a 'part' option that also names the product: the CHECK on
+-- customization_options has no product option_type, and it does not forbid product_id.
+INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id) VALUES
+ ('80000000-0000-0000-0000-000000000031','60000000-0000-0000-0000-000000000004','w-1','W1','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000021'),
+ ('80000000-0000-0000-0000-000000000032','60000000-0000-0000-0000-000000000004','w-2','W2','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000022'),
+ ('80000000-0000-0000-0000-000000000033','60000000-0000-0000-0000-000000000004','w-3','W3','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000023'),
+ ('80000000-0000-0000-0000-000000000034','60000000-0000-0000-0000-000000000004','w-4','W4','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000024'),
+ ('80000000-0000-0000-0000-000000000035','60000000-0000-0000-0000-000000000004','w-5','W5','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000025'),
+ ('80000000-0000-0000-0000-000000000036','60000000-0000-0000-0000-000000000004','w-6','W6','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000026'),
+ ('80000000-0000-0000-0000-000000000037','60000000-0000-0000-0000-000000000004','w-7','W7','part','60000000-0000-0000-0000-000000000002','80000000-0000-0000-0000-000000000027');
+
+SELECT expect_accept('standard 4: a wheel with four usable specs and a verified record for this generation',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000031')$$);
+SELECT expect_reject_msg('standard 4: a wheel with no diameter_in is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000032')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with no width_in is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000033')$$,
+ 'width_in');
+SELECT expect_reject_msg('standard 4: a wheel with no bolt_pattern is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000034')$$,
+ 'bolt_pattern');
+SELECT expect_reject_msg('standard 4: a wheel with no offset_mm is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000035')$$,
+ 'offset_mm');
+SELECT expect_reject_msg('standard 4: a verified record for another generation does not count',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000036')$$,
+ 'do not cover vehicle generation');
+SELECT expect_reject_msg('standard 4: a product with no compatibility record at all is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000037')$$,
+ 'has no verified compatibility record at all');
+
+-- Standard 4, range and format bounds: a value that is present but unusable is not a
+-- fitment. Each product below is complete except for the one value under test, and each
+-- has a verified compatibility record for this generation, so the only thing that can
+-- reject it is the bound or the shape of that value.
+INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES
+ ('80000000-0000-0000-0000-000000000041','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B1','Wheel diameter zero','wheel-diameter-zero'),
+ ('80000000-0000-0000-0000-000000000042','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B2','Wheel diameter too large','wheel-diameter-large'),
+ ('80000000-0000-0000-0000-000000000043','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B3','Wheel width zero','wheel-width-zero'),
+ ('80000000-0000-0000-0000-000000000044','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B4','Wheel width too large','wheel-width-large'),
+ ('80000000-0000-0000-0000-000000000045','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B5','Wheel malformed PCD','wheel-pcd-malformed'),
+ ('80000000-0000-0000-0000-000000000046','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B6','Wheel offset too small','wheel-offset-small'),
+ ('80000000-0000-0000-0000-000000000047','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B7','Wheel offset too large','wheel-offset-large'),
+ ('80000000-0000-0000-0000-000000000048','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B8','Wheel diameter negative','wheel-diameter-negative'),
+ ('80000000-0000-0000-0000-000000000049','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B9','Wheel width negative','wheel-width-negative');
+
+INSERT INTO product_specifications (product_id,definition_id,value_number,value_text)
+SELECT x.pid, sd.id, x.num, x.txt
+FROM (VALUES
+  ('80000000-0000-0000-0000-000000000041'::uuid,'diameter_in',0::numeric,NULL::text),
+  ('80000000-0000-0000-0000-000000000041','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000041','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000041','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000042','diameter_in',31,NULL),
+  ('80000000-0000-0000-0000-000000000042','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000042','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000042','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000043','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000043','width_in',0,NULL),
+  ('80000000-0000-0000-0000-000000000043','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000043','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000044','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000044','width_in',21,NULL),
+  ('80000000-0000-0000-0000-000000000044','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000044','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000045','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000045','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000045','bolt_pattern',NULL,'5-120'),
+  ('80000000-0000-0000-0000-000000000045','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000046','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000046','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000046','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000046','offset_mm',-61,NULL),
+  ('80000000-0000-0000-0000-000000000047','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000047','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000047','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000047','offset_mm',81,NULL),
+  ('80000000-0000-0000-0000-000000000048','diameter_in',-1,NULL),
+  ('80000000-0000-0000-0000-000000000048','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000048','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000048','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000049','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000049','width_in',-1,NULL),
+  ('80000000-0000-0000-0000-000000000049','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000049','offset_mm',35,NULL)
+) AS x(pid, code, num, txt)
+JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
+
+INSERT INTO compatibility_records (product_id,generation_id,verification_status)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid, 'verified'
+FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
+             ('80000000-0000-0000-0000-000000000042'::uuid),
+             ('80000000-0000-0000-0000-000000000043'::uuid),
+             ('80000000-0000-0000-0000-000000000044'::uuid),
+             ('80000000-0000-0000-0000-000000000045'::uuid),
+             ('80000000-0000-0000-0000-000000000046'::uuid),
+             ('80000000-0000-0000-0000-000000000047'::uuid),
+             ('80000000-0000-0000-0000-000000000048'::uuid),
+             ('80000000-0000-0000-0000-000000000049'::uuid)) AS x(pid);
+
+INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id)
+SELECT x.oid, '60000000-0000-0000-0000-000000000004'::uuid, x.code, x.name, 'part',
+       '60000000-0000-0000-0000-000000000002'::uuid, x.pid
+FROM (VALUES
+  ('80000000-0000-0000-0000-000000000051'::uuid,'b-1','B1','80000000-0000-0000-0000-000000000041'::uuid),
+  ('80000000-0000-0000-0000-000000000052'::uuid,'b-2','B2','80000000-0000-0000-0000-000000000042'::uuid),
+  ('80000000-0000-0000-0000-000000000053'::uuid,'b-3','B3','80000000-0000-0000-0000-000000000043'::uuid),
+  ('80000000-0000-0000-0000-000000000054'::uuid,'b-4','B4','80000000-0000-0000-0000-000000000044'::uuid),
+  ('80000000-0000-0000-0000-000000000055'::uuid,'b-5','B5','80000000-0000-0000-0000-000000000045'::uuid),
+  ('80000000-0000-0000-0000-000000000056'::uuid,'b-6','B6','80000000-0000-0000-0000-000000000046'::uuid),
+  ('80000000-0000-0000-0000-000000000057'::uuid,'b-7','B7','80000000-0000-0000-0000-000000000047'::uuid),
+  ('80000000-0000-0000-0000-000000000058'::uuid,'b-8','B8','80000000-0000-0000-0000-000000000048'::uuid),
+  ('80000000-0000-0000-0000-000000000059'::uuid,'b-9','B9','80000000-0000-0000-0000-000000000049'::uuid)) AS x(oid, code, name, pid);
+
+SELECT expect_reject_msg('standard 4: a wheel with diameter_in of 0 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000051')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with diameter_in above 30 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000052')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with width_in of 0 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000053')$$,
+ 'width_in');
+SELECT expect_reject_msg('standard 4: a wheel with width_in above 20 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000054')$$,
+ 'width_in');
+SELECT expect_reject_msg('standard 4: a wheel with a malformed bolt pattern (5-120) is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000055')$$,
+ 'bolt_pattern');
+SELECT expect_reject_msg('standard 4: a wheel with offset_mm below -60 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000056')$$,
+ 'offset_mm');
+SELECT expect_reject_msg('standard 4: a wheel with offset_mm above 80 is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000057')$$,
+ 'offset_mm');
+
+SELECT expect_reject_msg('standard 4: a wheel with a negative diameter_in (-1) is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000058')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with a negative width_in (-1) is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000059')$$,
+ 'width_in');
+
+-- Standard 4, consistency in the other direction (migration 0005): once a product is
+-- offered, the record that justified the fitment cannot be revoked or deleted underneath it.
+-- Product 21 (W1) is offered by the accept case above, so it is the blocked one; product 22
+-- was never offered, so revoking its record is allowed.
+SELECT expect_reject_msg('standard 4: revoking the record behind an offered fitment is refused',
+ $$UPDATE compatibility_records SET verification_status='unverified'
+   WHERE product_id='80000000-0000-0000-0000-000000000021' AND generation_id='30000000-0000-0000-0000-000000000004'$$,
+ 'cannot be revoked or deleted while');
+SELECT expect_accept('standard 4: revoking a record for a product that is not offered is allowed',
+ $$UPDATE compatibility_records SET verification_status='unverified'
+   WHERE product_id='80000000-0000-0000-0000-000000000022' AND generation_id='30000000-0000-0000-0000-000000000004'$$);
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

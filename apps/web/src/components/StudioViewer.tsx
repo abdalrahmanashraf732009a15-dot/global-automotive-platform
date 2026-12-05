@@ -75,7 +75,6 @@ type Props = {
     coupe: string;
     suv: string;
     loading: string;
-    placeholder: string;
     stats: string;
     paint: string;
     paints: Record<string, string>;
@@ -797,9 +796,6 @@ export default function StudioViewer({ labels }: Props) {
         </label>
       </div>
       <div style={{ position: 'relative' }}>
-        {/* Standard 4, honest labelling: every studio model is a generic test model,
-            not a licensed asset, and that stays visible at every width. */}
-        <span className="placeholder-badge">{labels.placeholder}</span>
         {glState === null ? (
           <>
             <div

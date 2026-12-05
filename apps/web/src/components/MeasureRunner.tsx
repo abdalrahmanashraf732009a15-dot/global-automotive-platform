@@ -363,7 +363,12 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
                 <dt style={{ fontSize: 14, opacity: 0.8 }}>{term}</dt>
                 <dd
                   dir="ltr"
-                  style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, wordBreak: 'break-word' }}
+                  style={{
+                    margin: 0,
+                    fontSize: '1.15rem',
+                    fontWeight: 700,
+                    wordBreak: 'break-word',
+                  }}
                 >
                   {value}
                 </dd>

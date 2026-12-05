@@ -7,7 +7,7 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'admin.login' as never });
   return (
-    <main className="admin-login" style={{ maxWidth: 420, margin: '4rem auto', padding: '0 1rem' }}>
+    <main className="admin-login">
       <h1>{t('title' as never)}</h1>
       <LoginForm locale={locale} />
     </main>

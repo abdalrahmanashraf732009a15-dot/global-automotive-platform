@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CarArt } from '@/components/werks/CarArt';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {
   HeightSteps,
@@ -53,8 +52,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {/* A line break renders no space, so the accessible name of the
                   headline read "exactlyas". The explicit space keeps the two
                   lines one sentence for screen readers and for copy and paste. */}
-              {t('hero.title1')} <br />
-              {t('hero.title2')}
+              <span className="l1">{t('hero.title1')}</span> <br />
+              <span className="l2">{t('hero.title2')}</span>
             </h1>
             <p className="lede">{t('hero.lede')}</p>
             <div className="actions">
@@ -66,12 +65,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
           </div>
-          <div className="stage">
-            <div className="floor" aria-hidden="true" />
-            <div className="car">
-              <CarArt label={t('hero.artAlt')} />
-            </div>
-          </div>
+        </div>
+        {/* The car is our own CC-BY coupe (docs/licenses/3d-models.json),
+            rendered in the in-repo studio HDRI with a white rim light from
+            behind. It is decoration: the headline and the lede carry the
+            meaning, so it is a background image on an aria-hidden element
+            rather than an <img> with an empty alt. */}
+        <div className="hero-stage" aria-hidden="true" />
+        <div className="wrap">
           <ul className="meta">
             {steps.map((s) => (
               <li key={s.n}>

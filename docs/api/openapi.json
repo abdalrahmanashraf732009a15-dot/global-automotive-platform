@@ -994,37 +994,6 @@
           "health"
         ]
       }
-    },
-    "/builds/{id}/compare/{otherId}": {
-      "get": {
-        "operationId": "BuildsController_compare",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "otherId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Builds"
-        ]
-      }
     }
   },
   "info": {

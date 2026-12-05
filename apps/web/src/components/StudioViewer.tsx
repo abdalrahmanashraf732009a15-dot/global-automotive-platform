@@ -111,8 +111,13 @@ type Props = {
     presetCodes: Record<string, string>;
     /** True when the page rendered the stored camera presets, so the fallback row stays out of the way. */
     storedPresets: boolean;
+    /** Accessible name of the canvas: on an Arabic page it must not be the English literal. */
+    viewerLabel: string;
   };
 };
+
+/** The viewer's label set, so the page and the launcher share one type. */
+export type StudioViewerLabels = Props['labels'];
 
 type Three = typeof import('three');
 type MeasureData = {
@@ -915,7 +920,7 @@ export default function StudioViewer({ labels }: Props) {
           <div
             ref={mount}
             role="img"
-            aria-label="3D viewer"
+            aria-label={labels.viewerLabel}
             tabIndex={0}
             onKeyDown={onCanvasKey}
             style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}

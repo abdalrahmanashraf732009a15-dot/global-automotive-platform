@@ -37,6 +37,12 @@ spec would stay green. C1 closes that: it asserts the canvas is not mounted befo
 start control is used. It fails on main (1 canvas) and passes on the #61 head (0 canvases). It is
 added to the spec in the same commit as this note, and the comment in the spec says it is an addition.
 
+**Which of the eight would have caught it.** None of A's seven. If the measure page went back to
+mounting its canvas immediately, B1 still passes (the `h1` is visible), B2 still passes (no
+`studio-launch` test id exists either way) and B3 still passes (the Studio link is unaffected), and
+A1-A4 only ever look at `/en/studio`. C1 is the only assertion of the eight that fails when the
+measure page mounts early, which is why it exists.
+
 **Not verified here.** The spec was not executed through the Playwright runner in this audit; the
 seven checks were run directly against the two served builds. A green run of the spec itself is
 T3.2's proof, on the branch that adds it.

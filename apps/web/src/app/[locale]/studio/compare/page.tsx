@@ -44,13 +44,13 @@ export default async function StudioCompare({
     },
   };
   return (
-    <>
+    <div className="wrap page">
       <h1>{t('compare.title')}</h1>
       {a && b ? (
         <BuildCompare a={a} b={b} labels={labels} />
       ) : (
         <p className="note">{t('compare.none')}</p>
       )}
-    </>
+    </div>
   );
 }

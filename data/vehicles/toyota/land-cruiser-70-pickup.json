@@ -162,6 +162,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -325,6 +326,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -486,6 +488,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -636,6 +639,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -785,6 +789,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -936,6 +941,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -1085,6 +1091,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",

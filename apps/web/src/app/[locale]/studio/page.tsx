@@ -1,9 +1,20 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresets from '@/components/StudioPresets';
 import StudioViewer from '@/components/StudioViewer';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'studio' });
+  return { description: t('description') };
+}
 
 export default async function Studio({
   params,

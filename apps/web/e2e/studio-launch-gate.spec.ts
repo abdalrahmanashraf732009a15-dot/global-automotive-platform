@@ -16,13 +16,14 @@ test.describe('launch control', () => {
     page,
   }) => {
     await page.goto('/en/studio');
+    // the resting state: a poster and one control
     const launch = page.locator('section').getByRole('button').first();
     await expect(launch).toBeVisible({ timeout: 30_000 });
-    // nothing mounted yet: no canvas, and the viewer's window bridge is absent
+    await expect(page.locator('section img').first()).toBeVisible();
+    // give a viewer that mounts itself time to arrive, then assert it did not
+    await page.waitForTimeout(1_500);
     await expect(page.locator('canvas')).toHaveCount(0);
     expect(await page.evaluate(() => typeof window.__studio)).toBe('undefined');
-    // and the launch screen is what the visitor sees
-    await expect(page.locator('section img').first()).toBeVisible();
   });
 
   test('the measure page is exempt: it has no studio launch control', async ({ page }) => {

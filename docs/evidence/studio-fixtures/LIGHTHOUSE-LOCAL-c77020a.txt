@@ -1,0 +1,18 @@
+# Lighthouse via apps/web/scripts/lighthouse-ci.mjs, LOCAL, EMULATED mobile, software WebGL. Measured at commit c77020a759631454305b29d5b53e95ec932299a1. NOT CI. 3 runs per URL. Variance caveat: identical code has swung 0.67 to 0.98 on this machine.
+# OPEN DISCREPANCY: the served HTML and the DOM in headless Chrome both contain the new <meta name=description> in <head>, and a standalone Lighthouse run (SEO category only, same URLs) scored meta-description 1 and SEO 1.0. This script still reports meta-description 0 and SEO 0.91. Cause not found.
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 performance: median 0.690 (runs: 0.69, 0.70, 0.69) threshold 0.9 FAIL
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 seo: median 0.910 (runs: 0.91, 0.91, 0.91) threshold 1 FAIL
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 performance: median 0.960 (runs: 0.96, 0.95, 0.97) threshold 0.9 PASS
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 seo: median 0.910 (runs: 0.91, 0.91, 0.91) threshold 1 FAIL
+/en/studio?model=d0000000-0000-0000-0000-000000000001 performance: median 0.700 (runs: 0.70, 0.70, 0.69) threshold 0.9 FAIL
+/en/studio?model=d0000000-0000-0000-0000-000000000001 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/en/studio?model=d0000000-0000-0000-0000-000000000001 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/en/studio?model=d0000000-0000-0000-0000-000000000001 seo: median 0.910 (runs: 0.91, 0.91, 0.91) threshold 1 FAIL
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 performance: median 0.960 (runs: 0.96, 0.98, 0.96) threshold 0.9 PASS
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 seo: median 0.910 (runs: 0.91, 0.91, 0.91) threshold 1 FAIL

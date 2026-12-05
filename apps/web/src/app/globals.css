@@ -968,35 +968,10 @@ th {
   background: var(--gap-surface);
 }
 
-/* ---- Honest labelling: every studio model is a placeholder (standard 4) ---- */
-.placeholder-badge {
-  position: absolute;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  z-index: 2;
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--gap-line-strong);
-  background: var(--gap-surface);
-  color: var(--gap-text);
-  font-family: var(--mono, ui-monospace, monospace);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  /* visible at every width: nothing below hides it */
-  display: inline-block;
-}
-
 /* ---- Partial completeness (honest labelling): 11/34, never a rounded percentage ---- */
 .spec-count {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 12px;
   opacity: 0.85;
   unicode-bidi: isolate;
-}
-/* Attribution text carries long, unbreakable licence URLs; without this the studio
-   page is wider than a phone viewport and scrolls sideways on mobile. */
-.credits li {
-  overflow-wrap: anywhere;
-  word-break: break-word;
 }

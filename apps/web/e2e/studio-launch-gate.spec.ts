@@ -34,4 +34,17 @@ test.describe('launch control', () => {
     await expect(page.locator('[data-testid^="studio-launch"]')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Studio' }).first()).toBeVisible();
   });
+
+  test('the measure page does not mount its canvas before its own start control is used', async ({
+    page,
+  }) => {
+    // Added on 2026-12-06 during the T3.1 port. The two assertions above pass on a build whose
+    // measure page mounts the viewer straight away, because they only check that the studio's
+    // launch control is absent. The measure page has its own start control, and this asserts it
+    // still gates the canvas.
+    await page.goto('/en/studio/measure');
+    await expect(page.getByRole('button').first()).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(1_500);
+    await expect(page.locator('canvas')).toHaveCount(0);
+  });
 });

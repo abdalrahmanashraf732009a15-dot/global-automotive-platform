@@ -42,6 +42,12 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
+  /* Only two namespaces are read by a client component: CarsBrowser reads cars.*,
+     and the admin forms read admin.*. Every other string on these pages is rendered
+     on the server. Passing the whole bundle shipped every page's messages to the
+     browser and hydrated strings the page never reads. */
+  const all = messages as unknown as Record<string, unknown>;
+  const clientMessages = { cars: all.cars, admin: all.admin } as never;
   const m = messages as unknown as {
     brand: string;
     nav: { home: string; cars: string; studio: string; language: string };
@@ -51,14 +57,24 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <header>
             <strong>{m.brand}</strong>
             <nav aria-label="Main">
-              <Link href={`/${locale}`}>{m.nav.home}</Link>
-              <Link href={`/${locale}/cars`}>{m.nav.cars}</Link>
-              <Link href={`/${locale}/studio`}>{m.nav.studio}</Link>
-              <Link href={`/${other}`} lang={other} dir="auto">
+              {/* prefetch={false}: the header sits on every page, and prefetching three
+                  routes from each one asks the server to render those routes on the same
+                  machine that is still answering for this page. Navigation stays a client
+                  transition; it just stops being a speculative fetch. */}
+              <Link prefetch={false} href={`/${locale}`}>
+                {m.nav.home}
+              </Link>
+              <Link prefetch={false} href={`/${locale}/cars`}>
+                {m.nav.cars}
+              </Link>
+              <Link prefetch={false} href={`/${locale}/studio`}>
+                {m.nav.studio}
+              </Link>
+              <Link prefetch={false} href={`/${other}`} lang={other} dir="auto">
                 {m.nav.language}
               </Link>
             </nav>

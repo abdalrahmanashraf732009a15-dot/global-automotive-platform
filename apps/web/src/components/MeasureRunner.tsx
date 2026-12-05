@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { isWebGLAvailable } from '@/lib/webgl';
+import { deviceIdentity, isWebGLAvailable, probeWebGL, type WebGLProbe } from '@/lib/webgl';
 
 declare global {
   interface Window {
@@ -60,6 +60,33 @@ type Labels = {
   offlineNote: string;
   lodNames: [string, string, string];
   webglUnavailable: string;
+  /** Diagnostics: a refusal has to say why, in a form a person can screenshot. */
+  diagNoWebgl: string;
+  diagRuntime: string;
+  diagWebgl2: string;
+  diagWebgl: string;
+  diagRenderer: string;
+  diagVendor: string;
+  diagError: string;
+  diagDevice: string;
+  diagUa: string;
+  diagScreen: string;
+  diagYes: string;
+  diagNo: string;
+  diagRetry: string;
+};
+
+/** Everything a refusal has to show: what was asked, what answered, and what failed. */
+type Failure = {
+  kind: 'no-webgl' | 'runtime';
+  probe: WebGLProbe;
+  errorName: string;
+  errorMessage: string;
+  stack: string;
+  device: string;
+  ua: string;
+  dpr: number;
+  screen: string;
 };
 
 function percentile(sorted: number[], p: number): number {
@@ -67,11 +94,35 @@ function percentile(sorted: number[], p: number): number {
   return sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
 }
 
+/**
+ * Builds the diagnostic a refusal has to show. It probes WebGL again at the moment of
+ * failure (a context can be lost, not just absent), reads the renderer string when a
+ * context exists, and keeps the error itself instead of swallowing it: the old code showed
+ * one message for "no WebGL" and for every other exception, which is why a device that had
+ * WebGL and failed later still read as "3D is not available on this device".
+ */
+async function describeFailure(kind: Failure['kind'], e: unknown): Promise<Failure> {
+  const probe = probeWebGL();
+  const { model } = await deviceIdentity();
+  const err = e instanceof Error ? e : null;
+  return {
+    kind,
+    probe,
+    errorName: err ? err.name : e === null ? '' : 'Error',
+    errorMessage: err ? err.message : e === null ? '' : String(e),
+    stack: err?.stack ? err.stack.split('\n').slice(0, 4).join(' | ') : '',
+    device: model,
+    ua: navigator.userAgent,
+    dpr: window.devicePixelRatio,
+    screen: `${window.screen.width}x${window.screen.height}`,
+  };
+}
+
 export default function MeasureRunner({ labels }: { labels: Labels }) {
   const mount = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<string>('');
   const [result, setResult] = useState<MeasureResult | null>(null);
-  const [unsupported, setUnsupported] = useState(false);
+  const [failure, setFailure] = useState<Failure | null>(null);
   const [copied, setCopied] = useState(false);
   const started = useRef(false);
 
@@ -85,7 +136,7 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
     if (started.current) return;
     started.current = true;
     if (!isWebGLAvailable()) {
-      setUnsupported(true);
+      void describeFailure('no-webgl', null).then(setFailure);
       return;
     }
     let disposed = false;
@@ -257,9 +308,9 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
       window.__measure = finalResult;
       renderer.dispose();
       renderer.forceContextLoss();
-    })().catch((e) => {
+    })().catch((e: unknown) => {
       console.error('measure failed', e);
-      setUnsupported(true);
+      void describeFailure('runtime', e).then(setFailure);
     });
     return () => {
       disposed = true;
@@ -279,8 +330,52 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
   return (
     <div>
       <p>{labels.intro}</p>
-      {unsupported ? (
-        <p role="status">{labels.webglUnavailable}</p>
+      {failure ? (
+        <section data-testid="measure-diagnostic" aria-live="polite">
+          <p style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 12px' }}>
+            {failure.kind === 'no-webgl' ? labels.diagNoWebgl : labels.diagRuntime}
+          </p>
+          <dl style={{ margin: 0 }}>
+            {[
+              [labels.diagWebgl2, failure.probe.webgl2 ? labels.diagYes : labels.diagNo],
+              [labels.diagWebgl, failure.probe.webgl ? labels.diagYes : labels.diagNo],
+              [labels.diagRenderer, failure.probe.renderer],
+              [labels.diagVendor, failure.probe.vendor],
+              [
+                labels.diagError,
+                [failure.errorName, failure.errorMessage].filter(Boolean).join(': ') || '-',
+              ],
+              [labels.diagDevice, failure.device],
+              [labels.diagScreen, `${failure.screen} @${failure.dpr}x`],
+              [labels.diagUa, failure.ua],
+            ].map(([term, value]) => (
+              <div key={term} style={{ margin: '0 0 10px' }}>
+                <dt style={{ fontSize: 14, opacity: 0.8 }}>{term}</dt>
+                <dd
+                  dir="ltr"
+                  style={{
+                    margin: 0,
+                    fontSize: '1.35rem',
+                    fontWeight: 700,
+                    wordBreak: 'break-word',
+                  }}
+                >
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {failure.stack && (
+            <p dir="ltr" style={{ fontSize: 12, wordBreak: 'break-word' }}>
+              {failure.stack}
+            </p>
+          )}
+          <p>
+            <button type="button" className="btn" onClick={() => location.reload()}>
+              {labels.diagRetry}
+            </button>
+          </p>
+        </section>
       ) : (
         <>
           <div

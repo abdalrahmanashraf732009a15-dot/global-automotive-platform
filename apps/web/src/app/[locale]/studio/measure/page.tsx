@@ -29,6 +29,19 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
           offlineNote: t('offlineNote'),
           lodNames: [t('lodHigh'), t('lodMedium'), t('lodLow')],
           webglUnavailable: t('webglUnavailable'),
+          diagNoWebgl: t('diagNoWebgl'),
+          diagRuntime: t('diagRuntime'),
+          diagWebgl2: t('diagWebgl2'),
+          diagWebgl: t('diagWebgl'),
+          diagRenderer: t('diagRenderer'),
+          diagVendor: t('diagVendor'),
+          diagError: t('diagError'),
+          diagDevice: t('diagDevice'),
+          diagUa: t('diagUa'),
+          diagScreen: t('diagScreen'),
+          diagYes: t('diagYes'),
+          diagNo: t('diagNo'),
+          diagRetry: t('diagRetry'),
         }}
       />
     </>

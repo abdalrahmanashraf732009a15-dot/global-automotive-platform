@@ -32,6 +32,8 @@ one another, or compared across rows.
   own head, recorded with that head.
 - **Sandbox / emulated row** - the software-WebGL emulation in /studio, labelled EMULATED. It
   is not a device measurement.
-- **Real-device row** - the prepared, still-empty Samsung Galaxy A15 sheet in
-  `docs/REAL_DEVICE_SHEET.md`. It stays empty until the owner fills it with three runs per
-  LOD and the head SHA those runs were made on.
+- **Real-device page row** - the recorded run on the real-device page
+  (`apps/web/public/real-device`) on the owner's SM-A155F: one run per LOD, filled, and no head SHA
+  can be named because the numbers came from a Drive-hosted HTML file and not from a checkout.
+- **Real-device `/studio/measure` row (A15)** - still empty: it takes three runs per LOD and the
+  head SHA those runs were made on, and one run on the real-device page does not fill it.

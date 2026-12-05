@@ -4,9 +4,16 @@ Read from the GitHub API on 2026-12-06 between 00:49 and 00:50 EET. Eighteen ope
 sixteen: #63 and #64 were opened tonight after the reviewer counted. Nothing here proposes a
 disposition; that is T4.2.
 
-"Behind / ahead" is `git rev-list --left-right --count origin/main...<head>`: commits in main
-that the head lacks, then commits in the head that main lacks. "CI on head" is the newest run
-for that exact commit, with the number of runs GitHub holds for that commit in brackets.
+"Behind / ahead" is `git rev-list --left-right --count origin/main...<head>`. The **first** number
+is how many commits `main` has that the head does not, so the head is behind by that many. The
+**second** number is how many commits the head has that `main` does not, so the head is ahead by that
+many. Worked example: #63 reads `0 / 4`, which means main has nothing the head lacks and the head
+carries four commits main does not, so closing #63 drops four commits, the A15 row document among
+them. A `0` in the second column would be the only reading that means closing loses nothing, and no
+PR in this table has one.
+
+"CI on head" is the newest run for that exact commit, with the number of runs GitHub holds for that
+commit in brackets.
 
 | PR | Draft | Head | Base | Files | Behind / ahead | CI on head |
 | -- | ----- | ---- | ---- | ----- | -------------- | ---------- |
@@ -75,3 +82,7 @@ for that exact commit, with the number of runs GitHub holds for that commit in b
   twice, not two pieces of work.
 - **#31 has no CI run on its head** (`74afee16`). It is the only open PR where "is it green"
   cannot be answered from a run at all, as opposed to answered with a failure.
+- **#48 is based on `feat/s04-studio-compare-fitment`**, not on `main`, so its fate is tied to that
+  branch: it carries 49 commits that main does not, and merging or closing that branch decides what
+  happens to #48 as well. It is the only PR in the table based on a branch other than `main` or
+  `data/*`.

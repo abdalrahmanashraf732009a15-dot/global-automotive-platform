@@ -1,5 +1,16 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BuildCompare from '@/components/BuildCompare';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'studio' });
+  return { description: t('compare.description') };
+}
 
 /**
  * Standard 3: two saved builds side by side. ?a= and ?b= are build ids; with either

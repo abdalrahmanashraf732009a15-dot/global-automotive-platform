@@ -25,13 +25,13 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
     <>
       <p>{t('count', { count: filtered.length })}</p>
       <nav aria-label={t('make')}>
-        <Link className="badge" href={`/${locale}/cars`}>
+        <Link className={activeMake ? 'badge' : 'badge is-active'} href={`/${locale}/cars`}>
           {t('all')}
         </Link>
         {makes.map((m) => (
           <Link
             key={m}
-            className="badge"
+            className={activeMake === m.toLowerCase() ? 'badge is-active' : 'badge'}
             href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
           >
             {m}

@@ -41,9 +41,16 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (secret.length < 32 || secret.startsWith('change-me')) {
     throw new Error('JWT_ACCESS_SECRET must be set to a random value of at least 32 characters');
   }
+  /* The local fallback below is a development convenience. In production it is a silent
+     misconfiguration: the API would start against a database that does not exist, and the
+     first request would fail instead of the process refusing to boot. */
+  const databaseUrl = env.DATABASE_URL?.trim();
+  if (env.NODE_ENV === 'production' && !databaseUrl) {
+    throw new Error('DATABASE_URL must be set explicitly in production');
+  }
   return {
     port: Number(env.API_PORT ?? 4000),
-    databaseUrl: env.DATABASE_URL ?? 'postgresql://gap:gap_local_only@localhost:5432/gap_dev',
+    databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')
       .map((s) => s.trim())

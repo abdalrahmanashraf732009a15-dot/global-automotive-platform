@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { routing } from '@/i18n/routing';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
+import { MobileMenu } from '@/components/MobileMenu';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,6 +32,20 @@ export async function generateMetadata({
   };
 }
 
+type WerksMessages = {
+  brand: string;
+  nav: { home: string; cars: string; studio: string; language: string };
+  footer: { note: string };
+  werks: {
+    brand: string;
+    skip: string;
+    nav: { catalog: string; studio: string; mods: string; garage: string; menu: string };
+    langShort: string;
+    langLabel: string;
+    footer: { truth: string; sources: string; real: string; credits: string; rights: string };
+  };
+};
+
 export default async function LocaleLayout({
   children,
   params,
@@ -42,29 +57,87 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  const m = messages as unknown as {
-    brand: string;
-    nav: { home: string; cars: string; studio: string; language: string };
-    footer: { note: string };
+  const clientMessages = {
+    cars: (messages as Record<string, unknown>).cars,
+    admin: (messages as Record<string, unknown>).admin,
   };
+  const m = messages as unknown as WerksMessages;
+  const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
+  const otherDir = other === 'ar' ? 'rtl' : 'ltr';
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
-        <NextIntlClientProvider messages={messages}>
-          <header>
-            <strong>{m.brand}</strong>
-            <nav aria-label="Main">
-              <Link href={`/${locale}`}>{m.nav.home}</Link>
-              <Link href={`/${locale}/cars`}>{m.nav.cars}</Link>
-              <Link href={`/${locale}/studio`}>{m.nav.studio}</Link>
-              <Link href={`/${other}`} lang={other} dir="auto">
-                {m.nav.language}
+        {/* Only the namespaces a client component actually reads are handed to the
+            browser. The pages themselves are server components: they take their
+            strings from getTranslations on the server, so shipping the whole
+            message file (13 kB of Arabic, including the long werks arrays) was
+            payload the client never used and had to parse before it could hydrate. */}
+        <NextIntlClientProvider messages={clientMessages}>
+          <a className="skip" href="#content">
+            {w.skip}
+          </a>
+          <header className="top">
+            <div className="wrap inner">
+              <Link prefetch={false} className="brand" href={`/${locale}`}>
+                {w.brand}
               </Link>
-            </nav>
+              <nav className="links" aria-label={w.brand}>
+                <Link prefetch={false} href={`/${locale}/cars`}>
+                  {w.nav.catalog}
+                </Link>
+                <Link prefetch={false} href={`/${locale}/studio`}>
+                  {w.nav.studio}
+                </Link>
+                <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
+                <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
+              </nav>
+              {/* Below 760px the four links live here instead of the hidden nav.
+                  It is still a <details>/<summary>, so it toggles from the
+                  keyboard and works with JavaScript off; see
+                  components/MobileMenu.tsx for the small client wrapper that
+                  closes it when a link is followed. */}
+              <MobileMenu
+                label={w.nav.menu}
+                navLabel={w.brand}
+                links={[
+                  { href: `/${locale}/cars`, label: w.nav.catalog },
+                  { href: `/${locale}/studio`, label: w.nav.studio },
+                  { href: `/${locale}#modifications`, label: w.nav.mods },
+                  { href: `/${locale}#garage`, label: w.nav.garage },
+                ]}
+              />
+              {/* The language switch sits outside the nav so it stays reachable
+                  when the nav links are hidden on narrow screens. */}
+              {/* The accessible name must contain the visible text, or WCAG 2.5.3
+                  (label in name) fails and axe reports label-content-name-mismatch. */}
+              <Link
+                prefetch={false}
+                className="lang"
+                href={`/${other}`}
+                hrefLang={other}
+                lang={other}
+                dir={otherDir}
+              >
+                {w.langShort}
+                <span className="sr-only"> — {w.langLabel}</span>
+              </Link>
+            </div>
           </header>
           <main id="content">{children}</main>
-          <footer>{m.footer.note}</footer>
+          <footer>
+            <div className="wrap foot">
+              <p style={{ margin: 0, maxWidth: '46ch' }}>{w.footer.truth}</p>
+              <ul className="foot-links">
+                <li>{w.footer.sources}</li>
+                <li>{w.footer.real}</li>
+                <li>
+                  <Link href={`/${locale}/studio#credits`}>{w.footer.credits}</Link>
+                </li>
+                <li>© 2026</li>
+              </ul>
+            </div>
+          </footer>
         </NextIntlClientProvider>
       </body>
     </html>

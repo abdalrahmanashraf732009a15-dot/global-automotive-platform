@@ -6,16 +6,19 @@ import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
 import type { VehicleSummary } from '@/lib/api';
 
+export type CompletenessMap = Record<string, { filled: number; total: number }>;
+
 type Props = {
   locale: string;
   items: VehicleSummary[];
   makes: string[];
   activeMake: string | null;
+  completeness?: CompletenessMap;
 };
 
 /** Pure presentational list: used by the server Suspense fallback (unfiltered)
  *  and by CarsBrowser after hydration (filters via ?make=). */
-export function CarsListView({ locale, items, makes, activeMake }: Props) {
+export function CarsListView({ locale, items, makes, activeMake, completeness }: Props) {
   const t = useTranslations('cars');
   const filtered = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
   return (
@@ -52,6 +55,20 @@ export function CarsListView({ locale, items, makes, activeMake }: Props) {
                 </p>
                 <LevelBadge level={v.contentLevel} label={t('level', { level: v.contentLevel })} />{' '}
                 <Badge tone="verified">{t('verified')}</Badge>
+                {(() => {
+                  const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
+                  if (!c) return null;
+                  // Honest partial completeness: 11 of 34 fields, not a percentage that
+                  // hides how much is missing.
+                  return (
+                    <>
+                      {' '}
+                      <span className="spec-count" dir="ltr">
+                        {c.filled}/{c.total} {t('specsComplete')}
+                      </span>
+                    </>
+                  );
+                })()}
               </Link>
             </li>
           ))}

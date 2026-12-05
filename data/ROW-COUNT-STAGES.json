@@ -263,5 +263,13 @@
       "spec_blocks": 3,
       "after_identical_collapse": 3
     }
+  },
+  "totals": {
+    "parsed": 142,
+    "named": 133,
+    "spec_blocks": 85,
+    "collapsed": 93,
+    "pre_d3": 93,
+    "final": 76
   }
 }

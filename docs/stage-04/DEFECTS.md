@@ -7,10 +7,11 @@ looked at; until then it stays "fixed in code, rendering unverified".
 Status values: **open** · **fixed in `<commit>`** · **fixed in `<commit>`, still visible in an older
 build** · **fixed in `<commit>`, rendering unverified**.
 
-| id    | area                  | summary                                                                                                           | seen in                                                                                                                       | status                                                                                                                                                                            |
-| ----- | --------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                          | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                       |
-| UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — cost reproduced on `777a192` (EMULATED host); `firstFrameMs` under-reports when the stall lands past the boundary, so the 2.3x is a placement artifact, not a device trait |
+| id    | area                  | summary                                                                                                                                             | seen in                                                                                                                       | status                                                                                                                                                                                                                             |
+| ----- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                                                            | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                                                                        |
+| UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                   | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — cost reproduced on `777a192` (EMULATED host); `firstFrameMs` under-reports when the stall lands past the boundary, so the 2.3x is a placement artifact, not a device trait                                                  |
+| UI-03 | web, studio 3D assets | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — produced by whatever generated `coupe.low.glb`, so it belongs to the LOD generation pipeline; crops in `docs/evidence/studio/lod-coupe-high-vs-low-1440.png` and `docs/evidence/studio/lod-coupe-high-vs-low-1440-zoom.png` |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
 
@@ -163,3 +164,50 @@ D1–D10 were reported in the reviewer's Stage 04 order and closed on the data b
 evidence lives: `data/DEDUPE-LOG.md` for the merges and inherited values, `data/ROW-COUNTS.md` and
 `data/ROW-COUNT-STAGES.json` for the per-model row counts. They are tracked there rather than
 duplicated here.
+
+## UI-03 — the coupe's low LOD is missing bodywork
+
+**Seen.** Head `777a1921ca709c9ebfa08ba858075962e30c8a14`, served locally at `http://localhost:3000`,
+studio viewer at 1440x900, locale `en`, headless Chromium with software rendering. The viewer was
+pinned to each level with `?lod=0` and `?lod=2`, the same default camera preset (`360`), device pixel
+ratio 1, canvas element captured after a 12-second settle, one run per level.
+
+Crops: `docs/evidence/studio/lod-coupe-high-vs-low-1440.png` (the two levels side by side at the same
+scale) and `docs/evidence/studio/lod-coupe-high-vs-low-1440-zoom.png` (the same crop at 3x). In the low
+render the roof is black across its width, a black wedge sits over the rear glass, and the rear quarter
+is black where the high render shows red body and grey glass.
+
+**The comparison is controlled, so the difference is in the model.** Same viewport, same preset, same
+head, canvas only, one run per level. The red body's bounding box is x 497-699, y 187-283 in both
+captures (202x96 vs 201x96 px), so the car is framed identically. 8,445 of 515,304 pixels differ by
+more than 8/255 — 1.6 percent of the canvas, all inside the car's own box — with a mean absolute
+difference of 0.62/255. Background, floor and shadow are identical.
+
+**Where the difference comes from.** Measured in the files, not inferred from the pictures:
+
+- `coupe.high.glb` and `coupe.low.glb` carry the same 17 mesh nodes, the same names, the same roles.
+- Every node's transform is byte-identical between the two files (same translation, same rotation
+  quaternion, same 0.01 scale), so the low model is not posed or oriented differently.
+- Both files carry the same 11 materials with the same names, alpha modes and base colours, and the same
+  6 embedded images. The renderer is being given the same material set at both levels.
+- Fifteen of the seventeen meshes keep their full extent and are only decimated. Two do not:
+
+| Mesh                     | Vertices high → low | Extent high (X×Y×Z, model units) | Extent low          |
+| ------------------------ | ------------------- | -------------------------------- | ------------------- |
+| `Details_Azura_Chrome_0` | 2,945 → 335         | 146.4 × 207.5 × 74.5             | 78.2 × 59.6 × 71.4  |
+| `Details_Azura_Glass_0`  | 266 → 71            | 123.1 × 24.1 × 11.6              | 104.5 × 10.6 × 11.5 |
+
+**Hypothesis, not finding.** The chrome detail mesh at low covers roughly half the length and a third of
+the height it covers at high, and the small glass detail mesh shrinks in the same way. Surfaces that were
+covered at high may therefore be open at low, exposing the black interior or the black base material,
+which would read exactly as the black bands in the crops. This run did not prove that route; what it
+proved is that the difference is in the geometry's coverage and not in the camera, the pose, the
+materials or the lighting.
+
+**Who owns it.** Whatever generated `coupe.low.glb` — the LOD generation pipeline — and not the
+renderer. Nobody should try to clear this by adjusting materials, lighting or renderer settings: the
+materials are identical at both levels and the renderer is doing the same thing at both, so a renderer
+change would only hide the missing geometry on this one asset.
+
+**State.** open. No fix attempted. Recorded, not closed: Phase 5 decides nothing, and this row is here so
+the finding has an owner rather than living inside a Phase 5 brief.

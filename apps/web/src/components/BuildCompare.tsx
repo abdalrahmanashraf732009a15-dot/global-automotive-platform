@@ -1,4 +1,5 @@
-import { compareBuilds } from '@/lib/api';
+import type { BuildComparison } from '@/lib/api';
+import { apiWithAuth } from '@/lib/server-auth';
 
 /**
  * Two saved builds, side by side. Only the slots that differ are worth a row, so the
@@ -24,7 +25,12 @@ export default async function BuildCompare({
     slots: Record<string, string>;
   };
 }) {
-  const cmp = await compareBuilds(a, b);
+  /* The comparison reads two saved builds, so the API asks who is asking: this page
+     forwards the signed-in visitor's token. A visitor without a session, or one who may
+     not read both builds, gets the same "nothing to compare" state as a missing build
+     instead of a server error. */
+  const res = await apiWithAuth(`/builds/${a}/compare/${b}`);
+  const cmp: BuildComparison | null = res.ok ? ((await res.json()) as BuildComparison) : null;
   if (!cmp) {
     return (
       <section className="compare" data-compare="missing">

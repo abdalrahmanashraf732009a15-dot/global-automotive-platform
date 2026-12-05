@@ -75,11 +75,3 @@ export interface BuildComparison {
   rows: BuildComparisonRow[];
   changedCount: number;
 }
-
-/** Standard 3: the A-B comparison between two saved builds. */
-export async function compareBuilds(a: string, b: string): Promise<BuildComparison | null> {
-  const r = await fetch(`${base()}/builds/${a}/compare/${b}`, { next: { revalidate: 30 } });
-  if (r.status === 404 || r.status === 400) return null;
-  if (!r.ok) throw new Error(`API /builds/${a}/compare/${b} ${r.status}`);
-  return r.json();
-}

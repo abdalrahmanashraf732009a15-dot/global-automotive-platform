@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import type { BuildComparison, BuildComparisonRow } from './builds.types';
 
@@ -17,16 +17,35 @@ interface Row {
 /**
  * Standard 3's A-B comparison, as data. The SQL function compare_builds(uuid, uuid)
  * already decides the shape (one row per slot, both sides, a state); this service is
- * the API surface over it and adds the two refusals the function cannot make: a build
- * id that does not exist, and comparing a build with itself.
+ * the API surface over it and adds the refusals the function cannot make: a build id
+ * that does not exist, and a caller who is not allowed to read one of the two builds.
  */
 @Injectable()
 export class BuildsService {
   constructor(private readonly db: Db) {}
 
-  async exists(id: string): Promise<boolean> {
-    const rows = await this.db.query('SELECT 1 FROM saved_builds WHERE id = $1', [id]);
-    return rows.length === 1;
+  /**
+   * A comparison reads two builds, so the caller has to be allowed to read each of them:
+   * the owner, or anybody once the build is shared. unlisted is readable by whoever holds
+   * the id, which is what a comparison link is; public is readable by all.
+   * A build that does not exist is a 404 and a build the caller may not read is a 403:
+   * an authorisation refusal that pretends the build is missing hides the difference
+   * between a typo and someone else's build.
+   */
+  private async requireReadable(actorId: string, buildId: string): Promise<void> {
+    const rows = await this.db.query<{ user_id: string; visibility: string }>(
+      'SELECT user_id, visibility FROM saved_builds WHERE id = $1',
+      [buildId],
+    );
+    if (rows.length !== 1) throw new NotFoundException(`saved build ${buildId} does not exist`);
+    const { user_id: ownerId, visibility } = rows[0];
+    const shared = visibility === 'public' || visibility === 'unlisted';
+    if (ownerId !== actorId && !shared) {
+      throw new ForbiddenException({
+        code: 'BUILD_NOT_READABLE',
+        message: `you are not allowed to read saved build ${buildId}`,
+      });
+    }
   }
 
   /** The stored configuration a comparison runs on: the build's newest version. */
@@ -44,10 +63,11 @@ export class BuildsService {
     return rows[0].id;
   }
 
-  async compare(buildA: string, buildB: string): Promise<BuildComparison> {
-    for (const id of [buildA, buildB]) {
-      if (!(await this.exists(id))) throw new NotFoundException(`saved build ${id} does not exist`);
-    }
+  async compare(actorId: string, buildA: string, buildB: string): Promise<BuildComparison> {
+    /* Sequential on purpose: the first unreadable build is the one named in the refusal,
+       so the answer points at the build that actually stopped the comparison. */
+    await this.requireReadable(actorId, buildA);
+    await this.requireReadable(actorId, buildB);
     /* compare_builds takes configuration ids, not build ids. Passing the build ids
        straight through would silently compare two ids that never match a selection and
        return an empty result that reads as "identical". */

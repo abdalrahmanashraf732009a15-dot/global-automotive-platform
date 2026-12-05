@@ -48,6 +48,13 @@
     "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
     "model": "Model",
     "lod": "Detail level",
+    "launch": {
+      "cta": "Start 3D customisation",
+      "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
+      "posterAlt": "Coupe test model in a studio view",
+      "back": "Back to the image",
+      "viewerLabel": "3D customisation viewer"
+    },
     "coupe": "Generic coupe",
     "suv": "Generic SUV",
     "loading": "Loading model…",

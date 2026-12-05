@@ -224,17 +224,29 @@ describe('API contract vs docs/api/openapi.json', () => {
       .expect(404);
     check('GET', '/studio/models/{modelId}/camera-presets', 404, noModel.body);
 
-    // Stage 04 criterion 3: A-B comparison refuses what the SQL function cannot.
+    // Stage 04 criterion 3: A-B comparison refuses what the SQL function cannot, and
+    // (IDOR fix) refuses a caller who is not allowed to read both of the builds.
     const badCompare = await request(http)
       .get(`/builds/not-a-uuid/compare/${randomUUID()}`)
+      .set(bearer(userTok))
       .expect(400);
     check('GET', '/builds/{id}/compare/{otherId}', 400, badCompare.body);
+    const anonCompare = await request(http).get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`);
+    expect(anonCompare.status).toBe(401);
+    check('GET', '/builds/{id}/compare/{otherId}', 401, anonCompare.body);
     const missingCompare = await request(http)
       .get(`/builds/${randomUUID()}/compare/${randomUUID()}`)
+      .set(bearer(userTok))
       .expect(404);
     check('GET', '/builds/{id}/compare/{otherId}', 404, missingCompare.body);
+    const foreignCompare = await request(http)
+      .get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`)
+      .set(bearer(plainTok));
+    expect(foreignCompare.status).toBe(403);
+    check('GET', '/builds/{id}/compare/{otherId}', 403, foreignCompare.body);
     const compare = await request(http)
       .get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`)
+      .set(bearer(userTok))
       .expect(200);
     check('GET', '/builds/{id}/compare/{otherId}', 200, compare.body);
     expect(compare.body.buildA).toBe(buildIds[0]);

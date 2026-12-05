@@ -4,7 +4,7 @@ import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresets from '@/components/StudioPresets';
-import StudioViewer from '@/components/StudioViewer';
+import StudioLaunch from '@/components/StudioLaunch';
 
 export async function generateMetadata({
   params,
@@ -69,8 +69,18 @@ export default async function Studio({
           }}
         />
       )}
-      <StudioViewer
+      {/* Option A: at rest this is a poster still and one control. The viewer and its
+          three.js chunk are fetched only when the visitor asks for them. */}
+      <StudioLaunch
         labels={{
+          cta: t('launch.cta'),
+          hint: t('launch.hint'),
+          posterAlt: t('launch.posterAlt'),
+          back: t('launch.back'),
+          viewerLabel: t('launch.viewerLabel'),
+          webglFallback: t('webglUnavailable'),
+        }}
+        viewerLabels={{
           model: t('model'),
           lod: t('lod'),
           coupe: t('coupe'),
@@ -112,6 +122,7 @@ export default async function Studio({
           contextLost: t('contextLost'),
           presetCodes: t.raw('presets.codes') as Record<string, string>,
           storedPresets: Boolean(model),
+          viewerLabel: t('launch.viewerLabel'),
         }}
       />
       <h2>{t('credits')}</h2>

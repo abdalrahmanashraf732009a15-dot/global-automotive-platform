@@ -145,6 +145,7 @@
       },
       "unavailable": [
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_basis",
@@ -325,6 +326,7 @@
       },
       "unavailable": [
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_basis",
@@ -333,6 +335,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission",
+        "transmission_code",
         "width_with_mirrors_mm",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
@@ -472,6 +475,7 @@
       },
       "unavailable": [
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_basis",
@@ -480,6 +484,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission",
+        "transmission_code",
         "width_with_mirrors_mm",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",

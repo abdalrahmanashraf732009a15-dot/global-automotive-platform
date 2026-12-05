@@ -131,6 +131,7 @@
       "unavailable": [
         "body_style",
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -275,6 +276,7 @@
       "unavailable": [
         "body_style",
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_ps",
@@ -423,6 +425,7 @@
       "unavailable": [
         "body_style",
         "fuel_type",
+        "electrification",
         "displacement_cc",
         "cylinders",
         "power_ps",

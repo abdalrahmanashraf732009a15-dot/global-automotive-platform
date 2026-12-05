@@ -104,6 +104,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -251,6 +252,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -383,6 +385,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",

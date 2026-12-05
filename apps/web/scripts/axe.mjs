@@ -63,6 +63,33 @@ async function check(url, label) {
   await page.close();
 }
 
+// Optional: sign in before auditing, so a page that needs a session is measured in its
+// real state instead of its signed-out fallback. The A-B comparison page reads builds
+// through the authenticated API, so without this it can only ever show "nothing to
+// compare" and the populated view never gets audited at all.
+const loginEmail = process.env.AXE_LOGIN_EMAIL ?? '';
+const loginPassword = process.env.AXE_LOGIN_PASSWORD ?? '';
+if (loginEmail && loginPassword) {
+  const page = await browser.newPage();
+  await page.goto(`${base}/ar/login`, { waitUntil: 'networkidle0', timeout: 120000 });
+  /* The submit button stays disabled until the form hydrates, so a click sent before that
+     is swallowed and the run continues signed out while still printing "signed in". */
+  await page.waitForSelector('button[type=submit]:not([disabled])', { timeout: 60000 });
+  await page.type('input[type=email]', loginEmail);
+  await page.type('input[type=password]', loginPassword);
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'networkidle0', timeout: 120000 }).catch(() => {}),
+    page.click('button[type=submit]'),
+  ]);
+  const jar = await browser.cookies();
+  const session = jar.find((c) => c.name === 'gap_access');
+  if (!session) {
+    throw new Error(`sign-in failed: no gap_access cookie after submitting ${loginEmail}`);
+  }
+  console.log(`signed in as ${loginEmail} (gap_access cookie set for ${session.domain})`);
+  await page.close();
+}
+
 if (storybook) {
   // Run against every story in the built Storybook (or a dev server on BASE).
   const index = await (await fetch(`${base}/index.json`)).json();

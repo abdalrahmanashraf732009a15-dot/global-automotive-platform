@@ -13,6 +13,8 @@ declare global {
 }
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
+/** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
+type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -77,6 +79,8 @@ type Props = {
     lod: string;
     coupe: string;
     suv: string;
+    testSport: string;
+    testSuv: string;
     loading: string;
     stats: string;
     paint: string;
@@ -128,7 +132,7 @@ type MeasureData = {
 
 export default function StudioViewer({ labels }: Props) {
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<'coupe' | 'suv'>('coupe');
+  const [model, setModel] = useState<ModelId>('coupe');
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -845,13 +849,11 @@ export default function StudioViewer({ labels }: Props) {
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
         <label>
           {labels.model}{' '}
-          <select
-            style={sel}
-            value={model}
-            onChange={(e) => setModel(e.target.value as 'coupe' | 'suv')}
-          >
+          <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
             <option value="coupe">{labels.coupe}</option>
             <option value="suv">{labels.suv}</option>
+            <option value="test_sport_001">{labels.testSport}</option>
+            <option value="test_suv_001">{labels.testSuv}</option>
           </select>
         </label>
         <label>

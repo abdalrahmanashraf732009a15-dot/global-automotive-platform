@@ -121,7 +121,9 @@
       },
       "description": "Compare two saved builds side by side, slot by slot and option by option, with the differences marked."
     },
-    "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars."
+    "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
+    "testSport": "TEST SPORT 001",
+    "testSuv": "TEST SUV 001"
   },
   "admin": {
     "login": {

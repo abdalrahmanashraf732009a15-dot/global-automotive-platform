@@ -330,3 +330,15 @@ th {
 .compare-table th:nth-child(3) {
   width: 26%;
 }
+
+/* The placeholder badge is the same chip in both locales. It read as a yellow chip on the
+   Arabic page and as plain bold text on the English one; the element is identical, so the
+   treatment is stated once instead of being inherited differently per direction. */
+.placeholder-chip {
+  display: inline-block;
+  background: #fde68a;
+  color: #111827;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}

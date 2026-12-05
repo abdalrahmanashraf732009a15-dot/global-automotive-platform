@@ -251,6 +251,9 @@
     "diagScreen": "Screen",
     "diagYes": "available",
     "diagNo": "not available",
-    "diagRetry": "Try again"
+    "diagRetry": "Try again",
+    "buildLabel": "Build",
+    "start": "Start the measurement",
+    "preTitle": "Before it starts: what this device reports"
   }
 }

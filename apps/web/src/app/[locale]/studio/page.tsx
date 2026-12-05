@@ -49,7 +49,7 @@ export default async function Studio({
           constant, so it disappears only when the asset is approved for production. */}
       {placeholders.length > 0 && (
         <p data-placeholder-assets={placeholders.map((a) => a.id).join(' ')}>
-          <strong data-placeholder="true" dir="ltr">
+          <strong className="placeholder-chip" data-placeholder="true" dir="ltr">
             {t('placeholder')}
           </strong>{' '}
           <span className="note">{t('placeholderNote')}</span>

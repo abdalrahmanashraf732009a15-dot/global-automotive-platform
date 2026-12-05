@@ -74,6 +74,9 @@ type Labels = {
   diagYes: string;
   diagNo: string;
   diagRetry: string;
+  buildLabel: string;
+  start: string;
+  preTitle: string;
 };
 
 /** Everything a refusal has to show: what was asked, what answered, and what failed. */
@@ -123,6 +126,11 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
   const [phase, setPhase] = useState<string>('');
   const [result, setResult] = useState<MeasureResult | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
+  /* Nothing runs before a press: a page that pulls a 2k HDRI, a high-detail model and a
+     30-second orbit on load spends a visitor's data and battery without being asked, and on
+     a device that cannot finish it starts a run the visitor never sees. */
+  const [armed, setArmed] = useState(false);
+  const [pre, setPre] = useState<{ probe: WebGLProbe; device: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const started = useRef(false);
 
@@ -133,6 +141,15 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
   }, []);
 
   useEffect(() => {
+    void (async () => {
+      const probe = probeWebGL();
+      const { model } = await deviceIdentity();
+      setPre({ probe, device: model });
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (!armed) return;
     if (started.current) return;
     started.current = true;
     if (!isWebGLAvailable()) {
@@ -316,7 +333,7 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
       disposed = true;
       cancelAnimationFrame(raf);
     };
-  }, [labels]);
+  }, [armed, labels]);
 
   const fmt = (template: string, r: LodResult) =>
     template
@@ -330,7 +347,36 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
   return (
     <div>
       <p>{labels.intro}</p>
-      {failure ? (
+      {!armed ? (
+        <section aria-live="polite">
+          <p style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 12px' }}>
+            {labels.preTitle}
+          </p>
+          <dl style={{ margin: '0 0 16px' }}>
+            {[
+              [labels.diagWebgl2, pre?.probe.webgl2 ? labels.diagYes : labels.diagNo],
+              [labels.diagWebgl, pre?.probe.webgl ? labels.diagYes : labels.diagNo],
+              [labels.diagRenderer, pre?.probe.renderer ?? '-'],
+              [labels.diagDevice, pre?.device ?? '-'],
+            ].map(([term, value]) => (
+              <div key={term} style={{ margin: '0 0 10px' }}>
+                <dt style={{ fontSize: 14, opacity: 0.8 }}>{term}</dt>
+                <dd
+                  dir="ltr"
+                  style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, wordBreak: 'break-word' }}
+                >
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            <button type="button" className="btn" onClick={() => setArmed(true)}>
+              {labels.start}
+            </button>
+          </p>
+        </section>
+      ) : failure ? (
         <section data-testid="measure-diagnostic" aria-live="polite">
           <p style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 12px' }}>
             {failure.kind === 'no-webgl' ? labels.diagNoWebgl : labels.diagRuntime}

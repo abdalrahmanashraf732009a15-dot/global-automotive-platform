@@ -39,7 +39,7 @@
   "retrieved_at": "2026-12-04",
   "models": 35,
   "variants": 82,
-  "values_present": 1316,
+  "values_present": 1318,
   "values_possible": 2788,
   "values_without_source": 0,
   "partial_records": [
@@ -57,7 +57,7 @@
       "model": "Q5",
       "market": "Middle East",
       "variant": "Q5",
-      "published": 12,
+      "published": 13,
       "of": 34,
       "level": "partial"
     },
@@ -66,7 +66,7 @@
       "model": "3 Series",
       "market": "Saudi Arabia",
       "variant": "320i",
-      "published": 9,
+      "published": 10,
       "of": 34,
       "level": "partial"
     },
@@ -784,7 +784,7 @@
   ],
   "per_field": {
     "body_style": {
-      "variants": 16,
+      "variants": 17,
       "of": 82
     },
     "fuel_type": {
@@ -808,7 +808,7 @@
       "of": 82
     },
     "engine_description": {
-      "variants": 77,
+      "variants": 78,
       "of": 82
     },
     "power_hp": {
@@ -933,14 +933,14 @@
       "model": "Q5",
       "market": "Middle East",
       "variants": 1,
-      "values_present": 12
+      "values_present": 13
     },
     {
       "make": "bmw",
       "model": "3 Series",
       "market": "Saudi Arabia",
       "variants": 1,
-      "values_present": 9
+      "values_present": 10
     },
     {
       "make": "bmw",

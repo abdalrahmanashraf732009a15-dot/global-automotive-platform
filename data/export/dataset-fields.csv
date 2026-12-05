@@ -20,6 +20,7 @@ audi,Q5,Middle East,Q5,body_style,SUV,,https://media.audi.com/is/content/audi/co
 audi,Q5,Middle East,Q5,fuel_type,Petrol,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Engine management | Fully electronic petrol
 audi,Q5,Middle East,Q5,displacement_cc,1984,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Displacement | 1984 cm3
 audi,Q5,Middle East,Q5,cylinders,4,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Engine type | Inline 4-cylinder engine
+audi,Q5,Middle East,Q5,engine_description,Inline 4-cylinder engine,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Engine type | Inline 4-cylinder engine
 audi,Q5,Middle East,Q5,power_hp,204,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Maximum power | 150 kW (204 hp) at 4300 - 6000 rpm
 audi,Q5,Middle East,Q5,power_basis,engine,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,the row is the engine's maximum power
 audi,Q5,Middle East,Q5,torque_nm,340,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Max. torque | 340 / 2000 - 4000 rpm
@@ -28,6 +29,7 @@ audi,Q5,Middle East,Q5,transmission,7-speed S tronic,,https://media.audi.com/is/
 audi,Q5,Middle East,Q5,drivetrain,quattro all-wheel drive,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Drive Type | quattro all-wheel drive
 audi,Q5,Middle East,Q5,acceleration_0_100_kph_s,7.2,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Acceleration 0-100 km | 7.2 s
 audi,Q5,Middle East,Q5,top_speed_kph,226,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Top speed | 226 km / h
+bmw,3 Series,Saudi Arabia,320i,body_style,Saloon,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)
 bmw,3 Series,Saudi Arabia,320i,electrification,none,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,With mild hybrid technology: '-'
 bmw,3 Series,Saudi Arabia,320i,displacement_cc,1998,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,Capacity cm3 1998
 bmw,3 Series,Saudi Arabia,320i,cylinders,4,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,Cylinders/valves 4/4

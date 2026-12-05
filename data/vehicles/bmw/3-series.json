@@ -101,6 +101,15 @@
           "hand_entered": true,
           "page": 22,
           "page_label": "42 | 43"
+        },
+        "body_style": {
+          "value": "Saloon",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "evidence": "page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)",
+          "hand_entered": true,
+          "page": 22,
+          "page_label": "42 | 43"
         }
       },
       "unavailable": {
@@ -119,7 +128,15 @@
         "model_year": "The brochure states no model year for this column.",
         "price_min": "No price in this document.",
         "price_max": "No price in this document.",
-        "price_currency": "No price in this document."
+        "price_currency": "No price in this document.",
+        "displacement_l": "Only cc is printed (Capacity cm3).",
+        "power_ps": "Only kW and hp are printed, in the form 135 (184).",
+        "torque_front_nm": "Not listed; no per-axle torque row.",
+        "torque_rear_nm": "Not listed; no per-axle torque row.",
+        "transmission_code": "Not read as a code; the table prints the marketing name (Steptronic) in a row that was not mapped to this column.",
+        "drivetrain_code": "Not listed as a code; the table prints Rear-wheel / all-wheel in a row that was not mapped to this column.",
+        "width_with_mirrors_mm": "Dimensions were not read from this document.",
+        "fuel_consumption_km_per_l": "Not read; the table prints consumption in a unit and column layout that was not mapped, and no km per litre figure was derived."
       },
       "measurement_definition": "Values as printed in the BMW 3 Series Saloon brochure technical data table, read from the column whose x-position matches the '320i' header. No conversion applied.",
       "notes": "Only the rows this reading could place unambiguously in the 320i column are recorded. Column assignment was checked against the x-position of every value rather than the visual order, because the header labels are printed vertically.",

@@ -322,6 +322,15 @@
               "hand_entered": true,
               "page": 5,
               "page_label": "Technical specifications"
+            },
+            "engine_description": {
+              "value": "Inline 4-cylinder engine",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Engine type | Inline 4-cylinder engine",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
             }
           },
           "unavailable": {
@@ -355,7 +364,7 @@
             "method": "pdftotext -layout, page 5, single-column table"
           },
           "spec_completeness": {
-            "published": 12,
+            "published": 13,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -473,6 +482,15 @@
               "hand_entered": true,
               "page": 22,
               "page_label": "42 | 43"
+            },
+            "body_style": {
+              "value": "Saloon",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
             }
           },
           "unavailable": {
@@ -491,7 +509,15 @@
             "model_year": "The brochure states no model year for this column.",
             "price_min": "No price in this document.",
             "price_max": "No price in this document.",
-            "price_currency": "No price in this document."
+            "price_currency": "No price in this document.",
+            "displacement_l": "Only cc is printed (Capacity cm3).",
+            "power_ps": "Only kW and hp are printed, in the form 135 (184).",
+            "torque_front_nm": "Not listed; no per-axle torque row.",
+            "torque_rear_nm": "Not listed; no per-axle torque row.",
+            "transmission_code": "Not read as a code; the table prints the marketing name (Steptronic) in a row that was not mapped to this column.",
+            "drivetrain_code": "Not listed as a code; the table prints Rear-wheel / all-wheel in a row that was not mapped to this column.",
+            "width_with_mirrors_mm": "Dimensions were not read from this document.",
+            "fuel_consumption_km_per_l": "Not read; the table prints consumption in a unit and column layout that was not mapped, and no km per litre figure was derived."
           },
           "measurement_definition": "Values as printed in the BMW 3 Series Saloon brochure technical data table, read from the column whose x-position matches the '320i' header. No conversion applied.",
           "notes": "Only the rows this reading could place unambiguously in the 320i column are recorded. Column assignment was checked against the x-position of every value rather than the visual order, because the header labels are printed vertically.",
@@ -501,7 +527,7 @@
             "method": "pdftotext -bbox word positions, page 22, column x 235-275"
           },
           "spec_completeness": {
-            "published": 9,
+            "published": 10,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -3016,7 +3042,8 @@
             "fuel_consumption_km_per_l": "Not listed in this table.",
             "price_min": "No price is shown in the fetched page text.",
             "price_max": "No price is shown in the fetched page text.",
-            "price_currency": "No price is shown in the fetched page text."
+            "price_currency": "No price is shown in the fetched page text.",
+            "engine_description": "No engine type or engine code row is printed on the page; only engine size and cylinder count are given."
           },
           "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",
           "notes": "Every value comes from the single table on the page, so no column mapping was needed this time: one variant, one column. Width is recorded twice because the table prints both, with and without mirrors.",

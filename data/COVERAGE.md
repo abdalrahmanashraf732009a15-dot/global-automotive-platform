@@ -8,21 +8,21 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **35**
 - Variants (trims / engine versions as listed on the source page): **82**
-- Field values present: **1316** of 2788 possible (47.2%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1316 of 1316** (100.0%)
+- Field values present: **1318** of 2788 possible (47.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1318 of 1318** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
 | Field                     | Variants |   % |
 | ------------------------- | -------: | --: |
-| body_style                |  16 / 82 | 20% |
+| body_style                |  17 / 82 | 21% |
 | fuel_type                 |  43 / 82 | 52% |
 | electrification           |   4 / 82 |  5% |
 | displacement_l            |  71 / 82 | 87% |
 | displacement_cc           |   9 / 82 | 11% |
 | cylinders                 |  58 / 82 | 71% |
-| engine_description        |  77 / 82 | 94% |
+| engine_description        |  78 / 82 | 95% |
 | power_hp                  |  78 / 82 | 95% |
 | power_basis               |  55 / 82 | 67% |
 | power_ps                  |   3 / 82 |  4% |
@@ -56,8 +56,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | Make          | Model                  | Market               | Variants | Fields present | % of possible |
 | ------------- | ---------------------- | -------------------- | -------: | -------------: | ------------: |
 | audi          | A6 Sedan               | Germany              |        1 |             17 |           50% |
-| audi          | Q5                     | Middle East          |        1 |             12 |           35% |
-| bmw           | 3 Series               | Saudi Arabia         |        1 |              9 |           26% |
+| audi          | Q5                     | Middle East          |        1 |             13 |           38% |
+| bmw           | 3 Series               | Saudi Arabia         |        1 |             10 |           29% |
 | bmw           | X6                     | Saudi Arabia         |        1 |             11 |           32% |
 | chery         | Tiggo 7 Pro            | Egypt                |        1 |             11 |           32% |
 | chevrolet     | Tahoe                  | Middle East (Arabia) |        1 |              4 |           12% |
@@ -100,8 +100,8 @@ It is never presented as a full spec sheet.
 | Make          | Model                  | Variant                                         | Published |  Of | Level   |
 | ------------- | ---------------------- | ----------------------------------------------- | --------: | --: | ------- |
 | audi          | A6 Sedan               | A6 Sedan TFSI quattro 200 kW S tronic           |        17 |  34 | partial |
-| audi          | Q5                     | Q5                                              |        12 |  34 | partial |
-| bmw           | 3 Series               | 320i                                            |         9 |  34 | partial |
+| audi          | Q5                     | Q5                                              |        13 |  34 | partial |
+| bmw           | 3 Series               | 320i                                            |        10 |  34 | partial |
 | bmw           | X6                     | M50i                                            |        11 |  34 | partial |
 | chery         | Tiggo 7 Pro            | MODEL-LEVEL                                     |        11 |  34 | partial |
 | chevrolet     | Tahoe                  | model-level (page lists no per-trim spec table) |         4 |  34 | partial |

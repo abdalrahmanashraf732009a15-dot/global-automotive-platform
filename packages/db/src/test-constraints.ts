@@ -5,12 +5,12 @@ import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 
 /**
- * Runs the 85 constraint tests (packages/db/tests/constraint_tests.sql) on an empty
- * database built ONLY by the migrations. Fails unless exactly 76 rows exist and
+ * Runs the 87 constraint tests (packages/db/tests/constraint_tests.sql) on an empty
+ * database built ONLY by the migrations. Fails unless exactly 78 rows exist and
  * every one passed. 75 of them come from expect_reject / expect_accept /
  * expect_reject_msg calls; the partial-index test inserts its own row directly.
  */
-const EXPECTED = 85;
+const EXPECTED = 87;
 const db = await createScratchDb('gap_constraints');
 let failed = true;
 try {

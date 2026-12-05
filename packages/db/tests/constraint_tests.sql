@@ -446,7 +446,9 @@ INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES
  ('80000000-0000-0000-0000-000000000044','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B4','Wheel width too large','wheel-width-large'),
  ('80000000-0000-0000-0000-000000000045','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B5','Wheel malformed PCD','wheel-pcd-malformed'),
  ('80000000-0000-0000-0000-000000000046','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B6','Wheel offset too small','wheel-offset-small'),
- ('80000000-0000-0000-0000-000000000047','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B7','Wheel offset too large','wheel-offset-large');
+ ('80000000-0000-0000-0000-000000000047','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B7','Wheel offset too large','wheel-offset-large'),
+ ('80000000-0000-0000-0000-000000000048','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B8','Wheel diameter negative','wheel-diameter-negative'),
+ ('80000000-0000-0000-0000-000000000049','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B9','Wheel width negative','wheel-width-negative');
 
 INSERT INTO product_specifications (product_id,definition_id,value_number,value_text)
 SELECT x.pid, sd.id, x.num, x.txt
@@ -478,7 +480,15 @@ FROM (VALUES
   ('80000000-0000-0000-0000-000000000047','diameter_in',19,NULL),
   ('80000000-0000-0000-0000-000000000047','width_in',8.5,NULL),
   ('80000000-0000-0000-0000-000000000047','bolt_pattern',NULL,'5x120'),
-  ('80000000-0000-0000-0000-000000000047','offset_mm',81,NULL)
+  ('80000000-0000-0000-0000-000000000047','offset_mm',81,NULL),
+  ('80000000-0000-0000-0000-000000000048','diameter_in',-1,NULL),
+  ('80000000-0000-0000-0000-000000000048','width_in',8.5,NULL),
+  ('80000000-0000-0000-0000-000000000048','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000048','offset_mm',35,NULL),
+  ('80000000-0000-0000-0000-000000000049','diameter_in',19,NULL),
+  ('80000000-0000-0000-0000-000000000049','width_in',-1,NULL),
+  ('80000000-0000-0000-0000-000000000049','bolt_pattern',NULL,'5x120'),
+  ('80000000-0000-0000-0000-000000000049','offset_mm',35,NULL)
 ) AS x(pid, code, num, txt)
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
@@ -490,7 +500,9 @@ FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000044'::uuid),
              ('80000000-0000-0000-0000-000000000045'::uuid),
              ('80000000-0000-0000-0000-000000000046'::uuid),
-             ('80000000-0000-0000-0000-000000000047'::uuid)) AS x(pid);
+             ('80000000-0000-0000-0000-000000000047'::uuid),
+             ('80000000-0000-0000-0000-000000000048'::uuid),
+             ('80000000-0000-0000-0000-000000000049'::uuid)) AS x(pid);
 
 INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id)
 SELECT x.oid, '60000000-0000-0000-0000-000000000004'::uuid, x.code, x.name, 'part',
@@ -502,7 +514,9 @@ FROM (VALUES
   ('80000000-0000-0000-0000-000000000054'::uuid,'b-4','B4','80000000-0000-0000-0000-000000000044'::uuid),
   ('80000000-0000-0000-0000-000000000055'::uuid,'b-5','B5','80000000-0000-0000-0000-000000000045'::uuid),
   ('80000000-0000-0000-0000-000000000056'::uuid,'b-6','B6','80000000-0000-0000-0000-000000000046'::uuid),
-  ('80000000-0000-0000-0000-000000000057'::uuid,'b-7','B7','80000000-0000-0000-0000-000000000047'::uuid)) AS x(oid, code, name, pid);
+  ('80000000-0000-0000-0000-000000000057'::uuid,'b-7','B7','80000000-0000-0000-0000-000000000047'::uuid),
+  ('80000000-0000-0000-0000-000000000058'::uuid,'b-8','B8','80000000-0000-0000-0000-000000000048'::uuid),
+  ('80000000-0000-0000-0000-000000000059'::uuid,'b-9','B9','80000000-0000-0000-0000-000000000049'::uuid)) AS x(oid, code, name, pid);
 
 SELECT expect_reject_msg('standard 4: a wheel with diameter_in of 0 is refused',
  $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000051')$$,
@@ -525,6 +539,13 @@ SELECT expect_reject_msg('standard 4: a wheel with offset_mm below -60 is refuse
 SELECT expect_reject_msg('standard 4: a wheel with offset_mm above 80 is refused',
  $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000057')$$,
  'offset_mm');
+
+SELECT expect_reject_msg('standard 4: a wheel with a negative diameter_in (-1) is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000058')$$,
+ 'diameter_in');
+SELECT expect_reject_msg('standard 4: a wheel with a negative width_in (-1) is refused',
+ $$INSERT INTO vehicle_slot_options (slot_id,option_id) VALUES ('80000000-0000-0000-0000-000000000010','80000000-0000-0000-0000-000000000059')$$,
+ 'width_in');
 
 -- Standard 4, consistency in the other direction (migration 0005): once a product is
 -- offered, the record that justified the fitment cannot be revoked or deleted underneath it.

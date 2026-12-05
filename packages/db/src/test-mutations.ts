@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
 import pg from 'pg';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
@@ -11,7 +12,7 @@ import { createScratchDb } from './scratch-db.js';
  * clean database with every trigger enabled and require every test to pass (the restore).
  * Exits 1 if any guard can be removed without a test noticing.
  */
-const EXPECTED = 85;
+const EXPECTED = 87;
 const GUARDS = [
   'trg_assets_3d_publishable',
   'trg_vehicle_3d_models_publishable',
@@ -63,6 +64,13 @@ async function run(disable: string | null) {
   }
 }
 
+const git = (a: string) => execSync(`git ${a}`, { encoding: 'utf8' }).trim();
+console.log(
+  `MEASURED COMMIT: ${git('rev-parse HEAD')} (${git('status --porcelain -- packages/db').length ? 'packages/db has uncommitted changes' : 'packages/db clean at that commit'})`,
+);
+console.log(
+  'NOT MUTATED: the 0001 baseline guards (trg_vcfg_level_guard, trg_license_revocation_guard and the rest). Only the five triggers from migrations 0004 and 0005 are disabled below.\n',
+);
 let bad = false;
 const base = await run(null);
 console.log(

@@ -1,0 +1,13 @@
+# LOCAL. Real redis-server 7.2.4 built from source (download.redis.io), TEST_REDIS_URL=redis://localhost:6379, jest threshold 80 untouched. Code commit measured: e7c2425 (docs commit on top of 09ec0f3).
+# command: cd apps/api && pnpm test   (jest --runInBand --coverage)
+=============================== Coverage summary ===============================
+Statements   : 96.65% ( 955/988 )
+Branches     : 85.89% ( 347/404 )
+Functions    : 90.2% ( 129/143 )
+Lines        : 97.53% ( 871/893 )
+================================================================================
+Test Suites: 10 passed, 10 total
+Tests:       91 passed, 91 total
+Snapshots:   0 total
+Time:        10.272 s
+Ran all test suites.

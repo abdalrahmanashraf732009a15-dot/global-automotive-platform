@@ -1,0 +1,10 @@
+# LOCAL. Same head, no redis running (connection refused). The rate-limit-redis integration test fails; coverage threshold still 80.
+  ● shared Redis store across two app instances › two instances count together against one Redis
+    Expected: 429
+=============================== Coverage summary ===============================
+Statements   : 96.45% ( 953/988 )
+Branches     : 85.39% ( 345/404 )
+Functions    : 90.2% ( 129/143 )
+Lines        : 97.31% ( 869/893 )
+================================================================================
+Tests:       1 failed, 90 passed, 91 total

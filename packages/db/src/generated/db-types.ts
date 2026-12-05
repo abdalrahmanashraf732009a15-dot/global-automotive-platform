@@ -149,6 +149,19 @@ export interface BuildSelections {
   updated_at: Generated<Timestamp>;
 }
 
+export interface CameraPresets {
+  code: string;
+  created_at: Generated<Timestamp>;
+  fov: Generated<Numeric>;
+  id: Generated<string>;
+  kind: string;
+  position: Json;
+  sort_order: Generated<number>;
+  target: Json;
+  updated_at: Generated<Timestamp>;
+  vehicle_3d_model_id: string;
+}
+
 export interface CartItems {
   cart_id: string;
   created_at: Generated<Timestamp>;
@@ -825,6 +838,7 @@ export interface DB {
   brands: Brands;
   build_configurations: BuildConfigurations;
   build_selections: BuildSelections;
+  camera_presets: CameraPresets;
   cart_items: CartItems;
   carts: Carts;
   comments: Comments;

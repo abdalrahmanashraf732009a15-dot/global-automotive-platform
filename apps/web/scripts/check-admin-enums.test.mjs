@@ -84,8 +84,14 @@ test('the check itself fails when a label is missing or is just the code', () =>
 test('UsersAdmin resolves every role and status through a label lookup', () => {
   const component = readFileSync(join(root, 'src/app/[locale]/admin/users/UsersAdmin.tsx'), 'utf8');
   assert.match(component, /import adminEnums from '@\/lib\/admin-enums\.json'/);
-  assert.ok(component.includes('t(`roles.${'), 'roles are not resolved as labels');
-  assert.ok(component.includes('t(`statuses.${'), 'statuses are not resolved as labels');
+  // Every position counts, not just one. The screen resolves a role label in three
+  // places (filter list, table row, detail panel) and a status label in two (table row,
+  // detail panel). One position reverting to the raw code is a defect, so the counts are
+  // fixed and any single reverted position fails here.
+  const roleLookups = component.match(/t\(`roles\.\$\{/g) ?? [];
+  const statusLookups = component.match(/t\(`statuses\.\$\{/g) ?? [];
+  assert.equal(roleLookups.length, 3, 'role labels are resolved in exactly 3 positions');
+  assert.equal(statusLookups.length, 2, 'status labels are resolved in exactly 2 positions');
   for (const code of [...enums.roles, ...enums.statuses]) {
     assert.ok(
       !new RegExp(`>\\s*${code}\\s*<`).test(component),

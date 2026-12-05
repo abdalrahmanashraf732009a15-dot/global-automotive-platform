@@ -14,9 +14,17 @@ const other = fileURLToPath(new URL('./seed.ts', import.meta.url));
 assert.equal(isDirectInvocation(selfUrl, self), true, 'direct invocation must be detected');
 
 // The import form: the module was loaded by something else, so argv[1] is that something else.
-assert.equal(isDirectInvocation(selfUrl, other), false, 'an import must not be taken for the entry');
+assert.equal(
+  isDirectInvocation(selfUrl, other),
+  false,
+  'an import must not be taken for the entry',
+);
 assert.equal(isDirectInvocation(selfUrl, undefined), false, 'no argv[1] is not an invocation');
-assert.equal(isDirectInvocation(pathToFileURL(other).href, self), false, 'a different module is not the entry');
+assert.equal(
+  isDirectInvocation(pathToFileURL(other).href, self),
+  false,
+  'a different module is not the entry',
+);
 
 // Why the old spelling passed CI on Linux and could never pass on Windows.
 const oldForm = `file://${self}`;

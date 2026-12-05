@@ -238,6 +238,19 @@
     "lodHigh": "High",
     "lodMedium": "Medium",
     "lodLow": "Low",
-    "webglUnavailable": "The 3D preview is not available on this device or browser."
+    "webglUnavailable": "The 3D preview is not available on this device or browser.",
+    "diagNoWebgl": "No WebGL context could be created on this device or browser.",
+    "diagRuntime": "The measurement started and then failed. Details below.",
+    "diagWebgl2": "WebGL 2",
+    "diagWebgl": "WebGL 1",
+    "diagRenderer": "Renderer",
+    "diagVendor": "Vendor",
+    "diagError": "Failure",
+    "diagDevice": "Device",
+    "diagUa": "User agent",
+    "diagScreen": "Screen",
+    "diagYes": "available",
+    "diagNo": "not available",
+    "diagRetry": "Try again"
   }
 }

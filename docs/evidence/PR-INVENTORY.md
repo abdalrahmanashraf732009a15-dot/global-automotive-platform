@@ -27,7 +27,7 @@ for that exact commit, with the number of runs GitHub holds for that commit in b
 | #41 | ready | `ed18c29` | `main` | 12 | 61 / 1 | 47537203620 success [2] |
 | #40 | ready | `bf0c5f2` | `main` | 31 | 62 / 1 | 47537196308 success [2] |
 | #35 | ready | `012e14d` | `main` | 1 | 98 / 6 | 47577599159 success [1] |
-| #31 | ready | `74afee1` | `data/s04-canonical-dataset` | 50 | 203 / 2 |  in_progress [0] |
+| #31 | ready | `74afee1` | `data/s04-canonical-dataset` | 50 | 203 / 2 | no run on this head |
 
 ## One line each: what closing it would take
 

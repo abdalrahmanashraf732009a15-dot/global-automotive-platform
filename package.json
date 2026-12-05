@@ -22,7 +22,8 @@
     "check:licenses": "node tools/licenses/check-licenses.mjs",
     "doctor": "node tools/doctor.mjs",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:licenses",
-    "db:types": "pnpm --filter @gap/db db:types"
+    "db:types": "pnpm --filter @gap/db db:types",
+    "test:i18n-enums": "node --test apps/web/scripts/check-admin-enums.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

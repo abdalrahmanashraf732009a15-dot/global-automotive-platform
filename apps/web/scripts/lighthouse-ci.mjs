@@ -81,15 +81,18 @@ try {
     writeFileSync(join(reportDir, `lh_${safe}.json`), JSON.stringify(last, null, 2));
     const row = { url: path };
     for (const [cat, threshold] of Object.entries(cfg.thresholds)) {
-      const scores = runs.map((r) => r.categories[cat].score);
-      const med = median(scores);
-      row[cat] = med.toFixed(2);
-      const ok = med >= threshold - 1e-9;
+      const scores = runs.map((r) => r.categories[cat]?.score ?? null);
+      // A null score means Lighthouse could not compute that category at all
+      // for this URL. That is not a pass and it is not a number to compare, so
+      // it fails the gate and says so, instead of crashing the job on toFixed.
+      const hasAll = scores.every((s) => typeof s === 'number');
+      const med = hasAll ? median(scores) : null;
+      const ok = med !== null && med >= threshold - 1e-9;
       if (!ok) failed = true;
+      row[cat] = med === null ? 'n/a' : med.toFixed(2);
+      const shown = scores.map((s) => (typeof s === 'number' ? s.toFixed(2) : 'n/a')).join(', ');
       console.log(
-        `${path} ${cat}: median ${med.toFixed(3)} (runs: ${scores
-          .map((s) => s.toFixed(2))
-          .join(', ')}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
+        `${path} ${cat}: ${med === null ? 'no score from Lighthouse' : `median ${med.toFixed(3)}`} (runs: ${shown}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
       );
     }
     const bad = new Map();

@@ -141,17 +141,28 @@ pnpm --filter @gap/web dev
 Expected: **SHAPE** — the API prints a Nest banner and a line saying the application started; the web
 server prints `Ready in` with a time and `Local: http://localhost:3000`.
 
-**11. Check the two endpoints.**
+**11a. The API.**
 
 ```powershell
 curl.exe -s http://localhost:4000/health
+```
+
+Expected: **MEASURED** — one JSON object. Captured here verbatim:
+
+```
+{"status":"ok","database":"up","build":"777a1921ca709c9ebfa08ba858075962e30c8a14","uptimeSeconds":512}
+```
+
+`build` is the commit the API was built from and `uptimeSeconds` counts up, so those two values differ
+on your machine; `"status":"ok"` and `"database":"up"` are the parts that must match.
+
+**11b. The web server.**
+
+```powershell
 curl.exe -s -o NUL -w "%{http_code}`n" http://localhost:3000/ar
 ```
 
-Expected: **MEASURED** for the shape of both — the health body is one JSON object with
-`"status":"ok"` and `"database":"up"` (captured here as
-`{"status":"ok","database":"up","build":"777a1921...","uptimeSeconds":512}`, where `build` is the
-commit the API was built from), and the web status code is `200`.
+Expected: **MEASURED** — `200`, on a line by itself.
 
 **12. Anything missing, ask the machine.**
 
@@ -174,8 +185,29 @@ UP    Web :3000 - reachable
 ```
 
 The prefixes are the point: `UP` and `OK` are good, `MISS` and `DOWN` name the fix in the same line.
-On this Linux box the same command exits 1 with `MISS .env` and `DOWN PostgreSQL :5432`, because the
-check looks at the default port and this box runs its database on another one.
+
+Two cases, so you can tell a broken setup from an unusual one:
+
+- **PostgreSQL on its default port and `.env` present (the normal case).** All eight lines read `OK`
+  or `UP`, and the command exits `0`. If any line reads `MISS` or `DOWN`, that line names the fix.
+- **PostgreSQL somewhere other than 5432 (an unusual setup, not a broken one).** The command exits
+  `1` and prints `MISS .env` and `DOWN PostgreSQL :5432` even when the app is running fine, because
+  the check looks only at the default port. That is exactly what this Linux box prints, with its
+  database on another port and the API and web servers up — captured here verbatim:
+
+  ```
+  OK    Node v22.23.5 - >= 22
+  OK    pnpm 10.9.0 - present
+  WARN  docker - optional: install Docker for the one-command database, or use any PostgreSQL 16
+  MISS  .env - cp .env.example .env and set JWT_ACCESS_SECRET
+  DOWN  PostgreSQL :5432 - not reachable
+  DOWN  Redis :6379 - not reachable
+  UP    API :4000 - reachable
+  UP    Web :3000 - reachable
+  ```
+
+  If your output looks like that while steps 10 and 11 work, nothing is broken: `UP API` and
+  `UP Web` are the evidence that the app is running.
 
 ## Mac
 

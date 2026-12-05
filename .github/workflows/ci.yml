@@ -29,10 +29,12 @@ jobs:
       - run: pnpm check:licenses
       - run: pnpm check:bidi
       - run: pnpm check:phase
+      - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)
+        run: pnpm test:i18n
       - name: The phase gate refuses what it must (its own tests)
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)
-        run: pnpm test:i18n
+        run: pnpm test:i18n-render
       - name: pnpm audit --prod (non-blocking)
         continue-on-error: true
         run: pnpm audit --prod || true

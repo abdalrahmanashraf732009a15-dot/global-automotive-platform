@@ -39,7 +39,7 @@ export default async function Studio({
     (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
   );
   return (
-    <>
+    <div className="wrap page">
       <h1>{t('title')}</h1>
       <p>
         <span className="note">{t('spike')}</span>
@@ -49,7 +49,7 @@ export default async function Studio({
           constant, so it disappears only when the asset is approved for production. */}
       {placeholders.length > 0 && (
         <p data-placeholder-assets={placeholders.map((a) => a.id).join(' ')}>
-          <strong className="placeholder-chip" data-placeholder="true" dir="ltr">
+          <strong data-placeholder="true" dir="ltr">
             {t('placeholder')}
           </strong>{' '}
           <span className="note">{t('placeholderNote')}</span>
@@ -135,6 +135,6 @@ export default async function Studio({
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

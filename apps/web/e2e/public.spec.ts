@@ -23,7 +23,9 @@ test.describe('home', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
     await expect(page.locator('h1')).toBeVisible();
-    const dir = await page.locator('header nav').evaluate((el) => getComputedStyle(el).direction);
+    const dir = await page
+      .locator('header nav.links')
+      .evaluate((el) => getComputedStyle(el).direction);
     expect(dir).toBe('rtl');
     await shot(page, 'home-ar-1280');
     await page.setViewportSize({ width: 390, height: 844 });
@@ -33,9 +35,7 @@ test.describe('home', () => {
   test('EN home is LTR English', async ({ page }) => {
     await page.goto('/en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('h1')).toHaveText(
-      'Verified car data, with the source on every number',
-    );
+    await expect(page.locator('h1')).toHaveText('Build it exactly as you would have it.');
     await shot(page, 'home-en-1280');
   });
 });
@@ -89,12 +89,10 @@ test.describe('language switch, RTL and keyboard', () => {
     await page.goto('/ar/cars');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     // the switcher goes to the other locale's home (not the same page)
-    await page.locator('header nav a[lang="en"]').click();
+    await page.locator('header a.lang[lang="en"]').click();
     await page.waitForURL('**/en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('h1')).toHaveText(
-      'Verified car data, with the source on every number',
-    );
+    await expect(page.locator('h1')).toHaveText('Build it exactly as you would have it.');
   });
 
   test('keyboard: Tab reaches the nav and Enter navigates', async ({ page }) => {

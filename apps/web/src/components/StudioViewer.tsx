@@ -933,7 +933,7 @@ export default function StudioViewer({ labels }: Props) {
       ) : (
         <div data-testid="studio-webgl-fallback">
           {/* static poster: a rendered still of the repo's own CC-BY model, no
-              third-party asset; localized message explains the fallback */}
+            third-party asset; localized message explains the fallback */}
           <img
             src={posterSrc}
             alt={model === 'coupe' ? labels.coupe : labels.suv}

@@ -26,7 +26,8 @@
     "check:bidi": "node tools/i18n/check-bidi.mjs",
     "check:phase": "node apps/web/scripts/check-phase.mjs",
     "test:phase": "node --test apps/web/scripts/check-phase.test.mjs",
-    "test:i18n": "node --test apps/web/scripts/messages-render.test.mjs"
+    "test:i18n": "node --test apps/web/scripts/messages-placeholders.test.mjs",
+    "test:i18n-render": "node --test apps/web/scripts/messages-render.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

@@ -5,10 +5,12 @@ import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 
 /**
- * Runs the 87 constraint tests (packages/db/tests/constraint_tests.sql) on an empty
- * database built ONLY by the migrations. Fails unless exactly 78 rows exist and
- * every one passed. 75 of them come from expect_reject / expect_accept /
- * expect_reject_msg calls; the partial-index test inserts its own row directly.
+ * Runs the constraint tests (packages/db/tests/constraint_tests.sql) on an empty
+ * database built ONLY by the migrations. Fails unless exactly EXPECTED rows exist and
+ * every one passed. One row per expect_reject / expect_accept / expect_reject_msg
+ * call, plus the one row the partial-index test inserts directly: 86 calls + 1 = 87
+ * rows in the SQL this number was counted from, and the CI database job prints the
+ * count it actually got, so the number is checked by a run and not by hand.
  */
 const EXPECTED = 87;
 const db = await createScratchDb('gap_constraints');

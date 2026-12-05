@@ -79,12 +79,16 @@ export default async function LocaleLayout({
           </a>
           <header className="top">
             <div className="wrap inner">
-              <Link className="brand" href={`/${locale}`}>
+              <Link prefetch={false} className="brand" href={`/${locale}`}>
                 {w.brand}
               </Link>
               <nav className="links" aria-label={w.brand}>
-                <Link href={`/${locale}/cars`}>{w.nav.catalog}</Link>
-                <Link href={`/${locale}/studio`}>{w.nav.studio}</Link>
+                <Link prefetch={false} href={`/${locale}/cars`}>
+                  {w.nav.catalog}
+                </Link>
+                <Link prefetch={false} href={`/${locale}/studio`}>
+                  {w.nav.studio}
+                </Link>
                 <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
                 <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
               </nav>
@@ -108,6 +112,7 @@ export default async function LocaleLayout({
               {/* The accessible name must contain the visible text, or WCAG 2.5.3
                   (label in name) fails and axe reports label-content-name-mismatch. */}
               <Link
+                prefetch={false}
                 className="lang"
                 href={`/${other}`}
                 hrefLang={other}

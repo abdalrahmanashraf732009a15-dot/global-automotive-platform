@@ -1,0 +1,23 @@
+# Lighthouse, LOCAL, EMULATED mobile, software WebGL (SwiftShader). Measured at commit 676098fb54985d56d73b623bbaf937885a9b00e7. NOT CI, not a real device.
+# Variance caveat: identical code on this machine has swung 0.67 to 0.98 on /ar. Three runs per URL, medians shown. /studio is dominated by main-thread work from software rendering.
+# thresholds read from apps/web/lighthouse.config.json (0.9 / 1 / 0.95 / 1), file untouched; a separate URL list was passed as the config argument.
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 performance: median 0.680 (runs: 0.68, 0.69, 0.67) threshold 0.9 FAIL
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 seo: median 0.910 (runs: 1.00, 0.91, 0.91) threshold 1 FAIL
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 performance: median 0.970 (runs: 0.94, 0.97, 0.98) threshold 0.9 PASS
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 seo: median 0.910 (runs: 1.00, 0.91, 0.91) threshold 1 FAIL
+/en/studio?model=d0000000-0000-0000-0000-000000000001 performance: median 0.690 (runs: 0.68, 0.70, 0.69) threshold 0.9 FAIL
+/en/studio?model=d0000000-0000-0000-0000-000000000001 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/en/studio?model=d0000000-0000-0000-0000-000000000001 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/en/studio?model=d0000000-0000-0000-0000-000000000001 seo: median 0.910 (runs: 0.91, 0.91, 0.91) threshold 1 FAIL
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 performance: median 0.960 (runs: 0.96, 0.97, 0.95) threshold 0.9 PASS
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 accessibility: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 1 PASS
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 best-practices: median 1.000 (runs: 1.00, 1.00, 1.00) threshold 0.95 PASS
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 seo: median 0.910 (runs: 0.91, 0.91, 0.91) threshold 1 FAIL
+/ar/studio?model=d0000000-0000-0000-0000-000000000001 audits below 1: speed-index (0.68) 4.7 s | total-blocking-time (0) 11,230 ms | max-potential-fid (0) 5,750 ms | interactive (0.12) 13.1 s | mainthread-work-breakdown (0) 20.1 s | bootup-time (0) 16.9 s | valid-source-maps (0)  | unused-javascript (0.5) Est savings of 81 KiB | legacy-javascript-insight (0.5) Est savings of 12 KiB | render-blocking-insight (0) Est savings of 90 ms | meta-description (0)  | network-dependency-tree-insight (0) 
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 audits below 1: total-blocking-time (0.93) 170 ms | max-potential-fid (0.61) 220 ms | interactive (0.99) 2.3 s | bf-cache (0) 2 failure reasons | legacy-javascript-insight (0.5) Est savings of 12 KiB | render-blocking-insight (0) Est savings of 70 ms | meta-description (0)  | network-dependency-tree-insight (0) 
+/en/studio?model=d0000000-0000-0000-0000-000000000001 audits below 1: speed-index (0.91) 3.3 s | total-blocking-time (0) 9,610 ms | max-potential-fid (0) 5,150 ms | interactive (0.18) 11.5 s | mainthread-work-breakdown (0) 17.7 s | bootup-time (0) 13.8 s | valid-source-maps (0)  | unused-javascript (0.5) Est savings of 81 KiB | meta-description (0)  | legacy-javascript-insight (0.5) Est savings of 12 KiB | network-dependency-tree-insight (0)  | render-blocking-insight (0) Est savings of 140 ms
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002 audits below 1: total-blocking-time (0.83) 260 ms | max-potential-fid (0.35) 300 ms | interactive (0.96) 2.9 s | meta-description (0)  | bf-cache (0) 2 failure reasons | legacy-javascript-insight (0.5) Est savings of 12 KiB | network-dependency-tree-insight (0)  | render-blocking-insight (0) Est savings of 160 ms

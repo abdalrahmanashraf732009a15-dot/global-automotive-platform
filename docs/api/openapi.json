@@ -994,6 +994,151 @@
           "health"
         ]
       }
+    },
+    "/builds/{id}/compare/{otherId}": {
+      "get": {
+        "operationId": "BuildsController_compare",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "otherId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildComparison"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "builds"
+        ]
+      }
+    },
+    "/studio/models/{modelId}/camera-presets": {
+      "get": {
+        "operationId": "CameraPresetsController_list",
+        "parameters": [
+          {
+            "name": "modelId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "exterior",
+                "interior"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CameraPresetList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ]
+      }
     }
   },
   "info": {
@@ -1733,6 +1878,180 @@
           "database",
           "build",
           "uptimeSeconds"
+        ]
+      },
+      "BuildComparisonRow": {
+        "type": "object",
+        "properties": {
+          "slotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "optionA": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "optionB": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "materialA": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "materialB": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "same",
+              "changed",
+              "only_in_a",
+              "only_in_b"
+            ]
+          },
+          "slotName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Slot name for display. Null when the slot row is gone; the id is then the fallback."
+          },
+          "optionAName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Option A name, null when unset"
+          },
+          "optionBName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Option B name, null when unset"
+          }
+        },
+        "required": [
+          "slotId",
+          "optionA",
+          "optionB",
+          "materialA",
+          "materialB",
+          "state",
+          "slotName",
+          "optionAName",
+          "optionBName"
+        ]
+      },
+      "BuildComparison": {
+        "type": "object",
+        "properties": {
+          "buildA": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "buildB": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuildComparisonRow"
+            }
+          },
+          "changedCount": {
+            "type": "number",
+            "description": "Slots whose stored values differ between the two builds"
+          }
+        },
+        "required": [
+          "buildA",
+          "buildB",
+          "rows",
+          "changedCount"
+        ]
+      },
+      "CameraPreset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "example": "interior_driver"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "exterior",
+              "interior"
+            ]
+          },
+          "position": {
+            "description": "[x, y, z] in metres",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "target": {
+            "description": "[x, y, z] in metres",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "fov": {
+            "type": "number",
+            "example": 40
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "kind",
+          "position",
+          "target",
+          "fov",
+          "sortOrder"
+        ]
+      },
+      "CameraPresetList": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "example": "interior",
+            "description": "The kind filter that was applied. Null when the list is not filtered."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CameraPreset"
+            }
+          },
+          "interiorCount": {
+            "type": "number",
+            "description": "Number of interior presets in this list"
+          }
+        },
+        "required": [
+          "modelId",
+          "kind",
+          "items",
+          "interiorCount"
         ]
       }
     }

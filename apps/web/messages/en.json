@@ -86,7 +86,52 @@
     "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
     "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
     "placeholder": "PLACEHOLDER",
-    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle."
+    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production.",
+    "launch": {
+      "cta": "Start 3D customisation",
+      "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
+      "posterAlt": "Coupe test model in a studio view",
+      "back": "Back to the image",
+      "viewerLabel": "3D customisation viewer"
+    },
+    "presets": {
+      "title": "Camera views",
+      "interior": "Interior",
+      "exterior": "Exterior",
+      "none": "No camera views are stored for this model.",
+      "codes": {
+        "exterior_front_quarter": "Front quarter",
+        "interior_driver": "Driver",
+        "interior_dashboard": "Dashboard",
+        "interior_seats": "Rear seats",
+        "exterior_side": "Side",
+        "exterior_rear": "Rear"
+      }
+    },
+    "compare": {
+      "title": "Build comparison",
+      "changed": "Changed",
+      "same": "Identical",
+      "none": "No recorded differences between these two builds.",
+      "slot": "Slot",
+      "buildA": "A",
+      "buildB": "B",
+      "state": "State",
+      "states": {
+        "changed": "changed",
+        "same": "identical",
+        "only_in_a": "only in A",
+        "only_in_b": "only in B"
+      },
+      "slots": {
+        "paint_body": "Body paint",
+        "trim_badge": "Trim badge"
+      },
+      "description": "Compare two saved builds side by side, slot by slot and option by option, with the differences marked."
+    },
+    "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
+    "testSport": "TEST SPORT 001",
+    "testSuv": "TEST SUV 001"
   },
   "admin": {
     "login": {
@@ -194,7 +239,23 @@
     "lodHigh": "High",
     "lodMedium": "Medium",
     "lodLow": "Low",
-    "webglUnavailable": "The 3D preview is not available on this device or browser."
+    "webglUnavailable": "The 3D preview is not available on this device or browser.",
+    "diagNoWebgl": "No WebGL context could be created on this device or browser.",
+    "diagRuntime": "The measurement started and then failed. Details below.",
+    "diagWebgl2": "WebGL 2",
+    "diagWebgl": "WebGL 1",
+    "diagRenderer": "Renderer",
+    "diagVendor": "Vendor",
+    "diagError": "Failure",
+    "diagDevice": "Device",
+    "diagUa": "User agent",
+    "diagScreen": "Screen",
+    "diagYes": "available",
+    "diagNo": "not available",
+    "diagRetry": "Try again",
+    "buildLabel": "Build",
+    "start": "Start the measurement",
+    "preTitle": "Before it starts: what this device reports"
   },
   "werks": {
     "brand": "CAR STUDIO",

@@ -10,6 +10,8 @@ import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
+import { BuildsModule } from './builds/builds.module';
+import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
 import { RedisThrottlerStorage, createRateLimitRedis } from './common/throttle/redis-store';
 import type Redis from 'ioredis';
@@ -73,6 +75,8 @@ export class AppModule {
         PartsModule,
         MarketplaceModule,
         CommunityModule,
+        BuildsModule,
+        StudioModule,
       ],
     };
   }

@@ -84,6 +84,7 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:db
+      - run: pnpm --filter @gap/db test:is-main
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an

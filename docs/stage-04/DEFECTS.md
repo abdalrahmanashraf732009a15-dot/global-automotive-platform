@@ -7,9 +7,10 @@ looked at; until then it stays "fixed in code, rendering unverified".
 Status values: **open** · **fixed in `<commit>`** · **fixed in `<commit>`, still visible in an older
 build** · **fixed in `<commit>`, rendering unverified**.
 
-| id    | area               | summary                                                                                  | seen in                                                              | status                                                                                              |
-| ----- | ------------------ | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| UI-01 | web, Arabic locale | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards) | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11 | fixed in `9305b13`, still visible in the old preview build; rendering of the fixed build unverified |
+| id    | area                  | summary                                                                                                           | seen in                                                                                                                       | status                                                                                              |
+| ----- | --------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                          | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendering of the fixed build unverified |
+| UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — no cause claimed; needs a repeat on a real build with a named head                           |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
 
@@ -55,6 +56,38 @@ git merge-base --is-ancestor 9305b13 9d273b8   -> yes
 **Still to prove.** The fixed rendering itself has not been looked at. Producing a static export
 needs the API and Postgres running at build time, so it is not a screenshot that can be taken on
 demand; the next build from a branch that contains `9305b13` closes this row.
+
+## UI-02 — the coupe switch is slow, and slower the second time
+
+**Seen.** The real-device page (`apps/web/public/real-device`), served as a Drive-hosted HTML file
+and run on the owner's SM-A155F (Android 16, Chrome 158, Mali-G57 MC2), 2026-12-04 16:08:47 UTC. Not
+`/studio/measure`, and not a build from a checkout.
+
+**Measured, as the JSON reported it.** First frame after a switch, then the worst frame of the next
+20, in ms:
+
+```
+coupe:   6187 | 17,   then 14155 | 18
+suv:     2284 | 19,   and  2401 | 18
+wheels:  619 / 720 / 20 / 369 / 20 (worst-next-20 18 to 28)
+paints:  20 / 19 / 21 / 19 / 22 / 19   (worst-next-20 18)
+```
+
+So the first coupe switch is 6187 ms against the SUV's 2284 ms, 2.7 times as long, and the second
+coupe switch is 14155 ms against the first's 6187 ms, 2.3 times as long again. The frames after
+each switch are normal, 17 to 19 ms. The JS heap is flat at 9.5 MB across the run, so this is not
+memory growth.
+
+**Cause.** None claimed. The run does not separate fetch time from render time: the load figures
+include a GLB fetch (4633 ms on first load at High, 4195 ms at High LOD) and the switch
+figures do not say how much of their ms was network and how much was upload and draw.
+
+**What this row is not.** The numbers came from a Drive-hosted file, not from a checkout, so no head
+SHA can be named for them. Whether that file's bundle matches `apps/web/public/real-device/app.js`
+on main is not verified.
+
+**Still to prove.** A repeat on a real build with a named head, with fetch time logged separately
+from render time, on the coupe switch twice in a row. Until that exists the row stays open.
 
 ## Earlier dataset defects
 

@@ -103,6 +103,10 @@ type Props = {
     canvasHint: string;
     webglUnavailable: string;
     contextLost: string;
+    /** Localised names for the fallback camera presets, keyed by preset code. */
+    presetCodes: Record<string, string>;
+    /** True when the page rendered the stored camera presets, so the fallback row stays out of the way. */
+    storedPresets: boolean;
   };
 };
 
@@ -782,41 +786,56 @@ export default function StudioViewer({ labels }: Props) {
   }, [model, effLod]);
 
   const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
+  /* The fallback presets sit on the light page beside the selects, so they take the
+     same control styling as those selects rather than the dark panel's button look. */
+  const presetBtn = {
+    ...sel,
+    background: '#fff',
+    color: '#0f172a',
+    font: 'inherit',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+  } as const;
   const posterSrc = `/models/poster-${model}.webp`;
 
   return (
     <div>
-      <div
-        style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}
-        data-camera-presets="fallback"
-      >
-        {DEFAULT_CAMERA_PRESETS.map((p) => (
-          <button
-            key={p.code}
-            type="button"
-            style={sel}
-            data-preset={p.code}
-            aria-pressed={presetCode === p.code}
-            disabled={!bounds}
-            onClick={() => {
-              setPresetCode(p.code);
-              if (!bounds) return;
-              const cam = resolveCamera(p, bounds);
-              window.dispatchEvent(
-                new CustomEvent('gap:preset', {
-                  detail: { position: cam.position, target: cam.target, fov: cam.fov },
-                }),
-              );
-            }}
-          >
-            {p.code}
-          </button>
-        ))}
-      </div>
+      {!labels.storedPresets && (
+        <ul className="preset-list" data-camera-presets="fallback">
+          {DEFAULT_CAMERA_PRESETS.map((p) => (
+            <li key={p.code}>
+              <button
+                type="button"
+                style={{
+                  ...presetBtn,
+                  borderColor: presetCode === p.code ? '#e23a0b' : '#94a3b8',
+                  opacity: bounds ? 1 : 0.5,
+                }}
+                data-preset={p.code}
+                data-kind={p.kind}
+                aria-pressed={presetCode === p.code}
+                disabled={!bounds}
+                onClick={() => {
+                  setPresetCode(p.code);
+                  if (!bounds) return;
+                  const cam = resolveCamera(p, bounds);
+                  window.dispatchEvent(
+                    new CustomEvent('gap:preset', {
+                      detail: { position: cam.position, target: cam.target, fov: cam.fov },
+                    }),
+                  );
+                }}
+              >
+                {p.code === '360' ? '360' : (labels.presetCodes[p.code] ?? p.code)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       {progress !== null && (
-        <p
-          data-load-progress={Math.round(progress * 100)}
-        >{`${labels.loading} ${Math.round(progress * 100)}%`}</p>
+        <p data-load-progress={Math.round(progress * 100)}>
+          {labels.loading} {Math.round(progress * 100)}%
+        </p>
       )}
       {loadError && (
         <p data-load-error="1" role="alert">

@@ -108,6 +108,8 @@ export default async function Studio({
           canvasHint: t('canvasHint'),
           webglUnavailable: t('webglUnavailable'),
           contextLost: t('contextLost'),
+          presetCodes: t.raw('presets.codes') as Record<string, string>,
+          storedPresets: Boolean(model),
         }}
       />
       <h2>{t('credits')}</h2>

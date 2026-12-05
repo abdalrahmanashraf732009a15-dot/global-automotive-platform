@@ -95,7 +95,9 @@
         "exterior_front_quarter": "Front quarter",
         "interior_driver": "Driver",
         "interior_dashboard": "Dashboard",
-        "interior_seats": "Rear seats"
+        "interior_seats": "Rear seats",
+        "exterior_side": "Side",
+        "exterior_rear": "Rear"
       }
     },
     "compare": {

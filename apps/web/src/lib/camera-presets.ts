@@ -8,7 +8,14 @@
  */
 import type { AssetBounds, Vec3 } from './asset-manifest';
 
-export type CameraPresetCode = '360' | 'front' | 'rear' | 'side' | '45' | 'interior';
+export type CameraPresetCode =
+  | '360'
+  | 'exterior_front_quarter'
+  | 'exterior_side'
+  | 'exterior_rear'
+  | 'interior_driver'
+  | 'interior_dashboard'
+  | 'interior_seats';
 
 export interface CameraPreset {
   code: CameraPresetCode;
@@ -25,15 +32,20 @@ export interface CameraPreset {
   position?: Vec3;
   /** Absolute look-at target when a database row supplies one. */
   target?: Vec3;
+  /** Interior eye offset from the interior anchor, as a fraction of the model size. */
+  eyeOffsetFraction?: Vec3;
+  /** Which way an interior preset looks. Defaults to forward (+Z). */
+  look?: 'forward' | 'rearward';
 }
 
 export const CAMERA_PRESET_CODES: readonly CameraPresetCode[] = [
   '360',
-  'front',
-  'rear',
-  'side',
-  '45',
-  'interior',
+  'exterior_front_quarter',
+  'exterior_side',
+  'exterior_rear',
+  'interior_driver',
+  'interior_dashboard',
+  'interior_seats',
 ];
 
 export const DEFAULT_CAMERA_PRESETS: readonly CameraPreset[] = [
@@ -47,49 +59,63 @@ export const DEFAULT_CAMERA_PRESETS: readonly CameraPreset[] = [
     sortOrder: 0,
   },
   {
-    code: 'front',
-    kind: 'exterior',
-    azimuthDeg: 0,
-    elevationDeg: 8,
-    distanceFactor: 1.7,
-    fovDeg: 40,
-    sortOrder: 1,
-  },
-  {
-    code: 'rear',
-    kind: 'exterior',
-    azimuthDeg: 180,
-    elevationDeg: 8,
-    distanceFactor: 1.7,
-    fovDeg: 40,
-    sortOrder: 2,
-  },
-  {
-    code: 'side',
-    kind: 'exterior',
-    azimuthDeg: 90,
-    elevationDeg: 6,
-    distanceFactor: 1.8,
-    fovDeg: 40,
-    sortOrder: 3,
-  },
-  {
-    code: '45',
+    code: 'exterior_front_quarter',
     kind: 'exterior',
     azimuthDeg: 45,
     elevationDeg: 18,
     distanceFactor: 1.8,
     fovDeg: 40,
-    sortOrder: 4,
+    sortOrder: 1,
   },
   {
-    code: 'interior',
+    code: 'exterior_side',
+    kind: 'exterior',
+    azimuthDeg: 90,
+    elevationDeg: 6,
+    distanceFactor: 1.8,
+    fovDeg: 40,
+    sortOrder: 2,
+  },
+  {
+    code: 'exterior_rear',
+    kind: 'exterior',
+    azimuthDeg: 180,
+    elevationDeg: 8,
+    distanceFactor: 1.7,
+    fovDeg: 40,
+    sortOrder: 3,
+  },
+  {
+    code: 'interior_driver',
     kind: 'interior',
     azimuthDeg: 0,
     elevationDeg: 0,
     distanceFactor: 0.2,
     fovDeg: 70,
+    sortOrder: 4,
+    look: 'forward',
+  },
+  {
+    code: 'interior_dashboard',
+    kind: 'interior',
+    azimuthDeg: 0,
+    elevationDeg: 0,
+    distanceFactor: 0.2,
+    fovDeg: 78,
     sortOrder: 5,
+    eyeOffsetFraction: [0, -0.02, 0.08],
+    look: 'forward',
+  },
+  {
+    code: 'interior_seats',
+    kind: 'interior',
+    azimuthDeg: 0,
+    elevationDeg: 0,
+    distanceFactor: 0.2,
+    fovDeg: 72,
+    sortOrder: 6,
+    eyeOffsetFraction: [0, 0.02, -0.22],
+    look: 'rearward',
   },
 ];
 
@@ -136,6 +162,8 @@ export function presetFromDbRow(row: {
     sortOrder: row.sort_order ?? fallback?.sortOrder ?? 0,
     position,
     target,
+    eyeOffsetFraction: fallback?.eyeOffsetFraction,
+    look: fallback?.look,
   };
 }
 
@@ -170,9 +198,16 @@ export function resolveCamera(
   const side = largestSide(bounds);
 
   if (preset.kind === 'interior') {
-    const eye: Vec3 = interiorAnchor ?? [centre[0], centre[1], centre[2]];
-    // Look forward along +Z from the seat, with a slight downward tilt.
-    const target: Vec3 = [eye[0], eye[1] - bounds.size[1] * 0.05, eye[2] + side * 0.5];
+    const base: Vec3 = interiorAnchor ?? [centre[0], centre[1], centre[2]];
+    const off = preset.eyeOffsetFraction ?? [0, 0, 0];
+    const eye: Vec3 = [
+      base[0] + off[0] * bounds.size[0],
+      base[1] + off[1] * bounds.size[1],
+      base[2] + off[2] * bounds.size[2],
+    ];
+    // Interior presets look forward (+Z) or rearward, with a slight downward tilt.
+    const dir = preset.look === 'rearward' ? -1 : 1;
+    const target: Vec3 = [eye[0], eye[1] - bounds.size[1] * 0.05, eye[2] + dir * side * 0.5];
     return { position: eye, target, fov: preset.fovDeg };
   }
 

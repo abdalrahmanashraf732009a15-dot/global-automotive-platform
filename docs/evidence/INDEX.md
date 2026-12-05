@@ -74,3 +74,41 @@ re-parsed every run while the service worker is still installing; LOD 2 is 89-92
 SM-A155F, and a GPU-less single-core host rendering through SwiftShader answers a different
 question. Filling it from here would be a number in a document that was not measured on the
 device it names.
+
+## Lighthouse `/ar` performance, readings across runs
+
+The register records an Arabic Lighthouse flake: run 47187301252, head `1bf4cb46`, `/ar` performance
+median 0.890 against the 0.9 gate, readings 0.89 / 0.81 / 0.97. Nothing was changed to make it pass
+afterwards, and the gate is still a median of 3 with no retry.
+
+**Not reproduced.** Seven CI runs that printed a `/ar` performance line, read from the job logs on
+2026-12-06, 21 individual readings in total:
+
+| Head      | Run         | `/ar` readings   | Median | Gate |
+| --------- | ----------- | ---------------- | ------ | ---- |
+| `012e14d` | 47577599159 | 0.82, 1.00, 1.00 | 1.000  | PASS |
+| `3f19719` | 47577201066 | 0.71, 0.99, 0.98 | 0.980  | PASS |
+| `6f43dbc` | 47576396060 | 0.87, 1.00, 1.00 | 1.000  | PASS |
+| `ada62b3` | 47575765377 | 0.84, 1.00, 1.00 | 1.000  | PASS |
+| `cc116da` | 47575763167 | 0.72, 0.99, 0.99 | 0.990  | PASS |
+| `98c39cc` | 47575574780 | 0.99, 0.97, 0.97 | 0.970  | PASS |
+| `59ee324` | 47572469200 | 0.93, 1.00, 1.00 | 1.000  | PASS |
+
+No median below 0.970, so the 0.890 did not recur in these seven runs. Run 47576395457 (head
+`a66d6f6`) passed the job but its log line was not captured in this sweep, so it is left out rather
+than filled in.
+
+**What the 21 readings do show.** The first of the three readings is below 0.95 in six of the seven
+runs (0.82, 0.71, 0.87, 0.84, 0.72, 0.93; the seventh is 0.99), while the second and third readings
+are 0.97 to 1.00 in all seven. The median of 3 absorbs that, which is why the gate passes. The
+recorded failure's own readings, 0.89 / 0.81 / 0.97, are the same shape with the first-run penalty
+landing on two of the three runs instead of one. That is a description of the numbers, not a
+runner-level cause: the cause of the 0.890 remains unverified.
+
+**Two limits on this.** A same-head repeat on CI is not available to this account: `gh run rerun`
+returns "cannot be rerun; Resource not accessible by personal access token", so the seven runs above
+are seven heads on the same workflow and the same `ubuntu-24.04` image, not seven repeats of one
+head. And a local run of the same gate on this host gave `/ar` performance 0.67 / 0.77 / 0.80, median
+0.77: a single vCPU rasterising in software, so a local performance reading here says nothing about
+the CI number and the gate cannot be exercised meaningfully for performance on this machine.
+

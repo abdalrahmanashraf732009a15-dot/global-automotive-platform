@@ -1,0 +1,47 @@
+# LOCAL, linux, node v22.23.5. The Windows failure line is the owner's own console output from his machine, quoted as he reported it. Everything else here was run on this branch and its output is pasted unedited.
+# Defect: apps/web/scripts/lighthouse-ci.mjs, lines 12 and 54 at main fdd5331.
+
+Both lines turned a file URL into a path with `.pathname`:
+
+  line 12:  process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
+  line 54:  const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
+
+On Windows that produces `/C:/Users/...`, a drive path with a slash in front of it. The owner's
+console, with the config path passed explicitly so line 12 was out of the way:
+
+  Error: ENOENT: no such file or directory, mkdir 'C:\Users\owner\gap\docs\evidence\lighthouse'
+      at Object.mkdirSync (node:fs) errno: -4058, syscall: 'mkdir', code: 'ENOENT'
+      at lighthouse-ci.mjs:55:1
+
+Creating that directory by hand changed nothing, which is the signature of the string being
+wrong rather than the tree: line 55 is `mkdirSync(reportDir, { recursive: true })`, so a missing
+parent cannot produce ENOENT.
+
+## Before: the assertion the new test makes, run against the old expression
+
+  not ok 1 - old form: report directory resolves to a Windows path
+    error: |-
+      Expected values to be strictly equal:
+      + actual - expected
+
+      + '/C:/Users/owner/gap/docs/evidence/lighthouse/'
+      - 'C:\\Users\\owner\\gap\\docs\\evidence\\lighthouse\\'
+
+## After: the same assertion through the helper
+
+  node --test apps/web/scripts/script-paths.test.mjs
+  # tests 3
+  # pass 3
+  # fail 0
+
+Three tests, all runnable on Linux in CI, none of them depending on a Windows machine:
+1. on Linux and macOS the helper returns the same string `.pathname` returned, at both sites,
+   which is the no-op proof in executable form;
+2. the old spelling is recorded as the defect: the Windows-shaped URL's pathname is exactly
+   `/C:/Users/...`, matching /^\/[A-Za-z]:/;
+3. the helper, given the same Windows-shaped URL, returns
+   `C:\Users\owner\gap\docs\evidence\lighthouse\` and
+   `C:\Users\owner\gap\apps\web\lighthouse.config.json`.
+
+Test 3 uses Node's own `fileURLToPath(url, { windows: true })`, so the Windows result is produced
+by the platform library rather than re-implemented, and it is deterministic on Linux.

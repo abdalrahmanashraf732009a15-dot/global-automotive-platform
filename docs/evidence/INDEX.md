@@ -31,9 +31,46 @@ one another, or compared across rows.
 - **Owner-device row** - the Lighthouse run on the owner's own machine: its own numbers, its
   own head, recorded with that head.
 - **Sandbox / emulated row** - the software-WebGL emulation in /studio, labelled EMULATED. It
-  is not a device measurement.
+  is not a device measurement. Filled below for head `777a1921` (nine runs, three per LOD).
 - **Real-device page row** - the recorded run on the real-device page
   (`apps/web/public/real-device`) on the owner's SM-A155F: one run per LOD, filled, and no head SHA
   can be named because the numbers came from a Drive-hosted HTML file and not from a checkout.
 - **Real-device `/studio/measure` row (A15)** - still empty: it takes three runs per LOD and the
-  head SHA those runs were made on, and one run on the real-device page does not fill it.
+  head SHA those runs were made on, and one run on the real-device page does not fill it. Nine
+  runs were made on head `777a1921` on a GPU-less host and are recorded in the emulated section
+  below instead; they do not fill this row.
+
+## /studio/measure runs, head 777a1921 (EMULATED)
+
+Nine runs, three per LOD, taken 2026-12-06 00:23-00:28 EET on the web build of
+`777a1921ca709c9ebfa08ba858075962e30c8a14` served at `localhost:3000` against the local API.
+The page prints that SHA itself (`[data-build-sha]`), so the build names its own head.
+
+This is the software-WebGL row, not the device row. The host has no GPU at all:
+one Intel Xeon Platinum 8375C vCPU, no `/dev/dri`, renderer
+`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`,
+headless Chromium 159, viewport 384x832 at DPR 1, 30 seconds per LOD. Nothing here is a
+measurement of a phone, and it must never be averaged with the A15 rows.
+
+| Run | LOD | triangles | GLB bytes | median fps | p5 fps | frame p95 ms | load ms |
+| --- | --- | --------- | --------- | ---------- | ------ | ------------ | ------- |
+| 1 | 0 | 36178 | 2053300 | 1.5 | 0.8 | 1231.5 | 486 |
+| 1 | 1 | 13237 | 794132 | 1.9 | 0.9 | 1064.7 | 17488 |
+| 1 | 2 | 5450 | 360840 | 2.3 | 1.3 | 769.2 | 89 |
+| 2 | 0 | 36178 | 2053300 | 2.1 | 0.7 | 1436.4 | 527 |
+| 2 | 1 | 13237 | 794132 | 1.9 | 1 | 1041.4 | 16209 |
+| 2 | 2 | 5450 | 360840 | 2.3 | 0.9 | 1073.4 | 92 |
+| 3 | 0 | 36178 | 2053300 | 4.2 | 0.7 | 1478 | 563 |
+| 3 | 1 | 13237 | 794132 | 1.9 | 0.9 | 1085.8 | 17848 |
+| 3 | 2 | 5450 | 360840 | 2.3 | 1 | 1022.8 | 89 |
+
+Per LOD, the three medians: LOD 0 (36178 triangles) 1.5 / 2.1 / 4.2 fps; LOD 1 (13237)
+1.9 / 1.9 / 1.9; LOD 2 (5450) 2.3 / 2.3 / 2.3. The spread on LOD 0 is the host, not the
+scene: a single vCPU rasterising 36k triangles in software is competing with the browser
+process for the same core. LOD 1 load is 16-18 s because the 794 KB GLB is re-fetched and
+re-parsed every run while the service worker is still installing; LOD 2 is 89-92 ms from cache.
+
+**The A15 row stays empty.** These numbers cannot fill it: the row asks for the owner's
+SM-A155F, and a GPU-less single-core host rendering through SwiftShader answers a different
+question. Filling it from here would be a number in a document that was not measured on the
+device it names.

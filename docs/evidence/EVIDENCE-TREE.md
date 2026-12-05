@@ -38,6 +38,24 @@ A's tree also holds `docs/evidence/studio-fixtures/*` and
 `docs/evidence/lighthouse/lighthouse-eight-urls-LOCAL-38233df.txt`. Neither path is in #56's file
 list, so neither is part of this task, and both stay on the branch they are on.
 
+## Two decisions, stated as decisions
+
+**The drop rule.** The eight loose `lh_*.json` were dropped because neither the filename nor the
+file itself names a head or a run, so they cannot be attributed to a commit. That is the test: a
+number nobody can tie to a commit is not evidence, it is a memory of a number. This is a rule applied
+to these files, not tidying.
+
+**The kept files stay at their original paths.** They sit under `docs/evidence` exactly where they sat
+on A, so a reference written months ago, in the register or in a report, still resolves. Nobody should
+move them into a tidier folder later: that would break every reference that points at them.
+
+## The finding this task produced
+
+#49 and #56 are merged into `feat/s04-studio-compare-fitment` and neither is on `main`, and PR #61
+does not carry either. So the reviewer's own merged work, including the gate spec that T3.2 exists to
+satisfy, lives only on a feature branch. That is why T3.2 cannot simply run the spec against `main`:
+the spec is not there, and the build `main` produces would fail four of its assertions.
+
 ## Where the kept files are now
 
 On this branch, at the same paths they had on A, so a reference to

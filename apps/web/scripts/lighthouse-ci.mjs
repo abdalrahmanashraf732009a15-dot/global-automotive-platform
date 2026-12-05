@@ -9,8 +9,7 @@ import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 
 import { join } from 'node:path';
 import { pathFromScript } from './script-paths.mjs';
 
-const configPath =
-  process.argv[2] ?? pathFromScript('../lighthouse.config.json', import.meta.url);
+const configPath = process.argv[2] ?? pathFromScript('../lighthouse.config.json', import.meta.url);
 const cfg = JSON.parse(readFileSync(configPath, 'utf8'));
 const chromePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 

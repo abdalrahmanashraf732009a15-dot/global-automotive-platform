@@ -42,11 +42,15 @@ function nodeWorldBounds(node, parentMatrix) {
   for (const prim of mesh.listPrimitives()) {
     const acc = prim.getAttribute('POSITION');
     if (!acc) continue;
-    const lo = acc.getMin([]);
-    const hi = acc.getMax([]);
-    for (let i = 0; i < 8; i++) {
-      const p = [i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]];
-      const w = applyMatrix(m, p);
+    // Read the real vertex data, not the stored min/max: a quantized accessor holds
+    // integers that only become metres after its normalization and the node matrix.
+    // getElement already applies an accessor's normalization, so the element values
+    // are the quantized position in its own space; the node matrix turns them into metres.
+    const element = [];
+    const count = acc.getCount();
+    for (let i = 0; i < count; i++) {
+      acc.getElement(i, element);
+      const w = applyMatrix(m, [element[0], element[1], element[2]]);
       for (let k = 0; k < 3; k++) {
         out.min[k] = Math.min(out.min[k], w[k]);
         out.max[k] = Math.max(out.max[k], w[k]);
@@ -105,7 +109,8 @@ async function readAsset(file) {
         }
       }
       if (role === 'wheel') {
-        const key = name.split('_')[0];
+        // A per-corner anchor keeps its own name; older single-group wheels group by prefix.
+        const key = /^wheel_anchor_/i.test(name) ? name : name.split('_')[0];
         const g = wheelGroups.get(key) ?? {
           min: [Infinity, Infinity, Infinity],
           max: [-Infinity, -Infinity, -Infinity],
@@ -133,7 +138,9 @@ async function readAsset(file) {
 
   const size = [0, 1, 2].map((k) => round(bounds.max[k] - bounds.min[k]));
   const anchors = {};
-  for (const [key, g] of wheelGroups) anchors[`wheel_${key.toLowerCase()}`] = centre(g);
+  for (const [key, g] of wheelGroups)
+    anchors[/^wheel_anchor_/i.test(key) ? key.toLowerCase() : `wheel_${key.toLowerCase()}`] =
+      centre(g);
   if (interiorBounds) anchors.interior = centre(interiorBounds);
   if (Number.isFinite(bounds.min[0])) anchors.focus = centre(bounds);
 
@@ -158,7 +165,7 @@ const files = readdirSync(MODELS_DIR)
 const vehicles = new Map();
 const parts = [];
 for (const file of files) {
-  const m = /^([a-z0-9-]+)\.(low|medium|high)\.glb$/.exec(file);
+  const m = /^([a-z0-9_-]+)\.(low|medium|high)\.glb$/.exec(file);
   const a = await readAsset(file);
   if (m) {
     const id = m[1];

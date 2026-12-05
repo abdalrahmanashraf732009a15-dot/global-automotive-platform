@@ -75,6 +75,8 @@ export default async function Studio({
           lod: t('lod'),
           coupe: t('coupe'),
           suv: t('suv'),
+          testSport: t('testSport'),
+          testSuv: t('testSuv'),
           loading: t('loading'),
           stats: t('stats'),
           paint: t('paint'),

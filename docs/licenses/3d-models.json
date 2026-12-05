@@ -128,23 +128,6 @@
       ]
     },
     {
-      "id": "font-cairo",
-      "type": "font",
-      "title": "Cairo (variable)",
-      "author": "Mohamed Gaber / Kief Type Foundry",
-      "authorUrl": "https://github.com/Gue3bara/Cairo",
-      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/cairo",
-      "version": "3.130",
-      "license": "OFL-1.1",
-      "licenseUrl": "https://openfontlicense.org",
-      "files": ["apps/web/public/fonts/Cairo.woff2", "apps/web/public/fonts/Cairo.OFL.txt"],
-      "retrievedAt": "2026-12-03",
-      "attributionRequired": false,
-      "attributionText": "Cairo font by Mohamed Gaber (Kief Type Foundry), SIL Open Font License 1.1.",
-      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
-      "approvalStatus": "licence recorded"
-    },
-    {
       "id": "font-inter",
       "type": "font",
       "title": "Inter (variable)",
@@ -162,24 +145,59 @@
       "approvalStatus": "licence recorded"
     },
     {
-      "id": "font-space-grotesk",
+      "id": "font-barlow-condensed",
       "type": "font",
-      "title": "Space Grotesk (variable)",
-      "author": "Florian Karsten",
-      "authorUrl": "https://floriankarsten.com/",
-      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
-      "version": "2.000",
+      "title": "Barlow Condensed (600, 700)",
+      "author": "The Barlow Project Authors",
+      "authorUrl": "https://github.com/jpt/barlow",
+      "sourceUrl": "https://www.npmjs.com/package/@fontsource/barlow-condensed",
+      "version": "@fontsource/barlow-condensed 5.3.0",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
       "files": [
-        "apps/web/public/fonts/SpaceGrotesk.woff2",
-        "apps/web/public/fonts/SpaceGrotesk.OFL.txt"
+        "apps/web/public/fonts/BarlowCondensed-600.woff2",
+        "apps/web/public/fonts/BarlowCondensed-700.woff2"
       ],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
-      "attributionText": "Space Grotesk font by Florian Karsten, SIL Open Font License 1.1.",
-      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
-      "approvalStatus": "licence recorded"
+      "attributionText": "Barlow Condensed by The Barlow Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)."
+    },
+    {
+      "id": "font-noto-kufi-arabic",
+      "type": "font",
+      "title": "Noto Kufi Arabic (variable, 400-700)",
+      "author": "The Noto Project Authors",
+      "authorUrl": "https://github.com/notofonts",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/notokufiarabic",
+      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic + Latin, weights 400-700)",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": [
+        "apps/web/public/fonts/NotoKufiArabic.woff2",
+        "apps/web/public/fonts/NotoKufiArabic.OFL.txt"
+      ],
+      "retrievedAt": "2026-12-04",
+      "attributionRequired": false,
+      "attributionText": "Noto Kufi Arabic by The Noto Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)."
+    },
+    {
+      "id": "font-ibm-plex-mono",
+      "type": "font",
+      "title": "IBM Plex Mono (400, 600)",
+      "author": "IBM Corp.",
+      "authorUrl": "https://github.com/IBM/plex",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono",
+      "version": "google/fonts @ 2026-12-04 (static Regular + SemiBold, subsetted to Latin)",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": [
+        "apps/web/public/fonts/IBMPlexMono-400.woff2",
+        "apps/web/public/fonts/IBMPlexMono-600.woff2",
+        "apps/web/public/fonts/IBMPlexMono.OFL.txt"
+      ],
+      "retrievedAt": "2026-12-04",
+      "attributionRequired": false,
+      "attributionText": "IBM Plex Mono by IBM Corp., SIL Open Font License 1.1 (https://openfontlicense.org)."
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL)."

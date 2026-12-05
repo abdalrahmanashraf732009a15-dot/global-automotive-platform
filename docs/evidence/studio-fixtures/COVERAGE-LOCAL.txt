@@ -1,0 +1,18 @@
+# api coverage at 676098fb54985d56d73b623bbaf937885a9b00e7, LOCAL. WITH real redis-server 7.2.4, TEST_REDIS_URL set. jest threshold 80 untouched.
+=============================== Coverage summary ===============================
+Statements   : 96.67% ( 1046/1082 )
+Branches     : 86.39% ( 362/419 )
+Functions    : 89.8% ( 141/157 )
+Lines        : 97.53% ( 951/975 )
+================================================================================
+Tests:       104 passed, 104 total
+
+# WITHOUT redis running:
+=============================== Coverage summary ===============================
+Statements   : 96.67% ( 1046/1082 )
+Branches     : 86.39% ( 362/419 )
+Functions    : 89.8% ( 141/157 )
+Lines        : 97.53% ( 951/975 )
+================================================================================
+    Expected: 429
+Tests:       1 failed, 103 passed, 104 total

@@ -5,7 +5,7 @@
 // Optional: STUDIO_MODEL_ID=<id> and COMPARE_A/COMPARE_B=<ids> include the camera preset
 // panel and the A-B comparison page - the two Stage 04 criterion 3 surfaces.
 import puppeteer from 'puppeteer-core';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const base = process.env.BASE ?? 'http://localhost:3000';
@@ -20,6 +20,7 @@ const browser = await puppeteer.launch({
 });
 
 let bad = 0;
+const rawResults = [];
 
 async function check(url, label) {
   const page = await browser.newPage();
@@ -29,6 +30,13 @@ async function check(url, label) {
     async (runOnly) => await globalThis.axe.run(document, { runOnly }),
     RUN_ONLY,
   );
+  rawResults.push({
+    url,
+    label,
+    violations: r.violations,
+    passes: r.passes.map((x) => x.id),
+    incomplete: r.incomplete,
+  });
   const serious = r.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
   console.log(
     `${label}: ${r.violations.length} violations (${serious.length} serious/critical), ${r.passes.length} rules passed`,
@@ -72,5 +80,10 @@ if (storybook) {
   for (const p of paths) await check(base + p, p);
 }
 
+if (process.env.AXE_JSON_OUT)
+  writeFileSync(
+    process.env.AXE_JSON_OUT,
+    JSON.stringify({ runOnly: RUN_ONLY, results: rawResults }, null, 2),
+  );
 await browser.close();
 process.exit(bad ? 1 : 0);

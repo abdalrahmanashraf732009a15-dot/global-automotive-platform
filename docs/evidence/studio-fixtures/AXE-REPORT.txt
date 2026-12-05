@@ -1,3 +1,6 @@
+# Measured at commit 676098fb54985d56d73b623bbaf937885a9b00e7 (head of feat/s04-studio-compare-fitment) plus the AXE_JSON_OUT option added to apps/web/scripts/axe.mjs in the commit that adds this file.
+# LOCAL, fixture database (migrations + seed + /tmp fixtures), production build. Not CI.
+# command: STUDIO_MODEL_ID=... COMPARE_A=... COMPARE_B=... AXE_JSON_OUT=docs/evidence/studio-fixtures/axe-raw.json node apps/web/scripts/axe.mjs
 /ar: 0 violations (0 serious/critical), 17 rules passed
 /en: 0 violations (0 serious/critical), 18 rules passed
 /ar/cars: 0 violations (0 serious/critical), 21 rules passed

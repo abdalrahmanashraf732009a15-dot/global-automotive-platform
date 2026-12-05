@@ -1,0 +1,4 @@
+{
+  "roles": ["user", "moderator", "admin"],
+  "statuses": ["pending", "active", "suspended", "deleted"]
+}

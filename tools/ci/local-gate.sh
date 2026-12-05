@@ -77,6 +77,7 @@ stage_quality() {
   step "typecheck"            pnpm typecheck
   step "check:licenses"       pnpm check:licenses
   step "check:bidi"           pnpm check:bidi
+  step "test:i18n-enums"      pnpm test:i18n-enums
   step "check:phase"          pnpm check:phase
   step "test:phase"           pnpm test:phase
 }

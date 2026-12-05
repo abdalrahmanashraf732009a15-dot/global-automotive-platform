@@ -1001,7 +1001,7 @@ th {
 :root {
   /* display scale: the reference headline is the centre of the design, so it
      is allowed to run past the old clamp and take the width it needs */
-  --d1: clamp(56px, 8.6vw, 140px);
+  --d1: clamp(52px, 7.4vw, 118px);
   --d2: clamp(34px, 4.6vw, 72px);
   --d3: clamp(24px, 2.6vw, 36px);
   --pill: 999px;
@@ -1031,6 +1031,10 @@ body {
   display: flex;
   align-items: center;
   gap: 28px;
+  /* DOM order is wordmark, nav, language. space-between puts the wordmark at
+     the reading start (right in RTL, left in LTR) and the language pill at the
+     far end, which is the arrangement the reference shows. */
+  justify-content: space-between;
 }
 .brand {
   font-family: var(--w-font-display);
@@ -1038,13 +1042,11 @@ body {
   font-size: 19px;
   letter-spacing: 0.01em;
   color: var(--gap-fg);
-  order: 3;
-  margin-inline-start: auto;
 }
 .links {
   display: flex;
   gap: 26px;
-  order: 2;
+  margin-inline-start: auto;
   font-family: var(--w-font-body);
   font-size: 15px;
 }
@@ -1069,11 +1071,14 @@ body {
   transition: width var(--gap-dur) var(--gap-ease);
 }
 .links a:hover::after,
-.links a:focus-visible::after {
+.links a:focus-visible::after,
+.links a[aria-current='page']::after {
   width: 100%;
 }
+.links a[aria-current='page'] {
+  color: var(--gap-fg);
+}
 .lang {
-  order: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1093,19 +1098,29 @@ body {
 .hero {
   position: relative;
   padding-top: 0;
-  min-height: min(92vh, 900px);
-  display: flex;
-  align-items: center;
+  display: block;
   background:
-    radial-gradient(120% 90% at 78% 108%, rgb(229 67 15 / 20%), transparent 58%),
-    radial-gradient(90% 70% at 8% 0%, rgb(255 255 255 / 5%), transparent 60%), var(--stage-bg);
+    radial-gradient(90% 60% at 82% 0%, rgb(229 67 15 / 12%), transparent 62%), var(--stage-bg);
   overflow: hidden;
+}
+.hero-stage {
+  /* Full-bleed band under the copy. The image is the rendered coupe; the
+     gradient at its foot is what makes it sit on the page rather than stop. */
+  height: clamp(300px, 46vh, 520px);
+  background-image:
+    linear-gradient(to top, var(--stage-bg) 2%, rgb(7 8 10 / 0%) 42%),
+    url('/models/hero-coupe.webp');
+  background-size: cover, cover;
+  background-position:
+    center,
+    center 58%;
+  background-repeat: no-repeat;
 }
 .hero-copy {
   grid-template-columns: 1.25fr 0.75fr;
   gap: 64px;
-  align-items: center;
-  padding: 72px 0 56px;
+  align-items: end;
+  padding: 44px 0 28px;
 }
 .hero-copy h1 {
   font-weight: 900;

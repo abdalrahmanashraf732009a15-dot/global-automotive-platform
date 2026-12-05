@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { MobileMenu } from '@/components/MobileMenu';
+import NavLinks from '@/components/NavLinks';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -82,12 +83,14 @@ export default async function LocaleLayout({
               <Link className="brand" href={`/${locale}`}>
                 {w.brand}
               </Link>
-              <nav className="links" aria-label={w.brand}>
-                <Link href={`/${locale}/cars`}>{w.nav.catalog}</Link>
-                <Link href={`/${locale}/studio`}>{w.nav.studio}</Link>
-                <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
-                <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
-              </nav>
+              <NavLinks
+                links={[
+                  { href: `/${locale}/cars`, label: w.nav.catalog },
+                  { href: `/${locale}/studio`, label: w.nav.studio },
+                  { href: `/${locale}#modifications`, label: w.nav.mods },
+                  { href: `/${locale}#garage`, label: w.nav.garage },
+                ]}
+              />
               {/* Below 760px the four links live here instead of the hidden nav.
                   It is still a <details>/<summary>, so it toggles from the
                   keyboard and works with JavaScript off; see

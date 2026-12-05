@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CarArt } from '@/components/werks/CarArt';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {
   HeightSteps,
@@ -66,12 +65,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
           </div>
-          <div className="stage">
-            <div className="floor" aria-hidden="true" />
-            <div className="car">
-              <CarArt label={t('hero.artAlt')} />
-            </div>
-          </div>
+        </div>
+        {/* The car is our own CC-BY coupe (docs/licenses/3d-models.json),
+            rendered in the in-repo studio HDRI with a white rim light from
+            behind. It is decoration: the headline and the lede carry the
+            meaning, so it is a background image on an aria-hidden element
+            rather than an <img> with an empty alt. */}
+        <div className="hero-stage" aria-hidden="true" />
+        <div className="wrap">
           <ul className="meta">
             {steps.map((s) => (
               <li key={s.n}>

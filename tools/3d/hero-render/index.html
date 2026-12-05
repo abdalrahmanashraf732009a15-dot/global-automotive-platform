@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07080a;overflow:hidden}#c{display:block}</style>
+<script type="importmap">{"imports":{"three":"./build/three.module.js","three/addons/":"./jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const W = 2880, H = 1620;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W / 2, H / 2, true);
+renderer.setPixelRatio(2);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#07080a');
+scene.fog = new THREE.Fog('#07080a', 22, 60);
+
+const camera = new THREE.PerspectiveCamera(33, W / H, 0.1, 200);
+camera.position.set(4.9, 0.82, 6.9);
+camera.lookAt(0, 0.5, 0);
+
+// studio HDRI from the repo, dimmed: it is a lighting probe, not the backdrop
+const pmrem = new THREE.PMREMGenerator(renderer);
+const hdr = await new RGBELoader().loadAsync('./hdri/photo_studio_01_1k.hdr');
+const envRT = pmrem.fromEquirectangular(hdr);
+scene.environment = envRT.texture;
+scene.environmentIntensity = 0.35;
+
+// floor with falloff so the car sits on something
+const floorMat = new THREE.MeshStandardMaterial({ color: '#050608', roughness: 0.42, metalness: 0.15 });
+const floor = new THREE.Mesh(new THREE.CircleGeometry(26, 96), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// warm key from the front-left, low
+const key = new THREE.SpotLight('#ff7a33', 26, 30, 0.30, 0.8, 1.8);
+key.position.set(-6.2, 7.6, 5.2);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.target.position.set(0, 0.6, 0);
+scene.add(key, key.target);
+
+// the rim light: a hard white edge from behind, this is what separates the
+// silhouette from the black
+const rim = new THREE.SpotLight('#ffffff', 260, 40, 0.42, 0.5, 1.4);
+rim.position.set(6.2, 4.2, -7.2);
+rim.target.position.set(0, 0.8, 0);
+scene.add(rim, rim.target);
+const rim2 = new THREE.SpotLight('#ff5a1f', 45, 40, 0.5, 0.7, 1.5);
+rim2.position.set(-5.5, 2.6, -7.6);
+rim2.target.position.set(0, 0.7, 0);
+scene.add(rim2, rim2.target);
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync('./models/coupe.high.glb');
+const car = gltf.scene;
+const box = new THREE.Box3().setFromObject(car);
+const size = box.getSize(new THREE.Vector3());
+const center = box.getCenter(new THREE.Vector3());
+car.position.sub(new THREE.Vector3(center.x, box.min.y, center.z));
+car.traverse((o) => {
+  if (!o.isMesh) return;
+  o.castShadow = true;
+  o.receiveShadow = true;
+  const mats = Array.isArray(o.material) ? o.material : [o.material];
+  for (const m of mats) {
+    if (!m || !m.color) continue;
+    /* The asset ships a bright paint. The reference car is a dark graphite
+       coupe, so the body is re-tinted here; wheels, glass and lights keep the
+       materials the model came with. */
+    const c = m.color;
+    const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b);
+    if (mx - mn > 0.18 && mx > 0.25) {
+      c.set('#1a1d22');
+      m.metalness = 0.92;
+      m.roughness = 0.34;
+    }
+  }
+});
+scene.add(car);
+window.__size = { x: size.x, y: size.y, z: size.z };
+window.__ready = true;
+renderer.render(scene, camera);
+</script></body></html>

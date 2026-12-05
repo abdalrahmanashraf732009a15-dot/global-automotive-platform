@@ -1,0 +1,15 @@
+import { chromium } from '@playwright/test';
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const ctx=await b.newContext({viewport:{width:1440,height:810},deviceScaleFactor:1});
+const p=await ctx.newPage();
+p.on('console',m=>console.log('console:',m.type(),m.text().slice(0,200)));
+p.on('pageerror',e=>console.log('pageerror:',String(e).slice(0,300)));
+await p.goto('http://127.0.0.1:8099/index.html',{waitUntil:'load',timeout:60000});
+await p.waitForFunction('window.__ready===true',null,{timeout:90000});
+const size=await p.evaluate(()=>window.__size);
+console.log('car size', JSON.stringify(size));
+await p.waitForTimeout(800);
+const canvas=await p.locator('#c');
+await canvas.screenshot({path:'/downloads/hero-coupe.png'});
+console.log('saved');
+await b.close();

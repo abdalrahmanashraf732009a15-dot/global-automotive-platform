@@ -20,7 +20,8 @@
     "verified": "Verified",
     "year": "Year",
     "make": "Make",
-    "all": "All"
+    "all": "All",
+    "specsComplete": "specs complete"
   },
   "car": {
     "back": "All cars",
@@ -194,5 +195,108 @@
     "lodMedium": "Medium",
     "lodLow": "Low",
     "webglUnavailable": "The 3D preview is not available on this device or browser."
+  },
+  "werks": {
+    "brand": "CAR STUDIO",
+    "skip": "Skip to content",
+    "nav": {
+      "catalog": "Catalog",
+      "studio": "Studio",
+      "mods": "Modifications",
+      "garage": "Garage",
+      "menu": "Menu"
+    },
+    "langShort": "ع",
+    "langLabel": "Switch to Arabic",
+    "hero": {
+      "eyebrow": "From the catalog to the studio",
+      "title1": "Build it exactly",
+      "title2": "as you would have it.",
+      "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
+      "ctaPrimary": "Open the studio",
+      "ctaGhost": "Browse the catalog",
+      "artAlt": "Placeholder illustration of a coupe, standing in until a licensed 3D model exists.",
+      "steps": [
+        {
+          "n": "01",
+          "t": "Paint & finish"
+        },
+        {
+          "n": "02",
+          "t": "Wheels & tyres"
+        },
+        {
+          "n": "03",
+          "t": "Ride height"
+        },
+        {
+          "n": "04",
+          "t": "Parts & mods"
+        }
+      ]
+    },
+    "catalog": {
+      "num": "01",
+      "label": "Catalog",
+      "h2": "Start with the marque, then the generation, then the trim.",
+      "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
+      "wave": "Wave 1",
+      "brands": ["BMW", "Mercedes-Benz", "Audi"]
+    },
+    "studio": {
+      "num": "02",
+      "label": "Studio",
+      "h2": "Change one thing. See it before you commit.",
+      "p": "The studio opens the car you picked, with that car's own data. Not a demo.",
+      "cards": [
+        {
+          "k": "01",
+          "h": "Paint & finish",
+          "p": "Gloss, matte, metallic — the whole body, without bleeding into the wheels or the calipers."
+        },
+        {
+          "k": "02",
+          "h": "Wheels & tyres",
+          "p": "Real sizes and real models, fitted to the car at its own proportions."
+        },
+        {
+          "k": "03",
+          "h": "Ride height",
+          "p": "Drop it step by step, and see the difference in the same shot."
+        },
+        {
+          "k": "04",
+          "h": "Parts & mods",
+          "p": "Every part is a record with a brand and a source. Nothing is drawn on the car unless it exists."
+        }
+      ]
+    },
+    "mods": {
+      "num": "03",
+      "label": "Modifications",
+      "h2": "Parts from companies that exist.",
+      "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
+      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
+    },
+    "garage": {
+      "num": "04",
+      "label": "Garage",
+      "h2": "Save your build. Come back to it as you left it.",
+      "p": "No account needed: the configuration you built stays tied to it, and reopens in the same shot.",
+      "cta": "Open the studio"
+    },
+    "footer": {
+      "truth": "Every number on this site carries a source. Anything not measured is labelled as not measured.",
+      "sources": "Sources",
+      "real": "What is real",
+      "credits": "3D model credits",
+      "rights": "© 2026"
+    },
+    "thumbs": {
+      "paint": "Six studio paints: gloss red, blue, yellow and green, Metallic silver, Matte black",
+      "wheels": "Three wheel designs: original, Aero disc, Five spoke",
+      "height": "Three progressive ride-height steps",
+      "parts": "Four part categories: wheels, suspension, brakes, exhaust"
+    }
   }
 }

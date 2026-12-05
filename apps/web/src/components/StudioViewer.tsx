@@ -795,33 +795,35 @@ export default function StudioViewer({ labels }: Props) {
           </select>
         </label>
       </div>
-      {glState === null ? (
-        <>
-          <div
-            ref={mount}
-            role="img"
-            aria-label="3D viewer"
-            tabIndex={0}
-            onKeyDown={onCanvasKey}
-            style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}
-          />
-          <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
-          <p aria-live="polite" dir="ltr">
-            {busy ? labels.loading : stats} — {labels.active}: {level}
-          </p>
-        </>
-      ) : (
-        <div data-testid="studio-webgl-fallback">
-          {/* static poster: a rendered still of the repo's own CC-BY model, no
+      <div style={{ position: 'relative' }}>
+        {glState === null ? (
+          <>
+            <div
+              ref={mount}
+              role="img"
+              aria-label="3D viewer"
+              tabIndex={0}
+              onKeyDown={onCanvasKey}
+              style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}
+            />
+            <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
+            <p aria-live="polite" dir="ltr">
+              {busy ? labels.loading : stats} — {labels.active}: {level}
+            </p>
+          </>
+        ) : (
+          <div data-testid="studio-webgl-fallback">
+            {/* static poster: a rendered still of the repo's own CC-BY model, no
               third-party asset; localized message explains the fallback */}
-          <img
-            src={posterSrc}
-            alt={model === 'coupe' ? labels.coupe : labels.suv}
-            style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 12 }}
-          />
-          <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
-        </div>
-      )}
+            <img
+              src={posterSrc}
+              alt={model === 'coupe' ? labels.coupe : labels.suv}
+              style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 12 }}
+            />
+            <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
+          </div>
+        )}
+      </div>
       {measureOn && glState === null && (
         <section
           aria-label={labels.measureTitle}

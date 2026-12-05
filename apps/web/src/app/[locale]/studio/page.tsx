@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
-import StudioViewer from '@/components/StudioViewer';
+import StudioViewer from '@/components/StudioViewerLazy';
 
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -20,7 +20,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
     (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
   );
   return (
-    <>
+    <div className="wrap page">
       <h1>{t('title')}</h1>
       <p>
         <span className="note">{t('spike')}</span>
@@ -87,6 +87,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }

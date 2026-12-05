@@ -54,6 +54,37 @@
         "apps/web/public/fonts/BarlowCondensed-600.woff2",
         "apps/web/public/fonts/BarlowCondensed-700.woff2"
       ]
+    },
+    {
+      "id": "font-noto-kufi-arabic",
+      "name": "Noto Kufi Arabic",
+      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic + Latin, weights 400-700)",
+      "author": "The Noto Project Authors",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "apps/web/public/fonts/NotoKufiArabic.OFL.txt",
+      "source": "google/fonts GitHub repo ofl/notokufiarabic (OFL.txt returned HTTP 200 on 2026-12-04), subsetted with pyftsubset --flavor=woff2",
+      "retrieved": "2026-12-04",
+      "files": [
+        "apps/web/public/fonts/NotoKufiArabic.woff2",
+        "apps/web/public/fonts/NotoKufiArabic.OFL.txt"
+      ]
+    },
+    {
+      "id": "font-ibm-plex-mono",
+      "name": "IBM Plex Mono",
+      "version": "google/fonts @ 2026-12-04 (static Regular + SemiBold, subsetted to Latin)",
+      "author": "IBM Corp.",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "apps/web/public/fonts/IBMPlexMono.OFL.txt",
+      "source": "google/fonts GitHub repo ofl/ibmplexmono (OFL.txt returned HTTP 200 on 2026-12-04), subsetted with pyftsubset --flavor=woff2",
+      "retrieved": "2026-12-04",
+      "files": [
+        "apps/web/public/fonts/IBMPlexMono-400.woff2",
+        "apps/web/public/fonts/IBMPlexMono-600.woff2",
+        "apps/web/public/fonts/IBMPlexMono.OFL.txt"
+      ]
     }
   ]
 }

@@ -39,3 +39,61 @@ Not found: any CC0 vehicle (Sketchfab cc0 filter returned museum scans only; Pol
 - Branded rows are listed only to record why they fail.
 
 Searched: Sketchfab API (CC BY and CC0, cars-vehicles, up to 150k faces for pass 3), Poly Haven. Sources for each licence claim: the Sketchfab API URL for that uid (last URL segment) and the model page URL in the table.
+## PLACEHOLDER status for the Wave 1 cars
+
+Added 5 December 2026, after the owner's decision on the 3D path. Documentation only: this section adds no model file, no code and no message change.
+
+### Which cars are Wave 1, and on whose word
+
+Six cars, in two data PRs:
+
+| # | Car | Source document the data row came from | Recorded licence position of that source | Data PR and head |
+| --- | --- | --- | --- | --- |
+| 1 | BMW X6 M50i | bmw-saudiarabia.com THE-X6.pdf | unverified (legal page not read) | #41, data/wave1-c, ed18c29 |
+| 2 | Mercedes-Benz C 180 - MY26 | mercedes-benz.com.eg C-Class overview | unverified (legal page not read) | #41, data/wave1-c, ed18c29 |
+| 3 | Audi A6 Sedan TFSI quattro 200 kW S tronic | Audi German technical data sheet | reproduction prohibited without written approval (audi.com Legal information, Copyright, read 2026-12-04) | #41, data/wave1-c, ed18c29 |
+| 4 | BMW 3 Series 320i | bmw-saudiarabia.com THE-3.pdf, page 22 | unverified (legal page not read) | #45, data/s04-wave1-narrow-2, 0d708c8 |
+| 5 | Mercedes GLE 450 4MATIC - MY26 | mercedes-benz.com.eg GLE overview | unverified (legal page not read) | #45, data/s04-wave1-narrow-2, 0d708c8 |
+| 6 | Audi Q5 | media.audi.com Q5 brochure, page 5 | reproduction prohibited without written approval (audi.com Legal information, Copyright, read 2026-12-04) | #45, data/s04-wave1-narrow-2, 0d708c8 |
+
+The reviewer's reading was five cars. The owner's decision, 5 December 2026 15:14 EET, is six: "نمشي بالسته مع توضيح للمراجع ان ده راي" - go with the six, and make clear to the reviewer that this is his opinion. It is recorded here as the owner's decision, taken against the reviewer's five-car reading. It is not derived from the data: nothing in the repository defines a Wave 1 set, and the two data PRs happen to add six rows between them.
+
+### Condition (a): the word PLACEHOLDER is visible in the UI and in the data record
+
+Where each half of this stands today, stated per branch, because the two halves do not ship together.
+
+- **Data record, on this branch.** `docs/licenses/3d-models.json` holds one record per asset and carries `approvalStatus` on each. The two `3d-model` records, `coupe` and `suv`, both read `"spike only, NOT approved for production use"`. The studio page renders its credits list from that same file, so the record is what the page is built from rather than a parallel note. No record contains the literal token `PLACEHOLDER`.
+- **UI, in the stack above this branch.** The visible badge does not exist on main. It lands with the enforcement branch `feat/s04-enforcement` (commit `1612647`, "a press before the measurement, one placeholder chip"), which adds `apps/web/src/lib/asset-approval.ts` and, in `apps/web/src/app/[locale]/studio/page.tsx`, a chip rendered as `<strong className="placeholder-chip" data-placeholder="true" dir="ltr">` inside a wrapper carrying `data-placeholder-assets`. `isApprovedForProduction` accepts only a status matching `/^\s*approved for production\s*$/i`, so every `3d-model` record keeps the badge on.
+- **Wording.** The chip text is the message `studio.placeholder`: `PLACEHOLDER` in `en.json`, `نموذج مؤقت` in `ar.json`. The Arabic value replaced the Latin word in commit `8ae63fd`, whose message records the change: "The Arabic placeholder badge now reads نموذج مؤقت instead of the Latin word, while the sentence beside it is unchanged."
+
+Owner's decision on the wording, 5 December 2026 15:14 EET: "سيبها عربي في الغه العربيه" - leave it Arabic on the Arabic page. So `نموذج مؤقت` stays on `/ar`, the Latin word `PLACEHOLDER` is shown on `/en`, and `ar.json` is not changed. This is deliberate, not an omission. `tools/i18n/check-bidi.mjs` would allow either form: it fails a string only when Arabic and Latin letters appear together outside an isolation range, and a value that is pure Latin carries no Arabic letters.
+
+The consequence, stated plainly: the condition that the word be visible in the UI is met in the stack that contains the enforcement branch, not on main and not on this branch alone. Anyone checking condition (a) should check it at a head where `feat/s04-enforcement` is present, and should read the Arabic page as satisfied by `نموذج مؤقت` per the owner's decision.
+
+### Condition (b): no licensed or source-identified model exists for any of these cars yet
+
+No model file exists for any of the six cars. Nothing was downloaded, bought, subscribed or logged into while producing this audit, and no model file was committed anywhere. The search recorded above covered the Sketchfab API (CC BY and CC0, cars-vehicles) and Poly Haven and found no generation-accurate model for any car in this wave; the closest assets are the generic bodies in the table at the top of this document, which are placeholders by construction and carry no car-maker identity.
+
+What stands in for each body style, from that table, with the licence and the credit the licence requires:
+
+| Body style | Cars | Asset standing in | Author | Licence | Required credit |
+| --- | --- | --- | --- | --- | --- |
+| Sedan | C 180, A6 Sedan, 3 Series 320i | Kiri '86 (rank 3) or Riverside '88 (rank 4) | Daniel Zhabotinsky | CC BY 4.0: author must be credited, commercial use allowed | author name, licence name and the model page URL |
+| SUV | X6 M50i, GLE 450, Q5 | Urban '10 (rank 5, fallback: single interior mesh, fails the named dash and seats test) | Daniel Zhabotinsky | CC BY 4.0: author must be credited, commercial use allowed | author name, licence name and the model page URL |
+| Wheels | all six | BBS RS16 (rank 18), or the two Lamborghini packs (ranks 19, 20) after their marks are removed | Martin Trafas; SDC PERFORMANCE | CC BY 4.0: author must be credited, commercial use allowed | author name, licence name and the model page URL |
+
+Two limits on that table, recorded rather than glossed: no SUV in the pool passes the named-dash-and-seats test, so the SUV stand-in is a fallback; and CC BY clears copyright only, not car-maker trademarks, which is why every branded row in the table above is marked unusable rather than adapted.
+
+### Condition (c): the placeholder is never presented as the real car
+
+On this branch the studio page carries the spike note (`studio.spike`) and a credits list that names the author, licence and link of every asset it renders, so the model on screen is attributed to its author and never to a car maker.
+
+In the stack above this branch, three shipped strings carry the same statement, and they are what a Wave 1 car must be shown through until a licensed or source-identified asset exists:
+
+1. `studio.placeholderNote`: "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production."
+2. `studio.description`: "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars."
+3. The credits block, which lists the actual source of every asset in view with author, licence and link.
+
+### What is not in this change
+
+No model file, no code, no message change, no threshold or gate. The visible badge and the two sentences above ship with the enforcement branch and the studio branch, not here. The Windows portability defects found while producing the owner-run instructions for this stage are recorded as their own finding and are not part of this document's change.

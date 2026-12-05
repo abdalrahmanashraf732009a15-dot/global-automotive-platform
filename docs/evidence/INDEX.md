@@ -112,3 +112,5 @@ head. And a local run of the same gate on this host gave `/ar` performance 0.67 
 0.77: a single vCPU rasterising in software, so a local performance reading here says nothing about
 the CI number and the gate cannot be exercised meaningfully for performance on this machine.
 
+The hour-20 index, which lists every artifact in this programme with its head and names the gaps,
+is at `docs/evidence/HOUR-20-INDEX.md`.

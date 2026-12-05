@@ -1,0 +1,76 @@
+# LOCAL, linux, node v22.23.5. No Windows machine was used to produce this file: the Windows failure lines below are the owner's console output from his own machine, quoted as he reported them. The equality proofs are run here and their output is pasted unedited.
+# Measured against main fdd5331 for the line numbers, and against this branch for the fix.
+
+Three Windows portability defects, one root cause: a file URL turned into a path with
+`.pathname`, or a path turned into a URL with a hand-built `file://` string, instead of
+`fileURLToPath`. On Linux both spellings produce the same string, which is why every one of
+these passed CI for months and only failed on the owner's machine.
+
+## Defect 1 and 2: apps/web/scripts/lighthouse-ci.mjs, lines 12 and 54 at fdd5331
+
+  line 12:  process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
+  line 54:  const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
+
+Observed on Windows, from the owner's console, with the config path passed explicitly so line
+12 was out of the way:
+
+  Error: ENOENT: no such file or directory, mkdir 'C:\Users\ashraf.ezdan.MQ\gap\docs\evidence\lighthouse'
+      at Object.mkdirSync (node:fs) errno: -4058, syscall: 'mkdir', code: 'ENOENT'
+      at lighthouse-ci.mjs:55:1
+
+Creating the directory by hand changed nothing, which is the signature of the string being
+wrong rather than the tree: line 55 is `mkdirSync(reportDir, { recursive: true })`, so a
+missing parent cannot produce ENOENT.
+
+## Defect 3: packages/db/src/seed.ts, line 304 at fdd5331
+
+  if (import.meta.url === `file://${process.argv[1]}`) {
+
+Observed on Windows: `pnpm db:seed` printed nothing and exited 0, and `curl /vehicles`
+returned {"items":[],"total":0}. The guard never matched, so the seed never ran and nothing
+reported an error.
+
+## The fix
+
+  apps/web/scripts/lighthouse-ci.mjs:12  -> process.argv[2] ?? fileURLToPath(new URL('../lighthouse.config.json', import.meta.url))
+  apps/web/scripts/lighthouse-ci.mjs:54  -> const reportDir = fileURLToPath(new URL(`../../../${cfg.reportDir}/`, import.meta.url))
+  packages/db/src/seed.ts:304            -> if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]))
+
+## Proof that the fix is a no-op on Linux, and that the old form fails on Windows
+
+Run from apps/web/scripts/ so the relative URLs resolve exactly as the real script does:
+
+1. same URL, two spellings, on this platform (linux)
+   config  .pathname     = "/tmp/exp/apps/web/lighthouse.config.json"
+   config  fileURLToPath = "/tmp/exp/apps/web/lighthouse.config.json"
+   equal                 = true
+   reports .pathname     = "/tmp/exp/docs/evidence/lighthouse/"
+   reports fileURLToPath = "/tmp/exp/docs/evidence/lighthouse/"
+   equal                 = true
+2. the same expressions fed a Windows file URL (as they run there)
+   .pathname             = "/C:/Users/ashraf.ezdan.MQ/gap/docs/evidence/lighthouse/"
+   usable Windows path?  = false
+3. the seed entry guard as it was written
+   `file://${argv[1]}`  = "file://C:\\Users\\ashraf.ezdan.MQ\\gap\\packages\\db\\src\\seed.ts"
+   import.meta.url       = "file:///C:/Users/ashraf.ezdan.MQ/gap/packages/db/src/seed.ts"
+   equal on Windows?     = false
+4. the guard as it is now
+   argv[1]               = "/tmp/exp/apps/web/scripts/windows-file-url-proof.mjs"
+   fileURLToPath(meta)   = "/tmp/exp/apps/web/scripts/windows-file-url-proof.mjs"
+   resolve(argv[1])      = "/tmp/exp/apps/web/scripts/windows-file-url-proof.mjs"
+   equal                 = true
+
+Line 1 shows the two spellings are the same string on linux, at both sites, so nothing about
+the linux or CI behaviour changes. Line 2 shows the same expression fed a Windows-shaped file
+URL producing a path that does not begin with a drive letter. Line 3 shows the seed guard's
+two strings on Windows can never be equal. Line 4 shows the new comparison holding.
+
+What cannot be measured here: on win32, `fileURLToPath('file:///C:/Users/...')` returns
+`C:\Users\...`, which is the value `mkdirSync` and `readFileSync` need. That is Node's
+documented behaviour (https://nodejs.org/api/url.html#urlfileurltopathurl), not a measurement
+taken on this machine, and it is the one step in this file that is documented rather than run.
+
+## Checks run on this branch
+
+  node --check apps/web/scripts/lighthouse-ci.mjs   -> ok
+  tsc -p packages/db/tsconfig.json --noEmit         -> no output

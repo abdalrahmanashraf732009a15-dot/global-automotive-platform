@@ -7,9 +7,10 @@ import lighthouse from 'lighthouse';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const configPath =
-  process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
+  process.argv[2] ?? fileURLToPath(new URL('../lighthouse.config.json', import.meta.url));
 const cfg = JSON.parse(readFileSync(configPath, 'utf8'));
 const chromePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 
@@ -51,7 +52,7 @@ cfg.urls = cfg.urls.map((u) => u.replace(':first-vehicle', firstId));
 console.log(`Car detail target: vehicle ${firstId}`);
 
 const { proc, port } = await launchChrome();
-const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
+const reportDir = fileURLToPath(new URL(`../../../${cfg.reportDir}/`, import.meta.url));
 mkdirSync(reportDir, { recursive: true });
 let failed = false;
 const summary = [];

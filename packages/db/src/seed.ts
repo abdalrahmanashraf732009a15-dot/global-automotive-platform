@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from './env.js';
@@ -301,7 +302,11 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/* Compare real paths, not a hand-built file:// string. On Windows argv[1] is a
+   drive path, so `file://${argv[1]}` reads file://C:\Users\... and can never equal
+   import.meta.url, which reads file:///C:/Users/... . The entry guard then silently
+   never runs and the seed exits 0 having seeded nothing. */
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const r = await seed(databaseUrl);
   console.log(`seeded vehicles: ${r.vehicles}`);
 }

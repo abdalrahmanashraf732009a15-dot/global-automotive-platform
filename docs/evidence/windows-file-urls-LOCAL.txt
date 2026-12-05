@@ -14,7 +14,7 @@ these passed CI for months and only failed on the owner's machine.
 Observed on Windows, from the owner's console, with the config path passed explicitly so line
 12 was out of the way:
 
-  Error: ENOENT: no such file or directory, mkdir 'C:\Users\ashraf.ezdan.MQ\gap\docs\evidence\lighthouse'
+  Error: ENOENT: no such file or directory, mkdir 'C:\Users\owner\gap\docs\evidence\lighthouse'
       at Object.mkdirSync (node:fs) errno: -4058, syscall: 'mkdir', code: 'ENOENT'
       at lighthouse-ci.mjs:55:1
 
@@ -48,11 +48,11 @@ Run from apps/web/scripts/ so the relative URLs resolve exactly as the real scri
    reports fileURLToPath = "/tmp/exp/docs/evidence/lighthouse/"
    equal                 = true
 2. the same expressions fed a Windows file URL (as they run there)
-   .pathname             = "/C:/Users/ashraf.ezdan.MQ/gap/docs/evidence/lighthouse/"
+   .pathname             = "/C:/Users/owner/gap/docs/evidence/lighthouse/"
    usable Windows path?  = false
 3. the seed entry guard as it was written
-   `file://${argv[1]}`  = "file://C:\\Users\\ashraf.ezdan.MQ\\gap\\packages\\db\\src\\seed.ts"
-   import.meta.url       = "file:///C:/Users/ashraf.ezdan.MQ/gap/packages/db/src/seed.ts"
+   `file://${argv[1]}`  = "file://C:\\Users\\owner\\gap\\packages\\db\\src\\seed.ts"
+   import.meta.url       = "file:///C:/Users/owner/gap/packages/db/src/seed.ts"
    equal on Windows?     = false
 4. the guard as it is now
    argv[1]               = "/tmp/exp/apps/web/scripts/windows-file-url-proof.mjs"

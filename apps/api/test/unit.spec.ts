@@ -28,6 +28,11 @@ describe('loadConfig', () => {
       loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production', DATABASE_URL: '   ' }),
     ).toThrow(/DATABASE_URL/);
   });
+  it('refuses an empty-string DATABASE_URL in production', () => {
+    expect(() =>
+      loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production', DATABASE_URL: '' }),
+    ).toThrow(/DATABASE_URL/);
+  });
   it('trims a set DATABASE_URL and falls back to the exact local URL outside production', () => {
     const prod = loadConfig({
       JWT_ACCESS_SECRET: GOOD,

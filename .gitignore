@@ -16,3 +16,6 @@ __pycache__/
 *.pyc
 .media/
 apps/web/test-results/
+
+# TypeScript incremental build info is generated, never tracked
+*.tsbuildinfo

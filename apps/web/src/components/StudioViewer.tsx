@@ -2,6 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
 import { isWebGLAvailable } from '@/lib/webgl';
+import { loadGlb } from '@/lib/glb-loader';
+import { DEFAULT_CAMERA_PRESETS, resolveCamera, type CameraPresetCode } from '@/lib/camera-presets';
+import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
 
 declare global {
   interface Window {
@@ -130,6 +133,10 @@ export default function StudioViewer({ labels }: Props) {
   const [autoLevel, setAutoLevel] = useState<'high' | 'medium' | 'low'>('high');
   const [stats, setStats] = useState('');
   const [busy, setBusy] = useState(true);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [bounds, setBounds] = useState<AssetBounds | null>(null);
+  const [presetCode, setPresetCode] = useState<CameraPresetCode>('360');
   const [copied, setCopied] = useState(false);
   const [measureOn, setMeasureOn] = useState(false);
   const [measure, setMeasure] = useState<MeasureData | null>(null);
@@ -459,8 +466,6 @@ export default function StudioViewer({ labels }: Props) {
     (async () => {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
-      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
       // remove previous car, freeing geometry, materials AND their textures
       if (R.current.car) {
         scene.remove(R.current.car);
@@ -483,19 +488,31 @@ export default function StudioViewer({ labels }: Props) {
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
       const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
-      const buf = await fetch(url).then((r) => r.arrayBuffer());
-      const loader = new GLTFLoader();
-      loader.setMeshoptDecoder(MeshoptDecoder);
-      const gltf = await loader.parseAsync(buf, '');
+      let loaded;
+      try {
+        setLoadError(null);
+        setProgress(0);
+        loaded = await loadGlb(url, { onProgress: (p) => setProgress(p.ratio) });
+      } catch (e) {
+        // A failed load shows the reason instead of a blank canvas.
+        setLoadError(e instanceof Error ? e.message : String(e));
+        setProgress(null);
+        setBusy(false);
+        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
+        return;
+      }
+      setProgress(null);
+      const gltf = { scene: loaded.scene };
       if (cancelled) {
         // loaded but already superseded: free what we parsed before dropping it
-        disposeObjectDeep(gltf.scene);
+        loaded.dispose();
         R.current.inFlight = Math.max(0, R.current.inFlight - 1);
         if (window.__studio) window.__studio.inFlight = R.current.inFlight;
         return;
       }
       R.current.loadMs = Math.round(performance.now() - t0);
-      R.current.glbBytes = buf.byteLength;
+      R.current.glbBytes = loaded.bytes;
       R.current.effLod = effLod;
       const car = new THREE.Group();
       car.add(gltf.scene);
@@ -746,11 +763,66 @@ export default function StudioViewer({ labels }: Props) {
     return () => window.removeEventListener('gap:preset', onPreset);
   }, []);
 
+  // Phase A: the manifest gives the model's bounding box, so the six named presets work
+  // even for a model that has no camera_presets rows yet. The database rows, when they
+  // exist, are rendered separately and win because a stored position beats a computed one.
+  useEffect(() => {
+    let alive = true;
+    loadAssetManifest()
+      .then((m) => {
+        const v = findVehicle(m, model);
+        if (!alive || !v) return;
+        const lvl = effLod === 0 || effLod === 1 ? effLod : 2;
+        setBounds(lodFor(v, lvl).bounds);
+      })
+      .catch(() => setBounds(null));
+    return () => {
+      alive = false;
+    };
+  }, [model, effLod]);
+
   const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
   const posterSrc = `/models/poster-${model}.webp`;
 
   return (
     <div>
+      <div
+        style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}
+        data-camera-presets="fallback"
+      >
+        {DEFAULT_CAMERA_PRESETS.map((p) => (
+          <button
+            key={p.code}
+            type="button"
+            style={sel}
+            data-preset={p.code}
+            aria-pressed={presetCode === p.code}
+            disabled={!bounds}
+            onClick={() => {
+              setPresetCode(p.code);
+              if (!bounds) return;
+              const cam = resolveCamera(p, bounds);
+              window.dispatchEvent(
+                new CustomEvent('gap:preset', {
+                  detail: { position: cam.position, target: cam.target, fov: cam.fov },
+                }),
+              );
+            }}
+          >
+            {p.code}
+          </button>
+        ))}
+      </div>
+      {progress !== null && (
+        <p
+          data-load-progress={Math.round(progress * 100)}
+        >{`${labels.loading} ${Math.round(progress * 100)}%`}</p>
+      )}
+      {loadError && (
+        <p data-load-error="1" role="alert">
+          {loadError}
+        </p>
+      )}
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
         <label>
           {labels.model}{' '}

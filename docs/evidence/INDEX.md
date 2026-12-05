@@ -71,3 +71,8 @@ Columns:
 | `docs/evidence/studio/f-rtl-controls-mobile.png` | #43 | `f6f4879` + | - | screenshot: f rtl controls mobile |
 | `docs/evidence/studio/g-keyboard-focus-mobile.png` | #43 | `f6f4879` + | - | screenshot: g keyboard focus mobile |
 | `docs/evidence/studio/studio-spec-console-LOCAL-38233df.txt` | #56 | `38233df` | - | Owner's LOCAL studio spec console at 38233df (UTF-16, bytes as his machine wrote them) |
+| `docs/evidence/lighthouse/ci-run-47529838869-at-6f6cce4.md` | #56 | `6f6cce4` | 47529838869 | per-attempt Lighthouse for the eight URLs in CI, from the job log, with the four rows kept apart |
+| `docs/evidence/lighthouse/ci-run-47529838869-at-6f6cce4/*.json` | #56 | `6f6cce4` | 47529838869 | the eight Lighthouse JSONs from that run's artifact, byte copies, one attempt each (the median attempt) |
+| `docs/evidence/lighthouse/owner-pc-38233df.md` | #56 | `38233df` | - | the owner's PC row: medians and last attempt per URL, software WebGL |
+| `docs/evidence/lighthouse/reviewer-sandbox.md` | #56 | - | - | placeholder for the reviewer's sandbox row; no number recorded |
+| `docs/evidence/lighthouse/real-device.md` | #56 | - | - | real-device row, empty, with the budget it will be judged against |

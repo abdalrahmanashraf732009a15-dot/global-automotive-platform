@@ -1,0 +1,21 @@
+# LOCAL. Owner's machine, Windows PC used without administrator rights. Measured build 38233df00dced01187f95b41c0c6ee45e0f7971c, served by `next start` on port 3000, API on port 4000 with 5 seeded vehicles.
+# Runner: apps/web/scripts/lighthouse-ci.mjs from that commit, run from a patched copy whose only difference is `.pathname` replaced by `.pathname.replace(/^\//,'')` on the two file-URL lines, so the report directory and the config default resolve on Windows. The config was passed explicitly as argv[2]. Repo file apps/web/lighthouse.config.json unchanged; thresholds untouched.
+# Chrome: headless, launched by the script with its own flags, including --enable-unsafe-swiftshader --use-angle=swiftshader. WebGL was rendered in software by SwiftShader, not by a GPU. The CPU and GPU model were not recorded.
+# Thresholds in apps/web/lighthouse.config.json: performance 0.90, accessibility 1.00, best-practices 1.00, seo 1.00. Three runs per URL.
+
+URL                                    median of 3 runs   last run (lh_*.json)   a11y   bp   seo
+/ar                                          0.76               0.77             1.00  1.00  1.00
+/en                                          0.82               0.82             1.00  1.00  1.00
+/ar/cars                                     0.73               0.73             1.00  1.00  1.00
+/ar/cars/:first-vehicle                      0.78               0.78             1.00  1.00  1.00
+/ar/studio                                   0.73               0.73             1.00  1.00  1.00
+/en/studio                                   0.73               0.74             1.00  1.00  1.00
+/ar/studio/compare                           0.81               0.81             1.00  1.00  1.00
+/en/studio/compare                           0.85               0.85             1.00  1.00  1.00
+
+# Source of each column: the median column is the per-page median printed in the runner's console table. The last-run column is the score printed from the eight JSON files left in docs/evidence/lighthouse, which hold the last of the three runs for each URL, not all three.
+# The files do not contain the individual runs, only the last one, so this record supports no per-run verdict for performance. Accessibility, best-practices and seo are 1.00 on all eight pages in both columns and meet their 1.00 threshold.
+# Performance is below the 0.90 threshold on all eight pages as measured. Recorded as measured, with no cause assigned. The software-rendered WebGL and the machine described above are the conditions the numbers were taken under; they are context for whoever reads the number, not an explanation of it.
+# The runner exits 1 on this result because every page is under 0.90.
+
+# The first vehicle id used for /ar/cars arrived in the transcript in two forms, af09f6f7-53fa-49c-bffa-... and af09f6f7-53fa-49cf-bbea-...; the id the seed and the API use is af09f6f7-53fa-49c-bba4-7b1d3f511a63. This line records the id from the API, not the transcript. The JSON file for that page is named with that id: lh_ar_cars_af09f6f7-53fa-49c-bba4-7b1d3f511a63.json.

@@ -1,15 +1,19 @@
-# Mutation proof, LOCAL run, 2026-12-04T23:47:16Z, clean scratch databases built from migrations 0001-0005 only
+# Mutation proof, LOCAL, 2026-12-05T03:52:01Z. Measured code commit is the MEASURED COMMIT line below; this file is committed on top of it.
 # command: DATABASE_URL=postgresql://gap@127.0.0.1:54329/gap_dev pnpm --filter @gap/db test:mutations
-BASELINE (all triggers enabled): 85/85 passed (expected 85)
+warning: could not open directory 'packages/db/packages/': No such file or directory
+MEASURED COMMIT: 09ec0f3ab27d8276655566418da47d81d5417c05 (packages/db clean at that commit)
+NOT MUTATED: the 0001 baseline guards (trg_vcfg_level_guard, trg_license_revocation_guard and the rest). Only the five triggers from migrations 0004 and 0005 are disabled below.
 
-MUTATION trg_assets_3d_publishable disabled: 83/83 passed
+BASELINE (all triggers enabled): 87/87 passed (expected 87)
+
+MUTATION trg_assets_3d_publishable disabled: 85/85 passed
   MISSING standard 1: publish assets_3d without compression
   MISSING standard 1: publishing an asset whose model has no poly_count
 
-MUTATION trg_vehicle_3d_models_publishable disabled: 84/84 passed
+MUTATION trg_vehicle_3d_models_publishable disabled: 86/86 passed
   MISSING standard 1: a published model without poly_count is refused
 
-MUTATION trg_saved_builds_model_generation disabled: 83/83 passed
+MUTATION trg_saved_builds_model_generation disabled: 85/85 passed
   MISSING standard 2: a saved build whose 3D model is from another generation
   MISSING standard 2: a saved build whose 3D model is pinned to another production year
 
@@ -27,10 +31,12 @@ MUTATION trg_vehicle_slot_options_fitment disabled: 72/72 passed
   MISSING standard 4: a wheel with a malformed bolt pattern (5-120) is refused
   MISSING standard 4: a wheel with offset_mm below -60 is refused
   MISSING standard 4: a wheel with offset_mm above 80 is refused
+  MISSING standard 4: a wheel with a negative diameter_in (-1) is refused
+  MISSING standard 4: a wheel with a negative width_in (-1) is refused
 
-MUTATION trg_compat_record_stays_offered disabled: 84/84 passed
+MUTATION trg_compat_record_stays_offered disabled: 86/86 passed
   MISSING standard 4: revoking the record behind an offered fitment is refused
 
-RESTORED (fresh clean database, all triggers enabled): 85/85 passed (expected 85)
+RESTORED (fresh clean database, all triggers enabled): 87/87 passed (expected 87)
 
 RESULT: every disabled guard was caught, baseline and restore are 100 percent

@@ -7,6 +7,17 @@
 import puppeteer from 'puppeteer-core';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+
+// The raw JSON must carry the commit it measured, so a reviewer can tie the
+// payload to code without trusting a filename or a prose header.
+function measuredCommit() {
+  try {
+    return execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+  } catch {
+    return null;
+  }
+}
 
 const base = process.env.BASE ?? 'http://localhost:3000';
 const storybook = process.env.STORYBOOK === '1';
@@ -83,7 +94,16 @@ if (storybook) {
 if (process.env.AXE_JSON_OUT)
   writeFileSync(
     process.env.AXE_JSON_OUT,
-    JSON.stringify({ runOnly: RUN_ONLY, results: rawResults }, null, 2),
+    JSON.stringify(
+      {
+        commit: measuredCommit(),
+        measuredAt: new Date().toISOString(),
+        runOnly: RUN_ONLY,
+        results: rawResults,
+      },
+      null,
+      2,
+    ),
   );
 await browser.close();
 process.exit(bad ? 1 : 0);

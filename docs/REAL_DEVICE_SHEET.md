@@ -45,22 +45,22 @@ size and a battery hint, so one paste per device is enough.
 
 **Head SHA: none can be named.** The numbers came from a Drive-hosted HTML file (below), not from a checkout, so no commit produced them. The JSON carries no commit field. Whether that file's bundle matches apps/web/public/real-device/app.js on main is not verified.
 
-| Field | Value |
-| --- | --- |
-| Device | SM-A155F, Android 16.0.0, 8 GB RAM, 8 cores, 384x832, DPR 2.8125 |
-| Browser | Google Chrome 158.0.8127.92 |
-| GPU | ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2). Page classification: REAL DEVICE |
-| Network as reported | 3g, downlink 1.5 Mbps, rtt 300 ms |
-| Battery | 24% (below the sheet's 30% tip) |
-| Run time | 2026-12-04 16:08:47 UTC (16:09 EET message) |
-| assetsEmbedded | false (the GLB was fetched over the network) |
-| HDRI | 1k |
+| Field               | Value                                                                      |
+| ------------------- | -------------------------------------------------------------------------- |
+| Device              | SM-A155F, Android 16.0.0, 8 GB RAM, 8 cores, 384x832, DPR 2.8125           |
+| Browser             | Google Chrome 158.0.8127.92                                                |
+| GPU                 | ANGLE (ARM, Mali-G57 MC2, OpenGL ES 3.2). Page classification: REAL DEVICE |
+| Network as reported | 3g, downlink 1.5 Mbps, rtt 300 ms                                          |
+| Battery             | 24% (below the sheet's 30% tip)                                            |
+| Run time            | 2026-12-04 16:08:47 UTC (16:09 EET message)                                |
+| assetsEmbedded      | false (the GLB was fetched over the network)                               |
+| HDRI                | 1k                                                                         |
 
-| LOD | median fps | p5 fps | frame p95 (ms) | load fetch+parse (ms) | triangles |
-| --- | --- | --- | --- | --- | --- |
-| High | 60.2 | 56.2 | 17.8 | 4195 + 297 | 36178 |
-| Medium | 59.9 | 55.9 | 17.9 | 2822 + 156 | 13237 |
-| Low | 59.9 | 55.2 | 18.1 | 2182 + 112 | 5450 |
+| LOD    | median fps | p5 fps | frame p95 (ms) | load fetch+parse (ms) | triangles |
+| ------ | ---------- | ------ | -------------- | --------------------- | --------- |
+| High   | 60.2       | 56.2   | 17.8           | 4195 + 297            | 36178     |
+| Medium | 59.9       | 55.9   | 17.9           | 2822 + 156            | 13237     |
+| Low    | 59.9       | 55.2   | 18.1           | 2182 + 112            | 5450      |
 
 Orbit: 12 s per LOD (698, 701, 701 frames).
 

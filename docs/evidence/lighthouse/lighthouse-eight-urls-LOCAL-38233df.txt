@@ -18,4 +18,4 @@ URL                                    median of 3 runs   last run (lh_*.json)  
 # Performance is below the 0.90 threshold on all eight pages as measured. Recorded as measured, with no cause assigned. The software-rendered WebGL and the machine described above are the conditions the numbers were taken under; they are context for whoever reads the number, not an explanation of it.
 # The runner exits 1 on this result because every page is under 0.90.
 
-# The first vehicle id used for /ar/cars arrived in the transcript in two forms, af09f6f7-53fa-49c-bffa-... and af09f6f7-53fa-49cf-bbea-...; the id the seed and the API use is af09f6f7-53fa-49c-bba4-7b1d3f511a63. This line records the id from the API, not the transcript. The JSON file for that page is named with that id: lh_ar_cars_af09f6f7-53fa-49c-bba4-7b1d3f511a63.json.
+# The first vehicle id used for /ar/cars is af09f6f7-53fa-49cf-bbea-7b1d3f511a63, and the report for that page is lh_ar_cars_af09f6f7-53fa-49cf-bbea-7b1d3f511a63.json.

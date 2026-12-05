@@ -78,7 +78,7 @@ e) 60.2 median with p5 around 56 means the screen's 60 Hz cap, not GPU headroom.
 f) Battery was 24%, under the sheet's "above 30%" tip. Note it in the table.
 g) Whether the Drive file is the same build as main's bundle is not verified.
 
-**Source preserved.** Drive file `real-device-3d-measure.html`, 7,893,256 bytes, modified Friday 2026-12-04 15:59:14 EET, owner account abdalrahmanashraf732009a15@gmail.com, not shared. https://drive.google.com/file/d/1hpoEN5Or4pY69yZ8j8Ey5PMlVNp35OaP/view
+**Source preserved.** Drive file `real-device-3d-measure.html`, 7,893,256 bytes, modified Friday 2026-12-04 15:59:14 EET, not shared. https://drive.google.com/file/d/1hpoEN5Or4pY69yZ8j8Ey5PMlVNp35OaP/view
 sha256 of the HTML: not yet recorded. To be added when available.
 Result text: owner's WhatsApp message, 2026-12-04 16:09:09 EET, full JSON included.
 

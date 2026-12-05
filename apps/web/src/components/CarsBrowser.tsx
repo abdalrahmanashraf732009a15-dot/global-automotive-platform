@@ -24,7 +24,7 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
   return (
     <>
       <p>{t('count', { count: filtered.length })}</p>
-      <nav aria-label={t('make')}>
+      <nav className="chips" aria-label={t('make')}>
         <Link className={activeMake ? 'badge' : 'badge is-active'} href={`/${locale}/cars`}>
           {t('all')}
         </Link>

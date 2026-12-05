@@ -43,7 +43,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   }
   return {
     port: Number(env.API_PORT ?? 4000),
-    databaseUrl: env.DATABASE_URL ?? 'postgresql://gap:gap_local_only@localhost:5432/gap_dev',
+    databaseUrl:
+      env.DATABASE_URL ?? 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')
       .map((s) => s.trim())

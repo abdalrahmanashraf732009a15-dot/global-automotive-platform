@@ -4,7 +4,7 @@ Emulated numbers cannot prove real GPU performance (the Stage 02 spike got 1
 to 54 fps in software rendering). This sheet is how the owner collects the real
 numbers on three devices: an Android phone, an iPhone (Safari) and a laptop.
 
-**Real-device fps stays UNVERIFIED until this sheet is filled in and sent back.**
+**Real-device fps on `/studio/measure` stays UNVERIFIED.** One run is recorded below, on the real-device page only. It does not fill the `/studio/measure` rows.
 
 ## Steps (same on every device)
 

@@ -2,6 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
 import { isWebGLAvailable } from '@/lib/webgl';
+import { loadGlb } from '@/lib/glb-loader';
+import { DEFAULT_CAMERA_PRESETS, resolveCamera, type CameraPresetCode } from '@/lib/camera-presets';
+import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
 
 declare global {
   interface Window {
@@ -10,6 +13,8 @@ declare global {
 }
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
+/** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
+type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -74,6 +79,8 @@ type Props = {
     lod: string;
     coupe: string;
     suv: string;
+    testSport: string;
+    testSuv: string;
     loading: string;
     stats: string;
     paint: string;
@@ -100,8 +107,17 @@ type Props = {
     canvasHint: string;
     webglUnavailable: string;
     contextLost: string;
+    /** Localised names for the fallback camera presets, keyed by preset code. */
+    presetCodes: Record<string, string>;
+    /** True when the page rendered the stored camera presets, so the fallback row stays out of the way. */
+    storedPresets: boolean;
+    /** Accessible name of the canvas: on an Arabic page it must not be the English literal. */
+    viewerLabel: string;
   };
 };
+
+/** The viewer's label set, so the page and the launcher share one type. */
+export type StudioViewerLabels = Props['labels'];
 
 type Three = typeof import('three');
 type MeasureData = {
@@ -121,7 +137,7 @@ type MeasureData = {
 
 export default function StudioViewer({ labels }: Props) {
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<'coupe' | 'suv'>('coupe');
+  const [model, setModel] = useState<ModelId>('coupe');
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -130,6 +146,10 @@ export default function StudioViewer({ labels }: Props) {
   const [autoLevel, setAutoLevel] = useState<'high' | 'medium' | 'low'>('high');
   const [stats, setStats] = useState('');
   const [busy, setBusy] = useState(true);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [bounds, setBounds] = useState<AssetBounds | null>(null);
+  const [presetCode, setPresetCode] = useState<CameraPresetCode>('360');
   const [copied, setCopied] = useState(false);
   const [measureOn, setMeasureOn] = useState(false);
   const [measure, setMeasure] = useState<MeasureData | null>(null);
@@ -459,8 +479,6 @@ export default function StudioViewer({ labels }: Props) {
     (async () => {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
-      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
       // remove previous car, freeing geometry, materials AND their textures
       if (R.current.car) {
         scene.remove(R.current.car);
@@ -483,19 +501,31 @@ export default function StudioViewer({ labels }: Props) {
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
       const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
-      const buf = await fetch(url).then((r) => r.arrayBuffer());
-      const loader = new GLTFLoader();
-      loader.setMeshoptDecoder(MeshoptDecoder);
-      const gltf = await loader.parseAsync(buf, '');
+      let loaded;
+      try {
+        setLoadError(null);
+        setProgress(0);
+        loaded = await loadGlb(url, { onProgress: (p) => setProgress(p.ratio) });
+      } catch (e) {
+        // A failed load shows the reason instead of a blank canvas.
+        setLoadError(e instanceof Error ? e.message : String(e));
+        setProgress(null);
+        setBusy(false);
+        R.current.inFlight = Math.max(0, R.current.inFlight - 1);
+        if (window.__studio) window.__studio.inFlight = R.current.inFlight;
+        return;
+      }
+      setProgress(null);
+      const gltf = { scene: loaded.scene };
       if (cancelled) {
         // loaded but already superseded: free what we parsed before dropping it
-        disposeObjectDeep(gltf.scene);
+        loaded.dispose();
         R.current.inFlight = Math.max(0, R.current.inFlight - 1);
         if (window.__studio) window.__studio.inFlight = R.current.inFlight;
         return;
       }
       R.current.loadMs = Math.round(performance.now() - t0);
-      R.current.glbBytes = buf.byteLength;
+      R.current.glbBytes = loaded.bytes;
       R.current.effLod = effLod;
       const car = new THREE.Group();
       car.add(gltf.scene);
@@ -724,21 +754,111 @@ export default function StudioViewer({ labels }: Props) {
     controls.update();
   }, []);
 
+  /* Standard 3: the interior preset buttons live outside the canvas, so they reach the
+     camera through one window event. Same camera/controls the keyboard handler moves. */
+  useEffect(() => {
+    const onPreset = (e: Event) => {
+      const detail = (e as CustomEvent<{ position: number[]; target: number[]; fov?: number }>)
+        .detail;
+      const { camera, controls } = R.current;
+      if (!camera || !controls || !detail) return;
+      const [x, y, z] = detail.position;
+      const [tx, ty, tz] = detail.target;
+      camera.position.set(x, y, z);
+      controls.target.set(tx, ty, tz);
+      if (typeof detail.fov === 'number') {
+        camera.fov = detail.fov;
+        camera.updateProjectionMatrix();
+      }
+      controls.update();
+    };
+    window.addEventListener('gap:preset', onPreset);
+    return () => window.removeEventListener('gap:preset', onPreset);
+  }, []);
+
+  // Phase A: the manifest gives the model's bounding box, so the six named presets work
+  // even for a model that has no camera_presets rows yet. The database rows, when they
+  // exist, are rendered separately and win because a stored position beats a computed one.
+  useEffect(() => {
+    let alive = true;
+    loadAssetManifest()
+      .then((m) => {
+        const v = findVehicle(m, model);
+        if (!alive || !v) return;
+        const lvl = effLod === 0 || effLod === 1 ? effLod : 2;
+        setBounds(lodFor(v, lvl).bounds);
+      })
+      .catch(() => setBounds(null));
+    return () => {
+      alive = false;
+    };
+  }, [model, effLod]);
+
   const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
+  /* The fallback presets sit on the light page beside the selects, so they take the
+     same control styling as those selects rather than the dark panel's button look. */
+  const presetBtn = {
+    ...sel,
+    background: '#fff',
+    color: '#0f172a',
+    font: 'inherit',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+  } as const;
   const posterSrc = `/models/poster-${model}.webp`;
 
   return (
     <div>
+      {!labels.storedPresets && (
+        <ul className="preset-list" data-camera-presets="fallback">
+          {DEFAULT_CAMERA_PRESETS.map((p) => (
+            <li key={p.code}>
+              <button
+                type="button"
+                style={{
+                  ...presetBtn,
+                  borderColor: presetCode === p.code ? '#e23a0b' : '#94a3b8',
+                  opacity: bounds ? 1 : 0.5,
+                }}
+                data-preset={p.code}
+                data-kind={p.kind}
+                aria-pressed={presetCode === p.code}
+                disabled={!bounds}
+                onClick={() => {
+                  setPresetCode(p.code);
+                  if (!bounds) return;
+                  const cam = resolveCamera(p, bounds);
+                  window.dispatchEvent(
+                    new CustomEvent('gap:preset', {
+                      detail: { position: cam.position, target: cam.target, fov: cam.fov },
+                    }),
+                  );
+                }}
+              >
+                {p.code === '360' ? '360' : (labels.presetCodes[p.code] ?? p.code)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {progress !== null && (
+        <p data-load-progress={Math.round(progress * 100)}>
+          {labels.loading} {Math.round(progress * 100)}%
+        </p>
+      )}
+      {loadError && (
+        <p data-load-error="1" role="alert">
+          {loadError}
+        </p>
+      )}
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
         <label>
           {labels.model}{' '}
-          <select
-            style={sel}
-            value={model}
-            onChange={(e) => setModel(e.target.value as 'coupe' | 'suv')}
-          >
+          <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
             <option value="coupe">{labels.coupe}</option>
             <option value="suv">{labels.suv}</option>
+            <option value="test_sport_001">{labels.testSport}</option>
+            <option value="test_suv_001">{labels.testSuv}</option>
           </select>
         </label>
         <label>
@@ -800,7 +920,7 @@ export default function StudioViewer({ labels }: Props) {
           <div
             ref={mount}
             role="img"
-            aria-label="3D viewer"
+            aria-label={labels.viewerLabel}
             tabIndex={0}
             onKeyDown={onCanvasKey}
             style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}

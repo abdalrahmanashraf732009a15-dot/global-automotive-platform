@@ -1,9 +1,9 @@
 -- constraint_tests.sql | run AFTER DATABASE_SCHEMA_postgres.sql on an EMPTY database.
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
--- Row count: 76 results. 75 come from expect_reject / expect_accept / expect_reject_msg
--- calls; one more is inserted directly by the partial-index test below, so grepping for
--- the three helpers finds 75 calls and not 76 rows.
+-- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
+-- inserted directly by the partial-index test below. This file has 86 such calls, so 87
+-- rows: grepping for the three helpers finds 86 calls and not 87 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 

@@ -5,7 +5,7 @@
 // scores stay labelled EMULATED and are not a production performance claim.
 import lighthouse from 'lighthouse';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const configPath =
@@ -53,6 +53,12 @@ console.log(`Car detail target: vehicle ${firstId}`);
 const { proc, port } = await launchChrome();
 const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
 mkdirSync(reportDir, { recursive: true });
+// A report left over from an earlier run used to ride along in the CI artifact
+// and read as if this run had measured it. The directory is emptied first, so
+// every lh_*.json in the artifact was produced by the run that uploaded it.
+for (const f of readdirSync(reportDir)) {
+  if (/^lh_.*\.json$/.test(f)) unlinkSync(join(reportDir, f));
+}
 let failed = false;
 const summary = [];
 try {
@@ -75,15 +81,18 @@ try {
     writeFileSync(join(reportDir, `lh_${safe}.json`), JSON.stringify(last, null, 2));
     const row = { url: path };
     for (const [cat, threshold] of Object.entries(cfg.thresholds)) {
-      const scores = runs.map((r) => r.categories[cat].score);
-      const med = median(scores);
-      row[cat] = med.toFixed(2);
-      const ok = med >= threshold - 1e-9;
+      const scores = runs.map((r) => r.categories[cat]?.score ?? null);
+      // A null score means Lighthouse could not compute that category at all
+      // for this URL. That is not a pass and it is not a number to compare, so
+      // it fails the gate and says so, instead of crashing the job on toFixed.
+      const hasAll = scores.every((s) => typeof s === 'number');
+      const med = hasAll ? median(scores) : null;
+      const ok = med !== null && med >= threshold - 1e-9;
       if (!ok) failed = true;
+      row[cat] = med === null ? 'n/a' : med.toFixed(2);
+      const shown = scores.map((s) => (typeof s === 'number' ? s.toFixed(2) : 'n/a')).join(', ');
       console.log(
-        `${path} ${cat}: median ${med.toFixed(3)} (runs: ${scores
-          .map((s) => s.toFixed(2))
-          .join(', ')}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
+        `${path} ${cat}: ${med === null ? 'no score from Lighthouse' : `median ${med.toFixed(3)}`} (runs: ${shown}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
       );
     }
     const bad = new Map();

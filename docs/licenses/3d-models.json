@@ -198,6 +198,52 @@
       "retrievedAt": "2026-12-04",
       "attributionRequired": false,
       "attributionText": "IBM Plex Mono by IBM Corp., SIL Open Font License 1.1 (https://openfontlicense.org)."
+    },
+    {
+      "id": "test-sport-001",
+      "title": "test_sport_001 coupe (self-made)",
+      "author": "Rook (project script)",
+      "authorUrl": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform",
+      "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+      "license": "self-made",
+      "licenseUrl": "",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "attributionText": "test-sport-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+      "retrievedAt": "2026-12-05",
+      "changes": "Generated from scratch by script; no source asset.",
+      "logoCheck": "VERIFIED 2026-12-05: self-made procedural body, no textures, no imported geometry, no manufacturer mark by construction. Node names are generic (body, glass, details, interior, wheel_anchor_*).",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "type": "3d-model",
+      "files": [
+        "apps/web/public/models/test_sport_001.high.glb",
+        "apps/web/public/models/test_sport_001.medium.glb",
+        "apps/web/public/models/test_sport_001.low.glb"
+      ],
+      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
+    },
+    {
+      "id": "test-suv-001",
+      "title": "test_suv_001 SUV (self-made)",
+      "author": "Rook (project script)",
+      "authorUrl": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform",
+      "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+      "license": "self-made",
+      "licenseUrl": "",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "attributionText": "test-suv-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+      "retrievedAt": "2026-12-05",
+      "changes": "Generated from scratch by script; no source asset.",
+      "logoCheck": "VERIFIED 2026-12-05: self-made procedural body, no textures, no imported geometry, no manufacturer mark by construction. Node names are generic (body, glass, details, interior, wheel_anchor_*).",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "type": "3d-model",
+      "files": [
+        "apps/web/public/models/test_suv_001.high.glb",
+        "apps/web/public/models/test_suv_001.medium.glb",
+        "apps/web/public/models/test_suv_001.low.glb"
+      ],
+      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL)."

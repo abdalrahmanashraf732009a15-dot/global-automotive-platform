@@ -39,8 +39,10 @@ type WerksMessages = {
   footer: { note: string };
   werks: {
     brand: string;
+    brandName: string;
     skip: string;
     nav: {
+      label: string;
       home: string;
       catalog: string;
       studio: string;
@@ -112,12 +114,12 @@ export default async function LocaleLayout({
                 <span className="brand-word">
                   <span className="brand-word-1">YOUR</span>CAR
                 </span>
-                <span className="sr-only"> — {w.brand}</span>
+                <span className="sr-only"> — {w.brandName}</span>
               </Link>
               {/* The four section links plus the home link. NavLinks only adds the
                   aria-current marker; the links themselves are server-rendered. */}
               <NavLinks
-                brandLabel={w.brand}
+                brandLabel={w.nav.label}
                 items={[
                   { href: `/${locale}`, label: w.nav.home, exact: true },
                   { href: `/${locale}/cars`, label: w.nav.catalog },
@@ -158,7 +160,7 @@ export default async function LocaleLayout({
                 </Link>
                 <MobileMenu
                   label={w.nav.menu}
-                  navLabel={w.brand}
+                  navLabel={w.nav.label}
                   links={[
                     { href: `/${locale}`, label: w.nav.home, exact: true },
                     { href: `/${locale}/cars`, label: w.nav.catalog },

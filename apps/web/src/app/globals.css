@@ -140,6 +140,12 @@ svg {
   inset-inline-start: 12px;
   top: 12px;
 }
+/* Arabic is not drawn by a monospace face: IBM Plex Mono carries no Arabic
+ * glyphs, so the skip link fell through to the platform's Arabic fallback and
+ * its size and weight were lost. The Latin link keeps the mono face. */
+[dir='rtl'] .skip {
+  font-family: var(--w-font-body);
+}
 
 /* The Stage 04 page drew six faint column rules behind everything. The
    identity is a flat near-black surface, so the rules are turned off rather
@@ -1358,6 +1364,14 @@ th {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--yc-red-text);
+}
+/* The tracking above is a Latin device. On Arabic it broke the joins between
+ * letters and the eyebrow read as fragments; this rule wins on specificity,
+ * so the English eyebrow is unchanged. */
+[dir='rtl'] .hero-copy .eyebrow {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .hero-copy h1 {
   margin: 0;

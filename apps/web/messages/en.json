@@ -1,5 +1,5 @@
 {
-  "brand": "Global Automotive Platform",
+  "brand": "YOUR CAR",
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -259,6 +259,7 @@
   },
   "werks": {
     "brand": "CAR STUDIO",
+    "brandName": "YOUR CAR",
     "skip": "Skip to content",
     "nav": {
       "catalog": "Catalog",
@@ -266,6 +267,7 @@
       "mods": "Modifications",
       "garage": "Garage",
       "menu": "Menu",
+      "label": "Main navigation",
       "home": "Home"
     },
     "langShort": "ع",

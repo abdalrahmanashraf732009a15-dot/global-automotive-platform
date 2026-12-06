@@ -103,27 +103,28 @@ that is no longer complaining. Harmless, dead.
 the seed is not "the catalogue, partially filled": it is a second, unrelated universe. Until an owner decides which
 one is the product, every seed improvement is an improvement to the demo, not to the platform.
 
-## Test plan CI can run (NOT RUN here — no PostgreSQL in this environment)
+## What CI already tests, and what it does not
 
-Ordered by value; each is a real assertion, none weakens an existing gate.
+`pnpm --filter @gap/db test:seed` (`packages/db/src/test-seed.ts`) already runs the seed against a scratch database
+and asserts seven things: exactly 5 configurations, every configuration has an `https` source, every one is
+`verified`, every `content_level` is 1, no media/image/3D rows, `v_content_level_violations` is empty, and a second
+`seed()` call adds nothing. That is more than the phase 5 order assumed, and it means S1's "re-run adds nothing" case
+is already covered.
 
-1. **Seed runs at all** (covers S3): in the `database` job, after migrations, run the seed through the _packaged_
-   entry point (`node dist/seed.js` and `pnpm --filter @gap/db seed`), then `SELECT count(*) FROM
-vehicle_configurations` must equal the number of vehicles in `seed/vehicles.json`. A silent no-op fails here.
-2. **Second run is a skip, and says so** (covers S1/S2): run the seed twice; the second run must exit 0, must print
-   a skip marker, and must leave every table's row count unchanged (compare a full per-table count snapshot).
-3. **Seed repairs a gap or refuses loudly** (covers S1): delete one vehicle's `vehicle_configurations` row, re-run the
-   seed, and assert one of two documented outcomes: either the row is restored, or the seed exits non-zero with a
-   message naming the mismatch. Silence is the failure mode to test for.
-4. **Source provenance is complete** (covers S8): every `engine_configurations.source_id`,
-   `dimensions.source_id` and `vehicle_configurations.source_id` is non-null and resolves to a `data_sources` row
-   whose `url` is in `vehicles.json`.
-5. **Status coherence** (covers S4): no `vehicle_configurations` with `verification_status='verified'` may hang off a
-   `vehicle_models.status='draft'` — either fix the seed or assert the intended rule; the test forces the decision.
-6. **One default per trim** (covers S5): `SELECT trim_id, count(*) FROM vehicle_configurations WHERE is_default
-GROUP BY 1 HAVING count(*) > 1` returns no rows.
-7. **No sentinel rows counted as data** (covers S7): a query listing transmissions with `type='unspecified'` must be
-   either empty or explicitly excluded from every catalogue query; today it is neither.
+What it does not cover, in order of value:
 
-Items 1, 2, 4 and 6 are cheap and can go into the existing `database` job as four SQL assertions. Items 3 and 5 need
-a product decision first.
+1. **The direct-invocation path (S3).** The test calls `seed(url)` as a function. It never runs `node dist/seed.js`
+   or `tsx src/seed.ts`, so the `import.meta.url` guard is never exercised. A broken guard, which is exactly #55's
+   bug, passes CI green while the documented way to seed does nothing.
+2. **The skip is silent (S2).** The test proves nothing is added; it does not read what the seed said. Nothing in CI
+   would notice the log claiming `seeded vehicles: 5` on a run that seeded nothing.
+3. **A gap is never repaired (S1).** No test deletes a configuration and re-seeds. If one did, it would document the
+   real behaviour: the seed refuses to act because the count is still `> 0`.
+4. **Provenance beyond the configuration row.** Only `vehicle_configurations.source_id` is checked. Nothing checks
+   `engine_configurations.source_id` or `dimensions.source_id`.
+5. **One default per trim (S5).** Unchecked.
+6. **Status coherence (S4).** Unchecked: a `verified` configuration under a `draft` model is accepted silently.
+
+Items 1 and 2 are cheap additions to `test-seed.ts` (spawn the CLI, capture stdout). Item 3 is one `DELETE` plus one
+assertion, and it turns an undocumented trap into a documented behaviour. Items 4 to 6 are single SQL assertions in
+the same file.

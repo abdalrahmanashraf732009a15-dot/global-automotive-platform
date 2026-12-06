@@ -13,7 +13,7 @@ build** · **fixed in `<commit>`, rendering unverified**.
 | UI-02 | web, studio 3D viewer      | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                                                                                                     | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — the ratio did not reproduce on `777a192`; `firstFrameMs` is not a stable measure of switch cost; what remains to prove is a repeat on the device (Mali-G57), which this host cannot produce                                     |
 | UI-03 | web, studio 3D assets      | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have                                                                                   | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — present on main at `996f78a5`, pre-existing and not this branch's; same defect in `suv.low.glb` on main, clean in the two test vehicles on this branch; the file is made by `tools/3d/build-lods.mjs`, its setting not isolated |
 | UI-04 | web, studio 3D measurement | The switch harness measures the wrong interval: it reports the first frame and the next twenty, so a stall that lands after the boundary is recorded as a fast switch                                                                 | head `777a192`, real-device page served locally, run of 2026-12-06 00:31-00:32 EET                                            | open — a defect in the instrument, not in the product; evidence is the third switch in that run, 1052 ms first frame with a 9411 ms worst frame in the next twenty                                                                     |
-| UI-05 | web, header at 390         | The Arabic menu title and its four links render in the monospace fallback, not the site's Arabic face, so the words read as clipped at 390                                                                                            | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | fixed in `fix/ui-05-mobile-menu-label`: the five Arabic menu items take the site's Arabic face; English unchanged                                                                                                                      |
+| UI-05 | web, header at 390         | The Arabic menu title and its four links render in the monospace fallback, not the site's Arabic face, so the words read as clipped at 390                                                                                            | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | fixed in `de1a78d`, rendering unverified                                                                                                                                                                                               |
 | UI-06 | web, /ar/studio at 1440    | The نموذج مؤقت badge renders at the page's right margin, outside the yellow notice box, instead of inside it                                                                                                                          | main at `996f78a5`, `/ar/studio` at 1440x900, 2026-12-06 09:54 EET; this branch changes only the badge's text to Arabic       | open — the placement is main's; the wording is this branch's and deliberate                                                                                                                                                            |
 | UI-07 | web, /ar/studio/compare    | The footer sits about two thirds down the page with page background below it                                                                                                                                                          | this branch before `59ee324`                                                                                                  | fixed in `59ee324` — the page renders inside the site container                                                                                                                                                                        |
 | UI-08 | web, Arabic typography     | Arabic is set in one face for display and body: the RTL block points `--w-font-display` and `--w-font-body` both at Noto Kufi Arabic, so Arabic has no weight or size contrast, and `Cairo.woff2` is committed and referenced nowhere | main at `996f78a5`, `apps/web/src/app/globals.css` root and RTL blocks, `apps/web/public/fonts/`                              | open — a font-stack defect and not a copy defect; must not be closed by editing strings; the fix is a real Arabic display face and a real Arabic body face, chosen separately                                                          |
@@ -357,16 +357,18 @@ including the mono stack and the tracking; its parent carries neither, and no la
 one `[dir='rtl'] .mmenu summary, [dir='rtl'] .mmenu-panel a` rule sets `font-family: var(--w-font-body)`,
 which is `'Noto Kufi Arabic'` first under RTL and is already loaded by the page. No global font token is
 changed, no new font is loaded, no other element is touched, and there is no `overflow: hidden`, no `clip`
-and no widened box. Shots at 390x844, DPR 2, in `docs/evidence/screenshots/s04/`: `ui05-ar-title-*`,
-`ui05-ar-menu-open-*`, `ui05-ar-links-*`, `ui05-en-title-*` and `ui05-en-menu-open-*`, each `-before` and
-`-after`.
+and no widened box. Shots in `docs/evidence/screenshots/s04/`, all DPR 2: the 390x844 pairs
+`ui05-ar-title-*`, `ui05-ar-menu-open-*`, `ui05-ar-links-*`, `ui05-en-title-*` and `ui05-en-menu-open-*`
+each `-before` and `-after`, and `ui05-{ar,en}-menu-{closed,open}-{320,360,414,760}x844-dpr2.png` for the
+rest of the range.
 
-**State.** fixed on `fix/ui-05-mobile-menu-label`. Arabic: title advance 34.00 px in a 56.00 px box, the
-four links at 46.00 / 51.00 / 47.00 / 29.00 px in full-width rows, ink gaps down to 1.5-2.0 px, no
-horizontal scroll at 320, 360, 390, 414 or 760 px, brand and language switch still visible. English:
-unchanged at 34.17 px in 56.17 px with `letter-spacing: 1.54px` and `text-transform: uppercase`, links
-unchanged at 60.77 / 52.09 / 112.84 / 52.09 px. UI-08 (the Arabic face of the rest of the chrome) is
-untouched.
+**State.** fixed in `de1a78d`, rendering unverified. That is the commit that carries the CSS change; the
+commit after it adds only these shots and this entry, so it cannot name itself. Arabic: title advance
+34.00 px in a 56.00 px box, the four links at 46.00 / 51.00 / 47.00 / 29.00 px in full-width rows, ink
+gaps down to 1.5-2.0 px, no horizontal scroll at 320, 360, 390, 414 or 760 px, brand and language switch
+still visible. English: unchanged at 34.17 px in 56.17 px with `letter-spacing: 1.54px` and
+`text-transform: uppercase`, links unchanged at 60.77 / 52.09 / 112.84 / 52.09 px. UI-08 (the Arabic face
+of the rest of the chrome) is untouched.
 
 ## UI-06 — the placeholder badge sits outside the notice box
 

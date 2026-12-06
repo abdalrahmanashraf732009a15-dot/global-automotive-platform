@@ -13,14 +13,14 @@ owner decision, it says so and stops.
 
 ## 1. There are two vehicle models in this repository and they share no row
 
-| | Canonical dataset | Postgres catalogue |
-| --- | --- | --- |
-| Files | `data/vehicles/<make>/<model>.json`, 29 models, 76 rows | `packages/db/migrations/0001..0005` |
-| Filled from | fetched official pages by `tools/dataset/collect.py` | `packages/db/seed/vehicles.json`, **5 cars** |
-| Read by | `tools/dataset/*` gates, `apps/web/src/lib/completeness.ts` (from disk) | `apps/api/src/vehicles/*`, then the web |
-| Markets | Saudi Arabia, Egypt, Middle East, Germany | US and EU only |
-| Cars | Camry, Corolla, Patrol, Tiggo 7 Pro, … | GR86, Civic Type R, MX-5, Mustang, CR-V |
-| Overlap | **zero** | **zero** |
+|             | Canonical dataset                                                       | Postgres catalogue                           |
+| ----------- | ----------------------------------------------------------------------- | -------------------------------------------- |
+| Files       | `data/vehicles/<make>/<model>.json`, 29 models, 76 rows                 | `packages/db/migrations/0001..0005`          |
+| Filled from | fetched official pages by `tools/dataset/collect.py`                    | `packages/db/seed/vehicles.json`, **5 cars** |
+| Read by     | `tools/dataset/*` gates, `apps/web/src/lib/completeness.ts` (from disk) | `apps/api/src/vehicles/*`, then the web      |
+| Markets     | Saudi Arabia, Egypt, Middle East, Germany                               | US and EU only                               |
+| Cars        | Camry, Corolla, Patrol, Tiggo 7 Pro, …                                  | GR86, Civic Type R, MX-5, Mustang, CR-V      |
+| Overlap     | **zero**                                                                | **zero**                                     |
 
 Evidence: `grep -rn "data/vehicles\|data/export" apps packages` returns only `apps/web/src/lib/completeness.ts`.
 No loader, migration, seed step or API path connects the curated dataset to the database. The site therefore serves
@@ -51,7 +51,7 @@ instead of by a careless human.
 
 The repository already contains the model that would work: `vehicle_specifications` (`:329-339`) is a
 `(vehicle_configuration_id, definition_id, value_number, value_text)` table with a `verification_status`. A
-fact-per-row model can express "this row carries 10 facts and nothing else". The blocker is that the *configuration*
+fact-per-row model can express "this row carries 10 facts and nothing else". The blocker is that the _configuration_
 it hangs off is mandatory.
 
 **Decision needed (architecture):** relax the four component FKs to nullable and add an explicit state column, or
@@ -63,28 +63,28 @@ decision changes migrations, the seed and every API response, so it is not mine 
 Each of these is a place where the curated dataset records something the schema cannot hold, so an import would
 silently downgrade it.
 
-| # | Dataset | Database | Consequence |
-| --- | --- | --- | --- |
-| D1 | `width_body_mm` **and** `width_with_mirrors_mm` (`common.py` docstring: "two columns each meant several different measurements … now separate fields") | one `dimensions.width_mm` (`0001:300`) | the distinction the dataset was rebuilt to make is lost on import |
-| D2 | `power_hp`, `power_ps`, `power_basis` (engine vs combined) | `engine_configurations.power_hp`, `power_kw`; no PS, no basis | a printed PS figure becomes an hp figure and the basis disappears |
-| D3 | `torque_nm`, `torque_basis`, `torque_front_nm`, `torque_rear_nm` | one `torque_nm` | axle torque (hybrid/AWD) has nowhere to go; front and rear collapse |
-| D4 | `body_style` per **variant** | `vehicle_models.body_style` per **model** | a saloon + touring model cannot be stored correctly |
-| D5 | `price_min`, `price_max`, `price_currency`, plus `model_fields` with trim-level evidence | no vehicle price column at all | all price work in the dataset evaporates on import |
-| D6 | `seats`, `boot_capacity_l`, `fuel_consumption_km_per_l`, `acceleration_0_100_kph_s`, `top_speed_kph` | no columns (only `cargo_volume_l`, `curb_weight_kg`, `fuel_tank_l`) | five sourced facts per row have no destination |
-| D7 | `market` free text, including prose: `Middle East (Arabia)` (chevrolet/tahoe), `Middle East` (Audi Q5 in #51), `Germany (recorded exception)` (#41 text) | `markets.code varchar(10) UNIQUE` | no deterministic mapping; a provenance note travels inside a data field |
-| D8 | `generation.code` deliberately left null when no document prints it | `generations.code NOT NULL` | forces a fabricated code |
-| D9 | `engine_description` = the printed sentence | `engines.name` free text | the evidence sentence has no home; `engines.engine_code` is `NOT NULL` |
+| #   | Dataset                                                                                                                                                  | Database                                                            | Consequence                                                             |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| D1  | `width_body_mm` **and** `width_with_mirrors_mm` (`common.py` docstring: "two columns each meant several different measurements … now separate fields")   | one `dimensions.width_mm` (`0001:300`)                              | the distinction the dataset was rebuilt to make is lost on import       |
+| D2  | `power_hp`, `power_ps`, `power_basis` (engine vs combined)                                                                                               | `engine_configurations.power_hp`, `power_kw`; no PS, no basis       | a printed PS figure becomes an hp figure and the basis disappears       |
+| D3  | `torque_nm`, `torque_basis`, `torque_front_nm`, `torque_rear_nm`                                                                                         | one `torque_nm`                                                     | axle torque (hybrid/AWD) has nowhere to go; front and rear collapse     |
+| D4  | `body_style` per **variant**                                                                                                                             | `vehicle_models.body_style` per **model**                           | a saloon + touring model cannot be stored correctly                     |
+| D5  | `price_min`, `price_max`, `price_currency`, plus `model_fields` with trim-level evidence                                                                 | no vehicle price column at all                                      | all price work in the dataset evaporates on import                      |
+| D6  | `seats`, `boot_capacity_l`, `fuel_consumption_km_per_l`, `acceleration_0_100_kph_s`, `top_speed_kph`                                                     | no columns (only `cargo_volume_l`, `curb_weight_kg`, `fuel_tank_l`) | five sourced facts per row have no destination                          |
+| D7  | `market` free text, including prose: `Middle East (Arabia)` (chevrolet/tahoe), `Middle East` (Audi Q5 in #51), `Germany (recorded exception)` (#41 text) | `markets.code varchar(10) UNIQUE`                                   | no deterministic mapping; a provenance note travels inside a data field |
+| D8  | `generation.code` deliberately left null when no document prints it                                                                                      | `generations.code NOT NULL`                                         | forces a fabricated code                                                |
+| D9  | `engine_description` = the printed sentence                                                                                                              | `engines.name` free text                                            | the evidence sentence has no home; `engines.engine_code` is `NOT NULL`  |
 
 ## 4. The five missing-value states, and where each one actually lives
 
-| State | Meaning | Today |
-| --- | --- | --- |
-| `value` | read from a page, with URL, date and the printed evidence line | dataset + Postgres column |
-| `unavailable` | the page does not publish it | dataset `unavailable[]`; **no Postgres equivalent** |
-| `not_recorded` | nobody has read it yet | **only in PR #53**; nowhere in the database or the API |
-| `unknown` | a figure exists but its true value is not established | **nowhere** |
-| `not_applicable` | the field cannot apply (e.g. displacement on a BEV) | **nowhere** |
-| `null` | SQL NULL, into which all of the above collapse | every nullable column and every `| null` DTO field |
+| State            | Meaning                                                        | Today                                                  |
+| ---------------- | -------------------------------------------------------------- | ------------------------------------------------------ |
+| `value`          | read from a page, with URL, date and the printed evidence line | dataset + Postgres column                              |
+| `unavailable`    | the page does not publish it                                   | dataset `unavailable[]`; **no Postgres equivalent**    |
+| `not_recorded`   | nobody has read it yet                                         | **only in PR #53**; nowhere in the database or the API |
+| `unknown`        | a figure exists but its true value is not established          | **nowhere**                                            |
+| `not_applicable` | the field cannot apply (e.g. displacement on a BEV)            | **nowhere**                                            |
+| `null`           | SQL NULL, into which all of the above collapse                 | every nullable column and every `                      | null` DTO field |
 
 `tools/dataset/common.py:124` defines `unavailable` as `[f for f in FIELDS if f not in self.fields]` — every absent
 field, whatever the reason. `tools/dataset/export.py:48` and `:146` then tell every consumer, in the CSV header
@@ -108,11 +108,11 @@ there is currently no way to write it. That is an addition to #53, not a change 
 
 Measured by reading each PR's tree, not its description.
 
-| PR | Rows added | Cars | Market | Fields / unavailable | Union = 34 schema fields |
-| --- | --- | --- | --- | --- | --- |
-| #41 | 3 | Audi A6 Sedan TFSI quattro 200 kW S tronic; BMW X6 M50i; Mercedes-Benz C 180 MY26 | Germany / Saudi Arabia / Egypt | 17/17, 11/23, 22/12 | yes, all three |
-| #51 | 3 | Audi Q5; BMW 3 Series 320i; Mercedes-Benz GLE 450 4MATIC MY26 | Middle East / Saudi Arabia / Egypt | 13/21, 10/24, 22/12 | yes, all three |
-| #45 | 6 | the union of the two above | — | — | yes, all six |
+| PR  | Rows added | Cars                                                                              | Market                             | Fields / unavailable | Union = 34 schema fields |
+| --- | ---------- | --------------------------------------------------------------------------------- | ---------------------------------- | -------------------- | ------------------------ |
+| #41 | 3          | Audi A6 Sedan TFSI quattro 200 kW S tronic; BMW X6 M50i; Mercedes-Benz C 180 MY26 | Germany / Saudi Arabia / Egypt     | 17/17, 11/23, 22/12  | yes, all three           |
+| #51 | 3          | Audi Q5; BMW 3 Series 320i; Mercedes-Benz GLE 450 4MATIC MY26                     | Middle East / Saudi Arabia / Egypt | 13/21, 10/24, 22/12  | yes, all three           |
+| #45 | 6          | the union of the two above                                                        | —                                  | —                    | yes, all six             |
 
 - **No row appears twice across #41 and #51.** They are six different cars.
 - **#45 is the union of #41 and #51**, on an older base. It adds nothing that the two others do not, which is why #51
@@ -152,16 +152,16 @@ It changes no fact, it makes the existing rows addressable, and it is the precon
 
 ## 8. What I verified, and how
 
-| Check | Result |
-| --- | --- |
-| Two universes, no loader | **PASS** (grep over `apps`, `packages`, `tools`; seed source read) |
-| Wave 1 row accounting (union = 34, no duplicates) | **PASS** (script over `git show <ref>:<file>` for #41, #45, #51) |
-| Name collisions and MODEL-LEVEL rows | **PASS** (script over 76 rows) |
-| Field-to-column mapping | **PASS** (read all five migrations) |
-| `verify.py` failing on main | **PASS** (executed; it aborts at the first file) |
-| `quality.py` (new) finding classes | **PASS** (executed; 11 findings, see phase 3) |
-| Migrations applying to a real database | **NOT RUN** — no PostgreSQL server on this machine |
-| Seed idempotency against a real database | **NOT RUN** — same reason |
+| Check                                             | Result                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------ |
+| Two universes, no loader                          | **PASS** (grep over `apps`, `packages`, `tools`; seed source read) |
+| Wave 1 row accounting (union = 34, no duplicates) | **PASS** (script over `git show <ref>:<file>` for #41, #45, #51)   |
+| Name collisions and MODEL-LEVEL rows              | **PASS** (script over 76 rows)                                     |
+| Field-to-column mapping                           | **PASS** (read all five migrations)                                |
+| `verify.py` failing on main                       | **PASS** (executed; it aborts at the first file)                   |
+| `quality.py` (new) finding classes                | **PASS** (executed; 11 findings, see phase 3)                      |
+| Migrations applying to a real database            | **NOT RUN** — no PostgreSQL server on this machine                 |
+| Seed idempotency against a real database          | **NOT RUN** — same reason                                          |
 
 ## 9. The three decisions this audit hands back
 

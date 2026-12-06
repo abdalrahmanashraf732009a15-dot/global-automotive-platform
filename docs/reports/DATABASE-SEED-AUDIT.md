@@ -125,6 +125,12 @@ What it does not cover, in order of value:
 5. **One default per trim (S5).** Unchecked.
 6. **Status coherence (S4).** Unchecked: a `verified` configuration under a `draft` model is accepted silently.
 
-Items 1 and 2 are cheap additions to `test-seed.ts` (spawn the CLI, capture stdout). Item 3 is one `DELETE` plus one
-assertion, and it turns an undocumented trap into a documented behaviour. Items 4 to 6 are single SQL assertions in
-the same file.
+**Items 1 to 5 are now covered.** `packages/db/src/test-seed.ts` was rewritten on `sprint/vision-data-quality` to
+spawn the real CLI by absolute path, and it now asserts eleven properties: the CLI seeds a fresh database and prints
+`seeded vehicles: 5`; the CLI run leaves exactly five configurations; a second CLI run reports `seed skipped`;
+provenance is `https` for configurations, engine configurations and dimensions; no trim has more than one default; and
+a hand-deleted configuration is **not** restored by re-seeding, with the run saying it skipped. All eleven PASS in
+hosted run `47712701999` on `925bb09`, and the whole suite is 8/8 green there.
+
+Item 6 (status coherence: a `verified` configuration under a `draft` model) is deliberately not asserted, because the
+assertion would fail today and the fix is a product decision, not a test.

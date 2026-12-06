@@ -1668,15 +1668,30 @@ footer p,
 }
 
 /* ============ REFERENCE BUILD (home page, owner mockup) ============ */
+/* Hero composition: the copy has its own space on the reading-start side and
+   the photograph sits beside it. The photograph runs to the viewport edge and
+   dissolves into the page black on the side next to the copy, and the copy
+   column reaches a little way into that dissolve, so the two read as one
+   picture. The car stays clear of the text and nothing sits on a scrim. */
 .hero-inner {
   position: relative;
   z-index: 1;
   min-height: 560px;
+  --hero-copy-w: 30rem;
+  --hero-overlap: 4rem;
 }
+/* The frame keeps its own frame proportions and is centred in the section.
+   Forcing the slot's height on a 2.34 frame means cropping the car: at 1440 the
+   slot is about 964px wide, and cover would cut a fifth of the width away. The
+   photograph dissolves top and bottom into the page black instead, so the wide
+   frame reads as one band with the copy beside it. */
 .hero-media {
   position: absolute;
-  inset-block: 0;
-  inset-inline: calc(50% - 50vw);
+  inset-block-start: 50%;
+  inset-block-end: auto;
+  translate: 0 -50%;
+  inset-inline-end: calc(50% - 50vw);
+  inline-size: calc(50vw + 50% - var(--hero-copy-w) + var(--hero-overlap));
   display: block;
   z-index: 0;
 }
@@ -1691,54 +1706,55 @@ footer p,
   height: auto;
   width: auto;
   z-index: 1;
-  background: linear-gradient(
-    to right,
-    rgb(6 6 7 / 97%) 0%,
-    rgb(6 6 7 / 94%) 30%,
-    rgb(6 6 7 / 82%) 42%,
-    rgb(6 6 7 / 34%) 60%,
-    rgb(6 6 7 / 12%) 76%,
-    rgb(6 6 7 / 40%) 100%
-  );
+  pointer-events: none;
 }
 [dir='rtl'] .hero-media::after {
   background: linear-gradient(
     to left,
-    rgb(6 6 7 / 94%) 0%,
-    rgb(6 6 7 / 86%) 24%,
-    rgb(6 6 7 / 52%) 40%,
-    rgb(6 6 7 / 14%) 60%,
-    rgb(6 6 7 / 6%) 78%,
-    rgb(6 6 7 / 26%) 100%
+    var(--yc-black) 0%,
+    rgb(6 6 7 / 78%) 28px,
+    rgb(6 6 7 / 38%) 70px,
+    rgb(6 6 7 / 0%) 120px
   );
 }
 [dir='ltr'] .hero-media::after {
   background: linear-gradient(
     to right,
-    rgb(6 6 7 / 94%) 0%,
-    rgb(6 6 7 / 86%) 24%,
-    rgb(6 6 7 / 52%) 40%,
-    rgb(6 6 7 / 14%) 60%,
-    rgb(6 6 7 / 6%) 78%,
-    rgb(6 6 7 / 26%) 100%
+    var(--yc-black) 0%,
+    rgb(6 6 7 / 78%) 28px,
+    rgb(6 6 7 / 38%) 70px,
+    rgb(6 6 7 / 0%) 120px
   );
 }
 .hero-copy {
   position: relative;
   z-index: 2;
+  max-width: var(--hero-copy-w);
 }
 .hero-media picture {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: block;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 7%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 92%, transparent 100%);
 }
+/* No object-fit and no direction-specific position: each frame is composed for
+   its own direction, so the whole frame is shown as generated. */
 .hero-media picture img.hero-photo {
-  position: absolute;
-  inset: 0;
+  position: static;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
+  height: auto;
+}
+/* The lede stays in the copy column, clear of the zone where the photograph
+   begins, so it always sits on the page black. */
+.hero-copy .lede {
+  max-width: min(42ch, calc(var(--hero-copy-w) - var(--hero-overlap) - 3rem));
 }
 
 /* the sections head: heading one side, pill the other */
@@ -1858,11 +1874,43 @@ footer p,
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  /* Stacked: the photograph on top, the copy below it and reaching a little
+     way up into it. The breakpoint is 1100 rather than 900 because above 900
+     the two-column hero puts the frame in a slot only about 560px wide at
+     1024, and a 2.33 frame forced into that slot cuts the car. The stacked
+     band carries the owner's own tall mobile frame (1429x1100) whole at every
+     width instead. */
   .hero-inner {
-    min-height: 540px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-block: 0 40px;
+    gap: 0;
+  }
+  .hero-media {
+    position: relative;
+    order: -1;
+    align-self: stretch;
+    inset: auto;
+    translate: none;
+    inline-size: auto;
+    margin-inline: calc(50% - 50vw);
+    /* the mobile frame's own ratio, so the band shows it whole: no crop */
+    aspect-ratio: 1429 / 1100;
+  }
+  .hero-media picture {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .hero-media picture img.hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: 50% 50%;
   }
   .hero-media::after,
@@ -1870,11 +1918,20 @@ footer p,
   [dir='ltr'] .hero-media::after {
     background: linear-gradient(
       to bottom,
-      rgb(6 6 7 / 40%) 0%,
-      rgb(6 6 7 / 84%) 44%,
-      rgb(6 6 7 / 96%) 100%
+      rgb(6 6 7 / 0%) 0%,
+      rgb(6 6 7 / 0%) 62%,
+      rgb(6 6 7 / 62%) 84%,
+      var(--yc-black) 100%
     );
   }
+  .hero-copy {
+    max-width: none;
+    /* the copy reaches up into the empty dark space the owner left below the
+       car in the mobile frame */
+    margin-top: -100px;
+  }
+}
+@media (max-width: 900px) {
   .cards5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;

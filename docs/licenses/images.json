@@ -3,18 +3,36 @@
   "assets": [
     {
       "id": "img-home-hero",
-      "title": "Home page hero (car in a garage)",
+      "title": "Home page hero (car against a red panel)",
       "author": "Project owner (statement, unverified)",
       "sourceUrl": null,
       "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-06",
-      "changes": "Delivered as a 1600x674 JPEG. Encoded to AVIF and WebP without resizing; a 700x674 mobile crop (x 340 to 1040) was cut and encoded to AVIF and WebP. The original JPEG is unmodified.",
-      "logoCheck": "NOT CHECKED: the image shows a car and a garage; brand marks on the car or the wall have not been reviewed.",
+      "changes": "Supplied by the owner in chat on 2026-12-06 as two PNG frames: desktop 1916x821, and a tall mobile frame 1429x1100 composed with empty space below the car for the copy. Each was converted to AVIF, WebP and JPEG. The desktop frame is not resized; the mobile frame is downscaled to 780x600 and 1000x770. No crop cuts the car. The Arabic locale uses a horizontal mirror of each frame, saved as its own files (hero-rtl-*); the owner asked for the mirror. The five hero-desktop.* and hero-mobile.* files below are his earlier photograph (1600x674); they are still in the repo and no longer referenced by the page.",
+      "logoCheck": "NOT CHECKED: the image shows a car; brand marks on it have not been reviewed.",
       "approvalStatus": "OWNER STATEMENT, NEEDS VERIFICATION",
       "type": "image",
       "files": [
+        "apps/web/public/images/hero/hero-ltr-desktop.avif",
+        "apps/web/public/images/hero/hero-ltr-desktop.webp",
+        "apps/web/public/images/hero/hero-ltr-desktop.jpg",
+        "apps/web/public/images/hero/hero-rtl-desktop.avif",
+        "apps/web/public/images/hero/hero-rtl-desktop.webp",
+        "apps/web/public/images/hero/hero-rtl-desktop.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.avif",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.avif",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.avif",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.avif",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg",
         "apps/web/public/images/hero/hero-desktop.jpg",
         "apps/web/public/images/hero/hero-desktop.webp",
         "apps/web/public/images/hero/hero-desktop.avif",
@@ -42,6 +60,21 @@
         "apps/web/public/images/sections/tyres.jpg",
         "apps/web/public/images/sections/wash.jpg"
       ]
+    },
+    {
+      "id": "img-home-hero-generated-candidates",
+      "title": "Generated hero candidates (REJECTED, never shipped)",
+      "author": "Generated with an image model at the assistant's request; not the owner's work",
+      "sourceUrl": null,
+      "license": "UNKNOWN: machine-generated candidates; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-06",
+      "changes": "Six wide candidates (A, B, C, D, G, H at 1916x821), one 16:9 candidate (E, 1672x941) and one 2560x1098 upscale of G were produced on 2026-12-06 while the owner's file was missing. The owner then supplied his own pair and asked for those. All candidates were REJECTED: none is in the repository and none is referenced. They are recorded here only so the decision is not repeated.",
+      "logoCheck": "NOT CHECKED: not shipped.",
+      "approvalStatus": "REJECTED, NOT SHIPPED",
+      "type": "image",
+      "files": []
     }
   ]
 }

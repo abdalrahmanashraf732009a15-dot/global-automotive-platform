@@ -29,10 +29,29 @@ type Card = { k: string; h: string; p: string };
 type Feature = { k: string; t: string; s: string };
 type SectionCard = { t: string };
 
+/* The hero photographs, in one place. The owner supplied two frames on
+   2026-12-06: a wide desktop frame (1916x821) and a tall mobile frame
+   (1429x1100) composed with empty space below the car for the copy. Each is
+   encoded into six files per direction and nothing else has to change:
+   hero-<dir>-desktop.{avif,webp,jpg} at the frame's own size, and
+   hero-<dir>-mobile-{780,1000}.{avif,webp,jpg} downscaled from the mobile
+   frame. Arabic uses the mirrored frame in both cases. */
+const HERO = {
+  rtl: { desktop: '/images/hero/hero-rtl-desktop', mobile: '/images/hero/hero-rtl-mobile' },
+  ltr: { desktop: '/images/hero/hero-ltr-desktop', mobile: '/images/hero/hero-ltr-mobile' },
+} as const;
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('werks');
+
+  /* The hero photograph is picked by the page's writing direction, not flipped
+     in CSS. The car stands on the side away from the copy: Arabic is RTL with
+     the copy on the right, so the car is on the left; English is LTR with the
+     copy on the left, so the car is on the right. The Arabic frame is a
+     horizontal mirror of the owner's image, saved as its own file. */
+  const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
 
   const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
@@ -82,33 +101,46 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
           </div>
-          {/* The hero image. Source and rights status are recorded in
-              docs/licenses/images.json and docs/assets/IMAGE-LOG.md: the
-              owner states he made it; that is not independently verified.
-              Swapping it is one element, not a section. */}
+          {/* The hero photographs are the owner's own pair, supplied in chat
+              on 2026-12-06: desktop 1916x821, mobile 1429x1100. The Arabic
+              locale uses a horizontal mirror of each, saved as its own file,
+              so the car sits on the left away from the RTL copy. Rights status
+              is OWNER STATEMENT, NEEDS VERIFICATION; see
+              docs/licenses/images.json and docs/assets/IMAGE-LOG.md. */}
           <div className="hero-media">
             <picture>
-              {/* A dedicated mobile crop rather than a squashed wide one: the
-                  700x674 crop is centred on the car, so the band at 390 holds
-                  the car and the copy instead of a sliver of garage. */}
+              {/* The owner's own tall mobile frame per direction, so the band
+                  at 390 holds the whole car and the copy sits below it on the
+                  near-black space he left for it. Never the wide file
+                  squashed. */}
               <source
-                media="(max-width: 900px)"
-                srcSet="/images/hero/hero-mobile.avif"
+                media="(max-width: 1100px)"
+                sizes="100vw"
+                srcSet={`${hero.mobile}-780.avif 780w, ${hero.mobile}-1000.avif 1000w`}
                 type="image/avif"
               />
               <source
-                media="(max-width: 900px)"
-                srcSet="/images/hero/hero-mobile.webp"
+                media="(max-width: 1100px)"
+                sizes="100vw"
+                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
                 type="image/webp"
               />
-              <source srcSet="/images/hero/hero-desktop.avif" type="image/avif" />
-              <source srcSet="/images/hero/hero-desktop.webp" type="image/webp" />
+              {/* A browser with neither AVIF nor WebP gets the mobile JPEG at
+                  the mobile width, not the wide file squeezed into the band. */}
+              <source
+                media="(max-width: 1100px)"
+                sizes="100vw"
+                srcSet={`${hero.mobile}-780.jpg 780w, ${hero.mobile}-1000.jpg 1000w`}
+                type="image/jpeg"
+              />
+              <source srcSet={`${hero.desktop}.avif`} type="image/avif" />
+              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
               <img
                 className="hero-photo"
-                src="/images/hero/hero-desktop.jpg"
+                src={`${hero.desktop}.jpg`}
                 alt={t('hero.artAlt')}
-                width={1600}
-                height={674}
+                width={1916}
+                height={821}
                 decoding="async"
                 fetchPriority="high"
               />

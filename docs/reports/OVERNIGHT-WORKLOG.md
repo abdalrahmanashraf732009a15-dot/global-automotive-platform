@@ -102,3 +102,7 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   than the evidence; the honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames.
 - `gen-asset-manifest.mjs` is never run in CI, so the manifest can drift from the GLBs while its own header comment
   says it cannot.
+- `pnpm check:licenses` is a real gate (every asset under public/ must be in docs/licenses/*.json) and every 3D model
+  is recorded `spike only, NOT approved for production use`, which is what drives the placeholder badge. The two
+  CC-BY-4.0 models' credits omit the `changes` note the licence asks for, and their upstream licence text is not
+  stored while the font OFL texts are.

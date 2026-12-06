@@ -1,0 +1,145 @@
+# MISSION: VISION — overnight engineering report
+
+Repository: `abdalrahmanashraf732009a15-dot/global-automotive-platform`
+Baseline: `main` = `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`
+Written across the night of 6–7 December 2026. Every claim below carries one of **PASS** (run on the SHA named),
+**FAIL**, **NOT RUN** or **BLOCKED**, and a PASS is only ever for something executed on the exact SHA named.
+
+## 1. What was done, in one paragraph
+
+The 14 open PRs were investigated against `main` with real merge-base diffs and real merge tests, the data model and
+the vehicle dataset were audited field by field, a data-quality gate was written, self-tested and wired into CI, the
+seed and its test suite were read and then extended with tests that run in CI, the API's catalogue and auth paths, the
+CI workflow, the frontend, the studio/3D layer, the asset-rights records and the performance evidence were audited, two
+PRs (#48, #54) were replayed cleanly onto `main` as recovery branches, and every finding was written down with the
+evidence that produced it. Nothing was merged, closed, deployed, force-pushed, deleted or hidden, and `main` was never
+modified.
+
+## 2. Where the work is
+
+| Branch                       | Head                                           | What it is                                                                              | CI                                           |
+| ---------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `sprint/vision-reports`      | `4d224b7` → see the worklog for the exact head | the reports and the audit documents only                                                | not a PR, no run                             |
+| `sprint/vision-data-quality` | `a116eb4` (PR #70)                             | the reports plus the phase 3 CI wiring and the seed test suite                          | **8/8 PASS** on `925bb09`, run `47712701999` |
+| `sprint/rec-48`              | `ef66fb3`                                      | #48's three own commits replayed onto `main`, plus a CI step that runs its label test   | pushed, no PR opened (see §6)                |
+| `sprint/rec-54`              | `919d794`                                      | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json` | pushed, no PR opened                         |
+
+PR #70 is titled **"SPRINT ARTIFACT — do not merge"** and exists only so that hosted CI runs the sprint's own
+artifacts on a real SHA. It is not a merge request.
+
+## 3. Phase status
+
+| Phase                       | State                                                                                                  | Evidence                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| 0 Baseline                  | **done**                                                                                               | `OVERNIGHT-BASELINE.md`                                                 |
+| 1 PR investigation (14 PRs) | **done**                                                                                               | `OVERNIGHT-BASELINE.md` §4–§7                                           |
+| 2 Data model                | **done**                                                                                               | `DATA-MODEL-AUDIT.md`, `DATA-DICTIONARY.md`                             |
+| 3 Automotive data quality   | **done, and wired into CI**                                                                            | `tools/dataset/quality.py` + self-test; `dataset` job PASS on `925bb09` |
+| 4 Backend / API             | **done for catalogue + auth**; admin/media/marketplace NOT read                                        | `API-AUDIT.md`                                                          |
+| 5 Database and seed         | **done (static)**; nothing executed against Postgres locally                                           | `DATABASE-SEED-AUDIT.md`                                                |
+| 6 CI reliability            | **done**                                                                                               | `CI-RELIABILITY-AUDIT.md`                                               |
+| 7 Studio / 3D architecture  | **done (read-only)**                                                                                   | `STUDIO-ARCHITECTURE-AUDIT.md`                                          |
+| 8 3D asset rights           | **done (read-only)**                                                                                   | `ASSET-RIGHTS-AUDIT.md`                                                 |
+| 9 Frontend                  | **done (read-only)**                                                                                   | `FRONTEND-AUDIT.md`                                                     |
+| 10 Security                 | **partial** (API surface + auth reviewed; uploads and admin routes NOT read)                           | `SECURITY-SURFACE-NOTES.md`                                             |
+| 11 Performance              | **done** from the run's own Lighthouse artifact                                                        | `PERFORMANCE-AUDIT.md`                                                  |
+| 12 Test coverage            | **partial**: two real test suites added/proven; coverage of the API and web suites not audited         | `test-seed.ts`, `quality_selftest.py`                                   |
+| 13 PR recovery              | **partial**: #48 and #54 replayed; #53/#51/#41/#42/#55 need no replay; #62 stops for an owner decision | `sprint/rec-48`, `sprint/rec-54`                                        |
+| 14 Documentation            | **partial**: this report, the dictionary, the worklog                                                  | `docs/reports/`                                                         |
+| 15 Final validation         | **partial**: local gates re-run on the branch heads; the full local suite needs Postgres and browsers  | §5                                                                      |
+| 16 Delivery package         | **this document**                                                                                      | `OVERNIGHT-ENGINEERING-REPORT.md`                                       |
+
+## 4. The findings that need a decision, not a patch
+
+These are the ones where the correct next step is the owner's, not an engineer's. Each has a document behind it.
+
+1. **Two vehicle universes, no loader between them.** The curated dataset is 29 models, Gulf/Egypt, 1 223 sourced
+   values. Postgres is seeded with 5 cars, all US/EU. Nothing loads one into the other, so the site serves the five
+   unaudited cars and none of the curated ones. The visitor-visible symptom is measured: the "N/34 specs complete"
+   badge renders for **0 of the 5** cars (29 dataset keys, 5 catalogue keys, empty intersection). Choosing which
+   universe is the product is the decision; everything in the data PRs is downstream of it.
+   (`DATA-MODEL-AUDIT.md`, `FRONTEND-AUDIT.md` F1)
+2. **#53 supersedes #40, on meaning.** #40 records three never-read fields as `unavailable`, which claims something
+   about a manufacturer page nobody opened. #53 splits `unavailable` (the page does not publish it) from `not_recorded`
+   (we never read it) and makes the gate require both lists. Land #53; do not land #40. (`OVERNIGHT-BASELINE.md` §9)
+3. **`main` is green while its own dataset gate is red.** `python3 tools/dataset/verify.py` fails on `8525b8b` at the
+   first model file, 75 of 76 rows, because three fields were added to the schema after the rows were written. CI never
+   runs it. The new `quality.py` is wired in on the sprint branch (PASS on `925bb09`), which is the smallest honest fix
+   that does not pre-empt #53's semantics. (`OVERNIGHT-BASELINE.md` §8)
+4. **#48's base is not on `main`.** `feat/s04-studio-compare-fitment` is not an ancestor, which is why a one-file admin
+   label fix shows 49 commits, 96 files and 13 conflicts. Its own three commits replay onto `main` cleanly
+   (`sprint/rec-48`, PASS locally: lint, typecheck, format, the label test 4/4).
+5. **The public catalogue ignores `status`.** `vehicles.service.ts` filters on make, year and minLevel only; the seed
+   writes every model and trim as `draft`. So "draft" keeps nothing off the site, and the two flags disagree about what
+   they mean. (`API-AUDIT.md` B1)
+6. **The initial-LOD rule is stricter than the only real measurement.** `chooseInitialLod` sends any `3g` device to the
+   lowest-detail model; the owner's own Galaxy A15 on a link reported as 3g held **60.2 median fps at High LOD**. The
+   honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames. (`STUDIO-ARCHITECTURE-AUDIT.md` S1)
+7. **The performance gate never reads a Core Web Vital.** It compares a composite score to 0.90. In one run the same
+   URL produced LCP 2.7 s (score 95) and LCP 0.8 s (score 99) and both passed. (`PERFORMANCE-AUDIT.md` P1)
+8. **CC-BY attribution is present but incomplete.** The two CC-BY-4.0 models are credited on the studio page, with a
+   `changes` record in `docs/licenses/3d-models.json` that is not shown to the visitor, and the upstream licence text
+   is not stored (the fonts' OFL texts are). Both are one-line fixes. (`ASSET-RIGHTS-AUDIT.md` R1, R2)
+
+## 5. What was actually executed, and where
+
+**PASS on `925bb09` in hosted run `47712701999` (8 of 8 jobs):** Lint/format/types · Web build + Storybook ·
+Database (migrations, 76 constraint tests, rollback, seed, backup/restore, type-drift) · Dataset invariants **with the
+new quality gate and its self-test** · Admin console e2e (Chromium + WebKit, axe, screenshots) · axe WCAG 2.2 +
+Lighthouse mobile median of 3 · API tests with the 80 % coverage gate · docker compose.
+
+**PASS locally on the same head:** `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `test:i18n`, `test:phase`,
+`test:i18n-render`, `python3 tools/dataset/{invariants,validate,quality_selftest,quality}.py`,
+`node tools/3d/verify-lods.mjs`, `node tools/licenses/check-licenses.mjs`.
+
+**PASS locally on `sprint/rec-48` (`ef66fb3`):** lint, typecheck, format:check, `test:i18n-enums` (4/4), `test:i18n`,
+`test:phase`. **PASS locally on `sprint/rec-54` (`919d794`):** `@gap/web test:scripts` 22/22, lint, typecheck,
+format:check.
+
+**The seed suite is eleven checks, all PASS in the `database` job of run `47712701999`,** including a spawned run of the
+real CLI by absolute path (the path #55 fixes was previously untested), the skip message, provenance for engine
+configurations and dimensions, one default per trim, and the documented behaviour that a hand-deleted configuration is
+not restored by re-seeding.
+
+**NOT RUN anywhere, and therefore not claimed:** the phase 5 SQL test plan against a live database from this
+environment (no PostgreSQL server), any browser or GPU work locally (no browser), the API's admin/media/marketplace
+routes, the security review of uploads, phases 7–9's rendering claims, and phases 12/14/15 beyond what is listed above.
+
+## 6. PR disposition (14 open at the start)
+
+| PR       | Action                                     | Why                                                                                                                                               |
+| -------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #57      | close as landed                            | its head `a75ee8d` is an ancestor of `main` (merged through #61)                                                                                  |
+| #53      | **land first**                             | the keystone: it defines the missing-data vocabulary every data PR must satisfy                                                                   |
+| #51      | land after #53, with a regeneration        | supersedes #45                                                                                                                                    |
+| #41      | land after #51, with a regeneration        | clean today, but its export baselines must be regenerated                                                                                         |
+| #40      | close as superseded                        | #53 fixes the same assertion with honest semantics                                                                                                |
+| #45      | close as duplicate                         | same three rows as #51, older base                                                                                                                |
+| #31      | close as stale                             | 32 conflicts; its hold-back idea lives on in #53's `not_recorded`                                                                                 |
+| #42      | rebase and land                            | its `ci.yml` rewrite collides with the two dataset steps this sprint added; the phase 6 audit names the real content (one build, three consumers) |
+| #55      | land early                                 | it fixes the seed's direct-invocation guard, which the new seed suite now covers                                                                  |
+| #54      | use `sprint/rec-54` or rebase the original | one union conflict in `apps/web/package.json`                                                                                                     |
+| #48      | use `sprint/rec-48` or replay the original | wrong base; three own commits, all clean on `main`                                                                                                |
+| #44, #46 | land as documentation                      | independent, draft, docs only                                                                                                                     |
+| #62      | **stop: owner visual decision**            | draft, red CI on its head, four conflicts in the shared layout/CSS, and it changes the approved visual identity                                   |
+
+## 7. What I would do next, in order
+
+1. Land #53, then #51, then #41, regenerating the exports between each (they share the regenerated dataset files).
+2. Land #55, and add the two `test-seed.ts` items that remain (the status-coherence assertion waits on the product
+   decision in §4.5).
+3. Fix the three one-line findings: `changes` in the CC-BY credits, `gen-asset-manifest.mjs` in CI, and the
+   `process.cwd()` dataset path in `completeness.ts`.
+4. Add the Core Web Vitals thresholds to the Lighthouse gate and a first-load JS budget; both are small scripts against
+   numbers CI already produces.
+5. Re-tune `chooseInitialLod` against the device sheet, and unit-test the pure function.
+6. Rebase #42 onto the new `ci.yml`, and take the "one build, three consumers" change with it.
+7. Then the owner decision on the two universes, which unblocks the catalogue, the badge and the seed's future.
+
+## 8. Files this sprint produced
+
+`docs/reports/`: `OVERNIGHT-BASELINE.md`, `DATA-MODEL-AUDIT.md`, `DATA-DICTIONARY.md`, `DATABASE-SEED-AUDIT.md`,
+`CI-RELIABILITY-AUDIT.md`, `API-AUDIT.md`, `SECURITY-SURFACE-NOTES.md`, `STUDIO-ARCHITECTURE-AUDIT.md`,
+`ASSET-RIGHTS-AUDIT.md`, `FRONTEND-AUDIT.md`, `PERFORMANCE-AUDIT.md`, `OVERNIGHT-WORKLOG.md`, and this report.
+Code: `tools/dataset/quality.py`, `tools/dataset/quality_selftest.py`, `packages/db/src/test-seed.ts`,
+`.github/workflows/ci.yml` (two dataset steps, on the sprint branch only).

@@ -110,6 +110,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 width={1600}
                 height={674}
                 decoding="async"
+                fetchPriority="high"
               />
             </picture>
           </div>

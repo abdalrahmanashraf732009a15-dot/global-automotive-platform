@@ -1852,7 +1852,7 @@ footer p,
   height: 15px;
 }
 .sec-card:hover .sec-go {
-  background: var(--yc-red-hover, var(--yc-red));
+  background: var(--yc-red-hi);
 }
 .sec-idx {
   display: none;

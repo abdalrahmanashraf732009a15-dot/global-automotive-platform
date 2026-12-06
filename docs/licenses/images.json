@@ -1,0 +1,47 @@
+{
+  "note": "Licence records for the home page images. Authorship below is the project owner's own statement, given in chat on 2026-12-06 (hero: asked 'did you make the big hero image in the video?', answered yes at 21:43 Cairo; card pictures: stated earlier the same day that he made the mockup they are cut from). It has NOT been independently verified. No third-party licence applies and no external source is claimed. Nothing here says how the images were produced, and nothing is claimed about the car, the garage or any brand shown. Status: OWNER STATEMENT, NEEDS VERIFICATION before any public or commercial launch.",
+  "assets": [
+    {
+      "id": "img-home-hero",
+      "title": "Home page hero (car in a garage)",
+      "author": "Project owner (statement, unverified)",
+      "sourceUrl": null,
+      "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-06",
+      "changes": "Delivered as a 1600x674 JPEG. Encoded to AVIF and WebP without resizing; a 700x674 mobile crop (x 340 to 1040) was cut and encoded to AVIF and WebP. The original JPEG is unmodified.",
+      "logoCheck": "NOT CHECKED: the image shows a car and a garage; brand marks on the car or the wall have not been reviewed.",
+      "approvalStatus": "OWNER STATEMENT, NEEDS VERIFICATION",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/hero/hero-desktop.jpg",
+        "apps/web/public/images/hero/hero-desktop.webp",
+        "apps/web/public/images/hero/hero-desktop.avif",
+        "apps/web/public/images/hero/hero-mobile.webp",
+        "apps/web/public/images/hero/hero-mobile.avif"
+      ]
+    },
+    {
+      "id": "img-home-section-cards",
+      "title": "Home page section card pictures (five)",
+      "author": "Project owner (statement, unverified)",
+      "sourceUrl": null,
+      "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-06",
+      "changes": "Each is a 253x98 crop from the owner's 1600x900 layout mockup, upscaled 2x with LANCZOS to 506x196 and saved as JPEG. They are small and soft on high-density screens.",
+      "logoCheck": "NOT CHECKED: content and any brand marks in the pictures have not been reviewed.",
+      "approvalStatus": "OWNER STATEMENT, NEEDS VERIFICATION",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/sections/exterior.jpg",
+        "apps/web/public/images/sections/performance.jpg",
+        "apps/web/public/images/sections/exhaust.jpg",
+        "apps/web/public/images/sections/tyres.jpg",
+        "apps/web/public/images/sections/wash.jpg"
+      ]
+    }
+  ]
+}

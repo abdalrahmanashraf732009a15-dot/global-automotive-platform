@@ -82,9 +82,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
           </div>
-          {/* The image slot. It holds the drawn coupe until a licensed
-              photograph exists: no generated car photo ships before its usage
-              rights are confirmed. Swapping it is one element, not a section. */}
+          {/* The hero image. Source and rights status are recorded in
+              docs/licenses/images.json and docs/assets/IMAGE-LOG.md: the
+              owner states he made it; that is not independently verified.
+              Swapping it is one element, not a section. */}
           <div className="hero-media">
             <picture>
               {/* A dedicated mobile crop rather than a squashed wide one: the

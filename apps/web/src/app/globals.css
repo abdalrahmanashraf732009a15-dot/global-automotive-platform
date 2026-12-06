@@ -1501,6 +1501,15 @@ th {
   letter-spacing: 0;
   text-transform: none;
 }
+/* The stage-04 sheet painted the small index labels with --gap-accent, which the
+   identity remaps to the fill red. At 10-11px that is 3.79:1 on the page and
+   3.56:1 on charcoal, under the 4.5:1 small-text threshold, so those three take
+   the text red instead: 5.29:1 and 4.98:1. The fill red stays for fills. */
+.sec-head .num,
+.brand-item em,
+.grid4 .k {
+  color: var(--yc-red-text);
+}
 
 /* ---- Sections strip ---- */
 .cards5 {

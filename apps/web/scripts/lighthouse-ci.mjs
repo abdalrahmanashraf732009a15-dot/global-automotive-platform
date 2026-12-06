@@ -1,5 +1,8 @@
-// Lighthouse CI gate: runs each URL N times, takes the median per category,
-// and fails if any median is below the thresholds in lighthouse.config.json.
+// Lighthouse CI gate: runs each URL N times, takes the median per category and
+// per Core Web Vital, and fails if any median misses the thresholds in
+// lighthouse.config.json. The category score is a weighted composite, so a bad
+// LCP can hide behind a good TBT; the metric thresholds gate what a visitor
+// actually feels.
 // Usage: node scripts/lighthouse-ci.mjs [path/to/lighthouse.config.json]
 // Chrome flags below run WebGL through SwiftShader (software), so /studio
 // scores stay labelled EMULATED and are not a production performance claim.
@@ -94,6 +97,24 @@ try {
       console.log(
         `${path} ${cat}: ${med === null ? 'no score from Lighthouse' : `median ${med.toFixed(3)}`} (runs: ${shown}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
       );
+    }
+    // Core Web Vitals, gated on their own median. A composite score lets one bad
+    // metric hide behind a good one, which is how a 2.7 s LCP passed at 95.
+    for (const [auditId, limit] of Object.entries(cfg.metricThresholds ?? {})) {
+      const values = runs.map((r) => {
+        const a = r.audits?.[auditId];
+        return typeof a?.numericValue === 'number' ? a.numericValue : null;
+      });
+      const hasAll = values.every((v) => typeof v === 'number');
+      const med = hasAll ? median(values) : null;
+      const ok = med !== null && med <= limit;
+      if (!ok) failed = true;
+      const shown = values.map((v) => (typeof v === 'number' ? v.toFixed(3) : 'n/a')).join(', ');
+      const unit = auditId === 'cumulative-layout-shift' ? '' : ' ms';
+      console.log(
+        `${path} ${auditId}: ${med === null ? 'no value from Lighthouse' : `median ${med.toFixed(1)}${unit}`} (runs: ${shown}) limit ${limit}${unit} ${ok ? 'PASS' : 'FAIL'}`,
+      );
+      row[auditId] = med === null ? 'n/a' : Number(med.toFixed(3));
     }
     const bad = new Map();
     for (const r of runs) {

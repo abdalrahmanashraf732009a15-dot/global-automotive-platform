@@ -67,13 +67,15 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   Windows, behind a symlink, or when invoked by a relative path: the process then exits 0 having seeded nothing. #55
   fixes exactly this and should land before any other seed claim is trusted.
 - The sprint's own reports failed `format:check` (prettier) and turned PR #70's lint job red. Fixed in this run.
-- PR #70 (this branch) is **8/8 green on `6dcbdf7` in run `47709626621`**: Lint/format/types, Web build + Storybook,
+- PR #70 (this branch) is **8/8 green on `925bb09` in run `47712701999`** (and was 8/8 green on `6dcbdf7` in run
+  `47709626621`): Lint/format/types, Web build + Storybook,
   Database (migrations, 76 constraint tests, rollback, seed, backup/restore, type drift), Dataset (now including
   `quality_selftest.py` and `quality.py`), Admin e2e (Chromium + WebKit, axe), axe + Lighthouse (median of 3), API
   tests with the 80 % gate, docker compose. The two 4.5-minute jobs only finished because that run was not superseded:
   runs `47708505990` (head `b8ec925`), `47708801629` (`946b6c8`), `47709052207` (`cd14b71`) and `47709515106`
   (`4cfea41`) were each cancelled mid-flight by the next push, which is finding C1 of `CI-RELIABILITY-AUDIT.md`
-  demonstrated on this very branch.
+  demonstrated on this very branch. The `database` job in `47712701999` printed all eleven seed checks as PASS with no
+  FAIL.
 - Swagger (`/docs`, `/docs-json`) is mounted unconditionally in `configureApp`, so a deployed API publishes its whole
   schema. CORS allows only GET/POST/OPTIONS, so any PATCH/PUT/DELETE admin route is unreachable from the browser.
 - CI's `concurrency: cancel-in-progress: true` cancels the two 4.5-minute browser jobs on every push, so a branch

@@ -102,7 +102,7 @@ Baseline: `8e9e408f36b44fb85272e7cbce841f0ea1c48034`. CI on this head: run 47629
 
 ## R13 — The 3D assets are licensed but not approved for production, and the repository has no root licence
 
-**Evidence.** `docs/licenses/3d-models.json` carries an `approvalStatus` field, and four of its eleven records read, verbatim, `"spike only, NOT approved for production use"`: `coupe` (line 18), `suv` (line 42), `test-sport-001` (line 216) and `test-suv-001` (line 239). Separately, `ls LICENSE LICENSE.md LICENSE.txt` at the repository root returns "No such file or directory" for all three.
+**Evidence.** `docs/licenses/3d-models.json` holds 12 records, and **four of the twelve** read, verbatim, `"spike only, NOT approved for production use"`: `coupe` (line 18), `suv` (line 42), `test-sport-001` (line 216) and `test-suv-001` (line 239). Nine records carry an `approvalStatus` field and three do not (`font-barlow-condensed`, `font-noto-kufi-arabic`, `font-ibm-plex-mono`), so the field is not universal and an absent field is not an approval either. Separately, `ls LICENSE LICENSE.md LICENSE.txt` at the repository root returns "No such file or directory" for all three.
 
 **Why it matters.** The licence gate (`pnpm check:licenses`, PASS, 28 asset files and 33 paths) proves that every asset file has a licence record. It does not prove that any asset may be shipped. The two facts are easy to read as one: a green gate plus a licence table looks like clearance. It is not. The two hero models in the studio are exactly the ones marked spike-only.
 

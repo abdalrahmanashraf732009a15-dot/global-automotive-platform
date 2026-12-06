@@ -19,6 +19,8 @@ not read end to end, and nothing was executed. Treat what follows as verified-by
   follows a configured mode (open for public routes, closed with a 503 for `/auth/*`), with a counter and a log.
   That is a considered decision, not an accident.
 - `RolesGuard` + `@Roles('admin','moderator')` on the media and admin surfaces; `JwtAuthGuard` on the build routes.
+- The browser never holds an access token: admin calls go to a server-side proxy (`app/api/admin/[...path]/route.ts`)
+  that forwards with the token and rejects every non-`GET` without an `X-Requested-With` header (CSRF).
 
 ## Findings
 
@@ -30,13 +32,20 @@ schema) to the public internet. The API is a pre-launch skeleton whose surface w
 of every route, DTO and auth requirement is free reconnaissance. Fix shape: mount Swagger only when
 `NODE_ENV !== 'production'` or behind `JwtAuthGuard` + `@Roles('admin')`.
 
-### A2 — CORS allows only `GET`, `POST`, `OPTIONS` (severity: medium, functional)
+### A2 — CORS allows only `GET`, `POST`, `OPTIONS` — checked, and it is not a bug (severity: none; corrected)
 
-`enableCors({ methods: ['GET','POST','OPTIONS'] })`. Any admin or moderation endpoint that uses `PATCH`, `PUT` or
-`DELETE` is unreachable from the web app in a browser: the preflight fails and the request never leaves. Either the
-API never uses those verbs (then say so in the doc and stop the schema from offering them) or this is a live bug in
-the admin console. NOT RUN: needs a browser and a deployed pair. Worth checking before the admin console is called
-finished.
+`enableCors({ methods: ['GET','POST','OPTIONS'] })` looks like it would block the admin console, which does send
+`PATCH` (`admin-users.controller.ts` `@Patch(':id/roles')`, `admin-moderation.controller.ts` `@Patch('items/:type/:id')`,
+`media.controller.ts` `@Patch(':id/licence/revoke')`; the web app sends `method: 'PATCH'` from
+`UsersAdmin.tsx` and `ModerationAdmin.tsx`). It does not, because **the browser never calls the API cross-origin**:
+those components call `/api/admin/...` on the Next app, and `apps/web/src/app/api/admin/[...path]/route.ts` proxies
+the request server-side through `apiWithAuth`, exporting `GET`, `POST` and `PATCH`. CORS never applies. The first
+draft of this note called it a live bug; that was wrong and is corrected here.
+
+Two things that are worth keeping from that read: the proxy refuses every non-`GET` request without the
+`X-Requested-With` header (`csrfOk`), so the admin API has a CSRF guard at the only place a browser can reach it, and
+the access token never leaves the server. The residual risk is only for a future client that calls the API directly
+from a browser: it would silently fail its preflight on `PATCH`, `PUT` and `DELETE` rather than get a clear error.
 
 ### A3 — the rate-limit "open on storage failure" default is right for reads and wrong for writes (severity: low,
 

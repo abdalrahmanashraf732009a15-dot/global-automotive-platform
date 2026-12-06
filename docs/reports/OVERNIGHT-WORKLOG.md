@@ -86,3 +86,6 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   read-path half of the two-universes problem and it needs the same owner decision.
 - `RolesGuard` returns true when a route declares no `@Roles`, so a forgotten decorator silently makes an
   admin-only route any-authenticated-role. No test walks the controllers to check.
+- The admin console does not call the API from the browser: `app/api/admin/[...path]/route.ts` proxies it server-side
+  with a CSRF header check and keeps the access token off the client. The CORS method list is therefore not a bug, and
+  the first draft of the phase 10 note that said it was has been corrected.

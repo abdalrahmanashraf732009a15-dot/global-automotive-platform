@@ -72,3 +72,8 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   axe/Lighthouse and admin e2e were still running when this line was written.
 - Swagger (`/docs`, `/docs-json`) is mounted unconditionally in `configureApp`, so a deployed API publishes its whole
   schema. CORS allows only GET/POST/OPTIONS, so any PATCH/PUT/DELETE admin route is unreachable from the browser.
+- CI's `concurrency: cancel-in-progress: true` cancels the two 4.5-minute browser jobs on every push, so a branch
+  pushed twice in five minutes never gets an e2e, axe or Lighthouse result on its final SHA, and GitHub shows that as
+  a grey `cancelled`, not a red failure.
+- `test-seed.ts` never runs the seed's CLI entry point, so the `import.meta.url` guard that #55 fixes is untested and a
+  broken guard would pass CI.

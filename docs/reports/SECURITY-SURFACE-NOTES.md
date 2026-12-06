@@ -56,47 +56,6 @@ needs an owner decision)
 That may be exactly what is wanted; it should be a written decision rather than a default, because the cost of being
 wrong is asymmetric.
 
-## Phase 10 completion: admin routes and uploads, read
-
-### The upload path is the most carefully built surface in this repo (PASS by reading)
-
-`media-upload.service.ts` + `image-processing.ts` + `media.controller.ts`:
-
-- **Content sniffing, never extension.** `sniffImageFormat` reads magic bytes for JPEG, PNG, WebP and AVIF and returns
-  `null` otherwise, and a `null` is a 415 `UNSUPPORTED_IMAGE_TYPE`. The multer `originalname` is never trusted.
-- **Size is capped twice**: `limits: { fileSize: MEDIA_MAX_BYTES_DEFAULT }` at the interceptor and an explicit
-  `PayloadTooLargeException` in the service, so the check survives a caller that bypasses the interceptor.
-- **Licence evidence is sniffed too** (`sniffEvidence`: PDF or image), and `licenseType` is checked against an
-  allowlist; an unknown type is a 400, not a row.
-- **Everything is re-encoded through `sharp`** to WebP at generated responsive widths, so the bytes that ship are not
-  the bytes that arrived. That is what strips metadata, and there is a test for it: `media-upload.spec.ts` builds a
-  JPEG carrying GPS EXIF with `piexifjs` and asserts the GPS is gone afterwards.
-- **Provenance survives the re-encode**: the SHA-256 of the _original_ upload is stored as `checksum` beside the
-  processed asset, storage keys carry a random suffix so identical bytes uploaded twice are distinct rows, and an
-  `audit_logs` row records the upload with the actor.
-- 13 API spec files cover these paths, and the `api` job runs them under the 80 % coverage gate (PASS, run
-  `47712701999`).
-
-### Admin authorisation is declared at the class level, which closes B2 in practice
-
-`admin-users.controller.ts` and `admin-moderation.controller.ts` both carry `@UseGuards(JwtAuthGuard, RolesGuard)`
-**and** `@Roles(...)` on the class (`admin`; `admin` or `moderator`), so every route inherits both and
-`getAllAndOverride` reads class-level metadata. The service layer enforces the two rules that matter beyond the role:
-`CANNOT_CHANGE_OWN_ROLE` and `LAST_ADMIN`, and every mutation writes an `audit_logs` row with the actor
-(`admin.users.set_roles`, `admin.users.sessions_revoke`, `admin.moderation.<status>`).
-
-So B2 is a **design** risk, not a present defect: both admin controllers are covered today. The cheap metadata test is
-still worth having, because the next controller is the one that will forget.
-
-### What remains genuinely open in phase 10
-
-- **A1, unconditional Swagger** (still the top item): `/docs` and `/docs-json` are mounted for every deployment.
-- **A3, the rate limiter opens on Redis failure for writes too.** A decision to write down.
-- `marketplace/`, `community/`, `parts/` controllers and services were **not** read: they take the most user-supplied
-  input and are the remaining unknown in this phase.
-- `auth.spec.ts` and `admin.spec.ts` were not read line by line; 80 % line coverage says nothing about which branches
-  of the refresh-reuse path are exercised.
-
 ## Not covered here (NOT RUN, phase 10 still open)
 
 - `auth.service.ts` beyond its transaction boundaries: refresh-token rotation, reuse detection, logout invalidation.

@@ -54,9 +54,9 @@ The hero is the owner's own pair of frames: 1916x821 for desktop, 1429x1100 for 
 | 1440     | desktop     | 0.50    | 1.01    | n/a     |
 | 1920     | desktop     | 0.65    | 1.31    | n/a     |
 
-The hero is sharp at 1x everywhere and at 2x up to 1440. It is enlarged at 768 on a 2x screen (1.54), at 1920 on a 2x screen (1.31) and on a 3x phone at 390 (1.50). A sharper result at those points needs a larger source from the owner; the 1916x821 frame he supplied is the limit. There is no hero-mobile JPEG gap: each direction has a JPEG at both mobile widths.
+The hero is sharp at 1x everywhere and at 2x up to 1440. It is enlarged at 768 on a 2x screen (1.54), at 1920 on a 2x screen (1.31) and on a 3x phone at 390 (1.50). A sharper result at those points needs a larger source from the owner; the 1916x821 frame he supplied is the limit. There is no hero-mobile JPEG gap: each direction has a JPEG fallback at both mobile widths (hero-<dir>-mobile-780.jpg and hero-<dir>-mobile-1000.jpg), and the desktop JPEG behind them.
 
-Cards (506x196 files) are reduced at every desktop width (0.34 to 0.91), so sharp at 1x and 2x on desktop. They are enlarged at 768 2x (1.38), on landscape phones (1.53 at 2x, 2.29 at 3x) and, estimated, on the full-width first card on phones. They come from a 253x98 crop. A sharper result needs larger originals from the owner; nothing was recompressed or replaced. There is no hero-mobile.jpg: a browser with neither AVIF nor WebP gets the desktop JPEG on mobile.
+Cards (506x196 files) are reduced at every desktop width (0.34 to 0.91), so sharp at 1x and 2x on desktop. They are enlarged at 768 2x (1.38), on landscape phones (1.53 at 2x, 2.29 at 3x) and, estimated, on the full-width first card on phones. They come from a 253x98 crop. A sharper result needs larger originals from the owner; nothing was recompressed or replaced.
 
 ## Accessibility
 

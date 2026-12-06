@@ -10,7 +10,7 @@
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-06",
-      "changes": "Supplied by the owner in chat on 2026-12-06 as two PNG frames: desktop 1916x821, and a tall mobile frame 1429x1100 composed with empty space below the car for the copy. Each was converted to AVIF, WebP and JPEG. The desktop frame is not resized; the mobile frame is downscaled to 780x600 and 1000x770. No crop cuts the car. The Arabic locale uses a horizontal mirror of each frame, saved as its own files (hero-rtl-*); the owner asked for the mirror. The five hero-desktop.* and hero-mobile.* files below are his earlier photograph (1600x674); they are still in the repo and no longer referenced by the page.",
+      "changes": "Supplied by the owner in chat on 2026-12-06 as two PNG frames: desktop 1916x821, and a tall mobile frame 1429x1100 composed with empty space below the car for the copy. Each was converted to AVIF, WebP and JPEG. The desktop frame is not resized; the mobile frame is downscaled to 780x600 and 1000x770. No crop cuts the car. The Arabic locale uses a horizontal mirror of each frame, saved as its own files (hero-rtl-*); the owner asked for the mirror. The five files from his earlier 1600x674 photograph were deleted from the repo on 2026-12-06, see removedFiles.",
       "logoCheck": "NOT CHECKED: the image shows a car; brand marks on it have not been reviewed.",
       "approvalStatus": "OWNER STATEMENT RECEIVED (2026-12-06 21:43 Cairo); NOT LEGALLY VERIFIED",
       "type": "image",
@@ -32,15 +32,32 @@
         "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
         "apps/web/public/images/hero/hero-rtl-mobile-1000.avif",
         "apps/web/public/images/hero/hero-rtl-mobile-1000.webp",
-        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg",
-        "apps/web/public/images/hero/hero-desktop.jpg",
-        "apps/web/public/images/hero/hero-desktop.webp",
-        "apps/web/public/images/hero/hero-desktop.avif",
-        "apps/web/public/images/hero/hero-mobile.webp",
-        "apps/web/public/images/hero/hero-mobile.avif"
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg"
       ],
       "source": "Owner's own original production, supplied by him in chat as PNG files on 2026-12-06 (desktop 1916x821, mobile 1429x1100).",
-      "ownershipConfirmation": "Received directly from the owner in chat on 2026-12-06 at 21:43 Cairo: asked whether the hero image was his, he answered 'اه'. No legal verification, no external document."
+      "ownershipConfirmation": "Received directly from the owner in chat on 2026-12-06 at 21:43 Cairo: asked whether the hero image was his, he answered 'اه'. No legal verification, no external document.",
+      "removedFiles": [
+        {
+          "file": "apps/web/public/images/hero/hero-desktop.jpg",
+          "reason": "earlier hero photograph, no code, CSS, doc, test or script reference after the hero moved to the hero-<dir>-desktop files; deleted 2026-12-06"
+        },
+        {
+          "file": "apps/web/public/images/hero/hero-desktop.webp",
+          "reason": "same"
+        },
+        {
+          "file": "apps/web/public/images/hero/hero-desktop.avif",
+          "reason": "same"
+        },
+        {
+          "file": "apps/web/public/images/hero/hero-mobile.webp",
+          "reason": "same"
+        },
+        {
+          "file": "apps/web/public/images/hero/hero-mobile.avif",
+          "reason": "same"
+        }
+      ]
     },
     {
       "id": "img-home-section-cards",

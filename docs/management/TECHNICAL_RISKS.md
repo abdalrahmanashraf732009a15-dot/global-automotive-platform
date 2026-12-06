@@ -100,6 +100,14 @@ Baseline: `8e9e408f36b44fb85272e7cbce841f0ea1c48034`. CI on this head: run 47629
 
 **What closes it.** Either build the community surface behind a flag, or state in the admin UI and the ERD that moderation is preparatory.
 
+## R13 — The 3D assets are licensed but not approved for production, and the repository has no root licence
+
+**Evidence.** `docs/licenses/3d-models.json` carries an `approvalStatus` field, and four of its eleven records read, verbatim, `"spike only, NOT approved for production use"`: `coupe` (line 18), `suv` (line 42), `test-sport-001` (line 216) and `test-suv-001` (line 239). Separately, `ls LICENSE LICENSE.md LICENSE.txt` at the repository root returns "No such file or directory" for all three.
+
+**Why it matters.** The licence gate (`pnpm check:licenses`, PASS, 28 asset files and 33 paths) proves that every asset file has a licence record. It does not prove that any asset may be shipped. The two facts are easy to read as one: a green gate plus a licence table looks like clearance. It is not. The two hero models in the studio are exactly the ones marked spike-only.
+
+**What closes it.** Two separate actions, which should not be collapsed: record an explicit production approval (or replacement) for each asset that ships, and add the repository's own `LICENSE` file so the code's terms are stated. Neither was done in this task, and the classification in `IMPLEMENTATION_STATUS.md` now separates the licence system from the approval state.
+
 ## Ordering
 
-If only three of these get attention, they are R2 (the instrument), R1 (schema without code) and R7 (runs cited without their head), because each of them can turn a true statement into a false one: a number, a feature, or a green run.
+If only three of these get attention, they are R2 (the instrument), R1 (schema without code) and R13 (assets licensed but not approved), because each of them can turn a true statement into a false one: a number, a feature, or a clearance, and R7 (runs cited without their head) follows closely.

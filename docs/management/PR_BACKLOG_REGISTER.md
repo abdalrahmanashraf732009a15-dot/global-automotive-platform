@@ -11,13 +11,15 @@
 | Count                                | Value                  |
 | ------------------------------------ | ---------------------- |
 | Open PRs (recounted from the API)    | 14                     |
-| Draft                                | 9                      |
-| Not draft                            | 5                      |
+| Draft                                | 8                      |
+| Not draft                            | 6                      |
 | CONFLICTING with main                | 2 (#62, #54)           |
 | Change already in main               | 1 (#57)                |
 | Base branch is not `main`            | 4 (#57, #48, #45, #31) |
 | Behind main by more than 100 commits | 12                     |
 | Recommended PROPOSE CLOSE            | 2 (#57, #45)           |
+
+Counts above are computed from the same `gh pr list --state open` payload the detail table is built from, not typed by hand: 8 of the 14 PRs report `isDraft: true` and 6 report `false`. PR #66, the pull request that carries this register, is itself open and draft and is **not** counted here, because it did not exist when the open set was counted.
 
 ## Register
 

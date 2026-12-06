@@ -33,6 +33,8 @@ Three kinds of evidence appear in this document, and they are labelled different
 | Admin console e2e (Playwright) with axe and screenshots                             | success    | 08:42:34      |
 | docker compose (postgres 16 + redis healthy, connection test, migrations)           | success    | 08:41:20      |
 
+The database job's **label** says "76 constraint tests". That number is the CI job name and nothing else; the test file it runs does not contain 76 tests (see section 3). The label is quoted verbatim because it is what the API returns, and the discrepancy is recorded rather than edited: this task may not change CI.
+
 Earlier runs on `main` for the record: `47563431081` success on `996f78a`; `47625412386` cancelled on `cb0e6f6`; `47625415961` cancelled on `b0d5c29`; `47625917276` cancelled on `03365f0`; `47626131487` **failure** on `ba512ff` (the pre-merge head of #61). The cancellations are concurrency supersedes, not test failures. The failure on `ba512ff` is not the state of `main`: `main` is `8e9e408` and its run is green.
 
 ### What I ran in this session
@@ -82,7 +84,7 @@ pnpm workspace monorepo. Top level at `8e9e408`:
 - `[locale]/studio/measure/page.tsx`
 - `[locale]/studio/page.tsx`
 
-10 components in `src/components` (including `StudioViewer.tsx`, `MeasureRunner.tsx`, `CarsBrowser.tsx`, `BuildCompare.tsx`, `MobileMenu.tsx`). A service worker (`public/sw-measure.js`) is registered on the measure page only.
+12 component files under `src/components`: 9 at the top level (`BuildCompare.tsx`, `CarsBrowser.tsx`, `MeasureRunner.tsx`, `MobileMenu.tsx`, `PresetButtons.tsx`, `StudioLaunch.tsx`, `StudioPresets.tsx`, `StudioViewer.tsx`, `SwRegister.tsx`) and 3 in `src/components/werks/` (`CarArt.tsx`, `Mixed.tsx`, `OptionThumb.tsx`). The `werks` directory itself is not a component. A service worker (`public/sw-measure.js`) is registered on the measure page only.
 
 **`apps/api`** — NestJS, modules under `src/`: `admin`, `auth`, `builds`, `common`, `community`, `config`, `db`, `health`, `licenses`, `marketplace`, `media`, `parts`, `studio`, `users`, `vehicles`. Endpoint surface, counted from the controllers (READ):
 
@@ -108,13 +110,40 @@ Five migrations, applied in this order:
 
 `grep -hoiE '^create table' packages/db/migrations/*.sql | wc -l` → **64 tables**. Generated TypeScript types live in `packages/db/src/generated/db-types.ts` and CI fails if they drift from the migrations (`git diff --exit-code` after `pnpm db:types`).
 
-Seed: `packages/db/seed/vehicles.json` holds **5 vehicles** (`gr86`, `civic-type-r`, `mx5`, `mustang-gt`, `crv`). Constraint tests: the CI job name states **76 constraint tests**; the file is `packages/db/tests/constraint_tests.sql`. The live row counts inside a running database were **not** measured in this audit (no database started): UNVERIFIED.
+Seed: `packages/db/seed/vehicles.json` holds **5 vehicles**, by their real names: Toyota GR86 (`gr86`), Honda Civic Type R (`civic-type-r`), Mazda MX-5 Miata (`mx5`), Ford Mustang (`mustang-gt`), Honda CR-V (`crv`). The seed file's own comment says "exactly 5 vehicles, every one with cited manufacturer sources".
+
+Constraint tests, counted in `packages/db/tests/constraint_tests.sql` at this head:
+
+- **86 test calls**: `grep -oE "expect_(reject|accept|reject_msg)\(" | wc -l` returns 89, and three of those are the `CREATE FUNCTION` definitions, leaving 86 calls.
+- **87 result rows**: the partial-index test at line 214 inserts one row into `test_results` directly (`INSERT INTO test_results SELECT 'ix_compat_verified_only is a partial index', …`), so 86 calls + 1 direct insert.
+- The file's own header states the same thing: "This file has 86 such calls, so 87 rows".
+- The CI job label says **76**. That is a label, not a measurement, and it does not match the file. It is not the dataset's `final=76` either; the two numbers are unrelated and must not be conflated.
+
+The live row counts inside a running database were **not** measured in this audit (no database started): UNVERIFIED.
 
 ## 4. Cars, specifications and data sources (order item D)
 
 - `data/` holds 37 JSON files: `data/vehicles/` (29 model files across chery chevrolet lexus mg mitsubishi nissan toyota), `data/export/` (dataset.json, dataset-variants.csv, dataset-fields.csv, dataset.xlsx, coverage.json), `data/schema/fields.json`, plus provenance documents (`MODEL-YEAR-SOURCES.json`, `PUBLISHER-OPERATOR.json`, `COVERAGE.md`, `NEEDS-SECOND-SOURCE.md`, `DEDUPE-LOG.md`, `PRICES.md`).
 - Row counts measured here: `parsed=142 named=133 spec_blocks=85 pre_d3=93 final=76`.
-- The API serves vehicles from the database (`vehicles.service.ts`), not from `data/`; the dataset pipeline and the seeded catalogue are separate paths. The seeded catalogue is 5 vehicles; the dataset's final row count is 76. **How those two relate at runtime is UNVERIFIED in this audit** — it needs a running database and a query, which the work order's database rule rules out for this task.
+
+### 4.1 The two vehicle data sets are separate, and they do not overlap
+
+This is its own item because the rest of the document would otherwise let a reader assume the site shows the dataset.
+
+|                   | Dataset                                                                                                                                                                                                                                                                                                            | Seed / catalogue                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Where it lives    | `data/vehicles/` (29 model files under 7 brand directories: `chery`, `chevrolet`, `lexus`, `mg`, `mitsubishi`, `nissan`, `toyota`), exported to `data/export/dataset.json`                                                                                                                                         | `packages/db/seed/vehicles.json`                                                                        |
+| Size              | 29 model files; row counts `parsed=142 named=133 spec_blocks=85 pre_d3=93 final=76`                                                                                                                                                                                                                                | 5 vehicles                                                                                              |
+| Brands            | Chery, Chevrolet, Lexus, MG, Mitsubishi, Nissan, Toyota                                                                                                                                                                                                                                                            | Toyota, Honda, Mazda, Ford                                                                              |
+| Models            | Tiggo 7 Pro; Tahoe; ES, LX, RX; HS, MG5, ZS; L200, Montero Sport, Outlander, Xpander; Kicks, Patrol, Sentra, Sunny, X-Trail; Camry, Corolla Cross, Corolla, Fortuner, Hilux, Innova, Land Cruiser 300, Land Cruiser 70 Pickup, Land Cruiser Prado, Raize, RAV4, Yaris                                              | Toyota GR86, Honda Civic Type R, Mazda MX-5 Miata, Ford Mustang, Honda CR-V                             |
+| Read by the site? | No. `grep -rn "data/vehicles\|data/export\|dataset.json" apps/web/src apps/api/src packages/db/src packages/db/seed` returns nothing: no runtime code reads it. `tools/dataset/` is Python validation tooling with no database writer (`grep -rln "pg\|postgres\|INSERT INTO" tools/dataset/*.py` returns nothing) | Yes, but only through the seed: `packages/db/src/seed.ts` reads `../seed/vehicles.json` and writes rows |
+
+**No vehicle is shared between the two sets.** The seed's five models are absent from the dataset, and three of the seed's four brands (Honda, Mazda, Ford) do not appear in the dataset at all; the dataset's only Toyota models are the twelve listed above, none of which is the GR86.
+
+**What the site and the API show** is the seeded catalogue, read out of the database: `apps/api/src/vehicles/vehicles.service.ts` builds its queries from `vehicle_configurations`, `vehicle_models`, `brands`, `production_years`, `trims` and joins `vehicle_images` / `vehicle_3d_models` (`BASE_FROM` in that file). Nothing in that path touches `data/`.
+
+**What is UNVERIFIED**: the number of rows those tables actually hold in a running database. That needs a query against a live database, which this task may not do, so the only sizes stated here are the file counts above.
+
 - Sources: every dataset value carries a source URL in the model files (READ), and CI enforces it (`python3 tools/dataset/invariants.py`). Single-source rows are listed in `data/NEEDS-SECOND-SOURCE.md` (READ: the file exists and lists them; I did not count them here).
 
 ## 5. Users, roles and administration (order item E)
@@ -145,7 +174,11 @@ The database, in contrast, has `sellers`, `listings`, `products`, `product_brand
 
 ## 9. Licensing and assets (order item I)
 
-`asset_licenses` and `assets_3d` tables; `LicensesService` re-checks approval in code (verified/commercial use/verified_by/verified_at/evidence file) rather than trusting a status column; `tools/licenses/check-licenses.mjs` is a CI gate and passed here: `scanned 28 asset files; 33 paths in the licence table`. Attribution surfaces: `studio#credits`, `docs/licenses/`.
+Two separate facts, which are often confused with each other:
+
+**The licence system exists and works.** `asset_licenses` and `assets_3d` tables; `LicensesService` re-checks approval in code (verified/commercial use/verified_by/verified_at/evidence file) rather than trusting a status column; `tools/licenses/check-licenses.mjs` is a CI gate and passed here: `scanned 28 asset files; 33 paths in the licence table`. Attribution surfaces: `studio#credits`, `docs/licenses/`.
+
+**The assets are not approved for production use.** `docs/licenses/3d-models.json` carries an `approvalStatus` field, and four of its eleven records read, verbatim, `"spike only, NOT approved for production use"`: `coupe`, `suv`, `test-sport-001`, `test-suv-001` (lines 18, 42, 216 and 239 of that file). The other records (two HDRIs, two wheels, four fonts) do not carry that string. Separately, there is **no `LICENSE` file at the repository root**: `ls LICENSE LICENSE.md LICENSE.txt` returns "No such file or directory" for all three. A licence-check gate passing means every asset file has a record; it does not mean any asset is cleared for production.
 
 ## 10. Tests and CI (order item J) — READ + RAN HERE
 

@@ -45,10 +45,11 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
    written by the phase 0–3 run, so PR #70's "Lint, format, types" job is red for a reason that has nothing to do
    with the code. Run `pnpm exec prettier --write 'docs/reports/*.md'` and commit; do it before reading the CI
    result as evidence about anything else. (Done in this run: commit `8be0f0a`-series on both sprint branches.)
-2. **Phase 13, remaining**: replay #53 (the keystone: it defines `not_recorded`), then #51 and #41 in that order with
-   a dataset regeneration between them, then #42 (`ci/cost`, expect a rebase against the new `dataset` steps), then
-   #55 (small, and it is the seed's direct-invocation bug — see `DATABASE-SEED-AUDIT.md` S3). #62 stops: needs an
-   owner visual decision.
+2. **Phase 13 — done, see `PR-LANDING-EVIDENCE.md`.** #53 is the only head on which `verify.py` passes (1223 fields);
+   #51, #41, #42 and #55 all leave it failing. #51+#53 and #41+#53 conflict only in the binary
+   `data/export/dataset.xlsx`, and regenerating it with `export.py` makes the tree reproducible and the gate green.
+   #42's rebase is one hunk (re-add the two dataset steps inside its rewritten `ci.yml`). #62 still stops: owner visual
+   decision.
 3. **Phase 5 follow-through**: turn the four cheap assertions of `DATABASE-SEED-AUDIT.md` §"Test plan" (items 1, 2, 4, 6) into SQL in the `database` job. They need a Postgres service, so they belong in the same job that already has one.
 4. **Phase 4/6/10**: read `apps/api/src/{auth,admin,common}`, `.github/workflows/ci.yml`, and the security surface
    listed in the order.
@@ -102,6 +103,8 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   than the evidence; the honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames.
 - `gen-asset-manifest.mjs` is never run in CI, so the manifest can drift from the GLBs while its own header comment
   says it cannot.
+- Only #53 makes `verify.py` pass: #51, #41, #42 and #55 each leave it failing exactly as `main` does. Merging #53 into
+  #51 or #41 conflicts only in the binary `data/export/dataset.xlsx`, and `export.py` then reproduces the tree.
 - The Lighthouse gate compares a composite score only. In run `47712701999` the same URL `/ar/cars` produced LCP 2.7 s
   (score 95) and LCP 0.8 s (score 99), and both pass: nothing gates LCP, CLS or TBT directly, and the median hides the
   spread.

@@ -7,25 +7,25 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
 
 ## Phase status
 
-| Phase | State | Where the work is |
-| --- | --- | --- |
-| 0 Baseline | **done** | `docs/reports/OVERNIGHT-BASELINE.md` |
-| 1 PR investigation | **done for all 14 PRs** (table, diffs, merge tests, CI per head, dependency graph, classification) | `OVERNIGHT-BASELINE.md` §4–§7 |
-| 2 Data model | **done** | `docs/reports/DATA-MODEL-AUDIT.md`, `docs/reports/DATA-DICTIONARY.md` |
-| 3 Automotive data quality | **checker written and self-tested**; findings classified | `tools/dataset/quality.py`, `tools/dataset/quality_selftest.py` |
-| 4 Backend / API audit | started: vehicles module read end to end; findings in `DATA-MODEL-AUDIT.md` §7 | — |
-| 5 Database and seed | not started | — |
-| 6 CI reliability | not started (ci.yml read for the baseline) | — |
-| 7 Studio architecture | not started | — |
-| 8 3D asset rights | not started (PR #46 carries the sourcing audit) | — |
-| 9 Frontend quality | not started (#62 unread beyond its body) | — |
-| 10 Security | not started | — |
-| 11 Performance | not started | — |
-| 12 Test coverage | partial: the new dataset quality gate is a real test with a self-test | — |
-| 13 PR recovery | not started (order and classification ready) | `OVERNIGHT-BASELINE.md` §6–§7 |
-| 14 Documentation | started (data dictionary, this worklog) | — |
-| 15 Final validation | not started | — |
-| 16 Delivery package | not started | — |
+| Phase                     | State                                                                                                                                                                                                                                                            | Where the work is                                                                           |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 0 Baseline                | **done**                                                                                                                                                                                                                                                         | `docs/reports/OVERNIGHT-BASELINE.md`                                                        |
+| 1 PR investigation        | **done for all 14 PRs** (table, diffs, merge tests, CI per head, dependency graph, classification)                                                                                                                                                               | `OVERNIGHT-BASELINE.md` §4–§7                                                               |
+| 2 Data model              | **done**                                                                                                                                                                                                                                                         | `docs/reports/DATA-MODEL-AUDIT.md`, `docs/reports/DATA-DICTIONARY.md`                       |
+| 3 Automotive data quality | **done**: gate written, self-tested, and now wired into the `dataset` CI job on `sprint/vision-data-quality` (head `b8ec925`, PR #70). 0 errors, 10 review items on the committed dataset                                                                        | `tools/dataset/quality.py`, `tools/dataset/quality_selftest.py`, `.github/workflows/ci.yml` |
+| 4 Backend / API audit     | started: vehicles module read end to end; findings in `DATA-MODEL-AUDIT.md` §7                                                                                                                                                                                   | —                                                                                           |
+| 5 Database and seed       | **done (static)**: seed read end to end, 9 findings, 7-step test plan for CI. Nothing executed against Postgres                                                                                                                                                  | `docs/reports/DATABASE-SEED-AUDIT.md`                                                       |
+| 6 CI reliability          | not started (ci.yml read for the baseline)                                                                                                                                                                                                                       | —                                                                                           |
+| 7 Studio architecture     | not started                                                                                                                                                                                                                                                      | —                                                                                           |
+| 8 3D asset rights         | not started (PR #46 carries the sourcing audit)                                                                                                                                                                                                                  | —                                                                                           |
+| 9 Frontend quality        | not started (#62 unread beyond its body)                                                                                                                                                                                                                         | —                                                                                           |
+| 10 Security               | not started                                                                                                                                                                                                                                                      | —                                                                                           |
+| 11 Performance            | not started                                                                                                                                                                                                                                                      | —                                                                                           |
+| 12 Test coverage          | partial: the new dataset quality gate is a real test with a self-test                                                                                                                                                                                            | —                                                                                           |
+| 13 PR recovery            | **partial**: #48 replayed clean as `sprint/rec-48` (`ef66fb3`, 3 own commits + a CI step that runs its label test); #54 replayed clean as `sprint/rec-54` (`919d794`, 3 commits, one union conflict in `apps/web/package.json`). #53/#51/#41/#42/#55 still to go | those branches                                                                              |
+| 14 Documentation          | started (data dictionary, this worklog)                                                                                                                                                                                                                          | —                                                                                           |
+| 15 Final validation       | not started                                                                                                                                                                                                                                                      | —                                                                                           |
+| 16 Delivery package       | not started                                                                                                                                                                                                                                                      | —                                                                                           |
 
 ## What this environment can and cannot prove
 
@@ -41,16 +41,15 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
 
 ## Next run, in order
 
-1. **Phase 3 finish**: decide whether to wire `tools/dataset/quality.py` into the `dataset` CI job. It exits 1 only on
-   provable contradictions (currently 0) and prints 10 review items. Wiring it means editing `.github/workflows/ci.yml`,
-   which #42 rewrites wholesale — do it on its own branch (`sprint/vision-data-quality`) and expect one rebase.
-2. **Phase 13**: replay #48's own commits onto main (`git rebase --onto main c9102d6 fix/admin-enum-labels`), resolve
-   its 13 conflicts by taking main's side for the studio files, and push as `sprint/rec-48` — never force-push the
-   original branch. Same shape for #54 (one conflict in `apps/web/package.json`) and #62 (stop: needs an owner
-   visual decision).
-3. **Phase 5**: static audit of `seed.ts` (the `vehicle_configurations is not empty` skip is the whole idempotency
-   story; a partial failure inside the transaction is safe, a re-run after a manual delete is not), plus a written
-   test plan CI can execute.
+1. **Fix the sprint branch's own format gate.** `pnpm format:check` fails on the four `docs/reports/*.md` files as
+   written by the phase 0–3 run, so PR #70's "Lint, format, types" job is red for a reason that has nothing to do
+   with the code. Run `pnpm exec prettier --write 'docs/reports/*.md'` and commit; do it before reading the CI
+   result as evidence about anything else. (Done in this run: commit `8be0f0a`-series on both sprint branches.)
+2. **Phase 13, remaining**: replay #53 (the keystone: it defines `not_recorded`), then #51 and #41 in that order with
+   a dataset regeneration between them, then #42 (`ci/cost`, expect a rebase against the new `dataset` steps), then
+   #55 (small, and it is the seed's direct-invocation bug — see `DATABASE-SEED-AUDIT.md` S3). #62 stops: needs an
+   owner visual decision.
+3. **Phase 5 follow-through**: turn the four cheap assertions of `DATABASE-SEED-AUDIT.md` §"Test plan" (items 1, 2, 4, 6) into SQL in the `database` job. They need a Postgres service, so they belong in the same job that already has one.
 4. **Phase 4/6/10**: read `apps/api/src/{auth,admin,common}`, `.github/workflows/ci.yml`, and the security surface
    listed in the order.
 
@@ -61,3 +60,10 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
 - #53 supersedes #40 on meaning: `unavailable` must not be used for fields nobody read.
 - The database and the curated dataset are two disjoint vehicle universes with no loader; the web app joins them on
   `make|model` and misses for every row.
+- The seed's skip guard (`vehicle_configurations is not empty`) is the whole idempotency story: a sixth vehicle in
+  `seed/vehicles.json` seeds nothing, and a hand-deleted row cannot be restored by re-running. It also prints
+  `seeded vehicles: N` on the skip path.
+- `seed.ts` detects direct invocation with `import.meta.url === \`file://${process.argv[1]}\``, which is false on
+  Windows, behind a symlink, or when invoked by a relative path: the process then exits 0 having seeded nothing. #55
+  fixes exactly this and should land before any other seed claim is trusted.
+- The sprint's own reports failed `format:check` (prettier) and turned PR #70's lint job red. Fixed in this run.

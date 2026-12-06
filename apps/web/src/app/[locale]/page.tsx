@@ -148,7 +148,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <Link className="sec-card-link" href={`/${locale}/cars`}>
                   <img
                     src={`/images/sections/${sectionImages[i]}.jpg`}
-                    alt={s.t}
+                    alt=""
                     width={506}
                     height={196}
                     loading="lazy"

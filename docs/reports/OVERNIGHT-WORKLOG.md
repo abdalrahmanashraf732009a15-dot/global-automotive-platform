@@ -102,6 +102,9 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   than the evidence; the honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames.
 - `gen-asset-manifest.mjs` is never run in CI, so the manifest can drift from the GLBs while its own header comment
   says it cannot.
+- The Lighthouse gate compares a composite score only. In run `47712701999` the same URL `/ar/cars` produced LCP 2.7 s
+  (score 95) and LCP 0.8 s (score 99), and both pass: nothing gates LCP, CLS or TBT directly, and the median hides the
+  spread.
 - `pnpm check:licenses` is a real gate (every asset under public/ must be in docs/licenses/*.json) and every 3D model
   is recorded `spike only, NOT approved for production use`, which is what drives the placeholder badge. The two
   CC-BY-4.0 models' credits omit the `changes` note the licence asks for, and their upstream licence text is not

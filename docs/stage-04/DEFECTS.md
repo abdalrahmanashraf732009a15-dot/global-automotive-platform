@@ -7,11 +7,12 @@ looked at; until then it stays "fixed in code, rendering unverified".
 Status values: **open** · **fixed in `<commit>`** · **fixed in `<commit>`, still visible in an older
 build** · **fixed in `<commit>`, rendering unverified**.
 
-| id    | area                  | summary                                                                                                                                             | seen in                                                                                                                       | status                                                                                                                                                                                                                                                                                           |
-| ----- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| UI-01 | web, Arabic locale    | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                                                            | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                                                                                                                                      |
-| UI-02 | web, studio 3D viewer | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                   | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — cost reproduced on `777a192` (EMULATED host); `firstFrameMs` under-reports when the stall lands past the boundary, so the 2.3x is a placement artifact, not a device trait                                                                                                                |
-| UI-03 | web, studio 3D assets | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — proven on the coupe and untested on the other three vehicles; produced by whatever generated `coupe.low.glb`, so it belongs to the LOD generation pipeline; crops in `docs/evidence/studio/lod-coupe-high-vs-low-1440.png` and `docs/evidence/studio/lod-coupe-high-vs-low-1440-zoom.png` |
+| id    | area                       | summary                                                                                                                                                               | seen in                                                                                                                       | status                                                                                                                                                                                                                                 |
+| ----- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI-01 | web, Arabic locale         | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                                                                              | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                                                                            |
+| UI-02 | web, studio 3D viewer      | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                                     | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — the ratio did not reproduce on `777a192`; `firstFrameMs` is not a stable measure of switch cost; what remains to prove is a repeat on the device (Mali-G57), which this host cannot produce                                     |
+| UI-03 | web, studio 3D assets      | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have                   | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — present on main at `996f78a5`, so pre-existing and not introduced by this branch; same defect in `suv.low.glb`, clean in the two test vehicles; the file is `coupe.low.glb` and the pipeline that produced it is not identified |
+| UI-04 | web, studio 3D measurement | The switch harness measures the wrong interval: it reports the first frame and the next twenty, so a stall that lands after the boundary is recorded as a fast switch | head `777a192`, real-device page served locally, run of 2026-12-06 00:31-00:32 EET                                            | open — a defect in the instrument, not in the product; evidence is the third switch in that run, 1052 ms first frame with a 9411 ms worst frame in the next twenty                                                                     |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
 
@@ -165,6 +166,19 @@ evidence lives: `data/DEDUPE-LOG.md` for the merges and inherited values, `data/
 `data/ROW-COUNT-STAGES.json` for the per-model row counts. They are tracked there rather than
 duplicated here.
 
+**What the emulated repeat does and does not establish.** It establishes three things. The ratio did not
+reproduce here: the coupe switch cost 6136 ms and 6209 ms against the SUV's 6425 ms and a later 1052 ms,
+so on this host the coupe was not the slower model. `firstFrameMs` is not a stable measure of switch
+cost: the third switch reported 1052 ms and then a 9411 ms worst frame in the next twenty, so the same
+stall scored 1052 ms or 6209 ms depending on where it fell relative to the boundary. And the row's open
+question about network is answered in the direction the reviewer accepted: the GLB fetch is a small
+fraction of a six-second switch, not the cause of it — with one caveat this register should keep, that
+the run's `switchModel` steps carry no `fetchMs` field of their own, so the fraction is bounded by the
+run's load readings (164 ms and 170 ms) rather than measured per switch. What the repeat does not
+establish is that the phone's 2.3x was not real. A software-rasterised host cannot retire a
+measurement taken on a Mali-G57, so the row stays open with what is still to prove narrowed to that
+repeat on the device.
+
 ## UI-03 — the coupe's low LOD is missing bodywork
 
 **Seen.** Head `777a1921ca709c9ebfa08ba858075962e30c8a14`, served locally at `http://localhost:3000`,
@@ -197,24 +211,55 @@ difference of 0.62/255. Background, floor and shadow are identical.
 | `Details_Azura_Chrome_0` | 2,945 → 335         | 146.4 × 207.5 × 74.5             | 78.2 × 59.6 × 71.4  |
 | `Details_Azura_Glass_0`  | 266 → 71            | 123.1 × 24.1 × 11.6              | 104.5 × 10.6 × 11.5 |
 
-**Scope: proven on the coupe, untested on the other three.** The manifest's triangle counts show the same
-decimation pattern at `suv` (7,951 → 2,922 → 2,086) and at `test_sport_001` and `test_suv_001`
-(1,940 → 1,140 → 644), and the same node lists, so nothing in the data suggests the coupe is special.
-But only the coupe was rendered. Nobody should assume this is coupe-only: the meshes to check first on
-the other three are the two named below for the coupe, `Details_Azura_Chrome_0` and
-`Details_Azura_Glass_0`, and their equivalents in the `suv` and `test_*` files by name and extent.
+**Where it came from: the file, not the pipeline.** The defect is in `coupe.low.glb`. The pipeline that
+produced that file is not identified: nothing in this repository names the tool or the settings that
+generated it, so the row says the file and stops there.
 
-**Hypothesis, not finding.** The chrome detail mesh at low covers roughly half the length and a third of
-the height it covers at high, and the small glass detail mesh shrinks in the same way. Surfaces that were
-covered at high may therefore be open at low, exposing the black interior or the black base material,
-which would read exactly as the black bands in the crops. This run did not prove that route; what it
-proved is that the difference is in the geometry's coverage and not in the camera, the pose, the
-materials or the lighting.
+**On main.** `coupe.low.glb` is on main at `996f78a5`, so UI-03 is a pre-existing defect that this branch
+inherits, not one it introduces. Anyone reading this row should read that first: the broken asset has
+been live on main, and the branch under review did not create it.
 
-**Who owns it.** Whatever generated `coupe.low.glb` — the LOD generation pipeline — and not the
+**Scope, measured on the three other vehicles.** Each was captured the same way as the coupe: 1440x900
+at DPR 1, the viewer pinned with `?lod=`, the model chosen in the Model control, the same default camera
+preset, the canvas element captured after a settle. Each cell is one of same defect, clean, or not
+looked at.
+
+| Asset                    | Where it lives              | Verdict     | Crop                                                           |
+| ------------------------ | --------------------------- | ----------- | -------------------------------------------------------------- |
+| `suv.low.glb`            | main, `996f78a5`            | same defect | `docs/evidence/studio/lod-suv-high-vs-low-1440.png`            |
+| `test_sport_001.low.glb` | this branch, head `777a192` | clean       | `docs/evidence/studio/lod-test-sport-001-high-vs-low-1440.png` |
+| `test_suv_001.low.glb`   | this branch, head `777a192` | clean       | `docs/evidence/studio/lod-test-suv-001-high-vs-low-1440.png`   |
+
+What "same defect" means at the suv: at low its front fender, a band across the doors and the quarter
+behind the rear wheel are black where the high render shows bodywork, the same failure the coupe shows,
+on a dark-painted car where it reads as missing panels rather than as a shadow. What "clean" means at the
+two test vehicles: no black voids where bodywork should be. They are crude block models by design, so
+their own open sides read black at both levels, and the only difference between high and low is coarser
+edges; at `test_suv_001` the front lip renders grey at high and red at low, which is a material or
+coverage difference worth a line, but it is not missing bodywork.
+
+**Hypothesis, not finding.****Who owns it.** Whatever generated `coupe.low.glb` — the LOD generation pipeline — and not the
 renderer. Nobody should try to clear this by adjusting materials, lighting or renderer settings: the
 materials are identical at both levels and the renderer is doing the same thing at both, so a renderer
 change would only hide the missing geometry on this one asset.
 
 **State.** open. No fix attempted. Recorded, not closed: Phase 5 decides nothing, and this row is here so
 the finding has an owner rather than living inside a Phase 5 brief.
+
+## UI-04 — the switch harness measures the wrong interval
+
+**Seen.** The same run as UI-02's repeat, head `777a192`, the real-device page served locally, one
+scripted pass. The harness records `firstFrameMs` and `worstFrameNext20Ms` per switch and treats the
+first as the switch cost.
+
+**Evidence.** The third switch, suv to suv: `firstFrameMs` 1052, `worstFrameNext20Ms` 9411. The cost is
+in the 9411, not the 1052. The same model switch measured 6209 ms on its next occurrence, so the harness
+can score one switch two ways depending on where the stall falls.
+
+**Why it is a defect and not a limitation.** This harness is the instrument the programme uses to decide
+whether there is a defect in the product. An instrument that can report a fast switch while a nine-second
+stall sits immediately after the boundary does not measure what it claims to, and any comparison built
+on its first number inherits the error.
+
+**State.** open. Not fixed here: the fix is to measure to a quiet period after the switch rather than to
+a frame count, and that change needs its own head and its own run.

@@ -97,3 +97,8 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   vanishes silently when the build runs from any other directory. Same family as #54.
 - The web app has no `error.tsx` and no `loading.tsx`; an API failure at render time gives Next's default 500 page in
   English.
+- `chooseInitialLod` sends any `3g` device to LOD2 before it looks at memory or cores, and the one real device run in
+  the repo (Galaxy A15, 8 GB/8 cores, link reported as 3g) held 60.2 median fps at **High** LOD. The rule is stricter
+  than the evidence; the honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames.
+- `gen-asset-manifest.mjs` is never run in CI, so the manifest can drift from the GLBs while its own header comment
+  says it cannot.

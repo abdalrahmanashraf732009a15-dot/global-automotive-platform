@@ -678,6 +678,7 @@ footer {
 [dir='rtl'] .btn,
 [dir='rtl'] .links,
 [dir='rtl'] .mmenu summary,
+[dir='rtl'] .mmenu-panel a,
 [dir='rtl'] .brand,
 [dir='rtl'] h1,
 [dir='rtl'] h2,
@@ -688,14 +689,15 @@ footer {
 [dir='rtl'] .brand {
   letter-spacing: 0.02em;
 }
-/* UI-05: the menu label is Arabic text, not Latin chrome. IBM Plex Mono carries
- * no Arabic glyphs, so the Arabic label was drawn by the platform's generic
- * monospace fallback: 46.36px wide against 34.00px in the site's own Arabic
- * face, and split into three ink clusters that read as a clipped word. The
- * Arabic label now takes the face the rest of the Arabic page uses. Scoped to
- * this one element: the English label keeps the mono stack unchanged, and no
- * global font token or other element is touched. */
-[dir='rtl'] .mmenu summary {
+/* UI-05: the menu is Arabic text, not Latin chrome. IBM Plex Mono carries no
+ * Arabic glyphs, so the title and the four links were drawn by the platform's
+ * generic monospace fallback: the title 46.36px against 34.00px in the site's
+ * own Arabic face, split into three ink clusters that read as a clipped word.
+ * Both now take the face the rest of the Arabic page uses. Scoped to the menu
+ * only: the English title and links keep the mono stack unchanged, and no
+ * global font token, no other element and no new font file is touched. */
+[dir='rtl'] .mmenu summary,
+[dir='rtl'] .mmenu-panel a {
   font-family: var(--w-font-body);
 }
 [dir='rtl'] h1 {

@@ -91,3 +91,9 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
 - The admin console does not call the API from the browser: `app/api/admin/[...path]/route.ts` proxies it server-side
   with a CSRF header check and keeps the access token off the client. The CORS method list is therefore not a bug, and
   the first draft of the phase 10 note that said it was has been corrected.
+- The "N/34 specs complete" badge on the cars page renders for **0 of the 5** cars: 29 dataset keys, 5 catalogue keys,
+  empty intersection. Measured, not inferred.
+- `completeness.ts` resolves the dataset from `process.cwd()/../../data` and returns `{}` on a miss, so the badge
+  vanishes silently when the build runs from any other directory. Same family as #54.
+- The web app has no `error.tsx` and no `loading.tsx`; an API failure at render time gives Next's default 500 page in
+  English.

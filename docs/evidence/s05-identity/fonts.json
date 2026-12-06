@@ -1,0 +1,599 @@
+{
+  "arDesktop": [
+    {
+      "selector": ".brand .brand-word",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".links a[aria-current=\"page\"]",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 12,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".links a:nth-child(2)",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 11,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".lang > span:not(.sr-only)",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 2,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .eyebrow",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 27,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy h1",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 30,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy h1 .accent",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 12,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .lede",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 181,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .btn",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 18,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".features .f-t",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 17,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".features .f-s",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 23,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-head h2",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 23,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-idx",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 2,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-label",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 25,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".grid4 article h3",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 14,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".grid4 article p",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 91,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".foot-links li",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".mmenu summary",
+      "found": 1,
+      "fonts": []
+    },
+    {
+      "selector": ".mmenu-panel a",
+      "found": 5,
+      "fonts": []
+    }
+  ],
+  "arMobile": [
+    {
+      "selector": ".brand .brand-word",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".links a[aria-current=\"page\"]",
+      "found": 1,
+      "fonts": []
+    },
+    {
+      "selector": ".links a:nth-child(2)",
+      "found": 1,
+      "fonts": []
+    },
+    {
+      "selector": ".lang > span:not(.sr-only)",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 2,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .eyebrow",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 27,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy h1",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 30,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy h1 .accent",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 12,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .lede",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 181,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .btn",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 18,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".features .f-t",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 17,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".features .f-s",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 23,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-head h2",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 23,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-idx",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 2,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-label",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 25,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".grid4 article h3",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 14,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".grid4 article p",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 91,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".foot-links li",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".mmenu summary",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 10,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".mmenu-panel a",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 12,
+          "custom": true
+        }
+      ]
+    }
+  ],
+  "enDesktop": [
+    {
+      "selector": ".brand .brand-word",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".links a[aria-current=\"page\"]",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 4,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".links a:nth-child(2)",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".lang > span:not(.sr-only)",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Noto Kufi Arabic",
+          "glyphs": 1,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .eyebrow",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 30,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy h1",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 37,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy h1 .accent",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 21,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .lede",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 154,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".hero-copy .btn",
+      "found": 1,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 18,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".features .f-t",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 17,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".features .f-s",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 25,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-head h2",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 17,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-idx",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Barlow Condensed",
+          "glyphs": 2,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".sec-label",
+      "found": 5,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 22,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".grid4 article h3",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Barlow Condensed SemiBold",
+          "glyphs": 14,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".grid4 article p",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 88,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".foot-links li",
+      "found": 4,
+      "fonts": [
+        {
+          "family": "Inter",
+          "glyphs": 7,
+          "custom": true
+        }
+      ]
+    },
+    {
+      "selector": ".mmenu summary",
+      "found": 1,
+      "fonts": []
+    },
+    {
+      "selector": ".mmenu-panel a",
+      "found": 5,
+      "fonts": []
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 /**
@@ -20,9 +21,17 @@ export function MobileMenu({
 }: {
   label: string;
   navLabel: string;
-  links: { href: string; label: string }[];
+  links: { href: string; label: string; exact?: boolean }[];
 }) {
   const [open, setOpen] = useState(false);
+  /* The current page is marked in the panel as well as in the desktop nav, so
+     the red "you are here" state is the same in both. */
+  const pathname = usePathname() ?? '';
+  const isActive = (l: { href: string; exact?: boolean }) => {
+    if (l.href.includes('#')) return false;
+    if (l.exact) return pathname === l.href;
+    return pathname === l.href || pathname.startsWith(`${l.href}/`);
+  };
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -49,7 +58,11 @@ export function MobileMenu({
           <ul>
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => setOpen(false)}>
+                <Link
+                  href={l.href}
+                  aria-current={isActive(l) ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                >
                   {l.label}
                 </Link>
               </li>

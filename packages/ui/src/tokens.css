@@ -257,3 +257,57 @@
     transition: none;
   }
 }
+
+/* ---- Stage 05 identity: automotive premium (2026-12-06) ----
+ *
+ * The reference image the owner approved: near-black page, charcoal panels, one
+ * strong red, white and grey type, pill buttons, soft card radii. The values
+ * below were sampled from that image (red clusters at #D80018, header #0F1014,
+ * page #060608) and then contrast-checked, so every pairing used for text is
+ * recorded here with its ratio.
+ *
+ * --yc-red is the fill red: 3.79:1 against --yc-black, so it passes the 3:1
+ * non-text requirement for buttons, borders and the active underline, and white
+ * on it measures 5.34:1. It is NOT used for small text on the dark background.
+ * --yc-red-text is the same hue lifted until it clears 4.5:1 on both dark
+ * surfaces: 5.29:1 on --yc-black, 4.98:1 on --yc-char-1. Red text uses that one.
+ */
+:root {
+  --yc-black: #060608; /* page */
+  --yc-char-1: #0f1014; /* header, card */
+  --yc-char-2: #14161a; /* raised card */
+  --yc-char-3: #1b1e24; /* hover surface */
+  --yc-red: #d80018; /* 3.79:1 on --yc-black; white on it 5.34:1 */
+  --yc-red-hi: #ef0f24; /* hover fill */
+  --yc-red-text: #ff1f2e; /* 5.29:1 on --yc-black, 4.98:1 on --yc-char-1 */
+  --yc-white: #f5f6f7; /* 18.71:1 on --yc-black */
+  --yc-grey: #a7acb4; /* 8.87:1 on --yc-black, 8.33:1 on --yc-char-1 */
+  --yc-grey-2: #7c828b; /* 4.9:1 on --yc-black: secondary only, never small copy */
+  --yc-line: rgb(255 255 255 / 8%);
+  --yc-line-2: rgb(255 255 255 / 14%);
+  --yc-r-pill: 999px;
+  --yc-r-card: 14px;
+  --yc-r-sm: 8px;
+  --yc-glow: 0 12px 34px rgb(216 0 24 / 30%);
+  --yc-shadow: 0 20px 44px rgb(0 0 0 / 55%);
+  /* The wordmark is Latin in both locales, so it is the one piece of type that
+     must not follow the direction. Everything else uses the app's dir-aware
+     --w-font-body / --w-font-display pair, which already resolve to Noto Kufi
+     Arabic under [dir='rtl']; the identity adds no font of its own. */
+  --yc-font-brand: 'Barlow Condensed', system-ui, sans-serif;
+  --yc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Remap the stage-04 names onto the identity so every existing page and
+     component inherits it without touching its own stylesheet. */
+  --gap-bg: var(--yc-black);
+  --gap-surface: var(--yc-char-1);
+  --gap-fg: var(--yc-white);
+  --gap-fg-dim: var(--yc-grey);
+  --gap-accent: var(--yc-red);
+  --gap-accent-ink: #ffffff; /* 5.34:1 on --yc-red */
+  --gap-ink: var(--yc-black);
+  --gap-line: var(--yc-line);
+  --gap-line-strong: var(--yc-line-2);
+  --gap-focus: var(--yc-white);
+  --gap-radius: var(--yc-r-sm);
+}

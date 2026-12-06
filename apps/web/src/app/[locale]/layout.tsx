@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { MobileMenu } from '@/components/MobileMenu';
+import { NavLinks } from '@/components/NavLinks';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -39,7 +40,14 @@ type WerksMessages = {
   werks: {
     brand: string;
     skip: string;
-    nav: { catalog: string; studio: string; mods: string; garage: string; menu: string };
+    nav: {
+      home: string;
+      catalog: string;
+      studio: string;
+      mods: string;
+      garage: string;
+      menu: string;
+    };
     langShort: string;
     langLabel: string;
     footer: { truth: string; sources: string; real: string; credits: string; rights: string };
@@ -80,48 +88,86 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                {w.brand}
+                {/* The identity mark: a car outline over the wordmark, drawn
+                    inline so it inherits currentColor and needs no image
+                    request. Decorative: the name is in the text beside it. */}
+                <svg viewBox="0 0 46 19" aria-hidden="true" focusable="false">
+                  <path
+                    d="M2.4 15.2c0-1.6 1.2-2.3 3.2-2.6l5-.7c2.8-3.7 6.4-5.6 10.4-5.6 4.2 0 7.6 1.8 10 4.8l7.4 1.3c3.2.5 5.2 1.2 5.2 3"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M13.2 11.6c2.4-3 5.2-4.2 8-4.2 3 0 5.6 1.2 7.8 3.8"
+                    fill="none"
+                    stroke="var(--yc-white)"
+                    strokeWidth="1.1"
+                    strokeLinecap="round"
+                    opacity="0.75"
+                  />
+                </svg>
+                <span className="brand-word">
+                  <span className="brand-word-1">YOUR</span>CAR
+                </span>
+                <span className="sr-only"> — {w.brand}</span>
               </Link>
-              <nav className="links" aria-label={w.brand}>
-                <Link prefetch={false} href={`/${locale}/cars`}>
-                  {w.nav.catalog}
-                </Link>
-                <Link prefetch={false} href={`/${locale}/studio`}>
-                  {w.nav.studio}
-                </Link>
-                <Link href={`/${locale}#modifications`}>{w.nav.mods}</Link>
-                <Link href={`/${locale}#garage`}>{w.nav.garage}</Link>
-              </nav>
-              {/* Below 760px the four links live here instead of the hidden nav.
-                  It is still a <details>/<summary>, so it toggles from the
-                  keyboard and works with JavaScript off; see
-                  components/MobileMenu.tsx for the small client wrapper that
-                  closes it when a link is followed. */}
-              <MobileMenu
-                label={w.nav.menu}
-                navLabel={w.brand}
-                links={[
+              {/* The four section links plus the home link. NavLinks only adds the
+                  aria-current marker; the links themselves are server-rendered. */}
+              <NavLinks
+                brandLabel={w.brand}
+                items={[
+                  { href: `/${locale}`, label: w.nav.home, exact: true },
                   { href: `/${locale}/cars`, label: w.nav.catalog },
                   { href: `/${locale}/studio`, label: w.nav.studio },
                   { href: `/${locale}#modifications`, label: w.nav.mods },
                   { href: `/${locale}#garage`, label: w.nav.garage },
                 ]}
               />
-              {/* The language switch sits outside the nav so it stays reachable
-                  when the nav links are hidden on narrow screens. */}
-              {/* The accessible name must contain the visible text, or WCAG 2.5.3
-                  (label in name) fails and axe reports label-content-name-mismatch. */}
-              <Link
-                prefetch={false}
-                className="lang"
-                href={`/${other}`}
-                hrefLang={other}
-                lang={other}
-                dir={otherDir}
-              >
-                {w.langShort}
-                <span className="sr-only"> — {w.langLabel}</span>
-              </Link>
+              <div className="top-tools">
+                {/* The accessible name must contain the visible text, or WCAG 2.5.3
+                    (label in name) fails and axe reports label-content-name-mismatch. */}
+                <Link
+                  prefetch={false}
+                  className="lang"
+                  href={`/${other}`}
+                  hrefLang={other}
+                  lang={other}
+                  dir={otherDir}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="9"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                    <path
+                      d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                    />
+                  </svg>
+                  <span>{w.langShort}</span>
+                  <span className="sr-only"> — {w.langLabel}</span>
+                </Link>
+                <MobileMenu
+                  label={w.nav.menu}
+                  navLabel={w.brand}
+                  links={[
+                    { href: `/${locale}`, label: w.nav.home, exact: true },
+                    { href: `/${locale}/cars`, label: w.nav.catalog },
+                    { href: `/${locale}/studio`, label: w.nav.studio },
+                    { href: `/${locale}#modifications`, label: w.nav.mods },
+                    { href: `/${locale}#garage`, label: w.nav.garage },
+                  ]}
+                />
+              </div>
             </div>
           </header>
           <main id="content">{children}</main>

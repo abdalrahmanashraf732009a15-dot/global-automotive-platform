@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { CarArt } from '@/components/werks/CarArt';
+import { Chev, FeatureIcon } from '@/components/werks/Icons';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {
   HeightSteps,
@@ -13,23 +14,32 @@ import {
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
  * The footer is rendered by the locale layout so every route shares it.
  *
+ * The identity adds two bands the reference design carries: the four-item
+ * features strip under the hero, and the main-sections strip above the catalog.
+ * Neither invents a claim: the features are the four the reference names, and
+ * the five section cards carry their labels only. They are not links, because
+ * the site has no page per category yet, and a card that looks clickable but
+ * leads nowhere is worse than a card that does not pretend.
+ *
  * Every string comes from messages/<locale>.json under the `werks` namespace.
  * Nothing on this page is invented here: the six services and their order are
  * the ones the owner approved on 2026-12-04 (see docs/stage-04/IA).
  */
 
-type Step = { n: string; t: string };
 type Card = { k: string; h: string; p: string };
+type Feature = { k: string; t: string; s: string };
+type SectionCard = { t: string };
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('werks');
 
-  const steps = t.raw('hero.steps') as Step[];
   const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
   const parts = t.raw('mods.parts') as string[];
+  const features = t.raw('features') as Feature[];
+  const sections = t.raw('sections.items') as SectionCard[];
 
   /* Standard 5: every option card carries a preview of the thing it sells, in the
      same order as the four studio steps. The previews are the studio's own
@@ -46,7 +56,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* 01 — hero */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
+        <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{t('hero.eyebrow')}</p>
             <h1 id="hero-title">
@@ -54,29 +64,52 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   headline read "exactlyas". The explicit space keeps the two
                   lines one sentence for screen readers and for copy and paste. */}
               {t('hero.title1')} <br />
-              {t('hero.title2')}
+              <span className="accent">{t('hero.title2')}</span>
             </h1>
             <p className="lede">{t('hero.lede')}</p>
             <div className="actions">
-              <Link className="btn primary" href={`/${locale}/studio`}>
-                {t('hero.ctaPrimary')}
-              </Link>
-              <Link className="btn ghost" href={`/${locale}/cars`}>
-                {t('hero.ctaGhost')}
+              {/* One call to action, and it goes to the catalogue: the cars are
+                  what the site actually holds. The studio stays one click away in
+                  the nav and in the garage section below. */}
+              <Link className="btn primary" href={`/${locale}/cars`}>
+                {t('hero.ctaCatalog')}
+                <Chev className="chev" />
               </Link>
             </div>
           </div>
-          <div className="stage">
-            <div className="floor" aria-hidden="true" />
-            <div className="car">
-              <CarArt label={t('hero.artAlt')} />
-            </div>
+          {/* The image slot. It holds the drawn coupe until a licensed
+              photograph exists: no generated car photo ships before its usage
+              rights are confirmed. Swapping it is one element, not a section. */}
+          <div className="hero-media">
+            <CarArt label={t('hero.artAlt')} />
           </div>
-          <ul className="meta">
-            {steps.map((s) => (
-              <li key={s.n}>
-                <span className="n">{s.n}</span>
-                <span className="t">{s.t}</span>
+        </div>
+      </section>
+
+      {/* The four-service strip */}
+      <ul className="features">
+        {features.map((f) => (
+          <li key={f.k}>
+            <FeatureIcon name={f.k} />
+            <span>
+              <b className="f-t">{f.t}</b>
+              <span className="f-s">{f.s}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {/* The main sections */}
+      <section className="sec" id="sections" aria-labelledby="sections-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="sections-title">{t('sections.title')}</h2>
+          </div>
+          <ul className="cards5">
+            {sections.map((s, i) => (
+              <li className="sec-card" key={s.t}>
+                <span className="sec-idx">{String(i + 1).padStart(2, '0')}</span>
+                <span className="sec-label">{s.t}</span>
               </li>
             ))}
           </ul>

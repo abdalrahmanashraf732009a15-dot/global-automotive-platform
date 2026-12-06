@@ -265,7 +265,8 @@
       "studio": "Studio",
       "mods": "Modifications",
       "garage": "Garage",
-      "menu": "Menu"
+      "menu": "Menu",
+      "home": "Home"
     },
     "langShort": "ع",
     "langLabel": "Switch to Arabic",
@@ -274,25 +275,48 @@
       "title1": "Build it exactly",
       "title2": "as you would have it.",
       "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
-      "ctaPrimary": "Open the studio",
-      "ctaGhost": "Browse the catalog",
       "artAlt": "Placeholder illustration of a coupe, standing in until a licensed 3D model exists.",
-      "steps": [
+      "ctaCatalog": "Browse the catalog"
+    },
+    "features": [
+      {
+        "k": "services",
+        "t": "Complete services",
+        "s": "From the car to the build"
+      },
+      {
+        "k": "tech",
+        "t": "Latest technology",
+        "s": "A sharper experience"
+      },
+      {
+        "k": "quality",
+        "t": "Guaranteed quality",
+        "s": "Built to last"
+      },
+      {
+        "k": "support",
+        "t": "Full technical support",
+        "s": "At every step"
+      }
+    ],
+    "sections": {
+      "title": "Our main sections",
+      "items": [
         {
-          "n": "01",
-          "t": "Paint & finish"
+          "t": "Exterior modifications"
         },
         {
-          "n": "02",
-          "t": "Wheels & tyres"
+          "t": "Performance tuning"
         },
         {
-          "n": "03",
-          "t": "Ride height"
+          "t": "Exhaust"
         },
         {
-          "n": "04",
-          "t": "Parts & mods"
+          "t": "Tyres"
+        },
+        {
+          "t": "Car wash"
         }
       ]
     },

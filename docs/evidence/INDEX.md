@@ -67,13 +67,25 @@ measurement of a phone, and it must never be averaged with the A15 rows.
 Per LOD, the three medians: LOD 0 (36178 triangles) 1.5 / 2.1 / 4.2 fps; LOD 1 (13237)
 1.9 / 1.9 / 1.9; LOD 2 (5450) 2.3 / 2.3 / 2.3. The spread on LOD 0 is the host, not the
 scene: a single vCPU rasterising 36k triangles in software is competing with the browser
-process for the same core. LOD 1 load is 16-18 s because the 794 KB GLB is re-fetched and
-re-parsed every run while the service worker is still installing; LOD 2 is 89-92 ms from cache.
+process for the same core.
+
+**The LOD 1 load time has no verified cause.** LOD 1 at 794,132 bytes takes 16 to 18 seconds while
+LOD 0 at 2,053,300 bytes takes about 500 ms and LOD 2 at 360,840 bytes takes 89 to 92 ms. The
+explanation this row used to carry — the service worker still installing, so LOD 1 is re-fetched and
+re-parsed — does not survive its own table: LOD 0 is measured first in each run and is fast, and the
+smallest file is the fastest of the three. This row does not know why LOD 1 takes seventeen seconds.
+The number stands alone and the cause is unknown.
 
 **The A15 row stays empty.** These numbers cannot fill it: the row asks for the owner's
 SM-A155F, and a GPU-less single-core host rendering through SwiftShader answers a different
 question. Filling it from here would be a number in a document that was not measured on the
 device it names.
+
+**Recorded as a standing fragility, not a flake and not closed.** The first of the three readings is
+below 0.95 in six of the seven runs above (0.82, 0.71, 0.87, 0.84, 0.72, 0.93; the seventh is 0.99),
+while the second and third are 0.97 to 1.00 in all seven. The median of three is the only thing standing
+between that gate and red. Nothing was changed to make it pass and nothing should be: the fragility is
+the finding.
 
 ## Lighthouse `/ar` performance, readings across runs
 

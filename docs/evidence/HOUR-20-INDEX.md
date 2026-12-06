@@ -23,7 +23,8 @@ and whether that is still the head.
 | 5     | T5.1 LOD brief, T5.2 Next 16 brief, T5.3 reuse terms, T5.4, T5.5 | `docs/phase5-briefs` @ `79c125a`             | none | n/a (no PR by design)                                                                   | complete, no recommendation made                       |
 
 The PRs that were not part of this programme are untouched: #62 is the design pass, a draft at
-`98c39cc`, paused by the owner, and is not to be merged.
+`98c39cc`. It is a draft, it is not part of this programme, and it is not to be merged without the
+owner's word.
 
 ## Gaps, named
 

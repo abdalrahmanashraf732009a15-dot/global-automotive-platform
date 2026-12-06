@@ -19,7 +19,7 @@ Branch feat/ui-06-visual-identity, PR #68 (open, not merged). Status words: PASS
 | Real screen reader, text scaling, reduced motion                       | NOT RUN                                                          |
 | LCP, CLS, INP on a production build, throttled network or CPU          | NOT RUN here (CI Lighthouse job passes; scores not read)         |
 | Firefox, WebKit page rendering                                         | NOT RUN locally (WebKit e2e runs in CI)                          |
-| Image rights                                                           | NEEDS HUMAN REVIEW                                               |
+| Image rights                                                           | OWNER STATEMENT RECEIVED; legal verification NOT DONE            |
 | Hero sharpness on 2x (desktop 1.01, mobile 1.00)                       | PASS after the owner's 1916x821 and 1429x1100 pair               |
 | Card sharpness on 2x and 3x screens                                    | FAIL by measurement, source limits (see Responsive)              |
 | `pnpm build`, API-backed pages (`/cars`, `/admin`) locally             | BLOCKED, needs the API, Postgres and Redis; CI covers it         |
@@ -34,7 +34,7 @@ Branch feat/ui-06-visual-identity, PR #68 (open, not merged). Status words: PASS
 
 ## Image rights
 
-Docs: docs/licenses/images.json (read by the gate) and docs/assets/IMAGE-LOG.md (per-file table). Basis is the owner's own statement on 2026-12-06 that he made the hero image and the mockup the card pictures are cut from. It is not independently verified. Licence UNKNOWN, commercial use UNKNOWN, brand marks in the images NOT CHECKED. Status for every hero and card file listed there: OWNER STATEMENT, NEEDS VERIFICATION before any public or commercial launch. The hero is the owner's own pair of frames (1916x821 desktop, 1429x1100 mobile), mirrored for Arabic as he asked; the generated candidates from earlier the same day are recorded as rejected and are not in the repo.
+Docs: docs/licenses/images.json (read by the gate) and docs/licenses/IMAGE-LOG.md (per-file table). Source: the images are the owner's own original production. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered "اه" to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. The statement has been received. It is not a proven licence: no legal review, no external document, nothing independently verified. Licence UNKNOWN, commercial use UNKNOWN, brand marks in the images NOT CHECKED. Status for every hero and card file listed there: OWNER STATEMENT RECEIVED, NOT LEGALLY VERIFIED. The hero is the owner's own pair of frames (1916x821 desktop, 1429x1100 mobile), mirrored for Arabic as he asked; the generated candidates from earlier the same day are recorded as rejected and are not in the repo.
 
 ## Performance (LOCAL, dev server, unthrottled)
 

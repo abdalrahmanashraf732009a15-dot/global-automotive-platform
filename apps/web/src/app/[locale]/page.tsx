@@ -106,7 +106,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               locale uses a horizontal mirror of each, saved as its own file,
               so the car sits on the left away from the RTL copy. Rights status
               is OWNER STATEMENT, NEEDS VERIFICATION; see
-              docs/licenses/images.json and docs/assets/IMAGE-LOG.md. */}
+              docs/licenses/images.json and docs/licenses/IMAGE-LOG.md. */}
           <div className="hero-media">
             <picture>
               {/* The owner's own tall mobile frame per direction, so the band

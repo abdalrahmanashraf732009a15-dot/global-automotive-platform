@@ -13,7 +13,7 @@ build** · **fixed in `<commit>`, rendering unverified**.
 | UI-02 | web, studio 3D viewer      | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                                                                                                     | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — the ratio did not reproduce on `777a192`; `firstFrameMs` is not a stable measure of switch cost; what remains to prove is a repeat on the device (Mali-G57), which this host cannot produce                                     |
 | UI-03 | web, studio 3D assets      | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have                                                                                   | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — present on main at `996f78a5`, pre-existing and not this branch's; same defect in `suv.low.glb` on main, clean in the two test vehicles on this branch; the file is made by `tools/3d/build-lods.mjs`, its setting not isolated |
 | UI-04 | web, studio 3D measurement | The switch harness measures the wrong interval: it reports the first frame and the next twenty, so a stall that lands after the boundary is recorded as a fast switch                                                                 | head `777a192`, real-device page served locally, run of 2026-12-06 00:31-00:32 EET                                            | open — a defect in the instrument, not in the product; evidence is the third switch in that run, 1052 ms first frame with a 9411 ms worst frame in the next twenty                                                                     |
-| UI-05 | web, header at 390         | The mobile menu summary is clipped mid-word at 390: the box is 68 px wide and القائمة does not fit                                                                                                                                    | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | open — introduced by `f1452f1` on main; a pre-existing defect, not this branch's                                                                                                                                                       |
+| UI-05 | web, header at 390         | The Arabic menu label renders in the monospace fallback at 46.36 px, not 34.00 px in the site's Arabic face, so it reads as clipped at 390                                                                                            | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | fixed in `fix/ui-05-mobile-menu-label`: the Arabic label takes the site's Arabic face, 34.00 px in a 56.00 px box; English unchanged                                                                                                   |
 | UI-06 | web, /ar/studio at 1440    | The نموذج مؤقت badge renders at the page's right margin, outside the yellow notice box, instead of inside it                                                                                                                          | main at `996f78a5`, `/ar/studio` at 1440x900, 2026-12-06 09:54 EET; this branch changes only the badge's text to Arabic       | open — the placement is main's; the wording is this branch's and deliberate                                                                                                                                                            |
 | UI-07 | web, /ar/studio/compare    | The footer sits about two thirds down the page with page background below it                                                                                                                                                          | this branch before `59ee324`                                                                                                  | fixed in `59ee324` — the page renders inside the site container                                                                                                                                                                        |
 | UI-08 | web, Arabic typography     | Arabic is set in one face for display and body: the RTL block points `--w-font-display` and `--w-font-body` both at Noto Kufi Arabic, so Arabic has no weight or size contrast, and `Cairo.woff2` is committed and referenced nowhere | main at `996f78a5`, `apps/web/src/app/globals.css` root and RTL blocks, `apps/web/public/fonts/`                              | open — a font-stack defect and not a copy defect; must not be closed by editing strings; the fix is a real Arabic display face and a real Arabic body face, chosen separately                                                          |
@@ -318,25 +318,47 @@ on its first number inherits the error.
 **State.** open. Not fixed here: the fix is to measure to a quiet period after the switch rather than to
 a frame count, and that change needs its own head and its own run.
 
-## UI-05 — the mobile menu summary is clipped at 390
+## UI-05 — the Arabic menu label rendered in a Latin monospace fallback
 
 **Seen.** main at `996f78a5`, `/ar`, viewport 390x844, DPR 1, full-viewport capture:
 `docs/evidence/screenshots/s04/main-996f78a5-390x844.png`. The header shows a bordered box between the
-language switch and the brand whose text reads القا then a gap then ئمة: القائمة clipped mid-word.
+language switch and the brand whose text reads القا then a gap then ئمة.
 
-**Measured, not eyeballed.** On that page at 390 the header's `details.mmenu` is 68 px wide at x=126 and
-its `summary` carries القائمة; `elementFromPoint(160, 33)` and `(175, 33)` both return that summary, so
-the clipped box is the menu control and not the language switch. The language switch is 44 px at x=22 and
-its visible text is `EN`, which fits.
+**Measured, and corrected.** The first reading of this entry called that "clipped mid-word" and said the
+word "does not fit". Re-measured on main at `6be24d35` in headless Chromium (Playwright 1.65.2, DPR 1 and
+DPR 2) at 320, 360, 375, 390, 414, 480, 540, 600, 700 and 760 px, on `/ar` and `/en`: no pixel is cut.
+The control is 68.36 px wide with a 46.36 px content box, the label's advance is 46.36 px, it is one line,
+and its ink sits inside the content box (x 138.0-179.5 inside 136.5-182.9, y 25.5-34.0 inside 19.7-39.4).
+The box is shrink-to-fit, so the label always fills its content box exactly; that, not an overflow, is
+why it read as "does not fit". The DPR-1 capture is pixel-identical to the reference above (the same ink
+columns), so this is the same rendering the original entry photographed, not a different font
+environment.
+
+**Cause.** `--w-font-mono` is `'IBM Plex Mono', ui-monospace, monospace`. IBM Plex Mono carries no Arabic
+glyphs, so the browser drew the Arabic label with the platform's generic monospace fallback: 46.36 px for
+القائمة, against 34.00 px in `'Noto Kufi Arabic'`, the face the rest of the Arabic page uses. In that
+fallback the word's ink splits into three clusters with gaps of 5.5 px and 4.0 px, which is what reads as
+a clipped word. The `.mmenu summary` rule also carries the Latin chrome's `letter-spacing: 0.14em` and
+`text-transform: uppercase`, and the `[dir='rtl']` reset list that neutralises both for `.brand`,
+`.links`, `.lang` and the headings did not include the menu summary. Measured, that tracking has no effect
+on this Arabic run's advance (46.36 px at `0` and at `1.54px`, in a span and through canvas
+`measureText`), so removing it is a correctness fix and not the width cause.
 
 **Attribution.** `f1452f1` ("feat(web): mobile menu below 760px, and a language switch whose name matches
-its label", 2026-12-04 22:01 +02) adds both the `details.mmenu` markup and the ten `.mmenu` CSS rules;
-its parent carries neither (`git show f1452f1^:apps/web/src/app/[locale]/layout.tsx` has no `mmenu`, and
-no later commit touches the `.mmenu` rules). So the control that clips is main's, introduced there, and
-the branch under review inherits it unchanged. The same clipping is visible on this branch at `e94343f`
-in `s04-ar-390x844.png`.
+its label", 2026-12-04 22:01 +02) adds both the `details.mmenu` markup and the `.mmenu` CSS rules,
+including the mono stack and the tracking; its parent carries neither, and no later commit touches the
+`.mmenu` rules.
 
-**State.** open. Not fixed here: the summary needs a width that fits its text or a shorter label.
+**Fix.** In `apps/web/src/app/globals.css`, scoped to the menu item only: `.mmenu summary` joins the
+existing `[dir='rtl']` reset list (letter-spacing 0, text-transform none), and a new
+`[dir='rtl'] .mmenu summary` rule sets `font-family: var(--w-font-body)`, which is `'Noto Kufi Arabic'`
+first under RTL. No global font token is changed, no other element is touched, and there is no
+`overflow: hidden`, no `clip` and no widened box.
+
+**State.** fixed on `fix/ui-05-mobile-menu-label`. Arabic: label advance 34.00 px in a 56.00 px box, ink
+gaps 2.0 px and 1.5 px, no horizontal scroll at any of the ten widths, brand and language switch still
+visible. English: unchanged at 34.17 px in 56.17 px with `letter-spacing: 1.54px` and
+`text-transform: uppercase`. UI-08 (the Arabic face of the rest of the chrome) is untouched.
 
 ## UI-06 — the placeholder badge sits outside the notice box
 

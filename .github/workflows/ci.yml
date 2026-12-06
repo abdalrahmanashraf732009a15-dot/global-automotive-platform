@@ -35,6 +35,8 @@ jobs:
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)
         run: pnpm test:i18n-render
+      - name: Every admin role and status has a label, and the label test runs here too
+        run: pnpm test:i18n-enums
       - name: pnpm audit --prod (non-blocking)
         continue-on-error: true
         run: pnpm audit --prod || true

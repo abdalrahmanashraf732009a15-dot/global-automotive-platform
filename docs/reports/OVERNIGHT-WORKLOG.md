@@ -77,3 +77,8 @@ Baseline: `8525b8b4c18edcd13fd02e0564873cd7418bb0f2`.
   a grey `cancelled`, not a red failure.
 - `test-seed.ts` never runs the seed's CLI entry point, so the `import.meta.url` guard that #55 fixes is untested and a
   broken guard would pass CI.
+- The public catalogue (`vehicles.service.ts`) filters on make, year and minLevel only: it never looks at
+  `vehicle_models.status` or `trims.status`, so the seed's `draft` flag keeps nothing out of the site. That is the
+  read-path half of the two-universes problem and it needs the same owner decision.
+- `RolesGuard` returns true when a route declares no `@Roles`, so a forgotten decorator silently makes an
+  admin-only route any-authenticated-role. No test walks the controllers to check.

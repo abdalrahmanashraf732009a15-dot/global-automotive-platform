@@ -304,6 +304,7 @@
     ],
     "sections": {
       "title": "Our main sections",
+      "all": "View all",
       "items": [
         {
           "t": "Exterior modifications"

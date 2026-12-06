@@ -41,6 +41,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const features = t.raw('features') as Feature[];
   const sections = t.raw('sections.items') as SectionCard[];
 
+  /* The five card pictures are cut from the owner's own reference mockup
+     (/downloads/image-e52f028a.jpg), in the order the sections are listed:
+     exterior, performance, exhaust, tyres, wash. They are his asset, not a
+     stock licence, and they live beside the page under public/images/sections. */
+  const sectionImages = ['exterior', 'performance', 'exhaust', 'tyres', 'wash'];
+
   /* Standard 5: every option card carries a preview of the thing it sells, in the
      same order as the four studio steps. The previews are the studio's own
      paints, the three wheel designs it ships, and diagrams for the two steps the
@@ -81,7 +87,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               photograph exists: no generated car photo ships before its usage
               rights are confirmed. Swapping it is one element, not a section. */}
           <div className="hero-media">
-            <CarArt label={t('hero.artAlt')} />
+            <picture>
+              {/* A dedicated mobile crop rather than a squashed wide one: the
+                  700x674 crop is centred on the car, so the band at 390 holds
+                  the car and the copy instead of a sliver of garage. */}
+              <source
+                media="(max-width: 900px)"
+                srcSet="/images/hero/hero-mobile.avif"
+                type="image/avif"
+              />
+              <source
+                media="(max-width: 900px)"
+                srcSet="/images/hero/hero-mobile.webp"
+                type="image/webp"
+              />
+              <source srcSet="/images/hero/hero-desktop.avif" type="image/avif" />
+              <source srcSet="/images/hero/hero-desktop.webp" type="image/webp" />
+              <img
+                className="hero-photo"
+                src="/images/hero/hero-desktop.jpg"
+                alt={t('hero.artAlt')}
+                width={1600}
+                height={674}
+                decoding="async"
+              />
+            </picture>
           </div>
         </div>
       </section>
@@ -102,14 +132,32 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* The main sections */}
       <section className="sec" id="sections" aria-labelledby="sections-title">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head sec-head-row">
             <h2 id="sections-title">{t('sections.title')}</h2>
+            {/* The pill goes to the catalogue: the categories themselves have no
+                page yet, and the catalogue is where every one of them is listed. */}
+            <Link className="pill" href={`/${locale}/cars`}>
+              {t('sections.all')}
+              <Chev className="chev" />
+            </Link>
           </div>
           <ul className="cards5">
             {sections.map((s, i) => (
               <li className="sec-card" key={s.t}>
-                <span className="sec-idx">{String(i + 1).padStart(2, '0')}</span>
-                <span className="sec-label">{s.t}</span>
+                <Link className="sec-card-link" href={`/${locale}/cars`}>
+                  <img
+                    src={`/images/sections/${sectionImages[i]}.jpg`}
+                    alt={s.t}
+                    width={506}
+                    height={196}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="sec-label">{s.t}</span>
+                  <span className="sec-go" aria-hidden="true">
+                    <Chev className="chev" />
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

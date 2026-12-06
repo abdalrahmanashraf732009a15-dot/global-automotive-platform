@@ -16,6 +16,7 @@ Usage:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -54,6 +55,32 @@ MARKET_ALLOWED = {"Saudi Arabia", "Egypt", "Germany", "United Arab Emirates", "K
 DRIVETRAIN_CODES = {"FWD", "RWD", "AWD", "4WD"}
 
 
+# Two severities, on purpose.
+#   error  - the repository contradicts itself (a value that cannot be true next to another value,
+#            or a unit that is not the unit of the field). A human must look; the gate fails.
+#   review - a question for a person: a name shared by two rows, a market written as prose, a code
+#            outside the vocabulary. The gate does not fail, because nothing here is provably wrong.
+SEVERITY = {
+    "power-ps-hp-disagree": "error",
+    "displacement-l-cc-disagree": "error",
+    "price-range-inverted": "error",
+    "negative-measurement": "error",
+    "unit-not-recognised": "error",
+    "model-year-out-of-range": "error",
+    "duplicate-row": "error",
+    "drivetrain-text-code-disagree": "error",
+    "make-slug-not-canonical": "error",
+    "make-not-equal-to-directory": "error",
+    "directory-not-equal-to-make": "error",
+    "row-name-collision": "review",
+    "market-unrecognised": "review",
+    "drivetrain-code-not-controlled": "review",
+    "model-name-drift": "review",
+    "price-without-currency": "review",
+    "torque-basis-mismatch": "review",
+}
+
+
 def findings() -> list:
     out = []
 
@@ -83,7 +110,8 @@ def findings() -> list:
             row = f"{where} :: {v['name']}"
             f = v["fields"]
             key = (make.lower(), model.lower(), base_market.lower(), v["name"].strip().lower())
-            row_keys[key].append(row)
+            sig = hashlib.sha256(json.dumps(f, sort_keys=True).encode()).hexdigest()[:12]
+            row_keys[key].append((row, sig))
 
             for field, cell in f.items():
                 unit = cell.get("unit")
@@ -95,8 +123,11 @@ def findings() -> list:
             if "power_hp" in f and "power_ps" in f:
                 hp, ps = f["power_hp"]["value"], f["power_ps"]["value"]
                 if isinstance(hp, (int, float)) and isinstance(ps, (int, float)) and ps:
+                    # PS and hp differ by 1.37%, which is exactly the size of the mistake this
+                    # check exists to catch, so the tolerance must sit below it and still allow
+                    # the half-unit rounding of a printed figure (about 0.34% at 150 PS).
                     expected = ps * PS_TO_HP
-                    if abs(hp - expected) > max(1.5, 0.015 * expected):
+                    if abs(hp - expected) > max(1.0, 0.008 * expected):
                         add("power-ps-hp-disagree", row,
                             f"power_hp {hp} vs power_ps {ps} (expected about {expected:.1f} hp from the PS figure)",
                             ["power_hp", "power_ps"])
@@ -124,7 +155,7 @@ def findings() -> list:
                     text = str(f["drivetrain"]["value"]).upper()
                     aliases = {"AWD": ("AWD", "ALL-WHEEL", "ALL WHEEL", "4MATIC", "XDRIVE", "QUATTRO", "4MOTION"),
                                "4WD": ("4WD", "FOUR-WHEEL", "FOUR WHEEL"),
-                               "FWD": ("FWD", "FRONT-WHEEL", "FRONT WHEEL"),
+                               "FWD": ("FWD", "FRONT-WHEEL", "FRONT WHEEL", "2WD"),
                                "RWD": ("RWD", "REAR-WHEEL", "REAR WHEEL")}
                     if not any(a in text for a in aliases[code]):
                         add("drivetrain-text-code-disagree", row,
@@ -142,9 +173,19 @@ def findings() -> list:
                 if isinstance(year, int) and not (1980 <= year <= 2030):
                     add("model-year-out-of-range", row, f"model_year {year}", ["model_year"])
 
+    # A shared name is not a duplicate: two MODEL-LEVEL rows can describe two different spec blocks.
+    # A duplicate is two rows with the same name AND the same field values.
     for key, rows in row_keys.items():
-        if len(rows) > 1:
-            add("duplicate-row", rows[0], f"{len(rows)} rows share make/model/market/variant {key}: {rows}")
+        if len(rows) < 2:
+            continue
+        sigs = [sig for _, sig in rows]
+        places = [r for r, _ in rows]
+        if len(set(sigs)) < len(sigs):
+            add("duplicate-row", places[0], f"{len(sigs)} rows share name and field values {key}: {places}")
+        else:
+            add("row-name-collision", places[0],
+                f"{len(sigs)} different rows share make/model/market/variant {key}; the export carries no row id, "
+                f"so a consumer keyed on the name collapses them: {places}")
 
     slugs = {p.parent.name for p in files}
     for make in makes:
@@ -162,26 +203,34 @@ def findings() -> list:
             if len(variants) > 1:
                 add("model-name-drift", make, f"one make spells a model more than one way: {sorted(variants)}", ["model"])
 
+    for f in out:
+        f["severity"] = SEVERITY.get(f["kind"], "review")
     return out
 
 
 def main(argv) -> int:
+    global ROOT, VEHICLES
+    for i, a in enumerate(argv):
+        if a == "--root" and i + 1 < len(argv):
+            ROOT = Path(argv[i + 1]).resolve()
+            VEHICLES = ROOT / "data" / "vehicles"
     found = findings()
+    errors = [f for f in found if f["severity"] == "error"]
     if "--json" in argv:
         print(json.dumps(found, indent=1))
     elif "--quiet" not in argv:
-        counts = Counter(f["kind"] for f in found)
+        counts = Counter((f["severity"], f["kind"]) for f in found)
         if not found:
             print("dataset quality: no findings")
         else:
-            print(f"dataset quality: {len(found)} finding(s) in {len(counts)} class(es)")
-            for kind, n in counts.most_common():
-                print(f"  {kind}: {n}")
+            print(f"dataset quality: {len(errors)} error(s), {len(found) - len(errors)} review item(s)")
+            for (sev, kind), n in counts.most_common():
+                print(f"  [{sev}] {kind}: {n}")
             for f in found[:40]:
-                print(f"  - [{f['kind']}] {f['where']}: {f['detail']}")
+                print(f"  - [{f['severity']}/{f['kind']}] {f['where']}: {f['detail']}")
             if len(found) > 40:
                 print(f"  ... and {len(found) - 40} more (use --json)")
-    return 1 if found else 0
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

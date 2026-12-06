@@ -7,15 +7,16 @@ looked at; until then it stays "fixed in code, rendering unverified".
 Status values: **open** · **fixed in `<commit>`** · **fixed in `<commit>`, still visible in an older
 build** · **fixed in `<commit>`, rendering unverified**.
 
-| id    | area                       | summary                                                                                                                                                               | seen in                                                                                                                       | status                                                                                                                                                                                                                                 |
-| ----- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UI-01 | web, Arabic locale         | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                                                                              | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                                                                            |
-| UI-02 | web, studio 3D viewer      | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                                     | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — the ratio did not reproduce on `777a192`; `firstFrameMs` is not a stable measure of switch cost; what remains to prove is a repeat on the device (Mali-G57), which this host cannot produce                                     |
-| UI-03 | web, studio 3D assets      | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have                   | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — present on main at `996f78a5`, so pre-existing and not introduced by this branch; same defect in `suv.low.glb`, clean in the two test vehicles; the file is `coupe.low.glb` and the pipeline that produced it is not identified |
-| UI-04 | web, studio 3D measurement | The switch harness measures the wrong interval: it reports the first frame and the next twenty, so a stall that lands after the boundary is recorded as a fast switch | head `777a192`, real-device page served locally, run of 2026-12-06 00:31-00:32 EET                                            | open — a defect in the instrument, not in the product; evidence is the third switch in that run, 1052 ms first frame with a 9411 ms worst frame in the next twenty                                                                     |
-| UI-05 | web, header at 390         | The mobile menu summary is clipped mid-word at 390: the box is 68 px wide and القائمة does not fit                                                                    | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | open — introduced by `f1452f1` on main; a pre-existing defect, not this branch's                                                                                                                                                       |
-| UI-06 | web, /ar/studio at 1440    | The نموذج مؤقت badge sits inline at the left edge of the yellow notice box instead of inside it                                                                       | main at `996f78a5`; this branch changes only the badge's text to Arabic                                                       | open — the placement is main's; the wording is this branch's and deliberate                                                                                                                                                            |
-| UI-07 | web, /ar/studio/compare    | The footer sits about two thirds down the page with page background below it                                                                                          | this branch before `59ee324`                                                                                                  | fixed in `59ee324` — the page renders inside the site container                                                                                                                                                                        |
+| id    | area                       | summary                                                                                                                                                                                                                               | seen in                                                                                                                       | status                                                                                                                                                                                                                                 |
+| ----- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI-01 | web, Arabic locale         | Car name and trim line sit on the left edge of an RTL page (detail pages and list cards)                                                                                                                                              | `deploy/static-preview` @ `7a7bec1`, screenshots of 2026-12-04 21:11                                                          | fixed in `9305b13`, still visible in the old preview build; rendered on `996f78a5` on 2026-12-06 — name and trim line end at the right edge                                                                                            |
+| UI-02 | web, studio 3D viewer      | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                                                                                                     | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — the ratio did not reproduce on `777a192`; `firstFrameMs` is not a stable measure of switch cost; what remains to prove is a repeat on the device (Mali-G57), which this host cannot produce                                     |
+| UI-03 | web, studio 3D assets      | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have                                                                                   | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — present on main at `996f78a5`, pre-existing and not this branch's; same defect in `suv.low.glb` on main, clean in the two test vehicles on this branch; the file is made by `tools/3d/build-lods.mjs`, its setting not isolated |
+| UI-04 | web, studio 3D measurement | The switch harness measures the wrong interval: it reports the first frame and the next twenty, so a stall that lands after the boundary is recorded as a fast switch                                                                 | head `777a192`, real-device page served locally, run of 2026-12-06 00:31-00:32 EET                                            | open — a defect in the instrument, not in the product; evidence is the third switch in that run, 1052 ms first frame with a 9411 ms worst frame in the next twenty                                                                     |
+| UI-05 | web, header at 390         | The mobile menu summary is clipped mid-word at 390: the box is 68 px wide and القائمة does not fit                                                                                                                                    | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | open — introduced by `f1452f1` on main; a pre-existing defect, not this branch's                                                                                                                                                       |
+| UI-06 | web, /ar/studio at 1440    | The نموذج مؤقت badge renders at the page's right margin, outside the yellow notice box, instead of inside it                                                                                                                          | main at `996f78a5`, `/ar/studio` at 1440x900, 2026-12-06 09:54 EET; this branch changes only the badge's text to Arabic       | open — the placement is main's; the wording is this branch's and deliberate                                                                                                                                                            |
+| UI-07 | web, /ar/studio/compare    | The footer sits about two thirds down the page with page background below it                                                                                                                                                          | this branch before `59ee324`                                                                                                  | fixed in `59ee324` — the page renders inside the site container                                                                                                                                                                        |
+| UI-08 | web, Arabic typography     | Arabic is set in one face for display and body: the RTL block points `--w-font-display` and `--w-font-body` both at Noto Kufi Arabic, so Arabic has no weight or size contrast, and `Cairo.woff2` is committed and referenced nowhere | main at `996f78a5`, `apps/web/src/app/globals.css` root and RTL blocks, `apps/web/public/fonts/`                              | open — a font-stack defect and not a copy defect; must not be closed by editing strings; the fix is a real Arabic display face and a real Arabic body face, chosen separately                                                          |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
 
@@ -214,15 +215,65 @@ difference of 0.62/255. Background, floor and shadow are identical.
 | `Details_Azura_Chrome_0` | 2,945 → 335         | 146.4 × 207.5 × 74.5             | 78.2 × 59.6 × 71.4  |
 | `Details_Azura_Glass_0`  | 266 → 71            | 123.1 × 24.1 × 11.6              | 104.5 × 10.6 × 11.5 |
 
-**Where it came from: the file, not the pipeline.** The defect is in `coupe.low.glb`. The pipeline that
-produced that file is not identified: nothing in this repository names the tool or the settings that
-generated it, so the row says the file and stops there.
+**Where it came from: the file, made by one named step.** The defect is in `coupe.low.glb`. That file
+was produced by a single step, and both downloaded assets went through it:
+
+- Script: `tools/3d/build-lods.mjs`, introduced in `83e3d3a` on 2026-12-03. The blob on main at
+  `996f78a5` is byte-identical to the one in that commit (`2994db1`), so this is the script that made
+  the shipped low files and it is on main unchanged.
+- Command: `node tools/3d/build-lods.mjs <source> apps/web/public/models <name>`.
+- Tool: gltf-transform 4.5.1, with meshoptimizer and sharp.
+- Transform order, as written in the file: dedup, flatten, join, weld, center, simplify
+  (MeshoptSimplifier, ratio 0.35 with error 0.01 at LOD1, ratio 0.08 with error 0.05 at LOD2),
+  resample, prune, textureCompress (sharp, WebP, 1024 px at LOD1 and 512 px at LOD2, quality 80),
+  then meshopt QUANTIZE.
+- Coupe: the Sketchfab "Generic Coupe Azura" GLB straight into that script. SUV:
+  `tools/3d/extract-suv.mjs` first, then the same script; the licence record's own words are "then the
+  same pipeline as the coupe".
+- Documented in `docs/3d-spike.md` under "Pipeline" (both scripts and the re-run command) and in
+  `docs/licenses/3d-models.json` (the `changes` field of the coupe record and of the suv record).
+- The two script-generated vehicles never go through it: `tools/3d/build-test-vehicles.mjs` contains no
+  simplify call, builds its three levels as parametric geometry and runs only dedup, prune and meshopt.
+
+**Two statements, and they stay separate.**
+
+1. The mechanism is identified for the script. Run over `test_sport_001.high.glb`, `tools/3d/build-lods.mjs`
+   drops the `details` mesh and merges the four separate wheel anchors into a single node. Its own log
+   says "Removed types... Node (1), TextureInfo (5), Material (1)", and the LOD2 it writes has no
+   `details` node and one `wheel_anchor_fl` node whose extent is 5.9 × 2 × 10.5 against 0.7 × 2 × 2 for
+   each of the four anchors in the high file. It is a destructive transform and not a decimator.
+2. The cause is not identified for the two shipped files. Their input was the raw Sketchfab GLB, which is
+   git-ignored under `source-models/` and no longer exists, so the setting that flattened
+   `Details_Azura_Chrome_0` and `Details_Azura_Glass_0` cannot be confirmed by re-run. A re-run of that
+   script on the shipped `coupe.high.glb` (decompressed first, because the script registers only the
+   meshopt encoder and cannot read a meshopt-compressed input) does not reproduce the collapse:
+   `Details_Azura_Chrome_0` measures 131.7 × 280.6 × 71.3 in that LOD2 against 78.2 × 59.6 × 71.4 in
+   the shipped file, 5,476 triangles against 5,450.
+
+Reproducing it is closed: nobody re-runs the step to chase it, and the third-party asset is not pulled
+back into the repository to argue it.
+
+**Standing instruction: never run `tools/3d/build-lods.mjs` over the two test vehicles.** The step is
+destructive to them, as statement 1 shows: it removes a named mesh and collapses four named anchors into
+one, which breaks the per-corner fitment proof the two vehicles exist to carry. They are written complete
+by `tools/3d/build-test-vehicles.mjs`, and nothing else writes them.
+
+**Decision: the two broken low files are re-derived, not shipped known-defective.** The route keeps mesh
+identity. `join` and `prune` come out of the step, because those are the transforms that remove a named
+mesh and collapse the four separate anchors into one node. That alone is not enough to be honest about
+this pair: in the shipped coupe no node is lost at either level (17 nodes, same names), so the failure
+there is extent collapsing inside `simplify`, and a route that only removes `join` and `prune` would
+still ship it. So `simplify` also has to be constrained per mesh, or the two `Details` meshes held out of
+it, and every level checked against the high level's per-mesh extents before it is written. Re-deriving
+also needs the source asset, which is not in the repository.
 
 **On main.** `coupe.low.glb` is on main at `996f78a5`, so UI-03 is a pre-existing defect that this branch
 inherits, not one it introduces. Anyone reading this row should read that first: the broken asset has
 been live on main, and the branch under review did not create it.
 
-**Scope, measured on the three other vehicles.** Each was captured the same way as the coupe: 1440x900
+**Scope, measured on the three other vehicles.** The suv is on main at `996f78a5`; the two test vehicles
+exist only on this branch at `777a192` and are not on main. Each was captured the same way as the coupe:
+1440x900
 at DPR 1, the viewer pinned with `?lod=`, the model chosen in the Model control, the same default camera
 preset, the canvas element captured after a settle. Each cell is one of same defect, clean, or not
 looked at.
@@ -241,7 +292,7 @@ their own open sides read black at both levels, and the only difference between 
 edges; at `test_suv_001` the front lip renders grey at high and red at low, which is a material or
 coverage difference worth a line, but it is not missing bodywork.
 
-**Hypothesis, not finding.****Who owns it.** Whatever generated `coupe.low.glb` — the LOD generation pipeline — and not the
+**Who owns it.** `tools/3d/build-lods.mjs`, the LOD step that produced `coupe.low.glb`, and not the
 renderer. Nobody should try to clear this by adjusting materials, lighting or renderer settings: the
 materials are identical at both levels and the renderer is doing the same thing at both, so a renderer
 change would only hide the missing geometry on this one asset.
@@ -289,12 +340,16 @@ in `s04-ar-390x844.png`.
 
 ## UI-06 — the placeholder badge sits outside the notice box
 
-**Seen.** `/ar/studio` at 1440x900. The badge reads نموذج مؤقت on this branch and `PLACEHOLDER` on main,
-and in both cases it sits inline at the left edge of the yellow notice box rather than inside it.
+**Seen.** Measured on main at `996f78a5`, `/ar/studio` at 1440x900, DPR 1, headless Chromium. The notice
+box is the yellow inline span at x 758-1226. The badge is a `<strong>` at x 1231-1332, y 249-276: to the
+right of the box and on the page background, its right edge level with the right edge of the page
+container. So it renders outside the box at the page's right margin; it is not at the box's left edge.
+Crop: `docs/evidence/screenshots/s04/badge-main-996f78a5-1440.png` (1250x70, taken at DPR 1, the notice
+line only).
 
-**Attribution.** The placement is main's: main at `996f78a5` renders the same collision with the Latin
-badge. This branch changes the badge's text to Arabic, which is a deliberate string change, and does not
-move it.
+**Attribution.** The placement is main's. This branch changes only the badge's text to Arabic: its two
+commits change `apps/web/messages/ar.json` and add screenshots and the six-shots note, and nothing in
+them touches the studio layout or the stylesheet, so the position here is unchanged by this branch.
 
 **State.** open. The placement is a layout fix that belongs to the studio page and is not made here.
 
@@ -310,3 +365,55 @@ of `apps/web/src/app/[locale]/studio/compare/page.tsx`. The six shots in
 bottom of the page there.
 
 **State.** fixed in `59ee324`, rendering confirmed in the six shots at `e94343f`.
+
+## UI-08 — Arabic is one face at every size and weight
+
+**Measured on main at `996f78a5`, `apps/web/src/app/globals.css`.** The root sets
+`--w-font-display: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif` and
+`--w-font-body: 'Inter', 'Noto Kufi Arabic', system-ui, sans-serif`. The RTL block then points both at the
+same Arabic face:
+
+```
+[dir='rtl'] {
+  --w-font-display: 'Noto Kufi Arabic', 'Barlow Condensed', sans-serif;
+  --w-font-body: 'Noto Kufi Arabic', 'Inter', system-ui, sans-serif;
+}
+```
+
+One `@font-face` (weight 400-700) serves every Arabic heading, body line, label and button. Arabic has
+one face, no display face separate from the body face, and no second weight family to give contrast. In
+RTL the same stack also resolves Latin text on an Arabic page to Noto Kufi Arabic before Inter: the
+`PLACEHOLDER` badge measured on `/ar/studio` computes
+`font-family: "Noto Kufi Arabic", Inter, system-ui, sans-serif` at weight 700, 14 px.
+
+**A font that is committed and never loaded.** `apps/web/public/fonts/Cairo.woff2` (104 KB, OFL 1.1,
+licence record `docs/licenses/fonts.json`) is in the repository with no `@font-face` for it and no
+reference from any stylesheet or component: `git grep Cairo 996f78a5 -- apps/web/src apps/web/messages`
+returns nothing. The one Arabic face in the repo that is not Noto Kufi is never loaded.
+
+**Why it matters.** One Arabic face at every size and weight is the mechanism named for a standalone
+hamza that flattens on an alef at small size. `studio.compare.none` is only the first string anyone
+looked at, and its text is right: the string carries U+0621, read codepoint by codepoint at `e94343f`.
+This row must not be closed by editing strings.
+
+**Where to read it.** On this branch `globals.css` is an older revision (this branch is 98 commits behind
+main) that still declares Cairo and has no Noto Kufi at all, so the RTL block quoted above is not in the
+file here. Read it on main at `996f78a5`.
+
+**State.** open. The fix is a real Arabic display face and a real Arabic body face, chosen separately,
+with the RTL block pointing at each.
+
+## Process deviation — the two test vehicles were not made in Blender
+
+Written down so nobody rediscovers it in three months. The owner's directive for the Stage 02 studio
+required the placeholder vehicles to be built in Blender. They were not. `tools/3d/build-test-vehicles.mjs`
+generates both as parametric geometry in Node with gltf-transform and writes their three levels itself,
+and it is the only source of either file. The record is commit `504cc48` ("feat(3d): two original
+procedural placeholder vehicles with four per-corner wheel anchors") and the two entries in
+`docs/licenses/3d-models.json`: `test-sport-001` and `test-suv-001`, both "self-made", author "Rook
+(project script)", changes "Generated from scratch by script; no source asset".
+
+It is a process deviation and not a licence exposure: original geometry, no external asset, no
+manufacturer mark by construction, and the licence record already carries "spike only, NOT approved for
+production use". It is not a blocker for #61 and it is being put to the owner separately, not through
+this register.

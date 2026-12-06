@@ -97,37 +97,6 @@ still worth having, because the next controller is the one that will forget.
 - `auth.spec.ts` and `admin.spec.ts` were not read line by line; 80 % line coverage says nothing about which branches
   of the refresh-reuse path are exercised.
 
-### The complete API surface, and its authorisation, route by route
-
-The API is nine controllers and eighteen routes. This is the whole of it, so the audit is not sampling:
-
-| Route                                                                                       | Guard                         | Roles            | Notes                                                        |
-| ------------------------------------------------------------------------------------------- | ----------------------------- | ---------------- | ------------------------------------------------------------ |
-| `GET /health`                                                                               | none                          | —                | liveness only                                                |
-| `GET /vehicles`, `GET /vehicles/:id`                                                        | none                          | —                | public catalogue; see `API-AUDIT.md` B1 (no `status` filter) |
-| `GET /studio/models/:modelId/camera-presets`                                                | none                          | —                | read-only preset data                                        |
-| `POST /auth/login`                                                                          | none                          | —                | argon2id, timing-equalised, throttled                        |
-| `POST /auth/refresh`                                                                        | none (cookie)                 | —                | rotation with family revocation on reuse                     |
-| `POST /auth/logout`                                                                         | none (cookie)                 | —                | revokes the presented refresh token                          |
-| `GET /users/me`                                                                             | `JwtAuthGuard`                | —                | own record only                                              |
-| `GET /builds/:id/compare/:otherId`                                                          | `JwtAuthGuard`                | —                | UUID-validated params                                        |
-| `POST /media` (upload)                                                                      | `JwtAuthGuard` + `RolesGuard` | admin, moderator | the upload path described above                              |
-| `GET /media/:id/licence`                                                                    | `JwtAuthGuard` + `RolesGuard` | admin, moderator | class-level                                                  |
-| `PATCH /media/:id/licence/revoke`                                                           | `JwtAuthGuard` + `RolesGuard` | admin, moderator | class-level                                                  |
-| `GET /admin/items`, `PATCH /admin/items/:type/:id`                                          | `JwtAuthGuard` + `RolesGuard` | admin, moderator | audited                                                      |
-| `GET /admin`, `GET /admin/:id`, `PATCH /admin/:id/roles`, `POST /admin/:id/sessions/revoke` | `JwtAuthGuard` + `RolesGuard` | admin            | `LAST_ADMIN`, `CANNOT_CHANGE_OWN_ROLE`, audited              |
-
-Two things follow. First, **there is no unauthenticated write route**: the only `POST`s without a guard are the three
-auth routes, and they are the throttled ones. Second, the `marketplace`, `community` and `parts` modules are **empty
-shells** (`@Module({})` with a comment saying so), so the "user-supplied input" surface the phase 10 order worried
-about does not exist yet. The next controller added is the one that needs the metadata test from B2.
-
-### The remaining risk, stated once
-
-With eighteen routes, all of them read above, the surface is small enough that the two open items are the whole
-backlog: Swagger published in production (A1) and the rate limiter opening for writes during a Redis outage (A3).
-Everything else that looked like a finding turned out to be either correct or a design trade worth writing down.
-
 ## Not covered here (NOT RUN, phase 10 still open)
 
 - `auth.service.ts` beyond its transaction boundaries: refresh-token rotation, reuse detection, logout invalidation.

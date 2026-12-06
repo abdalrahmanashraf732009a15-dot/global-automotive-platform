@@ -17,12 +17,16 @@ modified.
 
 ## 2. Where the work is
 
-| Branch                       | Head                                           | What it is                                                                              | CI                                           |
-| ---------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `sprint/vision-reports`      | `4d224b7` → see the worklog for the exact head | the reports and the audit documents only                                                | not a PR, no run                             |
-| `sprint/vision-data-quality` | `a116eb4` (PR #70)                             | the reports plus the phase 3 CI wiring and the seed test suite                          | **8/8 PASS** on `925bb09`, run `47712701999` |
-| `sprint/rec-48`              | `ef66fb3`                                      | #48's three own commits replayed onto `main`, plus a CI step that runs its label test   | pushed, no PR opened (see §6)                |
-| `sprint/rec-54`              | `919d794`                                      | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json` | pushed, no PR opened                         |
+| Branch                       | Head                                                             | What it is                                                                              | CI                                                                           |
+| ---------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `sprint/vision-reports`      | docs only; the head moves with each report commit                | the reports and the audit documents only                                                | not a PR, so no hosted run; the same documents were proven in CI through #70 |
+| `sprint/vision-data-quality` | `925bb09` is the code head (PR #70); later commits are docs only | the reports plus the phase 3 CI wiring and the seed test suite                          | **8/8 PASS** on `925bb09`, run `47712701999`; only docs changed after it     |
+| `sprint/rec-48`              | `ef66fb3`                                                        | #48's three own commits replayed onto `main`, plus a CI step that runs its label test   | pushed, no PR opened (see §6)                                                |
+| `sprint/rec-54`              | `919d794`                                                        | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json` | pushed, no PR opened                                                         |
+
+The code SHAs that matter and do not move: **`925bb09`** (the tree that is 8/8 green in run `47712701999`),
+**`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`). Every commit after `925bb09` on either sprint branch
+changes `docs/reports/` only.
 
 PR #70 is titled **"SPRINT ARTIFACT — do not merge"** and exists only so that hosted CI runs the sprint's own
 artifacts on a real SHA. It is not a merge request.

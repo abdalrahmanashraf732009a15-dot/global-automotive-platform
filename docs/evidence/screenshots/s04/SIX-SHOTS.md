@@ -1,8 +1,9 @@
-# Six shots from head 98bb634
+# Six shots from head e94343f
 
 Six viewport captures of the Arabic pages, one file per shot, no resizing anywhere in the pipeline.
-Taken from the tree of head `98bb634` served at `http://localhost:3000` with the local API, headless
-Chromium, device pixel ratio 1, `fullPage: false` so each file is exactly one viewport.
+Taken from the tree of head `e94343f`, the head these files landed in, served at `http://localhost:3000`
+with the local API, headless Chromium, device pixel ratio 1, `fullPage: false` so each file is exactly
+one viewport.
 
 | File                            | Page                 | Viewport | DPR | Pixel dimensions |
 | ------------------------------- | -------------------- | -------- | --- | ---------------- |
@@ -17,5 +18,6 @@ Every pixel dimension in the last column was read back from the written file, no
 viewport. At DPR 1 the two agree by construction, and they were checked anyway.
 
 The compare heading in these shots is `مقارنة بين نسختين`, the string this head introduces. The 390
-compare shot also shows the clipped language control at the top of the page, which is a defect of main's
-header and is recorded in the defect register.
+compare shot also shows the clipped mobile menu summary in the header: `details.mmenu` is 68 px wide and
+القائمة does not fit, so the summary is clipped mid-word. That is a defect of main's header and not of
+this page, and it is recorded in the defect register as UI-05.

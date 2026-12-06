@@ -27,6 +27,11 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      - name: The 3D asset manifest still matches the GLBs on disk
+        run: |
+          node apps/web/scripts/gen-asset-manifest.mjs
+          pnpm exec prettier --write apps/web/public/models/asset_manifest.json
+          git diff --exit-code apps/web/public/models/asset_manifest.json
       - run: pnpm check:bidi
       - run: pnpm check:phase
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)

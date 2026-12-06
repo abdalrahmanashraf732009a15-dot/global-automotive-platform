@@ -40,7 +40,7 @@ Three things in this table are better than the industry norm:
 
 ## Findings
 
-### R1 — the credits show the attribution but not the modification (severity: medium, CC-BY-4.0 §3(a)(1)(B))
+### R1 — the credits show the attribution but not the modification (severity: medium, CC-BY-4.0 §3(a)(1)(B); **fixed on this branch**)
 
 CC-BY-4.0 requires that, when a work is modified, the credit indicate that it was. The record has a `changes` field
 that says exactly that ("Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2;

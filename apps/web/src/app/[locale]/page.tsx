@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CarArt } from '@/components/werks/CarArt';
 import { Chev, FeatureIcon } from '@/components/werks/Icons';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {

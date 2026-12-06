@@ -13,6 +13,9 @@ build** · **fixed in `<commit>`, rendering unverified**.
 | UI-02 | web, studio 3D viewer      | The coupe switch to High LOD takes 2.7x the SUV switch at first, and the second coupe switch takes 2.3x the first                                                     | real-device page (`apps/web/public/real-device`) served as a Drive-hosted HTML file, SM-A155F, run of 2026-12-04 16:08:47 UTC | open — the ratio did not reproduce on `777a192`; `firstFrameMs` is not a stable measure of switch cost; what remains to prove is a repeat on the device (Mali-G57), which this host cannot produce                                     |
 | UI-03 | web, studio 3D assets      | The coupe's low LOD is missing bodywork: black bands across the roof, down the rear quarter and over the rear glass that the high LOD does not have                   | head `777a192`, studio viewer at 1440x900, canvas captures of 2026-12-06 01:02                                                | open — present on main at `996f78a5`, so pre-existing and not introduced by this branch; same defect in `suv.low.glb`, clean in the two test vehicles; the file is `coupe.low.glb` and the pipeline that produced it is not identified |
 | UI-04 | web, studio 3D measurement | The switch harness measures the wrong interval: it reports the first frame and the next twenty, so a stall that lands after the boundary is recorded as a fast switch | head `777a192`, real-device page served locally, run of 2026-12-06 00:31-00:32 EET                                            | open — a defect in the instrument, not in the product; evidence is the third switch in that run, 1052 ms first frame with a 9411 ms worst frame in the next twenty                                                                     |
+| UI-05 | web, header at 390         | The mobile menu summary is clipped mid-word at 390: the box is 68 px wide and القائمة does not fit                                                                    | main at `996f78a5`, `/ar` at 390x844, 2026-12-06 09:32 EET; the same on this branch at `e94343f`                              | open — introduced by `f1452f1` on main; a pre-existing defect, not this branch's                                                                                                                                                       |
+| UI-06 | web, /ar/studio at 1440    | The نموذج مؤقت badge sits inline at the left edge of the yellow notice box instead of inside it                                                                       | main at `996f78a5`; this branch changes only the badge's text to Arabic                                                       | open — the placement is main's; the wording is this branch's and deliberate                                                                                                                                                            |
+| UI-07 | web, /ar/studio/compare    | The footer sits about two thirds down the page with page background below it                                                                                          | this branch before `59ee324`                                                                                                  | fixed in `59ee324` — the page renders inside the site container                                                                                                                                                                        |
 
 ## UI-01 — Latin car headings left-aligned in the Arabic pages
 
@@ -263,3 +266,47 @@ on its first number inherits the error.
 
 **State.** open. Not fixed here: the fix is to measure to a quiet period after the switch rather than to
 a frame count, and that change needs its own head and its own run.
+
+## UI-05 — the mobile menu summary is clipped at 390
+
+**Seen.** main at `996f78a5`, `/ar`, viewport 390x844, DPR 1, full-viewport capture:
+`docs/evidence/screenshots/s04/main-996f78a5-390x844.png`. The header shows a bordered box between the
+language switch and the brand whose text reads القا then a gap then ئمة: القائمة clipped mid-word.
+
+**Measured, not eyeballed.** On that page at 390 the header's `details.mmenu` is 68 px wide at x=126 and
+its `summary` carries القائمة; `elementFromPoint(160, 33)` and `(175, 33)` both return that summary, so
+the clipped box is the menu control and not the language switch. The language switch is 44 px at x=22 and
+its visible text is `EN`, which fits.
+
+**Attribution.** `f1452f1` ("feat(web): mobile menu below 760px, and a language switch whose name matches
+its label", 2026-12-04 22:01 +02) adds both the `details.mmenu` markup and the ten `.mmenu` CSS rules;
+its parent carries neither (`git show f1452f1^:apps/web/src/app/[locale]/layout.tsx` has no `mmenu`, and
+no later commit touches the `.mmenu` rules). So the control that clips is main's, introduced there, and
+the branch under review inherits it unchanged. The same clipping is visible on this branch at `e94343f`
+in `s04-ar-390x844.png`.
+
+**State.** open. Not fixed here: the summary needs a width that fits its text or a shorter label.
+
+## UI-06 — the placeholder badge sits outside the notice box
+
+**Seen.** `/ar/studio` at 1440x900. The badge reads نموذج مؤقت on this branch and `PLACEHOLDER` on main,
+and in both cases it sits inline at the left edge of the yellow notice box rather than inside it.
+
+**Attribution.** The placement is main's: main at `996f78a5` renders the same collision with the Latin
+badge. This branch changes the badge's text to Arabic, which is a deliberate string change, and does not
+move it.
+
+**State.** open. The placement is a layout fix that belongs to the studio page and is not made here.
+
+## UI-07 — the compare page footer sat two thirds down
+
+**Seen.** `/ar/studio/compare` at 1440x900 and 390x844, before `59ee324`: the footer sat about two thirds
+down the viewport with page background below it, because the page was not rendered inside the site
+container.
+
+**Fix.** `59ee324` ("fix(studio): render the compare page inside the site container") changes two lines
+of `apps/web/src/app/[locale]/studio/compare/page.tsx`. The six shots in
+`docs/evidence/screenshots/s04/SIX-SHOTS.md` are from a head that contains it, and the footer sits at the
+bottom of the page there.
+
+**State.** fixed in `59ee324`, rendering confirmed in the six shots at `e94343f`.

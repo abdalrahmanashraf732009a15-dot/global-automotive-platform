@@ -26,15 +26,12 @@ The hero is the owner's own pair of frames, supplied in chat on 2026-12-06: a de
 | public/images/hero/hero-rtl-mobile-1000.avif | AVIF | 1000x770  | 43,872  | AR mobile source (mirrored)        | same                                           |
 | public/images/hero/hero-rtl-mobile-1000.webp | WebP | 1000x770  | 74,418  | AR mobile source (mirrored)        | same                                           |
 | public/images/hero/hero-rtl-mobile-1000.jpg  | JPEG | 1000x770  | 129,672 | AR mobile fallback (mirrored)      | same                                           |
-| public/images/hero/hero-desktop.jpg          | JPEG | 1600x674  | 263,562 | none, superseded (his first photo) | same                                           |
-| public/images/hero/hero-desktop.webp         | WebP | 1600x674  | 151,838 | none, superseded                   | same                                           |
-| public/images/hero/hero-desktop.avif         | AVIF | 1600x674  | 80,809  | none, superseded                   | same                                           |
-| public/images/hero/hero-mobile.webp          | WebP | 700x674   | 71,998  | none, superseded                   | same                                           |
-| public/images/hero/hero-mobile.avif          | AVIF | 700x674   | 37,736  | none, superseded                   | same                                           |
 | public/images/sections/exterior.jpg          | JPEG | 506x196   | 17,272  | section card 1                     | same                                           |
 | public/images/sections/performance.jpg       | JPEG | 506x196   | 24,243  | section card 2                     | same                                           |
 | public/images/sections/exhaust.jpg           | JPEG | 506x196   | 15,121  | section card 3                     | same                                           |
 | public/images/sections/tyres.jpg             | JPEG | 506x196   | 15,666  | section card 4                     | same                                           |
 | public/images/sections/wash.jpg              | JPEG | 506x196   | 17,282  | section card 5                     | same                                           |
 
-Open items: brand marks visible in the images have not been reviewed (UNKNOWN). The card pictures are 2x upscales of a 253x98 crop and are soft on 2x and 3x screens. The five superseded hero files stay in the repo; they are unreferenced and were not deleted, so the earlier photograph can be restored by reverting the `HERO` constant. Generated hero candidates (A to H) were rejected by the owner on 2026-12-06, are not approved and are not in the repo; see the separate rejected entry in `docs/licenses/images.json`.
+Deleted on 2026-12-06: `public/images/hero/hero-desktop.jpg` (1600x674, 263,562 bytes), `hero-desktop.webp` (151,838), `hero-desktop.avif` (80,809), `hero-mobile.webp` (700x674, 71,998) and `hero-mobile.avif` (37,736). These were the hero files encoded from the owner's earlier 1600x674 photograph. They were deleted because nothing referenced them any more: the page, the CSS, the docs, the tests and the scripts all point at the `hero-<dir>-desktop` and `hero-<dir>-mobile-*` files listed above. The owner's earlier photograph is no longer in the repo; his current pair is the source of the eighteen files in the table.
+
+Open items: brand marks visible in the images have not been reviewed (UNKNOWN). The card pictures are 2x upscales of a 253x98 crop and are soft on 2x and 3x screens. Generated hero candidates (A to H) were rejected by the owner on 2026-12-06, are not approved and are not in the repo; see the separate rejected entry in `docs/licenses/images.json`.

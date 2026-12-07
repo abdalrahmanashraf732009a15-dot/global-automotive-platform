@@ -11,7 +11,7 @@
     "prebuild": "node scripts/check-phase.mjs",
     "prestart": "node scripts/check-phase.mjs",
     "test:phase": "node --test scripts/check-phase.test.mjs",
-    "test:unit": "node --test --experimental-strip-types scripts/lod-policy.test.mjs scripts/completeness.test.mjs scripts/car-filter.test.mjs"
+    "test:unit": "node --test --experimental-strip-types scripts/lod-policy.test.mjs scripts/completeness.test.mjs scripts/car-filter.test.mjs scripts/asset-manifest.test.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

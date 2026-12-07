@@ -50,14 +50,17 @@ export function findDataDir(
   );
 }
 
-let cached: { dataDir: string; datasetDir: string } | null = null;
+const cache = new Map<string, { dataDir: string; datasetDir: string }>();
 
 function roots(): { dataDir: string; datasetDir: string } {
-  if (!cached) {
-    const dataDir = findDataDir();
-    cached = { dataDir, datasetDir: join(dataDir, 'vehicles') };
-  }
-  return cached;
+  const override = process.env.GAP_DATA_DIR;
+  const key = `${resolve(process.cwd())}|${override ?? ''}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const dataDir = findDataDir();
+  const roots = { dataDir, datasetDir: join(dataDir, 'vehicles') };
+  cache.set(key, roots);
+  return roots;
 }
 
 /** The schema size comes from data/schema/fields.json, written by tools/dataset/export.py.
@@ -77,7 +80,7 @@ function schemaSize(): number {
   return size;
 }
 
-export function completenessByModel(): Record<string, Completeness> {
+function readCompleteness(): Record<string, Completeness> {
   const out: Record<string, Completeness> = {};
   const total = schemaSize();
   const { datasetDir } = roots();
@@ -118,4 +121,28 @@ export function completenessByModel(): Record<string, Completeness> {
     }
   }
   return out;
+}
+
+/** Why the badge map is empty, for tests and for anyone debugging a build. */
+export type CompletenessStatus =
+  { ok: true; models: Record<string, Completeness> } | { ok: false; reason: string };
+
+/** The same read, but it reports a missing dataset instead of throwing.
+ *
+ *  `/cars` must render with or without the dataset next to the app: a deployment that ships the
+ *  build without `data/` should show no completeness badge, not a 500. */
+export function completenessStatus(): CompletenessStatus {
+  try {
+    return { ok: true, models: readCompleteness() };
+  } catch (error) {
+    return { ok: false, reason: (error as Error).message };
+  }
+}
+
+/** Completeness per model, or an empty map when the dataset is not available.
+ *
+ *  Never throws: see `completenessStatus` for the reason it came back empty. */
+export function completenessByModel(): Record<string, Completeness> {
+  const status = completenessStatus();
+  return status.ok ? status.models : {};
 }

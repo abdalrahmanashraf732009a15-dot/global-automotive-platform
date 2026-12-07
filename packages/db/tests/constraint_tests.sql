@@ -559,4 +559,78 @@ SELECT expect_accept('standard 4: revoking a record for a product that is not of
  $$UPDATE compatibility_records SET verification_status='unverified'
    WHERE product_id='80000000-0000-0000-0000-000000000022' AND generation_id='30000000-0000-0000-0000-000000000004'$$);
 
+
+-- ---------- 0006: a catalogue row that can be thin ----------
+-- A row whose page publishes no powertrain is storable, and the state column cannot lie
+-- about the columns. The trims below hang off the same production year as the fixture.
+INSERT INTO trims (id,production_year_id,name,trim_kind) VALUES
+ ('30000000-0000-0000-0000-0000000000e1','30000000-0000-0000-0000-000000000006','Thin','named_trim'),
+ ('30000000-0000-0000-0000-0000000000e2','30000000-0000-0000-0000-000000000006','Thin two','named_trim'),
+ ('30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000006','Partial','named_trim');
+INSERT INTO trims (id,production_year_id,name,trim_kind) VALUES
+ ('30000000-0000-0000-0000-0000000000e4','30000000-0000-0000-0000-000000000006',NULL,'model_level');
+
+SELECT expect_accept('0006: a row with no powertrain at all is storable',
+ $$INSERT INTO vehicle_configurations (id,trim_id,powertrain_state)
+   VALUES ('30000000-0000-0000-0000-0000000000f1','30000000-0000-0000-0000-0000000000e1','unknown')$$);
+
+SELECT expect_reject_msg('0006: powertrain_state complete with a missing transmission is refused',
+ $$INSERT INTO vehicle_configurations (trim_id,engine_configuration_id,powertrain_state)
+   VALUES ('30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000009','complete')$$,
+ 'ck_vcfg_powertrain_state');
+
+SELECT expect_reject_msg('0006: powertrain_state unknown with an engine set is refused',
+ $$INSERT INTO vehicle_configurations (trim_id,engine_configuration_id,powertrain_state)
+   VALUES ('30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000009','unknown')$$,
+ 'ck_vcfg_powertrain_state');
+
+SELECT expect_accept('0006: a partial powertrain (engine only) is storable',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,powertrain_state)
+   VALUES ('30000000-0000-0000-0000-0000000000f2','30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000009','partial')$$);
+
+-- The 0003 key with placeholders: two thin rows in one production year with the same
+-- (absent) powertrain and the same (absent) dimensions are the same spec block.
+SELECT expect_reject_msg('0006: a second identical thin row in one production year is refused',
+ $$INSERT INTO vehicle_configurations (trim_id,powertrain_state)
+   VALUES ('30000000-0000-0000-0000-0000000000e2','unknown')$$,
+ 'spec block already stored');
+
+SELECT expect_reject_msg('0006: a non-value spec row may not carry a value',
+ $$INSERT INTO vehicle_specifications (vehicle_configuration_id,definition_id,value_number,value_state)
+   VALUES ('30000000-0000-0000-0000-0000000000f1','30000000-0000-0000-0000-00000000000d',1,'unavailable')$$,
+ 'ck_vspec_state_matches_value');
+
+SELECT expect_accept('0006: an unavailable spec row with no value is storable',
+ $$INSERT INTO vehicle_specifications (vehicle_configuration_id,definition_id,value_state,evidence)
+   VALUES ('30000000-0000-0000-0000-0000000000f1','30000000-0000-0000-0000-00000000000d','unavailable','No dimensions table in this brochure.')$$);
+
+SELECT expect_accept('0006: a production year with no model year is storable',
+ $$INSERT INTO production_years (generation_id,market_id,model_year)
+   VALUES ('30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000005',NULL)$$);
+
+SELECT expect_reject('0006: the same known model year twice in one market is still refused',
+ $$INSERT INTO production_years (generation_id,market_id,model_year)
+   VALUES ('30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000005',2021)$$);
+
+SELECT expect_reject_msg('0006: a named trim without a name is refused',
+ $$INSERT INTO trims (production_year_id,name,trim_kind)
+   VALUES ('30000000-0000-0000-0000-000000000006',NULL,'named_trim')$$,
+ 'ck_trim_name_matches_kind');
+
+SELECT expect_reject_msg('0006: a price row with no amount is refused',
+ $$INSERT INTO vehicle_prices (vehicle_configuration_id,market_id,currency,price_kind)
+   VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000005','EGP','official')$$,
+ 'ck_vprice_has_amount');
+
+SELECT expect_accept('0006: an official price row with a range is storable',
+ $$INSERT INTO vehicle_prices (vehicle_configuration_id,market_id,currency,amount_min,amount_max,price_kind)
+   VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000005','EGP',1000000,1200000,'official')$$);
+
+SELECT expect_reject_msg('0006: an import run with an unknown status is refused',
+ $$INSERT INTO dataset_import_runs (source_path,status) VALUES ('data','finished')$$,
+ 'ck_import_run_status');
+
+SELECT expect_accept('0006: an import run with a known status is storable',
+ $$INSERT INTO dataset_import_runs (source_path,status) VALUES ('data','completed')$$);
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

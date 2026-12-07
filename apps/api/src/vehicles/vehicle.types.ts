@@ -6,9 +6,17 @@ export class VehicleSummary {
   @ApiProperty() makeSlug!: string;
   @ApiProperty() model!: string;
   @ApiProperty() modelSlug!: string;
-  @ApiProperty() year!: number;
-  @ApiProperty() trim!: string;
+  /** null when the manufacturer's page prints no model year for this row. The dataset
+   *  records the absence; the API says so instead of inventing a year. */
+  @ApiProperty({ type: Number, nullable: true }) year!: number | null;
+  /** The trim/variant name, null for a model-level row (a page with no per-trim table). */
+  @ApiProperty({ type: String, nullable: true }) variant!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
+  @ApiProperty({
+    enum: ['complete', 'partial', 'unknown'],
+    description: 'Which powertrain components the source published for this row',
+  })
+  powertrainState!: string;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({
@@ -17,6 +25,10 @@ export class VehicleSummary {
   })
   contentLevel!: number;
   @ApiProperty({ example: 'verified' }) verificationStatus!: string;
+  @ApiProperty({ description: 'Specification facts this row carries a sourced value for' })
+  specsKnown!: number;
+  @ApiProperty({ description: 'Specification facts the schema defines for a row' })
+  specsTotal!: number;
 }
 
 export class VehicleSource {
@@ -26,8 +38,45 @@ export class VehicleSource {
   @ApiPropertyOptional({ type: String, nullable: true }) retrievedAt!: string | null;
 }
 
+/** One specification fact, with the state that says why it has no value when it has none. */
+export class VehicleSpec {
+  @ApiProperty() code!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) unit!: string | null;
+  @ApiProperty({ enum: ['value', 'unavailable', 'not_recorded', 'unknown', 'not_applicable'] })
+  state!: string;
+  @ApiProperty({ type: Number, nullable: true }) valueNumber!: number | null;
+  @ApiProperty({ type: String, nullable: true }) valueText!: string | null;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description:
+      'The printed line the value came from, or the reason the dataset recorded for its absence',
+  })
+  evidence!: string | null;
+  @ApiProperty({ type: String, nullable: true }) retrievedAt!: string | null;
+  @ApiProperty({ type: String, nullable: true }) sourceUrl!: string | null;
+}
+
+export class VehicleCompleteness {
+  @ApiProperty() value!: number;
+  @ApiProperty() unavailable!: number;
+  @ApiProperty() not_recorded!: number;
+  @ApiProperty() unknown!: number;
+  @ApiProperty() not_applicable!: number;
+  @ApiProperty() total!: number;
+}
+
+export class VehiclePrice {
+  @ApiProperty() currency!: string;
+  @ApiProperty({ type: Number, nullable: true }) amountMin!: number | null;
+  @ApiProperty({ type: Number, nullable: true }) amountMax!: number | null;
+  @ApiProperty({ enum: ['official', 'dealer'] }) priceKind!: string;
+  @ApiProperty({ type: String, nullable: true }) retrievedAt!: string | null;
+}
+
 export class VehicleDetail extends VehicleSummary {
-  @ApiProperty() market!: string;
+  @ApiProperty({ type: String, nullable: true }) market!: string | null;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
   @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<
@@ -45,6 +94,14 @@ export class VehicleDetail extends VehicleSummary {
     description: 'Only images with an approved licence. Empty when none exist.',
   })
   media!: unknown[];
+  @ApiProperty({
+    type: VehicleSpec,
+    isArray: true,
+    description: 'Every specification the schema defines, each with its state and evidence',
+  })
+  specs!: VehicleSpec[];
+  @ApiProperty({ type: VehicleCompleteness }) completeness!: VehicleCompleteness;
+  @ApiProperty({ type: VehiclePrice, isArray: true }) prices!: VehiclePrice[];
 }
 
 export class VehicleList {

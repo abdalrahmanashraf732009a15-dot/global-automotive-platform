@@ -1,8 +1,20 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
 
+/** The catalogue's list query. Every filter runs in SQL: the web app may not filter a page
+ *  it has already fetched, because a page is not the catalogue. */
 export class ListVehiclesDto {
+  @ApiPropertyOptional({
+    description:
+      'Free text over the make, the model and the variant name. Case-insensitive, substring, and Arabic letter variants are folded, so "كورلا" finds "كورولا".',
+    maxLength: 80,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  q?: string;
+
   @ApiPropertyOptional({ description: 'Brand slug, for example "honda"', maxLength: 64 })
   @IsOptional()
   @IsString()
@@ -18,17 +30,49 @@ export class ListVehiclesDto {
   @Max(2100)
   year?: number;
 
-  @ApiPropertyOptional({
-    minimum: 1,
-    maximum: 5,
-    description: 'Minimum EFFECTIVE content level (see GET /vehicles/:id)',
-  })
+  @ApiPropertyOptional({ description: 'Market code, for example "EG"', maxLength: 10 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(10)
+  market?: string;
+
+  @ApiPropertyOptional({ description: 'Body style as printed, matched as a substring' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  bodyStyle?: string;
+
+  @ApiPropertyOptional({ enum: ['petrol', 'diesel', 'hybrid', 'electric'] })
+  @IsOptional()
+  @IsIn(['petrol', 'diesel', 'hybrid', 'electric'])
+  fuel?: string;
+
+  @ApiPropertyOptional({ enum: ['manual', 'automatic', 'cvt', 'dct'] })
+  @IsOptional()
+  @IsIn(['manual', 'automatic', 'cvt', 'dct'])
+  transmission?: string;
+
+  @ApiPropertyOptional({ enum: ['AWD', 'FWD', 'RWD'] })
+  @IsOptional()
+  @IsIn(['AWD', 'FWD', 'RWD'])
+  drivetrain?: string;
+
+  @ApiPropertyOptional({ minimum: 1, maximum: 5, description: 'Minimum EFFECTIVE content level' })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(5)
   minLevel?: number;
+
+  @ApiPropertyOptional({
+    enum: ['relevance', 'make', 'year_desc', 'year_asc'],
+    default: 'relevance',
+    description: 'relevance is make, then model, then newest year first',
+  })
+  @IsOptional()
+  @IsIn(['relevance', 'make', 'year_desc', 'year_asc'])
+  sort: string = 'relevance';
 
   @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
   @IsOptional()

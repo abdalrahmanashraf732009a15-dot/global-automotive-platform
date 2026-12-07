@@ -34,4 +34,15 @@ const windowsMeta: string = 'file:///C:/Users/owner/gap/packages/db/src/seed.ts'
 const builtWindows: string = `file://${windowsArgv1}`;
 assert.equal(builtWindows === windowsMeta, false, 'on Windows the hand-built string never matches');
 
+// A path a hand-built `file://${argv1}` string mangles on every platform: pathToFileURL encodes
+// the space as %20, so the old comparison returns false for a file that IS the entry.
+const spaced = fileURLToPath(new URL('./a file with a space.ts', import.meta.url));
+const spacedUrl = pathToFileURL(spaced).href;
+assert.equal(`file://${spaced}` === spacedUrl, false, 'the hand-built string mangles a space');
+assert.equal(
+  isDirectInvocation(spacedUrl, spaced),
+  true,
+  'a path with a space is still a direct invocation',
+);
+
 console.log('is-main: direct invocation true, import false, old Windows form never equal');

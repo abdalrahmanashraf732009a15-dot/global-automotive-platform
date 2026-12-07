@@ -22,8 +22,9 @@ Every URL clears every threshold, and accessibility and SEO clear them at 100.
 
 **These are not user numbers, and the repo does not pretend they are.** They come from `next start` on a GitHub runner,
 with Lighthouse's simulated mobile throttling, the API and the database on the same machine, and no CDN. They are a
-regression detector. The only real-device numbers in the repo are the owner's Galaxy A15 run in
-`docs/REAL_DEVICE_SHEET.md`, and that sheet says plainly what it does and does not prove.
+regression detector. The real-device numbers in the repo are in `docs/REAL_DEVICE_SHEET.md`: nine `/studio/measure`
+runs on the owner's Galaxy A15 at `8525b8b`, three per detail level, and an older run on the non-shipping real-device
+page. That sheet says plainly what each of them does and does not prove.
 
 ## Findings
 

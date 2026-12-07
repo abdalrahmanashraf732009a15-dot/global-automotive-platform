@@ -3,19 +3,30 @@ import Link from 'next/link';
 import { Chev, FeatureIcon } from '@/components/werks/Icons';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import { SectionsRow } from '@/components/werks/SectionsRow';
+import {
+  HeightSteps,
+  PaintSwatches,
+  PartCategories,
+  WheelSet,
+} from '@/components/werks/OptionThumb';
 
 /* The owner's own reference design for the home page, applied 2026-12-07:
- * 01 hero · service strip · main sections · 03 modifications · 04 garage · footer.
+ * 01 hero · service strip · main sections · 02 catalog · 03 studio ·
+ * 04 modifications · 05 garage · footer.
  * The footer is rendered by the locale layout so every route shares it.
  *
- * The reference drops the catalog and studio teaser bands the identity build
- * carried; both are still one click away in the nav and live on their own
- * routes. Nothing on this page is invented here: every string comes from
+ * The catalog and studio bands are the approved design's own bands. An earlier
+ * version of this page dropped them because the owner's laptop reference drawing
+ * covered only the hero, the sections strip and the two later bands, and that
+ * omission was taken as the new shape without asking. The owner has ruled the
+ * removal unapproved: both bands are back, each with a link to the page it
+ * introduces. Nothing on this page is invented here: every string comes from
  * messages/<locale>.json under the `werks` namespace.
  */
 
 type Feature = { k: string; t: string; s: string };
 type SectionCard = { t: string };
+type StudioCard = { k: string; h: string; p: string };
 
 /* The hero photographs, in one place. The owner supplied two frames on
    2026-12-06: a wide desktop frame (1916x821) and a tall mobile frame
@@ -53,6 +64,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      and they live beside the page under public/images/sections and
      public/images/home. */
   const sectionImages = ['exterior', 'performance', 'exhaust', 'tyres', 'wash', 'film'];
+
+  /* The two approved bands. The catalog band lists the marques wave 1 carries;
+     the studio band previews the four steps, each with a picture of the thing it
+     sells (the studio's own paints, its three wheel designs, and diagrams for
+     the two steps the viewer does not implement yet). */
+  const brands = t.raw('catalog.brands') as string[];
+  const cards = t.raw('studio.cards') as StudioCard[];
+  const thumbs = [
+    <PaintSwatches key="paint" label={t('thumbs.paint')} />,
+    <WheelSet key="wheels" label={t('thumbs.wheels')} />,
+    <HeightSteps key="height" label={t('thumbs.height')} />,
+    <PartCategories key="parts" label={t('thumbs.parts')} />,
+  ];
 
   return (
     <>
@@ -181,7 +205,71 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* 03 — modifications */}
+      {/* 02 — catalog */}
+      <section className="sec sec-band" id="catalog" aria-labelledby="catalog-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <p>
+              <span className="num">{t('catalog.num')}</span>
+              <span className="label">{t('catalog.label')}</span>
+            </p>
+            <h2 id="catalog-title">{t('catalog.h2')}</h2>
+            <p>
+              <Mixed text={t('catalog.p')} />
+            </p>
+            {/* The band's own way in: the catalogue is where every marque it
+                names is actually listed. */}
+            <p>
+              <Link className="pill" href={`/${locale}/cars`}>
+                {t('sections.all')}
+                <Chev className="chev" />
+              </Link>
+            </p>
+          </div>
+          <ul className="brands">
+            {brands.map((b) => (
+              <li className="brand-item" key={b}>
+                <span className="bn">
+                  <Latin>{b}</Latin>
+                </span>
+                <em>{t('catalog.wave')}</em>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 03 — studio */}
+      <section className="sec sec-band" id="studio" aria-labelledby="studio-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <p>
+              <span className="num">{t('studio.num')}</span>
+              <span className="label">{t('studio.label')}</span>
+            </p>
+            <h2 id="studio-title">{t('studio.h2')}</h2>
+            <p>{t('studio.p')}</p>
+            <p>
+              <Link className="pill" href={`/${locale}/studio`}>
+                {t('sections.all')}
+                <Chev className="chev" />
+              </Link>
+            </p>
+          </div>
+          <div className="grid4">
+            {cards.map((c, i) => (
+              <article key={c.k}>
+                {thumbs[i]}
+                <span className="k">{c.k}</span>
+                <h3>{c.h}</h3>
+                <p>{c.p}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 04 — modifications */}
       <section className="sec sec-band" id="modifications" aria-labelledby="mods-title">
         <div className="wrap">
           <article className="band">
@@ -220,7 +308,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* 04 — garage */}
+      {/* 05 — garage */}
       <section className="sec sec-band" id="garage" aria-labelledby="garage-title">
         <div className="wrap">
           <article className="band">

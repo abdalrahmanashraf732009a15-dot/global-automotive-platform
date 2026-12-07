@@ -70,7 +70,7 @@ jobs:
         run: python3 tools/dataset/quality_selftest.py
       - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
         run: python3 tools/dataset/quality.py
-      - name: Row counts add up (142 -> 133 -> 93 -> 76)
+      - name: Row counts add up (152 -> 143 -> 95 -> 86)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)
         run: python3 tools/dataset/test_rowcounts.py
@@ -87,7 +87,7 @@ jobs:
           fi
 
   database:
-    name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 112 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     services:
       postgres:

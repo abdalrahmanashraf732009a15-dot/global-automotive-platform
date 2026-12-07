@@ -44,14 +44,11 @@ test.describe('cars list and detail', () => {
   test('list shows the five seeded cars and the make filter works', async ({ page }) => {
     await page.goto('/en/cars');
     await expect(page.locator('h1')).toBeVisible();
-    const cards = page.locator('main a.card');
+    const cards = page.locator('main article.car-card');
     await expect(cards).toHaveCount(5);
     await shot(page, 'cars-en-1280');
-    // filter by make (client-side, static page)
-    await page
-      .getByRole('navigation', { name: 'Make' })
-      .getByRole('link', { name: 'Honda' })
-      .click();
+    // filter by make: the reference's filter bar is a select, and picking one writes ?make= to the URL
+    await page.locator('#f-make').selectOption('honda');
     await expect(cards).toHaveCount(2);
     await expect(page).toHaveURL(/make=honda/);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -61,7 +58,7 @@ test.describe('cars list and detail', () => {
   test('every car detail page renders, and unknown values say so', async ({ page }) => {
     await page.goto('/en/cars');
     const hrefs = await page
-      .locator('main a.card')
+      .locator('main article.car-card a.car-cta')
       .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string));
     expect(hrefs).toHaveLength(5);
     let pagesWithUnknown = 0;
@@ -81,6 +78,7 @@ test.describe('cars list and detail', () => {
     const res = await page.goto('/en/cars/00000000-0000-4000-8000-000000000000');
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toHaveText('404');
+    await expect(page.locator('.nf-title')).toHaveText('Page not found');
   });
 });
 
@@ -123,6 +121,7 @@ test.describe('language switch, RTL and keyboard', () => {
     const res = await page.goto('/ar/no-such-page');
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toHaveText('404');
+    await expect(page.locator('.nf-title')).toHaveText('الصفحة مش موجودة');
   });
 });
 

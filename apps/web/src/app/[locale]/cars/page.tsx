@@ -3,7 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listVehicles } from '@/lib/api';
 import CarsBrowser from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
+import { MobileTabBar } from '@/components/werks/MobileTabBar';
 import { completenessByModel } from '@/lib/completeness';
+import { photoManifest } from '@/lib/car-photos';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -28,29 +30,73 @@ export async function generateMetadata({
   };
 }
 
-// Static page (like the car detail page): async server pages get their
-// metadata streamed into <body>, which Lighthouse (and HTML-limited bots)
-// never see. The ?make= filter runs client-side in CarsBrowser, which also
-// makes it work on the static Netlify export where no server exists.
-//
-// No Suspense boundary here on purpose. useSearchParams suspends during
-// prerender, so wrapping the list in a boundary shipped the fallback as the
-// HTML and made React replace that whole subtree at hydration; the replacement
-// was charged to the largest-contentful paint of the first card heading
-// (observed 221 ms, simulated 3321 ms, docs/reports/PERFORMANCE-AUDIT.md).
-// CarsBrowser reads ?make= after mount instead, so the prerendered HTML is the
-// final DOM.
+/* The owner's three car photographs and the three brand marks are cut from his
+   own catalogue mockup (2026-12-07) and stay exactly as they are, because he
+   asked for that. Any other car takes its picture from the manifest a separate
+   sourcing pass lands at public/images/cars/manifest.json (vehicle id to file).
+   Until that manifest holds a car, its card carries no picture box at all: he
+   rejected every drawn or invented stand-in for a car photograph.
+   Rights status of the three mockup pictures is OWNER STATEMENT, NEEDS
+   VERIFICATION; see docs/licenses/images.json and docs/licenses/IMAGE-LOG.md. */
+const MUSTANG = '/images/catalog/mustang.jpg';
+const MX5 = '/images/catalog/mx5.jpg';
+const CIVIC = '/images/catalog/civic.jpg';
+
+function photoFor(make: string, model: string): string | undefined {
+  const k = `${make} ${model}`.toLowerCase();
+  if (k.includes('mustang')) return MUSTANG;
+  if (k.includes('mx-5') || k.includes('mx5') || k.includes('miata')) return MX5;
+  if (k.includes('civic')) return CIVIC;
+  return undefined;
+}
+
+const LOGOS: Record<string, string> = {
+  ford: '/images/catalog/logo-ford.png',
+  mazda: '/images/catalog/logo-mazda.png',
+  honda: '/images/catalog/logo-honda.png',
+};
+
 export default async function Cars({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('cars');
   const { items } = await listVehicles();
   const completeness = completenessByModel();
-  const makes = [...new Set(items.map((v) => v.make))];
+  const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
+
+  // The sourced photographs first, then the owner's own three on top of them.
+  const photos: Record<string, string> = { ...photoManifest() };
+  for (const v of items) {
+    const p = photoFor(v.make, v.model);
+    if (p) photos[v.id] = p;
+  }
+  const logos: Record<string, string> = {};
+  for (const v of items) {
+    const l = LOGOS[v.make.toLowerCase()];
+    if (l) logos[v.make.toLowerCase()] = l;
+  }
+
   return (
     <PageShell>
-      <h1>{t('title')}</h1>
-      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      <section className="cat-hero">
+        <div>
+          <h1>
+            {t('heroTitle1')} <span className="accent">{t('heroTitle2')}</span>
+          </h1>
+          <p>{t('heroLede')}</p>
+        </div>
+      </section>
+      <div className="cat-body">
+        <CarsBrowser
+          locale={locale}
+          items={items}
+          makes={makes}
+          completeness={completeness}
+          photos={photos}
+          logos={logos}
+        />
+      </div>
+      <MobileTabBar locale={locale} active="cars" />
     </PageShell>
   );
 }

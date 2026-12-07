@@ -39,3 +39,12 @@ Open items: brand marks visible in the images have not been reviewed (UNKNOWN). 
 ## Added 2026-12-07 with the owner's reference design
 
 The owner sent the laptop layout of the home page on 2026-12-07 and asked for it as drawn. Three pictures were cut from his own 1600x900 mockups: the protection-film card photo, the left half of the 03 modifications band, and the left half of the 04 garage band. The garage crop had the mockup's own red "open the studio" button inside it; it is painted out with a dark corner vignette so the page's real link is the only button on the picture. All three are crops of a screen-resolution mockup and are soft on 2x and 3x screens. The brand marks visible in them (MANSORY, AC Schnitzer, Brabus, Akrapovič, Brembo, KW, BBS) have not been reviewed.
+
+## 2026-12-07 — catalogue cards and brand marks
+
+Cut from the owner's own catalogue mockup (1600x900) he sent in chat:
+`mustang.jpg`, `mx5.jpg`, `civic.jpg` (the three card photographs) and
+`logo-ford.png`, `logo-mazda.png`, `logo-honda.png` (the three brand marks).
+Every other car in the catalogue has no photograph and its card carries no
+picture area, because the owner asked for no empty car slots. Owner statement
+received 2026-12-07; not legally verified.

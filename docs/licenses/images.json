@@ -119,6 +119,30 @@
       ],
       "source": "Owner's own original production: cut from the home and lower-home mockups he supplied on 2026-12-07.",
       "ownershipConfirmation": "The mockups are the owner's own; he supplied them in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
+    },
+    {
+      "id": "img-catalog-cards-and-marks",
+      "title": "Catalogue: the three car photographs and the three brand marks on the cards",
+      "author": "Project owner (his own original production; catalogue mockup supplied by him in chat on 2026-12-07, not legally verified)",
+      "sourceUrl": null,
+      "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-07",
+      "changes": "Cut from the 1600x900 catalogue mockup the owner sent in chat on 2026-12-07. mustang.jpg, mx5.jpg and civic.jpg are the three card photographs, cropped below the mockup's own heart and logo row and above its car name so the page draws its own controls. logo-ford.png, logo-mazda.png and logo-honda.png are the three brand marks cropped from the same cards. All six are soft on high-density screens: the mockup is 1600px wide for a 1440px layout.",
+      "logoCheck": "NOT CHECKED: the marks are Ford, Mazda and Honda. The mockup shows no other brand, and no other car in the catalogue has a photograph or a mark.",
+      "approvalStatus": "OWNER STATEMENT RECEIVED (2026-12-07); NOT LEGALLY VERIFIED",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/catalog/mustang.jpg",
+        "apps/web/public/images/catalog/mx5.jpg",
+        "apps/web/public/images/catalog/civic.jpg",
+        "apps/web/public/images/catalog/logo-ford.png",
+        "apps/web/public/images/catalog/logo-mazda.png",
+        "apps/web/public/images/catalog/logo-honda.png"
+      ],
+      "source": "Owner's own original production: cut from the catalogue mockup he supplied on 2026-12-07.",
+      "ownershipConfirmation": "The mockup is the owner's own; he supplied it in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
     }
   ]
 }

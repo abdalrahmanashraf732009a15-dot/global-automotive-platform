@@ -45,6 +45,7 @@
       "unavailable": [
         "body_style",
         "fuel_type",
+        "electrification",
         "displacement_l",
         "displacement_cc",
         "cylinders",
@@ -55,6 +56,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "drivetrain",
+        "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",

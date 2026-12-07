@@ -62,6 +62,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Validation flags match the committed baseline
         run: python3 tools/dataset/validate.py --baseline
+      - name: Every value carries a source URL, a retrieval date and page evidence
+        run: python3 tools/dataset/verify.py
       - name: Every value has a source, and the totals match the baseline
         run: python3 tools/dataset/invariants.py
       - name: The data-quality gate refuses provable contradictions (its own self-test first)

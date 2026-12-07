@@ -76,6 +76,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -83,6 +84,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "drivetrain",
+        "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
@@ -172,6 +174,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -179,6 +182,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "drivetrain",
+        "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
@@ -268,6 +272,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_cc",
         "power_basis",
         "power_ps",
@@ -275,6 +280,7 @@
         "torque_front_nm",
         "torque_rear_nm",
         "drivetrain",
+        "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",

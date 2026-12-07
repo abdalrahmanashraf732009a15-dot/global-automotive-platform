@@ -144,6 +144,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_l",
         "power_ps",
         "torque_front_nm",
@@ -325,6 +326,7 @@
       },
       "unavailable": [
         "body_style",
+        "electrification",
         "displacement_l",
         "power_ps",
         "torque_front_nm",

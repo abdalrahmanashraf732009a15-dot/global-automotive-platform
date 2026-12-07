@@ -76,122 +76,69 @@ so the number to watch is whatever that script allows.
 - Audit the axe results beyond their scores: the artifact carries `docs/evidence/axe/*.json` in a separate artifact
   (`axe-json`) which this phase did not open.
 
-## Where the /ar/cars LCP number comes from (measured 2026-12-07, run 47718989368)
+## P1, now measured by the gate itself — corrected against the logs (2026-12-07)
 
-The gate reports two different numbers for the same page, and the gap between them is the finding:
+The metric gate reads LCP, CLS and TBT medians per URL. Its first run failed one URL. Every figure below is taken from
+the job log of the run named, because the log and the artifact are the source of truth: where an earlier revision of
+this document disagreed with them, the log wins.
 
-| URL                | observed LCP | simulated LCP | TBT    |
-| ------------------ | ------------ | ------------- | ------ |
-| /ar                | 186 ms       | 1438 ms       | 44 ms  |
-| /en                | 179 ms       | 1437 ms       | 107 ms |
-| **/ar/cars**       | **221 ms**   | **3321 ms**   | 83 ms  |
-| /ar/cars/:id       | 125 ms       | 765 ms        | 130 ms |
-| /ar/studio         | 106 ms       | 986 ms        | 113 ms |
-| /ar/studio/compare | 101 ms       | 762 ms        | 65 ms  |
-| /en/studio         | 132 ms       | 909 ms        | 106 ms |
-| /en/studio/compare | 85 ms        | 766 ms        | 90 ms  |
+| `/ar/cars`              | before the fix — run `47718989368`, head `3b79c7e`              | after the fix — run `47719765517`, head `17c75c0`           |
+| ----------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
+| performance (composite) | **0.930** (runs 0.93, 0.96, 0.92)                               | 1.000 (runs 1.00, 1.00, 1.00)                               |
+| LCP, simulated median   | **3174.9 ms** (3174.869, 2725.887, 3320.999), limit 2500 — FAIL | **760.3 ms** (761.536, 759.901, 760.286), limit 2500 — PASS |
+| LCP, observed           | 221 ms                                                          | 86 ms                                                       |
+| CLS                     | 0.0 (samples 0.017, 0.017, 0.017)                               | 0.0 (samples 0.017, 0.017, 0.017)                           |
+| TBT                     | **83.0 ms** (samples 65, 99, 83)                                | 50.0 ms (samples 49, 50, 55)                                |
 
-Observed LCP on `/ar/cars` is 221 ms. Nothing paints slowly for a real user on that page in the
-lab run. The 3174.9 ms median the gate fails on is Lighthouse's simulated (Lantern) estimate, and
-`/ar/cars` is a 2.3x outlier against every other URL in the set.
+Two numbers in the first version of this section were wrong and are corrected here: the pre-fix composite was
+**0.930**, not 1.00, and the pre-fix TBT was **83.0 ms**, not 50 ms. Those 1.00 and 50 ms figures are the post-fix
+values. The 0.930 matters, because it is the whole point of P1: a composite of 0.93 clears the 0.90 floor while LCP sat
+27 % above the 2.5 s limit, so the old gate had nothing to say about the page a visitor waits on.
 
-### The levers were checked, and they are already clean
+### What the fix was
 
-From the same report, for `/ar/cars`: zero image requests (so no image dimensions or fetch
-priority to set), zero render-blocking resources, all fifteen `@font-face` rules already carry
-`font-display: swap` and the Arabic face completes in 87 ms, bootup time 0.3 s, main-thread work
-0.7 s, TBT 83 ms, 328 KiB total transfer. The page has no image, font, deferral or blocking-order
-work left to do.
+The first guess in this document — that the LCP element is text with a web font, so look at the font path — was wrong,
+and the measurements said so: the page requests no images, has no render-blocking resources, and all fifteen
+`@font-face` rules already carry `font-display: swap`. What the numbers did show is that observed LCP was 221 ms while
+the simulated median was 3174.9 ms, and that `/ar/cars` was a 2.3× outlier against every other URL in the set. It was
+also the only page in the app with a Suspense boundary (`rg -l Suspense apps/web/src/app` returns exactly that file).
+The boundary's fallback was the HTML, so React replaced the whole card grid at hydration and the replacement was charged
+to the first card heading's LCP. `17c75c0` removes the boundary and reads `?make=` after mount: 3174.9 ms to 760.3 ms on
+the same profile, with observed LCP 221 ms to 86 ms.
 
-### What correlates with the outlier
+### `/en/studio` moved, and the earlier "nothing regressed" claim was too strong
 
-`rg -l Suspense apps/web/src/app` returns exactly one file: `apps/web/src/app/[locale]/cars/page.tsx`.
-`/ar/cars` is the only page in the set with a Suspense boundary, and it is the only page whose
-simulated LCP departs from the 760-1440 ms band the rest of the app sits in.
+The reviewer's figures for this page are 909.1 ms and 985.8 ms. What the logs contain: in the before run the three
+`/en/studio` LCP samples were 984.451, 985.551 and **909.119** (median 984.5 ms); in the after run they were 984.397,
+984.808 and **985.807** (median 984.8 ms). So 909.1 and 985.8 are individual samples rather than medians, and the
+medians moved by +0.3 ms. The later five-run gates on the fixed tree read 984.1 ms (run `47721228092`) and 983.6 ms
+(run `47726231426`), both far inside the 2500 ms limit.
 
-The page is prerendered, so the boundary's fallback (`<CarsListView>` with the full unfiltered
-list) is what ships in the HTML, and the resolved content replaces it at hydration. The LCP element
-is a card heading inside that boundary (`ul.grid > li > a.card > h2`, 334x29 px). Lantern charges
-the boundary's DOM replacement to that node, which is how a 221 ms observed paint becomes a
-3321 ms simulated LCP.
+The honest wording, which replaces the earlier "no other URL regressed": no page is proven unchanged by these runs, the
+one page that changed decisively is `/ar/cars` and it improved, and every other URL's movement is smaller than the
+run-to-run spread these runs themselves show (the same URL's TBT samples have spanned 329 ms to 34.5 ms).
 
-### The fix, measured
+### Why the full workflow was red on `17c75c0`
 
-Removing the boundary means reading `?make=` after mount instead of through `useSearchParams`, so
-the prerendered HTML is the final DOM and hydration patches nothing. Done in `17c75c0`; the page's
-design note was rewritten in the same commit to describe what the code now does.
+The Lighthouse job in run `47719765517` passed. The workflow failed in "Lint, format, types", because Prettier wanted to
+reformat a markdown table in this file. It was a documentation formatting failure, not a Lighthouse or performance
+failure; it was fixed in `f803a3f`.
 
-|                       | before (`3b79c7e`, run 47718989368)      | after (`17c75c0`, run 47719765517)       |
-| --------------------- | ---------------------------------------- | ---------------------------------------- |
-| `/ar/cars` LCP median | 3174.9 ms (3174.869, 2725.887, 3320.999) | **760.3 ms** (761.536, 759.901, 760.286) |
-| `/ar/cars` CLS median | 0.017                                    | 0.017                                    |
-| `/ar/cars` TBT median | 50 ms                                    | 50 ms                                    |
-| `/ar/cars` scores     | perf/BP/SEO 1.00                         | perf/a11y/BP/SEO 1.00                    |
+### The runs and artifacts behind these numbers
 
-No other URL regressed in the same run: `/ar/cars/:id` 762.0 ms, `/ar/studio` 986.4 ms,
-`/en/studio` 984.8 ms, both `/studio/compare` pages 760.1-761.9 ms, all with accessibility 1.00.
+- before: run `47718989368`, artifact `lighthouse-reports` (`lh_ar_cars.json` observed LCP 221 ms, simulated 3321 ms)
+- after: run `47719765517`, artifact `lighthouse-reports` (`lh_ar_cars.json` observed LCP 86 ms, simulated 760 ms)
+- five-run gates on the fixed tree: runs `47721228092` (`/ar/cars` 767.0 ms, `/en/studio` 984.1 ms) and `47726231426`
+  (`/ar/cars` 763.2 ms, `/en/studio` 983.6 ms)
 
-The fix is a 4.2x reduction on the page that failed, and it is a real change in what the browser
-does (no subtree replacement at hydration), not a change in what the gate measures. The gate still
-reads simulated LCP at the 2500 ms limit.
+The gate takes the median of **five** runs per URL, not three. Single samples move enough that a three-sample median
+is fragile: within one run on one URL the TBT samples were 65, 99 and 83 ms (run `47718989368`), and the `/en/studio`
+LCP samples above ran 909.1 to 985.8 ms. Five samples against unchanged limits (LCP 2500 ms, CLS 0.1, TBT 300 ms,
+composite floors 0.90 / 1.00 / 0.95 / 1.00) measure the same standard more reliably; the runs behind the five-sample
+medians are listed above.
 
-The alternative — gating observed LCP instead of simulated — would also have passed at 221 ms, but
-it changes what the gate measures. Not done.
+## Where the gate lives
 
-### The gate is noisy, and that is its own finding
-
-The same tree produced two different verdicts in consecutive runs:
-
-| Run         | SHA                   | `/ar` result                                                                                |
-| ----------- | --------------------- | ------------------------------------------------------------------------------------------- |
-| 47719765517 | `17c75c0`             | performance 1.00, TBT 44 ms, PASS                                                           |
-| 47720340564 | `5bcc8b5` (docs only) | performance 0.870 (0.77, 0.87, 1.00), TBT median 508.5 ms (1138.049, 508.500, 38.500), FAIL |
-
-Nothing in `5bcc8b5` touches application code. Within the failing run the three TBT samples for the
-same URL span 1138 ms to 38.5 ms, a 30x spread, so the median of three on a shared runner is not a
-stable estimate at a 300 ms limit. The `/ar/cars` result this gate was added for was not the failure
-in that run: it passed again.
-
-### The change this justified: five runs, same limits
-
-`runs` in `apps/web/lighthouse.config.json` goes from 3 to 5. Every threshold is untouched: LCP
-2500 ms, CLS 0.1, TBT 300 ms, and the composite floors of 0.90 / 1.00 / 0.95 / 1.00. A larger sample
-against the same limits measures the same standard more reliably; it does not lower it. There is no
-"two of three must fail" escape: if the median of five is over a limit, the gate is red.
-
-The evidence for the change, in one line each: inside run 47720340564 the three TBT samples for
-`/ar` spanned 1138.049 ms to 38.500 ms; `/ar` scored 1.00 with 44 ms TBT in run 47719765517 and
-0.870 with a 508.5 ms median in run 47720340564, on identical application code.
-
-Cost, measured rather than estimated: the two whole-workflow runs above took 4m26s and 4m46s. The
-Lighthouse step inside them covered 8 URLs at 3 runs each in roughly 100 s, so five runs adds about
-70 s to that job. The job's display name still says "median of 3"; renaming it needs a check of
-branch protection's required-check names, which this token cannot read, so it is left alone and
-recorded here instead.
-
-## The first-load JS budget (added 2026-12-07)
-
-The build job captured the `next build` route table for its job summary and nothing checked it, so a
-page could grow without limit and the build stayed green. `apps/web/bundle-budget.json` now holds a
-baseline per route, `apps/web/scripts/check-bundle-budget.mjs` reads the same table CI already
-captures, and the web build job runs it right after the build.
-
-Baselines, measured in run 47725235638 on `fcd0432c`, in kB of first-load JS: `/cars` 120,
-`/cars/[id]` 107, `/studio` 105, `/studio/measure` 106, `/studio/compare` 103, `/admin` 103,
-`/admin/users` 117, `/admin/moderation` 117, `/admin/parts` 103, `/login` 117, `/[locale]` 106,
-`/_not-found` 104, the three `/api` handlers 103 each, `/icon.svg` 0, `/robots.txt` 103, and the
-chunk shared by every route 103. A route may grow by `allowanceKb` (8) before the gate fails.
-
-It fails in three ways, and the third is what makes it worth having:
-
-1. a route above baseline + allowance;
-2. a route with no baseline, so a new page cannot slip in unmeasured;
-3. a log with no route table at all, so a broken build log cannot pass a gate that measured nothing.
-
-On its first run it failed on six routes with no baseline (`/[locale]/login`, the three `/api`
-handlers, `/icon.svg`, `/robots.txt`). That was the gate working, not a regression; those baselines
-come from that run's own table.
-
-The numbers are kilobytes of JavaScript parsed before first paint, not a performance score. The
-`/ar/cars` LCP work above is a separate measurement and the two gates do not substitute for each
-other.
+The metric gate and the first-load JS budget are on `sprint/perf-gate`, not on this branch: keeping them here turned
+this PR red without changing any of its findings. This branch carries the evidence and the corrected numbers above; the
+gate that produced them is reviewed on its own branch.

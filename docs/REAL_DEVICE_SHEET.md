@@ -74,7 +74,7 @@ a) 12 s per LOD by default, not 30 s. The URL parameter ?orbit=30 (max 60) would
 b) HDRI is 1k on a phone (innerWidth under 768) versus fixed 2k on /studio/measure. That is lighter work, so fps may read slightly high.
 c) Canvas is a 240 px tall box. Camera height is fixed 2.2 here, versus 2.2 plus a slow sine bob on /studio/measure.
 d) Load ms here includes fetch time. The JSON says assetsEmbedded false, so the GLB was a real network fetch (4633 ms on first load, 4195 ms at High LOD), on a link the browser reported as 3g. It is a Drive-hosted page over a throttled link, not a production origin. Load ms reflects that setup only. Where the page fetched the GLB from is not recorded in the JSON and is not verified.
-e) 60.2 median with p5 around 56 means the screen's 60 Hz cap, not GPU headroom. It proves "at least 60 fps median on this scene", not how far above. The sheet's 30 fps rule is met by a wide margin.
+e) 60.2 median with p5 around 56 means the screen's 60 Hz cap, not GPU headroom. It proves "at least 60 fps median on this scene", not how far above. The sheet's 30 fps rule is met by a wide margin. These are real-device-page numbers at that page's own settings (12 s orbit per LOD, 1k HDRI on a phone); they are not `/studio/measure` numbers, and they are not the deployed site's numbers.
 f) Battery was 24%, under the sheet's "above 30%" tip. Note it in the table.
 g) Whether the Drive file is the same build as main's bundle is not verified.
 

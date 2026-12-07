@@ -11,25 +11,25 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
 
 ## Phase status
 
-| Phase                      | State                                                                                                                                                                                                                                                                                   | Where the work is                                                             |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 0 Baseline                 | **done**                                                                                                                                                                                                                                                                                | `OVERNIGHT-BASELINE.md`                                                       |
-| 1 PR investigation         | **done for all 14 PRs**: table, merge-base diffs, real merge tests, CI per head, dependency graph, classification                                                                                                                                                                       | `OVERNIGHT-BASELINE.md` §4–§7                                                 |
-| 2 Data model               | **done**                                                                                                                                                                                                                                                                                | `DATA-MODEL-AUDIT.md`, `DATA-DICTIONARY.md`                                   |
-| 3 Automotive data quality  | **done and wired into CI**: gate + self-test, 0 errors / 10 review items on the committed dataset, PASS in the `dataset` job on `925bb09`                                                                                                                                               | `tools/dataset/quality.py`, `quality_selftest.py`, `.github/workflows/ci.yml` |
-| 4 Backend / API            | **done for the catalogue and auth path**: 7 findings. Admin/media/marketplace controllers not read here (media and admin covered under phase 10)                                                                                                                                        | `API-AUDIT.md`                                                                |
-| 5 Database and seed        | **done (static)**: 9 findings, plus what `test-seed.ts` already covered and the gaps it left. Nothing executed against PostgreSQL locally                                                                                                                                               | `DATABASE-SEED-AUDIT.md`                                                      |
-| 6 CI reliability           | **done**: ~14 runner-minutes per push measured, 7 findings                                                                                                                                                                                                                              | `CI-RELIABILITY-AUDIT.md`                                                     |
-| 7 Studio / 3D architecture | **done (read-only)**: 5 findings                                                                                                                                                                                                                                                        | `STUDIO-ARCHITECTURE-AUDIT.md`                                                |
-| 8 3D asset rights          | **done (read-only)**: licence gate, every asset's record, 5 findings                                                                                                                                                                                                                    | `ASSET-RIGHTS-AUDIT.md`                                                       |
-| 9 Frontend                 | **done (read-only)**: 6 findings, including the measured 0-of-5 completeness badge                                                                                                                                                                                                      | `FRONTEND-AUDIT.md`                                                           |
-| 10 Security                | **done**: the whole API surface (18 routes, 9 controllers) with authorisation per route, the upload path, admin routes. 2 open findings (Swagger in production, rate limit open on Redis failure); marketplace/community/parts are empty modules, so there is no user-input surface yet | `SECURITY-SURFACE-NOTES.md`                                                   |
-| 11 Performance             | **done** from the run's own Lighthouse artifact: 8 URLs, all thresholds cleared, 5 findings                                                                                                                                                                                             | `PERFORMANCE-AUDIT.md`                                                        |
-| 12 Test coverage           | **partial**: the dataset gate and the seed suite (11 checks) are real tests proven in CI; the API and web suites' coverage was not audited                                                                                                                                              | `quality_selftest.py`, `test-seed.ts`                                         |
-| 13 PR recovery             | **done for everything that is not a merge**: #48 and #54 replayed; #53/#51/#41/#42/#55 measured head by head and in combination                                                                                                                                                         | `PR-LANDING-EVIDENCE.md`                                                      |
-| 14 Documentation           | **done**: the twelve documents, the dictionary, this worklog                                                                                                                                                                                                                            | `docs/reports/`                                                               |
-| 15 Final validation        | **partial**: local gates re-run on the branch heads (all PASS) and hosted run `47712701999` is 8/8; anything needing Postgres or a browser locally is NOT RUN                                                                                                                           | `OVERNIGHT-ENGINEERING-REPORT.md` §5                                          |
-| 16 Delivery package        | **done**                                                                                                                                                                                                                                                                                | `OVERNIGHT-ENGINEERING-REPORT.md`                                             |
+| Phase                      | State                                                                                                                                                                                                                                                                                                        | Where the work is                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| 0 Baseline                 | **done**                                                                                                                                                                                                                                                                                                     | `OVERNIGHT-BASELINE.md`                                                       |
+| 1 PR investigation         | **done for all 14 PRs**: table, merge-base diffs, real merge tests, CI per head, dependency graph, classification                                                                                                                                                                                            | `OVERNIGHT-BASELINE.md` §4–§7                                                 |
+| 2 Data model               | **done**                                                                                                                                                                                                                                                                                                     | `DATA-MODEL-AUDIT.md`, `DATA-DICTIONARY.md`                                   |
+| 3 Automotive data quality  | **done and wired into CI**: gate + self-test, 0 errors / 10 review items on the committed dataset, PASS in the `dataset` job on `925bb09`                                                                                                                                                                    | `tools/dataset/quality.py`, `quality_selftest.py`, `.github/workflows/ci.yml` |
+| 4 Backend / API            | **partial, and this line used to say done**: the catalogue and auth path were read (7 findings). The phase's T4.2, T4.3 and T4.4 were not done, so nothing here covers the rest of the API surface, and nothing was executed against a running API. Read this row as "one part of phase 4", not as the phase | `API-AUDIT.md`                                                                |
+| 5 Database and seed        | **done (static)**: 9 findings, plus what `test-seed.ts` already covered and the gaps it left. Nothing executed against PostgreSQL locally                                                                                                                                                                    | `DATABASE-SEED-AUDIT.md`                                                      |
+| 6 CI reliability           | **done**: ~14 runner-minutes per push measured, 7 findings                                                                                                                                                                                                                                                   | `CI-RELIABILITY-AUDIT.md`                                                     |
+| 7 Studio / 3D architecture | **done (read-only)**: 5 findings                                                                                                                                                                                                                                                                             | `STUDIO-ARCHITECTURE-AUDIT.md`                                                |
+| 8 3D asset rights          | **done (read-only)**: licence gate, every asset's record, 5 findings                                                                                                                                                                                                                                         | `ASSET-RIGHTS-AUDIT.md`                                                       |
+| 9 Frontend                 | **done (read-only)**: 6 findings, including the measured 0-of-5 completeness badge                                                                                                                                                                                                                           | `FRONTEND-AUDIT.md`                                                           |
+| 10 Security                | **done**: the whole API surface (18 routes, 9 controllers) with authorisation per route, the upload path, admin routes. 2 open findings (Swagger in production, rate limit open on Redis failure); marketplace/community/parts are empty modules, so there is no user-input surface yet                      | `SECURITY-SURFACE-NOTES.md`                                                   |
+| 11 Performance             | **done** from the run's own Lighthouse artifact: 8 URLs, all thresholds cleared, 5 findings                                                                                                                                                                                                                  | `PERFORMANCE-AUDIT.md`                                                        |
+| 12 Test coverage           | **partial**: the dataset gate and the seed suite (11 checks) are real tests proven in CI; the API and web suites' coverage was not audited                                                                                                                                                                   | `quality_selftest.py`, `test-seed.ts`                                         |
+| 13 PR recovery             | **done for everything that is not a merge**: #48 and #54 replayed; #53/#51/#41/#42/#55 measured head by head and in combination                                                                                                                                                                              | `PR-LANDING-EVIDENCE.md`                                                      |
+| 14 Documentation           | **done**: the twelve documents, the dictionary, this worklog                                                                                                                                                                                                                                                 | `docs/reports/`                                                               |
+| 15 Final validation        | **partial**: local gates re-run on the branch heads (all PASS) and hosted run `47712701999` is 8/8; anything needing Postgres or a browser locally is NOT RUN                                                                                                                                                | `OVERNIGHT-ENGINEERING-REPORT.md` §5                                          |
+| 16 Delivery package        | **done**                                                                                                                                                                                                                                                                                                     | `OVERNIGHT-ENGINEERING-REPORT.md`                                             |
 
 ## What this environment can and cannot prove
 
@@ -47,17 +47,36 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
 
 ## Next run, in order
 
-1. **Nothing in the phase list is unstarted except** phase 12's coverage audit and the unread
-   `marketplace/community/parts` controllers. Either is a fair next step; both are read-only documents.
-2. **The three one-line fixes the audits found**, on their own branch, each verifiable: append the `changes` note to the
-   CC-BY `attributionText`; run `gen-asset-manifest.mjs` in CI with `git diff --exit-code`; replace
-   `process.cwd()/../../data` in `completeness.ts` with an explicit dataset root that fails loudly.
-3. **The two small gates**: Core Web Vitals thresholds (LCP ≤ 2.5 s, CLS ≤ 0.1) beside the Lighthouse score floors, and
-   a first-load-JS budget checked against the build output CI already prints.
-4. **`chooseInitialLod` re-tune** against `docs/REAL_DEVICE_SHEET.md`, with `lod-policy.test.mjs` added first so the
-   change is safe.
-5. Do **not** merge, close, deploy or touch `main`. The landing order for the PRs is in `PR-LANDING-EVIDENCE.md` and it
-   is the owner's to execute.
+1. ~~The three one-line fixes~~ **done**: the CC-BY `changes` note and the manifest drift check in
+   `7dfc683`, the explicit dataset root in `57270b3` (8/8 in run `47722187092`).
+2. ~~Both small gates~~ **done** on `sprint/perf-gate`: Core Web Vitals medians at five runs per
+   URL, and the first-load JS budget (`bundle-budget.json` + `check-bundle-budget.mjs`) against
+   measured per-route baselines. 8/8 in run `47726231426` on `7fcaeab`.
+3. **`chooseInitialLod` re-tune: BLOCKED on the owner.** The test came first and is done
+   (`lod-policy.test.mjs`, in CI with `completeness.test.mjs`, 9 tests, `da10904`). But
+   `docs/REAL_DEVICE_SHEET.md`'s fill-in table has no rows, and its one recorded run says of itself
+   that it is not the shipping page, not a named head and not `/studio/measure`. Re-tuning against
+   that would be inventing measurements. All three tests `COVERAGE-AUDIT.md` asked for are written
+   (`eef23f0`, 13 tests in CI): the LOD policy, the dataset-root resolver, and the `?make=` filter,
+   which is now `filterByMake` in `apps/web/src/lib/car-filter.ts` rather than inline in the list.
+4. **Phase 12 is done** (`COVERAGE-AUDIT.md`). Nothing in the phase list is unstarted now except the
+   unread `marketplace/community/parts` modules, which turned out to be `@Module({})` shells with
+   no code in them.
+5. Do **not** merge, close, deploy or touch `main`. The landing order for the PRs is in
+   `PR-LANDING-EVIDENCE.md` and it is the owner's to execute.
+
+## The performance gate, and what it found (2026-12-07)
+
+The Core Web Vitals gate lives on `sprint/perf-gate` (PR #71, labelled do not merge), separate from
+the artifact PR #70 so that a red gate does not make the evidence PR red. Its first run found a real
+defect: `/ar/cars` LCP median 3174.9 ms against a 2500 ms limit while its composite score stayed at
+1.00. Observed LCP on the same page was 221 ms, so the number was the hydration cost of the page's
+Suspense boundary, which replaced the whole card grid at hydration and charged the replacement to
+the first card heading.
+
+Fixed in `17c75c0` by dropping the boundary and reading `?make=` after mount: 3174.9 ms to
+**760.3 ms** in run 47719765517, no other URL or a11y score regressed. No threshold was changed, and
+the gate still reads simulated LCP.
 
 ## Findings that must not get lost
 
@@ -91,7 +110,7 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
   EXIF-GPS strip test, the original SHA-256 kept, audit rows, class-level roles, `LAST_ADMIN` and
   `CANNOT_CHANGE_OWN_ROLE`.
 - `chooseInitialLod` sends any `3g` device to the lowest-detail model before it looks at memory or cores, and the only
-  real device run in the repo (Galaxy A15, 8 GB/8 cores, link reported as 3g) held 60.2 median fps at **High** LOD.
+  real device run in the repo (Galaxy A15, 8 GB/8 cores) held 60.2 median fps at **High** LOD, on the real-device measurement page (12 s orbit per LOD, 1k HDRI on a phone), not on `/studio/measure` and not on the deployed site.
 - The Lighthouse gate compares a composite score only; in one run the same URL produced LCP 2.7 s (95) and 0.8 s (99)
   and both passed. The sprint branch now gates the metrics directly, and on its first run it **failed `/ar/cars` at
   LCP median 3174.9 ms** (runs 3174.9 / 2725.9 / 3321.0) against the 2500 ms standard. That is a real defect on the

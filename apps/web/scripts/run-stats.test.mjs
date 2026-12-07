@@ -412,3 +412,21 @@ test('a record carries every reading, so the summary file can be checked without
     ],
   );
 });
+
+test('a spuriously fast reading discards the honest ones, and the gate fails instead of reporting', () => {
+  // The rule compares against the fastest reading, so a reading that is too good
+  // to be true lowers the cutoff under every honest run. That is the mirror of the
+  // stall case and the same rule: the gate refuses a median rather than choosing
+  // between them. The fastest reading itself is never discarded, by construction.
+  const values = [1400, 1410, 1420, 1430, 200];
+  const stalled = stalledIndices([values]);
+  assert.deepEqual(stalled, [0, 1, 2, 3]);
+  const r = record(values, { stalled });
+  assert.deepEqual(
+    r.kept.map((k) => k.value),
+    [200],
+  );
+  assert.equal(r.sufficient, false);
+  assert.equal(r.pass, false);
+  assert.equal(r.median, 200);
+});

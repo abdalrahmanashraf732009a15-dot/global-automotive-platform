@@ -123,7 +123,10 @@ const gate = {
     metricThresholds: cfg.metricThresholds ?? {},
   },
   commit: {
+    // The SHA the workflow checked out. On a pull_request run that is the merge
+    // commit GitHub built, not the pull request's head, so both are recorded.
     sha: process.env.GITHUB_SHA ?? null,
+    headSha: process.env.PR_HEAD_SHA || null,
     ref: process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME || null,
     runId: process.env.GITHUB_RUN_ID ?? null,
     runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null,

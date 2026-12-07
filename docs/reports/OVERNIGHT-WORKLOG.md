@@ -56,8 +56,9 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
    (`lod-policy.test.mjs`, in CI with `completeness.test.mjs`, 9 tests, `da10904`). But
    `docs/REAL_DEVICE_SHEET.md`'s fill-in table has no rows, and its one recorded run says of itself
    that it is not the shipping page, not a named head and not `/studio/measure`. Re-tuning against
-   that would be inventing measurements. The remaining test from `COVERAGE-AUDIT.md` is the
-   `?make=` filtering one.
+   that would be inventing measurements. All three tests `COVERAGE-AUDIT.md` asked for are written
+   (`eef23f0`, 13 tests in CI): the LOD policy, the dataset-root resolver, and the `?make=` filter,
+   which is now `filterByMake` in `apps/web/src/lib/car-filter.ts` rather than inline in the list.
 4. **Phase 12 is done** (`COVERAGE-AUDIT.md`). Nothing in the phase list is unstarted now except the
    unread `marketplace/community/parts` modules, which turned out to be `@Module({})` shells with
    no code in them.

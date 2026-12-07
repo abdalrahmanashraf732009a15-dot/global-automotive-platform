@@ -17,15 +17,15 @@ modified.
 
 ## 2. Where the work is
 
-| Branch                       | Head                                              | What it is                                                                                                                                       | CI                                                   |
-| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| `sprint/vision-reports`      | docs only; the head moves with each report commit | the reports and the audit documents only                                                                                                         | not a PR, so no hosted run; proven in CI through #70 |
-| `sprint/vision-data-quality` | `da10904` (PR #70)                                | reports, phase 3 CI wiring, the seed suite, the manifest drift check, the CC-BY note, the explicit dataset root, the first `apps/web` unit tests | **8/8 PASS** on `da10904`, run `47727198731`         |
-| `sprint/perf-gate`           | `7fcaeabe` (PR #71)                               | the performance gates: per-URL LCP/CLS/TBT medians over five runs, the first-load JS budget, and the `/ar/cars` fix                              | **8/8 PASS** on `7fcaeab`, run `47726231426`         |
-| `sprint/rec-48`              | `ef66fb3`                                         | #48's three own commits replayed onto `main`, plus a CI step that runs its label test                                                            | pushed, no PR opened (see §6)                        |
-| `sprint/rec-54`              | `919d794`                                         | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json`                                                          | pushed, no PR opened                                 |
+| Branch                       | Head                                              | What it is                                                                                                                                                                            | CI                                                   |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `sprint/vision-reports`      | docs only; the head moves with each report commit | the reports and the audit documents only                                                                                                                                              | not a PR, so no hosted run; proven in CI through #70 |
+| `sprint/vision-data-quality` | `eef23f0` (PR #70)                                | reports, phase 3 CI wiring, the seed suite, the manifest drift check, the CC-BY note, the explicit dataset root, the `?make=` filter as a pure function, and 13 `apps/web` unit tests | **8/8 PASS** on `eef23f0`, run `47728593272`         |
+| `sprint/perf-gate`           | `7fcaeabe` (PR #71)                               | the performance gates: per-URL LCP/CLS/TBT medians over five runs, the first-load JS budget, and the `/ar/cars` fix                                                                   | **8/8 PASS** on `7fcaeab`, run `47726231426`         |
+| `sprint/rec-48`              | `ef66fb3`                                         | #48's three own commits replayed onto `main`, plus a CI step that runs its label test                                                                                                 | pushed, no PR opened (see §6)                        |
+| `sprint/rec-54`              | `919d794`                                         | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json`                                                                                               | pushed, no PR opened                                 |
 
-The code SHAs that matter and do not move: **`da10904`** (8/8 in run `47727198731`), **`7fcaeab`** (8/8 in run
+The code SHAs that matter and do not move: **`eef23f0`** (8/8 in run `47728593272`), **`7fcaeab`** (8/8 in run
 `47726231426`), **`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`).
 
 PR #70 and PR #71 are both titled **"SPRINT ARTIFACT - do not merge"**. They exist only so hosted CI runs the sprint's
@@ -142,8 +142,8 @@ routes, the security review of uploads, phases 7–9's rendering claims, and pha
    dataset root are all in `57270b3`. What remains is the first-load JS budget.
 4. ~~Both small gates~~ **done** on `sprint/perf-gate`: the Core Web Vitals medians at five runs per URL, and the
    first-load JS budget against measured per-route baselines (`7fcaeab`, 8/8 in run `47726231426`).
-5. ~~The first `apps/web` unit tests~~ **done** for the LOD policy and the dataset-root resolver (`da10904`, nine tests,
-   in CI). The `?make=` filtering test is still open. **The `chooseInitialLod` re-tune is BLOCKED, not pending**:
+5. ~~The `apps/web` unit tests~~ **done**: thirteen tests over three suites (LOD policy, dataset-root resolver, `?make=`
+   filter) in `eef23f0`, run `47728593272`. **The `chooseInitialLod` re-tune is BLOCKED, not pending**:
    `docs/REAL_DEVICE_SHEET.md`'s fill-in table has no rows, and the one recorded run is explicitly not the shipping
    page, not a named head and not `/studio/measure`. Re-tuning the thresholds against that would be inventing data.
 6. Rebase #42 onto the new `ci.yml`, and take the "one build, three consumers" change with it.

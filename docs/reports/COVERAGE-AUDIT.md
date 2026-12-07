@@ -47,9 +47,10 @@ not by line coverage. The 76 constraint tests are likewise behavioural.
 
 ## What this phase recommends
 
-1. Add tests to `apps/web` for the two pure functions and one component that carry product logic:
-   `completenessByModel`, the LOD choice, and `CarsBrowser`'s filtering. They need no server and no
-   browser.
+1. ~~Add tests to `apps/web` for the two pure functions and one component that carry product logic.~~
+   **Done** in `eef23f0`: thirteen tests over three suites run by `node --test
+--experimental-strip-types` in the quality job. The filter moved out of the component into
+   `apps/web/src/lib/car-filter.ts` so it could be tested at all.
 2. Raise branch coverage on `image-processing.ts` and `media.controller.ts` before adding features
    to the media path, and treat 80% lines as the floor rather than the target.
 3. Keep the three empty modules out of coverage discussions until they have code.

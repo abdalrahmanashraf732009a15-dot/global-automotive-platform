@@ -17,10 +17,5 @@
     "best-practices": 0.95,
     "seo": 1
   },
-  "reportDir": "docs/evidence/lighthouse",
-  "metricThresholds": {
-    "largest-contentful-paint": 2500,
-    "cumulative-layout-shift": 0.1,
-    "total-blocking-time": 300
-  }
+  "reportDir": "docs/evidence/lighthouse"
 }

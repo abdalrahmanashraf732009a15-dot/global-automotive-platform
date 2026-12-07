@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { NextIntlClientProvider } from 'next-intl';
 import { FavoritesList } from '@/components/werks/FavoritesList';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
 
@@ -38,7 +39,13 @@ export default async function Favorites({ params }: { params: Promise<{ locale: 
         <h1 className="fav-title">{t('title')}</h1>
         <p className="fav-lede">{t('lede')}</p>
         <p className="cat-note">{t('local')}</p>
-        <FavoritesList locale={locale} />
+        <NextIntlClientProvider
+          messages={{
+            favorites: (await import(`../../../../messages/${locale}.json`)).default.favorites,
+          }}
+        >
+          <FavoritesList locale={locale} />
+        </NextIntlClientProvider>
       </div>
       <MobileTabBar locale={locale} active="favorites" />
     </PageShell>

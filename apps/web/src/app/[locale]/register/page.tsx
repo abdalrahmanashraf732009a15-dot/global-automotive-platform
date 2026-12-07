@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { NextIntlClientProvider } from 'next-intl';
 import { RegisterForm } from './RegisterForm';
 
 export async function generateMetadata({
@@ -23,7 +24,13 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
           {t('titleLead' as never)} <em>{t('titleAccent' as never)}</em>
         </h1>
         <p className="auth-lead">{t('lead' as never)}</p>
-        <RegisterForm locale={locale} />
+        <NextIntlClientProvider
+          messages={{
+            register: (await import(`../../../../messages/${locale}.json`)).default.register,
+          }}
+        >
+          <RegisterForm locale={locale} />
+        </NextIntlClientProvider>
         <p className="auth-alt">
           {t('haveAccount' as never)}{' '}
           <Link prefetch={false} href={`/${locale}/login`}>

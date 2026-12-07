@@ -67,11 +67,12 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
+  /* Only what the pages that share this layout actually hydrate with. The favourites and
+     registration strings are handed to those two pages alone (see each page), because
+     every route used to carry all four namespaces in its client payload. */
   const clientMessages = {
     cars: (messages as Record<string, unknown>).cars,
     admin: (messages as Record<string, unknown>).admin,
-    favorites: (messages as Record<string, unknown>).favorites,
-    register: (messages as Record<string, unknown>).register,
   };
   const m = messages as unknown as WerksMessages;
   const w = m.werks;

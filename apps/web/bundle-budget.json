@@ -5,6 +5,7 @@
   "routes": {
     "/_not-found": 104,
     "/[locale]": 106,
+    "/[locale]/[...rest]": 103,
     "/[locale]/admin": 103,
     "/[locale]/admin/moderation": 117,
     "/[locale]/admin/parts": 103,

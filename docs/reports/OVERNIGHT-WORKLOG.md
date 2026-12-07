@@ -93,6 +93,8 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
 - `chooseInitialLod` sends any `3g` device to the lowest-detail model before it looks at memory or cores, and the only
   real device run in the repo (Galaxy A15, 8 GB/8 cores, link reported as 3g) held 60.2 median fps at **High** LOD.
 - The Lighthouse gate compares a composite score only; in one run the same URL produced LCP 2.7 s (95) and 0.8 s (99)
-  and both passed.
+  and both passed. The sprint branch now gates the metrics directly, and on its first run it **failed `/ar/cars` at
+  LCP median 3174.9 ms** (runs 3174.9 / 2725.9 / 3321.0) against the 2500 ms standard. That is a real defect on the
+  cars page, not a threshold to relax; the last 8/8 green run is `925bb09`.
 - The web app has no `error.tsx` and no `loading.tsx`, and no `next/image` on the hero.
 - The sprint's own reports failed `format:check` at first and turned PR #70's lint job red; fixed.

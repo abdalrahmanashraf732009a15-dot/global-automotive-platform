@@ -75,3 +75,25 @@ so the number to watch is whatever that script allows.
   its own limits.
 - Audit the axe results beyond their scores: the artifact carries `docs/evidence/axe/*.json` in a separate artifact
   (`axe-json`) which this phase did not open.
+
+## P1, now measured by the gate itself (this is the important part)
+
+`sprint/vision-data-quality` now gates the Core Web Vitals on their own median (`lighthouse.config.json`
+`metricThresholds`: LCP ≤ 2500 ms, CLS ≤ 0.1, TBT ≤ 300 ms). On its first run the new gate failed one URL:
+
+```
+/ar/cars largest-contentful-paint: median 3174.9 ms (runs: 3174.869, 2725.887, 3320.999) limit 2500 ms FAIL
+```
+
+Every other URL passed with margin: `/ar` LCP 1440.8 ms, CLS 0.015, TBT 118.1 ms. So the cars list page carries a
+**~3.2 s LCP on emulated mobile in all three runs**, and the composite score it earns is still ≥ 0.90, which is exactly
+the blind spot P1 described: the page passed for months while the metric a visitor feels was 70 % over the "good"
+threshold.
+
+I did not raise the limit to make the job green. The standard is 2.5 s at p75; the page is at 3.2 s at the median of
+three emulated runs; the honest state is a red job that names the URL and the number. What to fix on that page is a
+separate question (it renders no images, so the LCP element is text with a web font — the font loading path is the
+first place to look).
+
+Consequence for the artifact PR: the last run that is 8/8 green is `925bb09` (run `47712701999`). The run on `3b79c7e`
+is 7/8, and the one failure is this finding.

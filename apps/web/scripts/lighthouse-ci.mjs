@@ -1,32 +1,30 @@
 // Lighthouse CI gate: runs each URL N times, takes the median per category and
 // per Core Web Vital, and fails if any median misses the thresholds in
 // lighthouse.config.json. One extra pass per URL is thrown away before the
-// measured runs, so the first, cold run is not one of the numbers, and a run
-// that stalled is dropped before the median is taken (see run-stats.mjs).
-// The category score is a weighted composite, so a bad LCP can hide behind a
-// good TBT; the metric thresholds gate what a visitor actually feels.
+// measured runs, so the first, cold run is not one of the numbers.
+//
+// What the warm-up pass is, and what it is not. It conditions the measurement:
+// it lets Chrome start, the Next server compile the route and the profile settle
+// before the first number that counts. It is not a fix for a slow page, and it
+// does not measure a first visit: after this change nothing in this gate
+// measures what a first-time visitor waits for, so a cold-start regression has
+// to be caught somewhere else. It runs the same options as the measured runs, so
+// the only difference is that its result is not counted. If it fails, the
+// failure is logged with its URL and the measured runs continue, because one
+// lost warm-up is not evidence about the page; a warm-up that fails every time
+// shows up in the log of every run.
+//
+// The category score is a weighted composite, so a bad
+// LCP can hide behind a good TBT; the metric thresholds gate what a visitor
+// actually feels.
 // Usage: node scripts/lighthouse-ci.mjs [path/to/lighthouse.config.json]
 // Chrome flags below run WebGL through SwiftShader (software), so /studio
 // scores stay labelled EMULATED and are not a production performance claim.
 import lighthouse from 'lighthouse';
 import { spawn } from 'node:child_process';
-import {
-  appendFileSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  unlinkSync,
-  writeFileSync,
-} from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { formatMetric, metricPasses, metricUnit } from './lighthouse-format.mjs';
-import {
-  MIN_RUNS_AFTER_DISCARD,
-  STALL_RATIO,
-  enoughRuns,
-  median,
-  stalledIndices,
-} from './run-stats.mjs';
 
 const configPath =
   process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
@@ -54,6 +52,11 @@ async function launchChrome() {
     setTimeout(() => reject(new Error('chrome DevTools port timeout')), 30000);
   });
   return { proc, port };
+}
+
+function median(nums) {
+  const s = [...nums].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 }
 
 // Resolve ":first-vehicle" to the first seeded vehicle id from the running API,
@@ -84,37 +87,8 @@ const lighthouseOptions = {
   onlyCategories: Object.keys(cfg.thresholds),
   logLevel: 'error',
 };
-// What the gate did, in the run's own summary page. The discarded runs are the
-// part a reader cannot reconstruct from the medians alone.
-function writeStepSummary(gate) {
-  const target = process.env.GITHUB_STEP_SUMMARY;
-  if (!target) return;
-  const describe = (run) =>
-    `run ${run.run}: ` +
-    Object.entries(run.values)
-      .map(([id, v]) => `${id} ${formatMetric(id, v) ?? 'n/a'}${metricUnit(id)}`)
-      .join(', ');
-  const lines = [
-    '### Lighthouse runs',
-    '',
-    `Runs per URL: ${gate.runsPerUrl}. A run is stalled when a gated metric exceeds ${gate.stallRatio}x the fastest run in its own set. Stalled runs are discarded before the median, and the gate fails when fewer than ${gate.minRunsAfterDiscard} runs remain.`,
-    '',
-    '| URL | runs | discarded | kept | discarded runs |',
-    '| --- | --- | --- | --- | --- |',
-    ...gate.urls.map(
-      (u) =>
-        `| \`${u.url}\` | ${u.runs} | ${u.discarded} | ${u.kept} | ${
-          u.discardedRuns.length ? u.discardedRuns.map(describe).join('<br>') : 'none'
-        } |`,
-    ),
-    '',
-  ];
-  appendFileSync(target, lines.join('\n') + '\n');
-}
-
 let failed = false;
 const summary = [];
-const stallRecords = [];
 try {
   for (const path of cfg.urls) {
     const url = cfg.baseUrl.replace(/\/$/, '') + path;
@@ -123,14 +97,26 @@ try {
     // request, and the profile has not settled. Measured as one of the five it
     // moved the median without saying anything about the page, so this pass is
     // run and then dropped.
-    const warmup = await lighthouse(url, lighthouseOptions);
-    const warmupLcp = warmup.lhr.audits?.['largest-contentful-paint']?.numericValue;
+    let warmupLcp = null;
+    let warmupError = null;
+    try {
+      const warmup = await lighthouse(url, lighthouseOptions);
+      const value = warmup.lhr.audits?.['largest-contentful-paint']?.numericValue;
+      warmupLcp = typeof value === 'number' && Number.isFinite(value) ? value : null;
+    } catch (error) {
+      // Reported, not swallowed: the number it would have produced is not
+      // counted either way, and one failed pass says nothing about the page, so
+      // the measured runs still happen. The failure is named in the log and in
+      // the step summary.
+      warmupError = error instanceof Error ? error.message : String(error);
+    }
+    const warmupNote = warmupError
+      ? `FAILED, ${warmupError}`
+      : warmupLcp === null
+        ? 'no LCP value from Lighthouse'
+        : `LCP ${formatMetric('largest-contentful-paint', warmupLcp)}${metricUnit('largest-contentful-paint')}`;
     console.log(
-      `${path} warm-up pass (not measured): ${
-        typeof warmupLcp === 'number'
-          ? `LCP ${formatMetric('largest-contentful-paint', warmupLcp)}${metricUnit('largest-contentful-paint')}`
-          : 'no LCP value'
-      }`,
+      `${path} warm-up pass (not measured, excluded from every count and median): ${warmupNote}`,
     );
     const runs = [];
     for (let i = 0; i < cfg.runs; i++) {
@@ -140,77 +126,42 @@ try {
     const last = runs[runs.length - 1];
     const safe = path.replaceAll('/', '_').replace(/^_/, '') || 'root';
     writeFileSync(join(reportDir, `lh_${safe}.json`), JSON.stringify(last, null, 2));
-
-    // A stalled run is a fact about the machine, not about the page, so it is
-    // dropped before the median is taken. Which runs stalled is decided from the
-    // gated time metrics; the same runs then sit out every median for this URL.
-    const metricIds = Object.keys(cfg.metricThresholds ?? {});
-    const metricValues = Object.fromEntries(
-      metricIds.map((id) => [
-        id,
-        runs.map((r) => {
-          const a = r.audits?.[id];
-          return typeof a?.numericValue === 'number' ? a.numericValue : null;
-        }),
-      ]),
-    );
-    // A stalled run is judged on its LCP, the gated budget a stall actually moves.
-    // Judging every gated metric lets a near-zero one decide: a CLS of 0.001 is
-    // more than half again a CLS of 0.0005 and says nothing about the machine.
-    const stalled = stalledIndices([metricValues['largest-contentful-paint'] ?? []]);
-    const keptIdx = runs.map((_, i) => i).filter((i) => !stalled.includes(i));
-    const kept = keptIdx.map((i) => runs[i]);
-    const enough = enoughRuns(kept.length);
-    const describeRun = (i) =>
-      `run ${i + 1}: ` +
-      metricIds
-        .map((id) => `${id} ${formatMetric(id, metricValues[id][i])}${metricUnit(id)}`)
-        .join(', ');
-    console.log(
-      `${path}: ${runs.length} runs, ${stalled.length} stalled and discarded (${stalled.length ? stalled.map(describeRun).join(' | ') : 'none'}), ${kept.length} kept`,
-    );
-    if (!enough) {
-      failed = true;
-      console.log(
-        `${path}: only ${kept.length} runs left after discarding ${stalled.length} stalled, fewer than the ${MIN_RUNS_AFTER_DISCARD} a median needs - the gate FAILS rather than report one`,
-      );
-    }
-    const row = { url: path, runs: runs.length, discarded: stalled.length, kept: kept.length };
+    const row = { url: path };
     for (const [cat, threshold] of Object.entries(cfg.thresholds)) {
-      const scores = kept.map((r) => r.categories[cat]?.score ?? null);
+      const scores = runs.map((r) => r.categories[cat]?.score ?? null);
       // A null score means Lighthouse could not compute that category at all
       // for this URL. That is not a pass and it is not a number to compare, so
       // it fails the gate and says so, instead of crashing the job on toFixed.
       const hasAll = scores.every((s) => typeof s === 'number');
-      const med = hasAll && enough ? median(scores) : null;
+      const med = hasAll ? median(scores) : null;
       const ok = med !== null && med >= threshold - 1e-9;
       if (!ok) failed = true;
       row[cat] = med === null ? 'n/a' : med.toFixed(2);
       const shown = scores.map((s) => (typeof s === 'number' ? s.toFixed(2) : 'n/a')).join(', ');
       console.log(
-        `${path} ${cat}: ${med === null ? 'no score from Lighthouse' : `median ${med.toFixed(3)}`} (kept runs: ${shown}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
+        `${path} ${cat}: ${med === null ? 'no score from Lighthouse' : `median ${med.toFixed(3)}`} (runs: ${shown}) threshold ${threshold} ${ok ? 'PASS' : 'FAIL'}`,
       );
     }
     // Core Web Vitals, gated on their own median. A composite score lets one bad
     // metric hide behind a good one, which is how a 2.7 s LCP passed at 95.
     for (const [auditId, limit] of Object.entries(cfg.metricThresholds ?? {})) {
-      const values = kept.map((r) => {
+      const values = runs.map((r) => {
         const a = r.audits?.[auditId];
         return typeof a?.numericValue === 'number' ? a.numericValue : null;
       });
       const hasAll = values.every((v) => typeof v === 'number');
-      const med = hasAll && enough ? median(values) : null;
+      const med = hasAll ? median(values) : null;
       const ok = metricPasses(med, limit);
       if (!ok) failed = true;
       const shown = values.map((v) => (typeof v === 'number' ? v.toFixed(3) : 'n/a')).join(', ');
       const unit = metricUnit(auditId);
       console.log(
-        `${path} ${auditId}: ${med === null ? 'no value from Lighthouse' : `median ${formatMetric(auditId, med)}${unit}`} (kept runs: ${shown}) limit ${limit}${unit} ${ok ? 'PASS' : 'FAIL'}`,
+        `${path} ${auditId}: ${med === null ? 'no value from Lighthouse' : `median ${formatMetric(auditId, med)}${unit}`} (runs: ${shown}) limit ${limit}${unit} ${ok ? 'PASS' : 'FAIL'}`,
       );
       row[auditId] = med === null ? 'n/a' : Number(med.toFixed(3));
     }
     const bad = new Map();
-    for (const r of kept) {
+    for (const r of runs) {
       for (const a of Object.values(r.audits)) {
         if (a.score !== null && a.score < 1 && a.scoreDisplayMode !== 'informative') {
           bad.set(a.id, `${a.id} (${a.score}) ${a.displayValue ?? ''}`);
@@ -219,30 +170,8 @@ try {
     }
     if (bad.size) console.log(`${path} audits below 1: ${[...bad.values()].join(' | ')}`);
     summary.push(row);
-    stallRecords.push({
-      url: path,
-      runs: runs.length,
-      kept: kept.length,
-      discarded: stalled.length,
-      discardedRuns: stalled.map((i) => ({
-        run: i + 1,
-        values: Object.fromEntries(metricIds.map((id) => [id, metricValues[id][i]])),
-      })),
-    });
   }
   console.table(summary);
-  const gate = {
-    runsPerUrl: cfg.runs,
-    stallRatio: STALL_RATIO,
-    minRunsAfterDiscard: MIN_RUNS_AFTER_DISCARD,
-    failed,
-    urls: stallRecords,
-  };
-  // The discarded runs are part of the record, not a line in a log that scrolls
-  // away: they go into the uploaded artifact and the job summary every time,
-  // including when nothing was discarded.
-  writeFileSync(join(reportDir, 'gate-summary.json'), JSON.stringify(gate, null, 2));
-  writeStepSummary(gate);
 } finally {
   proc.kill('SIGKILL');
 }

@@ -10,12 +10,17 @@
     "/ar/studio/compare",
     "/en/studio/compare"
   ],
-  "runs": 3,
+  "runs": 5,
   "thresholds": {
     "performance": 0.9,
     "accessibility": 1,
     "best-practices": 0.95,
     "seo": 1
   },
-  "reportDir": "docs/evidence/lighthouse"
+  "reportDir": "docs/evidence/lighthouse",
+  "metricThresholds": {
+    "largest-contentful-paint": 2500,
+    "cumulative-layout-shift": 0.1,
+    "total-blocking-time": 300
+  }
 }

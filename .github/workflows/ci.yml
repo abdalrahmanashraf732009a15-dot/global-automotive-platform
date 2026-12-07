@@ -27,10 +27,17 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      - name: The 3D asset manifest still matches the GLBs on disk
+        run: |
+          node apps/web/scripts/gen-asset-manifest.mjs
+          pnpm exec prettier --write apps/web/public/models/asset_manifest.json
+          git diff --exit-code apps/web/public/models/asset_manifest.json
       - run: pnpm check:bidi
       - run: pnpm check:phase
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)
         run: pnpm test:i18n
+      - name: The LOD policy and the dataset-root resolver (their own tests)
+        run: pnpm --filter @gap/web test:unit
       - name: The phase gate refuses what it must (its own tests)
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)
@@ -57,6 +64,10 @@ jobs:
         run: python3 tools/dataset/validate.py --baseline
       - name: Every value has a source, and the totals match the baseline
         run: python3 tools/dataset/invariants.py
+      - name: The data-quality gate refuses provable contradictions (its own self-test first)
+        run: python3 tools/dataset/quality_selftest.py
+      - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
+        run: python3 tools/dataset/quality.py
       - name: Row counts add up (142 -> 133 -> 93 -> 76)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)
@@ -173,6 +184,8 @@ jobs:
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
       - name: Web build (route sizes captured for the summary)
         run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+      - name: Bundle budget (first-load JS per route)
+        run: node apps/web/scripts/check-bundle-budget.mjs /tmp/web-build.log apps/web/bundle-budget.json
       - name: Bundle-size report (first-load JS per route)
         run: |
           {

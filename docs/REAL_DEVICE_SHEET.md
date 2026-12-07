@@ -4,7 +4,9 @@ Emulated numbers cannot prove real GPU performance (the Stage 02 spike got 1
 to 54 fps in software rendering). This sheet is how the owner collects the real
 numbers on three devices: an Android phone, an iPhone (Safari) and a laptop.
 
-**Real-device fps on `/studio/measure` stays UNVERIFIED.** One run is recorded below, on the real-device page only. It does not fill the `/studio/measure` rows.
+**Real-device fps on `/studio/measure` is verified on one device only.** Nine runs on the owner's Galaxy A15 at
+`8525b8b` are recorded below, three per detail level. The iPhone and laptop rows are still open, and the older
+real-device-page run further down is a different harness and does not fill them.
 
 ## Steps (same on every device)
 
@@ -34,10 +36,24 @@ runs, and note anything unusual (throttling, low-battery mode) in the table.
 | Laptop: ________            | ____ ___   | Medium |            |            |                     |           |       |
 | Laptop: ________            | ____ ___   | Low    |            |            |                     |           |       |
 
+The three Android rows are answered by the recorded `/studio/measure` run below. It reports one median and one
+frame-time range across the nine measurements rather than a figure per level, so the cells stay blank here and the
+figures live in that section.
+
 The JSON also carries the GPU string, user agent, device pixel ratio, screen
 size and a battery hint, so one paste per device is enough.
 
 ## Recorded runs
+
+### Android: `/studio/measure` at `8525b8b` (nine runs, three per LOD)
+
+Samsung Galaxy A15 (SM-A155F), Chrome 158.0.0.0, Mali-G57 MC2 through ANGLE, 90 Hz panel. On /studio/measure at build 8525b8b4c18edcd13fd02e0564873cd7418bb0f2, three consecutive runs covering all three detail levels (36,178 / 13,237 / 5,450 triangles; 2,053,300 / 794,132 / 360,840 bytes) each held the display refresh rate: median 90.1 fps in all nine measurements, frame-time p95 between 12.6 and 13.0 ms, 2,594 to 2,684 frames per 30 second level. The device is not GPU-bound on this scene at any detail level. The measurement is refresh-capped and does not measure headroom above 90 fps or the relative cost of the three levels.
+
+**One figure, not two.** This harness derives `p5Fps` as `1000 / frameTimeP95Ms`, so the two are the same number and
+only the frame-time p95 is quoted. **Not comparable to the older real-device-page run below:** that run used a
+different harness, so it is recorded as its own row and is not ranked against this one.
+
+Source: the owner's submitted result JSON, `a15-measure-runs.filled-b78a088a.json`, 7 December 2026.
 
 ### Android: real-device page (apps/web/public/real-device, tools/real-device/app.js)
 

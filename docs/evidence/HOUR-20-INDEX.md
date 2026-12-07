@@ -15,7 +15,7 @@ and whether that is still the head.
 | 1     | A15 real-device row and Gmail removal                       | `docs/real-device-a15-row` @ `6f43dbc`           | #63 | 47576396060, 8/8 success; earlier head `cc116da` run 47575763167 failed lint, fixed      | green, no verdict yet                                  |
 | 1     | Evidence index                                              | `docs/evidence-index` @ `a519c0b`                | #64 | 47575765377 (`ada62b3`), 47577201066 (`3f19719`), 47578764072 (`a519c0b`), each 8/8      | green on all three heads                               |
 | 1     | Defect register, UI-01 closed by rendering, UI-02 rewritten | `docs/s04-defects-register` @ `d786abf`          | #35 | 47580577033, 8/8 success; `7fd3ac9` run 47580334372 cancelled; `012e14d` run 47577599159 8/8 | green head, but the verdict names `012e14d`            |
-| 2     | Nine `/studio/measure` runs, EMULATED                       | recorded in `docs/evidence/INDEX.md` @ `a519c0b` | #64 | 47578764072 carries the file                                                             | recorded; the A15 row stays empty                      |
+| 2     | Nine `/studio/measure` runs, EMULATED                       | recorded in `docs/evidence/INDEX.md` @ `a519c0b` | #64 | 47578764072 carries the file                                                             | recorded; the A15 row was empty at that head. The row is filled on this branch; the three runs were taken at head `8525b8b`                      |
 | 2     | UI-02 switch sequence repeat                                | in `docs/stage-04/DEFECTS.md` @ `d786abf`        | #35 | 47580577033                                                                              | recorded                                               |
 | 2     | Arabic Lighthouse readings across seven runs                | in `docs/evidence/INDEX.md` @ `a519c0b`          | #64 | seven runs listed in that section                                                        | recorded; cause of the 0.890 unverified                |
 | 3     | Studio launch gate audit, spec port, C1 test, evidence tree | `docs/studio-launch-gate-audit` @ `b85c6be`      | none | n/a (no PR by design)                                                                   | complete, not proposed for merge                       |
@@ -28,11 +28,12 @@ owner's word.
 
 ## Gaps, named
 
-- **The A15 row is empty, and it is not equal in standing to the rows that carry heads.** The only A15
-  numbers in this programme come from a Drive-hosted page run on 2026-12-04 that carries no head SHA,
-  so no head can be named for them: a number nobody can tie to a commit is a memory of a number, not
-  evidence. The `/studio/measure` row that is filled was measured on a GPU-less host through
-  SwiftShader and is labelled EMULATED for that reason.
+- **The A15 row is filled on this branch, and it is not equal in standing to the rows that carry heads.**
+  The A15 numbers from the owner's own SM-A155F/DSN were taken at head `8525b8b` and are in
+  `docs/evidence/INDEX.md`. The separate numbers from the Drive-hosted page run on 2026-12-04 carry no
+  head SHA, so no head can be named for those: a number nobody can tie to a commit is a memory of a
+  number, not evidence. The filled `/studio/measure` row is the real-device one; the nine runs on a
+  GPU-less host through SwiftShader are labelled EMULATED and do not fill it.
 - **The 0.890 `/ar` performance reading has no verified cause.** Seven later runs did not reproduce it;
   the first of three readings is below 0.95 in six of those seven, and the median of 3 absorbs that.
   A same-head repeat is not available to this account.

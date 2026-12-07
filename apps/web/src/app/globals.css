@@ -3160,3 +3160,223 @@ footer {
     font-size: 14px;
   }
 }
+
+/* ============ STUDIO (owner reference, 2026-12-07) ============ */
+/* The studio entrance: the two controls over the still on its lit platform, the four
+   cards that say what the viewer does, then the model credits. The still keeps its own
+   pixel size and the viewer still loads only on the launch control. */
+
+.std-hero {
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 40px var(--w-gutter) 34px;
+  background: radial-gradient(120% 60% at 50% -10%, rgb(216 0 24 / 22%), transparent 62%), #060607;
+  border-bottom: 1px solid var(--yc-line);
+  text-align: center;
+}
+.std-hero h1 {
+  margin: 0 auto;
+  max-width: 18ch;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.std-sub {
+  margin: 14px auto 0;
+  max-width: 48ch;
+  font-size: 15px;
+  color: rgb(255 255 255 / 62%);
+}
+
+.std-launch {
+  display: block;
+}
+.std-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 24px 0 0;
+}
+.std-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.std-btn:hover {
+  border-color: rgb(255 255 255 / 60%);
+}
+.std-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  box-shadow: 0 12px 30px rgb(216 0 24 / 38%);
+  font-weight: 700;
+}
+.std-play {
+  font-size: 10px;
+}
+
+/* The still sits on a lit disc: a soft red pool of light under the car and a thin ring
+   at floor level, with the image's own grey studio wall faded into the page black. */
+.std-stage {
+  position: relative;
+  margin: 30px auto 30px;
+  max-width: 900px;
+  isolation: isolate;
+}
+.std-stage::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  bottom: 4%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(216 0 24 / 50%), transparent 74%);
+  filter: blur(26px);
+  z-index: 1;
+  pointer-events: none;
+}
+/* The still's own studio wall is a flat grey. These fades sink its top and both sides
+   into the page black, so what is left is the car on its lit disc inside a dark room
+   instead of a grey rectangle pasted on the page. */
+.std-stage::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background:
+    linear-gradient(
+      180deg,
+      #060607 0%,
+      rgb(6 6 7 / 94%) 12%,
+      rgb(6 6 7 / 46%) 30%,
+      transparent 50%
+    ),
+    linear-gradient(90deg, #060607 0%, transparent 20%, transparent 80%, #060607 100%),
+    radial-gradient(64% 72% at 50% 66%, transparent 30%, #060607 80%);
+  pointer-events: none;
+  z-index: 2;
+}
+.std-ring {
+  position: absolute;
+  inset-inline: 26%;
+  bottom: 12%;
+  height: 26%;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 32%);
+  box-shadow: 0 0 40px rgb(216 0 24 / 60%) inset;
+  z-index: 3;
+  pointer-events: none;
+}
+.std-stage-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(1.18) contrast(1.08) brightness(0.72);
+}
+.std-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 45%);
+}
+.std-note {
+  margin: 6px auto 0;
+  max-width: 62ch;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 40%);
+}
+.std-note strong {
+  color: rgb(255 255 255 / 70%);
+}
+
+.std-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 34px;
+  padding: 0;
+}
+.std-feature {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  border: 1px solid var(--yc-line);
+  border-radius: 14px;
+  background: #0b0c10;
+  color: rgb(255 255 255 / 85%);
+  font-size: 13px;
+  text-align: center;
+}
+.std-feature svg {
+  color: #fff;
+}
+
+.std-credits {
+  border-top: 1px solid var(--yc-line);
+  padding-top: 22px;
+}
+.std-credits h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  text-align: center;
+}
+.std-credits-note {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 50%);
+  text-align: center;
+}
+.std-credits .credits li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .std-hero {
+    padding: 26px var(--w-gutter) 24px;
+  }
+  .std-hero h1 {
+    max-width: 100%;
+    font-size: clamp(28px, 8vw, 34px);
+  }
+  .std-sub {
+    font-size: 14px;
+  }
+  .std-actions {
+    margin-top: 18px;
+  }
+  .std-btn {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+  /* On a phone the whole still would leave the car the size of a stamp, so the still is
+     zoomed onto the car and clipped; the lit disc keeps its place under it. */
+  .std-stage {
+    margin: 18px auto 18px;
+    overflow: hidden;
+  }
+  .std-stage-img {
+    transform: scale(1.55);
+    transform-origin: 50% 58%;
+  }
+  .std-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0 26px;
+  }
+  .std-feature {
+    padding: 16px 10px;
+    font-size: 12px;
+  }
+}

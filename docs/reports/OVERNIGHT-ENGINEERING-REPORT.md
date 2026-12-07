@@ -80,9 +80,14 @@ These are the ones where the correct next step is the owner's, not an engineer's
 5. **The public catalogue ignores `status`.** `vehicles.service.ts` filters on make, year and minLevel only; the seed
    writes every model and trim as `draft`. So "draft" keeps nothing off the site, and the two flags disagree about what
    they mean. (`API-AUDIT.md` B1)
-6. **The initial-LOD rule is stricter than the only real measurement.** `chooseInitialLod` sends any `3g` device to the
-   lowest-detail model; the owner's own Galaxy A15 held **60.2 median fps at High LOD**, on the real-device page, not /studio/measure (12 s orbit, 1k HDRI, 240 px canvas: sheet items a to c), so it does not measure the shipping page. The
-   honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames. (`STUDIO-ARCHITECTURE-AUDIT.md` S1)
+6. **The initial-LOD rule is not supported by the one real measurement.** `chooseInitialLod` sends any `3g` device
+   to the lowest-detail model. On `/studio/measure` at `8525b8b` the owner's Galaxy A15 held the 90 Hz refresh rate at
+   all three detail levels across nine runs (median 90.1 fps, frame-time p95 12.6 to 13.0 ms, 2,594 to 2,684 frames per
+   30 s level), so the device is not GPU-bound on that scene at any level. The measurement is refresh-capped: it does
+   not measure headroom above 90 fps and does not rank the levels by cost. The honest reason to start low is bytes
+   (2.05 MB, and a 4.6 s fetch measured on the 4 December real-device-page run over a throttled 3G link to a
+   Drive-hosted file, which is not the nine `/studio/measure` runs), not frames. (`STUDIO-ARCHITECTURE-AUDIT.md` S1,
+   `REAL_DEVICE_SHEET.md`)
 7. **The performance gate never reads a Core Web Vital.** It compares a composite score to 0.90. In one run the same
    URL produced LCP 2.7 s (score 95) and LCP 0.8 s (score 99) and both passed. (`PERFORMANCE-AUDIT.md` P1)
 8. **CC-BY attribution: R1 fixed, R2 open.** The two CC-BY-4.0 models are credited on the studio page, and the record's
@@ -200,6 +205,18 @@ because the scripts live on the sprint branch too. `26a6245` brings both scripts
 inside #42's rewritten workflow.
 
 ## 10. The two universes: one line from the owner
+
+**Owner's decision, 7 December 2026, relayed by the reviewer: option B.** The five seeded cars stay and the
+curated dataset loads into the same tables. The decision is about where the data lives, not about the data: the four
+findings that block approval are unchanged — no price anywhere, 70 rows inside 22 duplicate groups, the same column
+measuring different things, and 24 trim names acknowledged as guesses. **The status filter lands before the load:**
+the seed writes every model and trim as `draft` and the API ignores `status`, so a load without the filter changes
+nothing a visitor sees and a filter without real statuses hides everything.
+
+**Duplicate arithmetic, corrected.** 133 parsed rows, 70 of them inside 22 identical-spec-block groups. Keeping one
+row per group removes 48, not 70, and leaves **85 distinct spec blocks**. The earlier "63" came from subtracting 70
+from 133, which removes the kept row of every group as well. `data/DUPLICATES.md` carries the group list this is
+derived from.
 
 **The question:** which body of car data is the product?
 

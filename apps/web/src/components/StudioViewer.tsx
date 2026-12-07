@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
 import { isWebGLAvailable } from '@/lib/webgl';
@@ -74,7 +75,7 @@ function disposeObjectDeep(root: import('three').Object3D) {
 }
 
 type Props = {
-  labels: {
+  labels?: {
     model: string;
     lod: string;
     coupe: string;
@@ -135,7 +136,55 @@ type MeasureData = {
   seconds: number;
 };
 
-export default function StudioViewer({ labels }: Props) {
+/** ?model= as it is right now, read on the client because the page prerenders. */
+function hasModelParam(): boolean {
+  if (typeof window === 'undefined') return false;
+  return Boolean(new URLSearchParams(window.location.search).get('model'));
+}
+
+export default function StudioViewer({ labels: given }: Props) {
+  /* The viewer reads its own labels. They used to arrive as a prop from the launch
+     screen, which meant the server serialised about thirty strings into every studio
+     page load for a viewer most visitors never open. The viewer is a lazy chunk, so
+     here they cost nothing until it mounts. */
+  const t = useTranslations('studio');
+  const labels: NonNullable<Props['labels']> = given ?? {
+    model: t('model'),
+    lod: t('lod'),
+    coupe: t('coupe'),
+    suv: t('suv'),
+    testSport: t('testSport'),
+    testSuv: t('testSuv'),
+    loading: t('loading'),
+    stats: t('stats'),
+    paint: t('paint'),
+    paints: t.raw('paints') as Record<string, string>,
+    wheels: t('wheels'),
+    wheelOriginal: t('wheelOriginal'),
+    wheelAero: t('wheelAero'),
+    wheelSpoke: t('wheelSpoke'),
+    env: t('env'),
+    envStudio: t('envStudio'),
+    envOutdoor: t('envOutdoor'),
+    quality: t('quality'),
+    qAuto: t('qAuto'),
+    qLow: t('qLow'),
+    qMedium: t('qMedium'),
+    qHigh: t('qHigh'),
+    lodAuto: t('lodAuto'),
+    active: t('active'),
+    measureTitle: t('measureTitle'),
+    copyJson: t('copyJson'),
+    copyRow: t('copyRow'),
+    copied: t('copied'),
+    measuring: t('measuring'),
+    canvasHint: t('canvasHint'),
+    webglUnavailable: t('webglUnavailable'),
+    contextLost: t('contextLost'),
+    presetCodes: t.raw('presets.codes') as Record<string, string>,
+    storedPresets: hasModelParam(),
+    viewerLabel: t('launch.viewerLabel'),
+  };
   const mount = useRef<HTMLDivElement>(null);
   const [model, setModel] = useState<ModelId>('coupe');
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');

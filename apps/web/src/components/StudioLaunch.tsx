@@ -2,7 +2,6 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { isWebGLAvailable } from '@/lib/webgl';
-import type { StudioViewerLabels } from './StudioViewer';
 
 /**
  * The studio's entrance. At rest the page is a poster still with one visible control:
@@ -31,19 +30,11 @@ type Labels = {
   more?: string;
 };
 
-/** ?model= as it is right now, read on the client because the page prerenders. */
-function hasModelParam(): boolean {
-  if (typeof window === 'undefined') return false;
-  return Boolean(new URLSearchParams(window.location.search).get('model'));
-}
-
 export default function StudioLaunch({
   labels,
-  viewerLabels,
   variant = 'plain',
 }: {
   labels: Labels;
-  viewerLabels: StudioViewerLabels;
   variant?: 'plain' | 'studio';
 }) {
   const [activated, setActivated] = useState(false);
@@ -175,7 +166,7 @@ export default function StudioLaunch({
         {/* The viewer only exists after activation, so this is always the client: the
             stored-preset question is answered from the query string here, not by the
             page, which prerenders and cannot know it. */}
-        <StudioViewer labels={{ ...viewerLabels, storedPresets: hasModelParam() }} />
+        <StudioViewer />
       </div>
     </section>
   );

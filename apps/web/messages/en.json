@@ -79,7 +79,20 @@
     "width": "Width (mm)",
     "height": "Height (mm)",
     "wheelbase": "Wheelbase (mm)",
-    "notFound": "Car not found"
+    "notFound": "Car not found",
+    "subtitle": "The car's details and specifications",
+    "tabBasics": "Main specs",
+    "tabDims": "Dimensions",
+    "tabEngine": "Engine and performance",
+    "tabFeatures": "Features",
+    "transmission": "Transmission",
+    "drive": "Drivetrain",
+    "fuel": "Fuel economy",
+    "fuelTank": "Fuel tank",
+    "engineEmpty": "No further engine fields are recorded for this car.",
+    "featuresEmpty": "No features are recorded for this car yet.",
+    "sourcesCta": "Data sources",
+    "noSources": "No sources are recorded for this car."
   },
   "footer": {
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."

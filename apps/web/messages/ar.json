@@ -22,7 +22,11 @@
     "year": "السنة",
     "make": "الشركة",
     "all": "الكل",
-    "specsComplete": "مواصفات مكتملة"
+    "specsComplete": "مواصفات مكتملة",
+    "marketFilter": "السوق",
+    "marketAll": "كل الأسواق",
+    "marketNoData": "لا توجد بيانات كتالوج لهذا السوق بعد.",
+    "marketNoDataTitle": "مدرج ضمن النطاق، ولا توجد صفوف مستوردة بعد"
   },
   "car": {
     "yearUnknown": "سنة غير منشورة",

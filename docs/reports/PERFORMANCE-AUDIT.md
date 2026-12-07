@@ -75,3 +75,53 @@ so the number to watch is whatever that script allows.
   its own limits.
 - Audit the axe results beyond their scores: the artifact carries `docs/evidence/axe/*.json` in a separate artifact
   (`axe-json`) which this phase did not open.
+
+## Where the /ar/cars LCP number comes from (measured 2026-12-07, run 47718989368)
+
+The gate reports two different numbers for the same page, and the gap between them is the finding:
+
+| URL | observed LCP | simulated LCP | TBT |
+| --- | --- | --- | --- |
+| /ar | 186 ms | 1438 ms | 44 ms |
+| /en | 179 ms | 1437 ms | 107 ms |
+| **/ar/cars** | **221 ms** | **3321 ms** | 83 ms |
+| /ar/cars/:id | 125 ms | 765 ms | 130 ms |
+| /ar/studio | 106 ms | 986 ms | 113 ms |
+| /ar/studio/compare | 101 ms | 762 ms | 65 ms |
+| /en/studio | 132 ms | 909 ms | 106 ms |
+| /en/studio/compare | 85 ms | 766 ms | 90 ms |
+
+Observed LCP on `/ar/cars` is 221 ms. Nothing paints slowly for a real user on that page in the
+lab run. The 3174.9 ms median the gate fails on is Lighthouse's simulated (Lantern) estimate, and
+`/ar/cars` is a 2.3x outlier against every other URL in the set.
+
+### The levers were checked, and they are already clean
+
+From the same report, for `/ar/cars`: zero image requests (so no image dimensions or fetch
+priority to set), zero render-blocking resources, all fifteen `@font-face` rules already carry
+`font-display: swap` and the Arabic face completes in 87 ms, bootup time 0.3 s, main-thread work
+0.7 s, TBT 83 ms, 328 KiB total transfer. The page has no image, font, deferral or blocking-order
+work left to do.
+
+### What correlates with the outlier
+
+`rg -l Suspense apps/web/src/app` returns exactly one file: `apps/web/src/app/[locale]/cars/page.tsx`.
+`/ar/cars` is the only page in the set with a Suspense boundary, and it is the only page whose
+simulated LCP departs from the 760-1440 ms band the rest of the app sits in.
+
+The page is prerendered, so the boundary's fallback (`<CarsListView>` with the full unfiltered
+list) is what ships in the HTML, and the resolved content replaces it at hydration. The LCP element
+is a card heading inside that boundary (`ul.grid > li > a.card > h2`, 334x29 px). Lantern charges
+the boundary's DOM replacement to that node, which is how a 221 ms observed paint becomes a
+3321 ms simulated LCP.
+
+### The fix, and why it is an owner decision
+
+Removing the boundary means reading `?make=` after mount instead of through `useSearchParams`, so
+the prerendered HTML is the final DOM and hydration patches nothing. It is non-visual and keeps
+filtering working, but it rewrites the hook the page uses and replaces a design the page comments
+on deliberately (client-side filtering because the static export has no server). That is a
+structural change, not a performance knob, so it is recorded here as a decision rather than taken.
+
+The alternative — gating observed LCP instead of simulated — would pass at 221 ms, but it changes
+what the gate measures. Not done, and not recommended without the owner asking for it.

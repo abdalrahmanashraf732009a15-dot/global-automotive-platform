@@ -4143,6 +4143,13 @@ footer {
   line-height: 1.5;
   color: rgb(255 255 255 / 45%);
   overflow-wrap: anywhere;
+  /* Two lines, always reserved, so a card with a sourced picture and a card
+     without one keep the same height in the grid. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 30px;
 }
 .car-credit a {
   color: inherit;

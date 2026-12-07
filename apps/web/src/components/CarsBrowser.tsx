@@ -262,14 +262,16 @@ export function CarsListView({
                       </div>
                     ) : null}
 
-                    {credit ? (
-                      <p className="car-credit">
-                        {t('photoCredit', { author: credit.author, license: credit.license })}{' '}
-                        <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
-                          {credit.sourceUrl}
-                        </a>
-                      </p>
-                    ) : null}
+                    <p className="car-credit" data-credit={credit ? 'sourced' : 'none'}>
+                      {credit ? (
+                        <>
+                          {t('photoCredit', { author: credit.author, license: credit.license })}{' '}
+                          <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+                            {credit.sourceUrl}
+                          </a>
+                        </>
+                      ) : null}
+                    </p>
 
                     <h2 className="car-name">
                       <bdi>

@@ -61,7 +61,8 @@
     "tabCompare": "Compare",
     "tabCars": "Cars",
     "tabFilter": "Filter",
-    "tabHome": "Home"
+    "tabHome": "Home",
+    "photoCredit": "Photo: {author}, {license}."
   },
   "car": {
     "back": "All cars",

@@ -61,7 +61,8 @@
     "tabCompare": "المقارنة",
     "tabCars": "السيارات",
     "tabFilter": "الفلتر",
-    "tabHome": "الرئيسية"
+    "tabHome": "الرئيسية",
+    "photoCredit": "الصورة: ⁦{author}⁩، ⁦{license}⁩."
   },
   "car": {
     "back": "كل السيارات",

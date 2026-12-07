@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import MeasureRunner from '@/components/MeasureRunner';
 import SwRegister from '@/components/SwRegister';
+import PageShell from '@/components/PageShell';
 
 // Deliberately not linked in the nav: this is the owner's measurement tool.
 export default async function StudioMeasure({ params }: { params: Promise<{ locale: string }> }) {
@@ -8,7 +9,7 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const t = await getTranslations('studioMeasure');
   return (
-    <>
+    <PageShell>
       <h1>{t('title')}</h1>
       {/* The head this page was built from, so a screenshot of it proves itself. */}
       <p style={{ margin: '0 0 12px', fontSize: 14 }}>
@@ -54,6 +55,6 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
           preTitle: t('preTitle'),
         }}
       />
-    </>
+    </PageShell>
   );
 }

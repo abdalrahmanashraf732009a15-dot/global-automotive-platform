@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
+import PageShell from '@/components/PageShell';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -65,7 +66,7 @@ export default async function Car({ params }: P) {
     vehicleModelDate: String(v.year),
   };
   return (
-    <>
+    <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p>
         <Link href={`/${locale}/cars`}>{t('back')}</Link>
@@ -108,6 +109,6 @@ export default async function Car({ params }: P) {
           </li>
         ))}
       </ul>
-    </>
+    </PageShell>
   );
 }

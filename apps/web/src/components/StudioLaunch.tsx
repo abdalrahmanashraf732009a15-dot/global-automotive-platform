@@ -28,6 +28,12 @@ type Labels = {
   webglFallback: string;
 };
 
+/** ?model= as it is right now, read on the client because the page prerenders. */
+function hasModelParam(): boolean {
+  if (typeof window === 'undefined') return false;
+  return Boolean(new URLSearchParams(window.location.search).get('model'));
+}
+
 export default function StudioLaunch({
   labels,
   viewerLabels,
@@ -115,7 +121,10 @@ export default function StudioLaunch({
         aria-label={labels.viewerLabel}
         style={{ outline: 'none' }}
       >
-        <StudioViewer labels={viewerLabels} />
+        {/* The viewer only exists after activation, so this is always the client: the
+            stored-preset question is answered from the query string here, not by the
+            page, which prerenders and cannot know it. */}
+        <StudioViewer labels={{ ...viewerLabels, storedPresets: hasModelParam() }} />
       </div>
     </section>
   );

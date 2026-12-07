@@ -3,8 +3,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
-import StudioPresets from '@/components/StudioPresets';
+import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioLaunch from '@/components/StudioLaunch';
+import PageShell from '@/components/PageShell';
 
 export async function generateMetadata({
   params,
@@ -16,15 +17,8 @@ export async function generateMetadata({
   return { description: t('description') };
 }
 
-export default async function Studio({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ model?: string }>;
-}) {
+export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { model } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('studio');
   /* The badge is data-driven: it stays on for every asset whose licence record does
@@ -39,7 +33,7 @@ export default async function Studio({
     (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
   );
   return (
-    <div className="wrap page">
+    <PageShell>
       <h1>{t('title')}</h1>
       <p>
         <span className="note">{t('spike')}</span>
@@ -55,20 +49,22 @@ export default async function Studio({
           <span className="note">{t('placeholderNote')}</span>
         </p>
       )}
-      {/* Standard 3: only rendered when the page is given a model id, because a row of
-          camera buttons with no model behind it cannot do anything. */}
-      {model && (
-        <StudioPresets
-          modelId={model}
-          labels={{
-            title: t('presets.title'),
-            interior: t('presets.interior'),
-            exterior: t('presets.exterior'),
-            none: t('presets.none'),
-            codes: t.raw('presets.codes') as Record<string, string>,
-          }}
-        />
-      )}
+      {/* Standard 3: rendered only when the page is given a model id, because a row of
+          camera buttons with no model behind it cannot do anything. The id is read in
+          the browser (StudioPresetsFromParams) so this page has no dynamic input and
+          prerenders: a prerendered page keeps its metadata in <head>, while a
+          dynamically rendered one streams it into <body> where Lighthouse's
+          meta-description audit does not see it. */}
+      <StudioPresetsFromParams
+        labels={{
+          title: t('presets.title'),
+          interior: t('presets.interior'),
+          exterior: t('presets.exterior'),
+          none: t('presets.none'),
+          loading: t('presets.loading'),
+          codes: t.raw('presets.codes') as Record<string, string>,
+        }}
+      />
       {/* Option A: at rest this is a poster still and one control. The viewer and its
           three.js chunk are fetched only when the visitor asks for them. */}
       <StudioLaunch
@@ -121,7 +117,7 @@ export default async function Studio({
           webglUnavailable: t('webglUnavailable'),
           contextLost: t('contextLost'),
           presetCodes: t.raw('presets.codes') as Record<string, string>,
-          storedPresets: Boolean(model),
+          storedPresets: false,
           viewerLabel: t('launch.viewerLabel'),
         }}
       />
@@ -135,6 +131,6 @@ export default async function Studio({
           </li>
         ))}
       </ul>
-    </div>
+    </PageShell>
   );
 }

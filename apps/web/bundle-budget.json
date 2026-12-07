@@ -5,6 +5,7 @@
   "routes": {
     "/_not-found": 104,
     "/[locale]": 106,
+    "/[locale]/[...rest]": 103,
     "/[locale]/admin": 103,
     "/[locale]/admin/moderation": 117,
     "/[locale]/admin/parts": 103,
@@ -18,6 +19,8 @@
     "/api/admin/[...path]": 103,
     "/api/auth/login": 103,
     "/api/auth/logout": 103,
+    "/api/builds/[...path]": 103,
+    "/api/studio/[...path]": 103,
     "/icon.svg": 0,
     "/robots.txt": 103
   }

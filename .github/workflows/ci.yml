@@ -262,7 +262,7 @@ jobs:
             BASE: http://localhost:6006,
           }
         run: node apps/web/scripts/axe.mjs
-      - name: Lighthouse CI (mobile, median of 5 after one unmeasured warm-up pass, thresholds in apps/web/lighthouse.config.json)
+      - name: Lighthouse CI (mobile, five runs per URL, median of 5, every run counted, thresholds in apps/web/lighthouse.config.json)
         run: node apps/web/scripts/lighthouse-ci.mjs
       - uses: actions/upload-artifact@v4
         if: always()

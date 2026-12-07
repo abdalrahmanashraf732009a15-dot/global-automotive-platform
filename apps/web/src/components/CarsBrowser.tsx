@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
+import { filterByMake } from '@/lib/car-filter';
 import type { VehicleSummary } from '@/lib/api';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
@@ -20,7 +21,7 @@ type Props = {
  *  and by CarsBrowser after hydration (filters via ?make=). */
 export function CarsListView({ locale, items, makes, activeMake, completeness }: Props) {
   const t = useTranslations('cars');
-  const filtered = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
+  const filtered = filterByMake(items, activeMake);
   return (
     <>
       <p>{t('count', { count: filtered.length })}</p>

@@ -49,8 +49,9 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
 
 1. ~~The three one-line fixes~~ **done**: the CC-BY `changes` note and the manifest drift check in
    `7dfc683`, the explicit dataset root in `57270b3` (8/8 in run `47722187092`).
-2. **The first-load-JS budget** checked against the build output CI already prints. The Core Web
-   Vitals half of that item is done and lives on `sprint/perf-gate`, not on the artifact branch.
+2. ~~Both small gates~~ **done** on `sprint/perf-gate`: Core Web Vitals medians at five runs per
+   URL, and the first-load JS budget (`bundle-budget.json` + `check-bundle-budget.mjs`) against
+   measured per-route baselines. 8/8 in run `47726231426` on `7fcaeab`.
 3. **`chooseInitialLod` re-tune** against `docs/REAL_DEVICE_SHEET.md`, with `lod-policy.test.mjs`
    added first so the change is safe. `apps/web` still has no unit tests at all, which is the
    first recommendation in `COVERAGE-AUDIT.md`.

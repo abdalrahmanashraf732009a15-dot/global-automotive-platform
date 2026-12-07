@@ -21,12 +21,12 @@ modified.
 | ---------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `sprint/vision-reports`      | docs only; the head moves with each report commit | the reports and the audit documents only                                                                                           | not a PR, so no hosted run; proven in CI through #70 |
 | `sprint/vision-data-quality` | `57270b3` (PR #70)                                | reports, phase 3 CI wiring, the seed suite, the asset-manifest drift check, the CC-BY modification note, the explicit dataset root | **8/8 PASS** on `57270b3`, run `47722187092`         |
-| `sprint/perf-gate`           | `113dd0a1` (PR #71)                               | the Core Web Vitals gate (per-URL LCP/CLS/TBT medians over five runs) and the `/ar/cars` fix                                       | **8/8 PASS** on `113dd0a1`, run `47721228092`        |
+| `sprint/perf-gate`           | `7fcaeabe` (PR #71)                               | the performance gates: per-URL LCP/CLS/TBT medians over five runs, the first-load JS budget, and the `/ar/cars` fix                | **8/8 PASS** on `7fcaeab`, run `47726231426`         |
 | `sprint/rec-48`              | `ef66fb3`                                         | #48's three own commits replayed onto `main`, plus a CI step that runs its label test                                              | pushed, no PR opened (see §6)                        |
 | `sprint/rec-54`              | `919d794`                                         | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json`                                            | pushed, no PR opened                                 |
 
-The code SHAs that matter and do not move: **`57270b3`** (8/8 in run `47722187092`), **`113dd0a1`** (8/8 in run
-`47721228092`), **`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`).
+The code SHAs that matter and do not move: **`57270b3`** (8/8 in run `47722187092`), **`7fcaeab`** (8/8 in run
+`47726231426`), **`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`).
 
 PR #70 and PR #71 are both titled **"SPRINT ARTIFACT - do not merge"**. They exist only so hosted CI runs the sprint's
 own artifacts on a real SHA. Neither is a merge request, and the gate lives on #71 so that a red gate can never make the
@@ -140,8 +140,8 @@ routes, the security review of uploads, phases 7–9's rendering claims, and pha
    decision in §4.5).
 3. ~~The three one-line findings~~ **done**: the CC-BY `changes` note, the manifest drift check and the explicit
    dataset root are all in `57270b3`. What remains is the first-load JS budget.
-4. ~~The Core Web Vitals thresholds~~ **done** on `sprint/perf-gate`, at five runs per URL; its own noise is
-   recorded in `PERFORMANCE-AUDIT.md`. The first-load JS budget is still open.
+4. ~~Both small gates~~ **done** on `sprint/perf-gate`: the Core Web Vitals medians at five runs per URL, and the
+   first-load JS budget against measured per-route baselines (`7fcaeab`, 8/8 in run `47726231426`).
 5. Re-tune `chooseInitialLod` against the device sheet, and write the `apps/web` unit tests `COVERAGE-AUDIT.md`
    recommends first: `completenessByModel`, the LOD choice, and the `?make=` filtering.
 6. Rebase #42 onto the new `ci.yml`, and take the "one build, three consumers" change with it.

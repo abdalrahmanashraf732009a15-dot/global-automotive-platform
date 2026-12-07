@@ -218,17 +218,21 @@
       "dashboard": "Dashboard",
       "parts": "Parts catalogue",
       "users": "Users",
-      "moderation": "Moderation"
+      "moderation": "Moderation",
+      "menu": "Menu"
     },
     "forbidden": "Your account does not have access to the admin area.",
     "dashboard": {
       "title": "Dashboard",
       "usersTotal": "Registered users",
-      "moderationTotal": "Moderation items"
+      "moderationTotal": "Moderation items",
+      "open": "Open",
+      "unavailable": "The numbers could not be loaded from the server right now."
     },
     "parts": {
       "title": "Parts catalogue",
-      "placeholder": "This section will host the parts catalogue admin. It is a placeholder in this stage."
+      "placeholder": "This section will host the parts catalogue admin. It is a placeholder in this stage.",
+      "openCatalog": "Open the catalogue"
     },
     "users": {
       "title": "Users",

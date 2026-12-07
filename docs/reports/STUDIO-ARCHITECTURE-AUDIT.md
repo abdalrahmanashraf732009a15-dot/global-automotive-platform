@@ -28,8 +28,7 @@ device run recorded on Dec 4, quoted as such.
 
 `chooseInitialLod` returns LOD2 (the smallest asset) for `effectiveType === '3g'`, before it ever looks at memory or
 cores. The only real measurement in the repo is the owner's Galaxy A15 (SM-A155F, 8 GB, 8 cores, Mali-G57 MC2) on a
-link the browser reported as **3g**, recorded in `docs/REAL_DEVICE_SHEET.md` — measured on the real-device page (12 s
-orbit per LOD, 1k HDRI on a phone), not on `/studio/measure` and not on the deployed site: **High LOD 60.2 median fps, p5 56.2,
+link the browser reported as **3g**, recorded in `docs/REAL_DEVICE_SHEET.md` — on the real-device page, not /studio/measure (12 s orbit, 1k HDRI, 240 px canvas: sheet items a to c), so it does not measure the shipping page. — **High LOD 60.2 median fps, p5 56.2,
 36 178 triangles**; Medium 59.9; Low 59.9. The screen is 60 Hz, so those are cap-limited, but the sheet says it
 plainly: the 30 fps rule was met "by a wide margin" at the _highest_ detail level on the _slowest_ link measured.
 

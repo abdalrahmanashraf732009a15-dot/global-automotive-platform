@@ -80,16 +80,16 @@ so the number to watch is whatever that script allows.
 
 The gate reports two different numbers for the same page, and the gap between them is the finding:
 
-| URL | observed LCP | simulated LCP | TBT |
-| --- | --- | --- | --- |
-| /ar | 186 ms | 1438 ms | 44 ms |
-| /en | 179 ms | 1437 ms | 107 ms |
-| **/ar/cars** | **221 ms** | **3321 ms** | 83 ms |
-| /ar/cars/:id | 125 ms | 765 ms | 130 ms |
-| /ar/studio | 106 ms | 986 ms | 113 ms |
-| /ar/studio/compare | 101 ms | 762 ms | 65 ms |
-| /en/studio | 132 ms | 909 ms | 106 ms |
-| /en/studio/compare | 85 ms | 766 ms | 90 ms |
+| URL                | observed LCP | simulated LCP | TBT    |
+| ------------------ | ------------ | ------------- | ------ |
+| /ar                | 186 ms       | 1438 ms       | 44 ms  |
+| /en                | 179 ms       | 1437 ms       | 107 ms |
+| **/ar/cars**       | **221 ms**   | **3321 ms**   | 83 ms  |
+| /ar/cars/:id       | 125 ms       | 765 ms        | 130 ms |
+| /ar/studio         | 106 ms       | 986 ms        | 113 ms |
+| /ar/studio/compare | 101 ms       | 762 ms        | 65 ms  |
+| /en/studio         | 132 ms       | 909 ms        | 106 ms |
+| /en/studio/compare | 85 ms        | 766 ms        | 90 ms  |
 
 Observed LCP on `/ar/cars` is 221 ms. Nothing paints slowly for a real user on that page in the
 lab run. The 3174.9 ms median the gate fails on is Lighthouse's simulated (Lantern) estimate, and

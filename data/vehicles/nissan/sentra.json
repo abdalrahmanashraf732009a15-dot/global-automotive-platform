@@ -175,6 +175,7 @@
         "top_speed_kph",
         "model_year"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "torque_nm": "engine torque (engine torque)",
         "power_hp": "engine output (engine output)",

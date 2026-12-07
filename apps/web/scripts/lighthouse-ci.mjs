@@ -1,7 +1,20 @@
 // Lighthouse CI gate: runs each URL N times, takes the median per category and
 // per Core Web Vital, and fails if any median misses the thresholds in
 // lighthouse.config.json. One extra pass per URL is thrown away before the
-// measured runs, so the first, cold run is not one of the numbers. The category score is a weighted composite, so a bad
+// measured runs, so the first, cold run is not one of the numbers.
+//
+// What the warm-up pass is, and what it is not. It conditions the measurement:
+// it lets Chrome start, the Next server compile the route and the profile settle
+// before the first number that counts. It is not a fix for a slow page, and it
+// does not measure a first visit: after this change nothing in this gate
+// measures what a first-time visitor waits for, so a cold-start regression has
+// to be caught somewhere else. It runs the same options as the measured runs, so
+// the only difference is that its result is not counted. If it fails, the
+// failure is logged with its URL and the measured runs continue, because one
+// lost warm-up is not evidence about the page; a warm-up that fails every time
+// shows up in the log of every run.
+//
+// The category score is a weighted composite, so a bad
 // LCP can hide behind a good TBT; the metric thresholds gate what a visitor
 // actually feels.
 // Usage: node scripts/lighthouse-ci.mjs [path/to/lighthouse.config.json]
@@ -84,14 +97,26 @@ try {
     // request, and the profile has not settled. Measured as one of the five it
     // moved the median without saying anything about the page, so this pass is
     // run and then dropped.
-    const warmup = await lighthouse(url, lighthouseOptions);
-    const warmupLcp = warmup.lhr.audits?.['largest-contentful-paint']?.numericValue;
+    let warmupLcp = null;
+    let warmupError = null;
+    try {
+      const warmup = await lighthouse(url, lighthouseOptions);
+      const value = warmup.lhr.audits?.['largest-contentful-paint']?.numericValue;
+      warmupLcp = typeof value === 'number' && Number.isFinite(value) ? value : null;
+    } catch (error) {
+      // Reported, not swallowed: the number it would have produced is not
+      // counted either way, and one failed pass says nothing about the page, so
+      // the measured runs still happen. The failure is named in the log and in
+      // the step summary.
+      warmupError = error instanceof Error ? error.message : String(error);
+    }
+    const warmupNote = warmupError
+      ? `FAILED, ${warmupError}`
+      : warmupLcp === null
+        ? 'no LCP value from Lighthouse'
+        : `LCP ${formatMetric('largest-contentful-paint', warmupLcp)}${metricUnit('largest-contentful-paint')}`;
     console.log(
-      `${path} warm-up pass (not measured): ${
-        typeof warmupLcp === 'number'
-          ? `LCP ${formatMetric('largest-contentful-paint', warmupLcp)}${metricUnit('largest-contentful-paint')}`
-          : 'no LCP value'
-      }`,
+      `${path} warm-up pass (not measured, excluded from every count and median): ${warmupNote}`,
     );
     const runs = [];
     for (let i = 0; i < cfg.runs; i++) {

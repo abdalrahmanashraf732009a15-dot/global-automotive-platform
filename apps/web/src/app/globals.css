@@ -2562,9 +2562,6 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
-  /* each card keeps its own height: a card with no picture yet must not be
-     stretched to match a card that has one, which would leave a hole */
-  align-items: start;
 }
 .cat-grid > li {
   display: flex;
@@ -2712,6 +2709,9 @@ footer {
   .cat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    /* on the phone a card with no picture yet keeps its own height instead of
+       being stretched to match a card that has one, which left a hole */
+    align-items: start;
   }
   .car-card {
     padding: 10px;

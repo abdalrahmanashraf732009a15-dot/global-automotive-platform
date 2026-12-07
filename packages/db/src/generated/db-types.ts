@@ -76,11 +76,15 @@ export interface AssetLicenses {
   commercial_use_allowed: boolean;
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
+  expires_at: Timestamp | null;
   id: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;
   notes: string | null;
+  obtained_at: Timestamp | null;
+  permitted_scope: string | null;
   redistribution_allowed: boolean | null;
+  rights_holder: string | null;
   source_name: string;
   source_url: string;
   updated_at: Generated<Timestamp>;
@@ -855,9 +859,10 @@ export interface VehicleImages {
   color_name: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
+  is_placeholder: Generated<boolean>;
   is_primary: Generated<boolean>;
   license_id: string | null;
-  media_asset_id: string;
+  media_asset_id: string | null;
   production_year_id: string;
   sort_order: Generated<number | null>;
   status: Generated<PublishStatus>;

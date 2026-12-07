@@ -651,4 +651,30 @@ SELECT expect_accept('0007: an import run can name a stored batch',
  $$INSERT INTO dataset_import_runs (source_path,batch_id,manifest_sha256)
    VALUES ('data','b-1',repeat('b',64))$$);
 
+
+-- ---------- 0010: an image cannot exist without a rights record ----------
+SELECT expect_accept('0010: a placeholder image needs no file and no licence',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder)
+   VALUES ('30000000-0000-0000-0000-000000000006','exterior',true)$$);
+
+SELECT expect_reject_msg('0010: a placeholder carrying a file is refused',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder,media_asset_id)
+   VALUES ('30000000-0000-0000-0000-000000000006','interior',true,'10000000-0000-0000-0000-000000000003')$$,
+ 'ck_vimg_placeholder_rights');
+
+SELECT expect_reject_msg('0010: a real image with no file behind it is refused',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder)
+   VALUES ('30000000-0000-0000-0000-000000000006','detail',false)$$,
+ 'ck_vimg_placeholder_rights');
+
+SELECT expect_accept('0010: a real image with a file is storable',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder,media_asset_id,license_id)
+   VALUES ('30000000-0000-0000-0000-000000000006','exterior',false,
+           '10000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000001')$$);
+
+SELECT expect_reject_msg('0010: a licence that expires before it was obtained is refused',
+ $$UPDATE asset_licenses SET obtained_at='2026-12-01', expires_at='2026-11-01'
+    WHERE id='20000000-0000-0000-0000-000000000002'$$,
+ 'ck_licence_expiry_after_obtained');
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

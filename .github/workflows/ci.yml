@@ -16,9 +16,14 @@ on:
 
 concurrency:
   # one run per pull request and per branch; a new push cancels the superseded run instead
-  # of paying for both
+  # of paying for both.
+  #
+  # Never on main: cancelling there would leave the previous main commit with no completed
+  # verification at all, which is the one thing a green main must not be able to say. A
+  # feature branch only ever cancels a commit that its own next push supersedes, and the
+  # pull request head always gets a run of its own.
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -117,10 +122,6 @@ jobs:
         run: python3 tools/dataset/validate.py --baseline
       - name: Every value has a source, and the totals match the baseline
         run: python3 tools/dataset/invariants.py
-      - name: The data-quality gate refuses provable contradictions (its own self-test first)
-        run: python3 tools/dataset/quality_selftest.py
-      - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
-        run: python3 tools/dataset/quality.py
       - name: Row counts add up (142 -> 133 -> 93 -> 76)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)

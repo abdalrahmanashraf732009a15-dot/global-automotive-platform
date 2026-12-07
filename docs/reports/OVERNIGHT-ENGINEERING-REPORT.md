@@ -85,11 +85,11 @@ These are the ones where the correct next step is the owner's, not an engineer's
    honest reason to start low is bytes (2.05 MB, 4.6 s fetch), not frames. (`STUDIO-ARCHITECTURE-AUDIT.md` S1)
 7. **The performance gate never reads a Core Web Vital.** It compares a composite score to 0.90. In one run the same
    URL produced LCP 2.7 s (score 95) and LCP 0.8 s (score 99) and both passed. (`PERFORMANCE-AUDIT.md` P1)
-8. **CC-BY attribution: R1 fixed in `7dfc683`, R2 open.** The two CC-BY-4.0 models are credited on the studio page, and
-   `7dfc683` now appends the record's own `changes` sentence to their `attributionText`, so the credit indicates the
-   modification CC-BY-4.0 §3(a)(1)(B) asks for. That commit lives on `sprint/vision-docs-corrections` (PR #76); it is not
-   on `main`. Still open: the upstream licence text is not stored (the fonts' OFL texts are). (`ASSET-RIGHTS-AUDIT.md`
-   R1, R2)
+8. **CC-BY attribution: R1 fixed, R2 open.** The two CC-BY-4.0 models are credited on the studio page, and the record's
+   own `changes` sentence is now appended to their `attributionText`, so the credit indicates the modification
+   CC-BY-4.0 §3(a)(1)(B) asks for. The text comes from `7dfc683` on `sprint/vision-data-quality`; `3b258a9` on
+   `sprint/vision-docs-corrections` (PR #76) re-applies the same text. Neither is on `main`. Still open: the upstream
+   licence text is not stored (the fonts' OFL texts are). (`ASSET-RIGHTS-AUDIT.md` R1, R2)
 
 ## 5. What was actually executed, and where
 

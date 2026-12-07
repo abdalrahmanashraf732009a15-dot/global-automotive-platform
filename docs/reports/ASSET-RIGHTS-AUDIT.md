@@ -47,8 +47,8 @@ that says exactly that ("Re-exported to glTF binary; merged meshes; centered; me
 textures resized and converted to WebP; meshopt compression"). The rendered `attributionText` does not include it: the
 studio credits print "This work is based on … by … licensed under CC-BY-4.0". "Based on" signals derivation, which is
 arguably enough, but the licence asks for an indication of changes and the repo already knows what they were. `7dfc683` appends one sentence to `attributionText` for both CC-BY assets, worded from the record's own `changes` field.
-That commit is on `sprint/vision-docs-corrections` (PR #76), which is the branch that carries it; a branch that takes
-`docs/` from `main` does not have it, so check the file, not the PR title.
+That commit is on `sprint/vision-data-quality`; the commit on `sprint/vision-docs-corrections` (PR #76) that re-applies
+the same text is `3b258a9`. A branch that takes `docs/` from `main` has neither, so check the file, not the PR title.
 
 ### R2 — the upstream licence text is not stored, while the font licences are (severity: medium, provability)
 

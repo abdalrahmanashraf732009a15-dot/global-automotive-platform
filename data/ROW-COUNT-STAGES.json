@@ -322,6 +322,36 @@
       "spec_blocks": 1,
       "after_identical_collapse": 1,
       "post_d3": true
+    },
+    "3-series": {
+      "id": "3-series",
+      "make": "bmw",
+      "model": "3 Series",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "gle": {
+      "id": "gle",
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "q5": {
+      "id": "q5",
+      "make": "audi",
+      "model": "Q5",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
     }
   },
   "totals": {

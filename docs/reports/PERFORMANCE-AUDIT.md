@@ -137,3 +137,21 @@ reads simulated LCP at the 2500 ms limit.
 
 The alternative — gating observed LCP instead of simulated — would also have passed at 221 ms, but
 it changes what the gate measures. Not done.
+
+### The gate is noisy, and that is its own finding
+
+The same tree produced two different verdicts in consecutive runs:
+
+| Run         | SHA                   | `/ar` result                                                                                |
+| ----------- | --------------------- | ------------------------------------------------------------------------------------------- |
+| 47719765517 | `17c75c0`             | performance 1.00, TBT 44 ms, PASS                                                           |
+| 47720340564 | `5bcc8b5` (docs only) | performance 0.870 (0.77, 0.87, 1.00), TBT median 508.5 ms (1138.049, 508.500, 38.500), FAIL |
+
+Nothing in `5bcc8b5` touches application code. Within the failing run the three TBT samples for the
+same URL span 1138 ms to 38.5 ms, a 30x spread, so the median of three on a shared runner is not a
+stable estimate at a 300 ms limit. The `/ar/cars` result this gate was added for was not the failure
+in that run: it passed again.
+
+Recommendation, not applied here because it changes the gate: raise `runs` from 3 to 5, or keep the
+median of 3 but record the spread and treat a single sample over the limit as unproven. Either is a
+robustness change, not a relaxation, but it is the owner's call, not a quiet edit in a red build.

@@ -30,3 +30,67 @@ export function photoManifest(): Record<string, string> {
     return {};
   }
 }
+
+/** The manifest is keyed by the car's slug ("honda-cr-v"), because that is what the
+ * sourcing pass records. The catalogue, the compare page and the car page only ever
+ * hold the vehicle's id, which is a UUID, so a lookup by id alone silently misses
+ * every sourced picture. This resolves a photograph by id first and then by the slug
+ * built from the same make and model the manifest was written from. */
+export function photoForVehicle(
+  manifest: Record<string, string>,
+  v: { id?: string; make: string; model: string },
+): string | undefined {
+  const byId = v.id ? manifest[v.id] : undefined;
+  if (byId) return byId;
+  const slug = `${v.make} ${v.model}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return manifest[slug];
+}
+
+export interface PhotoCredit {
+  author: string;
+  license: string;
+  sourceUrl: string;
+}
+
+/** The credit a sourced picture must carry wherever it is published.
+ *
+ * The licence records are the source of truth (docs/licenses/images.json), matched by
+ * the file each record lists. A picture with no record, or one whose licence needs no
+ * attribution (CC0), returns undefined and the card shows no line. */
+export function creditFor(photo: string): PhotoCredit | undefined {
+  try {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), '..', '..', 'docs', 'licenses', 'images.json'),
+      'utf8',
+    );
+    const parsed = JSON.parse(raw) as {
+      assets?: {
+        files?: string[];
+        author?: string;
+        license?: string;
+        sourceUrl?: string;
+        attributionRequired?: boolean;
+      }[];
+    };
+    const repoPath = `apps/web/public${photo}`;
+    const rec = (parsed.assets ?? []).find((a) => (a.files ?? []).includes(repoPath));
+    if (!rec || !rec.attributionRequired) return undefined;
+    if (!rec.author || !rec.license || !rec.sourceUrl) return undefined;
+    return { author: rec.author, license: rec.license, sourceUrl: rec.sourceUrl };
+  } catch {
+    return undefined;
+  }
+}
+
+/** The credit lines for a whole photo map, keyed the same way. */
+export function creditsFor(photos: Record<string, string>): Record<string, PhotoCredit> {
+  const out: Record<string, PhotoCredit> = {};
+  for (const [id, photo] of Object.entries(photos)) {
+    const c = creditFor(photo);
+    if (c) out[id] = c;
+  }
+  return out;
+}

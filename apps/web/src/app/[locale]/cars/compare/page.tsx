@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { getVehicle, listVehicles, type VehicleDetail } from '@/lib/api';
 import PageShell from '@/components/PageShell';
 import { CompareTabs, type CompareTab } from '@/components/werks/CompareTabs';
-import { photoManifest } from '@/lib/car-photos';
+import { creditFor, photoForVehicle, photoManifest } from '@/lib/car-photos';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -69,13 +69,18 @@ export default async function Compare({
   const { items } = await listVehicles();
   const photos = photoManifest();
   const photoOf = (v: { id: string; make: string; model: string }) =>
-    ownerPhoto(v.make, v.model) ?? photos[v.id];
+    ownerPhoto(v.make, v.model) ?? photoForVehicle(photos, v);
 
   // Default pair: the first two cars that actually have a photograph, so the
   // page opens on something to look at; otherwise the first two cars.
   const withPhoto = items.filter((v) => photoOf(v));
   const pickA = a ?? (withPhoto[0] ?? items[0])?.id;
-  const pickB = b ?? (withPhoto[1] ?? items[1])?.id;
+  /* Never the same car on both sides: a comparison of a car with itself says nothing
+     and the switch chips could not offer a way back. */
+  const otherThanA = items.filter((v) => v.id !== pickA);
+  const pickB =
+    (b && b !== pickA ? b : undefined) ??
+    (withPhoto.find((v) => v.id !== pickA) ?? otherThanA[0])?.id;
 
   const [carA, carB] = await Promise.all([
     pickA ? getVehicle(pickA) : Promise.resolve(null),
@@ -92,11 +97,14 @@ export default async function Compare({
     return String(x);
   };
 
-  const row = (label: string, key: string, from: 'engine' | 'dimensions') => ({
-    label,
-    a: val((carA?.[from] as Record<string, unknown> | null)?.[key], t('none')),
-    b: val((carB?.[from] as Record<string, unknown> | null)?.[key], t('none')),
-  });
+  const row = (label: string, key: string, from: 'engine' | 'dimensions' | 'root') => {
+    const at = (car: VehicleDetail | null): unknown => {
+      if (!car) return undefined;
+      if (from === 'root') return (car as unknown as Record<string, unknown>)[key];
+      return (car[from] as Record<string, unknown> | null)?.[key];
+    };
+    return { label, a: val(at(carA), t('none')), b: val(at(carB), t('none')) };
+  };
 
   const tabs: CompareTab[] = [
     {
@@ -107,8 +115,8 @@ export default async function Compare({
         row(tc('torque'), 'torqueNm', 'engine'),
         row(tc('displacement'), 'displacementCc', 'engine'),
         row(tc('cylinders'), 'cylinders', 'engine'),
-        row(tc('transmission'), 'transmission', 'engine'),
-        row(tc('drive'), 'drive', 'engine'),
+        row(tc('transmission'), 'transmission', 'root'),
+        row(tc('drive'), 'drivetrain', 'root'),
       ],
     },
     {
@@ -133,6 +141,7 @@ export default async function Compare({
     if (!car) return <div className="cmp-panel cmp-empty">{t('noCar')}</div>;
     const photo = photoOf(car);
     const logo = LOGOS[car.make.toLowerCase()];
+    const credit = photo ? creditFor(photo) : undefined;
     return (
       <div className="cmp-panel">
         <div className="cmp-shot">
@@ -142,6 +151,14 @@ export default async function Compare({
             <span className="cmp-noshot">{t('noPhoto')}</span>
           )}
         </div>
+        {credit ? (
+          <p className="car-credit">
+            {tc('photoCredit', { author: credit.author, license: credit.license })}{' '}
+            <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+              {credit.sourceUrl}
+            </a>
+          </p>
+        ) : null}
         <div className="cmp-meta">
           <p className="cmp-name">
             <bdi>

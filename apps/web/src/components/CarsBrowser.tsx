@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { filterByMake } from '@/lib/car-filter';
 import type { VehicleSummary } from '@/lib/api';
+import type { PhotoCredit } from '@/lib/car-photos';
 import { FavoriteButton } from './werks/FavoriteButton';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
@@ -20,6 +21,8 @@ type Props = {
   photos?: Record<string, string>;
   /** Brand marks cut from the same mockup, keyed by make in lower case. */
   logos?: Record<string, string>;
+  /** The credit a sourced picture carries, keyed by vehicle id. */
+  credits?: Record<string, PhotoCredit>;
 };
 
 type Sort = 'newest' | 'oldest' | 'name';
@@ -35,7 +38,9 @@ const BODY_MATCH: Record<Exclude<Chip, 'recent' | 'lowKm'>, RegExp> = {
   economy: /sedan|hatch|compact/i,
 };
 
-const THIS_YEAR = 2026;
+/* The chip says "under five years", so the window has to follow the clock rather
+   than a year typed into the file. */
+const THIS_YEAR = new Date().getFullYear();
 const RECENT_FROM = THIS_YEAR - 4;
 
 function matchesChip(v: VehicleSummary, chip: Chip): boolean {
@@ -53,6 +58,7 @@ export function CarsListView({
   completeness,
   photos,
   logos,
+  credits,
 }: Props) {
   const t = useTranslations('cars');
   const [model, setModel] = useState<string | null>(null);
@@ -230,6 +236,7 @@ export function CarsListView({
               const photo = photos?.[v.id];
               const logo = logos?.[v.make.toLowerCase()];
               const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
+              const credit = credits?.[v.id];
               return (
                 <li key={v.id}>
                   <article className={`car-card${photo ? '' : ' no-media'}`}>
@@ -253,6 +260,15 @@ export function CarsListView({
                       <div className="car-media">
                         <img src={photo} alt={`${v.make} ${v.model} ${v.year}`} loading="lazy" />
                       </div>
+                    ) : null}
+
+                    {credit ? (
+                      <p className="car-credit">
+                        {t('photoCredit', { author: credit.author, license: credit.license })}{' '}
+                        <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+                          {credit.sourceUrl}
+                        </a>
+                      </p>
                     ) : null}
 
                     <h2 className="car-name">

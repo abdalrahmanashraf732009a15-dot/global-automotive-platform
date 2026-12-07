@@ -5,7 +5,7 @@ import CarsBrowser from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
 import { completenessByModel } from '@/lib/completeness';
-import { photoManifest } from '@/lib/car-photos';
+import { creditsFor, photoForVehicle, photoManifest } from '@/lib/car-photos';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -65,11 +65,14 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
 
   // The sourced photographs first, then the owner's own three on top of them.
-  const photos: Record<string, string> = { ...photoManifest() };
+  const manifest = photoManifest();
+  const photos: Record<string, string> = {};
   for (const v of items) {
-    const p = photoFor(v.make, v.model);
+    const p = photoFor(v.make, v.model) ?? photoForVehicle(manifest, v);
     if (p) photos[v.id] = p;
   }
+  /* A sourced picture carries its author, licence and source wherever it is shown. */
+  const credits = creditsFor(photos);
   const logos: Record<string, string> = {};
   for (const v of items) {
     const l = LOGOS[v.make.toLowerCase()];
@@ -93,6 +96,7 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           makes={makes}
           completeness={completeness}
           photos={photos}
+          credits={credits}
           logos={logos}
         />
       </div>

@@ -6,7 +6,7 @@ import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { CarSpecTabs, type SpecTab } from '@/components/werks/CarSpecTabs';
-import { photoManifest } from '@/lib/car-photos';
+import { creditFor, photoForVehicle, photoManifest } from '@/lib/car-photos';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -91,10 +91,10 @@ export default async function Car({ params }: P) {
       { label: t('torque'), value: val(e.torqueNm) },
       { label: t('displacement'), value: val(e.displacementCc) },
       { label: t('cylinders'), value: val(e.cylinders) },
-      { label: t('transmission'), value: val(e.transmission) },
-      { label: t('drive'), value: val(e.drive) },
+      { label: t('transmission'), value: val(v.transmission) },
+      { label: t('drive'), value: val(v.drivetrain) },
       { label: t('fuel'), value: val(e.fuelEconomy) },
-      { label: t('fuelTank'), value: val(e.fuelTankL) },
+      { label: t('fuelTank'), value: val(d.fuelTankL) },
     ],
   };
   const dims: SpecTab = {
@@ -107,22 +107,24 @@ export default async function Car({ params }: P) {
       { label: t('wheelbase'), value: val(d.wheelbaseMm) },
     ],
   };
-  const used = [
-    'powerHp',
-    'torqueNm',
-    'displacementCc',
-    'cylinders',
-    'transmission',
-    'drive',
-    'fuelEconomy',
-    'fuelTankL',
+  /* The engine object carries fields the basics tab does not show. Each one gets a
+     translated label: the raw API key is never printed to a reader. These are the keys
+     the API really returns (apps/api/src/vehicles/vehicles.service.ts). */
+  const engineFields: string[][] = [
+    ['name', t('engName')],
+    ['layout', t('engLayout')],
+    ['aspiration', t('engAspiration')],
+    ['fuelType', t('engFuelType')],
+    ['powerKw', t('engPowerKw')],
+    ['maxRpm', t('engMaxRpm')],
+    ['emissionsStandard', t('engEmissions')],
   ];
   const engineTab: SpecTab = {
     id: 'engine',
     label: t('tabEngine'),
-    rows: Object.entries(e)
-      .filter(([k]) => !used.includes(k))
-      .map(([k, x]) => ({ label: k, value: val(x) })),
+    rows: engineFields
+      .filter(([k]) => e[k] !== null && e[k] !== undefined)
+      .map(([k, label]) => ({ label, value: val(e[k]) })),
     empty: t('engineEmpty'),
   };
   const features: SpecTab = {
@@ -132,7 +134,8 @@ export default async function Car({ params }: P) {
     empty: t('featuresEmpty'),
   };
 
-  const photo = ownerPhoto(v.make, v.model) ?? photoManifest()[v.id];
+  const photo = ownerPhoto(v.make, v.model) ?? photoForVehicle(photoManifest(), v);
+  const credit = photo ? creditFor(photo) : undefined;
   const logo = LOGOS[v.make.toLowerCase()];
 
   const ld = {
@@ -155,6 +158,14 @@ export default async function Car({ params }: P) {
                 cropped, on the same near-black as the band */}
             <img src={photo} alt={`${v.make} ${v.model} ${v.year}`} />
           </div>
+        ) : null}
+        {credit ? (
+          <p className="car-credit">
+            {t('photoCredit', { author: credit.author, license: credit.license })}{' '}
+            <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+              {credit.sourceUrl}
+            </a>
+          </p>
         ) : null}
         <div className="car-hero-copy">
           <p className="crumb">

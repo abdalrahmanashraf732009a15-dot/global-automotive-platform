@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { filterByMake } from '@/lib/car-filter';
+import { countKey } from '@/lib/plural';
 import type { VehicleSummary } from '@/lib/api';
 import type { PhotoCredit } from '@/lib/car-photos';
 import { FavoriteButton } from './werks/FavoriteButton';
@@ -216,7 +217,9 @@ export function CarsListView({
       </form>
 
       <div className="cat-bar">
-        <span className="cat-count">{t('showCount', { count: shown.length })}</span>
+        <span className="cat-count">
+          {t(countKey('showCount', locale, shown.length), { count: shown.length })}
+        </span>
         <label className="cat-sort">
           {t('sortBy')}
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>

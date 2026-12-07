@@ -14,7 +14,14 @@
   },
   "cars": {
     "title": "Cars",
-    "count": "{count} cars",
+    "count": {
+      "zero": "No cars",
+      "one": "1 car",
+      "two": "2 cars",
+      "few": "{count} cars",
+      "many": "{count} cars",
+      "other": "{count} cars"
+    },
     "empty": "No cars match.",
     "level": "Content level {level}",
     "verified": "Verified",
@@ -45,7 +52,14 @@
     "chipSport": "Sport spec",
     "chipFamily": "Family cars",
     "chipEconomy": "Economy cars",
-    "showCount": "Showing {count} cars",
+    "showCount": {
+      "zero": "Showing 0 cars",
+      "one": "Showing 1 car",
+      "two": "Showing 2 cars",
+      "few": "Showing {count} cars",
+      "many": "Showing {count} cars",
+      "other": "Showing {count} cars"
+    },
     "sortBy": "Sort by:",
     "sortNewest": "Newest",
     "sortOldest": "Oldest",

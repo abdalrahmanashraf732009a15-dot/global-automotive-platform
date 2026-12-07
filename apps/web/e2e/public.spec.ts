@@ -46,10 +46,13 @@ test.describe('cars list and detail', () => {
     await expect(page.locator('h1')).toBeVisible();
     const cards = page.locator('main article.car-card');
     await expect(cards).toHaveCount(5);
+    // the count agrees with the number: five cars is the plural form, not "5 car"
+    await expect(page.locator('.cat-count')).toHaveText('Showing 5 cars');
     await shot(page, 'cars-en-1280');
     // filter by make: the reference's filter bar is a select, and picking one writes ?make= to the URL
     await page.locator('#f-make').selectOption('honda');
     await expect(cards).toHaveCount(2);
+    await expect(page.locator('.cat-count')).toHaveText('Showing 2 cars');
     await expect(page).toHaveURL(/make=honda/);
     await page.setViewportSize({ width: 390, height: 844 });
     await shot(page, 'cars-en-390-filtered');

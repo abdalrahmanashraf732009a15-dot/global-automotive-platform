@@ -14,7 +14,14 @@
   },
   "cars": {
     "title": "السيارات",
-    "count": "⁦{count}⁩ سيارات",
+    "count": {
+      "zero": "لا توجد سيارات",
+      "one": "سيارة واحدة",
+      "two": "سيارتان",
+      "few": "⁦{count}⁩ سيارات",
+      "many": "⁦{count}⁩ سيارة",
+      "other": "⁦{count}⁩ سيارة"
+    },
     "empty": "لا توجد سيارات مطابقة.",
     "level": "مستوى المحتوى ⁦{level}⁩",
     "verified": "موثّق",
@@ -45,7 +52,14 @@
     "chipSport": "مواصفات رياضية",
     "chipFamily": "سيارات عائلية",
     "chipEconomy": "سيارات اقتصادية",
-    "showCount": "عرض ⁦{count}⁩ سيارة",
+    "showCount": {
+      "zero": "عرض ⁦{count}⁩ سيارة",
+      "one": "عرض سيارة واحدة",
+      "two": "عرض سيارتين",
+      "few": "عرض ⁦{count}⁩ سيارات",
+      "many": "عرض ⁦{count}⁩ سيارة",
+      "other": "عرض ⁦{count}⁩ سيارة"
+    },
     "sortBy": "ترتيب حسب:",
     "sortNewest": "الأحدث",
     "sortOldest": "الأقدم",

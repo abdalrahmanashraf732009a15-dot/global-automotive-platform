@@ -14,6 +14,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { manifestDrift } from './asset-manifest-lib.mjs';
 
 const MODELS_DIR = new URL('../public/models/', import.meta.url).pathname;
 const OUT = join(MODELS_DIR, 'asset_manifest.json');
@@ -200,8 +201,12 @@ if (process.argv.includes('--check')) {
     console.error('asset_manifest.json is missing; run the generator');
     process.exit(1);
   }
-  const same = JSON.stringify(JSON.parse(current)) === JSON.stringify(JSON.parse(json));
-  if (!same) {
+  const problems = manifestDrift(manifest.assets, JSON.parse(current).assets);
+  if (JSON.stringify(JSON.parse(current)) !== JSON.stringify(JSON.parse(json))) {
+    problems.push('asset_manifest.json differs from the generated manifest; regenerate it');
+  }
+  if (problems.length > 0) {
+    for (const problem of problems) console.error(problem);
     console.error('asset_manifest.json has drifted from the GLB files; regenerate it');
     process.exit(1);
   }

@@ -48,6 +48,14 @@ describe('vehicles', () => {
     expect((await get('/vehicles?q=musta').expect(200)).body.total).toBe(1);
   });
 
+  it('a search never returns a row from a market other than the selected one', async () => {
+    // Honda is a US-market make in the seed, so the same search under EU must find nothing
+    // rather than fall back to the unfiltered catalogue.
+    expect((await get('/vehicles?q=honda&market=US').expect(200)).body.total).toBe(2);
+    expect((await get('/vehicles?q=honda&market=EU').expect(200)).body.total).toBe(0);
+    expect((await get('/vehicles?q=honda&market=AE').expect(200)).body.total).toBe(0);
+  });
+
   it('returns an empty page, not an error, when nothing matches', async () => {
     const res = await get('/vehicles?q=zzzznotacar').expect(200);
     expect(res.body).toMatchObject({ total: 0, items: [], take: 20, skip: 0 });

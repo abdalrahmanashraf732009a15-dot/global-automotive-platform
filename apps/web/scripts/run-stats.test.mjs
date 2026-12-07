@@ -374,3 +374,41 @@ test('a warm-up that threw is named as failed, and one with no LCP is named as e
   const measured = renderSummaryMarkdown(gate({ lcp: 2610.4, error: null }));
   assert.match(measured, /`\/ar`: LCP 2610\.4 ms, excluded/);
 });
+
+test('a record carries every reading, so the summary file can be checked without the log', () => {
+  const values = [1440.1, 9000, null, 1441.2, 1440.9];
+  const stalled = stalledIndices([values]);
+  const r = buildRecord({ id: LCP, values, limit: 2500, stalled });
+  // The fields the artifact and the summary are built from, and the total that
+  // every reading is accounted against.
+  assert.deepEqual(Object.keys(r).sort(), [
+    'direction',
+    'discarded',
+    'id',
+    'kept',
+    'limit',
+    'median',
+    'missing',
+    'pass',
+    'sufficient',
+    'totalRuns',
+  ]);
+  assert.equal(r.totalRuns, 5);
+  assert.equal(r.kept.length + r.discarded.length + r.missing.length, r.totalRuns);
+  assert.deepEqual(
+    r.discarded.map((d) => [d.run, d.value]),
+    [[2, 9000]],
+  );
+  assert.deepEqual(
+    r.missing.map((m) => m.run),
+    [3],
+  );
+  assert.deepEqual(
+    r.kept.map((k) => [k.run, k.value]),
+    [
+      [1, 1440.1],
+      [4, 1441.2],
+      [5, 1440.9],
+    ],
+  );
+});

@@ -115,13 +115,25 @@ is a card heading inside that boundary (`ul.grid > li > a.card > h2`, 334x29 px)
 the boundary's DOM replacement to that node, which is how a 221 ms observed paint becomes a
 3321 ms simulated LCP.
 
-### The fix, and why it is an owner decision
+### The fix, measured
 
 Removing the boundary means reading `?make=` after mount instead of through `useSearchParams`, so
-the prerendered HTML is the final DOM and hydration patches nothing. It is non-visual and keeps
-filtering working, but it rewrites the hook the page uses and replaces a design the page comments
-on deliberately (client-side filtering because the static export has no server). That is a
-structural change, not a performance knob, so it is recorded here as a decision rather than taken.
+the prerendered HTML is the final DOM and hydration patches nothing. Done in `17c75c0`; the page's
+design note was rewritten in the same commit to describe what the code now does.
 
-The alternative — gating observed LCP instead of simulated — would pass at 221 ms, but it changes
-what the gate measures. Not done, and not recommended without the owner asking for it.
+|                       | before (`3b79c7e`, run 47718989368)      | after (`17c75c0`, run 47719765517)       |
+| --------------------- | ---------------------------------------- | ---------------------------------------- |
+| `/ar/cars` LCP median | 3174.9 ms (3174.869, 2725.887, 3320.999) | **760.3 ms** (761.536, 759.901, 760.286) |
+| `/ar/cars` CLS median | 0.017                                    | 0.017                                    |
+| `/ar/cars` TBT median | 50 ms                                    | 50 ms                                    |
+| `/ar/cars` scores     | perf/BP/SEO 1.00                         | perf/a11y/BP/SEO 1.00                    |
+
+No other URL regressed in the same run: `/ar/cars/:id` 762.0 ms, `/ar/studio` 986.4 ms,
+`/en/studio` 984.8 ms, both `/studio/compare` pages 760.1-761.9 ms, all with accessibility 1.00.
+
+The fix is a 4.2x reduction on the page that failed, and it is a real change in what the browser
+does (no subtree replacement at hydration), not a change in what the gate measures. The gate still
+reads simulated LCP at the 2500 ms limit.
+
+The alternative — gating observed LCP instead of simulated — would also have passed at 221 ms, but
+it changes what the gate measures. Not done.

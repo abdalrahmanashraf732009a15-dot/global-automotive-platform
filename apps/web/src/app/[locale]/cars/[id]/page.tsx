@@ -64,7 +64,19 @@ export default async function Car({ params }: P) {
   const v = await getVehicle(id);
   if (!v) notFound();
   const t = await getTranslations('car');
-  const val = (x: unknown) => (x === null || x === undefined ? t('unknown') : String(x));
+  /* A field can come back as a nested record (the API types the engine as a
+     bag of values). Printing the object would crash the render, so a record is
+     reduced to its own name or code, and anything else is written out as not
+     published rather than shown as [object Object]. */
+  const val = (x: unknown): string => {
+    if (x === null || x === undefined) return t('unknown');
+    if (typeof x === 'object') {
+      const o = x as Record<string, unknown>;
+      const named = o.name ?? o.code;
+      return typeof named === 'string' ? named : t('unknown');
+    }
+    return String(x);
+  };
   const e = v.engine ?? {};
   const d = v.dimensions ?? {};
 

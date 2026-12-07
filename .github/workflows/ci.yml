@@ -23,6 +23,8 @@ jobs:
       - name: LOD budgets (tools/3d/verify-lods.mjs, no deps)
         run: node tools/3d/verify-lods.mjs
       - run: pnpm install --frozen-lockfile
+      - name: The served real-device bundle still matches tools/real-device/app.js
+        run: pnpm build:real-device --check
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck

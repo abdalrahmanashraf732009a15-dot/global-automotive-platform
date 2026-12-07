@@ -48,7 +48,7 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
               <Link className="card" href={`/${locale}/cars/${v.id}`}>
                 <h2 style={{ margin: 0 }}>
                   <bdi>
-                    {v.year} {v.make} {v.model}
+                    {v.year ?? t('yearUnknown')} {v.make} {v.model}
                   </bdi>
                 </h2>
                 <p style={{ margin: '4px 0' }}>

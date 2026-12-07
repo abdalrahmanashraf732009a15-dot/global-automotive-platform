@@ -2,7 +2,8 @@ export interface VehicleSummary {
   id: string;
   make: string;
   model: string;
-  year: number;
+  /** null when the manufacturer's page prints no model year for this row. */
+  year: number | null;
   trim: string;
   bodyStyle: string | null;
   contentLevel: number;

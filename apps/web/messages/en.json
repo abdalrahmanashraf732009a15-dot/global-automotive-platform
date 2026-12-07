@@ -13,6 +13,7 @@
     "stage": "Stage 03 preview in progress. Not approved."
   },
   "cars": {
+    "yearUnknown": "Year not published",
     "title": "Cars",
     "count": "{count} cars",
     "empty": "No cars match.",
@@ -24,6 +25,7 @@
     "specsComplete": "specs complete"
   },
   "car": {
+    "yearUnknown": "Year not published",
     "back": "All cars",
     "engine": "Engine",
     "dimensions": "Dimensions",

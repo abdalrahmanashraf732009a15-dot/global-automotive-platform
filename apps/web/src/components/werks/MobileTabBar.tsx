@@ -24,7 +24,7 @@ export function MobileTabBar({ locale, active }: { locale: string; active: 'cars
           </svg>
           {t('tabFavorites')}
         </Link>
-        <Link href={`/${locale}/studio/compare`}>
+        <Link href={`/${locale}/cars/compare`}>
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M4 7h7M4 12h7M4 17h7M17 5v14m-3-3 3 3 3-3"

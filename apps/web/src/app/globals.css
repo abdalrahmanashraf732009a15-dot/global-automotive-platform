@@ -2983,3 +2983,180 @@ footer {
     height: 48px;
   }
 }
+
+/* ============ COMPARE (owner reference, 2026-12-07) ============ */
+/* The car-against-car page: the two cars either side of the VS badge, then the
+   four tabs over rows that hold both cars' values. The studio's build-against-
+   build comparison keeps its own page at /studio/compare. */
+
+.cmp-hero {
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 26px var(--w-gutter) 22px;
+  background: #060607;
+  border-bottom: 1px solid var(--yc-line);
+}
+.cmp-hero .crumb {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.cmp-hero .crumb a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+.cmp-hero h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.25;
+}
+
+.cmp-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+.cmp-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 12px;
+  min-height: 150px;
+}
+.cmp-shot {
+  border-radius: 10px;
+  background: #08090c;
+  aspect-ratio: 24 / 10;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.cmp-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cmp-noshot {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 45%);
+  text-align: center;
+  padding: 0 8px;
+}
+.cmp-meta {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+.cmp-name {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.cmp-logo {
+  height: 26px;
+  width: auto;
+  max-width: 90px;
+  object-fit: contain;
+}
+.cmp-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.cmp-chip {
+  border: 1px solid var(--yc-line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 70%);
+  text-decoration: none;
+}
+.cmp-vs {
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--yc-red);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 0 26px rgb(216 0 24 / 45%);
+}
+.cmp-empty {
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 50%);
+  font-size: 13px;
+}
+
+.cmp-card {
+  margin-bottom: 26px;
+}
+.cmp-rows {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.cmp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: rgb(255 255 255 / 3%);
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.cmp-row dt {
+  font-size: 13px;
+  color: rgb(255 255 255 / 62%);
+}
+.cmp-row dd {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+}
+.cmp-row .cmp-a {
+  border-inline-end: 1px solid rgb(216 0 24 / 45%);
+  padding-inline-end: 10px;
+}
+
+@media (max-width: 900px) {
+  .cmp-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .cmp-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-vs {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+  .cmp-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .cmp-row dt {
+    font-size: 11px;
+  }
+  .cmp-row dd {
+    font-size: 14px;
+  }
+}

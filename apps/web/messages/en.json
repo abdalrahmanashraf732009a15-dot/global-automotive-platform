@@ -465,5 +465,15 @@
     "empty": "No saved cars yet. Tap the heart on any car in the catalogue.",
     "emptyCta": "Browse the cars",
     "local": "The list lives in this browser only: no account, no server, and clearing browser data clears it."
+  },
+  "compare": {
+    "title": "Compare two cars",
+    "lede": "Compare the specifications side by side.",
+    "home": "Home",
+    "catalogue": "Catalogue",
+    "none": "Not published by the manufacturer",
+    "noFeatures": "No features are recorded for these cars yet.",
+    "noCar": "No car chosen.",
+    "noPhoto": "No licensed photo for this car yet."
   }
 }

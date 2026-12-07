@@ -216,6 +216,10 @@ jobs:
       WEB_ORIGIN: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # A pull_request run checks out a merge commit, so GITHUB_SHA is not the
+      # pull request's head. The gate records both, so a report can be tied to the
+      # commit a reader sees on the PR.
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -262,7 +266,7 @@ jobs:
             BASE: http://localhost:6006,
           }
         run: node apps/web/scripts/axe.mjs
-      - name: Lighthouse CI (mobile, median of 3, thresholds in apps/web/lighthouse.config.json)
+      - name: Lighthouse CI (mobile, five runs per URL, median of 5, every run counted, thresholds in apps/web/lighthouse.config.json)
         run: node apps/web/scripts/lighthouse-ci.mjs
       - uses: actions/upload-artifact@v4
         if: always()

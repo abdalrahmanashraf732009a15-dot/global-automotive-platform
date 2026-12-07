@@ -31,7 +31,8 @@
     "test:i18n-render": "node --test apps/web/scripts/messages-render.test.mjs",
     "test:unit": "pnpm --filter @gap/web test:unit",
     "db:import-dataset": "pnpm --filter @gap/db import-dataset",
-    "test:dataset-import": "pnpm --filter @gap/db test:dataset-import"
+    "test:dataset-import": "pnpm --filter @gap/db test:dataset-import",
+    "db:make-batch": "pnpm --filter @gap/db make-batch"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

@@ -18,12 +18,14 @@
  *   pnpm db:import-dataset -- --dry-run    # validate and report, write nothing
  *   pnpm db:import-dataset -- --file data/vehicles/toyota/corolla.json
  *   pnpm db:import-dataset -- --make toyota
+ *   pnpm db:import-dataset -- --batch batch-2026-12-07
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from '../env.js';
+import { manifestSha256, verifyBatch, type BatchManifest } from './batch.js';
 import {
   FIELD_CATEGORIES,
   FIELD_UNITS,
@@ -35,15 +37,16 @@ import {
   type RowPlan,
 } from './row-plan.js';
 
-type Args = { dryRun: boolean; file: string | null; make: string | null };
+type Args = { dryRun: boolean; file: string | null; make: string | null; batch: string | null };
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { dryRun: false, file: null, make: null };
+  const args: Args = { dryRun: false, file: null, make: null, batch: null };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--dry-run') args.dryRun = true;
     else if (a === '--file') args.file = argv[++i] ?? null;
     else if (a === '--make') args.make = argv[++i] ?? null;
+    else if (a === '--batch') args.batch = argv[++i] ?? null;
   }
   return args;
 }
@@ -76,6 +79,35 @@ function datasetFiles(args: Args): string[] {
     }
   }
   return files;
+}
+
+/** The manifest this run must match: the one named with --batch, or the only one in
+ *  data/batches/. A tree with several manifests and no --batch is refused, because guessing
+ *  which batch a file belongs to is exactly the review step this is here to force. */
+function loadManifest(args: Args): BatchManifest | null {
+  const dir = join(dataDir, 'batches');
+  if (args.batch) {
+    const path = join(dir, `${args.batch}.json`);
+    if (!existsSync(path)) throw new Error(`no manifest at ${relative(repoRoot, path)}`);
+    return JSON.parse(readFileSync(path, 'utf8')) as BatchManifest;
+  }
+  if (!existsSync(dir)) return null;
+  const found = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  if (found.length === 0) return null;
+  if (found.length > 1) {
+    throw new Error(
+      `${found.length} manifests in data/batches: pass --batch <id> so the run says which one it applied`,
+    );
+  }
+  return JSON.parse(readFileSync(join(dir, found[0]), 'utf8')) as BatchManifest;
+}
+
+function readOrNull(path: string): string | null {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch {
+    return null;
+  }
 }
 
 type Counts = { inserted: number; updated: number; unchanged: number; rejected: number };
@@ -498,6 +530,23 @@ async function main(): Promise<void> {
   const fields = schemaFields();
   const files = datasetFiles(args);
   const counts: Counts = { inserted: 0, updated: 0, unchanged: 0, rejected: 0 };
+  const manifest = loadManifest(args);
+  let batchSha: string | null = null;
+  if (manifest) {
+    const check = verifyBatch(
+      manifest,
+      (path) => readOrNull(join(repoRoot, path)),
+      files.map((f) => relative(repoRoot, f)),
+    );
+    if (!check.ok) {
+      console.log(
+        JSON.stringify({ ok: false, batch: manifest.id, problems: check.problems }, null, 2),
+      );
+      process.exitCode = 1;
+      return;
+    }
+    batchSha = manifestSha256(manifest);
+  }
   const rejections: { file: string; variant: string; reasonCode: string; reason: string }[] = [];
 
   const client = new pg.Client({ connectionString: databaseUrl });
@@ -505,10 +554,35 @@ async function main(): Promise<void> {
   let runId: string | null = null;
   try {
     if (!args.dryRun) {
+      if (manifest && batchSha) {
+        const dates = manifest.files
+          .map((f) => f.retrievedAt)
+          .filter((d): d is string => !!d)
+          .sort();
+        await client.query(
+          `INSERT INTO dataset_batches (id, description, manifest_sha256, file_count, row_count,
+                                        first_retrieved_at, last_retrieved_at)
+           VALUES ($1,$2,$3,$4,$5,$6,$7)
+           ON CONFLICT (id) DO UPDATE SET description = EXCLUDED.description,
+             manifest_sha256 = EXCLUDED.manifest_sha256, file_count = EXCLUDED.file_count,
+             row_count = EXCLUDED.row_count, first_retrieved_at = EXCLUDED.first_retrieved_at,
+             last_retrieved_at = EXCLUDED.last_retrieved_at`,
+          [
+            manifest.id,
+            manifest.description,
+            batchSha,
+            manifest.files.length,
+            manifest.files.reduce((n, f) => n + f.rows, 0),
+            dates[0] ?? null,
+            dates[dates.length - 1] ?? null,
+          ],
+        );
+      }
       runId = (
         await client.query<{ id: string }>(
-          `INSERT INTO dataset_import_runs (source_path) VALUES ($1) RETURNING id`,
-          [relative(repoRoot, dataDir)],
+          `INSERT INTO dataset_import_runs (source_path, batch_id, manifest_sha256)
+           VALUES ($1,$2,$3) RETURNING id`,
+          [relative(repoRoot, dataDir), manifest?.id ?? null, batchSha],
         )
       ).rows[0].id;
       // The run row is written before the data transaction so a failure can still be

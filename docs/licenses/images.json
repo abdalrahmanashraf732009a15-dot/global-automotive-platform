@@ -129,7 +129,7 @@
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-07",
-      "changes": "Cut from the 1600x900 catalogue mockup the owner sent in chat on 2026-12-07. mustang.jpg, mx5.jpg and civic.jpg are the three card photographs, cropped to the mockup's own picture area so the whole car shows roof to wheels, as the owner asked on 2026-12-07 ('اهم حاجه تكون العربيه كلها ظاهره'), and with the mockup's own heart and logo marks painted out of the top corners by continuing the surrounding dark backdrop, because the page draws its own heart and logo in the same corners. logo-ford.png, logo-mazda.png and logo-honda.png are the three brand marks cropped from the same cards. All six are soft on high-density screens: the mockup is 1600px wide for a 1440px layout.",
+      "changes": "Cut from the 1600x900 catalogue mockup the owner sent in chat on 2026-12-07. mustang.jpg, mx5.jpg and civic.jpg are the three card photographs, cropped to the mockup's own picture area so the whole car shows roof to wheels, as the owner asked on 2026-12-07 ('اهم حاجه تكون العربيه كلها ظاهره'), and with the mockup's own heart and logo marks painted out of the top corners by continuing the surrounding dark backdrop, because the page draws its own heart and logo in the same corners. logo-ford.png, logo-mazda.png and logo-honda.png are the three brand marks cropped from the same cards. All six are soft on high-density screens: the mockup is 1600px wide for a 1440px layout. On 2026-12-08 each JPEG here was also re-encoded once to WebP at the same pixel size, and the card offers that copy first: civic.jpg -> civic.webp, mustang.jpg -> mustang.webp, mx5.jpg -> mx5.webp. A WebP is a derived copy of the JPEG named beside it, so it carries exactly that JPEG's author, licence, source URL and approval status, with no separate provenance; the re-encode is the only change.",
       "logoCheck": "NOT CHECKED: the marks are Ford, Mazda and Honda. The mockup shows no other brand, and no other car in the catalogue has a photograph or a mark.",
       "approvalStatus": "OWNER STATEMENT RECEIVED (2026-12-07); NOT LEGALLY VERIFIED",
       "type": "image",
@@ -139,7 +139,10 @@
         "apps/web/public/images/catalog/civic.jpg",
         "apps/web/public/images/catalog/logo-ford.png",
         "apps/web/public/images/catalog/logo-mazda.png",
-        "apps/web/public/images/catalog/logo-honda.png"
+        "apps/web/public/images/catalog/logo-honda.png",
+        "apps/web/public/images/catalog/civic.webp",
+        "apps/web/public/images/catalog/mustang.webp",
+        "apps/web/public/images/catalog/mx5.webp"
       ],
       "source": "Owner's own original production: cut from the catalogue mockup he supplied on 2026-12-07.",
       "ownershipConfirmation": "The mockup is the owner's own; he supplied it in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
@@ -157,13 +160,15 @@
       "sourceFile": "2023 Honda CR-V EX AWD in Lunar Silver Metallic, front left.jpg",
       "sourceSize": "5172x2944",
       "sourceDate": "2023-04-23",
-      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 0.95, saturation 1.26); red rim light added on the contour; the greenhouse was flattened to dark glass because the source windscreen reflected the street; the number plate was blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut.",
+      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 0.95, saturation 1.26); red rim light added on the contour; the greenhouse was flattened to dark glass because the source windscreen reflected the street; the number plate was blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut. On 2026-12-08 each JPEG here was also re-encoded once to WebP at the same pixel size, and the card offers that copy first: crv-card.jpg -> crv-card.webp, crv-2x.jpg -> crv-2x.webp. A WebP is a derived copy of the JPEG named beside it, so it carries exactly that JPEG's author, licence, source URL and approval status, with no separate provenance; the re-encode is the only change.",
       "logoCheck": "Honda badges, the CR-V wordmark and a yellow US plate are visible; not reviewed for trademark clearance.",
       "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
       "type": "image",
       "files": [
         "apps/web/public/images/catalog/crv-card.jpg",
-        "apps/web/public/images/catalog/crv-2x.jpg"
+        "apps/web/public/images/catalog/crv-2x.jpg",
+        "apps/web/public/images/catalog/crv-card.webp",
+        "apps/web/public/images/catalog/crv-2x.webp"
       ],
       "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
       "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source."
@@ -181,13 +186,15 @@
       "sourceFile": "2025 Toyota GR86 RZ.jpg",
       "sourceSize": "5545x2459",
       "sourceDate": "2026-06-13",
-      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 1.00, saturation 1.30); red rim light added on the contour; the greenhouse flattened to dark glass; the number plate blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut.",
+      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 1.00, saturation 1.30); red rim light added on the contour; the greenhouse flattened to dark glass; the number plate blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut. On 2026-12-08 each JPEG here was also re-encoded once to WebP at the same pixel size, and the card offers that copy first: gr86-card.jpg -> gr86-card.webp, gr86-2x.jpg -> gr86-2x.webp. A WebP is a derived copy of the JPEG named beside it, so it carries exactly that JPEG's author, licence, source URL and approval status, with no separate provenance; the re-encode is the only change.",
       "logoCheck": "Toyota and GR86 badges are visible; not reviewed for trademark clearance.",
       "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
       "type": "image",
       "files": [
         "apps/web/public/images/catalog/gr86-card.jpg",
-        "apps/web/public/images/catalog/gr86-2x.jpg"
+        "apps/web/public/images/catalog/gr86-2x.jpg",
+        "apps/web/public/images/catalog/gr86-card.webp",
+        "apps/web/public/images/catalog/gr86-2x.webp"
       ],
       "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
       "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source."

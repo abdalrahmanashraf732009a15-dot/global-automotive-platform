@@ -1,4 +1,21 @@
 ﻿make,model,market,variant,field,value,unit,source_url,retrieved_at,evidence_text_from_page
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,fuel_type,Gasoline / 95 octane / DIN EN 228,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,Gasoline / 95 / DIN EN 228
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,displacement_cc,1984,cc,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,1984 / 82.5 x 92.8 / 10.5
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,cylinders,4,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,Inline 4-cylinder engine
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,engine_description,Inline 4-cylinder engine,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,Inline 4-cylinder engine
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,power_basis,engine,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,200 (272) / 5000 – 6500
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,power_ps,272,PS,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,200 (272) / 5000 – 6500
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,torque_nm,400,Nm,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,400 (295.0) / 1600 – 4500
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,torque_basis,engine,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,400 (295.0) / 1600 – 4500
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,transmission,7-speed S tronic,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,7-speed S tronic
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,drivetrain,AWD,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,quattro all-wheel drive with ultra technology
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,width_body_mm,1875,mm,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,1875 – 1875 (6.2 – 6.2)
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,width_with_mirrors_mm,2099,mm,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,2099 (6.9)
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,fuel_tank_l,56,L,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,Fuel tank capacity / optional in l (US gal) 56 (14.8) / -
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,seats,5,,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,Unitary steel/aluminum composite construction / 4 / 5
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,boot_capacity_l,452,l,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,452 (16.0)
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,acceleration_0_100_kph_s,5.8,s,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,"Acceleration, 0-100 km/h (0-62.1 mph) 5.8"
+audi,A6 Sedan,Germany,A6 Sedan TFSI quattro 200 kW S tronic,top_speed_kph,250,km/h,https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf,2026-12-04,250 (155.3) (governed)
 audi,Q5,Middle East,Q5,body_style,SUV,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,the brochure titles the vehicle 'The all-new Audi Q5' and shows it as an SUV; no body-style row is printed
 audi,Q5,Middle East,Q5,fuel_type,Petrol,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Engine management | Fully electronic petrol
 audi,Q5,Middle East,Q5,displacement_cc,1984,,https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf,2026-12-05,Displacement | 1984 cm3
@@ -22,6 +39,17 @@ bmw,3 Series,Saudi Arabia,320i,power_basis,engine,,https://www.bmw-saudiarabia.c
 bmw,3 Series,Saudi Arabia,320i,torque_nm,300,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,Max. torque/engine speed 300/ at 1350 - 4000 rpm
 bmw,3 Series,Saudi Arabia,320i,torque_basis,engine,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,same row as the engine output figure
 bmw,3 Series,Saudi Arabia,320i,fuel_tank_l,59,,https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf,2026-12-05,"Tank capacity, approx. 59"
+bmw,X6,Saudi Arabia,M50i,fuel_type,Petrol,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,petrol engine
+bmw,X6,Saudi Arabia,M50i,cylinders,8,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,M TwinPower Turbo 8-cylinder petrol engine with 390 kW (530 hp) and 750 Nm torque
+bmw,X6,Saudi Arabia,M50i,engine_description,M TwinPower Turbo 8-cylinder petrol engine,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,M TwinPower Turbo 8-cylinder petrol engine with 390 kW (530 hp) and 750 Nm torque
+bmw,X6,Saudi Arabia,M50i,power_hp,530,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,390 kW (530 hp)
+bmw,X6,Saudi Arabia,M50i,power_basis,engine,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,390 kW (530 hp)
+bmw,X6,Saudi Arabia,M50i,torque_nm,750,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,750 Nm torque
+bmw,X6,Saudi Arabia,M50i,torque_basis,engine,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,750 Nm torque
+bmw,X6,Saudi Arabia,M50i,transmission,8-speed Steptronic Sport,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,8-speed Steptronic Sport trans mission with Launch Control
+bmw,X6,Saudi Arabia,M50i,drivetrain,AWD,,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,BMW xDrive all-wheel drive system
+bmw,X6,Saudi Arabia,M50i,acceleration_0_100_kph_s,4.3,s,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,Acceleration 0–100 km/h: 4.3 s
+bmw,X6,Saudi Arabia,M50i,top_speed_kph,250,km/h,https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf,2026-12-04,Top speed: 250 3 km/h
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,displacement_l,1.5,L,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Engine Capacity (L) 1.5L T
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,power_hp,145,hp,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Power (HP/ RPM) 145/
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,torque_nm,210,Nm,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Torque (NM/ RPM) 210/
@@ -183,6 +211,28 @@ lexus,RX,Saudi Arabia,RX 500h FH,fuel_consumption_km_per_l,16.0,km/L,https://www
 lexus,RX,Saudi Arabia,RX 500h FH,boot_capacity_l,612,L,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Cargo Capacity (L) : 612
 lexus,RX,Saudi Arabia,RX 500h FH,top_speed_kph,200,km/h,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,Top Speed : 200 KM
 lexus,RX,Saudi Arabia,RX 500h FH,model_year,2026,,https://www.lexus.com.sa/en/vehicles/rx/full-specs,2026-12-04,[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA
+mercedes-benz,C-Class,Egypt,C 180 - MY26,fuel_type,Premium,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Fuel type Premium
+mercedes-benz,C-Class,Egypt,C 180 - MY26,electrification,Mild Hybrid,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Hybrid type Mild Hybrid
+mercedes-benz,C-Class,Egypt,C 180 - MY26,displacement_cc,1496,cc,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,"Engine size 1,496 cc"
+mercedes-benz,C-Class,Egypt,C 180 - MY26,cylinders,4,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Cylinder 4
+mercedes-benz,C-Class,Egypt,C 180 - MY26,power_hp,170,hp,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Power 125 kW + 17 kW (170 hp + 23 HP)
+mercedes-benz,C-Class,Egypt,C 180 - MY26,power_basis,engine,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Power 125 kW + 17 kW (170 hp + 23 HP)
+mercedes-benz,C-Class,Egypt,C 180 - MY26,torque_nm,250,Nm,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Torque 250 Nm
+mercedes-benz,C-Class,Egypt,C 180 - MY26,torque_basis,engine,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Torque 250 Nm
+mercedes-benz,C-Class,Egypt,C 180 - MY26,transmission,9G-TRONIC,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Transmission 9G-TRONIC
+mercedes-benz,C-Class,Egypt,C 180 - MY26,transmission_code,9G-TRONIC,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Transmission 9G-TRONIC
+mercedes-benz,C-Class,Egypt,C 180 - MY26,drivetrain,RWD,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Drive type Rear-wheel drive
+mercedes-benz,C-Class,Egypt,C 180 - MY26,length_mm,4751,mm,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,"Length 4,751 mm"
+mercedes-benz,C-Class,Egypt,C 180 - MY26,width_body_mm,1820,mm,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,"Width (without mirrors) 1,820 mm"
+mercedes-benz,C-Class,Egypt,C 180 - MY26,width_with_mirrors_mm,2033,mm,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,"Width (with mirrors) 2,033 mm"
+mercedes-benz,C-Class,Egypt,C 180 - MY26,height_mm,1438,mm,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,"Height 1,438 mm"
+mercedes-benz,C-Class,Egypt,C 180 - MY26,fuel_tank_l,66,L,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Tank capacity (series) 66 L
+mercedes-benz,C-Class,Egypt,C 180 - MY26,seats,5,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Seats 5
+mercedes-benz,C-Class,Egypt,C 180 - MY26,kerb_weight_kg,1695,kg,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,"Kerb weight (EU) 1,695 kg"
+mercedes-benz,C-Class,Egypt,C 180 - MY26,boot_capacity_l,455,l,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Boot capacity 455 l
+mercedes-benz,C-Class,Egypt,C 180 - MY26,acceleration_0_100_kph_s,8.6,s,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Acceleration (0-62 mph) 8.6 s
+mercedes-benz,C-Class,Egypt,C 180 - MY26,top_speed_kph,231,km/h,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,Top speed 231 km/h
+mercedes-benz,C-Class,Egypt,C 180 - MY26,model_year,2026,,https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html,2026-12-04,the variant is listed on the page as 'C 180 - MY26'
 mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,body_style,SUV,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,the model is published under /passengercars/models/suv/gle/ on the same site
 mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,fuel_type,Super,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Fuel type | Super
 mercedes-benz,GLE,Egypt,GLE 450 4MATIC - MY26,electrification,Mild Hybrid,,https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html,2026-12-05,Hybrid type | Mild Hybrid

@@ -20,6 +20,20 @@ models = [json.loads(f.read_text(encoding="utf-8")) for f in files]
 out = ROOT / "data" / "export"
 out.mkdir(exist_ok=True)
 
+# Catalogue rule: a record that does not publish every schema field is a PARTIAL
+# specification. It is rendered as one - the count of published fields, the list of
+# unavailable fields, and no empty specification table - and never as a full spec sheet.
+# The rule travels in the data so a consumer reads it instead of deciding for itself.
+for _m in models:
+    for _v in _m["variants"]:
+        _published = len(_v["fields"])
+        _v["spec_completeness"] = {
+            "published": _published,
+            "of": len(FIELDS),
+            "level": "full" if _published == len(FIELDS) else "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table",
+        }
+
 # 1. whole dataset, nested
 (out / "dataset.json").write_text(
     json.dumps({"generated_from": "data/vehicles/*/*.json", "retrieved_at": RETRIEVED_AT, "models": models}, ensure_ascii=False, indent=1) + "\n",
@@ -94,6 +108,22 @@ for k in FIELDS:
 lines += ["", "## Coverage per model", "", "| Make | Model | Market | Variants | Fields present | % of possible |", "| --- | --- | --- | ---: | ---: | ---: |"]
 for r in sorted(per_model):
     lines.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]:.0f}% |")
+lines += [
+    "",
+    "## Records that are partial specifications",
+    "",
+    "A record that does not publish every schema field is a partial specification. The catalogue",
+    "renders it as one: the published field count, the unavailable list, and no empty spec table.",
+    "It is never presented as a full spec sheet.",
+    "",
+    "| Make | Model | Variant | Published | Of | Level |",
+    "| --- | --- | --- | ---: | ---: | --- |",
+]
+for _m in models:
+    for _v in _m["variants"]:
+        _c = _v["spec_completeness"]
+        lines.append(f"| {_m['make']} | {_m['model']} | {_v['name']} | {_c['published']} | {_c['of']} | {_c['level']} |")
+
 (ROOT / "data" / "COVERAGE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 (out / "coverage.json").write_text(
     json.dumps(
@@ -106,6 +136,19 @@ for r in sorted(per_model):
             "values_present": total_fields,
             "values_possible": nv * len(FIELDS),
             "values_without_source": no_source,
+            "partial_records": [
+                {
+                    "make": _m["make"],
+                    "model": _m["model"],
+                    "market": _m["market"],
+                    "variant": _v["name"],
+                    "published": _v["spec_completeness"]["published"],
+                    "of": _v["spec_completeness"]["of"],
+                    "level": _v["spec_completeness"]["level"],
+                }
+                for _m in models
+                for _v in _m["variants"]
+            ],
             "per_field": {k: {"variants": have[k], "of": nv} for k in FIELDS},
             "per_model": [
                 {"make": r[0], "model": r[1], "market": r[2], "variants": r[3], "values_present": r[4]}

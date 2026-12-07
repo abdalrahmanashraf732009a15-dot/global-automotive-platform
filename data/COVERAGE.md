@@ -6,62 +6,65 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **32**
-- Variants (trims / engine versions as listed on the source page): **79**
-- Field values present: **1268** of 2686 possible (47.2%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1268 of 1268** (100.0%)
+- Models (one file each): **35**
+- Variants (trims / engine versions as listed on the source page): **82**
+- Field values present: **1318** of 2788 possible (47.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1318 of 1318** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
 | Field                     | Variants |   % |
 | ------------------------- | -------: | --: |
-| body_style                |  17 / 79 | 22% |
-| fuel_type                 |  40 / 79 | 51% |
-| electrification           |   3 / 79 |  4% |
-| displacement_l            |  71 / 79 | 90% |
-| displacement_cc           |   7 / 79 |  9% |
-| cylinders                 |  55 / 79 | 70% |
-| engine_description        |  76 / 79 | 96% |
-| power_hp                  |  76 / 79 | 96% |
-| power_basis               |  52 / 79 | 66% |
-| power_ps                  |   2 / 79 |  3% |
-| torque_nm                 |  73 / 79 | 92% |
-| torque_basis              |  49 / 79 | 62% |
-| torque_front_nm           |   1 / 79 |  1% |
-| torque_rear_nm            |   1 / 79 |  1% |
-| transmission              |  75 / 79 | 95% |
-| transmission_code         |  73 / 79 | 92% |
-| drivetrain                |  50 / 79 | 63% |
-| drivetrain_code           |  48 / 79 | 61% |
-| length_mm                 |  61 / 79 | 77% |
-| width_body_mm             |  53 / 79 | 67% |
-| width_with_mirrors_mm     |   8 / 79 | 10% |
-| height_mm                 |  59 / 79 | 75% |
-| wheelbase_mm              |  21 / 79 | 27% |
-| fuel_tank_l               |  64 / 79 | 81% |
-| seats                     |  47 / 79 | 59% |
-| fuel_consumption_km_per_l |  45 / 79 | 57% |
-| kerb_weight_kg            |  23 / 79 | 29% |
-| boot_capacity_l           |  18 / 79 | 23% |
-| acceleration_0_100_kph_s  |   3 / 79 |  4% |
-| top_speed_kph             |  11 / 79 | 14% |
-| model_year                |  62 / 79 | 78% |
-| price_min                 |   8 / 79 | 10% |
-| price_max                 |   8 / 79 | 10% |
-| price_currency            |   8 / 79 | 10% |
+| body_style                |  17 / 82 | 21% |
+| fuel_type                 |  43 / 82 | 52% |
+| electrification           |   4 / 82 |  5% |
+| displacement_l            |  71 / 82 | 87% |
+| displacement_cc           |   9 / 82 | 11% |
+| cylinders                 |  58 / 82 | 71% |
+| engine_description        |  78 / 82 | 95% |
+| power_hp                  |  78 / 82 | 95% |
+| power_basis               |  55 / 82 | 67% |
+| power_ps                  |   3 / 82 |  4% |
+| torque_nm                 |  76 / 82 | 93% |
+| torque_basis              |  52 / 82 | 63% |
+| torque_front_nm           |   1 / 82 |  1% |
+| torque_rear_nm            |   1 / 82 |  1% |
+| transmission              |  78 / 82 | 95% |
+| transmission_code         |  74 / 82 | 90% |
+| drivetrain                |  53 / 82 | 65% |
+| drivetrain_code           |  48 / 82 | 59% |
+| length_mm                 |  62 / 82 | 76% |
+| width_body_mm             |  55 / 82 | 67% |
+| width_with_mirrors_mm     |  10 / 82 | 12% |
+| height_mm                 |  60 / 82 | 73% |
+| wheelbase_mm              |  21 / 82 | 26% |
+| fuel_tank_l               |  66 / 82 | 80% |
+| seats                     |  49 / 82 | 60% |
+| fuel_consumption_km_per_l |  45 / 82 | 55% |
+| kerb_weight_kg            |  24 / 82 | 29% |
+| boot_capacity_l           |  20 / 82 | 24% |
+| acceleration_0_100_kph_s  |   6 / 82 |  7% |
+| top_speed_kph             |  14 / 82 | 17% |
+| model_year                |  63 / 82 | 77% |
+| price_min                 |   8 / 82 | 10% |
+| price_max                 |   8 / 82 | 10% |
+| price_currency            |   8 / 82 | 10% |
 
 ## Coverage per model
 
 | Make          | Model                  | Market               | Variants | Fields present | % of possible |
 | ------------- | ---------------------- | -------------------- | -------: | -------------: | ------------: |
+| audi          | A6 Sedan               | Germany              |        1 |             17 |           50% |
 | audi          | Q5                     | Middle East          |        1 |             13 |           38% |
 | bmw           | 3 Series               | Saudi Arabia         |        1 |             10 |           29% |
+| bmw           | X6                     | Saudi Arabia         |        1 |             11 |           32% |
 | chery         | Tiggo 7 Pro            | Egypt                |        1 |             11 |           32% |
 | chevrolet     | Tahoe                  | Middle East (Arabia) |        1 |              4 |           12% |
 | lexus         | ES                     | Saudi Arabia         |        2 |             38 |           56% |
 | lexus         | LX                     | Saudi Arabia         |        3 |             53 |           52% |
 | lexus         | RX                     | Saudi Arabia         |        3 |             55 |           54% |
+| mercedes-benz | C-Class                | Egypt                |        1 |             22 |           65% |
 | mercedes-benz | GLE                    | Egypt                |        1 |             22 |           65% |
 | mg            | HS                     | Egypt                |        2 |             14 |           21% |
 | mg            | MG5                    | Egypt                |        1 |              9 |           26% |
@@ -87,3 +90,94 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | toyota        | RAV4                   | Saudi Arabia         |        3 |             43 |           42% |
 | toyota        | Raize                  | Saudi Arabia         |        2 |             22 |           32% |
 | toyota        | Yaris                  | Saudi Arabia         |        1 |             14 |           41% |
+
+## Records that are partial specifications
+
+A record that does not publish every schema field is a partial specification. The catalogue
+renders it as one: the published field count, the unavailable list, and no empty spec table.
+It is never presented as a full spec sheet.
+
+| Make          | Model                  | Variant                                         | Published |  Of | Level   |
+| ------------- | ---------------------- | ----------------------------------------------- | --------: | --: | ------- |
+| audi          | A6 Sedan               | A6 Sedan TFSI quattro 200 kW S tronic           |        17 |  34 | partial |
+| audi          | Q5                     | Q5                                              |        13 |  34 | partial |
+| bmw           | 3 Series               | 320i                                            |        10 |  34 | partial |
+| bmw           | X6                     | M50i                                            |        11 |  34 | partial |
+| chery         | Tiggo 7 Pro            | MODEL-LEVEL                                     |        11 |  34 | partial |
+| chevrolet     | Tahoe                  | model-level (page lists no per-trim spec table) |         4 |  34 | partial |
+| lexus         | ES                     | ES 350 Premium                                  |        19 |  34 | partial |
+| lexus         | ES                     | ES 350 Luxury AWD                               |        19 |  34 | partial |
+| lexus         | LX                     | LX 600 BB                                       |        19 |  34 | partial |
+| lexus         | LX                     | LX 600 FF                                       |        17 |  34 | partial |
+| lexus         | LX                     | LX 700h OH                                      |        17 |  34 | partial |
+| lexus         | RX                     | RX 350 BB                                       |        19 |  34 | partial |
+| lexus         | RX                     | RX 350h BH                                      |        19 |  34 | partial |
+| lexus         | RX                     | RX 500h FH                                      |        17 |  34 | partial |
+| mercedes-benz | C-Class                | C 180 - MY26                                    |        22 |  34 | partial |
+| mercedes-benz | GLE                    | GLE 450 4MATIC - MY26                           |        22 |  34 | partial |
+| mg            | HS                     | Hybrid                                          |         7 |  34 | partial |
+| mg            | HS                     | Luxury                                          |         7 |  34 | partial |
+| mg            | MG5                    | MODEL-LEVEL                                     |         9 |  34 | partial |
+| mg            | ZS                     | MODEL-LEVEL                                     |         8 |  34 | partial |
+| mg            | ZS                     | Luxury Turbo                                    |         8 |  34 | partial |
+| mitsubishi    | L200                   | MODEL-LEVEL                                     |        16 |  34 | partial |
+| mitsubishi    | L200                   | MODEL-LEVEL                                     |        14 |  34 | partial |
+| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        13 |  34 | partial |
+| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        13 |  34 | partial |
+| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        12 |  34 | partial |
+| mitsubishi    | Outlander              | MODEL-LEVEL                                     |        13 |  34 | partial |
+| mitsubishi    | Xpander                | MODEL-LEVEL                                     |        10 |  34 | partial |
+| nissan        | Kicks                  | S                                               |        20 |  34 | partial |
+| nissan        | Patrol                 | SE T2                                           |        22 |  34 | partial |
+| nissan        | Patrol                 | SE PLATINUM CITY                                |        22 |  34 | partial |
+| nissan        | Patrol                 | LE T1                                           |        22 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM+                                    |        22 |  34 | partial |
+| nissan        | Patrol                 | NISMO                                           |        22 |  34 | partial |
+| nissan        | Sentra                 | Premium                                         |        22 |  34 | partial |
+| nissan        | Sunny                  | SUNNY Base MT                                   |        19 |  34 | partial |
+| nissan        | Sunny                  | SUNNY Base AT                                   |        22 |  34 | partial |
+| nissan        | X-Trail                | Acenta Premium                                  |        20 |  34 | partial |
+| toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
+| toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |
+| toyota        | Corolla Cross          | MODEL-LEVEL                                     |         8 |  34 | partial |
+| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
+| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
+| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
+| toyota        | Fortuner               | MODEL-LEVEL                                     |        16 |  34 | partial |
+| toyota        | Fortuner               | GX2 4X4 DSL                                     |        16 |  34 | partial |
+| toyota        | Fortuner               | MODEL-LEVEL                                     |        16 |  34 | partial |
+| toyota        | Fortuner               | VX2-S DSL                                       |        16 |  34 | partial |
+| toyota        | Hilux                  | SC-GL-2.7L-4X4 MT                               |        20 |  34 | partial |
+| toyota        | Hilux                  | SC-GL-DSL 2.8L-4X4 MT                           |        20 |  34 | partial |
+| toyota        | Hilux                  | SC-GL- DSL 2.8L-4X4 AT                          |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-GL 2.7L- 4X4 MT                              |        20 |  34 | partial |
+| toyota        | Hilux                  | DC- SGLX -2.7L- 4X4 AT                          |        20 |  34 | partial |
+| toyota        | Hilux                  | DC- Premium - 4.0L - 4X4 AT                     |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 MT                           |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 AT                           |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-SGLX-DSL 2.8L-4X4 AT                         |        20 |  34 | partial |
+| toyota        | Innova                 | MODEL-LEVEL                                     |        14 |  34 | partial |
+| toyota        | Innova                 | GL HEV                                          |        14 |  34 | partial |
+| toyota        | Innova                 | VIP7 HEV                                        |        14 |  34 | partial |
+| toyota        | Land Cruiser 300       | MODEL-LEVEL                                     |        17 |  34 | partial |
+| toyota        | Land Cruiser 300       | MODEL-LEVEL                                     |        17 |  34 | partial |
+| toyota        | Land Cruiser 300       | GXR-S HEV MAX                                   |        17 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                                     |        20 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | S-DLX - SC 4x4 AT                               |        20 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT                               |        20 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | DX DSL - SC 4x4 MT                              |        18 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                                     |        18 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | DLX3 DSL - SC 4x4 MT                            |        18 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | S-DLX DSL - SC 4x4 AT                           |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | TXL-1                                           |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | VXL-3                                           |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | TX-2 DSL                                        |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
+| toyota        | Raize                  | MODEL-LEVEL                                     |        11 |  34 | partial |
+| toyota        | Raize                  | Limited                                         |        11 |  34 | partial |
+| toyota        | RAV4                   | MODEL-LEVEL                                     |        14 |  34 | partial |
+| toyota        | RAV4                   | LE 4X2 HEV                                      |        14 |  34 | partial |
+| toyota        | RAV4                   | MODEL-LEVEL                                     |        15 |  34 | partial |
+| toyota        | Yaris                  | MODEL-LEVEL                                     |        14 |  34 | partial |

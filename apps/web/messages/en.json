@@ -436,7 +436,7 @@
       "next": "Next sections"
     },
     "catalog": {
-      "num": "01",
+      "num": "02",
       "label": "Catalog",
       "h2": "Start with the marque, then the generation, then the trim.",
       "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
@@ -444,7 +444,7 @@
       "brands": ["BMW", "Mercedes-Benz", "Audi"]
     },
     "studio": {
-      "num": "02",
+      "num": "03",
       "label": "Studio",
       "h2": "Change one thing. See it before you commit.",
       "p": "The studio opens the car you picked, with that car's own data. Not a demo.",
@@ -472,7 +472,7 @@
       ]
     },
     "mods": {
-      "num": "03",
+      "num": "04",
       "label": "Modifications",
       "h2a": "Parts from companies",
       "h2b": "that exist.",
@@ -481,7 +481,7 @@
       "parts": ["Mansory", "AC Schnitzer", "Brabus", "Akrapovič", "Brembo", "KW", "BBS"]
     },
     "garage": {
-      "num": "04",
+      "num": "05",
       "label": "Garage",
       "h2a": "Save your build, and come back",
       "h2b": "to it as you left it.",

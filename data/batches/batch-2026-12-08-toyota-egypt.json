@@ -10,9 +10,7 @@
       "model": "Corolla",
       "market": "Egypt",
       "retrievedAt": "2026-12-08",
-      "sources": [
-        "https://toyota.com.eg/en/models/corolla"
-      ],
+      "sources": ["https://toyota.com.eg/en/models/corolla"],
       "rows": 4
     }
   ]

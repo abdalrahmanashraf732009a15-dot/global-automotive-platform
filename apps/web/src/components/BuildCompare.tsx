@@ -1,36 +1,34 @@
 import type { BuildComparison } from '@/lib/api';
-import { apiWithAuth } from '@/lib/server-auth';
+
+export type BuildCompareLabels = {
+  title: string;
+  changed: string;
+  same: string;
+  none: string;
+  slot: string;
+  buildA: string;
+  buildB: string;
+  states: Record<string, string>;
+  slots: Record<string, string>;
+};
 
 /**
  * Two saved builds, side by side. Only the slots that differ are worth a row, so the
  * changed ones come first and the identical ones are collapsed to a count - the same
  * decision compare_builds makes in SQL, shown rather than re-derived here.
+ *
+ * Presentation only: the comparison arrives from CompareFromParams, which reads the two
+ * build ids in the browser so this page can stay prerendered (and keep its metadata in
+ * <head>). A visitor without a session, or one who may not read both builds, gets the
+ * same "nothing to compare" state as a missing build instead of a server error.
  */
-export default async function BuildCompare({
-  a,
-  b,
+export default function BuildCompare({
+  cmp,
   labels,
 }: {
-  a: string;
-  b: string;
-  labels: {
-    title: string;
-    changed: string;
-    same: string;
-    none: string;
-    slot: string;
-    buildA: string;
-    buildB: string;
-    states: Record<string, string>;
-    slots: Record<string, string>;
-  };
+  cmp: BuildComparison | null;
+  labels: BuildCompareLabels;
 }) {
-  /* The comparison reads two saved builds, so the API asks who is asking: this page
-     forwards the signed-in visitor's token. A visitor without a session, or one who may
-     not read both builds, gets the same "nothing to compare" state as a missing build
-     instead of a server error. */
-  const res = await apiWithAuth(`/builds/${a}/compare/${b}`);
-  const cmp: BuildComparison | null = res.ok ? ((await res.json()) as BuildComparison) : null;
   if (!cmp) {
     return (
       <section className="compare" data-compare="missing">

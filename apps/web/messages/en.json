@@ -99,6 +99,7 @@
       "interior": "Interior",
       "exterior": "Exterior",
       "none": "No camera views are stored for this model.",
+      "loading": "Loading the camera views for this model…",
       "codes": {
         "exterior_front_quarter": "Front quarter",
         "interior_driver": "Driver",
@@ -113,6 +114,7 @@
       "changed": "Changed",
       "same": "Identical",
       "none": "No recorded differences between these two builds.",
+      "loading": "Loading the two builds…",
       "slot": "Slot",
       "buildA": "A",
       "buildB": "B",

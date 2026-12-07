@@ -535,9 +535,14 @@ h2 {
 }
 
 /* ---- 03 studio cards ---- */
+/* minmax(0, 1fr), not 1fr: a plain 1fr is minmax(auto, 1fr), so a card whose
+ * content cannot shrink below its share - the paint swatch row in the first
+ * studio card - widens its own column and leaves the four cards unequal. That
+ * happens at 1024 (258px against 207px). The same guard is already used on
+ * .features and .cards5. */
 .grid4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   margin-top: 40px;
 }

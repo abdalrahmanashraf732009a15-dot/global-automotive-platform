@@ -10,6 +10,13 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
   return (
     <>
       <h1>{t('title')}</h1>
+      {/* The head this page was built from, so a screenshot of it proves itself. */}
+      <p style={{ margin: '0 0 12px', fontSize: 14 }}>
+        {t('buildLabel')}:{' '}
+        <code dir="ltr" data-build-sha>
+          {process.env.NEXT_PUBLIC_GAP_BUILD_SHA ?? 'unknown'}
+        </code>
+      </p>
       <SwRegister />
       <MeasureRunner
         labels={{
@@ -29,6 +36,22 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
           offlineNote: t('offlineNote'),
           lodNames: [t('lodHigh'), t('lodMedium'), t('lodLow')],
           webglUnavailable: t('webglUnavailable'),
+          diagNoWebgl: t('diagNoWebgl'),
+          diagRuntime: t('diagRuntime'),
+          diagWebgl2: t('diagWebgl2'),
+          diagWebgl: t('diagWebgl'),
+          diagRenderer: t('diagRenderer'),
+          diagVendor: t('diagVendor'),
+          diagError: t('diagError'),
+          diagDevice: t('diagDevice'),
+          diagUa: t('diagUa'),
+          diagScreen: t('diagScreen'),
+          diagYes: t('diagYes'),
+          diagNo: t('diagNo'),
+          diagRetry: t('diagRetry'),
+          buildLabel: t('buildLabel'),
+          start: t('start'),
+          preTitle: t('preTitle'),
         }}
       />
     </>

@@ -27,6 +27,21 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      - name: The 3D asset manifest still matches the GLBs on disk
+        run: |
+          node apps/web/scripts/gen-asset-manifest.mjs
+          pnpm exec prettier --write apps/web/public/models/asset_manifest.json
+          git diff --exit-code apps/web/public/models/asset_manifest.json
+      - run: pnpm check:bidi
+      - run: pnpm check:phase
+      - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)
+        run: pnpm test:i18n
+      - name: The LOD policy and the dataset-root resolver (their own tests)
+        run: pnpm --filter @gap/web test:unit
+      - name: The phase gate refuses what it must (its own tests)
+        run: pnpm test:phase
+      - name: The Arabic messages render, with the number isolated (its own test)
+        run: pnpm test:i18n-render
       - name: pnpm audit --prod (non-blocking)
         continue-on-error: true
         run: pnpm audit --prod || true
@@ -49,6 +64,10 @@ jobs:
         run: python3 tools/dataset/validate.py --baseline
       - name: Every value has a source, and the totals match the baseline
         run: python3 tools/dataset/invariants.py
+      - name: The data-quality gate refuses provable contradictions (its own self-test first)
+        run: python3 tools/dataset/quality_selftest.py
+      - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
+        run: python3 tools/dataset/quality.py
       - name: Row counts add up (142 -> 133 -> 93 -> 76)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)
@@ -66,7 +85,7 @@ jobs:
           fi
 
   database:
-    name: Database (migrations, 57 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -165,6 +184,8 @@ jobs:
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
       - name: Web build (route sizes captured for the summary)
         run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+      - name: Bundle budget (first-load JS per route)
+        run: node apps/web/scripts/check-bundle-budget.mjs /tmp/web-build.log apps/web/bundle-budget.json
       - name: Bundle-size report (first-load JS per route)
         run: |
           {
@@ -229,11 +250,24 @@ jobs:
           done
           echo "storybook did not serve"; exit 1
       - name: axe on app pages (WCAG 2.2 AA tags)
+        env: { AXE_JSON_OUT: docs/evidence/axe/axe-app.json }
         run: node apps/web/scripts/axe.mjs
       - name: axe on every Storybook story (AR/RTL and EN stories included)
-        run: STORYBOOK=1 BASE=http://localhost:6006 node apps/web/scripts/axe.mjs
+        env:
+          {
+            AXE_JSON_OUT: docs/evidence/axe/axe-storybook.json,
+            STORYBOOK: '1',
+            BASE: http://localhost:6006,
+          }
+        run: node apps/web/scripts/axe.mjs
       - name: Lighthouse CI (mobile, median of 3, thresholds in apps/web/lighthouse.config.json)
         run: node apps/web/scripts/lighthouse-ci.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axe-json
+          path: docs/evidence/axe
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:

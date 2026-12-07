@@ -11,7 +11,7 @@
       "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
       "attributionRequired": true,
-      "attributionText": "This work is based on \"Generic Coupe \"Azura\"\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "attributionText": "This work is based on \"Generic Coupe \"Azura\"\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) Modified: Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2; textures resized and converted to WebP; meshopt compression. Done with gltf-transform (tools/3d/build-lods.mjs).",
       "retrievedAt": "2026-12-03",
       "changes": "Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2; textures resized and converted to WebP; meshopt compression. Done with gltf-transform (tools/3d/build-lods.mjs).",
       "logoCheck": "VERIFIED 2026-12-03: every texture of the highest-resolution LOD (6 textures, 2048px) was exported (tools/3d/extract-textures.mjs) and inspected visually; lower LODs are downscales of the same sheets built by tools/3d/build-lods.mjs. Mesh, material and node names inspected: all generic (Azura_*). No manufacturer logo, badge or trademark shape found. Note: a generic Japanese-style license-plate graphic exists in the texture atlas; it is decorative and not a manufacturer mark. Inspection images: docs/evidence/licenses/coupe-lod0-tex*.png. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
@@ -35,9 +35,9 @@
       "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
       "commercialUseAllowed": true,
       "attributionRequired": true,
-      "attributionText": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "attributionText": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) Modified: Kept only the SUV body and its wheel nodes from the pack (tools/3d/extract-suv.mjs); the shipped file carries two wheel-role nodes, Wheel_E_Wheel_0 and Wheel_E_Body_0, not four separately identified wheels; then the same pipeline as the coupe.",
       "retrievedAt": "2026-12-03",
-      "changes": "Kept only the SUV body and its 4 wheels from the pack (tools/3d/extract-suv.mjs); then the same pipeline as the coupe.",
+      "changes": "Kept only the SUV body and its wheel nodes from the pack (tools/3d/extract-suv.mjs); the shipped file carries two wheel-role nodes, Wheel_E_Wheel_0 and Wheel_E_Body_0, not four separately identified wheels; then the same pipeline as the coupe.",
       "logoCheck": "VERIFIED 2026-12-03: all 5 textures of the highest-resolution LOD exported and inspected visually (same method as coupe). Names generic (Body_7, Glass_7, Optics_7, Wheel_6). No manufacturer logo, badge or trademark found. Inspection images: docs/evidence/licenses/suv-lod0-tex*.png. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "spike only, NOT approved for production use",
       "type": "3d-model",
@@ -128,23 +128,6 @@
       ]
     },
     {
-      "id": "font-cairo",
-      "type": "font",
-      "title": "Cairo (variable)",
-      "author": "Mohamed Gaber / Kief Type Foundry",
-      "authorUrl": "https://github.com/Gue3bara/Cairo",
-      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/cairo",
-      "version": "3.130",
-      "license": "OFL-1.1",
-      "licenseUrl": "https://openfontlicense.org",
-      "files": ["apps/web/public/fonts/Cairo.woff2", "apps/web/public/fonts/Cairo.OFL.txt"],
-      "retrievedAt": "2026-12-03",
-      "attributionRequired": false,
-      "attributionText": "Cairo font by Mohamed Gaber (Kief Type Foundry), SIL Open Font License 1.1.",
-      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
-      "approvalStatus": "licence recorded"
-    },
-    {
       "id": "font-inter",
       "type": "font",
       "title": "Inter (variable)",
@@ -162,24 +145,105 @@
       "approvalStatus": "licence recorded"
     },
     {
-      "id": "font-space-grotesk",
+      "id": "font-barlow-condensed",
       "type": "font",
-      "title": "Space Grotesk (variable)",
-      "author": "Florian Karsten",
-      "authorUrl": "https://floriankarsten.com/",
-      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
-      "version": "2.000",
+      "title": "Barlow Condensed (600, 700)",
+      "author": "The Barlow Project Authors",
+      "authorUrl": "https://github.com/jpt/barlow",
+      "sourceUrl": "https://www.npmjs.com/package/@fontsource/barlow-condensed",
+      "version": "@fontsource/barlow-condensed 5.3.0",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
       "files": [
-        "apps/web/public/fonts/SpaceGrotesk.woff2",
-        "apps/web/public/fonts/SpaceGrotesk.OFL.txt"
+        "apps/web/public/fonts/BarlowCondensed-600.woff2",
+        "apps/web/public/fonts/BarlowCondensed-700.woff2"
       ],
       "retrievedAt": "2026-12-03",
       "attributionRequired": false,
-      "attributionText": "Space Grotesk font by Florian Karsten, SIL Open Font License 1.1.",
-      "changes": "Full variable font compressed to WOFF2 without subsetting; loaded with font-display: swap.",
-      "approvalStatus": "licence recorded"
+      "attributionText": "Barlow Condensed by The Barlow Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)."
+    },
+    {
+      "id": "font-noto-kufi-arabic",
+      "type": "font",
+      "title": "Noto Kufi Arabic (variable, 400-700)",
+      "author": "The Noto Project Authors",
+      "authorUrl": "https://github.com/notofonts",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/notokufiarabic",
+      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic + Latin, weights 400-700)",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": [
+        "apps/web/public/fonts/NotoKufiArabic.woff2",
+        "apps/web/public/fonts/NotoKufiArabic.OFL.txt"
+      ],
+      "retrievedAt": "2026-12-04",
+      "attributionRequired": false,
+      "attributionText": "Noto Kufi Arabic by The Noto Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)."
+    },
+    {
+      "id": "font-ibm-plex-mono",
+      "type": "font",
+      "title": "IBM Plex Mono (400, 600)",
+      "author": "IBM Corp.",
+      "authorUrl": "https://github.com/IBM/plex",
+      "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono",
+      "version": "google/fonts @ 2026-12-04 (static Regular + SemiBold, subsetted to Latin)",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "files": [
+        "apps/web/public/fonts/IBMPlexMono-400.woff2",
+        "apps/web/public/fonts/IBMPlexMono-600.woff2",
+        "apps/web/public/fonts/IBMPlexMono.OFL.txt"
+      ],
+      "retrievedAt": "2026-12-04",
+      "attributionRequired": false,
+      "attributionText": "IBM Plex Mono by IBM Corp., SIL Open Font License 1.1 (https://openfontlicense.org)."
+    },
+    {
+      "id": "test-sport-001",
+      "title": "test_sport_001 coupe (self-made)",
+      "author": "Rook (project script)",
+      "authorUrl": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform",
+      "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+      "license": "self-made",
+      "licenseUrl": "",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "attributionText": "test-sport-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+      "retrievedAt": "2026-12-05",
+      "changes": "Generated from scratch by script; no source asset.",
+      "logoCheck": "VERIFIED 2026-12-05: self-made procedural body, no textures, no imported geometry, no manufacturer mark by construction. Node names are generic (body, glass, details, interior, wheel_anchor_*).",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "type": "3d-model",
+      "files": [
+        "apps/web/public/models/test_sport_001.high.glb",
+        "apps/web/public/models/test_sport_001.medium.glb",
+        "apps/web/public/models/test_sport_001.low.glb"
+      ],
+      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
+    },
+    {
+      "id": "test-suv-001",
+      "title": "test_suv_001 SUV (self-made)",
+      "author": "Rook (project script)",
+      "authorUrl": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform",
+      "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+      "license": "self-made",
+      "licenseUrl": "",
+      "commercialUseAllowed": true,
+      "attributionRequired": false,
+      "attributionText": "test-suv-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+      "retrievedAt": "2026-12-05",
+      "changes": "Generated from scratch by script; no source asset.",
+      "logoCheck": "VERIFIED 2026-12-05: self-made procedural body, no textures, no imported geometry, no manufacturer mark by construction. Node names are generic (body, glass, details, interior, wheel_anchor_*).",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "type": "3d-model",
+      "files": [
+        "apps/web/public/models/test_suv_001.high.glb",
+        "apps/web/public/models/test_suv_001.medium.glb",
+        "apps/web/public/models/test_suv_001.low.glb"
+      ],
+      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL)."

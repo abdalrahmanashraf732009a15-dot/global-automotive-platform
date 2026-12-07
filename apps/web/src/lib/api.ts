@@ -31,3 +31,47 @@ export async function getVehicle(id: string): Promise<VehicleDetail | null> {
   if (!r.ok) throw new Error(`API /vehicles/${id} ${r.status}`);
   return r.json();
 }
+
+export interface CameraPreset {
+  id: string;
+  code: string;
+  kind: 'exterior' | 'interior';
+  position: [number, number, number] | number[];
+  target: number[];
+  fov: number;
+  sortOrder: number;
+}
+export interface CameraPresetList {
+  modelId: string;
+  kind: 'exterior' | 'interior' | null;
+  items: CameraPreset[];
+  interiorCount: number;
+}
+
+/** Standard 3: the named camera views stored for one 3D model, interior included. */
+export async function listCameraPresets(modelId: string): Promise<CameraPresetList | null> {
+  const r = await fetch(`${base()}/studio/models/${modelId}/camera-presets`, {
+    next: { revalidate: 30 },
+  });
+  if (r.status === 404 || r.status === 400) return null;
+  if (!r.ok) throw new Error(`API /studio/models/${modelId}/camera-presets ${r.status}`);
+  return r.json();
+}
+
+export interface BuildComparisonRow {
+  slotId: string;
+  optionA: string | null;
+  optionB: string | null;
+  materialA: string | null;
+  materialB: string | null;
+  state: 'same' | 'changed' | 'only_in_a' | 'only_in_b';
+  slotName: string | null;
+  optionAName: string | null;
+  optionBName: string | null;
+}
+export interface BuildComparison {
+  buildA: string;
+  buildB: string;
+  rows: BuildComparisonRow[];
+  changedCount: number;
+}

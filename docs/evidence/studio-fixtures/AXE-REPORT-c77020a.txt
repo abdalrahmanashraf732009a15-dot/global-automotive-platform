@@ -1,0 +1,11 @@
+# Measured at commit c77020a759631454305b29d5b53e95ec932299a1 (meta description fix). LOCAL, fixture DB, production build, servers started fresh. Not CI. AXE-REPORT.txt and LIGHTHOUSE-LOCAL.txt measured 676098f and are kept as they were.
+/ar: 0 violations (0 serious/critical), 17 rules passed
+/en: 0 violations (0 serious/critical), 18 rules passed
+/ar/cars: 0 violations (0 serious/critical), 21 rules passed
+/en/cars: 0 violations (0 serious/critical), 21 rules passed
+/ar/studio: 0 violations (0 serious/critical), 25 rules passed
+/en/studio: 0 violations (0 serious/critical), 25 rules passed
+/ar/studio?model=d0000000-0000-0000-0000-000000000001: 0 violations (0 serious/critical), 26 rules passed
+/en/studio?model=d0000000-0000-0000-0000-000000000001: 0 violations (0 serious/critical), 26 rules passed
+/ar/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002: 0 violations (0 serious/critical), 20 rules passed
+/en/studio/compare?a=a0000000-0000-0000-0000-000000000001&b=a0000000-0000-0000-0000-000000000002: 0 violations (0 serious/critical), 20 rules passed

@@ -5,11 +5,14 @@ import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 
 /**
- * Runs the 57 Stage 01 constraint tests (packages/db/tests/constraint_tests.sql)
- * on an empty database built ONLY by the migrations. Fails unless exactly 57 rows
- * exist and every one passed.
+ * Runs the constraint tests (packages/db/tests/constraint_tests.sql) on an empty
+ * database built ONLY by the migrations. Fails unless exactly EXPECTED rows exist and
+ * every one passed. One row per expect_reject / expect_accept / expect_reject_msg
+ * call, plus the one row the partial-index test inserts directly: 86 calls + 1 = 87
+ * rows in the SQL this number was counted from, and the CI database job prints the
+ * count it actually got, so the number is checked by a run and not by hand.
  */
-const EXPECTED = 57;
+const EXPECTED = 87;
 const db = await createScratchDb('gap_constraints');
 let failed = true;
 try {
@@ -31,6 +34,16 @@ try {
   await client.end();
   const bad = rows.filter((r) => !r.passed);
   for (const r of bad) console.error(`FAIL ${r.name}: ${r.reason}`);
+  // A guard that is removed makes its statement succeed, and expect_reject_msg then records
+  // no row at all - so a shortfall is a failure with no named FAIL line. Name them here.
+  const declared = [...sql.matchAll(/expect_(?:reject|reject_msg|accept)\('([^']+)'/g)].map(
+    (m) => m[1],
+  );
+  const seen = new Set(rows.map((r) => r.name));
+  const missing = declared.filter((n) => !seen.has(n));
+  for (const n of missing)
+    console.error(`MISSING (no row recorded, the statement was accepted): ${n}`);
+  if (missing.length) console.error(`${missing.length} declared test(s) produced no result row`);
   console.log(
     `constraint tests: ${rows.length - bad.length}/${rows.length} passed (expected ${EXPECTED})`,
   );

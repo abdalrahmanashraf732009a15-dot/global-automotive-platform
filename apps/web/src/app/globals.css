@@ -2307,6 +2307,10 @@ footer {
 }
 
 @media (max-width: 1100px) {
+  /* the arrows are gone, so the row takes the full gutter width back */
+  .sections-row {
+    padding-inline: 0;
+  }
   .sections-row .sec-card {
     flex: 0 0 calc((100% - 28px) / 3);
   }
@@ -2341,8 +2345,10 @@ footer {
   }
 }
 @media (max-width: 760px) {
+  /* one card at a time, wide enough for the longest label, with a clear peek
+     of the next one instead of half a word */
   .sections-row .sec-card {
-    flex: 0 0 62%;
+    flex: 0 0 80%;
   }
   .brandrow li {
     padding: 0 10px;

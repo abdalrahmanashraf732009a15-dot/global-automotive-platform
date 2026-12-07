@@ -12,7 +12,7 @@ import { createScratchDb } from './scratch-db.js';
  * rows in the SQL this number was counted from, and the CI database job prints the
  * count it actually got, so the number is checked by a run and not by hand.
  */
-const EXPECTED = 110;
+const EXPECTED = 112;
 const db = await createScratchDb('gap_constraints');
 let failed = true;
 try {

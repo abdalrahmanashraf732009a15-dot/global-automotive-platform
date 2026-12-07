@@ -2364,3 +2364,391 @@ footer {
   max-width: calc(100% - 58px);
   font-size: 13px;
 }
+
+/* ============ CATALOG + FAVOURITES (owner reference, 2026-12-07) ============ */
+/* The owner sent the laptop and phone layouts of the catalogue on 2026-12-07:
+   a hero band with the search headline, a filter card sitting over its bottom
+   edge, the quick-pick chips, a results bar with the count and the sort, three
+   cards across on the laptop and two on the phone, and a bottom bar on the
+   phone. The card's picture comes from his own mockup for the three cars it
+   shows; every other car keeps a card with no picture area at all, because he
+   asked for no empty car slots («لا متشيلش عربيات»). */
+
+.cat-hero {
+  position: relative;
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 46px var(--w-gutter) 84px;
+  background: #060607 url('/images/home/garage.jpg') center / cover no-repeat;
+  border-bottom: 1px solid var(--yc-line);
+  overflow: hidden;
+}
+.cat-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgb(6 6 7 / 96%) 0%,
+    rgb(6 6 7 / 86%) 34%,
+    rgb(6 6 7 / 40%) 62%,
+    rgb(6 6 7 / 72%) 100%
+  );
+}
+[dir='ltr'] .cat-hero::after {
+  background: linear-gradient(
+    to right,
+    rgb(6 6 7 / 96%) 0%,
+    rgb(6 6 7 / 86%) 34%,
+    rgb(6 6 7 / 40%) 62%,
+    rgb(6 6 7 / 72%) 100%
+  );
+}
+.cat-hero > div {
+  position: relative;
+  z-index: 1;
+}
+.cat-hero h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.24;
+}
+.cat-hero h1 .accent {
+  color: var(--yc-red);
+}
+.cat-hero p {
+  margin: 10px 0 0;
+  color: rgb(255 255 255 / 62%);
+  font-size: 15px;
+}
+
+/* ---- the filter card ---- */
+.cat-filters {
+  position: relative;
+  z-index: 2;
+  margin-top: -58px;
+  border: 1px solid var(--yc-line);
+  border-radius: 18px;
+  background: rgb(11 12 16 / 96%);
+  padding: 16px 18px 14px;
+  display: grid;
+  gap: 12px;
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+.cat-field label {
+  display: block;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+  margin-bottom: 6px;
+}
+.cat-field select {
+  width: 100%;
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+}
+.cat-field select:disabled {
+  opacity: 0.45;
+}
+.cat-actions {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+.cat-more {
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cat-search {
+  background: var(--yc-red);
+  border: 0;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cat-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 55%);
+}
+.cat-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.cat-quick-label {
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.cat-chip {
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: rgb(255 255 255 / 78%);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cat-chip[aria-pressed='true'] {
+  border-color: var(--yc-red);
+  color: #fff;
+}
+.cat-chip[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- results bar ---- */
+.cat-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 14px;
+  flex-wrap: wrap;
+}
+.cat-count {
+  font-size: 14px;
+  color: rgb(255 255 255 / 80%);
+  margin-inline-end: auto;
+}
+.cat-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.cat-sort select {
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: inherit;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+}
+.cat-empty {
+  padding: 40px 0;
+  color: rgb(255 255 255 / 60%);
+}
+
+/* ---- cards ---- */
+.cat-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  /* each card keeps its own height: a card with no picture yet must not be
+     stretched to match a card that has one, which would leave a hole */
+  align-items: start;
+}
+.cat-grid > li {
+  display: flex;
+}
+.car-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 12px;
+}
+.car-card-head {
+  display: flex;
+  /* the heart sits at the inline-start edge and the brand mark at the
+     inline-end edge, as the owner's mockup draws them */
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+}
+.car-logo {
+  height: 24px;
+  width: auto;
+  max-width: 74px;
+  object-fit: contain;
+}
+/* A card whose car has no photograph yet: no picture box at all, so the card
+   closes up around its name, year and spec row instead of leaving a hole. */
+.car-card.no-media {
+  gap: 6px;
+}
+.car-card.no-media .car-name {
+  margin-top: 2px;
+}
+
+.car-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.car-name {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.car-year {
+  margin: 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+}
+.car-specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: rgb(255 255 255 / 68%);
+}
+.car-specs li {
+  border: 1px solid var(--yc-line);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.car-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-block;
+  border: 1px solid var(--yc-red);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #fff;
+  text-decoration: none;
+}
+.fav-btn {
+  background: none;
+  border: 0;
+  padding: 4px;
+  line-height: 0;
+  cursor: pointer;
+  color: rgb(255 255 255 / 82%);
+}
+.fav-btn[aria-pressed='true'] {
+  color: var(--yc-red);
+}
+
+/* ---- favourites page ---- */
+.fav-title {
+  margin: 28px 0 6px;
+  font-size: clamp(26px, 3vw, 40px);
+}
+.fav-lede {
+  margin: 0 0 6px;
+  color: rgb(255 255 255 / 70%);
+}
+.fav-empty {
+  padding: 34px 0 40px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  color: rgb(255 255 255 / 70%);
+}
+
+/* ---- the phone bottom bar ---- */
+.cat-tabs,
+.cat-tabs-spacer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cat-actions {
+    grid-column: 1 / -1;
+  }
+  .cat-actions .cat-more,
+  .cat-actions .cat-search {
+    flex: 1;
+  }
+  .cat-filters {
+    margin-top: -46px;
+    padding: 14px;
+  }
+  .cat-hero {
+    padding: 34px var(--w-gutter) 74px;
+  }
+  /* the reference's phone heading is one line inside the gutter; at the laptop
+     size it overruns the band and gets clipped */
+  .cat-hero h1 {
+    font-size: 23px;
+    line-height: 1.45;
+  }
+  .cat-hero p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .car-card {
+    padding: 10px;
+  }
+  .car-name {
+    font-size: 15px;
+  }
+  .car-logo {
+    height: 20px;
+    max-width: 56px;
+  }
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    background: #0a0b0e;
+    border-top: 1px solid var(--yc-line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .cat-tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 0;
+    font-size: 11px;
+    text-decoration: none;
+    color: rgb(255 255 255 / 60%);
+  }
+  .cat-tabs a[aria-current='page'] {
+    color: var(--yc-red);
+  }
+  .cat-tabs-spacer {
+    display: block;
+    height: 62px;
+  }
+}

@@ -37,150 +37,918 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 29,
-  "variants": 76,
-  "values_present": 1223,
-  "values_possible": 2584,
+  "models": 35,
+  "variants": 82,
+  "values_present": 1318,
+  "values_possible": 2788,
   "values_without_source": 0,
+  "partial_records": [
+    {
+      "make": "audi",
+      "model": "A6 Sedan",
+      "market": "Germany",
+      "variant": "A6 Sedan TFSI quattro 200 kW S tronic",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "variant": "Q5",
+      "published": 13,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "variant": "320i",
+      "published": 10,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "bmw",
+      "model": "X6",
+      "market": "Saudi Arabia",
+      "variant": "M50i",
+      "published": 11,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "chery",
+      "model": "Tiggo 7 Pro",
+      "market": "Egypt",
+      "variant": "MODEL-LEVEL",
+      "published": 11,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "market": "Middle East (Arabia)",
+      "variant": "model-level (page lists no per-trim spec table)",
+      "published": 4,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "ES",
+      "market": "Saudi Arabia",
+      "variant": "ES 350 Premium",
+      "published": 19,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "ES",
+      "market": "Saudi Arabia",
+      "variant": "ES 350 Luxury AWD",
+      "published": 19,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "LX",
+      "market": "Saudi Arabia",
+      "variant": "LX 600 BB",
+      "published": 19,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "LX",
+      "market": "Saudi Arabia",
+      "variant": "LX 600 FF",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "LX",
+      "market": "Saudi Arabia",
+      "variant": "LX 700h OH",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "RX",
+      "market": "Saudi Arabia",
+      "variant": "RX 350 BB",
+      "published": 19,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "RX",
+      "market": "Saudi Arabia",
+      "variant": "RX 350h BH",
+      "published": 19,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "lexus",
+      "model": "RX",
+      "market": "Saudi Arabia",
+      "variant": "RX 500h FH",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "market": "Egypt",
+      "variant": "C 180 - MY26",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "market": "Egypt",
+      "variant": "GLE 450 4MATIC - MY26",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mg",
+      "model": "HS",
+      "market": "Egypt",
+      "variant": "Hybrid",
+      "published": 7,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mg",
+      "model": "HS",
+      "market": "Egypt",
+      "variant": "Luxury",
+      "published": 7,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mg",
+      "model": "MG5",
+      "market": "Egypt",
+      "variant": "MODEL-LEVEL",
+      "published": 9,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mg",
+      "model": "ZS",
+      "market": "Egypt",
+      "variant": "MODEL-LEVEL",
+      "published": 8,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mg",
+      "model": "ZS",
+      "market": "Egypt",
+      "variant": "Luxury Turbo",
+      "published": 8,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "L200",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 16,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "L200",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 13,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 13,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 12,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 13,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Xpander",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 10,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "Saudi Arabia",
+      "variant": "S",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "variant": "SE T2",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "variant": "SE PLATINUM CITY",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "variant": "LE T1",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "variant": "LE TITANIUM+",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "variant": "NISMO",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Sentra",
+      "market": "Egypt",
+      "variant": "Premium",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Sunny",
+      "market": "Egypt",
+      "variant": "SUNNY Base MT",
+      "published": 19,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Sunny",
+      "market": "Egypt",
+      "variant": "SUNNY Base AT",
+      "published": 22,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "X-Trail",
+      "market": "Egypt",
+      "variant": "Acenta Premium",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Camry",
+      "market": "Saudi Arabia",
+      "variant": "Grande",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Camry",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla Cross",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 8,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 9,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 9,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 9,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Fortuner",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 16,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Fortuner",
+      "market": "Saudi Arabia",
+      "variant": "GX2 4X4 DSL",
+      "published": 16,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Fortuner",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 16,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Fortuner",
+      "market": "Saudi Arabia",
+      "variant": "VX2-S DSL",
+      "published": 16,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "SC-GL-2.7L-4X4 MT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "SC-GL-DSL 2.8L-4X4 MT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "SC-GL- DSL 2.8L-4X4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "DC-GL 2.7L- 4X4 MT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "DC- SGLX -2.7L- 4X4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "DC- Premium - 4.0L - 4X4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "DC-GL-DSL 2.8L-4X4 MT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "DC-GL-DSL 2.8L-4X4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "variant": "DC-SGLX-DSL 2.8L-4X4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Innova",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Innova",
+      "market": "Saudi Arabia",
+      "variant": "GL HEV",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Innova",
+      "market": "Saudi Arabia",
+      "variant": "VIP7 HEV",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "market": "Saudi Arabia",
+      "variant": "GXR-S HEV MAX",
+      "published": 17,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "S-DLX - SC 4x4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "S-DLX - DC 4x4 AT",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "DX DSL - SC 4x4 MT",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "DLX3 DSL - SC 4x4 MT",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "variant": "S-DLX DSL - SC 4x4 AT",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variant": "TXL-1",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variant": "VXL-3",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variant": "TX-2 DSL",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 18,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Raize",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 11,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Raize",
+      "market": "Saudi Arabia",
+      "variant": "Limited",
+      "published": 11,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "RAV4",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "RAV4",
+      "market": "Saudi Arabia",
+      "variant": "LE 4X2 HEV",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "RAV4",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 15,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "toyota",
+      "model": "Yaris",
+      "market": "Saudi Arabia",
+      "variant": "MODEL-LEVEL",
+      "published": 14,
+      "of": 34,
+      "level": "partial"
+    }
+  ],
   "per_field": {
     "body_style": {
-      "variants": 14,
-      "of": 76
+      "variants": 17,
+      "of": 82
     },
     "fuel_type": {
-      "variants": 38,
-      "of": 76
+      "variants": 43,
+      "of": 82
     },
     "electrification": {
-      "variants": 1,
-      "of": 76
+      "variants": 4,
+      "of": 82
     },
     "displacement_l": {
       "variants": 71,
-      "of": 76
+      "of": 82
     },
     "displacement_cc": {
-      "variants": 4,
-      "of": 76
+      "variants": 9,
+      "of": 82
     },
     "cylinders": {
-      "variants": 52,
-      "of": 76
+      "variants": 58,
+      "of": 82
     },
     "engine_description": {
-      "variants": 74,
-      "of": 76
+      "variants": 78,
+      "of": 82
     },
     "power_hp": {
-      "variants": 73,
-      "of": 76
+      "variants": 78,
+      "of": 82
     },
     "power_basis": {
-      "variants": 49,
-      "of": 76
+      "variants": 55,
+      "of": 82
     },
     "power_ps": {
-      "variants": 2,
-      "of": 76
+      "variants": 3,
+      "of": 82
     },
     "torque_nm": {
-      "variants": 70,
-      "of": 76
+      "variants": 76,
+      "of": 82
     },
     "torque_basis": {
-      "variants": 46,
-      "of": 76
+      "variants": 52,
+      "of": 82
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 76
+      "of": 82
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 76
+      "of": 82
     },
     "transmission": {
-      "variants": 73,
-      "of": 76
+      "variants": 78,
+      "of": 82
     },
     "transmission_code": {
-      "variants": 73,
-      "of": 76
+      "variants": 74,
+      "of": 82
     },
     "drivetrain": {
-      "variants": 48,
-      "of": 76
+      "variants": 53,
+      "of": 82
     },
     "drivetrain_code": {
       "variants": 48,
-      "of": 76
+      "of": 82
     },
     "length_mm": {
-      "variants": 60,
-      "of": 76
+      "variants": 62,
+      "of": 82
     },
     "width_body_mm": {
-      "variants": 52,
-      "of": 76
+      "variants": 55,
+      "of": 82
     },
     "width_with_mirrors_mm": {
-      "variants": 7,
-      "of": 76
+      "variants": 10,
+      "of": 82
     },
     "height_mm": {
-      "variants": 58,
-      "of": 76
+      "variants": 60,
+      "of": 82
     },
     "wheelbase_mm": {
       "variants": 21,
-      "of": 76
+      "of": 82
     },
     "fuel_tank_l": {
-      "variants": 62,
-      "of": 76
+      "variants": 66,
+      "of": 82
     },
     "seats": {
-      "variants": 46,
-      "of": 76
+      "variants": 49,
+      "of": 82
     },
     "fuel_consumption_km_per_l": {
       "variants": 45,
-      "of": 76
+      "of": 82
     },
     "kerb_weight_kg": {
-      "variants": 22,
-      "of": 76
+      "variants": 24,
+      "of": 82
     },
     "boot_capacity_l": {
-      "variants": 17,
-      "of": 76
+      "variants": 20,
+      "of": 82
     },
     "acceleration_0_100_kph_s": {
-      "variants": 1,
-      "of": 76
+      "variants": 6,
+      "of": 82
     },
     "top_speed_kph": {
-      "variants": 9,
-      "of": 76
+      "variants": 14,
+      "of": 82
     },
     "model_year": {
-      "variants": 61,
-      "of": 76
+      "variants": 63,
+      "of": 82
     },
     "price_min": {
       "variants": 8,
-      "of": 76
+      "of": 82
     },
     "price_max": {
       "variants": 8,
-      "of": 76
+      "of": 82
     },
     "price_currency": {
       "variants": 8,
-      "of": 76
+      "of": 82
     }
   },
   "per_model": [
+    {
+      "make": "audi",
+      "model": "A6 Sedan",
+      "market": "Germany",
+      "variants": 1,
+      "values_present": 17
+    },
+    {
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "variants": 1,
+      "values_present": 13
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 10
+    },
+    {
+      "make": "bmw",
+      "model": "X6",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 11
+    },
     {
       "make": "chery",
       "model": "Tiggo 7 Pro",
@@ -215,6 +983,20 @@
       "market": "Saudi Arabia",
       "variants": 3,
       "values_present": 55
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 22
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 22
     },
     {
       "make": "mg",

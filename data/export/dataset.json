@@ -3,6 +3,723 @@
   "retrieved_at": "2026-12-04",
   "models": [
     {
+      "id": "a6",
+      "make": "audi",
+      "model": "A6 Sedan",
+      "market": "Germany",
+      "sources": [
+        {
+          "url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+          "retrieved_at": "2026-12-04",
+          "publisher": "Audi AG technical data sheet (uploads.audi.com)",
+          "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+          "robots_basis": "public official Audi technical data sheet for the German program; the host serves no robots.txt (the file is absent, not restrictive) and audi.com's own robots.txt disallows only /admin",
+          "terms_of_use": {
+            "position": "reproduction_prohibited_without_written_approval",
+            "source_url": "https://www.audi.com/en/legal-information-17121",
+            "retrieved_at": "2026-12-04",
+            "note": "audi.com Legal information, Copyright section: any duplication, distribution, storage, communication, broadcast and reproduction or transmission of the contents without written approval from AUDI AG is prohibited. The dataset therefore stores individual published figures with their provenance and does not carry the sheet's text or images."
+          }
+        }
+      ],
+      "variants": [
+        {
+          "name": "A6 Sedan TFSI quattro 200 kW S tronic",
+          "fields": {
+            "fuel_type": {
+              "value": "Gasoline / 95 octane / DIN EN 228",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Gasoline / 95 / DIN EN 228"
+            },
+            "displacement_cc": {
+              "value": 1984,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "1984 / 82.5 x 92.8 / 10.5",
+              "unit": "cc"
+            },
+            "cylinders": {
+              "value": 4,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Inline 4-cylinder engine"
+            },
+            "engine_description": {
+              "value": "Inline 4-cylinder engine",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Inline 4-cylinder engine"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "200 (272) / 5000 – 6500"
+            },
+            "power_ps": {
+              "value": 272,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "200 (272) / 5000 – 6500",
+              "unit": "PS"
+            },
+            "torque_nm": {
+              "value": 400,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "400 (295.0) / 1600 – 4500",
+              "unit": "Nm"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "400 (295.0) / 1600 – 4500"
+            },
+            "transmission": {
+              "value": "7-speed S tronic",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "7-speed S tronic"
+            },
+            "drivetrain": {
+              "value": "AWD",
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "quattro all-wheel drive with ultra technology"
+            },
+            "width_body_mm": {
+              "value": 1875,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "1875 – 1875 (6.2 – 6.2)",
+              "unit": "mm"
+            },
+            "width_with_mirrors_mm": {
+              "value": 2099,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "2099 (6.9)",
+              "unit": "mm"
+            },
+            "fuel_tank_l": {
+              "value": 56,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Fuel tank capacity / optional in l (US gal) 56 (14.8) / -",
+              "unit": "L"
+            },
+            "seats": {
+              "value": 5,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Unitary steel/aluminum composite construction / 4 / 5"
+            },
+            "boot_capacity_l": {
+              "value": 452,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "452 (16.0)",
+              "unit": "l"
+            },
+            "acceleration_0_100_kph_s": {
+              "value": 5.8,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Acceleration, 0-100 km/h (0-62.1 mph) 5.8",
+              "unit": "s"
+            },
+            "top_speed_kph": {
+              "value": 250,
+              "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "250 (155.3) (governed)",
+              "unit": "km/h"
+            }
+          },
+          "unavailable": [
+            "body_style",
+            "electrification",
+            "displacement_l",
+            "power_hp",
+            "torque_front_nm",
+            "torque_rear_nm",
+            "transmission_code",
+            "drivetrain_code",
+            "length_mm",
+            "height_mm",
+            "wheelbase_mm",
+            "fuel_consumption_km_per_l",
+            "kerb_weight_kg",
+            "model_year",
+            "price_min",
+            "price_max",
+            "price_currency"
+          ],
+          "measurement_definition": {
+            "power_ps": "engine output",
+            "torque_nm": "engine torque",
+            "fuel_tank_l": "published tank capacity for that body",
+            "width_with_mirrors_mm": "overall width including mirrors",
+            "width_body_mm": "body width, excluding mirrors"
+          },
+          "notes": [
+            "published as ranges across equipment lines, not recorded as single values: vehicle length \"4999 – 5003\" mm, vehicle height \"1418 – 1470\" mm, wheelbase \"2927 – 2932\" mm",
+            "power is published as 200 kW (272 PS) plus up to 18 kW (24 PS) MHEV; the PS figure is recorded, no hp figure is published",
+            "top speed is published as governed",
+            "unladen weight is published as a detached row (\"1925 / 2000 / 2550\") whose label the extracted text does not carry, so kerb_weight_kg is left unavailable rather than guessed"
+          ],
+          "provenance": {
+            "market": "Germany",
+            "page_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+            "accessed_at": "2026-12-04",
+            "terms_of_use": "reproduction_prohibited_without_written_approval"
+          },
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
+        }
+      ],
+      "needs_second_source": [],
+      "generation": {
+        "code": null,
+        "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+        "retrieved_at": "2026-12-04",
+        "note": "Not published: the German technical data sheet names no generation code and no model year."
+      }
+    },
+    {
+      "id": "q5",
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "sources": [
+        {
+          "url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+          "retrieved_at": "2026-12-05",
+          "publisher": "Audi Middle East (media.audi.com, country/me brochure)",
+          "publisher_type": "official manufacturer brochure for the Middle East market",
+          "terms_of_use": {
+            "position": "unverified",
+            "source_url": null,
+            "retrieved_at": "2026-12-05",
+            "note": "Not read, so nothing is claimed. The brochure carries a specifications disclaimer ('specifications ... are subject to change without notice') but no terms-of-use statement, and the audi-me.com legal pages were not read in this window."
+          }
+        }
+      ],
+      "variants": [
+        {
+          "name": "Q5",
+          "fields": {
+            "body_style": {
+              "value": "SUV",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as an SUV; no body-style row is printed",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "fuel_type": {
+              "value": "Petrol",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Engine management | Fully electronic petrol",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "cylinders": {
+              "value": 4,
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Engine type | Inline 4-cylinder engine",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "displacement_cc": {
+              "value": 1984,
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Displacement | 1984 cm3",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "power_hp": {
+              "value": 204,
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Maximum power | 150 kW (204 hp) at 4300 - 6000 rpm",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "the row is the engine's maximum power",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "torque_nm": {
+              "value": 340,
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Max. torque | 340 / 2000 - 4000 rpm",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "same engine row block",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "transmission": {
+              "value": "7-speed S tronic",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Transmission type | 7-speed S tronic",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "drivetrain": {
+              "value": "quattro all-wheel drive",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Drive Type | quattro all-wheel drive",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "acceleration_0_100_kph_s": {
+              "value": 7.2,
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Acceleration 0-100 km | 7.2 s",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "top_speed_kph": {
+              "value": 226,
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Top speed | 226 km / h",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            },
+            "engine_description": {
+              "value": "Inline 4-cylinder engine",
+              "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Engine type | Inline 4-cylinder engine",
+              "hand_entered": true,
+              "page": 5,
+              "page_label": "Technical specifications"
+            }
+          },
+          "unavailable": {
+            "electrification": "No hybrid or electric row is printed in this brochure.",
+            "model_year": "The brochure states no model year.",
+            "transmission_code": "Only the marketing name is printed.",
+            "drivetrain_code": "Not listed.",
+            "power_ps": "Only kW and hp are printed.",
+            "displacement_l": "Only cc is printed.",
+            "torque_front_nm": "Not listed.",
+            "torque_rear_nm": "Not listed.",
+            "length_mm": "No dimensions table in this brochure.",
+            "width_body_mm": "No dimensions table in this brochure.",
+            "width_with_mirrors_mm": "No dimensions table in this brochure.",
+            "height_mm": "No dimensions table in this brochure.",
+            "wheelbase_mm": "No dimensions table in this brochure.",
+            "kerb_weight_kg": "No weights table in this brochure.",
+            "boot_capacity_l": "Not listed.",
+            "seats": "Not listed.",
+            "fuel_tank_l": "Not listed.",
+            "fuel_consumption_km_per_l": "Not listed.",
+            "price_min": "No price in this document.",
+            "price_max": "No price in this document.",
+            "price_currency": "No price in this document."
+          },
+          "measurement_definition": "Values as printed in the brochure's Technical specifications section, page 5. Single column, so no column mapping was needed; no conversion applied.",
+          "notes": "The brochure prints no trim designation (no 40 TFSI or similar) and no dimensions, so the row is recorded under the model name only and the missing fields are listed rather than filled from another source.",
+          "provenance": {
+            "hand_entered": true,
+            "reader": "agent",
+            "method": "pdftotext -layout, page 5, single-column table"
+          },
+          "spec_completeness": {
+            "published": 13,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
+        }
+      ],
+      "needs_second_source": [],
+      "generation": {
+        "code": null,
+        "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+        "retrieved_at": "2026-12-05",
+        "note": "Not published: the brochure calls it 'The all-new Audi Q5' but prints no generation code (B10 or otherwise), so none is recorded."
+      }
+    },
+    {
+      "id": "3-series",
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "sources": [
+        {
+          "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "retrieved_at": "2026-12-05",
+          "publisher": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+          "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+          "terms_of_use": {
+            "position": "unverified",
+            "source_url": null,
+            "retrieved_at": "2026-12-05",
+            "note": "Not read, so nothing is claimed. bmw-saudiarabia.com robots.txt disallows */site/*, and its legal pages sit under that path, so the terms were not fetched."
+          }
+        }
+      ],
+      "variants": [
+        {
+          "name": "320i",
+          "fields": {
+            "engine_description": {
+              "value": "BMW TwinPower Turbo engine",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "section heading over the engine rows: 'BMW TwinPower Turbo engine5'",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "cylinders": {
+              "value": 4,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Cylinders/valves 4/4",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "displacement_cc": {
+              "value": 1998,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Capacity cm3 1998",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "power_hp": {
+              "value": 184,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Max. output/engine speed 135 (184)/ at 5000 - 6500 rpm",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "the output row is engine output; the mild-hybrid row below it reads '-' for this column",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "torque_nm": {
+              "value": 300,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Max. torque/engine speed 300/ at 1350 - 4000 rpm",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "same row as the engine output figure",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "electrification": {
+              "value": "none",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "With mild hybrid technology: '-'",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "fuel_tank_l": {
+              "value": 59,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Tank capacity, approx. 59",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "body_style": {
+              "value": "Saloon",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+              "retrieved_at": "2026-12-05",
+              "evidence": "page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            }
+          },
+          "unavailable": {
+            "fuel_type": "The technical data table has no fuel-type row for this column, and 'petrol' appears only in marketing copy about other engines, so it is not recorded.",
+            "transmission": "No transmission row was read from the table.",
+            "drivetrain": "No drivetrain row was read from the table; this brochure prints xDrive variants as separate columns.",
+            "acceleration_0_100_kph_s": "Not read.",
+            "top_speed_kph": "The row exists but no value sits in this column on page 22.",
+            "length_mm": "Dimensions were not read from this document.",
+            "width_body_mm": "Dimensions were not read from this document.",
+            "height_mm": "Dimensions were not read from this document.",
+            "wheelbase_mm": "Dimensions were not read from this document.",
+            "kerb_weight_kg": "Weight rows were not read.",
+            "boot_capacity_l": "Not read.",
+            "seats": "Not stated in the technical data table.",
+            "model_year": "The brochure states no model year for this column.",
+            "price_min": "No price in this document.",
+            "price_max": "No price in this document.",
+            "price_currency": "No price in this document.",
+            "displacement_l": "Only cc is printed (Capacity cm3).",
+            "power_ps": "Only kW and hp are printed, in the form 135 (184).",
+            "torque_front_nm": "Not listed; no per-axle torque row.",
+            "torque_rear_nm": "Not listed; no per-axle torque row.",
+            "transmission_code": "Not read as a code; the table prints the marketing name (Steptronic) in a row that was not mapped to this column.",
+            "drivetrain_code": "Not listed as a code; the table prints Rear-wheel / all-wheel in a row that was not mapped to this column.",
+            "width_with_mirrors_mm": "Dimensions were not read from this document.",
+            "fuel_consumption_km_per_l": "Not read; the table prints consumption in a unit and column layout that was not mapped, and no km per litre figure was derived."
+          },
+          "measurement_definition": "Values as printed in the BMW 3 Series Saloon brochure technical data table, read from the column whose x-position matches the '320i' header. No conversion applied.",
+          "notes": "Only the rows this reading could place unambiguously in the 320i column are recorded. Column assignment was checked against the x-position of every value rather than the visual order, because the header labels are printed vertically.",
+          "provenance": {
+            "hand_entered": true,
+            "reader": "agent",
+            "method": "pdftotext -bbox word positions, page 22, column x 235-275"
+          },
+          "spec_completeness": {
+            "published": 10,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
+        }
+      ],
+      "needs_second_source": [],
+      "generation": {
+        "code": null,
+        "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+        "retrieved_at": "2026-12-05",
+        "note": "Not published: THE-3.pdf contains no generation code (G20 does not appear in the document), so no generation is recorded rather than assumed."
+      }
+    },
+    {
+      "id": "x6",
+      "make": "bmw",
+      "model": "X6",
+      "market": "Saudi Arabia",
+      "sources": [
+        {
+          "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "retrieved_at": "2026-12-04",
+          "publisher": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+          "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+          "terms_of_use": {
+            "position": "unverified",
+            "source_url": null,
+            "retrieved_at": "2026-12-04",
+            "note": "Not read, so nothing is claimed. bmw-saudiarabia.com serves its legal pages under /site/, which its own robots.txt disallows (Disallow: */site/*), and a text fetch of /en/site/legal-disclaimer/ returned the dealer landing page with no terms text."
+          }
+        }
+      ],
+      "variants": [
+        {
+          "name": "M50i",
+          "fields": {
+            "fuel_type": {
+              "value": "Petrol",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "petrol engine",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "cylinders": {
+              "value": 8,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "M TwinPower Turbo 8-cylinder petrol engine with 390 kW (530 hp) and 750 Nm torque",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "engine_description": {
+              "value": "M TwinPower Turbo 8-cylinder petrol engine",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "M TwinPower Turbo 8-cylinder petrol engine with 390 kW (530 hp) and 750 Nm torque",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "power_hp": {
+              "value": 530,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "390 kW (530 hp)",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "390 kW (530 hp)",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "torque_nm": {
+              "value": 750,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "750 Nm torque",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "750 Nm torque",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "transmission": {
+              "value": "8-speed Steptronic Sport",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "8-speed Steptronic Sport trans mission with Launch Control",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "drivetrain": {
+              "value": "AWD",
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "BMW xDrive all-wheel drive system",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "acceleration_0_100_kph_s": {
+              "value": 4.3,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Acceleration 0–100 km/h: 4.3 s",
+              "unit": "s",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            },
+            "top_speed_kph": {
+              "value": 250,
+              "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Top speed: 250 3 km/h",
+              "unit": "km/h",
+              "hand_entered": true,
+              "page": 22,
+              "page_label": "42 | 43"
+            }
+          },
+          "unavailable": [
+            "body_style",
+            "electrification",
+            "displacement_l",
+            "displacement_cc",
+            "power_ps",
+            "torque_front_nm",
+            "torque_rear_nm",
+            "transmission_code",
+            "drivetrain_code",
+            "length_mm",
+            "width_body_mm",
+            "width_with_mirrors_mm",
+            "height_mm",
+            "wheelbase_mm",
+            "fuel_tank_l",
+            "seats",
+            "fuel_consumption_km_per_l",
+            "kerb_weight_kg",
+            "boot_capacity_l",
+            "model_year",
+            "price_min",
+            "price_max",
+            "price_currency"
+          ],
+          "measurement_definition": {
+            "power_hp": "engine output",
+            "torque_nm": "engine torque"
+          },
+          "notes": [],
+          "provenance": {
+            "market": "Saudi Arabia",
+            "page_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+            "accessed_at": "2026-12-04",
+            "terms_of_use": "unverified"
+          },
+          "spec_completeness": {
+            "published": 11,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
+        }
+      ],
+      "needs_second_source": [],
+      "generation": {
+        "code": null,
+        "source_url": "https://www.bmw-saudiarabia.com/models/the-new-x6/",
+        "retrieved_at": "2026-12-04",
+        "note": "Not published: neither THE-X6.pdf nor bmw-saudiarabia.com/models/the-new-x6/ states a generation code (G06) or a facelift year. The only year on the model page is 2023 inside a banner image filename, which is not a specification, so no generation is recorded."
+      }
+    },
+    {
       "id": "tiggo-7-pro",
       "make": "chery",
       "model": "Tiggo 7 Pro",
@@ -133,6 +850,12 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+          },
+          "spec_completeness": {
+            "published": 11,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
@@ -253,7 +976,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["model-level (page lists no per-trim spec table)"]
+          "trim_list": ["model-level (page lists no per-trim spec table)"],
+          "spec_completeness": {
+            "published": 4,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -468,6 +1197,12 @@
             "identity_wildcard": ["transmission"],
             "conflicting_fields": [],
             "trims": ["ES 350 Luxury", "ES 350 Premium"]
+          },
+          "spec_completeness": {
+            "published": 19,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -628,7 +1363,13 @@
             "wheelbase_mm": "wheelbase"
           },
           "notes": [],
-          "trim_list": ["ES 350 Luxury AWD"]
+          "trim_list": ["ES 350 Luxury AWD"],
+          "spec_completeness": {
+            "published": 19,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -890,6 +1631,12 @@
               }
             ],
             "trims": ["LX 600 BB", "LX 600 VP"]
+          },
+          "spec_completeness": {
+            "published": 19,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -1038,7 +1785,13 @@
             "wheelbase_mm": "wheelbase"
           },
           "notes": [],
-          "trim_list": ["LX 600 FF"]
+          "trim_list": ["LX 600 FF"],
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "LX 700h OH",
@@ -1197,6 +1950,12 @@
             "identity_wildcard": ["transmission", "drivetrain"],
             "conflicting_fields": [],
             "trims": ["LX 700h BH", "LX 700h OH"]
+          },
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
@@ -1448,6 +2207,12 @@
             "identity_wildcard": ["transmission"],
             "conflicting_fields": [],
             "trims": ["RX 350 BB", "RX 350 FF"]
+          },
+          "spec_completeness": {
+            "published": 19,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -1608,7 +2373,13 @@
             "wheelbase_mm": "wheelbase"
           },
           "notes": [],
-          "trim_list": ["RX 350h BH"]
+          "trim_list": ["RX 350h BH"],
+          "spec_completeness": {
+            "published": 19,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "RX 500h FH",
@@ -1756,7 +2527,13 @@
             "wheelbase_mm": "wheelbase"
           },
           "notes": [],
-          "trim_list": ["RX 500h FH"]
+          "trim_list": ["RX 500h FH"],
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -1822,6 +2599,483 @@
           "price_max": null,
           "price_currency": null
         }
+      }
+    },
+    {
+      "id": "c-class",
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "market": "Egypt",
+      "sources": [
+        {
+          "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "publisher": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+          "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+          "terms_of_use": {
+            "position": "unverified",
+            "source_url": null,
+            "retrieved_at": "2026-12-04",
+            "note": "Not read, so nothing is claimed. /en/legal-notice.html, /en/legal/, /en/provider/ and /en/passengercars/brand/legal-notice.html on mercedes-benz.com.eg all returned not found to a text fetch."
+          }
+        }
+      ],
+      "variants": [
+        {
+          "name": "C 180 - MY26",
+          "fields": {
+            "fuel_type": {
+              "value": "Premium",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Fuel type Premium"
+            },
+            "electrification": {
+              "value": "Mild Hybrid",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Hybrid type Mild Hybrid"
+            },
+            "displacement_cc": {
+              "value": 1496,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Engine size 1,496 cc",
+              "unit": "cc"
+            },
+            "cylinders": {
+              "value": 4,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Cylinder 4"
+            },
+            "power_hp": {
+              "value": 170,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Power 125 kW + 17 kW (170 hp + 23 HP)",
+              "unit": "hp"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Power 125 kW + 17 kW (170 hp + 23 HP)"
+            },
+            "torque_nm": {
+              "value": 250,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Torque 250 Nm",
+              "unit": "Nm"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Torque 250 Nm"
+            },
+            "transmission": {
+              "value": "9G-TRONIC",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Transmission 9G-TRONIC"
+            },
+            "transmission_code": {
+              "value": "9G-TRONIC",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Transmission 9G-TRONIC"
+            },
+            "drivetrain": {
+              "value": "RWD",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Drive type Rear-wheel drive"
+            },
+            "length_mm": {
+              "value": 4751,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Length 4,751 mm",
+              "unit": "mm"
+            },
+            "width_body_mm": {
+              "value": 1820,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Width (without mirrors) 1,820 mm",
+              "unit": "mm"
+            },
+            "width_with_mirrors_mm": {
+              "value": 2033,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Width (with mirrors) 2,033 mm",
+              "unit": "mm"
+            },
+            "height_mm": {
+              "value": 1438,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Height 1,438 mm",
+              "unit": "mm"
+            },
+            "fuel_tank_l": {
+              "value": 66,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Tank capacity (series) 66 L",
+              "unit": "L"
+            },
+            "seats": {
+              "value": 5,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Seats 5"
+            },
+            "kerb_weight_kg": {
+              "value": 1695,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Kerb weight (EU) 1,695 kg",
+              "unit": "kg"
+            },
+            "boot_capacity_l": {
+              "value": 455,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Boot capacity 455 l",
+              "unit": "l"
+            },
+            "acceleration_0_100_kph_s": {
+              "value": 8.6,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Acceleration (0-62 mph) 8.6 s",
+              "unit": "s"
+            },
+            "top_speed_kph": {
+              "value": 231,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "Top speed 231 km/h",
+              "unit": "km/h"
+            },
+            "model_year": {
+              "value": 2026,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+              "retrieved_at": "2026-12-04",
+              "evidence": "the variant is listed on the page as 'C 180 - MY26'"
+            }
+          },
+          "unavailable": [
+            "body_style",
+            "displacement_l",
+            "engine_description",
+            "power_ps",
+            "torque_front_nm",
+            "torque_rear_nm",
+            "drivetrain_code",
+            "wheelbase_mm",
+            "fuel_consumption_km_per_l",
+            "price_min",
+            "price_max",
+            "price_currency"
+          ],
+          "measurement_definition": {
+            "electrification": "whether the published powertrain includes an electric motor",
+            "power_hp": "engine output",
+            "torque_nm": "engine torque",
+            "transmission_code": "controlled value of the published transmission",
+            "length_mm": "overall length",
+            "width_with_mirrors_mm": "overall width including mirrors",
+            "width_body_mm": "body width, excluding mirrors",
+            "height_mm": "overall height",
+            "fuel_tank_l": "published tank capacity for that body"
+          },
+          "notes": [
+            "acceleration is published as 0-62 mph, not 0-100 km/h; recorded as published, not converted"
+          ],
+          "provenance": {
+            "market": "Egypt",
+            "page_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+            "accessed_at": "2026-12-04",
+            "terms_of_use": "unverified"
+          },
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
+        }
+      ],
+      "needs_second_source": [],
+      "generation": {
+        "code": "W206",
+        "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+        "retrieved_at": "2026-12-04",
+        "note": "The page's own asset path for this model reads c-class-saloon-w206-pi, and the variant is listed on the page as 'C 180 - MY26'."
+      }
+    },
+    {
+      "id": "gle",
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "market": "Egypt",
+      "sources": [
+        {
+          "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "retrieved_at": "2026-12-05",
+          "publisher": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+          "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+          "terms_of_use": {
+            "position": "unverified",
+            "source_url": null,
+            "retrieved_at": "2026-12-05",
+            "note": "Not read, so nothing is claimed. The legal-notice URL returns no page through the fetch tool, and direct requests to the site's robots.txt and legal paths return HTTP 403 'Access Denied' from its edge, so the terms were not read."
+          }
+        }
+      ],
+      "variants": [
+        {
+          "name": "GLE 450 4MATIC - MY26",
+          "fields": {
+            "body_style": {
+              "value": "SUV",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "the model is published under /passengercars/models/suv/gle/ on the same site",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "model_year": {
+              "value": 2026,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "column header 'GLE 450 4MATIC - MY26'",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "fuel_type": {
+              "value": "Super",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Fuel type | Super",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "electrification": {
+              "value": "Mild Hybrid",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Hybrid type | Mild Hybrid",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "cylinders": {
+              "value": 6,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Cylinder | 6",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "displacement_cc": {
+              "value": 2998,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Engine size | 2,998 cc",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "power_hp": {
+              "value": 381,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Power | 280 kW + 15 kW (381 hp + 20 HP)",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "power_basis": {
+              "value": "engine",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "the 381 hp figure is the engine output; the +20 hp in the same cell is the mild-hybrid boost",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "torque_nm": {
+              "value": 500,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Torque | 500 Nm",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "torque_basis": {
+              "value": "engine",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "the torque row sits with the engine data, not the electric boost",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "transmission": {
+              "value": "9G-TRONIC",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Transmission | 9G-TRONIC",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "drivetrain": {
+              "value": "All-wheel drive",
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Drive type | All-wheel drive",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "acceleration_0_100_kph_s": {
+              "value": 5.6,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Acceleration (0-62 mph) | 5.6 s",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "top_speed_kph": {
+              "value": 250,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Top speed | 250 km/h",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "length_mm": {
+              "value": 4924,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Length | 4,924 mm",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "width_body_mm": {
+              "value": 2010,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Width (without mirrors) | 2,010 mm",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "width_with_mirrors_mm": {
+              "value": 2157,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Width (with mirrors) | 2,157 mm",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "height_mm": {
+              "value": 1797,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Height | 1,797 mm",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "boot_capacity_l": {
+              "value": 630,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Boot capacity | 630 l",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "kerb_weight_kg": {
+              "value": 2330,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Kerb weight (EU) | 2,330 kg",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "seats": {
+              "value": 5,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Seats | 5",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            },
+            "fuel_tank_l": {
+              "value": 85,
+              "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+              "retrieved_at": "2026-12-05",
+              "evidence": "Tank capacity (series) | 85 L",
+              "hand_entered": true,
+              "page": null,
+              "page_label": "The technical data of the GLE / All technical data (Super)"
+            }
+          },
+          "unavailable": {
+            "wheelbase_mm": "Not listed in this table.",
+            "transmission_code": "The table prints the marketing name 9G-TRONIC only, no separate code.",
+            "drivetrain_code": "Not listed.",
+            "power_ps": "Only kW and hp are printed.",
+            "displacement_l": "Only cc is printed.",
+            "torque_front_nm": "Not listed.",
+            "torque_rear_nm": "Not listed.",
+            "fuel_consumption_km_per_l": "Not listed in this table.",
+            "price_min": "No price is shown in the fetched page text.",
+            "price_max": "No price is shown in the fetched page text.",
+            "price_currency": "No price is shown in the fetched page text.",
+            "engine_description": "No engine type or engine code row is printed on the page; only engine size and cylinder count are given."
+          },
+          "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",
+          "notes": "Every value comes from the single table on the page, so no column mapping was needed this time: one variant, one column. Width is recorded twice because the table prints both, with and without mirrors.",
+          "provenance": {
+            "hand_entered": true,
+            "reader": "agent",
+            "method": "official page fetched and read; values copied from the printed table rows"
+          },
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
+        }
+      ],
+      "needs_second_source": [],
+      "generation": {
+        "code": null,
+        "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+        "retrieved_at": "2026-12-05",
+        "note": "Not published: the page names the variant and the model year (MY26) but prints no generation code (W167 or otherwise), so none is recorded."
       }
     },
     {
@@ -1928,7 +3182,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Hybrid"]
+          "trim_list": ["Hybrid"],
+          "spec_completeness": {
+            "published": 7,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "Luxury",
@@ -2020,7 +3280,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Luxury"]
+          "trim_list": ["Luxury"],
+          "spec_completeness": {
+            "published": 7,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -2194,7 +3460,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Classic", "Comfort", "Luxury"]
+          "trim_list": ["Classic", "Comfort", "Luxury"],
+          "spec_completeness": {
+            "published": 9,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -2347,7 +3619,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Comfort", "Luxury"]
+          "trim_list": ["Comfort", "Luxury"],
+          "spec_completeness": {
+            "published": 8,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "Luxury Turbo",
@@ -2448,7 +3726,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Luxury Turbo"]
+          "trim_list": ["Luxury Turbo"],
+          "spec_completeness": {
+            "published": 8,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -2650,7 +3934,13 @@
             "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
             "height_mm": "overall height"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 16,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -2781,7 +4071,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
             "the page does not name this trim; no grade was invented"
-          ]
+          ],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "model_fields": {
@@ -3009,6 +4305,12 @@
               }
             ],
             "trims": []
+          },
+          "spec_completeness": {
+            "published": 13,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -3149,6 +4451,12 @@
               }
             ],
             "trims": []
+          },
+          "spec_completeness": {
+            "published": 13,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -3262,7 +4570,13 @@
             "torque_nm": "engine torque",
             "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 12,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "model_fields": {
@@ -3522,6 +4836,12 @@
               }
             ],
             "trims": []
+          },
+          "spec_completeness": {
+            "published": 13,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
@@ -3691,7 +5011,13 @@
             "torque_nm": "engine torque",
             "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 10,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "model_fields": {
@@ -3958,6 +5284,12 @@
               }
             ],
             "trims": ["S", "SL", "SV+"]
+          },
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
@@ -4242,6 +5574,12 @@
               }
             ],
             "trims": ["SE T2", "SE TITANIUM", "SE TITANIUM +"]
+          },
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -4453,7 +5791,13 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade on starting price: SAR 338,999"],
-          "trim_list": ["SE PLATINUM CITY"]
+          "trim_list": ["SE PLATINUM CITY"],
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "LE T1",
@@ -4701,6 +6045,12 @@
               }
             ],
             "trims": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM", "PRO-4X"]
+          },
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -4912,7 +6262,13 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade on starting price: SAR 380,999"],
-          "trim_list": ["LE TITANIUM+"]
+          "trim_list": ["LE TITANIUM+"],
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "NISMO",
@@ -5123,7 +6479,13 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade on starting price: SAR 450,999"],
-          "trim_list": ["NISMO"]
+          "trim_list": ["NISMO"],
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -5348,7 +6710,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Premium"]
+          "trim_list": ["Premium"],
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -5547,7 +6915,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["SUNNY Base MT"]
+          "trim_list": ["SUNNY Base MT"],
+          "spec_completeness": {
+            "published": 19,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "SUNNY Base AT",
@@ -5764,6 +7138,12 @@
               }
             ],
             "trims": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"]
+          },
+          "spec_completeness": {
+            "published": 22,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
@@ -5974,7 +7354,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Acenta Premium"]
+          "trim_list": ["Acenta Premium"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -6148,7 +7534,13 @@
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
             "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
           ],
-          "trim_list": ["Grande"]
+          "trim_list": ["Grande"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -6278,7 +7670,13 @@
             "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
             "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
           ],
-          "trim_list": ["E HEV", "E Plus HEV", "LE HEV", "Lumiere HEV"]
+          "trim_list": ["E HEV", "E Plus HEV", "LE HEV", "Lumiere HEV"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [],
@@ -6405,7 +7803,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["Limited HEV", "Limited Plus HEV", "XLE HEV"]
+          "trim_list": ["Limited HEV", "Limited Plus HEV", "XLE HEV"],
+          "spec_completeness": {
+            "published": 8,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -6539,7 +7943,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["1.5L XLI", "1.5L XLI Executive"]
+          "trim_list": ["1.5L XLI", "1.5L XLI Executive"],
+          "spec_completeness": {
+            "published": 9,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -6636,7 +8046,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["1.8L XLI EXECUTIVE HEV M/R", "1.8L XLI Hybrid"]
+          "trim_list": ["1.8L XLI EXECUTIVE HEV M/R", "1.8L XLI Hybrid"],
+          "spec_completeness": {
+            "published": 9,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -6733,7 +8149,13 @@
           "notes": [
             "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["2.0L GLI MR", "2.0L XLI", "2.0L XLI Executive", "2.0L XLI Executive MR"]
+          "trim_list": ["2.0L GLI MR", "2.0L XLI", "2.0L XLI Executive", "2.0L XLI Executive MR"],
+          "spec_completeness": {
+            "published": 9,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -6940,7 +8362,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["GX2 4X2", "GX2 4X4"]
+          "trim_list": ["GX2 4X2", "GX2 4X4"],
+          "spec_completeness": {
+            "published": 16,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "GX2 4X4 DSL",
@@ -7077,7 +8505,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["GX2 4X4 DSL"]
+          "trim_list": ["GX2 4X4 DSL"],
+          "spec_completeness": {
+            "published": 16,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -7216,7 +8650,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["VX1", "VX3-S"]
+          "trim_list": ["VX1", "VX3-S"],
+          "spec_completeness": {
+            "published": 16,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "VX2-S DSL",
@@ -7353,7 +8793,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["VX2-S DSL"]
+          "trim_list": ["VX2-S DSL"],
+          "spec_completeness": {
+            "published": 16,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -7559,7 +9005,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["SC-GL-2.7L-4X4 MT"]
+          "trim_list": ["SC-GL-2.7L-4X4 MT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -7721,7 +9173,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["SC-GL-DSL 2.8L-4X4 MT"]
+          "trim_list": ["SC-GL-DSL 2.8L-4X4 MT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -7883,7 +9341,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["SC-GL- DSL 2.8L-4X4 AT"]
+          "trim_list": ["SC-GL- DSL 2.8L-4X4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DC-GL 2.7L- 4X4 MT",
@@ -8045,7 +9509,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DC-GL 2.7L- 4X4 MT"]
+          "trim_list": ["DC-GL 2.7L- 4X4 MT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -8207,7 +9677,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DC- SGLX -2.7L- 4X4 AT"]
+          "trim_list": ["DC- SGLX -2.7L- 4X4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -8369,7 +9845,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DC- Premium - 4.0L - 4X4 AT"]
+          "trim_list": ["DC- Premium - 4.0L - 4X4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -8531,7 +10013,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DC-GL-DSL 2.8L-4X4 MT"]
+          "trim_list": ["DC-GL-DSL 2.8L-4X4 MT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -8719,6 +10207,12 @@
               }
             ],
             "trims": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"]
+          },
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         },
         {
@@ -8881,7 +10375,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DC-SGLX-DSL 2.8L-4X4 AT"]
+          "trim_list": ["DC-SGLX-DSL 2.8L-4X4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -9082,7 +10582,13 @@
             "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
             "height_mm": "overall height"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "GL HEV",
@@ -9210,7 +10716,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["GL HEV"]
+          "trim_list": ["GL HEV"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "VIP7 HEV",
@@ -9338,7 +10850,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["VIP7 HEV"]
+          "trim_list": ["VIP7 HEV"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [],
@@ -9514,7 +11032,13 @@
             "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
             "height_mm": "overall height"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -9663,7 +11187,13 @@
             "identical spec block on the source page for 7 trims; collapsed into one row with the trim list in the name",
             "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
           ],
-          "trim_list": ["GXR-S", "GXR2", "GXR3", "GXR4", "VX", "VX-R"]
+          "trim_list": ["GXR-S", "GXR2", "GXR3", "GXR4", "VX", "VX-R"],
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "GXR-S HEV MAX",
@@ -9809,7 +11339,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["GXR-S HEV MAX"]
+          "trim_list": ["GXR-S HEV MAX"],
+          "spec_completeness": {
+            "published": 17,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -10011,7 +11547,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["DLX1 - SC 4x4 AT", "DX - SC 4x4 AT"]
+          "trim_list": ["DLX1 - SC 4x4 AT", "DX - SC 4x4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "S-DLX - SC 4x4 AT",
@@ -10173,7 +11715,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["S-DLX - SC 4x4 AT"]
+          "trim_list": ["S-DLX - SC 4x4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "S-DLX - DC 4x4 AT",
@@ -10335,7 +11883,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["S-DLX - DC 4x4 AT"]
+          "trim_list": ["S-DLX - DC 4x4 AT"],
+          "spec_completeness": {
+            "published": 20,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DX DSL - SC 4x4 MT",
@@ -10485,7 +12039,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DX DSL - SC 4x4 MT"]
+          "trim_list": ["DX DSL - SC 4x4 MT"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -10637,7 +12197,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["DLX2 DSL - SC 4x4 AT", "DX DSL - SC 4x4 AT"]
+          "trim_list": ["DLX2 DSL - SC 4x4 AT", "DX DSL - SC 4x4 AT"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "DLX3 DSL - SC 4x4 MT",
@@ -10787,7 +12353,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["DLX3 DSL - SC 4x4 MT"]
+          "trim_list": ["DLX3 DSL - SC 4x4 MT"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "S-DLX DSL - SC 4x4 AT",
@@ -10937,7 +12509,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["S-DLX DSL - SC 4x4 AT"]
+          "trim_list": ["S-DLX DSL - SC 4x4 AT"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [
@@ -11185,7 +12763,13 @@
             "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
             "height_mm": "overall height"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "TXL-1",
@@ -11336,7 +12920,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["TXL-1"]
+          "trim_list": ["TXL-1"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -11489,7 +13079,13 @@
           "notes": [
             "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["ADV-2", "ADV-2 C", "ADV-2 DualTone", "ADV-2C DualTone", "TXL-3"]
+          "trim_list": ["ADV-2", "ADV-2 C", "ADV-2 DualTone", "ADV-2C DualTone", "TXL-3"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "VXL-3",
@@ -11640,7 +13236,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["VXL-3"]
+          "trim_list": ["VXL-3"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "TX-2 DSL",
@@ -11791,7 +13393,13 @@
             "height_mm": "overall height"
           },
           "notes": [],
-          "trim_list": ["TX-2 DSL"]
+          "trim_list": ["TX-2 DSL"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -11944,7 +13552,13 @@
           "notes": [
             "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
           ],
-          "trim_list": ["ADV-1 DSL", "TXL-2 DSL"]
+          "trim_list": ["ADV-1 DSL", "TXL-2 DSL"],
+          "spec_completeness": {
+            "published": 18,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [],
@@ -12081,7 +13695,13 @@
             "torque_nm": "engine torque (engine torque)",
             "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 11,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "Limited",
@@ -12188,7 +13808,13 @@
             "fuel_tank_l": "published tank capacity for that body"
           },
           "notes": [],
-          "trim_list": ["Limited"]
+          "trim_list": ["Limited"],
+          "spec_completeness": {
+            "published": 11,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [],
@@ -12353,7 +13979,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["LE 4X4", "XLE 4x4"]
+          "trim_list": ["LE 4X4", "XLE 4x4"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "LE 4X2 HEV",
@@ -12484,7 +14116,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["LE 4X2 HEV"]
+          "trim_list": ["LE 4X2 HEV"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         },
         {
           "name": "MODEL-LEVEL",
@@ -12624,7 +14262,13 @@
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
-          "trim_list": ["ADV 4x4 HEV", "LE 4X4 HEV", "LTD 4X4 HEV", "XLE 4x4 HEV", "XSE 4x4 HEV"]
+          "trim_list": ["ADV 4x4 HEV", "LE 4X4 HEV", "LTD 4X4 HEV", "XLE 4x4 HEV", "XSE 4x4 HEV"],
+          "spec_completeness": {
+            "published": 15,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "field_status": {
@@ -12788,7 +14432,13 @@
             "height_mm": "overall height",
             "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["the page does not name this trim; no grade was invented"]
+          "notes": ["the page does not name this trim; no grade was invented"],
+          "spec_completeness": {
+            "published": 14,
+            "of": 34,
+            "level": "partial",
+            "render": "partial records show the published count and the unavailable list, never a full spec table"
+          }
         }
       ],
       "needs_second_source": [],

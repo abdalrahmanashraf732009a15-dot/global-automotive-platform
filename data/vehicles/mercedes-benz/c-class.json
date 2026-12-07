@@ -1,0 +1,212 @@
+{
+  "id": "c-class",
+  "make": "mercedes-benz",
+  "model": "C-Class",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
+      "terms_of_use": {
+        "position": "unverified",
+        "source_url": null,
+        "retrieved_at": "2026-12-04",
+        "note": "Not read, so nothing is claimed. /en/legal-notice.html, /en/legal/, /en/provider/ and /en/passengercars/brand/legal-notice.html on mercedes-benz.com.eg all returned not found to a text fetch."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "C 180 - MY26",
+      "fields": {
+        "fuel_type": {
+          "value": "Premium",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel type Premium"
+        },
+        "electrification": {
+          "value": "Mild Hybrid",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Hybrid type Mild Hybrid"
+        },
+        "displacement_cc": {
+          "value": 1496,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine size 1,496 cc",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Cylinder 4"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power 125 kW + 17 kW (170 hp + 23 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Power 125 kW + 17 kW (170 hp + 23 HP)"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque 250 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Torque 250 Nm"
+        },
+        "transmission": {
+          "value": "9G-TRONIC",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 9G-TRONIC"
+        },
+        "transmission_code": {
+          "value": "9G-TRONIC",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission 9G-TRONIC"
+        },
+        "drivetrain": {
+          "value": "RWD",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drive type Rear-wheel drive"
+        },
+        "length_mm": {
+          "value": 4751,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Length 4,751 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1820,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Width (without mirrors) 1,820 mm",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2033,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Width (with mirrors) 2,033 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1438,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Height 1,438 mm",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 66,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Tank capacity (series) 66 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Seats 5"
+        },
+        "kerb_weight_kg": {
+          "value": 1695,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Kerb weight (EU) 1,695 kg",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 455,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Boot capacity 455 l",
+          "unit": "l"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 8.6,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Acceleration (0-62 mph) 8.6 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 231,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Top speed 231 km/h",
+          "unit": "km/h"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "the variant is listed on the page as 'C 180 - MY26'"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "drivetrain_code",
+        "wheelbase_mm",
+        "fuel_consumption_km_per_l",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "electrification": "whether the published powertrain includes an electric motor",
+        "power_hp": "engine output",
+        "torque_nm": "engine torque",
+        "transmission_code": "controlled value of the published transmission",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors",
+        "width_body_mm": "body width, excluding mirrors",
+        "height_mm": "overall height",
+        "fuel_tank_l": "published tank capacity for that body"
+      },
+      "notes": [
+        "acceleration is published as 0-62 mph, not 0-100 km/h; recorded as published, not converted"
+      ],
+      "provenance": {
+        "market": "Egypt",
+        "page_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+        "accessed_at": "2026-12-04",
+        "terms_of_use": "unverified"
+      }
+    }
+  ],
+  "needs_second_source": [],
+  "generation": {
+    "code": "W206",
+    "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+    "retrieved_at": "2026-12-04",
+    "note": "The page's own asset path for this model reads c-class-saloon-w206-pi, and the variant is listed on the page as 'C 180 - MY26'."
+  }
+}

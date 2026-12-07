@@ -182,6 +182,8 @@ jobs:
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
       - name: Web build (route sizes captured for the summary)
         run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+      - name: Bundle budget (first-load JS per route)
+        run: node apps/web/scripts/check-bundle-budget.mjs /tmp/web-build.log apps/web/bundle-budget.json
       - name: Bundle-size report (first-load JS per route)
         run: |
           {

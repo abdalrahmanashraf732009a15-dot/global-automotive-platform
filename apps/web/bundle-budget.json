@@ -1,0 +1,18 @@
+{
+  "$comment": "First-load JS baselines, in kB, from the `next build` route table of run 47722187092 on 57270b3. A route may grow by allowanceKb before the gate fails; a route that is not listed fails until its baseline is added on purpose.",
+  "allowanceKb": 8,
+  "sharedKb": 111,
+  "routes": {
+    "/_not-found": 104,
+    "/[locale]": 106,
+    "/[locale]/admin": 103,
+    "/[locale]/admin/moderation": 117,
+    "/[locale]/admin/parts": 103,
+    "/[locale]/admin/users": 117,
+    "/[locale]/cars": 120,
+    "/[locale]/cars/[id]": 107,
+    "/[locale]/studio": 105,
+    "/[locale]/studio/compare": 103,
+    "/[locale]/studio/measure": 106
+  }
+}

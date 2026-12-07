@@ -110,3 +110,22 @@ export class VehicleList {
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
 }
+
+/** One market the catalogue serves. `hasData` is computed from the catalogue, never from the
+ *  fact that the market is listed: the owner's rule is that a name in a filter is not proof
+ *  of coverage, so the API says how many rows exist behind each name. */
+export class VehicleMarket {
+  @ApiProperty({ example: 'SA' }) code!: string;
+  @ApiProperty({ example: 'Saudi Arabia' }) name!: string;
+  @ApiProperty({ nullable: true, type: String }) notes!: string | null;
+  @ApiProperty({ description: 'In the catalogue scope the owner set (Egypt plus the GCC)' })
+  inScope!: boolean;
+  @ApiProperty({ description: 'True only when the catalogue holds at least one row for it' })
+  hasData!: boolean;
+  @ApiProperty() models!: number;
+  @ApiProperty() trims!: number;
+}
+
+export class VehicleMarketList {
+  @ApiProperty({ type: VehicleMarket, isArray: true }) markets!: VehicleMarket[];
+}

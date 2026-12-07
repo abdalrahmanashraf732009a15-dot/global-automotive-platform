@@ -492,6 +492,7 @@ export interface Markets {
   code: string;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
+  in_scope: Generated<boolean>;
   name: string;
   notes: string | null;
   updated_at: Generated<Timestamp>;

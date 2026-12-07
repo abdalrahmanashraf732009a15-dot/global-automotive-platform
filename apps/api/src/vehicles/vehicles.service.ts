@@ -6,6 +6,7 @@ import {
   VehicleCompleteness,
   VehicleDetail,
   VehicleList,
+  VehicleMarketList,
   VehiclePrice,
   VehicleSpec,
   VehicleSummary,
@@ -183,6 +184,43 @@ export class VehiclesService {
       params,
     );
     return { items: rows.map(toSummary), total: total[0].n, take: q.take, skip: q.skip };
+  }
+
+  /** Every market the catalogue knows, with the counts that say whether it holds anything.
+   *  A market with no rows is still returned, because the filter must show the scope; it is
+   *  returned with hasData false so the interface can say "listed, no data yet" instead of
+   *  implying coverage the catalogue does not have. */
+  async markets(): Promise<VehicleMarketList> {
+    const rows = await this.db.query<{
+      code: string;
+      name: string;
+      notes: string | null;
+      in_scope: boolean;
+      models: number;
+      trims: number;
+    }>(
+      `SELECT mk.code, mk.name, mk.notes, mk.in_scope,
+              count(DISTINCT vm.id)::int AS models,
+              count(DISTINCT t.id)::int AS trims
+         FROM markets mk
+         LEFT JOIN production_years py ON py.market_id = mk.id
+         LEFT JOIN trims t ON t.production_year_id = py.id
+         LEFT JOIN generations g ON g.id = py.generation_id
+         LEFT JOIN vehicle_models vm ON vm.id = g.model_id
+        GROUP BY mk.code, mk.name, mk.notes, mk.in_scope
+        ORDER BY (count(DISTINCT t.id) = 0), mk.name`,
+    );
+    return {
+      markets: rows.map((r) => ({
+        code: r.code,
+        name: r.name,
+        notes: r.notes,
+        inScope: r.in_scope,
+        hasData: r.trims > 0,
+        models: r.models,
+        trims: r.trims,
+      })),
+    };
   }
 
   async one(id: string): Promise<VehicleDetail> {

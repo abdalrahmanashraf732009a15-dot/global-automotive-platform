@@ -205,6 +205,8 @@ describe('API contract vs docs/api/openapi.json', () => {
 
     const list = await request(http).get('/vehicles').expect(200);
     check('GET', '/vehicles', 200, list.body);
+    const markets = await request(http).get('/vehicles/markets').expect(200);
+    check('GET', '/vehicles/markets', 200, markets.body);
     const vid = list.body.items[0].id as string;
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);

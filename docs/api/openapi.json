@@ -773,6 +773,27 @@
         ]
       }
     },
+    "/vehicles/markets": {
+      "get": {
+        "operationId": "VehiclesController_markets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleMarketList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
     "/vehicles/{id}": {
       "get": {
         "operationId": "VehiclesController_one",
@@ -1736,6 +1757,60 @@
           "total",
           "take",
           "skip"
+        ]
+      },
+      "VehicleMarket": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "SA"
+          },
+          "name": {
+            "type": "string",
+            "example": "Saudi Arabia"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "inScope": {
+            "type": "boolean",
+            "description": "In the catalogue scope the owner set (Egypt plus the GCC)"
+          },
+          "hasData": {
+            "type": "boolean",
+            "description": "True only when the catalogue holds at least one row for it"
+          },
+          "models": {
+            "type": "number"
+          },
+          "trims": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "notes",
+          "inScope",
+          "hasData",
+          "models",
+          "trims"
+        ]
+      },
+      "VehicleMarketList": {
+        "type": "object",
+        "properties": {
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleMarket"
+            }
+          }
+        },
+        "required": [
+          "markets"
         ]
       },
       "VehicleSource": {

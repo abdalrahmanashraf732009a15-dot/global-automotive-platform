@@ -59,6 +59,37 @@ describe('vehicles', () => {
     expect(res.items).toHaveLength(1);
   });
 
+  it('lists the markets it serves and says which of them hold real data', async () => {
+    const res = (await get('/vehicles/markets').expect(200)).body;
+    const byCode = Object.fromEntries(
+      (res.markets as { code: string }[]).map((m) => [m.code, m as Record<string, unknown>]),
+    );
+    for (const code of ['EG', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code]).toBeDefined();
+      expect(byCode[code].inScope).toBe(true);
+    }
+    // The seed holds US and EU rows, so those two have data; the five GCC markets the
+    // owner added are listed and empty, and the API says so rather than implying coverage.
+    expect(byCode.US.hasData).toBe(true);
+    for (const code of ['AE', 'KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code].hasData).toBe(false);
+      expect(byCode[code].trims).toBe(0);
+    }
+  });
+
+  it('a market filter returns that market only, and an empty market returns nothing', async () => {
+    const all = (await get('/vehicles').expect(200)).body;
+    const us = (await get('/vehicles?market=US').expect(200)).body;
+    const eu = (await get('/vehicles?market=EU').expect(200)).body;
+    expect(us.total).toBeGreaterThan(0);
+    expect(us.total + eu.total).toBe(all.total);
+    for (const item of us.items) {
+      const detail = (await get(`/vehicles/${item.id}`).expect(200)).body;
+      expect(detail.market).toBe('US');
+    }
+    expect((await get('/vehicles?market=AE').expect(200)).body.total).toBe(0);
+  });
+
   it('rejects bad query values with VALIDATION_FAILED', async () => {
     for (const q of [
       'take=0',

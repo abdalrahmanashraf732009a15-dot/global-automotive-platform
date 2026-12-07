@@ -173,9 +173,16 @@ export function renderSummaryMarkdown(gate) {
   }
   lines.push('', '#### Warm-up passes, not measured', '');
   for (const url of gate.urls) {
-    lines.push(
-      `- \`${url.url}\`: ${url.warmup.lcp === null ? 'no LCP value' : `LCP ${show('largest-contentful-paint', url.warmup.lcp)}`}, excluded from every count and median above.`,
-    );
+    const warmup = url.warmup ?? {};
+    // A warm-up that threw produced no value at all. That is different from one
+    // that ran and gave no LCP, and it is the case a reader needs to see, because
+    // it means the first pass of that URL never completed.
+    const note = warmup.error
+      ? `warm-up pass FAILED (${warmup.error})`
+      : warmup.lcp === null || warmup.lcp === undefined
+        ? 'no LCP value'
+        : `LCP ${show('largest-contentful-paint', warmup.lcp)}`;
+    lines.push(`- \`${url.url}\`: ${note}, excluded from every count and median above.`);
   }
   lines.push('');
   return lines.join('\n');

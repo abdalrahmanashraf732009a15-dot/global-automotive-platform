@@ -350,3 +350,27 @@ test('the summary marks an insufficient set as a failure, not as a median', () =
   const md = renderSummaryMarkdown(gate);
   assert.match(md, /FAIL \(too few runs\)/);
 });
+
+test('a warm-up that threw is named as failed, and one with no LCP is named as empty', () => {
+  const gate = (warmup) => ({
+    runsPerUrl: 5,
+    warmupRuns: 1,
+    stallRatio: STALL_RATIO,
+    minRunsAfterDiscard: MIN_RUNS_AFTER_DISCARD,
+    failed: false,
+    urls: [
+      {
+        url: '/ar',
+        warmup,
+        metrics: [record([1440, 1441, 1439])],
+        categories: [],
+      },
+    ],
+  });
+  const threw = renderSummaryMarkdown(gate({ lcp: null, error: 'Chrome DevTools port timeout' }));
+  assert.match(threw, /`\/ar`: warm-up pass FAILED \(Chrome DevTools port timeout\)/);
+  const empty = renderSummaryMarkdown(gate({ lcp: null, error: null }));
+  assert.match(empty, /`\/ar`: no LCP value, excluded/);
+  const measured = renderSummaryMarkdown(gate({ lcp: 2610.4, error: null }));
+  assert.match(measured, /`\/ar`: LCP 2610\.4 ms, excluded/);
+});

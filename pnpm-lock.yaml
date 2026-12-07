@@ -32,6 +32,9 @@ importers:
       draco3dgltf:
         specifier: ^1.5.9
         version: 1.5.9
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
       eslint:
         specifier: ^9.17.0
         version: 9.39.5(jiti@2.6.1)

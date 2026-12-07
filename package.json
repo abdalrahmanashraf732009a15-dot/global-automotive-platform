@@ -18,11 +18,18 @@
     "db:rollback:test": "pnpm --filter @gap/db test:rollback",
     "test": "pnpm -r --if-present test",
     "build": "pnpm -r --if-present build",
+    "build:real-device": "node tools/real-device/build.mjs",
     "dev": "pnpm -r --parallel --if-present dev",
     "check:licenses": "node tools/licenses/check-licenses.mjs",
     "doctor": "node tools/doctor.mjs",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:licenses",
-    "db:types": "pnpm --filter @gap/db db:types"
+    "db:types": "pnpm --filter @gap/db db:types",
+    "check:bidi": "node tools/i18n/check-bidi.mjs",
+    "check:phase": "node apps/web/scripts/check-phase.mjs",
+    "test:phase": "node --test apps/web/scripts/check-phase.test.mjs",
+    "test:i18n": "node --test apps/web/scripts/messages-placeholders.test.mjs",
+    "test:i18n-render": "node --test apps/web/scripts/messages-render.test.mjs",
+    "test:unit": "pnpm --filter @gap/web test:unit"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
@@ -33,6 +40,7 @@
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
     "draco3dgltf": "^1.5.9",
+    "esbuild": "0.25.12",
     "eslint": "^9.17.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.10",

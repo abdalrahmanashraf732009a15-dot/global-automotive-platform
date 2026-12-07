@@ -107,7 +107,7 @@ CI run 47348390152 on head `a496449` is green on all seven jobs. The first attem
 
 ## 3. Real-device 3D performance
 
-**Built, and run on the owner's own phone. The result below is PROVEN, not emulated.** It is one run, on one device, and the page classified it as a real-device result itself (`isRealDevice: true`, `errors: []`). What it does not cover is written under each number.
+**Built, and run on the owner's own phone: a real-device result, not emulated.** It carries one limit the sheet states and this paragraph does not: the numbers came from a Drive-hosted HTML file, so no head SHA can be named for them.
 
 Page: PR #25, `tools/real-device/` (source) and `apps/web/public/real-device/` (served copy). A hosted copy that opens from a link, for a phone with no build step: https://files.instinct.com/cmflaye665r8-real-device-3d-measurement (File revision `filerevision-01M90N8RYESMT9QXXX2CRK70CC`, access anyone with the link; models are CC-BY, nothing private, nothing sent anywhere).
 
@@ -115,7 +115,7 @@ What one run records: first-load TTFV and a TTI proxy (5 consecutive frames of 5
 
 What the page refuses to do: it prints "REAL DEVICE" only on an Android phone browser with a non-software GPU. Everywhere else it prints "NOT A REAL-DEVICE RESULT" in red, and the result is stored with `realDevice: false`.
 
-**PROVEN on the owner's own phone.** The page was served from the deployed site (real network, streamed assets, no inlining) and the run below is a genuine real-device result. The page itself classified it as such: `isRealDevice: true`, `errors: []`.
+**Run on the owner's own phone.** The page ran in the phone's browser with real network conditions, and the page itself classified the run as a real-device result: `isRealDevice: true`, `errors: []`. The source of the numbers is a Drive-hosted copy of that page, so the run cannot be tied to a commit.
 
 |         |                                                                                      |
 | ------- | ------------------------------------------------------------------------------------ |
@@ -126,7 +126,7 @@ What the page refuses to do: it prints "REAL DEVICE" only on an Android phone br
 
 First load, coupe at high LOD: TTFV **10,962 ms** from navigation start and **6,488 ms** from the Start tap; TTI proxy 11,036 ms; GLB 2,053,300 bytes, 36,178 triangles; fetch 4,633 ms, parse 268 ms.
 
-FPS, 12 s orbit at each LOD: high median **60.2** (p5 56.2, frame p95 17.8 ms), medium median **59.9** (p5 55.9), low median **59.9** (p5 55.2). Geometries and textures at high: 29 and 9.
+FPS, 12 s orbit at each LOD: high median **60.2** (p5 56.2, frame p95 17.8 ms), medium median **59.9** (p5 55.9), low median **59.9** (p5 55.2), on the real-device page, not /studio/measure (12 s orbit, 1k HDRI, 240 px canvas: sheet items a to c), so it does not measure the shipping page. Geometries and textures at high: 29 and 9.
 
 Model switches, time to first frame: suv 2,284 ms, coupe 6,187 ms, suv 2,401 ms, coupe 14,155 ms. Worst frame in the following 20 frames was 17 to 19 ms in all four, so the switch does not stutter once it lands.
 

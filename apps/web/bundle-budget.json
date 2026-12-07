@@ -1,0 +1,24 @@
+{
+  "$comment": "First-load JS baselines in kB, taken from the `next build` route table in run 47725235638 on fcd0432c. A route may grow by allowanceKb before the gate fails. A route that is not listed here fails until its baseline is added on purpose, which is how /[locale]/login, the /api handlers and /icon.svg were caught the first time this gate ran.",
+  "allowanceKb": 8,
+  "sharedKb": 111,
+  "routes": {
+    "/_not-found": 104,
+    "/[locale]": 106,
+    "/[locale]/admin": 103,
+    "/[locale]/admin/moderation": 117,
+    "/[locale]/admin/parts": 103,
+    "/[locale]/admin/users": 117,
+    "/[locale]/cars": 120,
+    "/[locale]/cars/[id]": 107,
+    "/[locale]/login": 117,
+    "/[locale]/studio": 105,
+    "/[locale]/studio/compare": 103,
+    "/[locale]/studio/measure": 106,
+    "/api/admin/[...path]": 103,
+    "/api/auth/login": 103,
+    "/api/auth/logout": 103,
+    "/icon.svg": 0,
+    "/robots.txt": 103
+  }
+}

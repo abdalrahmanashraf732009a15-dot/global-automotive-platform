@@ -20,6 +20,33 @@ describe('loadConfig', () => {
       /JWT_ACCESS_SECRET/,
     );
   });
+  it('refuses to start in production without an explicit DATABASE_URL', () => {
+    expect(() => loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production' })).toThrow(
+      /DATABASE_URL/,
+    );
+    expect(() =>
+      loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production', DATABASE_URL: '   ' }),
+    ).toThrow(/DATABASE_URL/);
+  });
+  it('refuses an empty-string DATABASE_URL in production', () => {
+    expect(() =>
+      loadConfig({ JWT_ACCESS_SECRET: GOOD, NODE_ENV: 'production', DATABASE_URL: '' }),
+    ).toThrow(/DATABASE_URL/);
+  });
+  it('trims a set DATABASE_URL and falls back to the exact local URL outside production', () => {
+    const prod = loadConfig({
+      JWT_ACCESS_SECRET: GOOD,
+      NODE_ENV: 'production',
+      DATABASE_URL: '  postgresql://u@h/db  ',
+    });
+    expect(prod.databaseUrl).toBe('postgresql://u@h/db');
+    // absent, empty and whitespace-only all fall through to the same development URL
+    for (const value of [undefined, '', '   ']) {
+      expect(loadConfig({ JWT_ACCESS_SECRET: GOOD, DATABASE_URL: value }).databaseUrl).toBe(
+        'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
+      );
+    }
+  });
   it('applies safe defaults', () => {
     const c = loadConfig({ JWT_ACCESS_SECRET: GOOD });
     expect(c).toMatchObject({

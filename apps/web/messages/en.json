@@ -1,5 +1,5 @@
 {
-  "brand": "Global Automotive Platform",
+  "brand": "YOUR CAR",
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -20,7 +20,8 @@
     "verified": "Verified",
     "year": "Year",
     "make": "Make",
-    "all": "All"
+    "all": "All",
+    "specsComplete": "specs complete"
   },
   "car": {
     "back": "All cars",
@@ -83,7 +84,54 @@
       "matte": "Matte black"
     },
     "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
-    "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically."
+    "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
+    "placeholder": "PLACEHOLDER",
+    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production.",
+    "launch": {
+      "cta": "Start 3D customisation",
+      "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
+      "posterAlt": "Coupe test model in a studio view",
+      "back": "Back to the image",
+      "viewerLabel": "3D customisation viewer"
+    },
+    "presets": {
+      "title": "Camera views",
+      "interior": "Interior",
+      "exterior": "Exterior",
+      "none": "No camera views are stored for this model.",
+      "codes": {
+        "exterior_front_quarter": "Front quarter",
+        "interior_driver": "Driver",
+        "interior_dashboard": "Dashboard",
+        "interior_seats": "Rear seats",
+        "exterior_side": "Side",
+        "exterior_rear": "Rear"
+      }
+    },
+    "compare": {
+      "title": "Build comparison",
+      "changed": "Changed",
+      "same": "Identical",
+      "none": "No recorded differences between these two builds.",
+      "slot": "Slot",
+      "buildA": "A",
+      "buildB": "B",
+      "state": "State",
+      "states": {
+        "changed": "changed",
+        "same": "identical",
+        "only_in_a": "only in A",
+        "only_in_b": "only in B"
+      },
+      "slots": {
+        "paint_body": "Body paint",
+        "trim_badge": "Trim badge"
+      },
+      "description": "Compare two saved builds side by side, slot by slot and option by option, with the differences marked."
+    },
+    "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
+    "testSport": "TEST SPORT 001",
+    "testSuv": "TEST SUV 001"
   },
   "admin": {
     "login": {
@@ -191,6 +239,152 @@
     "lodHigh": "High",
     "lodMedium": "Medium",
     "lodLow": "Low",
-    "webglUnavailable": "The 3D preview is not available on this device or browser."
+    "webglUnavailable": "The 3D preview is not available on this device or browser.",
+    "diagNoWebgl": "No WebGL context could be created on this device or browser.",
+    "diagRuntime": "The measurement started and then failed. Details below.",
+    "diagWebgl2": "WebGL 2",
+    "diagWebgl": "WebGL 1",
+    "diagRenderer": "Renderer",
+    "diagVendor": "Vendor",
+    "diagError": "Failure",
+    "diagDevice": "Device",
+    "diagUa": "User agent",
+    "diagScreen": "Screen",
+    "diagYes": "available",
+    "diagNo": "not available",
+    "diagRetry": "Try again",
+    "buildLabel": "Build",
+    "start": "Start the measurement",
+    "preTitle": "Before it starts: what this device reports"
+  },
+  "werks": {
+    "brand": "CAR STUDIO",
+    "brandName": "YOUR CAR",
+    "skip": "Skip to content",
+    "nav": {
+      "catalog": "Catalog",
+      "studio": "Studio",
+      "mods": "Modifications",
+      "garage": "Garage",
+      "menu": "Menu",
+      "label": "Main navigation",
+      "home": "Home"
+    },
+    "langShort": "ع",
+    "langLabel": "Switch to Arabic",
+    "hero": {
+      "eyebrow": "From the catalog to the studio",
+      "title1": "Build it exactly",
+      "title2": "as you would have it.",
+      "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
+      "artAlt": "A dark grey sports car in a garage lit with red and white lights.",
+      "ctaCatalog": "Browse the catalog"
+    },
+    "features": [
+      {
+        "k": "services",
+        "t": "Complete services",
+        "s": "From the car to the build"
+      },
+      {
+        "k": "tech",
+        "t": "Latest technology",
+        "s": "A sharper experience"
+      },
+      {
+        "k": "quality",
+        "t": "Guaranteed quality",
+        "s": "Built to last"
+      },
+      {
+        "k": "support",
+        "t": "Full technical support",
+        "s": "At every step"
+      }
+    ],
+    "sections": {
+      "title": "Our main sections",
+      "all": "View all",
+      "items": [
+        {
+          "t": "Exterior modifications"
+        },
+        {
+          "t": "Performance tuning"
+        },
+        {
+          "t": "Exhaust"
+        },
+        {
+          "t": "Tyres"
+        },
+        {
+          "t": "Car wash"
+        }
+      ]
+    },
+    "catalog": {
+      "num": "01",
+      "label": "Catalog",
+      "h2": "Start with the marque, then the generation, then the trim.",
+      "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
+      "wave": "Wave 1",
+      "brands": ["BMW", "Mercedes-Benz", "Audi"]
+    },
+    "studio": {
+      "num": "02",
+      "label": "Studio",
+      "h2": "Change one thing. See it before you commit.",
+      "p": "The studio opens the car you picked, with that car's own data. Not a demo.",
+      "cards": [
+        {
+          "k": "01",
+          "h": "Paint & finish",
+          "p": "Gloss, matte, metallic — the whole body, without bleeding into the wheels or the calipers."
+        },
+        {
+          "k": "02",
+          "h": "Wheels & tyres",
+          "p": "Real sizes and real models, fitted to the car at its own proportions."
+        },
+        {
+          "k": "03",
+          "h": "Ride height",
+          "p": "Drop it step by step, and see the difference in the same shot."
+        },
+        {
+          "k": "04",
+          "h": "Parts & mods",
+          "p": "Every part is a record with a brand and a source. Nothing is drawn on the car unless it exists."
+        }
+      ]
+    },
+    "mods": {
+      "num": "03",
+      "label": "Modifications",
+      "h2": "Parts from companies that exist.",
+      "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
+      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
+    },
+    "garage": {
+      "num": "04",
+      "label": "Garage",
+      "h2": "Save your build. Come back to it as you left it.",
+      "p": "No account needed: the configuration you built stays tied to it, and reopens in the same shot.",
+      "cta": "Open the studio"
+    },
+    "footer": {
+      "truth": "Every number on this site carries a source. Anything not measured is labelled as not measured.",
+      "sources": "Sources",
+      "real": "What is real",
+      "credits": "3D model credits",
+      "rights": "© 2026"
+    },
+    "thumbs": {
+      "paint": "Six studio paints: gloss red, blue, yellow and green, Metallic silver, Matte black",
+      "wheels": "Three wheel designs: original, Aero disc, Five spoke",
+      "height": "Three progressive ride-height steps",
+      "parts": "Four part categories: wheels, suspension, brakes, exhaust"
+    }
   }
 }

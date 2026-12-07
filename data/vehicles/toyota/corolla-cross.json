@@ -94,6 +94,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body"

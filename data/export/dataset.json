@@ -839,6 +839,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "length_mm": "overall length",
             "wheelbase_mm": "wheelbase",
@@ -967,6 +968,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "torque_nm": "engine torque"
           },
@@ -1173,6 +1175,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -1349,6 +1352,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -1582,6 +1586,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -1769,6 +1774,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "transmission_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -1922,6 +1928,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "transmission_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -2178,6 +2185,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -2354,6 +2362,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -2507,6 +2516,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "transmission_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -3163,6 +3173,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -3260,6 +3271,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -3437,6 +3449,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -3595,6 +3608,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -3703,6 +3717,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -3910,6 +3925,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -4043,6 +4059,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -4253,6 +4270,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -4406,6 +4424,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -4545,6 +4564,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -4786,6 +4806,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -4984,6 +5005,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque",
@@ -5214,6 +5236,7 @@
             "acceleration_0_100_kph_s",
             "top_speed_kph"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_ps": "engine output",
             "torque_nm": "engine torque (engine torque)",
@@ -5503,6 +5526,7 @@
             "acceleration_0_100_kph_s",
             "top_speed_kph"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -5754,6 +5778,7 @@
             "acceleration_0_100_kph_s",
             "top_speed_kph"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -5970,6 +5995,7 @@
             "acceleration_0_100_kph_s",
             "top_speed_kph"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -6223,6 +6249,7 @@
             "acceleration_0_100_kph_s",
             "top_speed_kph"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -6439,6 +6466,7 @@
             "acceleration_0_100_kph_s",
             "top_speed_kph"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -6666,6 +6694,7 @@
             "top_speed_kph",
             "model_year"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "torque_nm": "engine torque (engine torque)",
             "power_hp": "engine output (engine output)",
@@ -6872,6 +6901,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "torque_nm": "engine torque (engine torque)",
             "power_hp": "engine output (engine output)",
@@ -7056,6 +7086,7 @@
             "top_speed_kph",
             "model_year"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "torque_nm": "engine torque (engine torque)",
             "power_hp": "engine output (engine output)",
@@ -7491,6 +7522,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -7626,6 +7658,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -7758,6 +7791,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "fuel_tank_l": "published tank capacity for that body"
@@ -7901,6 +7935,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -8003,6 +8038,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -8105,6 +8141,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output",
             "torque_nm": "engine torque"
@@ -8314,6 +8351,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -8458,6 +8496,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -8600,6 +8639,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -8744,6 +8784,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -8954,6 +8995,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -9121,6 +9163,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -9288,6 +9331,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -9455,6 +9499,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -9622,6 +9667,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -9789,6 +9835,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -9956,6 +10003,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -10123,6 +10171,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -10316,6 +10365,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -10523,6 +10573,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -10655,6 +10706,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -10788,6 +10840,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -10970,6 +11023,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -11120,6 +11174,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -11274,6 +11329,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -11479,6 +11535,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -11648,6 +11705,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -11815,6 +11873,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -11971,6 +12030,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "fuel_tank_l": "published tank capacity for that body",
@@ -12126,6 +12186,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "fuel_tank_l": "published tank capacity for that body",
@@ -12283,6 +12344,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "fuel_tank_l": "published tank capacity for that body",
@@ -12438,6 +12500,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "fuel_tank_l": "published tank capacity for that body",
@@ -12691,6 +12754,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -12846,6 +12910,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13002,6 +13067,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13160,6 +13226,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13316,6 +13383,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13472,6 +13540,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13620,6 +13689,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13731,6 +13801,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -13892,6 +13963,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",
@@ -14031,6 +14103,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (combined system output)",
             "torque_nm": "engine torque (engine torque)",
@@ -14173,6 +14246,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (combined system output)",
             "torque_front_nm": "front axle/motor torque (front axle or motor)",
@@ -14349,6 +14423,7 @@
             "price_max",
             "price_currency"
           ],
+          "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
             "power_hp": "engine output (engine output)",
             "torque_nm": "engine torque (engine torque)",

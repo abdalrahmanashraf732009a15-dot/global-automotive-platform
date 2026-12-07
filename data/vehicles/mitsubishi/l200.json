@@ -141,6 +141,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
@@ -268,6 +269,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",

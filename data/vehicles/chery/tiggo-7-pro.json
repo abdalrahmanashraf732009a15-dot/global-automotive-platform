@@ -118,6 +118,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification"],
       "measurement_definition": {
         "length_mm": "overall length",
         "wheelbase_mm": "wheelbase",

@@ -10,7 +10,8 @@
 import { execFileSync } from 'node:child_process';
 import { Client } from 'pg';
 
-const BASE = process.env.DATABASE_URL ?? 'postgresql://gap:gap_local_only@localhost:5432/gap_dev';
+const BASE =
+  process.env.DATABASE_URL ?? 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev';
 const SCRATCH = 'gap_dbtypes_scratch';
 
 function urlFor(db: string): string {

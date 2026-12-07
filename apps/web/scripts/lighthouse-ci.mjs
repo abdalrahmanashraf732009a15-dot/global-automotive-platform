@@ -10,6 +10,7 @@ import lighthouse from 'lighthouse';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { formatMetric, metricPasses, metricUnit } from './lighthouse-format.mjs';
 
 const configPath =
   process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
@@ -107,12 +108,12 @@ try {
       });
       const hasAll = values.every((v) => typeof v === 'number');
       const med = hasAll ? median(values) : null;
-      const ok = med !== null && med <= limit;
+      const ok = metricPasses(med, limit);
       if (!ok) failed = true;
       const shown = values.map((v) => (typeof v === 'number' ? v.toFixed(3) : 'n/a')).join(', ');
-      const unit = auditId === 'cumulative-layout-shift' ? '' : ' ms';
+      const unit = metricUnit(auditId);
       console.log(
-        `${path} ${auditId}: ${med === null ? 'no value from Lighthouse' : `median ${med.toFixed(1)}${unit}`} (runs: ${shown}) limit ${limit}${unit} ${ok ? 'PASS' : 'FAIL'}`,
+        `${path} ${auditId}: ${med === null ? 'no value from Lighthouse' : `median ${formatMetric(auditId, med)}${unit}`} (runs: ${shown}) limit ${limit}${unit} ${ok ? 'PASS' : 'FAIL'}`,
       );
       row[auditId] = med === null ? 'n/a' : Number(med.toFixed(3));
     }

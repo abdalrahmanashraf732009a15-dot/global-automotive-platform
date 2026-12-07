@@ -154,7 +154,10 @@ try {
         }),
       ]),
     );
-    const stalled = stalledIndices(metricIds.map((id) => metricValues[id]));
+    // A stalled run is judged on its LCP, the gated budget a stall actually moves.
+    // Judging every gated metric lets a near-zero one decide: a CLS of 0.001 is
+    // more than half again a CLS of 0.0005 and says nothing about the machine.
+    const stalled = stalledIndices([metricValues['largest-contentful-paint'] ?? []]);
     const keptIdx = runs.map((_, i) => i).filter((i) => !stalled.includes(i));
     const kept = keptIdx.map((i) => runs[i]);
     const enough = enoughRuns(kept.length);

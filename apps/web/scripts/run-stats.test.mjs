@@ -57,6 +57,14 @@ test('a zero fastest value does not make every other run stalled', () => {
   assert.deepEqual(stalledIndices([[0, 1000]]), []);
 });
 
+test('a near-zero series flags almost everything, which is why the gate judges LCP only', () => {
+  // Measured on a real run: a CLS of 0.001 against a fastest CLS of 0.0005 is over the
+  // ratio, so a rule applied to every metric discarded 4 of 5 runs on /en/studio/compare
+  // and left no median. The ratio is only meaningful on a time the page actually spends.
+  assert.deepEqual(stalledIndices([[0.0005, 0.001, 0.0005]]), [1]);
+  assert.deepEqual(stalledIndices([[758.6, 761.4, 757.2]]), []);
+});
+
 test('a median needs at least three runs after the stalled ones are dropped', () => {
   assert.equal(MIN_RUNS_AFTER_DISCARD, 3);
   assert.equal(enoughRuns(3), true);

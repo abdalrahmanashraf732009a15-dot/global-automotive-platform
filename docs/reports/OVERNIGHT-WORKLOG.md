@@ -47,9 +47,8 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
 
 ## Next run, in order
 
-1. **The last of the three one-line fixes**: replace `process.cwd()/../../data` in `completeness.ts`
-   with an explicit dataset root that fails loudly. The other two are done in `7dfc683` on
-   `sprint/vision-data-quality` (the CC-BY `changes` note and the manifest drift check in CI).
+1. ~~The three one-line fixes~~ **done**: the CC-BY `changes` note and the manifest drift check in
+   `7dfc683`, the explicit dataset root in `57270b3` (8/8 in run `47722187092`).
 2. **The first-load-JS budget** checked against the build output CI already prints. The Core Web
    Vitals half of that item is done and lives on `sprint/perf-gate`, not on the artifact branch.
 3. **`chooseInitialLod` re-tune** against `docs/REAL_DEVICE_SHEET.md`, with `lod-policy.test.mjs`

@@ -17,19 +17,20 @@ modified.
 
 ## 2. Where the work is
 
-| Branch                       | Head                                                             | What it is                                                                              | CI                                                                           |
-| ---------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `sprint/vision-reports`      | docs only; the head moves with each report commit                | the reports and the audit documents only                                                | not a PR, so no hosted run; the same documents were proven in CI through #70 |
-| `sprint/vision-data-quality` | `925bb09` is the code head (PR #70); later commits are docs only | the reports plus the phase 3 CI wiring and the seed test suite                          | **8/8 PASS** on `925bb09`, run `47712701999`; only docs changed after it     |
-| `sprint/rec-48`              | `ef66fb3`                                                        | #48's three own commits replayed onto `main`, plus a CI step that runs its label test   | pushed, no PR opened (see §6)                                                |
-| `sprint/rec-54`              | `919d794`                                                        | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json` | pushed, no PR opened                                                         |
+| Branch                       | Head                                              | What it is                                                                                                                         | CI                                                   |
+| ---------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `sprint/vision-reports`      | docs only; the head moves with each report commit | the reports and the audit documents only                                                                                           | not a PR, so no hosted run; proven in CI through #70 |
+| `sprint/vision-data-quality` | `57270b3` (PR #70)                                | reports, phase 3 CI wiring, the seed suite, the asset-manifest drift check, the CC-BY modification note, the explicit dataset root | **8/8 PASS** on `57270b3`, run `47722187092`         |
+| `sprint/perf-gate`           | `113dd0a1` (PR #71)                               | the Core Web Vitals gate (per-URL LCP/CLS/TBT medians over five runs) and the `/ar/cars` fix                                       | **8/8 PASS** on `113dd0a1`, run `47721228092`        |
+| `sprint/rec-48`              | `ef66fb3`                                         | #48's three own commits replayed onto `main`, plus a CI step that runs its label test                                              | pushed, no PR opened (see §6)                        |
+| `sprint/rec-54`              | `919d794`                                         | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json`                                            | pushed, no PR opened                                 |
 
-The code SHAs that matter and do not move: **`925bb09`** (the tree that is 8/8 green in run `47712701999`),
-**`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`). Every commit after `925bb09` on either sprint branch
-changes `docs/reports/` only.
+The code SHAs that matter and do not move: **`57270b3`** (8/8 in run `47722187092`), **`113dd0a1`** (8/8 in run
+`47721228092`), **`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`).
 
-PR #70 is titled **"SPRINT ARTIFACT — do not merge"** and exists only so that hosted CI runs the sprint's own
-artifacts on a real SHA. It is not a merge request.
+PR #70 and PR #71 are both titled **"SPRINT ARTIFACT - do not merge"**. They exist only so hosted CI runs the sprint's
+own artifacts on a real SHA. Neither is a merge request, and the gate lives on #71 so that a red gate can never make the
+evidence PR red.
 
 ## 3. Phase status
 
@@ -46,11 +47,11 @@ artifacts on a real SHA. It is not a merge request.
 | 8 3D asset rights           | **done (read-only)**                                                                                   | `ASSET-RIGHTS-AUDIT.md`                                                 |
 | 9 Frontend                  | **done (read-only)**                                                                                   | `FRONTEND-AUDIT.md`                                                     |
 | 10 Security                 | **partial** (API surface + auth reviewed; uploads and admin routes NOT read)                           | `SECURITY-SURFACE-NOTES.md`                                             |
-| 11 Performance              | **done** from the run's own Lighthouse artifact                                                        | `PERFORMANCE-AUDIT.md`                                                  |
-| 12 Test coverage            | **partial**: two real test suites added/proven; coverage of the API and web suites not audited         | `test-seed.ts`, `quality_selftest.py`                                   |
+| 11 Performance              | **done, and gated**; the gate found a real defect and the fix is measured                              | `PERFORMANCE-AUDIT.md`; `/ar/cars` LCP 3174.9 ms -> 760.3 ms            |
+| 12 Test coverage            | **done (audited)**; the tests it recommends are not written                                            | `COVERAGE-AUDIT.md`                                                     |
 | 13 PR recovery              | **partial**: #48 and #54 replayed; #53/#51/#41/#42/#55 need no replay; #62 stops for an owner decision | `sprint/rec-48`, `sprint/rec-54`                                        |
 | 14 Documentation            | **partial**: this report, the dictionary, the worklog                                                  | `docs/reports/`                                                         |
-| 15 Final validation         | **partial**: local gates re-run on the branch heads; the full local suite needs Postgres and browsers  | §5                                                                      |
+| 15 Final validation         | **done as far as this environment allows**: hosted 8/8 on both code branches, local gates on each      | §5                                                                      |
 | 16 Delivery package         | **this document**                                                                                      | `OVERNIGHT-ENGINEERING-REPORT.md`                                       |
 
 ## 4. The findings that need a decision, not a patch
@@ -105,6 +106,11 @@ real CLI by absolute path (the path #55 fixes was previously untested), the skip
 configurations and dimensions, one default per trim, and the documented behaviour that a hand-deleted configuration is
 not restored by re-seeding.
 
+**The sprint's own gates, proven on the branch that carries them:** run `47722187092` on `57270b3` is 8/8 (manifest
+drift check, CC-BY note, explicit dataset root); run `47721228092` on `113dd0a1` is 8/8 with the Core Web Vitals gate at
+five runs per URL; run `47719765517` on `17c75c0` is the run that proved the `/ar/cars` fix (`760.3 ms`); run
+`47718989368` on `3b79c7e` is the run where the gate first failed (`3174.9 ms`) and was not relaxed.
+
 **NOT RUN anywhere, and therefore not claimed:** the phase 5 SQL test plan against a live database from this
 environment (no PostgreSQL server), any browser or GPU work locally (no browser), the API's admin/media/marketplace
 routes, the security review of uploads, phases 7–9's rendering claims, and phases 12/14/15 beyond what is listed above.
@@ -132,11 +138,12 @@ routes, the security review of uploads, phases 7–9's rendering claims, and pha
 1. Land #53, then #51, then #41, regenerating the exports between each (they share the regenerated dataset files).
 2. Land #55, and add the two `test-seed.ts` items that remain (the status-coherence assertion waits on the product
    decision in §4.5).
-3. Fix the three one-line findings: `changes` in the CC-BY credits, `gen-asset-manifest.mjs` in CI, and the
-   `process.cwd()` dataset path in `completeness.ts`.
-4. Add the Core Web Vitals thresholds to the Lighthouse gate and a first-load JS budget; both are small scripts against
-   numbers CI already produces.
-5. Re-tune `chooseInitialLod` against the device sheet, and unit-test the pure function.
+3. ~~The three one-line findings~~ **done**: the CC-BY `changes` note, the manifest drift check and the explicit
+   dataset root are all in `57270b3`. What remains is the first-load JS budget.
+4. ~~The Core Web Vitals thresholds~~ **done** on `sprint/perf-gate`, at five runs per URL; its own noise is
+   recorded in `PERFORMANCE-AUDIT.md`. The first-load JS budget is still open.
+5. Re-tune `chooseInitialLod` against the device sheet, and write the `apps/web` unit tests `COVERAGE-AUDIT.md`
+   recommends first: `completenessByModel`, the LOD choice, and the `?make=` filtering.
 6. Rebase #42 onto the new `ci.yml`, and take the "one build, three consumers" change with it.
 7. Then the owner decision on the two universes, which unblocks the catalogue, the badge and the seed's future.
 
@@ -145,5 +152,9 @@ routes, the security review of uploads, phases 7–9's rendering claims, and pha
 `docs/reports/`: `OVERNIGHT-BASELINE.md`, `DATA-MODEL-AUDIT.md`, `DATA-DICTIONARY.md`, `DATABASE-SEED-AUDIT.md`,
 `CI-RELIABILITY-AUDIT.md`, `API-AUDIT.md`, `SECURITY-SURFACE-NOTES.md`, `STUDIO-ARCHITECTURE-AUDIT.md`,
 `ASSET-RIGHTS-AUDIT.md`, `FRONTEND-AUDIT.md`, `PERFORMANCE-AUDIT.md`, `OVERNIGHT-WORKLOG.md`, and this report.
-Code: `tools/dataset/quality.py`, `tools/dataset/quality_selftest.py`, `packages/db/src/test-seed.ts`,
-`.github/workflows/ci.yml` (two dataset steps, on the sprint branch only).
+`COVERAGE-AUDIT.md` is in that list too.
+Code, all on sprint branches: `tools/dataset/quality.py`, `tools/dataset/quality_selftest.py`,
+`packages/db/src/test-seed.ts`, `.github/workflows/ci.yml` (dataset steps and the manifest drift check),
+`apps/web/scripts/lighthouse-ci.mjs` + `apps/web/lighthouse.config.json` (metric gate, five runs),
+`apps/web/src/lib/completeness.ts` (explicit dataset root), `apps/web/src/components/CarsBrowser.tsx` and
+`apps/web/src/app/[locale]/cars/page.tsx` (no Suspense boundary on the car list).

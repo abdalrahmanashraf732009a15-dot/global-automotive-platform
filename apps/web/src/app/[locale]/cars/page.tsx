@@ -1,8 +1,7 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listVehicles } from '@/lib/api';
-import CarsBrowser, { CarsListView } from '@/components/CarsBrowser';
+import CarsBrowser from '@/components/CarsBrowser';
 import { completenessByModel } from '@/lib/completeness';
 
 export function generateStaticParams() {
@@ -32,6 +31,14 @@ export async function generateMetadata({
 // metadata streamed into <body>, which Lighthouse (and HTML-limited bots)
 // never see. The ?make= filter runs client-side in CarsBrowser, which also
 // makes it work on the static Netlify export where no server exists.
+//
+// No Suspense boundary here on purpose. useSearchParams suspends during
+// prerender, so wrapping the list in a boundary shipped the fallback as the
+// HTML and made React replace that whole subtree at hydration; the replacement
+// was charged to the largest-contentful paint of the first card heading
+// (observed 221 ms, simulated 3321 ms, docs/reports/PERFORMANCE-AUDIT.md).
+// CarsBrowser reads ?make= after mount instead, so the prerendered HTML is the
+// final DOM.
 export default async function Cars({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -42,19 +49,7 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   return (
     <div className="wrap page">
       <h1>{t('title')}</h1>
-      <Suspense
-        fallback={
-          <CarsListView
-            locale={locale}
-            items={items}
-            makes={makes}
-            activeMake={null}
-            completeness={completeness}
-          />
-        }
-      >
-        <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
-      </Suspense>
+      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
     </div>
   );
 }

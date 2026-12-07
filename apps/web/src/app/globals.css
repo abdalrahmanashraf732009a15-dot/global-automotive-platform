@@ -2562,6 +2562,9 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  /* a card whose car has no photograph closes up around its text block instead
+     of being stretched to the height of a card that has one */
+  align-items: start;
 }
 .cat-grid > li {
   display: flex;
@@ -2596,15 +2599,26 @@ footer {
    closes up around its name, year and spec row instead of leaving a hole. */
 .car-card.no-media {
   gap: 6px;
+  min-height: 0;
 }
 .car-card.no-media .car-name {
   margin-top: 2px;
 }
 
+/* The owner's rule for every card picture: the whole car shows, roof to wheels,
+   nothing eaten by the frame. So the picture is fitted inside a fixed box on a
+   backdrop the same colour as the card, never filled and cropped. */
+.car-media {
+  aspect-ratio: 24 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0c10;
+}
 .car-media img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   border-radius: 10px;
 }
 .car-name {
@@ -2709,9 +2723,6 @@ footer {
   .cat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    /* on the phone a card with no picture yet keeps its own height instead of
-       being stretched to match a card that has one, which left a hole */
-    align-items: start;
   }
   .car-card {
     padding: 10px;

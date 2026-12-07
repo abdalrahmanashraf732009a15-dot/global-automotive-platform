@@ -3,7 +3,7 @@
 Written by `tools/dataset/validate.py`. A flagged value is not published until an
 independent second source agrees with it.
 
-- Flagged values: **82**
+- Flagged values: **86**
 
 - chery Tiggo 7 Pro | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
 - chery Tiggo 7 Pro | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
@@ -60,6 +60,10 @@ independent second source agrees with it.
 - nissan Patrol | SE T2 | torque_nm = 386.0 | 386.0 is more than 40 percent away from the median 700.0 for this model
 - nissan Patrol | SE PLATINUM CITY | torque_nm = 386.0 | 386.0 is more than 40 percent away from the median 700.0 for this model
 - nissan X-Trail | Acenta Premium | power_basis = None | power_ps is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | Active | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | Comfort | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | Smart | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
+- toyota Corolla | Elegance | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
 - toyota Corolla | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
 - toyota Corolla | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
 - toyota Corolla | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared

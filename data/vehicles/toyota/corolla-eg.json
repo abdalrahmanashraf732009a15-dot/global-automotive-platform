@@ -199,5 +199,31 @@
     "top_speed_kph",
     "acceleration_0_100_kph_s",
     "fuel_consumption_km_per_l"
+  ],
+  "needs_second_source": [
+    {
+      "variant": "Active",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Comfort",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Smart",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Elegance",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    }
   ]
 }

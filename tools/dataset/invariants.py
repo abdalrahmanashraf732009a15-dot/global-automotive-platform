@@ -24,14 +24,16 @@ sys.path.insert(0, str(ROOT / "tools" / "dataset"))
 
 from common import FIELDS  # noqa: E402
 
-# Counts of the dataset as it stands. Landing #41 adds the three Wave 1 cars (BMW X6,
+# Counts of the dataset as it stands. Landing #41 added the three Wave 1 cars (BMW X6,
 # Mercedes C-Class, Audi A6 Sedan), one variant each: 32 -> 35 models and 79 -> 82 variants.
+# batch-2026-12-08-toyota-egypt adds the Toyota Egypt Corolla 2026 with its four grades,
+# Active, Comfort, Smart and Elegance: 35 -> 36 models and 82 -> 86 variants.
 # This is a fixture, not a threshold: it moves with the data, and the checks that matter
 # (every value has a source, every field is in the schema, every model has variants) are
 # unchanged.
 EXPECTED = {
-    "models": 35,
-    "variants": 82,
+    "models": 36,
+    "variants": 86,
     "values_without_source": 0,
 }
 

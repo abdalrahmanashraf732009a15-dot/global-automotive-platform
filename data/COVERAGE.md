@@ -6,50 +6,50 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **35**
-- Variants (trims / engine versions as listed on the source page): **82**
-- Field values present: **1318** of 2788 possible (47.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1318 of 1318** (100.0%)
+- Models (one file each): **36**
+- Variants (trims / engine versions as listed on the source page): **86**
+- Field values present: **1338** of 2924 possible (45.8%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1338 of 1338** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
 | Field                     | Variants |   % |
 | ------------------------- | -------: | --: |
-| body_style                |  17 / 82 | 21% |
-| fuel_type                 |  43 / 82 | 52% |
-| electrification           |   4 / 82 |  5% |
-| displacement_l            |  71 / 82 | 87% |
-| displacement_cc           |   9 / 82 | 11% |
-| cylinders                 |  58 / 82 | 71% |
-| engine_description        |  78 / 82 | 95% |
-| power_hp                  |  78 / 82 | 95% |
-| power_basis               |  55 / 82 | 67% |
-| power_ps                  |   3 / 82 |  4% |
-| torque_nm                 |  76 / 82 | 93% |
-| torque_basis              |  52 / 82 | 63% |
-| torque_front_nm           |   1 / 82 |  1% |
-| torque_rear_nm            |   1 / 82 |  1% |
-| transmission              |  78 / 82 | 95% |
-| transmission_code         |  74 / 82 | 90% |
-| drivetrain                |  53 / 82 | 65% |
-| drivetrain_code           |  48 / 82 | 59% |
-| length_mm                 |  62 / 82 | 76% |
-| width_body_mm             |  55 / 82 | 67% |
-| width_with_mirrors_mm     |  10 / 82 | 12% |
-| height_mm                 |  60 / 82 | 73% |
-| wheelbase_mm              |  21 / 82 | 26% |
-| fuel_tank_l               |  66 / 82 | 80% |
-| seats                     |  49 / 82 | 60% |
-| fuel_consumption_km_per_l |  45 / 82 | 55% |
-| kerb_weight_kg            |  24 / 82 | 29% |
-| boot_capacity_l           |  20 / 82 | 24% |
-| acceleration_0_100_kph_s  |   6 / 82 |  7% |
-| top_speed_kph             |  14 / 82 | 17% |
-| model_year                |  63 / 82 | 77% |
-| price_min                 |   8 / 82 | 10% |
-| price_max                 |   8 / 82 | 10% |
-| price_currency            |   8 / 82 | 10% |
+| body_style                |  17 / 86 | 20% |
+| fuel_type                 |  43 / 86 | 50% |
+| electrification           |   4 / 86 |  5% |
+| displacement_l            |  71 / 86 | 83% |
+| displacement_cc           |  13 / 86 | 15% |
+| cylinders                 |  58 / 86 | 67% |
+| engine_description        |  78 / 86 | 91% |
+| power_hp                  |  82 / 86 | 95% |
+| power_basis               |  55 / 86 | 64% |
+| power_ps                  |   3 / 86 |  3% |
+| torque_nm                 |  76 / 86 | 88% |
+| torque_basis              |  52 / 86 | 60% |
+| torque_front_nm           |   1 / 86 |  1% |
+| torque_rear_nm            |   1 / 86 |  1% |
+| transmission              |  78 / 86 | 91% |
+| transmission_code         |  74 / 86 | 86% |
+| drivetrain                |  53 / 86 | 62% |
+| drivetrain_code           |  48 / 86 | 56% |
+| length_mm                 |  62 / 86 | 72% |
+| width_body_mm             |  55 / 86 | 64% |
+| width_with_mirrors_mm     |  10 / 86 | 12% |
+| height_mm                 |  60 / 86 | 70% |
+| wheelbase_mm              |  21 / 86 | 24% |
+| fuel_tank_l               |  66 / 86 | 77% |
+| seats                     |  49 / 86 | 57% |
+| fuel_consumption_km_per_l |  45 / 86 | 52% |
+| kerb_weight_kg            |  24 / 86 | 28% |
+| boot_capacity_l           |  20 / 86 | 23% |
+| acceleration_0_100_kph_s  |   6 / 86 |  7% |
+| top_speed_kph             |  14 / 86 | 16% |
+| model_year                |  67 / 86 | 78% |
+| price_min                 |  12 / 86 | 14% |
+| price_max                 |   8 / 86 |  9% |
+| price_currency            |  12 / 86 | 14% |
 
 ## Coverage per model
 
@@ -79,6 +79,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | nissan        | Sunny                  | Egypt                |        2 |             41 |           60% |
 | nissan        | X-Trail                | Egypt                |        1 |             20 |           59% |
 | toyota        | Camry                  | Saudi Arabia         |        2 |             28 |           41% |
+| toyota        | Corolla                | Egypt                |        4 |             20 |           15% |
 | toyota        | Corolla                | Saudi Arabia         |        3 |             27 |           26% |
 | toyota        | Corolla Cross          | Saudi Arabia         |        1 |              8 |           24% |
 | toyota        | Fortuner               | Saudi Arabia         |        4 |             64 |           47% |
@@ -140,6 +141,10 @@ It is never presented as a full spec sheet.
 | toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
 | toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |
 | toyota        | Corolla Cross          | MODEL-LEVEL                                     |         8 |  34 | partial |
+| toyota        | Corolla                | Active                                          |         5 |  34 | partial |
+| toyota        | Corolla                | Comfort                                         |         5 |  34 | partial |
+| toyota        | Corolla                | Smart                                           |         5 |  34 | partial |
+| toyota        | Corolla                | Elegance                                        |         5 |  34 | partial |
 | toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
 | toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
 | toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |

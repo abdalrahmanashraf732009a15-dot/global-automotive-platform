@@ -1,12 +1,11 @@
 # `row-name-collision` — a proposal that keeps every row's identity
 
-The data-quality gate flags five rows where different vehicles share make, model, market and
-variant, so a consumer keyed on that name collapses them. The rows are real and different; the
+The data-quality gate reports eight row-name-collision items across eight files, nineteen rows in all, where different vehicles share make, model, market and variant, so a consumer keyed on that name collapses them. The rows are real and different; the
 name is what repeats. Nothing here merges two cars, and nothing here renames a car.
 
 ## What is actually colliding
 
-Eight files carry eight colliding names between them, and those names cover **19 rows**:
+`data/vehicles/mitsubishi/l200.json` (2 rows), `mitsubishi/montero-sport.json` (3), `toyota/corolla.json` (3), `toyota/fortuner.json` (2), `toyota/land-cruiser-300.json` (2), `toyota/land-cruiser-70-pickup.json` (2), `toyota/land-cruiser-prado.json` (3) and `toyota/rav4.json` (2) each carry several model-level rows with the same `(make, model, market, variant)` tuple.
 
 | File                                               | Rows sharing the name |
 | -------------------------------------------------- | --------------------- |
@@ -19,8 +18,7 @@ Eight files carry eight colliding names between them, and those names cover **19
 | `data/vehicles/toyota/land-cruiser-prado.json`     | 3                     |
 | `data/vehicles/toyota/rav4.json`                   | 2                     |
 
-(Counted on the committed dataset: eight `(make, model, market, variant)` groups with more than one
-row each, 19 rows in total.) Each row is a distinct configuration, and each already carries its own
+Each row is a distinct configuration, and each already carries its own
 `source_url` and `retrieved_at` per field. The identity problem is in the export, not in the data:
 `data/export/dataset.json` has no row id, so a consumer that keys on the name keeps one row and
 silently drops the others.

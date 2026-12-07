@@ -3786,3 +3786,351 @@ footer {
     min-width: 480px;
   }
 }
+
+/* ============ MEASURE + 404 (no owner reference: drawn in the set's language) ============ */
+/* Neither page appears in the drawings. Both keep the set's parts: the dark band, the
+   framed panel, the red mark beside the title, the pill controls. */
+
+.msr-hero {
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 26px var(--w-gutter) 24px;
+  background: #060607;
+  border-bottom: 1px solid var(--yc-line);
+}
+.msr-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 50%);
+}
+.msr-kicker code {
+  font-family: var(--w-font-mono);
+  font-size: 12px;
+  color: rgb(255 255 255 / 82%);
+}
+.msr-hero h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.2;
+}
+.msr-sub {
+  margin: 12px 0 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 62%);
+}
+.msr-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.msr-chips li {
+  border: 1px solid var(--yc-line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 4%);
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 72%);
+}
+
+.msr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  align-items: start;
+  gap: 22px;
+  margin: 26px 0 10px;
+}
+.msr-panel,
+.msr-aside {
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0a0b0e;
+  padding: 20px clamp(14px, 2vw, 24px) 24px;
+}
+.msr-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: clamp(19px, 2vw, 26px);
+  line-height: 1.3;
+}
+.msr-panel h2::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 4px;
+  height: 0.95em;
+  border-radius: 2px;
+  background: var(--yc-red);
+  transform: skewX(-18deg);
+}
+.msr-aside h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.msr-aside ol {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 68%);
+}
+.msr-aside-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--yc-line);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 45%);
+}
+
+.msr-intro {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 66%);
+}
+.msr-pre-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.msr-dl {
+  margin: 0 0 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.msr-row {
+  border: 1px solid var(--yc-line);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 3%);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.msr-row dt {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.msr-row dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  word-break: break-word;
+}
+.msr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.msr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+.msr-btn:hover {
+  border-color: rgb(255 255 255 / 60%);
+}
+.msr-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  box-shadow: 0 12px 30px rgb(216 0 24 / 32%);
+  font-weight: 700;
+}
+.msr-copied {
+  font-size: 13px;
+  color: rgb(255 255 255 / 70%);
+}
+.msr-mount {
+  width: 100%;
+  height: 420px;
+  border-radius: 14px;
+  border: 1px solid var(--yc-line);
+  background: #08090c;
+  overflow: hidden;
+}
+.msr-phase {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / 72%);
+}
+.msr-results {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--yc-line);
+}
+.msr-h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.msr-res-list {
+  margin: 0 0 18px;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 72%);
+}
+.msr-json {
+  margin: 0 0 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--yc-line);
+  background: #08090c;
+  font-family: var(--w-font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: rgb(255 255 255 / 78%);
+  max-height: 320px;
+  overflow: auto;
+}
+.msr-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 45%);
+}
+.msr-stack {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  word-break: break-word;
+  color: rgb(255 255 255 / 50%);
+}
+
+/* ---- 404 ---- */
+.nf {
+  display: grid;
+  place-items: center;
+  padding: 40px 0 56px;
+}
+.nf-panel {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid var(--yc-line);
+  border-radius: 18px;
+  background: #0a0b0e;
+  padding: 34px clamp(20px, 3vw, 40px) 30px;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgb(216 0 24 / 10%),
+    0 30px 70px rgb(0 0 0 / 55%);
+  overflow: hidden;
+}
+.nf-panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--yc-red), transparent);
+}
+.nf-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgb(255 255 255 / 45%);
+}
+.nf-panel h1.nf-code {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 22%);
+}
+/* The sentence under the code. It is not the heading: the code is, so that the
+   h1 a visitor and a test read is 404 itself. It keeps the type the heading had
+   while the sentence was the heading. */
+.nf-panel .nf-title {
+  margin: 6px 0 0;
+  font-family: var(--w-font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+[dir='rtl'] .nf-panel .nf-title {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.22;
+}
+.nf-body {
+  margin: 12px auto 0;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 62%);
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 22px 0 0;
+}
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  padding: 11px 26px;
+  text-decoration: none;
+}
+.nf-btn:hover {
+  border-color: rgb(255 255 255 / 60%);
+}
+.nf-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgb(216 0 24 / 32%);
+}
+.nf-hint {
+  margin: 18px 0 0;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 42%);
+}
+
+@media (max-width: 1000px) {
+  .msr-grid {
+    grid-template-columns: 1fr;
+  }
+  .msr-dl {
+    grid-template-columns: 1fr;
+  }
+  .msr-mount {
+    height: 300px;
+  }
+  .nf {
+    padding: 24px 0 40px;
+  }
+}

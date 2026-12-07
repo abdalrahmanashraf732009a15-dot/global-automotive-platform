@@ -330,7 +330,16 @@
     "diagRetry": "Try again",
     "buildLabel": "Build",
     "start": "Start the measurement",
-    "preTitle": "Before it starts: what this device reports"
+    "preTitle": "Before it starts: what this device reports",
+    "heroChips": ["Three detail levels", "30 seconds each", "Nothing is uploaded"],
+    "toolTitle": "The measurement tool",
+    "asideTitle": "Before it starts",
+    "asideItems": [
+      "The page reads the graphics processor, the screen and the pixel ratio from this device.",
+      "The numbers stay on this device; the page sends nothing to any server.",
+      "If the device cannot run 3D, the page says why and offers a retry."
+    ],
+    "asideNote": "This page is not in the nav; it is the owner's own tool."
   },
   "werks": {
     "brand": "CAR STUDIO",
@@ -475,7 +484,9 @@
     "title": "Page not found",
     "body": "That link is not on the site. Go back home or browse the catalog.",
     "home": "Home",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "kicker": "Error",
+    "hint": "If someone sent you this link, ask them for it again."
   },
   "favorites": {
     "title": "Favourites",

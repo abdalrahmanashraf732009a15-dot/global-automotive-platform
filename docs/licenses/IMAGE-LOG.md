@@ -48,3 +48,29 @@ Cut from the owner's own catalogue mockup (1600x900) he sent in chat:
 Every other car in the catalogue has no photograph and its card carries no
 picture area, because the owner asked for no empty car slots. Owner statement
 received 2026-12-07; not legally verified.
+
+## 2026-12-07 - CR-V and GR86 card pictures (batch 1 of the sourced pictures)
+
+The two catalogue cars that had no picture now have one, from Wikimedia Commons
+photographs rather than from the owner's mockup. Both were re-lit onto the same
+dark studio backdrop as his three cards, graded, given a red rim light, cropped
+to the same framing (car at 82% of the card width, near wheel contact at 88.5%
+of the card height) and resized. No part of either car is cut.
+
+| file                                | size    | bytes  | licence      | credit line                                                                               |
+| ----------------------------------- | ------- | ------ | ------------ | ----------------------------------------------------------------------------------------- |
+| public/images/catalog/crv-card.jpg  | 360x164 | 15,077 | CC BY-SA 3.0 | Honda CR-V: Mr.choppers, Wikimedia Commons, CC BY-SA 3.0 (derivative: re-lit and cropped) |
+| public/images/catalog/crv-2x.jpg    | 720x327 | 42,527 | CC BY-SA 3.0 | same                                                                                      |
+| public/images/catalog/gr86-card.jpg | 360x164 | 16,640 | CC0 1.0      | Toyota GR86: TTTNIS, Wikimedia Commons, CC0 1.0 (no attribution required)                 |
+| public/images/catalog/gr86-2x.jpg   | 720x327 | 45,881 | CC0 1.0      | same                                                                                      |
+
+The catalogue serves the 2x cut for both cars, because the card draws the picture
+at about 360 CSS pixels wide and the 2x file is the one that stays sharp on a
+high-density screen. `public/images/cars/manifest.json` maps the vehicle id to
+the file, which is how the card finds it without the page knowing the car.
+
+Share-alike: the CR-V card is a derivative of a CC BY-SA 3.0 photograph, so the
+rendered card carries that licence. The credit line above has to appear wherever
+the card is published. The GR86 card is CC0 and carries no such condition.
+Both are recorded in `docs/licenses/images.json` under `img-catalog-crv` and
+`img-catalog-gr86`. Neither has been legally reviewed.

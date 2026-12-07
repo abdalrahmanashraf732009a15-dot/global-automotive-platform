@@ -1,5 +1,5 @@
 {
-  "note": "Licence records for the home page images. Source: the images are the project owner's own original production, not stock, not third-party and not machine-generated. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered 'اه' to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received and is recorded here. It is his statement, not a proven licence: nothing in this file is independently verified, no legal review has taken place, and no external document or contract exists. Licence and commercial use stay UNKNOWN. Nothing here says how the images were produced, and nothing is claimed about the car or any brand shown.",
+  "note": "Licence records for the home page images. Source: the images are the project owner's own original production, not stock, not third-party and not machine-generated. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered 'اه' to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received and is recorded here. It is his statement, not a proven licence: nothing in this file is independently verified, no legal review has taken place, and no external document or contract exists. Licence and commercial use stay UNKNOWN. Nothing here says how the images were produced, and nothing is claimed about the car or any brand shown. Batch 1 of the sourced card pictures (Honda CR-V, Toyota GR86) added 2026-12-07 under their own Commons licences: the CR-V card is CC BY-SA 3.0 and needs the credit line, the GR86 card is CC0 and needs none.",
   "assets": [
     {
       "id": "img-home-hero",
@@ -143,6 +143,54 @@
       ],
       "source": "Owner's own original production: cut from the catalogue mockup he supplied on 2026-12-07.",
       "ownershipConfirmation": "The mockup is the owner's own; he supplied it in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
+    },
+    {
+      "id": "img-catalog-crv",
+      "title": "Honda CR-V 2023 (6th generation, US market EX AWD) - catalogue card",
+      "author": "Mr.choppers (Wikimedia Commons user)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_EX_AWD_in_Lunar_Silver_Metallic,_front_left.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commercialUseAllowed": "YES, with attribution and share-alike on the derivative",
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-07",
+      "sourceFile": "2023 Honda CR-V EX AWD in Lunar Silver Metallic, front left.jpg",
+      "sourceSize": "5172x2944",
+      "sourceDate": "2023-04-23",
+      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 0.95, saturation 1.26); red rim light added on the contour; the greenhouse was flattened to dark glass because the source windscreen reflected the street; the number plate was blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut.",
+      "logoCheck": "Honda badges, the CR-V wordmark and a yellow US plate are visible; not reviewed for trademark clearance.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/catalog/crv-card.jpg",
+        "apps/web/public/images/catalog/crv-2x.jpg"
+      ],
+      "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
+      "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source."
+    },
+    {
+      "id": "img-catalog-gr86",
+      "title": "Toyota GR86 (ZN8 coupe) - catalogue card",
+      "author": "TTTNIS (Wikimedia Commons user)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Toyota_GR86_RZ.jpg",
+      "license": "CC0 1.0 (public domain dedication, no attribution required)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "commercialUseAllowed": "YES, CC0: no attribution required, no share-alike",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-07",
+      "sourceFile": "2025 Toyota GR86 RZ.jpg",
+      "sourceSize": "5545x2459",
+      "sourceDate": "2026-06-13",
+      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 1.00, saturation 1.30); red rim light added on the contour; the greenhouse flattened to dark glass; the number plate blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut.",
+      "logoCheck": "Toyota and GR86 badges are visible; not reviewed for trademark clearance.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/catalog/gr86-card.jpg",
+        "apps/web/public/images/catalog/gr86-2x.jpg"
+      ],
+      "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
+      "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source."
     }
   ]
 }

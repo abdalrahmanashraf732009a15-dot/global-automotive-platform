@@ -1,7 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
 import type { VehicleSummary } from '@/lib/api';
@@ -16,8 +16,8 @@ type Props = {
   completeness?: CompletenessMap;
 };
 
-/** Pure presentational list: used by the server Suspense fallback (unfiltered)
- *  and by CarsBrowser after hydration (filters via ?make=). */
+/** Pure presentational list: rendered on the server for the full list, and again after the
+ *  ?make= filter is read on the client. */
 export function CarsListView({ locale, items, makes, activeMake, completeness }: Props) {
   const t = useTranslations('cars');
   const filtered = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
@@ -78,7 +78,31 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
   );
 }
 
+function readMake(): string | null {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('make');
+}
+
+/** Applies the ?make= filter without useSearchParams. The hook suspends during prerender, which
+ *  forces a Suspense boundary whose fallback is what ships in the HTML; React then replaces that
+ *  whole subtree at hydration, and the replacement is charged to the largest-contentful paint of
+ *  the first card heading. Reading the query after mount keeps the prerendered HTML final.
+ *  The first client render is unfiltered, matching the HTML, so hydration never mismatches; the
+ *  filter lands on the next paint. */
 export default function CarsBrowser(props: Omit<Props, 'activeMake'>) {
-  const make = useSearchParams().get('make');
+  const [make, setMake] = useState<string | null>(null);
+
+  // Runs after every render (a soft navigation re-renders this component), and setState with an
+  // unchanged value is a no-op, so clicking a make link updates the filter without a loop.
+  useEffect(() => {
+    setMake(readMake());
+  });
+
+  useEffect(() => {
+    const sync = () => setMake(readMake());
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+
   return <CarsListView {...props} activeMake={make} />;
 }

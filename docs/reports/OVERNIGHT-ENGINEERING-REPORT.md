@@ -17,13 +17,16 @@ modified.
 
 ## 2. Where the work is
 
-| Branch                       | Head                                              | What it is                                                                                                                                                                            | CI                                                   |
-| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `sprint/vision-reports`      | docs only; the head moves with each report commit | the reports and the audit documents only                                                                                                                                              | not a PR, so no hosted run; proven in CI through #70 |
-| `sprint/vision-data-quality` | `eef23f0` (PR #70)                                | reports, phase 3 CI wiring, the seed suite, the manifest drift check, the CC-BY note, the explicit dataset root, the `?make=` filter as a pure function, and 13 `apps/web` unit tests | **8/8 PASS** on `eef23f0`, run `47728593272`         |
-| `sprint/perf-gate`           | `7fcaeabe` (PR #71)                               | the performance gates: per-URL LCP/CLS/TBT medians over five runs, the first-load JS budget, and the `/ar/cars` fix                                                                   | **8/8 PASS** on `7fcaeab`, run `47726231426`         |
-| `sprint/rec-48`              | `ef66fb3`                                         | #48's three own commits replayed onto `main`, plus a CI step that runs its label test                                                                                                 | pushed, no PR opened (see §6)                        |
-| `sprint/rec-54`              | `919d794`                                         | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json`                                                                                               | pushed, no PR opened                                 |
+| Branch                       | Head                                              | What it is                                                                                                                                                                            | CI                                                                                                                           |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `sprint/vision-reports`      | docs only; the head moves with each report commit | the reports and the audit documents only                                                                                                                                              | not a PR, so no hosted run; proven in CI through #70                                                                         |
+| `sprint/vision-data-quality` | `eef23f0` (PR #70)                                | reports, phase 3 CI wiring, the seed suite, the manifest drift check, the CC-BY note, the explicit dataset root, the `?make=` filter as a pure function, and 13 `apps/web` unit tests | **8/8 PASS** on `eef23f0`, run `47728593272`                                                                                 |
+| `sprint/perf-gate`           | `7fcaeabe` (PR #71)                               | the performance gates: per-URL LCP/CLS/TBT medians over five runs, the first-load JS budget, and the `/ar/cars` fix                                                                   | **8/8 PASS** on `7fcaeab`, run `47726231426`                                                                                 |
+| `sprint/rec-48`              | `ef66fb3`                                         | #48's three own commits replayed onto `main`, plus a CI step that runs its label test                                                                                                 | pushed, no PR opened (see §6)                                                                                                |
+| `sprint/rec-54`              | `919d794`                                         | #54's three commits replayed onto `main`, one union conflict in `apps/web/package.json`                                                                                               | pushed, no PR opened                                                                                                         |
+| `sprint/landing-data`        | `740d8a5` (PR #72)                                | main + #53 + #51 + #41, export regenerated at each step                                                                                                                               | **8/8 PASS** on `740d8a5`, run `47729307694`                                                                                 |
+| `sprint/rec-42`              | `26a6245` (PR #73)                                | #42 on main, its ci.yml rewrite plus the two dataset-quality steps and the scripts they run                                                                                           | first run `47729334607` 8/9: the two steps named a script that only exists on the sprint branch; fixed, second run in flight |
+| `sprint/rec-55`              | `9197707` (PR #74)                                | #55 on main, plus the test case that actually catches the guard bug                                                                                                                   | **8/8 PASS** on `9197707`, run `47729354317`                                                                                 |
 
 The code SHAs that matter and do not move: **`eef23f0`** (8/8 in run `47728593272`), **`7fcaeab`** (8/8 in run
 `47726231426`), **`ef66fb3`** (`sprint/rec-48`), **`919d794`** (`sprint/rec-54`).
@@ -160,3 +163,35 @@ Code, all on sprint branches: `tools/dataset/quality.py`, `tools/dataset/quality
 `apps/web/scripts/lighthouse-ci.mjs` + `apps/web/lighthouse.config.json` (metric gate, five runs),
 `apps/web/src/lib/completeness.ts` (explicit dataset root), `apps/web/src/components/CarsBrowser.tsx` and
 `apps/web/src/app/[locale]/cars/page.tsx` (no Suspense boundary on the car list).
+
+## 9. The landing stack and the two recoveries, proven (2026-12-07)
+
+Three branches exist so the morning does not have to take the report's word for any of this.
+
+**`sprint/landing-data` (PR #72, `740d8a5`):** main, then #53, then #51, then #41, merged in that
+order with `tools/dataset/export.py` regenerating the export at every step and `data/export/dataset.xlsx`
+never hand-merged. 8/8 in run `47729307694`. At that head, locally: `verify.py` **1318 fields checked,
+0 without provenance**; `invariants.py` ok (35 models, 82 rows, 1318 values, 0 without a source);
+`rowcounts.py --check` parsed=148 named=139 spec_blocks=91 pre_d3=99 final=82, exit 0.
+
+Two resolutions on the way, both named in the PR: merging #51 conflicted only on the xlsx; merging
+#41 conflicted on every generated export, so one side was taken and `export.py` regenerated them.
+And two fixtures had to follow the data: `data/ROW-COUNT-STAGES.json` through the tool's own
+`--write-baseline` (its documented path for model files authored after the pre-D3 ref), and the
+`EXPECTED` counts in `tools/dataset/invariants.py` from 32/79 to 35/82, because #41 adds three cars
+with one variant each. The second is a count fixture, not a threshold; every substantive check in
+that file is untouched.
+
+**`sprint/rec-55` (PR #74, `9197707`):** #55 merged clean, and 8/8 in run `47729354317`. Proving the
+guard's test took a second look: #55's test passes with the old hand-built `file://${argv1}` guard on
+Linux, because its Windows case asserts a string comparison instead of calling the function. The
+branch adds the case that calls it — a path with a space, which `pathToFileURL` encodes as `%20` —
+and that case fails on the old implementation (`actual false, expected true`) and passes on the
+merged one. Both runs are recorded in the PR.
+
+**`sprint/rec-42` (PR #73, `26a6245`):** #42's merge is clean, but its ci.yml rewrite is a gap rather
+than a conflict: it drops the sprint's two dataset-quality steps. Restoring them was not enough —
+the first run (`47729334607`) failed with `can't open file 'tools/dataset/quality_selftest.py'`,
+because the scripts live on the sprint branch too. `26a6245` brings both scripts, they pass locally
+(self-test ok; `quality.py` exit 0 with review items only), and the second run is the evidence still
+outstanding at the time of writing.

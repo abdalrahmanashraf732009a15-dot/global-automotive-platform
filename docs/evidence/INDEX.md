@@ -75,10 +75,10 @@ re-parsed — does not survive its own table: LOD 0 is measured first in each ru
 smallest file is the fastest of the three. This row does not know why LOD 1 takes seventeen seconds.
 The number stands alone and the cause is unknown.
 
-**The A15 row stays empty.** These numbers cannot fill it: the row asks for the owner's
-SM-A155F, and a GPU-less single-core host rendering through SwiftShader answers a different
-question. Filling it from here would be a number in a document that was not measured on the
-device it names.
+**These numbers do not fill the A15 row.** The row asks for the owner's device, and a GPU-less
+single-core host rendering through SwiftShader answers a different question; the row is filled at
+head `8525b8b` from the owner's own Galaxy A15, above. Filling it from here would be a number in a
+document that was not measured on the device it names.
 
 **Recorded as a standing fragility, not a flake and not closed.** The first of the three readings is
 below 0.95 in six of the seven runs above (0.82, 0.71, 0.87, 0.84, 0.72, 0.93; the seventh is 0.99),

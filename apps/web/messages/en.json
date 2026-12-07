@@ -203,11 +203,15 @@
   "admin": {
     "login": {
       "title": "Admin sign in",
+      "titleLead": "Admin",
+      "titleAccent": "sign in",
       "email": "Email",
       "password": "Password",
       "signIn": "Sign in",
       "signingIn": "Signing in…",
-      "failed": "Sign-in failed. Check the email and password."
+      "failed": "Sign-in failed. Check the email and the password.",
+      "noAccount": "No account yet?",
+      "createAccount": "Create one"
     },
     "nav": {
       "label": "Admin sections",
@@ -487,5 +491,20 @@
     "noFeatures": "No features are recorded for these cars yet.",
     "noCar": "No car chosen.",
     "noPhoto": "No licensed photo for this car yet."
+  },
+  "register": {
+    "title": "Create an account",
+    "titleLead": "Create a",
+    "titleAccent": "new account",
+    "lead": "Fill in the form to create your account.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "confirm": "Confirm password",
+    "submit": "Create account",
+    "mismatch": "The two passwords do not match.",
+    "unavailable": "Account creation is not open on the site yet: the API has no registration endpoint, and nothing typed here is saved. Accounts are created by the platform team.",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
   }
 }

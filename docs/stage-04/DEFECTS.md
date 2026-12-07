@@ -74,13 +74,11 @@ on the text itself, not from the element's box and not by eye:
 ```
 
 The name and the trim/market line now end at the right edge of their column, in the `<bdi>`
-elements the fix introduced, with no `dir` attribute on them.
-
-**The two screenshots this row needs are not in the repository.** There is no capture of `/ar/cars`
-and no capture of a car detail page from a build that contains the fix. The only image the register
-can point at is older than the build being documented here, so it cannot stand as a witness either.
-The row therefore stays "rendering unverified", and it does not change until both captures exist and
-are committed next to it.
+elements the fix introduced, with no `dir` attribute on them. The two 1440x900 captures this
+paragraph used to claim (/ar/cars and the 2024 Ford Mustang detail page) are not in the repo:
+docs/evidence/screenshots/s04/ holds no capture of /ar/cars and none of a car detail page, and
+docs/evidence/werks/cars-ar-desktop-1440.png predates this build. The row stays unverified until
+both captures exist.
 
 **What this does not cover.** No capture exists at all for this row; 390 was not re-shot either. And on the detail page the column has no gutter at all (`main` and the `<h1>`
 both compute `padding: 0` and span the full 1440), so "right edge" there is the viewport edge. That

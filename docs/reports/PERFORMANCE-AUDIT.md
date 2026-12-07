@@ -97,3 +97,9 @@ first place to look).
 
 Consequence for the artifact PR: the last run that is 8/8 green is `925bb09` (run `47712701999`). The run on `3b79c7e`
 is 7/8, and the one failure is this finding.
+
+## Gate placement (revised 2026-12-07)
+
+The metric gate itself lives on `sprint/perf-gate`, not on this branch: keeping it here turned
+PR #70 (the evidence PR) red without changing any of its findings. The numbers it produced are
+recorded above and are unchanged. This branch keeps only the gate-free evidence.

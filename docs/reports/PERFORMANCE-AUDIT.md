@@ -76,30 +76,69 @@ so the number to watch is whatever that script allows.
 - Audit the axe results beyond their scores: the artifact carries `docs/evidence/axe/*.json` in a separate artifact
   (`axe-json`) which this phase did not open.
 
-## P1, now measured by the gate itself (this is the important part)
+## P1, now measured by the gate itself — corrected against the logs (2026-12-07)
 
-`sprint/vision-data-quality` now gates the Core Web Vitals on their own median (`lighthouse.config.json`
-`metricThresholds`: LCP ≤ 2500 ms, CLS ≤ 0.1, TBT ≤ 300 ms). On its first run the new gate failed one URL:
+The metric gate reads LCP, CLS and TBT medians per URL. Its first run failed one URL. Every figure below is taken from
+the job log of the run named, because the log and the artifact are the source of truth: where an earlier revision of
+this document disagreed with them, the log wins.
 
-```
-/ar/cars largest-contentful-paint: median 3174.9 ms (runs: 3174.869, 2725.887, 3320.999) limit 2500 ms FAIL
-```
+| `/ar/cars`              | before the fix — run `47718989368`, head `3b79c7e`              | after the fix — run `47719765517`, head `17c75c0`           |
+| ----------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
+| performance (composite) | **0.930** (runs 0.93, 0.96, 0.92)                               | 1.000 (runs 1.00, 1.00, 1.00)                               |
+| LCP, simulated median   | **3174.9 ms** (3174.869, 2725.887, 3320.999), limit 2500 — FAIL | **760.3 ms** (761.536, 759.901, 760.286), limit 2500 — PASS |
+| LCP, observed           | 221 ms                                                          | 86 ms                                                       |
+| CLS                     | 0.0 (samples 0.017, 0.017, 0.017)                               | 0.0 (samples 0.017, 0.017, 0.017)                           |
+| TBT                     | **83.0 ms** (samples 65, 99, 83)                                | 50.0 ms (samples 49, 50, 55)                                |
 
-Every other URL passed with margin: `/ar` LCP 1440.8 ms, CLS 0.015, TBT 118.1 ms. So the cars list page carries a
-**~3.2 s LCP on emulated mobile in all three runs**, and the composite score it earns is still ≥ 0.90, which is exactly
-the blind spot P1 described: the page passed for months while the metric a visitor feels was 70 % over the "good"
-threshold.
+Two numbers in the first version of this section were wrong and are corrected here: the pre-fix composite was
+**0.930**, not 1.00, and the pre-fix TBT was **83.0 ms**, not 50 ms. Those 1.00 and 50 ms figures are the post-fix
+values. The 0.930 matters, because it is the whole point of P1: a composite of 0.93 clears the 0.90 floor while LCP sat
+27 % above the 2.5 s limit, so the old gate had nothing to say about the page a visitor waits on.
 
-I did not raise the limit to make the job green. The standard is 2.5 s at p75; the page is at 3.2 s at the median of
-three emulated runs; the honest state is a red job that names the URL and the number. What to fix on that page is a
-separate question (it renders no images, so the LCP element is text with a web font — the font loading path is the
-first place to look).
+### What the fix was
 
-Consequence for the artifact PR: the last run that is 8/8 green is `925bb09` (run `47712701999`). The run on `3b79c7e`
-is 7/8, and the one failure is this finding.
+The first guess in this document — that the LCP element is text with a web font, so look at the font path — was wrong,
+and the measurements said so: the page requests no images, has no render-blocking resources, and all fifteen
+`@font-face` rules already carry `font-display: swap`. What the numbers did show is that observed LCP was 221 ms while
+the simulated median was 3174.9 ms, and that `/ar/cars` was a 2.3× outlier against every other URL in the set. It was
+also the only page in the app with a Suspense boundary (`rg -l Suspense apps/web/src/app` returns exactly that file).
+The boundary's fallback was the HTML, so React replaced the whole card grid at hydration and the replacement was charged
+to the first card heading's LCP. `17c75c0` removes the boundary and reads `?make=` after mount: 3174.9 ms to 760.3 ms on
+the same profile, with observed LCP 221 ms to 86 ms.
 
-## Gate placement (revised 2026-12-07)
+### `/en/studio` moved, and the earlier "nothing regressed" claim was too strong
 
-The metric gate itself lives on `sprint/perf-gate`, not on this branch: keeping it here turned
-PR #70 (the evidence PR) red without changing any of its findings. The numbers it produced are
-recorded above and are unchanged. This branch keeps only the gate-free evidence.
+The reviewer's figures for this page are 909.1 ms and 985.8 ms. What the logs contain: in the before run the three
+`/en/studio` LCP samples were 984.451, 985.551 and **909.119** (median 984.5 ms); in the after run they were 984.397,
+984.808 and **985.807** (median 984.8 ms). So 909.1 and 985.8 are individual samples rather than medians, and the
+medians moved by +0.3 ms. The later five-run gates on the fixed tree read 984.1 ms (run `47721228092`) and 983.6 ms
+(run `47726231426`), both far inside the 2500 ms limit.
+
+The honest wording, which replaces the earlier "no other URL regressed": no page is proven unchanged by these runs, the
+one page that changed decisively is `/ar/cars` and it improved, and every other URL's movement is smaller than the
+run-to-run spread these runs themselves show (the same URL's TBT samples have spanned 329 ms to 34.5 ms).
+
+### Why the full workflow was red on `17c75c0`
+
+The Lighthouse job in run `47719765517` passed. The workflow failed in "Lint, format, types", because Prettier wanted to
+reformat a markdown table in this file. It was a documentation formatting failure, not a Lighthouse or performance
+failure; it was fixed in `f803a3f`.
+
+### The runs and artifacts behind these numbers
+
+- before: run `47718989368`, artifact `lighthouse-reports` (`lh_ar_cars.json` observed LCP 221 ms, simulated 3321 ms)
+- after: run `47719765517`, artifact `lighthouse-reports` (`lh_ar_cars.json` observed LCP 86 ms, simulated 760 ms)
+- five-run gates on the fixed tree: runs `47721228092` (`/ar/cars` 767.0 ms, `/en/studio` 984.1 ms) and `47726231426`
+  (`/ar/cars` 763.2 ms, `/en/studio` 983.6 ms)
+
+The gate takes the median of **five** runs per URL, not three. Single samples move enough that a three-sample median
+is fragile: within one run on one URL the TBT samples were 65, 99 and 83 ms (run `47718989368`), and the `/en/studio`
+LCP samples above ran 909.1 to 985.8 ms. Five samples against unchanged limits (LCP 2500 ms, CLS 0.1, TBT 300 ms,
+composite floors 0.90 / 1.00 / 0.95 / 1.00) measure the same standard more reliably; the runs behind the five-sample
+medians are listed above.
+
+## Where the gate lives
+
+The metric gate and the first-load JS budget are on `sprint/perf-gate`, not on this branch: keeping them here turned
+this PR red without changing any of its findings. This branch carries the evidence and the corrected numbers above; the
+gate that produced them is reviewed on its own branch.

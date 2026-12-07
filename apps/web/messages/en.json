@@ -273,38 +273,38 @@
     "langShort": "ع",
     "langLabel": "Switch to Arabic",
     "hero": {
-      "eyebrow": "From the catalog to the studio",
-      "title1": "Build it exactly",
-      "title2": "as you would have it.",
-      "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
+      "eyebrow": "Built from a passion for cars",
+      "title1": "Unleash",
+      "title2": "your car's performance.",
+      "lede": "Explore the world of modifications and high-quality parts, for the most performance and a drive you won't forget.",
       "artAlt": "A dark grey sports car in a garage lit with red and white lights.",
       "ctaCatalog": "Browse the catalog"
     },
     "features": [
       {
-        "k": "services",
-        "t": "Complete services",
-        "s": "From the car to the build"
-      },
-      {
-        "k": "tech",
-        "t": "Latest technology",
-        "s": "A sharper experience"
-      },
-      {
-        "k": "quality",
-        "t": "Guaranteed quality",
-        "s": "Built to last"
+        "k": "guarantee",
+        "t": "A quality guarantee",
+        "s": "Trust that lasts"
       },
       {
         "k": "support",
         "t": "Full technical support",
-        "s": "At every step"
+        "s": "Always with you"
+      },
+      {
+        "k": "car",
+        "t": "Guaranteed quality",
+        "s": "Built to last"
+      },
+      {
+        "k": "services",
+        "t": "Complete services",
+        "s": "All in one place"
       }
     ],
     "sections": {
       "title": "Our main sections",
-      "all": "View all",
+      "all": "Explore more",
       "items": [
         {
           "t": "Exterior modifications"
@@ -320,8 +320,13 @@
         },
         {
           "t": "Car wash"
+        },
+        {
+          "t": "Protection film"
         }
-      ]
+      ],
+      "prev": "Previous sections",
+      "next": "Next sections"
     },
     "catalog": {
       "num": "01",
@@ -362,15 +367,19 @@
     "mods": {
       "num": "03",
       "label": "Modifications",
-      "h2": "Parts from companies that exist.",
+      "h2a": "Parts from companies",
+      "h2b": "that exist.",
       "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
-      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
+      "artAlt": "The rear of a dark sports car in front of a lit wall of tuning-brand logos.",
+      "parts": ["Mansory", "AC Schnitzer", "Brabus", "Akrapovič", "Brembo", "KW", "BBS"]
     },
     "garage": {
       "num": "04",
       "label": "Garage",
-      "h2": "Save your build. Come back to it as you left it.",
+      "h2a": "Save your build, and come back",
+      "h2b": "to it as you left it.",
       "p": "No account needed: the configuration you built stays tied to it, and reopens in the same shot.",
+      "artAlt": "A mechanic in a YOUR CAR apron holding a tablet beside a car with its bonnet open.",
       "cta": "Open the studio"
     },
     "footer": {

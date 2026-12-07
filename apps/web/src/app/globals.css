@@ -1970,3 +1970,391 @@ footer p,
     bottom: 10px;
   }
 }
+
+/* ============ OWNER REFERENCE DESIGN (home, 2026-12-07) ============ */
+/* The owner sent the laptop layout of the home page on 2026-12-07 and asked for
+   it as drawn: a full-bleed hero with the copy over the dark side of the frame,
+   the four-service strip as a rounded bar, six picture cards with a round arrow
+   on each side, then the two numbered bands (03 modifications, 04 garage) and
+   the footer. On mobile the same sections stack; the hero keeps the owner's own
+   tall frame untouched, as he asked, and only its words changed. */
+
+/* ---- hero ---- */
+.hero-copy .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.hero-copy .eyebrow::before,
+.hero-copy .eyebrow::after {
+  content: '';
+  flex: 0 0 auto;
+  height: 1px;
+  background: rgb(255 255 255 / 38%);
+}
+.hero-copy .eyebrow::before {
+  width: 40px;
+}
+.hero-copy .eyebrow::after {
+  flex: 1 1 auto;
+  max-width: 110px;
+}
+.hero-dots {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.hero-dots li {
+  width: 34px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 22%);
+}
+.hero-dots li.is-on {
+  background: var(--yc-red);
+}
+
+@media (min-width: 1101px) {
+  .hero-inner {
+    display: block;
+    min-height: clamp(430px, 34vw, 540px);
+    padding-block: 0;
+  }
+  /* the photograph runs edge to edge behind the copy instead of sitting in its
+     own column: the frame's right side is already near-black, which is where
+     the copy goes */
+  .hero-media {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(50% - 50vw);
+    translate: none;
+    inline-size: auto;
+    z-index: 0;
+  }
+  .hero-media picture {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-media picture img.hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  .hero-media::before {
+    display: none;
+  }
+  /* the copy sits on the near-black side of the frame; this keeps the lede off
+     the car's nose where the photograph is still bright */
+  .hero-media::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  [dir='rtl'] .hero-media::after {
+    background: linear-gradient(
+      to left,
+      #060607 0%,
+      rgb(6 6 7 / 92%) 22%,
+      rgb(6 6 7 / 55%) 34%,
+      rgb(6 6 7 / 0%) 46%
+    );
+  }
+  [dir='ltr'] .hero-media::after {
+    background: linear-gradient(
+      to right,
+      #060607 0%,
+      rgb(6 6 7 / 92%) 22%,
+      rgb(6 6 7 / 55%) 34%,
+      rgb(6 6 7 / 0%) 46%
+    );
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 30rem;
+    margin-inline-end: auto;
+    padding-block: 54px 46px;
+    gap: 16px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(38px, 3.9vw, 58px);
+    line-height: 1.24;
+  }
+  /* the English headline is Latin and wider per character than the Arabic
+     display face, so it takes a smaller size to stay on two lines */
+  [dir='ltr'] .hero-copy h1 {
+    font-size: clamp(30px, 3vw, 46px);
+    line-height: 1.22;
+  }
+  .hero-copy .lede {
+    max-width: 34rem;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+}
+
+/* ---- the four-service strip, as a rounded bar inside the page gutters ---- */
+.features {
+  margin-top: 28px;
+  border: 1px solid var(--yc-line);
+  border-bottom: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: rgb(15 16 20 / 92%);
+  overflow: hidden;
+}
+.features li {
+  padding: 18px 24px;
+}
+
+/* ---- the main sections row ---- */
+.sec-sections {
+  padding-top: 36px;
+}
+.sec-sections .sec-head h2 {
+  font-size: clamp(24px, 2.6vw, 36px);
+}
+.sections-row {
+  position: relative;
+  margin-top: 28px;
+  padding-inline: 44px;
+}
+.sections-row .cards5 {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+}
+.sections-row .cards5::-webkit-scrollbar {
+  display: none;
+}
+.sections-row .sec-card {
+  flex: 0 0 calc((100% - 70px) / 6);
+  min-height: 0;
+  scroll-snap-align: start;
+}
+.sections-row .sec-card .sec-card-link {
+  aspect-ratio: 1.42 / 1;
+}
+.row-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 50%;
+  background: rgb(8 8 10 / 88%);
+  color: var(--yc-white);
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.row-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.row-arrow:hover:not(:disabled) {
+  border-color: var(--yc-red);
+  color: var(--yc-red-text);
+}
+.row-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.row-arrow-start {
+  inset-inline-start: 0;
+}
+.row-arrow-end {
+  inset-inline-end: 0;
+}
+
+/* ---- the two numbered bands ---- */
+.sec-band {
+  padding: 14px 0;
+}
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  border: 1px solid var(--yc-line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #121317, #0b0b0d 62%, #08080a);
+}
+.band-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 38px;
+}
+.band-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--w-font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+.band-kicker .dash {
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--yc-red);
+}
+.band-label {
+  color: var(--yc-grey);
+}
+.band-num {
+  color: var(--yc-red-text);
+  font-weight: 700;
+}
+.band h2 {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.3;
+  color: var(--yc-white);
+}
+.band h2 .accent {
+  color: var(--yc-red-text);
+}
+.band-p {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--w-font-body);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--yc-grey);
+}
+.brandrow {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.brandrow li {
+  padding: 0 10px;
+  border-inline-start: 1px solid rgb(255 255 255 / 18%);
+  font-family: var(--w-font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--yc-white);
+  white-space: nowrap;
+}
+.brandrow li:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.band-media {
+  position: relative;
+  min-height: 280px;
+}
+.band-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 50%;
+}
+/* the picture dissolves into the card on the side the copy sits */
+[dir='rtl'] .band-media::after,
+[dir='ltr'] .band-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[dir='rtl'] .band-media::after {
+  background: linear-gradient(to left, #0e0f12 0%, rgb(14 15 18 / 55%) 12%, transparent 34%);
+}
+[dir='ltr'] .band-media::after {
+  background: linear-gradient(to right, #0e0f12 0%, rgb(14 15 18 / 55%) 12%, transparent 34%);
+}
+.band-cta {
+  position: absolute;
+  inset-inline-start: 24px;
+  bottom: 24px;
+  z-index: 2;
+}
+
+/* the footer opens with the reference's red hairline */
+footer {
+  border-top: 1px solid var(--yc-red);
+}
+
+@media (max-width: 1100px) {
+  .sections-row .sec-card {
+    flex: 0 0 calc((100% - 28px) / 3);
+  }
+  .row-arrow {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .band-media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 2.05 / 1;
+  }
+  .band-body {
+    padding: 26px 22px 30px;
+  }
+  .band-media::after {
+    background: linear-gradient(to bottom, transparent 55%, #0b0b0d 100%);
+  }
+  .band-cta {
+    inset-inline-start: 18px;
+    bottom: 18px;
+  }
+  .features {
+    margin-top: 20px;
+  }
+  .sec-sections {
+    padding-top: 28px;
+  }
+}
+@media (max-width: 760px) {
+  .sections-row .sec-card {
+    flex: 0 0 62%;
+  }
+  .brandrow li {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .hero-copy .eyebrow::after {
+    max-width: 64px;
+  }
+}
+
+/* the card label clears the red button on the longer section names */
+.sections-row .sec-label {
+  max-width: calc(100% - 58px);
+  font-size: 13px;
+}

@@ -47,17 +47,32 @@ The code SHAs that matter and do not move: **`925bb09`** (8/8 green in run `4771
 
 ## Next run, in order
 
-1. **Nothing in the phase list is unstarted except** phase 12's coverage audit and the unread
-   `marketplace/community/parts` controllers. Either is a fair next step; both are read-only documents.
-2. **The three one-line fixes the audits found**, on their own branch, each verifiable: append the `changes` note to the
-   CC-BY `attributionText`; run `gen-asset-manifest.mjs` in CI with `git diff --exit-code`; replace
-   `process.cwd()/../../data` in `completeness.ts` with an explicit dataset root that fails loudly.
-3. **The two small gates**: Core Web Vitals thresholds (LCP ≤ 2.5 s, CLS ≤ 0.1) beside the Lighthouse score floors, and
-   a first-load-JS budget checked against the build output CI already prints.
-4. **`chooseInitialLod` re-tune** against `docs/REAL_DEVICE_SHEET.md`, with `lod-policy.test.mjs` added first so the
-   change is safe.
-5. Do **not** merge, close, deploy or touch `main`. The landing order for the PRs is in `PR-LANDING-EVIDENCE.md` and it
-   is the owner's to execute.
+1. **The last of the three one-line fixes**: replace `process.cwd()/../../data` in `completeness.ts`
+   with an explicit dataset root that fails loudly. The other two are done in `7dfc683` on
+   `sprint/vision-data-quality` (the CC-BY `changes` note and the manifest drift check in CI).
+2. **The first-load-JS budget** checked against the build output CI already prints. The Core Web
+   Vitals half of that item is done and lives on `sprint/perf-gate`, not on the artifact branch.
+3. **`chooseInitialLod` re-tune** against `docs/REAL_DEVICE_SHEET.md`, with `lod-policy.test.mjs`
+   added first so the change is safe. `apps/web` still has no unit tests at all, which is the
+   first recommendation in `COVERAGE-AUDIT.md`.
+4. **Phase 12 is done** (`COVERAGE-AUDIT.md`). Nothing in the phase list is unstarted now except the
+   unread `marketplace/community/parts` modules, which turned out to be `@Module({})` shells with
+   no code in them.
+5. Do **not** merge, close, deploy or touch `main`. The landing order for the PRs is in
+   `PR-LANDING-EVIDENCE.md` and it is the owner's to execute.
+
+## The performance gate, and what it found (2026-12-07)
+
+The Core Web Vitals gate lives on `sprint/perf-gate` (PR #71, labelled do not merge), separate from
+the artifact PR #70 so that a red gate does not make the evidence PR red. Its first run found a real
+defect: `/ar/cars` LCP median 3174.9 ms against a 2500 ms limit while its composite score stayed at
+1.00. Observed LCP on the same page was 221 ms, so the number was the hydration cost of the page's
+Suspense boundary, which replaced the whole card grid at hydration and charged the replacement to
+the first card heading.
+
+Fixed in `17c75c0` by dropping the boundary and reading `?make=` after mount: 3174.9 ms to
+**760.3 ms** in run 47719765517, no other URL or a11y score regressed. No threshold was changed, and
+the gate still reads simulated LCP.
 
 ## Findings that must not get lost
 

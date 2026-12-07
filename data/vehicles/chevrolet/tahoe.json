@@ -72,6 +72,7 @@
         "price_max",
         "price_currency"
       ],
+      "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
         "torque_nm": "engine torque"
       },

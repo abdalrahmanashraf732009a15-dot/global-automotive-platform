@@ -17,10 +17,16 @@ Each model file has `variants[]` (the trims or engine versions the source page l
 
 - `fields`: every present value carries its own `source_url`, `retrieved_at` and `evidence` (the exact text read from the page).
 - `unavailable`: every field the page does not publish. Left empty on purpose.
+- `not_recorded`: every field the row does not carry and that was never established as absent from
+  the page, either because the field was added to the schema after the row was written or because
+  nobody read it yet. A field is in `not_recorded` when saying it is `unavailable` would be a claim
+  about the page that was never checked.
 
 ## Rules
 
-1. Nothing enters without a source. A field with no source stays empty.
+1. Nothing enters without a source. A field with no source stays empty. A field the row does not
+   carry is in `unavailable` only when the page was read and does not publish it; otherwise it is in
+   `not_recorded`, and `tools/dataset/verify.py` fails if a field is in neither.
 2. No estimates, no conversions that change the meaning, no values copied from aggregators, blogs or dealer listings.
 3. Sources are official brand sites for a region (Toyota/Lexus Saudi Arabia, Nissan Saudi Arabia and Egypt, MG Egypt, Chery Egypt, Mitsubishi Saudi Arabia, Chevrolet Arabia). Some of these sites are run by the importer; the dataset does not distinguish.
 4. Values are as published for that market. Egypt and Saudi Arabia specs can differ for the same model name; `market` says which one.

@@ -37,150 +37,164 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 29,
-  "variants": 76,
-  "values_present": 1223,
-  "values_possible": 2584,
+  "models": 32,
+  "variants": 79,
+  "values_present": 1268,
+  "values_possible": 2686,
   "values_without_source": 0,
   "per_field": {
     "body_style": {
-      "variants": 14,
-      "of": 76
+      "variants": 17,
+      "of": 79
     },
     "fuel_type": {
-      "variants": 38,
-      "of": 76
+      "variants": 40,
+      "of": 79
     },
     "electrification": {
-      "variants": 1,
-      "of": 76
+      "variants": 3,
+      "of": 79
     },
     "displacement_l": {
       "variants": 71,
-      "of": 76
+      "of": 79
     },
     "displacement_cc": {
-      "variants": 4,
-      "of": 76
+      "variants": 7,
+      "of": 79
     },
     "cylinders": {
-      "variants": 52,
-      "of": 76
+      "variants": 55,
+      "of": 79
     },
     "engine_description": {
-      "variants": 74,
-      "of": 76
+      "variants": 76,
+      "of": 79
     },
     "power_hp": {
-      "variants": 73,
-      "of": 76
+      "variants": 76,
+      "of": 79
     },
     "power_basis": {
-      "variants": 49,
-      "of": 76
+      "variants": 52,
+      "of": 79
     },
     "power_ps": {
       "variants": 2,
-      "of": 76
+      "of": 79
     },
     "torque_nm": {
-      "variants": 70,
-      "of": 76
+      "variants": 73,
+      "of": 79
     },
     "torque_basis": {
-      "variants": 46,
-      "of": 76
+      "variants": 49,
+      "of": 79
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 76
+      "of": 79
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 76
+      "of": 79
     },
     "transmission": {
-      "variants": 73,
-      "of": 76
+      "variants": 75,
+      "of": 79
     },
     "transmission_code": {
       "variants": 73,
-      "of": 76
+      "of": 79
     },
     "drivetrain": {
-      "variants": 48,
-      "of": 76
+      "variants": 50,
+      "of": 79
     },
     "drivetrain_code": {
       "variants": 48,
-      "of": 76
+      "of": 79
     },
     "length_mm": {
-      "variants": 60,
-      "of": 76
+      "variants": 61,
+      "of": 79
     },
     "width_body_mm": {
-      "variants": 52,
-      "of": 76
+      "variants": 53,
+      "of": 79
     },
     "width_with_mirrors_mm": {
-      "variants": 7,
-      "of": 76
+      "variants": 8,
+      "of": 79
     },
     "height_mm": {
-      "variants": 58,
-      "of": 76
+      "variants": 59,
+      "of": 79
     },
     "wheelbase_mm": {
       "variants": 21,
-      "of": 76
+      "of": 79
     },
     "fuel_tank_l": {
-      "variants": 62,
-      "of": 76
+      "variants": 64,
+      "of": 79
     },
     "seats": {
-      "variants": 46,
-      "of": 76
+      "variants": 47,
+      "of": 79
     },
     "fuel_consumption_km_per_l": {
       "variants": 45,
-      "of": 76
+      "of": 79
     },
     "kerb_weight_kg": {
-      "variants": 22,
-      "of": 76
+      "variants": 23,
+      "of": 79
     },
     "boot_capacity_l": {
-      "variants": 17,
-      "of": 76
+      "variants": 18,
+      "of": 79
     },
     "acceleration_0_100_kph_s": {
-      "variants": 1,
-      "of": 76
+      "variants": 3,
+      "of": 79
     },
     "top_speed_kph": {
-      "variants": 9,
-      "of": 76
+      "variants": 11,
+      "of": 79
     },
     "model_year": {
-      "variants": 61,
-      "of": 76
+      "variants": 62,
+      "of": 79
     },
     "price_min": {
       "variants": 8,
-      "of": 76
+      "of": 79
     },
     "price_max": {
       "variants": 8,
-      "of": 76
+      "of": 79
     },
     "price_currency": {
       "variants": 8,
-      "of": 76
+      "of": 79
     }
   },
   "per_model": [
+    {
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "variants": 1,
+      "values_present": 13
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "variants": 1,
+      "values_present": 10
+    },
     {
       "make": "chery",
       "model": "Tiggo 7 Pro",
@@ -215,6 +229,13 @@
       "market": "Saudi Arabia",
       "variants": 3,
       "values_present": 55
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "market": "Egypt",
+      "variants": 1,
+      "values_present": 22
     },
     {
       "make": "mg",

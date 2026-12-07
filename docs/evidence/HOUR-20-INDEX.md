@@ -28,11 +28,12 @@ owner's word.
 
 ## Gaps, named
 
-- **The A15 row is empty, and it is not equal in standing to the rows that carry heads.** The only A15
-  numbers in this programme come from a Drive-hosted page run on 2026-12-04 that carries no head SHA,
-  so no head can be named for them: a number nobody can tie to a commit is a memory of a number, not
-  evidence. The `/studio/measure` row that is filled was measured on a GPU-less host through
-  SwiftShader and is labelled EMULATED for that reason.
+- **The A15 row is filled on this branch, and it is not equal in standing to the rows that carry heads.**
+  The A15 numbers from the owner's own SM-A155F/DSN were taken at head `8525b8b` and are in
+  `docs/evidence/INDEX.md`. The separate numbers from the Drive-hosted page run on 2026-12-04 carry no
+  head SHA, so no head can be named for those: a number nobody can tie to a commit is a memory of a
+  number, not evidence. The filled `/studio/measure` row is the real-device one; the nine runs on a
+  GPU-less host through SwiftShader are labelled EMULATED and do not fill it.
 - **The 0.890 `/ar` performance reading has no verified cause.** Seven later runs did not reproduce it;
   the first of three readings is below 0.95 in six of those seven, and the median of 3 absorbs that.
   A same-head repeat is not available to this account.

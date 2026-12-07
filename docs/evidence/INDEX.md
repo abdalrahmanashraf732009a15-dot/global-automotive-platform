@@ -35,7 +35,7 @@ one another, or compared across rows.
 - **Real-device page row** - the recorded run on the real-device page
   (`apps/web/public/real-device`) on the owner's SM-A155F/DSN (recorded at the time as SM-A155F; the About screen reads SM-A155F/DSN, the dual-SIM variant of the same device): one run per LOD, filled, and no head SHA
   can be named because the numbers came from a Drive-hosted HTML file and not from a checkout.
-- **Real-device `/studio/measure` row (A15)** - filled at head `8525b8b`. Samsung Galaxy A15 (SM-A155F/DSN, the dual-SIM variant of SM-A155F), Android 16 with One UI 8.5, build BP4A.251205.006.A155FXXSCEZH3, Chrome 158.0.0.0, Mali-G57 MC2 through ANGLE, 90 Hz panel. On /studio/measure at build 8525b8b4c18edcd13fd02e0564873cd7418bb0f2, three consecutive runs covering all three detail levels (36,178 / 13,237 / 5,450 triangles; 2,053,300 / 794,132 / 360,840 bytes) each held the display refresh rate: median 90.1 fps in all nine measurements, frame-time p95 between 12.6 and 13.0 ms, 2,594 to 2,684 frames per 30 second level. The device is not GPU-bound on this scene at any detail level. The measurement is refresh-capped and does not measure headroom above 90 fps or the relative cost of the three levels. **Refresh cap, stated:** 90.1 fps is the panel's 90 Hz refresh rate, so this row says nothing about headroom above 90 fps and does not rank the three levels by cost.
+- **Real-device `/studio/measure` row (A15)** - The row is filled on this branch; the three runs were taken at head `8525b8b`. Samsung Galaxy A15 (SM-A155F/DSN, the dual-SIM variant of SM-A155F), Android 16 with One UI 8.5, build BP4A.251205.006.A155FXXSCEZH3, Chrome 158.0.0.0, Mali-G57 MC2 through ANGLE, 90 Hz panel. On /studio/measure at build 8525b8b4c18edcd13fd02e0564873cd7418bb0f2, three consecutive runs covering all three detail levels (36,178 / 13,237 / 5,450 triangles; 2,053,300 / 794,132 / 360,840 bytes) each held the display refresh rate: median 90.1 fps in all nine measurements, frame-time p95 between 12.6 and 13.0 ms, 2,594 to 2,684 frames per 30 second level. The device is not GPU-bound on this scene at any detail level. The measurement is refresh-capped and does not measure headroom above 90 fps or the relative cost of the three levels. **Refresh cap, stated:** 90.1 fps is the panel's 90 Hz refresh rate, so this row says nothing about headroom above 90 fps and does not rank the three levels by cost.
   The nine emulated runs on head `777a1921` in the section below are a different harness on a
   GPU-less host and stay separate.
 
@@ -76,9 +76,10 @@ smallest file is the fastest of the three. This row does not know why LOD 1 take
 The number stands alone and the cause is unknown.
 
 **These numbers do not fill the A15 row.** The row asks for the owner's device, and a GPU-less
-single-core host rendering through SwiftShader answers a different question; the row is filled at
-head `8525b8b` from the owner's own Galaxy A15, above. Filling it from here would be a number in a
-document that was not measured on the device it names.
+single-core host rendering through SwiftShader answers a different question. The row is filled on
+this branch; the three runs were taken at head `8525b8b`. They are the owner's own Galaxy A15,
+above. Filling it from here would be a number in a document that was not measured on the device it
+names.
 
 **Recorded as a standing fragility, not a flake and not closed.** The first of the three readings is
 below 0.95 in six of the seven runs above (0.82, 0.71, 0.87, 0.84, 0.72, 0.93; the seventh is 0.99),

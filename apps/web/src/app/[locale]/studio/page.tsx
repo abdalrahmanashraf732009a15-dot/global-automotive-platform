@@ -5,6 +5,7 @@ import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresets from '@/components/StudioPresets';
 import StudioLaunch from '@/components/StudioLaunch';
+import PageShell from '@/components/PageShell';
 
 export async function generateMetadata({
   params,
@@ -39,7 +40,7 @@ export default async function Studio({
     (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
   );
   return (
-    <div className="wrap page">
+    <PageShell>
       <h1>{t('title')}</h1>
       <p>
         <span className="note">{t('spike')}</span>
@@ -135,6 +136,6 @@ export default async function Studio({
           </li>
         ))}
       </ul>
-    </div>
+    </PageShell>
   );
 }

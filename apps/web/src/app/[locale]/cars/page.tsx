@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listVehicles } from '@/lib/api';
 import CarsBrowser from '@/components/CarsBrowser';
+import PageShell from '@/components/PageShell';
 import { completenessByModel } from '@/lib/completeness';
 
 export function generateStaticParams() {
@@ -47,9 +48,9 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   const completeness = completenessByModel();
   const makes = [...new Set(items.map((v) => v.make))];
   return (
-    <div className="wrap page">
+    <PageShell>
       <h1>{t('title')}</h1>
       <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
-    </div>
+    </PageShell>
   );
 }

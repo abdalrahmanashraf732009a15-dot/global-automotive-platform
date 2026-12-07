@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BuildCompare from '@/components/BuildCompare';
+import PageShell from '@/components/PageShell';
 
 export async function generateMetadata({
   params,
@@ -44,13 +45,13 @@ export default async function StudioCompare({
     },
   };
   return (
-    <div className="wrap page">
+    <PageShell>
       <h1>{t('compare.title')}</h1>
       {a && b ? (
         <BuildCompare a={a} b={b} labels={labels} />
       ) : (
         <p className="note">{t('compare.none')}</p>
       )}
-    </div>
+    </PageShell>
   );
 }

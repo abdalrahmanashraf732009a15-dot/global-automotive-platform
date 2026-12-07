@@ -386,5 +386,11 @@
       "height": "Three progressive ride-height steps",
       "parts": "Four part categories: wheels, suspension, brakes, exhaust"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That link is not on the site. Go back home or browse the catalog.",
+    "home": "Home",
+    "catalog": "Catalog"
   }
 }

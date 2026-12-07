@@ -1,0 +1,43 @@
+# LOCAL, linux, node v22.23.5. The Windows observation is the owner's own run on his machine, quoted as reported. The rest was run on this branch and its output is pasted unedited.
+# Defect: packages/db/src/seed.ts, line 304 at main fdd5331.
+
+The entry guard was:
+
+  if (import.meta.url === `file://${process.argv[1]}`) {
+
+Observed on Windows: `pnpm db:seed` printed nothing and exited 0, and the API's /vehicles
+returned {"items":[],"total":0}. The guard never matched, so the seed never ran, and because
+nothing failed, nothing reported it.
+
+## Why it passed CI and could never pass on Windows
+
+  argv[1] on Linux      /home/runner/.../packages/db/src/seed.ts
+  `file://${argv[1]}`   file:///home/runner/.../packages/db/src/seed.ts   == import.meta.url
+
+  argv[1] on Windows    C:\Users\owner\gap\packages\db\src\seed.ts
+  `file://${argv[1]}`   file://C:\Users\owner\gap\...\seed.ts   != file:///C:/Users/...
+
+## The fix
+
+  export function isDirectInvocation(moduleUrl: string, argv1: string | undefined): boolean {
+    if (!argv1) return false;
+    return fileURLToPath(moduleUrl) === resolve(argv1);
+  }
+
+  if (isDirectInvocation(import.meta.url, process.argv[1])) {
+
+## The test, which needs no database and no platform switch
+
+  pnpm --filter @gap/db test:is-main
+  is-main: direct invocation true, import false, old Windows form never equal
+  exit 0
+
+It asserts, on whatever platform CI runs:
+- the invocation form is detected: argv[1] is this file, so the guard returns true;
+- the import form is not: argv[1] is another file, so it returns false;
+- no argv[1] returns false;
+- a different module URL with the same argv[1] returns false;
+- the old hand-built string happens to equal import.meta.url on posix, which is exactly why this
+  passed CI, and the same construction on a Windows-shaped pair never equals it.
+
+`tsc -p packages/db/tsconfig.json --noEmit` exits 0 with the new module.

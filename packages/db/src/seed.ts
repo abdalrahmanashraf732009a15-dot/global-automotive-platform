@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from './env.js';
+import { isDirectInvocation } from './is-main.js';
 
 /** Seed: exactly 5 vehicles, every one with cited manufacturer sources. See seed/vehicles.json. */
 
@@ -301,7 +302,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isDirectInvocation(import.meta.url, process.argv[1])) {
   const r = await seed(databaseUrl);
   console.log(`seeded vehicles: ${r.vehicles}`);
 }

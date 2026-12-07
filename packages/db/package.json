@@ -13,7 +13,8 @@
     "test:seed": "tsx src/test-seed.ts",
     "test:backup-restore": "tsx src/test-backup-restore.ts",
     "typecheck": "tsc --noEmit",
-    "db:types": "tsx src/gen-types.ts"
+    "db:types": "tsx src/gen-types.ts",
+    "test:is-main": "tsx src/test-is-main.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

@@ -39,6 +39,26 @@ describe('vehicles', () => {
     expect(page.total).toBe(5);
   });
 
+  it('searches by make, by model and by part of a name, whatever the case', async () => {
+    expect((await get('/vehicles?q=honda').expect(200)).body.total).toBe(2);
+    const civic = (await get('/vehicles?q=CIVIC').expect(200)).body;
+    expect(civic.total).toBe(1);
+    expect(civic.items[0].model).toBe('Civic Type R');
+    expect((await get('/vehicles?q=civic').expect(200)).body.total).toBe(1);
+    expect((await get('/vehicles?q=musta').expect(200)).body.total).toBe(1);
+  });
+
+  it('returns an empty page, not an error, when nothing matches', async () => {
+    const res = await get('/vehicles?q=zzzznotacar').expect(200);
+    expect(res.body).toMatchObject({ total: 0, items: [], take: 20, skip: 0 });
+  });
+
+  it('keeps the search inside the pagination: a filtered page reports the filtered total', async () => {
+    const res = (await get('/vehicles?q=honda&take=1&skip=0').expect(200)).body;
+    expect(res.total).toBe(2);
+    expect(res.items).toHaveLength(1);
+  });
+
   it('rejects bad query values with VALIDATION_FAILED', async () => {
     for (const q of [
       'take=0',

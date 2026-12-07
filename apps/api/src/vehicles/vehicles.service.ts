@@ -130,13 +130,31 @@ export class VehiclesService {
       return `$${params.length}`;
     };
 
+    // A score, not just a filter: "Corolla" must come before "Corolla Cross", and a query
+    // that matches the model exactly must beat one that matches it as a substring.
+    let relevance: string | null = null;
     if (q.q) {
-      const needle = bind(q.q);
+      const needle = `normalize_search(${bind(q.q)})`;
+      // Two ways to match, both indexable through the GIN trigram indexes: a substring match
+      // for a partial name, and the pg_trgm `%` operator for the misspellings a substring
+      // cannot catch ("كورلا" for "كورولا", "corola" for "corolla").
       where.push(
-        `(normalize_search(b.name) LIKE '%' || normalize_search(${needle}) || '%'
-          OR normalize_search(vm.name) LIKE '%' || normalize_search(${needle}) || '%'
-          OR normalize_search(coalesce(t.name, '')) LIKE '%' || normalize_search(${needle}) || '%')`,
+        `(normalize_search(b.name) LIKE '%' || ${needle} || '%'
+          OR normalize_search(vm.name) LIKE '%' || ${needle} || '%'
+          OR normalize_search(coalesce(t.name, '')) LIKE '%' || ${needle} || '%'
+          OR normalize_search(b.name) % ${needle}
+          OR normalize_search(vm.name) % ${needle}
+          OR normalize_search(coalesce(t.name, '')) % ${needle})`,
       );
+      relevance = `GREATEST(
+        CASE WHEN normalize_search(vm.name) = ${needle} THEN 1.0 ELSE 0 END,
+        CASE WHEN normalize_search(b.name) = ${needle} THEN 0.95 ELSE 0 END,
+        CASE WHEN normalize_search(vm.name) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
+        CASE WHEN normalize_search(b.name) LIKE ${needle} || '%' THEN 0.85 ELSE 0 END,
+        similarity(normalize_search(vm.name), ${needle}),
+        similarity(normalize_search(b.name), ${needle}),
+        similarity(normalize_search(coalesce(t.name, '')), ${needle}) * 0.9
+      )`;
     }
     if (q.make) where.push(`b.slug = ${bind(q.make)}`);
     if (q.year) where.push(`py.model_year = ${bind(q.year)}`);
@@ -155,7 +173,10 @@ export class VehiclesService {
       `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
       params,
     );
-    const order = ORDER_BY[q.sort] ?? ORDER_BY.relevance;
+    const order =
+      (q.sort ?? 'relevance') === 'relevance' && relevance
+        ? `${relevance} DESC, ${ORDER_BY.relevance}`
+        : (ORDER_BY[q.sort] ?? ORDER_BY.relevance);
     const rows = await this.db.query<SummaryRow>(
       `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ORDER BY ${order}
        LIMIT ${bind(q.take)} OFFSET ${bind(q.skip)}`,

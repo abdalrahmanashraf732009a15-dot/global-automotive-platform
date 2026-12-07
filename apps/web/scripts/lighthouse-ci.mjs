@@ -1,6 +1,7 @@
 // Lighthouse CI gate: runs each URL N times, takes the median per category and
 // per Core Web Vital, and fails if any median misses the thresholds in
-// lighthouse.config.json. The category score is a weighted composite, so a bad
+// lighthouse.config.json. One extra pass per URL is thrown away before the
+// measured runs, so the first, cold run is not one of the numbers. The category score is a weighted composite, so a bad
 // LCP can hide behind a good TBT; the metric thresholds gate what a visitor
 // actually feels.
 // Usage: node scripts/lighthouse-ci.mjs [path/to/lighthouse.config.json]
@@ -63,21 +64,38 @@ mkdirSync(reportDir, { recursive: true });
 for (const f of readdirSync(reportDir)) {
   if (/^lh_.*\.json$/.test(f)) unlinkSync(join(reportDir, f));
 }
+// One set of options for every run, warm-up included, so the measured runs and
+// the pass that is thrown away are the same measurement.
+const lighthouseOptions = {
+  port,
+  output: 'json',
+  formFactor: 'mobile',
+  screenEmulation: { mobile: true },
+  onlyCategories: Object.keys(cfg.thresholds),
+  logLevel: 'error',
+};
 let failed = false;
 const summary = [];
 try {
   for (const path of cfg.urls) {
     const url = cfg.baseUrl.replace(/\/$/, '') + path;
+    // The first Lighthouse run in a fresh Chrome is slower than the ones after
+    // it: the browser is cold, the Next server compiles the route on its first
+    // request, and the profile has not settled. Measured as one of the five it
+    // moved the median without saying anything about the page, so this pass is
+    // run and then dropped.
+    const warmup = await lighthouse(url, lighthouseOptions);
+    const warmupLcp = warmup.lhr.audits?.['largest-contentful-paint']?.numericValue;
+    console.log(
+      `${path} warm-up pass (not measured): ${
+        typeof warmupLcp === 'number'
+          ? `LCP ${formatMetric('largest-contentful-paint', warmupLcp)}${metricUnit('largest-contentful-paint')}`
+          : 'no LCP value'
+      }`,
+    );
     const runs = [];
     for (let i = 0; i < cfg.runs; i++) {
-      const res = await lighthouse(url, {
-        port,
-        output: 'json',
-        formFactor: 'mobile',
-        screenEmulation: { mobile: true },
-        onlyCategories: Object.keys(cfg.thresholds),
-        logLevel: 'error',
-      });
+      const res = await lighthouse(url, lighthouseOptions);
       runs.push(res.lhr);
     }
     const last = runs[runs.length - 1];

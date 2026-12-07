@@ -41,3 +41,11 @@ Every pass writes its own report, `lh_<slug>-run<N>.json`, with N counting 1 to 
 `gate-summary.json` carries the commit SHA the workflow ran on, the run id and attempt, the URL list, the measurement time, the environment that produced the numbers (Node, Chrome, Lighthouse version, user agent, benchmark index, runner name, with null where a value was not available), the thresholds, and for every URL and every gated measurement the five readings with their run numbers, the median, how many readings met the threshold, and the verdict.
 
 The job summary repeats the same numbers in a table plus a list of the five readings behind each one. Anyone can recompute a median or a count from either the summary or the artifact without taking the gate's word for it.
+
+## Compatibility debt: the legacy check name
+
+The CI job that runs this gate is still named `axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)`. The number in that name is wrong: the gate has used five readings per URL since before this policy change, and the step that actually runs it is named correctly ("five runs per URL, median of 5, every run counted"). The job name was left alone on purpose.
+
+The reason: a job name is the name of a required status check. Renaming the job can change the check name and quietly invalidate a required check, which would let a pull request through without the gate running. Verifying that would mean reading the repository's classic branch protection, and the automation token used for this work gets 403 from `GET /repos/{owner}/{repo}/branches/main/protection` ("Resource not accessible by personal access token"), while the repository has no rulesets (`GET /rulesets` returns an empty list). The required-check configuration therefore cannot be checked from here, and keeping the name is the safe choice.
+
+To retire it: someone with administration read on the repository confirms which check names are required, renames the job in `.github/workflows/ci.yml`, and updates the required check list in the same change. Until then, read the step name, not the job name, when judging what this gate measures.

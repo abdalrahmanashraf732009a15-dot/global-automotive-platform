@@ -40,6 +40,8 @@ jobs:
         run: pnpm test:i18n
       - name: The LOD policy and the dataset-root resolver (their own tests)
         run: pnpm --filter @gap/web test:unit
+      - name: The script paths resolve to real file paths (its own test)
+        run: pnpm --filter @gap/web test:scripts
       - name: The phase gate refuses what it must (its own tests)
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)

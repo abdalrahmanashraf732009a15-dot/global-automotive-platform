@@ -10,10 +10,10 @@ import lighthouse from 'lighthouse';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathFromScript } from './script-paths.mjs';
 import { formatMetric, metricPasses, metricUnit } from './lighthouse-format.mjs';
 
-const configPath =
-  process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
+const configPath = process.argv[2] ?? pathFromScript('../lighthouse.config.json', import.meta.url);
 const cfg = JSON.parse(readFileSync(configPath, 'utf8'));
 const chromePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 
@@ -55,7 +55,7 @@ cfg.urls = cfg.urls.map((u) => u.replace(':first-vehicle', firstId));
 console.log(`Car detail target: vehicle ${firstId}`);
 
 const { proc, port } = await launchChrome();
-const reportDir = new URL(`../../../${cfg.reportDir}/`, import.meta.url).pathname;
+const reportDir = pathFromScript(`../../../${cfg.reportDir}/`, import.meta.url);
 mkdirSync(reportDir, { recursive: true });
 // A report left over from an earlier run used to ride along in the CI artifact
 // and read as if this run had measured it. The directory is emptied first, so

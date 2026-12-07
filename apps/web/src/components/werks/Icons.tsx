@@ -65,7 +65,27 @@ function Support() {
   );
 }
 
-const ICONS = { services: Services, tech: Tech, quality: Quality, support: Support };
+/** A car in profile: the build itself. */
+function Car() {
+  return (
+    <svg {...BASE}>
+      <path d="M3.4 15.4h17.2" />
+      <path d="M4.8 15.4l1.7-4.3a2.7 2.7 0 0 1 2.5-1.7h6a2.7 2.7 0 0 1 2.5 1.7l1.7 4.3" />
+      <path d="M6.1 15.4v1.9M17.9 15.4v1.9" />
+      <circle cx="8.2" cy="17.9" r="1.7" />
+      <circle cx="15.8" cy="17.9" r="1.7" />
+    </svg>
+  );
+}
+
+const ICONS = {
+  services: Services,
+  tech: Tech,
+  quality: Quality,
+  support: Support,
+  guarantee: Quality,
+  car: Car,
+};
 
 export type FeatureIconName = keyof typeof ICONS;
 

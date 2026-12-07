@@ -98,6 +98,27 @@
       "files": [],
       "source": "Machine-generated candidates, produced while the owner's own file was missing. Superseded by his own pair.",
       "ownershipConfirmation": "None. The owner rejected these and supplied his own images instead."
+    },
+    {
+      "id": "img-home-bands-and-film",
+      "title": "Home page: the protection-film card picture and the two band pictures (03 modifications, 04 garage)",
+      "author": "Project owner (his own original production; mockups supplied by him in chat on 2026-12-07, not legally verified)",
+      "sourceUrl": null,
+      "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-07",
+      "changes": "Cut from the two 1600x900 layout mockups the owner sent in chat on 2026-12-07. film.jpg is a 216x100 crop of the protection-film card photo (the card's own label and button are excluded) upscaled with LANCZOS to 660x306. mods.jpg is a 770x358 crop of the left half of the 03 band. garage.jpg is a 770x278 crop of the left half of the 04 band, and the mockup's own red 'open the studio' button is painted out with a dark corner vignette so the page's real link is the only button on the picture. All three are soft on high-density screens.",
+      "logoCheck": "NOT CHECKED: the pictures show tuning-brand marks (MANSORY, AC Schnitzer, Brabus, Akrapovic, Brembo, KW, BBS) and a 'YOUR CAR' apron. None of it has been reviewed.",
+      "approvalStatus": "OWNER STATEMENT RECEIVED (2026-12-07); NOT LEGALLY VERIFIED",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/home/film.jpg",
+        "apps/web/public/images/home/mods.jpg",
+        "apps/web/public/images/home/garage.jpg"
+      ],
+      "source": "Owner's own original production: cut from the home and lower-home mockups he supplied on 2026-12-07.",
+      "ownershipConfirmation": "The mockups are the owner's own; he supplied them in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
     }
   ]
 }

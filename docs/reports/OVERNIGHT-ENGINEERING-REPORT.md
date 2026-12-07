@@ -195,3 +195,43 @@ the first run (`47729334607`) failed with `can't open file 'tools/dataset/qualit
 because the scripts live on the sprint branch too. `26a6245` brings both scripts, they pass locally
 (self-test ok; `quality.py` exit 0 with review items only), and the second run is the evidence still
 outstanding at the time of writing.
+
+## 10. The two universes: one line from the owner
+
+**The question:** which body of car data is the product?
+
+- **The curated dataset**: 29 models in 7 makes (Chery, Chevrolet, Lexus, MG, Mitsubishi, Nissan,
+  Toyota), 82 variants after the landing stack, every value carrying its own source. On
+  `sprint/landing-data` `verify.py` reports 1318 fields checked, 0 without provenance, and a
+  data-quality gate runs in CI.
+- **The catalogue**: five cars in Postgres (Toyota GR86, Honda Civic Type R, Mazda MX-5 Miata, Ford
+  Mustang, Honda CR-V), seeded from `packages/db/seed/vehicles.json`, with 76 constraint tests and an
+  API that serves them.
+
+**Why this needs a decision rather than a patch:** nothing connects them. `grep -rn "data/vehicles"
+packages/db/src apps/api/src` returns nothing, so no loader has ever written the curated dataset into
+the tables. The public list is SQL over the tables; the completeness badge reads the dataset files at
+build time and keys them `make|model` in lower case. The two key sets are disjoint — Toyota is the
+only shared make, and the dataset's Toyotas are Land Cruiser 300, Hilux, Camry, Corolla, Land Cruiser
+70 pickup, Land Cruiser Prado and RAV4, not the GR86 — which is why the badge renders for 0 of the 5
+cars.
+
+**One thing the choice forces either way:** `apps/api/src/vehicles/vehicles.service.ts` filters on
+brand slug, production year and effective content level only. Neither `vehicle_models.status` nor
+`trims.status` is in the `WHERE` clause, and the seed writes every model and trim as `'draft'`. So
+"draft" currently hides nothing, and a status filter plus real statuses has to be added before any of
+these options changes what the public sees.
+
+|                           | **A: the curated dataset is the product, the five go**                                                                                                                                                                                                   | **B: the five stay, the curated data loads into the same tables**                                                                                  | **C: both coexist behind an explicit mapping**                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Work**                  | A loader that writes 29 models / 82 variants into brands, models, trims, configurations and specifications with their source rows; the seed retired or reduced to fixtures; the API's content-level SQL mapped to the dataset's `unavailable` vocabulary | The same loader, plus a reconciliation rule for rows that describe the same car under different names, plus a decision on which rows are published | A mapping table (dataset model ↔ catalogue model), both loaders kept, and every cross-universe query routed through the mapping |
+| **Unlocks**               | Provenance on every value, the badge for every car, and the CI data gates become the gate on the product                                                                                                                                                 | The same provenance benefit without deleting anything, and the existing seed and its tests keep working                                            | Ships fastest; nothing is deleted; a transition can be reversed                                                                 |
+| **The badge**             | Real for every car: one universe, one key                                                                                                                                                                                                                | Real only if the loader keeps `make\|model` keys; otherwise it keeps missing                                                                       | Real only where a mapping exists — and today none could be written, because no dataset model matches any of the five            |
+| **The status filter**     | Needs a status per dataset row; `unavailable` must not become `draft` by accident                                                                                                                                                                        | Needs it twice over: the seed's `'draft'` rows would vanish the moment the filter is added                                                         | Needs it in both universes, plus a rule for which side wins when they disagree                                                  |
+| **What cannot be undone** | Deleting the five seeded cars: re-seeding restores the seed's values, but anything a person typed into those rows is gone                                                                                                                                | Least destructive: the loader can be switched off, but merged rows are hard to un-merge without a backup taken first                               | Nothing is lost, at the cost of two vocabularies and a mapping to maintain                                                      |
+
+**If the owner wants one line:** A if the sourced data is the product; B if the five cars must survive
+the transition; C only as a temporary bridge, and only once someone accepts writing a mapping for cars
+that do not exist on the other side.
+
+Nothing in this section is implemented. The branches that exist tonight change neither universe.

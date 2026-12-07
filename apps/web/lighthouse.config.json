@@ -10,7 +10,7 @@
     "/ar/studio/compare",
     "/en/studio/compare"
   ],
-  "runs": 3,
+  "runs": 5,
   "thresholds": {
     "performance": 0.9,
     "accessibility": 1,

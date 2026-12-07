@@ -152,6 +152,19 @@ same URL span 1138 ms to 38.5 ms, a 30x spread, so the median of three on a shar
 stable estimate at a 300 ms limit. The `/ar/cars` result this gate was added for was not the failure
 in that run: it passed again.
 
-Recommendation, not applied here because it changes the gate: raise `runs` from 3 to 5, or keep the
-median of 3 but record the spread and treat a single sample over the limit as unproven. Either is a
-robustness change, not a relaxation, but it is the owner's call, not a quiet edit in a red build.
+### The change this justified: five runs, same limits
+
+`runs` in `apps/web/lighthouse.config.json` goes from 3 to 5. Every threshold is untouched: LCP
+2500 ms, CLS 0.1, TBT 300 ms, and the composite floors of 0.90 / 1.00 / 0.95 / 1.00. A larger sample
+against the same limits measures the same standard more reliably; it does not lower it. There is no
+"two of three must fail" escape: if the median of five is over a limit, the gate is red.
+
+The evidence for the change, in one line each: inside run 47720340564 the three TBT samples for
+`/ar` spanned 1138.049 ms to 38.500 ms; `/ar` scored 1.00 with 44 ms TBT in run 47719765517 and
+0.870 with a 508.5 ms median in run 47720340564, on identical application code.
+
+Cost, measured rather than estimated: the two whole-workflow runs above took 4m26s and 4m46s. The
+Lighthouse step inside them covered 8 URLs at 3 runs each in roughly 100 s, so five runs adds about
+70 s to that job. The job's display name still says "median of 3"; renaming it needs a check of
+branch protection's required-check names, which this token cannot read, so it is left alone and
+recorded here instead.

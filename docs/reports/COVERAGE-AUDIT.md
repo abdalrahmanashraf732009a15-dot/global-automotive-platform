@@ -12,15 +12,15 @@ covered. The gate passes. Two things the percentage hides:
 are also the thinnest by branch, and for three of them the branch figure is far worse than the line
 figure:
 
-| File | Lines | Line % | Branch % |
-| --- | --- | --- | --- |
-| `src/media/image-processing.ts` | 26 | 73.1 | 56.8 |
-| `src/config/auth-throttle.ts` | 6 | 83.3 | 62.5 |
-| `src/media/storage.ts` | 15 | 86.7 | 50.0 |
-| `src/builds/builds.service.ts` | 21 | 90.5 | 90.0 |
-| `src/common/logger.ts` | 12 | 91.7 | 100.0 |
-| `src/media/media.controller.ts` | 41 | 92.7 | 50.0 |
-| `src/media/media-upload.service.ts` | 81 | 93.8 | 80.4 |
+| File                                | Lines | Line % | Branch % |
+| ----------------------------------- | ----- | ------ | -------- |
+| `src/media/image-processing.ts`     | 26    | 73.1   | 56.8     |
+| `src/config/auth-throttle.ts`       | 6     | 83.3   | 62.5     |
+| `src/media/storage.ts`              | 15    | 86.7   | 50.0     |
+| `src/builds/builds.service.ts`      | 21    | 90.5   | 90.0     |
+| `src/common/logger.ts`              | 12    | 91.7   | 100.0    |
+| `src/media/media.controller.ts`     | 41    | 92.7   | 50.0     |
+| `src/media/media-upload.service.ts` | 81    | 93.8   | 80.4     |
 
 `image-processing.ts` is the one that matters: it is the upload pipeline's resize/convert path, it
 has the lowest line coverage of anything in the API, and its branches are the format and size

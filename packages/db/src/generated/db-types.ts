@@ -290,6 +290,17 @@ export interface CustomizationOptions {
   updated_at: Generated<Timestamp>;
 }
 
+export interface DatasetBatches {
+  created_at: Generated<Timestamp>;
+  description: string;
+  file_count: number;
+  first_retrieved_at: Timestamp | null;
+  id: string;
+  last_retrieved_at: Timestamp | null;
+  manifest_sha256: string;
+  row_count: number;
+}
+
 export interface DatasetImportRejections {
   created_at: Generated<Timestamp>;
   details: Json | null;
@@ -304,9 +315,11 @@ export interface DatasetImportRejections {
 }
 
 export interface DatasetImportRuns {
+  batch_id: string | null;
   files_seen: Generated<number>;
   finished_at: Timestamp | null;
   id: Generated<string>;
+  manifest_sha256: string | null;
   notes: string | null;
   rows_inserted: Generated<number>;
   rows_rejected: Generated<number>;
@@ -618,7 +631,7 @@ export interface ProductionYears {
   id: Generated<string>;
   is_facelift: Generated<boolean>;
   market_id: string;
-  model_year: number;
+  model_year: number | null;
   notes: string | null;
   production_end: Timestamp | null;
   production_start: Timestamp | null;
@@ -925,6 +938,7 @@ export interface DB {
   customization_categories: CustomizationCategories;
   customization_options: CustomizationOptions;
   data_sources: DataSources;
+  dataset_batches: DatasetBatches;
   dataset_import_rejections: DatasetImportRejections;
   dataset_import_runs: DatasetImportRuns;
   dimensions: Dimensions;

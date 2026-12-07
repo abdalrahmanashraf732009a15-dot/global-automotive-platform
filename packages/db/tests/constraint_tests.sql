@@ -633,4 +633,22 @@ SELECT expect_reject_msg('0006: an import run with an unknown status is refused'
 SELECT expect_accept('0006: an import run with a known status is storable',
  $$INSERT INTO dataset_import_runs (source_path,status) VALUES ('data','completed')$$);
 
+
+-- ---------- 0007: a batch is a recorded object ----------
+SELECT expect_reject_msg('0007: a batch with no files is refused',
+ $$INSERT INTO dataset_batches (id,description,manifest_sha256,file_count,row_count)
+   VALUES ('b-empty','nothing',repeat('a',64),0,0)$$,
+ 'ck_batch_has_content');
+
+SELECT expect_accept('0007: a batch with content is storable',
+ $$INSERT INTO dataset_batches (id,description,manifest_sha256,file_count,row_count,first_retrieved_at,last_retrieved_at)
+   VALUES ('b-1','test batch',repeat('b',64),2,5,'2026-12-04','2026-12-05')$$);
+
+SELECT expect_reject('0007: an import run cannot name a batch that does not exist',
+ $$INSERT INTO dataset_import_runs (source_path,batch_id) VALUES ('data','b-missing')$$);
+
+SELECT expect_accept('0007: an import run can name a stored batch',
+ $$INSERT INTO dataset_import_runs (source_path,batch_id,manifest_sha256)
+   VALUES ('data','b-1',repeat('b',64))$$);
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

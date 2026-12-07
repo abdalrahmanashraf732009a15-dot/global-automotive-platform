@@ -1,21 +1,27 @@
-// Which measurement runs are stalled, the median of the rest, and the record of
-// every reading that led to it.
+// The Performance Gate's verdict, and the record of every reading behind it.
 //
-// A machine stalls: a swapped page, a contended CPU, a Chrome tab that lost its
-// WebGL context. The run that comes out of it is a real number and a bad
-// measurement, and with five runs one of them moves the median. A run is stalled
-// when its LCP is more than half again the fastest LCP in its own URL's set. The
-// median is taken over the runs that are left, and the gate refuses to report a
-// median at all when too few are left for one to mean anything.
+// The policy this file implements:
 //
-// The rule is a measurement-conditioning step, not a fix for a slow page. A page
-// that is genuinely slow in every run cannot be discarded: the fastest reading of
-// a uniformly slow set is itself slow, and the ratio is measured against it.
+// 1. Five real readings per URL, and all five enter the result. A reading is
+//    never removed to improve the outcome: there is no stall rule, no outlier
+//    trim, no best-of selection, and no retry that looks for a better set.
+// 2. The median of the five readings is compared with the approved threshold,
+//    exactly as before.
+// 3. Separately, and independently of the median, at least four of the five
+//    readings must meet the threshold. Three of five is a failure even when the
+//    median passes.
+// 4. A reading Lighthouse did not produce cannot pass and cannot be skipped: the
+//    measurement is incomplete, the gate fails, and the missing runs are named.
+// 5. A failed cycle is reported as a failure with its data. Nothing here retries
+//    it.
+//
+// The gate runs no warm-up pass, so reading 1 is the first visit to the page: the
+// first-visit experience is measured, not conditioned away.
 
 import { formatMetric, metricUnit } from './lighthouse-format.mjs';
 
-export const STALL_RATIO = 1.5;
-export const MIN_RUNS_AFTER_DISCARD = 3;
+export const RUNS_PER_URL = 5;
+export const REQUIRED_PASSING = 4;
 
 /** A reading that can be used: a real, finite number. */
 export function isMeasured(value) {
@@ -29,161 +35,116 @@ export function median(nums) {
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 }
 
-/**
- * The indices of the runs that stalled, judged on the series given.
- *
- * `series` holds one array per judged metric, each with one value per run, or
- * null where Lighthouse gave no value. A run is stalled when a value of it
- * exceeds the ratio times the fastest value of that same series, so one wild
- * metric is enough to drop the run it came from. Values exactly at the ratio are
- * kept: the rule is "exceeds", and a run that is only half again as slow is a
- * slow run, not a stall.
- *
- * Only values from the same series are ever compared, so two URLs cannot
- * influence each other: the caller passes one URL's runs at a time. A series
- * with fewer than two readings, or whose fastest reading is zero or negative,
- * cannot show a stall and is skipped rather than flagging everything.
- */
-export function stalledIndices(series, ratio = STALL_RATIO) {
-  const stalled = new Set();
-  for (const values of series) {
-    const known = values.filter(isMeasured);
-    if (known.length < 2) continue;
-    const fastest = Math.min(...known);
-    if (!(fastest > 0)) continue;
-    const cutoff = fastest * ratio;
-    values.forEach((v, i) => {
-      if (isMeasured(v) && v > cutoff) stalled.add(i);
-    });
-  }
-  return [...stalled].sort((a, b) => a - b);
-}
-
-/** Whether enough runs are left for a median to mean anything. */
-export function enoughRuns(keptCount, min = MIN_RUNS_AFTER_DISCARD) {
-  return keptCount >= min;
+/** Whether one reading meets its budget. 'atMost' for a time, 'atLeast' for a score. */
+export function meetsThreshold(value, limit, direction = 'atMost') {
+  if (!isMeasured(value)) return false;
+  return direction === 'atMost' ? value <= limit : value >= limit;
 }
 
 /**
  * One gated measurement for one URL, with every reading accounted for.
  *
  * `values` holds one entry per measured run, in run order, or null where
- * Lighthouse produced no value. `stalled` holds the run indices that stalled for
- * this URL, decided once from LCP and then applied to every metric, so a stalled
- * run never counts toward one metric while sitting out another.
+ * Lighthouse produced no value. Nothing is dropped: `readings` keeps all of them
+ * with their run number, their value and whether that value met the threshold, so
+ * the verdict can be recomputed from the record alone.
  *
- * The three ways a reading can be absent are kept apart, because they mean
- * different things: `discarded` (a value that exists and was dropped as a stall,
- * with its value kept in the record), `missing` (Lighthouse returned no value),
- * and the kept readings that entered the median. `direction` says which way the
- * budget runs: 'atMost' for a time, 'atLeast' for a category score.
+ * The verdict has two independent halves: the median must meet the threshold, and
+ * at least `required` of the readings must meet it. `complete` says whether every
+ * run produced a value; an incomplete set cannot pass, because a reading that does
+ * not exist is not a reading that passed.
  */
 export function buildRecord({
   id,
   values,
   limit,
   direction = 'atMost',
-  stalled = [],
-  minRuns = MIN_RUNS_AFTER_DISCARD,
-  ratio = STALL_RATIO,
+  runs = RUNS_PER_URL,
+  required = REQUIRED_PASSING,
 }) {
-  const kept = [];
-  const discarded = [];
-  const missing = [];
-  values.forEach((v, i) => {
-    const run = i + 1;
-    if (stalled.includes(i)) {
-      discarded.push({
-        run,
-        value: isMeasured(v) ? v : null,
-        reason: `stalled run: LCP above ${ratio}x the fastest run in this URL's set`,
-      });
-      return;
-    }
-    if (!isMeasured(v)) {
-      missing.push({ run, reason: 'Lighthouse returned no value for this metric' });
-      return;
-    }
-    kept.push({ run, value: v });
-  });
-  const med = kept.length ? median(kept.map((k) => k.value)) : null;
-  const sufficient = enoughRuns(kept.length, minRuns);
-  const pass = sufficient && med !== null && (direction === 'atMost' ? med <= limit : med >= limit);
+  const readings = values.map((value, i) => ({
+    run: i + 1,
+    value: isMeasured(value) ? value : null,
+    pass: meetsThreshold(value, limit, direction),
+  }));
+  const missing = readings
+    .filter((r) => r.value === null)
+    .map((r) => ({ run: r.run, reason: 'Lighthouse returned no value for this metric' }));
+  const complete = missing.length === 0;
+  const med = complete && readings.length ? median(readings.map((r) => r.value)) : null;
+  const passing = readings.filter((r) => r.pass).length;
+  const medianPass = med !== null && meetsThreshold(med, limit, direction);
+  const enoughPassing = passing >= required;
   return {
     id,
     direction,
     limit,
     totalRuns: values.length,
-    kept,
-    discarded,
+    expectedRuns: runs,
+    required,
+    readings,
     missing,
     median: med,
-    sufficient,
-    pass,
+    passing,
+    medianPass,
+    enoughPassing,
+    complete,
+    pass: complete && medianPass && enoughPassing,
   };
 }
 
-const show = (id, value) => `${formatMetric(id, value)}${metricUnit(id)}`;
+const show = (record, value) =>
+  record.direction === 'atLeast'
+    ? value.toFixed(2)
+    : `${formatMetric(record.id, value)}${metricUnit(record.id)}`;
 
 /**
- * The report a reviewer reads: per URL, per gated measurement, the runs that were
- * measured, the runs that were thrown away with their values and the reason, the
- * runs Lighthouse gave no value for, the readings that entered the median, and
- * the median against its budget. It is written to the job summary and the same
- * data goes to the artifact, so the two cannot disagree.
+ * The report a reviewer reads: the policy in one paragraph, the verdict for every
+ * gated measurement of every URL, and then the five readings behind each of them.
+ * The same records are written to gate-summary.json, so the summary and the
+ * artifact cannot disagree, and a reader can recompute every median and every
+ * count from the numbers printed here.
  */
 export function renderSummaryMarkdown(gate) {
   const lines = [
-    '### Lighthouse runs',
+    '### Performance gate: five readings per URL, four of five must pass',
     '',
-    `Runs per URL: ${gate.runsPerUrl} measured plus ${gate.warmupRuns} unmeasured warm-up pass. A run is stalled when its LCP exceeds ${gate.stallRatio}x the fastest LCP in that URL's own set; a stalled run is discarded before the median, from every metric of that URL. At least ${gate.minRunsAfterDiscard} measured runs must remain or the gate fails rather than report a median.`,
+    `Every URL is measured ${gate.runsPerUrl} times and all ${gate.runsPerUrl} readings count. The median is compared with the approved threshold, and separately at least ${gate.requiredPassing} of the ${gate.runsPerUrl} readings must meet it. No reading is discarded and no warm-up pass is run, so reading 1 is a first visit. A failed cycle is reported with its data; it is not retried.`,
     '',
-    '| URL | measurement | runs | kept | discarded | missing | median | budget | result |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    '| URL | measurement | readings | meet threshold | median | budget | result |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
   ];
-  // A category score is a 0 to 1 number with no unit; a Core Web Vital is a time
-  // in milliseconds or a unitless shift. The formatter is chosen by the direction
-  // the budget runs, so a score is never printed with "ms" after it.
-  const fmt = (rec, value) =>
-    rec.direction === 'atLeast' ? value.toFixed(2) : show(rec.id, value);
   for (const url of gate.urls) {
     for (const rec of [...url.metrics, ...url.categories]) {
-      const med = rec.median === null ? 'no median' : fmt(rec, rec.median);
+      const med = rec.median === null ? 'incomplete' : show(rec, rec.median);
       const budget =
-        rec.direction === 'atMost' ? `<= ${fmt(rec, rec.limit)}` : `>= ${rec.limit.toFixed(2)}`;
-      const result = rec.sufficient ? (rec.pass ? 'PASS' : 'FAIL') : 'FAIL (too few runs)';
+        rec.direction === 'atMost' ? `<= ${show(rec, rec.limit)}` : `>= ${rec.limit.toFixed(2)}`;
+      const result = rec.pass ? 'PASS' : 'FAIL';
       lines.push(
-        `| \`${url.url}\` | ${rec.id} | ${rec.totalRuns} | ${rec.kept.length} | ${rec.discarded.length} | ${rec.missing.length} | ${med} | ${budget} | ${result} |`,
+        `| \`${url.url}\` | ${rec.id} | ${rec.totalRuns} | ${rec.passing} of ${rec.totalRuns} | ${med} | ${budget} | ${result} |`,
       );
     }
   }
-  const withDiscards = gate.urls.filter((u) => u.metrics.some((m) => m.discarded.length));
-  lines.push('', '#### Discarded readings', '');
-  if (!withDiscards.length) {
-    lines.push('None: no run was discarded in this run.');
-  } else {
-    for (const url of withDiscards) {
-      const lcp = url.metrics.find((m) => m.discarded.length) ?? url.metrics[0];
-      for (const d of lcp.discarded) {
-        lines.push(
-          `- \`${url.url}\` run ${d.run}: LCP ${show('largest-contentful-paint', d.value)}, discarded (${d.reason}). Kept LCP readings: ${lcp.kept.map((k) => show('largest-contentful-paint', k.value)).join(', ')}.`,
-        );
-      }
-    }
-  }
-  lines.push('', '#### Warm-up passes, not measured', '');
+  lines.push('', '#### The five readings behind each number', '');
   for (const url of gate.urls) {
-    const warmup = url.warmup ?? {};
-    // A warm-up that threw produced no value at all. That is different from one
-    // that ran and gave no LCP, and it is the case a reader needs to see, because
-    // it means the first pass of that URL never completed.
-    const note = warmup.error
-      ? `warm-up pass FAILED (${warmup.error})`
-      : warmup.lcp === null || warmup.lcp === undefined
-        ? 'no LCP value'
-        : `LCP ${show('largest-contentful-paint', warmup.lcp)}`;
-    lines.push(`- \`${url.url}\`: ${note}, excluded from every count and median above.`);
+    lines.push(`\`${url.url}\``);
+    for (const rec of [...url.metrics, ...url.categories]) {
+      const values = rec.readings
+        .map((r) => (r.value === null ? `run ${r.run} no value` : show(rec, r.value)))
+        .join(', ');
+      const med = rec.median === null ? 'no median (incomplete)' : show(rec, rec.median);
+      const why = rec.pass
+        ? 'PASS'
+        : !rec.complete
+          ? 'FAIL (a reading is missing)'
+          : !rec.medianPass
+            ? 'FAIL (median over budget)'
+            : 'FAIL (fewer than ' + rec.required + ' readings meet the threshold)';
+      lines.push(
+        `- ${rec.id}: ${values}; median ${med} against ${rec.direction === 'atMost' ? 'at most' : 'at least'} ${show(rec, rec.limit)}; ${rec.passing} of ${rec.totalRuns} meet it; ${why}`,
+      );
+    }
+    lines.push('');
   }
-  lines.push('');
   return lines.join('\n');
 }

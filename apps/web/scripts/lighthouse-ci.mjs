@@ -1,17 +1,19 @@
-// Lighthouse CI gate: runs each URL N times, takes the median per category and
+// Lighthouse CI gate: runs each URL five times, takes the median per category and
 // per Core Web Vital, and fails if any median misses the thresholds in
-// lighthouse.config.json.
+// lighthouse.config.json. Separately, and independently of the median, at least
+// four of the five readings must meet the threshold for every gated measurement.
 //
-// Every run counts. There is no warm-up pass and no discarded first reading: the
-// five runs per URL include the first one, and that first run is a first visit to
-// the page, with a cold browser, a route the server compiles on that request and
-// a profile that has not settled. The gate therefore measures the first-visit
+// Every run counts. There is no warm-up pass, no discarded reading and no retry:
+// the five runs per URL include the first one, and that first run is a first visit
+// to the page, with a cold browser, a route the server compiles on that request
+// and a profile that has not settled. The gate therefore measures the first-visit
 // experience instead of conditioning it away, and a regression that only a
 // first-time visitor sees is a regression this gate can fail on.
 //
 // The rule this file follows, stated once: the primary measurement starts from
-// the first visit, and no warm-up mechanism may exclude it. A warm-visit
-// experiment is a different question and must not feed this verdict.
+// the first visit, no warm-up mechanism may exclude it, and no reading is ever
+// removed to improve the result. A warm-visit experiment is a different question
+// and must not feed this verdict.
 //
 // The category score is a weighted composite, so a bad LCP can hide behind a
 // good TBT; the metric thresholds gate what a visitor actually feels.
@@ -19,7 +21,7 @@
 // Chrome flags below run WebGL through SwiftShader (software), so /studio
 // scores stay labelled EMULATED and are not a production performance claim.
 import lighthouse from 'lighthouse';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import {
   appendFileSync,
   mkdirSync,
@@ -30,18 +32,19 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { formatMetric, metricUnit } from './lighthouse-format.mjs';
+import { measureUrl } from './run-measure.mjs';
 import {
-  MIN_RUNS_AFTER_DISCARD,
-  STALL_RATIO,
+  REQUIRED_PASSING,
+  RUNS_PER_URL,
   buildRecord,
   renderSummaryMarkdown,
-  stalledIndices,
 } from './run-stats.mjs';
 
 const configPath =
   process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
 const cfg = JSON.parse(readFileSync(configPath, 'utf8'));
 const chromePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
+const runs = cfg.runs ?? RUNS_PER_URL;
 
 async function launchChrome() {
   const proc = spawn(chromePath, [
@@ -64,6 +67,17 @@ async function launchChrome() {
     setTimeout(() => reject(new Error('chrome DevTools port timeout')), 30000);
   });
   return { proc, port };
+}
+
+// The browser that produced the numbers, recorded so a reviewer can compare runs.
+// A value that cannot be read is recorded as null, never guessed.
+function chromeVersion() {
+  try {
+    const out = spawnSync(chromePath, ['--version'], { encoding: 'utf8' });
+    return out.status === 0 ? out.stdout.trim() : null;
+  } catch {
+    return null;
+  }
 }
 
 // Resolve ":first-vehicle" to the first seeded vehicle id from the running API,
@@ -95,103 +109,113 @@ const lighthouseOptions = {
   logLevel: 'error',
 };
 // Every gated measurement of every URL, with every reading that led to its
-// median. The same object is written to gate-summary.json in the artifact and
+// verdict. The same object is written to gate-summary.json in the artifact and
 // rendered into the job summary, so the log, the summary and the artifact cannot
-// disagree about a number.
+// disagree about a number, and a reviewer can recompute every median from what
+// was uploaded.
 const gate = {
-  runsPerUrl: cfg.runs,
-  warmupRuns: 1,
-  stallRatio: STALL_RATIO,
-  minRunsAfterDiscard: MIN_RUNS_AFTER_DISCARD,
+  policy: {
+    runsPerUrl: runs,
+    requiredPassing: REQUIRED_PASSING,
+    discardedReadings: 0,
+    warmupRuns: 0,
+    thresholds: cfg.thresholds,
+    metricThresholds: cfg.metricThresholds ?? {},
+  },
+  commit: {
+    sha: process.env.GITHUB_SHA ?? null,
+    ref: process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME || null,
+    runId: process.env.GITHUB_RUN_ID ?? null,
+    runAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null,
+    workflow: process.env.GITHUB_WORKFLOW ?? null,
+    job: process.env.GITHUB_JOB ?? null,
+  },
+  measuredAt: new Date().toISOString(),
+  environment: {
+    node: process.version,
+    platform: `${process.platform}-${process.arch}`,
+    chrome: chromeVersion(),
+    lighthouse: null,
+    userAgent: null,
+    benchmarkIndex: null,
+    runner: process.env.RUNNER_NAME ?? null,
+  },
   failed: false,
   urls: [],
 };
+const metricIds = Object.keys(cfg.metricThresholds ?? {});
 try {
   for (const path of cfg.urls) {
     const url = cfg.baseUrl.replace(/\/$/, '') + path;
-    // Run 1 is the first visit: nothing is run before it and nothing is thrown
-    // away after it. The five readings that follow are all of the same page.
-    const runs = [];
-    for (let i = 0; i < cfg.runs; i++) {
-      const res = await lighthouse(url, lighthouseOptions);
-      runs.push(res.lhr);
-    }
-    const safe = path.replaceAll('/', '_').replace(/^_/, '') || 'root';
-    // Every measured run is kept, one file per run, not only the last one. A
-    // single report per URL made the median impossible to check after the fact:
-    // the runs it was taken over no longer existed anywhere. The artifact is the
-    // evidence, so all of them go in.
-    runs.forEach((lhr, i) => {
-      writeFileSync(join(reportDir, `lh_${safe}-run${i + 1}.json`), JSON.stringify(lhr, null, 2));
+    // Run 1 is the first visit: nothing is run before it, nothing is thrown away
+    // after it, and no pass is repeated because its reading was not liked.
+    const { lhrs, files } = await measureUrl({
+      path,
+      url,
+      runs,
+      lighthouse,
+      options: lighthouseOptions,
+      reportDir,
     });
-
-    const metricIds = Object.keys(cfg.metricThresholds ?? {});
-    const metricValues = new Map(
-      metricIds.map((id) => [
-        id,
-        runs.map((r) => {
-          const a = r.audits?.[id];
-          return typeof a?.numericValue === 'number' ? a.numericValue : null;
-        }),
-      ]),
-    );
-    // A stall is judged on LCP alone, once per URL, and the verdict is applied to
-    // every metric of that URL. Judging each metric separately let a near-zero
-    // CLS flag runs and eat the set; the run that stalled is the run whose paint
-    // was late, so LCP decides and the other metrics follow it.
-    const stalled = stalledIndices([metricValues.get('largest-contentful-paint') ?? []]);
+    if (gate.environment.lighthouse === null) {
+      gate.environment.lighthouse = lhrs[0].lighthouseVersion ?? null;
+      gate.environment.userAgent = lhrs[0].userAgent ?? null;
+      gate.environment.benchmarkIndex = lhrs[0].environment?.benchmarkIndex ?? null;
+    }
     const metrics = metricIds.map((id) =>
       buildRecord({
         id,
-        values: metricValues.get(id),
+        values: lhrs.map((l) => {
+          const a = l.audits?.[id];
+          return typeof a?.numericValue === 'number' ? a.numericValue : null;
+        }),
         limit: cfg.metricThresholds[id],
-        stalled,
+        runs,
       }),
     );
     const categories = Object.entries(cfg.thresholds).map(([cat, limit]) =>
       buildRecord({
         id: cat,
-        values: runs.map((r) => r.categories?.[cat]?.score ?? null),
+        values: lhrs.map((l) => l.categories?.[cat]?.score ?? null),
         limit,
         direction: 'atLeast',
-        stalled,
+        runs,
       }),
     );
     for (const rec of [...metrics, ...categories]) {
       if (!rec.pass) gate.failed = true;
       const unit = rec.direction === 'atMost' ? metricUnit(rec.id) : '';
+      const shown = rec.readings
+        .map((r) =>
+          r.value === null
+            ? `run ${r.run}=no value`
+            : `${rec.direction === 'atMost' ? formatMetric(rec.id, r.value) + unit : r.value.toFixed(2)}`,
+        )
+        .join(', ');
       const med =
         rec.median === null
-          ? 'no median'
+          ? 'no median (incomplete)'
           : rec.direction === 'atMost'
             ? `${formatMetric(rec.id, rec.median)}${unit}`
             : rec.median.toFixed(2);
-      const result = !rec.sufficient ? 'FAIL (too few runs left)' : rec.pass ? 'PASS' : 'FAIL';
-      const kept = rec.kept.map((k) => k.value.toFixed(3)).join(', ') || 'none';
-      const dropped =
-        rec.discarded
-          .map((d) => `run ${d.run}=${d.value === null ? 'no value' : d.value.toFixed(3)}`)
-          .join(', ') || 'none';
-      const missing = rec.missing.map((m) => m.run).join(', ') || 'none';
       console.log(
-        `${path} ${rec.id}: median ${med} (limit ${rec.limit}${unit}) ${result}; kept [${kept}] discarded [${dropped}] missing runs [${missing}]`,
+        `${path} ${rec.id}: readings [${shown}]; median ${med} (limit ${rec.limit}${unit}); ${rec.passing} of ${rec.totalRuns} meet the threshold; ${rec.pass ? 'PASS' : 'FAIL'}`,
       );
     }
     const bad = new Map();
-    for (const r of runs) {
-      for (const a of Object.values(r.audits)) {
+    for (const l of lhrs) {
+      for (const a of Object.values(l.audits ?? {})) {
         if (a.score !== null && a.score < 1 && a.scoreDisplayMode !== 'informative') {
           bad.set(a.id, `${a.id} (${a.score}) ${a.displayValue ?? ''}`);
         }
       }
     }
-    if (bad.size) console.log(`${path} audits below 1: ${[...bad.values()].join(' | ')}`);
-    gate.urls.push({
-      url: path,
-      warmup: { lcp: warmupLcp, error: warmupError },
-      metrics,
-      categories,
-    });
+    if (bad.size) {
+      console.log(
+        `${path} audits below 1 in at least one of the five readings: ${[...bad.values()].join(' | ')}`,
+      );
+    }
+    gate.urls.push({ url: path, reports: files, metrics, categories });
   }
 } finally {
   proc.kill('SIGKILL');

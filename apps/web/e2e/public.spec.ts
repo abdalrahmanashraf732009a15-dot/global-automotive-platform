@@ -121,7 +121,7 @@ test.describe('language switch, RTL and keyboard', () => {
     const res = await page.goto('/ar/no-such-page');
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toHaveText('404');
-    await expect(page.locator('.nf-title')).toHaveText('الصفحة مش موجودة');
+    await expect(page.locator('.nf-title')).toHaveText('الصفحة غير موجودة');
   });
 });
 

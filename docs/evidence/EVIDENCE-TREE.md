@@ -28,7 +28,7 @@ Read from the two merged heads and from `origin/main` on 2026-12-06.
 | `docs/evidence/lighthouse/lh_*.json` (8 loose files)              | dropped     | No head and no run in the filename or in the file, so they cannot be attributed to a commit. Four of them are already on `main`. The gate script now empties the report directory before each run so leftovers stop riding along in the artifact. |
 | `docs/evidence/lighthouse/lighthouse-console-LOCAL-38233df.txt`   | kept        | Console of the owner's local gate run, with the head in the name.                                                          |
 | `docs/evidence/lighthouse/owner-pc-38233df.md`                    | kept        | The only record of the owner-PC row.                                                                                       |
-| `docs/evidence/lighthouse/real-device.md` | kept | The /studio/measure real-device row's own note. It is still empty, and the 2026-12-04 run did not come from it. |
+| `docs/evidence/lighthouse/real-device.md` | kept | The /studio/measure real-device row's own note. The row is filled; the three runs were taken at head `8525b8b` on the owner's own device. The 2026-12-04 run did not come from it. |
 | `docs/evidence/lighthouse/reviewer-sandbox.md`                    | kept        | The reviewer's sandbox row.                                                                                                |
 | `docs/evidence/studio/studio-spec-console-LOCAL-38233df.txt`      | kept        | Console of the studio spec at that head.                                                                                   |
 

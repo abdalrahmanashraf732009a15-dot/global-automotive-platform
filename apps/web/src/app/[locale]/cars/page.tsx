@@ -6,6 +6,7 @@ import PageShell from '@/components/PageShell';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
 import { completenessByModel } from '@/lib/completeness';
 import { creditsFor, photoForVehicle, photoManifest } from '@/lib/car-photos';
+import { PHOTO_META } from '@/lib/photo-meta';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -73,6 +74,12 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   }
   /* A sourced picture carries its author, licence and source wherever it is shown. */
   const credits = creditsFor(photos);
+  /* The first card is the page's largest paint. Its file is announced in the head, in the
+     WebP the card offers first, so the fetch starts with the document instead of after
+     layout has run. Only the first one is preloaded; the rest stay lazy. */
+  const firstShown = [...items].filter((v) => photos[v.id]).sort((a, b) => b.year - a.year)[0];
+  const firstPhoto = firstShown ? photos[firstShown.id] : undefined;
+  const preloadHref = firstPhoto ? (PHOTO_META[firstPhoto]?.webp ?? firstPhoto) : undefined;
   const logos: Record<string, string> = {};
   for (const v of items) {
     const l = LOGOS[v.make.toLowerCase()];
@@ -81,6 +88,9 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
 
   return (
     <PageShell>
+      {preloadHref ? (
+        <link rel="preload" as="image" href={preloadHref} fetchPriority="high" />
+      ) : null}
       <section className="cat-hero">
         <div>
           <h1>

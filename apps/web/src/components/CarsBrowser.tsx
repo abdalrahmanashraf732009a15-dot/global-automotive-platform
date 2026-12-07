@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { filterByMake } from '@/lib/car-filter';
 import { countKey } from '@/lib/plural';
+import { PHOTO_META } from '@/lib/photo-meta';
 import type { VehicleSummary } from '@/lib/api';
 import type { PhotoCredit } from '@/lib/car-photos';
 import { FavoriteButton } from './werks/FavoriteButton';
@@ -235,7 +236,7 @@ export function CarsListView({
           <p className="cat-empty">{t('empty')}</p>
         ) : (
           <ul className="cat-grid">
-            {shown.map((v) => {
+            {shown.map((v, i) => {
               const photo = photos?.[v.id];
               const logo = logos?.[v.make.toLowerCase()];
               const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
@@ -261,7 +262,23 @@ export function CarsListView({
 
                     {photo ? (
                       <div className="car-media">
-                        <img src={photo} alt={`${v.make} ${v.model} ${v.year}`} loading="lazy" />
+                        <picture>
+                          {PHOTO_META[photo] ? (
+                            <source type="image/webp" srcSet={PHOTO_META[photo].webp} />
+                          ) : null}
+                          {/* The first card is the page's largest paint, so it is fetched at
+                              high priority with its real pixel size known up front. Every
+                              later card stays lazy. */}
+                          <img
+                            src={photo}
+                            alt={`${v.make} ${v.model} ${v.year}`}
+                            width={PHOTO_META[photo]?.w}
+                            height={PHOTO_META[photo]?.h}
+                            loading={i === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={i === 0 ? 'high' : 'auto'}
+                            decoding="async"
+                          />
+                        </picture>
                       </div>
                     ) : null}
 

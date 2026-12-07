@@ -2614,6 +2614,11 @@ footer {
   overflow: hidden;
   background: #0b0c10;
 }
+.car-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .car-media img {
   display: block;
   width: 100%;
@@ -4154,4 +4159,12 @@ footer {
 .car-credit a {
   color: inherit;
   text-decoration: underline;
+}
+
+/* Blocks that sit below the fold on the studio page: the browser skips their layout and
+   paint until they scroll into view, which keeps the first paint's main-thread work to
+   the hero. The intrinsic size keeps the scrollbar and the page height stable. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }

@@ -149,18 +149,20 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           prerenders: a prerendered page keeps its metadata in <head>, while a
           dynamically rendered one streams it into <body> where Lighthouse's
           meta-description audit does not see it. */}
-      <StudioPresetsFromParams
-        labels={{
-          title: t('presets.title'),
-          interior: t('presets.interior'),
-          exterior: t('presets.exterior'),
-          none: t('presets.none'),
-          loading: t('presets.loading'),
-          codes: t.raw('presets.codes') as Record<string, string>,
-        }}
-      />
+      <div className="cv-auto">
+        <StudioPresetsFromParams
+          labels={{
+            title: t('presets.title'),
+            interior: t('presets.interior'),
+            exterior: t('presets.exterior'),
+            none: t('presets.none'),
+            loading: t('presets.loading'),
+            codes: t.raw('presets.codes') as Record<string, string>,
+          }}
+        />
+      </div>
 
-      <ul className="std-features">
+      <ul className="std-features cv-auto">
         {features.map((f) => (
           <li key={f.key} className="std-feature">
             <FeatureIcon name={f.key} />

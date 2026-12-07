@@ -168,3 +168,30 @@ Lighthouse step inside them covered 8 URLs at 3 runs each in roughly 100 s, so f
 70 s to that job. The job's display name still says "median of 3"; renaming it needs a check of
 branch protection's required-check names, which this token cannot read, so it is left alone and
 recorded here instead.
+
+## The first-load JS budget (added 2026-12-07)
+
+The build job captured the `next build` route table for its job summary and nothing checked it, so a
+page could grow without limit and the build stayed green. `apps/web/bundle-budget.json` now holds a
+baseline per route, `apps/web/scripts/check-bundle-budget.mjs` reads the same table CI already
+captures, and the web build job runs it right after the build.
+
+Baselines, measured in run 47725235638 on `fcd0432c`, in kB of first-load JS: `/cars` 120,
+`/cars/[id]` 107, `/studio` 105, `/studio/measure` 106, `/studio/compare` 103, `/admin` 103,
+`/admin/users` 117, `/admin/moderation` 117, `/admin/parts` 103, `/login` 117, `/[locale]` 106,
+`/_not-found` 104, the three `/api` handlers 103 each, `/icon.svg` 0, `/robots.txt` 103, and the
+chunk shared by every route 103. A route may grow by `allowanceKb` (8) before the gate fails.
+
+It fails in three ways, and the third is what makes it worth having:
+
+1. a route above baseline + allowance;
+2. a route with no baseline, so a new page cannot slip in unmeasured;
+3. a log with no route table at all, so a broken build log cannot pass a gate that measured nothing.
+
+On its first run it failed on six routes with no baseline (`/[locale]/login`, the three `/api`
+handlers, `/icon.svg`, `/robots.txt`). That was the gate working, not a regression; those baselines
+come from that run's own table.
+
+The numbers are kilobytes of JavaScript parsed before first paint, not a performance score. The
+`/ar/cars` LCP work above is a separate measurement and the two gates do not substitute for each
+other.

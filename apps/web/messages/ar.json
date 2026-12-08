@@ -68,6 +68,7 @@
     "bodyStyle_MPV": "متعددة الأغراض",
     "bodyStyle_Pickup": "بيك أب",
     "bodyStyle_Coupe": "كوبيه",
+    "bodyStyle_Roadster": "رودستر",
     "facetOption": "⁦{label}⁩ (⁦{count}⁩)",
     "bodyStyleMissing": "⁦{count}⁩ سيارة لا تنشر نوع هيكلها، ولا تظهر عند الفلترة بنوع الهيكل.",
     "yearAny": "كل السنوات",

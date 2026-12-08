@@ -27,26 +27,57 @@ type Props = {
  * fix for both, and it is the same form in both languages.
  */
 /** The order a shopper expects shapes in, rather than the order the counts happen to sort to. */
-const BODY_STYLE_ORDER = ['Sedan', 'SUV', 'Crossover', 'Hatchback', 'MPV', 'Pickup', 'Coupe'];
+const BODY_STYLE_ORDER = [
+  'Sedan',
+  'SUV',
+  'Crossover',
+  'Hatchback',
+  'MPV',
+  'Pickup',
+  'Coupe',
+  'Roadster',
+];
+
+/** One shape, one label, whatever case the row was imported with: the catalogue holds both
+ *  "SUV" and "suv", and a shopper must not be offered the same body style twice. The API
+ *  matches the filter case-insensitively, so the canonical value still finds both. */
+const canonicalBodyStyle = (value: string): string => {
+  const text = value.trim();
+  const known = BODY_STYLE_ORDER.find((x) => x.toLowerCase() === text.toLowerCase());
+  if (known) return known;
+  return text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : text;
+};
 
 export default function VehicleFilters({ basePath, query, brands, markets, facets }: Props) {
   const t = useTranslations('cars');
-  const bodyStyles = [...(facets?.bodyStyle ?? [])].sort((a, b) => {
+  const mergedBodyStyles = new Map<string, { value: string; count: number }>();
+  for (const b of facets?.bodyStyle ?? []) {
+    const value = canonicalBodyStyle(b.value);
+    const key = value.toLowerCase();
+    const prev = mergedBodyStyles.get(key);
+    mergedBodyStyles.set(key, { value, count: (prev?.count ?? 0) + b.count });
+  }
+  const bodyStyles = [...mergedBodyStyles.values()].sort((a, b) => {
     const ia = BODY_STYLE_ORDER.indexOf(a.value);
     const ib = BODY_STYLE_ORDER.indexOf(b.value);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.value.localeCompare(b.value);
   });
   // A selected value that has no rows under the current filters still belongs in the list, or
   // the form would silently drop the filter the URL is carrying.
-  if (query.bodyStyle && !bodyStyles.some((b) => b.value === query.bodyStyle)) {
-    bodyStyles.push({ value: query.bodyStyle, count: 0 });
+  if (
+    query.bodyStyle &&
+    !bodyStyles.some((b) => b.value.toLowerCase() === query.bodyStyle!.toLowerCase())
+  ) {
+    bodyStyles.push({ value: canonicalBodyStyle(query.bodyStyle), count: 0 });
   }
   const years = [...(facets?.year ?? [])].sort((a, b) => b.value - a.value);
   if (query.year !== undefined && !years.some((y) => y.value === query.year)) {
     years.push({ value: query.year, count: 0 });
   }
-  const bodyStyleLabel = (value: string): string =>
-    t.has(`bodyStyle_${value}`) ? t(`bodyStyle_${value}`) : value;
+  const bodyStyleLabel = (value: string): string => {
+    const canonical = canonicalBodyStyle(value);
+    return t.has(`bodyStyle_${canonical}`) ? t(`bodyStyle_${canonical}`) : canonical;
+  };
   return (
     <form
       method="get"
@@ -114,7 +145,11 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
       </p>
       <p>
         <label htmlFor="bodyStyle">{t('bodyStyle')}</label>
-        <select id="bodyStyle" name="bodyStyle" defaultValue={query.bodyStyle ?? ''}>
+        <select
+          id="bodyStyle"
+          name="bodyStyle"
+          defaultValue={query.bodyStyle ? canonicalBodyStyle(query.bodyStyle) : ''}
+        >
           <option value="">{t('bodyStyleAny')}</option>
           {bodyStyles.map((b) => (
             <option key={b.value} value={b.value}>

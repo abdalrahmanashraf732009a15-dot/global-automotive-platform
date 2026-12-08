@@ -68,6 +68,7 @@
     "bodyStyle_MPV": "MPV",
     "bodyStyle_Pickup": "Pickup",
     "bodyStyle_Coupe": "Coupe",
+    "bodyStyle_Roadster": "Roadster",
     "facetOption": "{label} ({count})",
     "bodyStyleMissing": "{count} cars publish no body style and are not shown when you filter by body style.",
     "yearAny": "Any year",

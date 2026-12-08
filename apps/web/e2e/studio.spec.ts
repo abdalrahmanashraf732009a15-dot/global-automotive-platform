@@ -74,3 +74,159 @@ test.describe('memory leaks', () => {
     expect(after.textures).toBe(baseline.textures);
   });
 });
+
+/**
+ * Regression tests for three measured studio defects fixed on this branch. Each one fails
+ * on the code before its fix:
+ *
+ * - the wheel mount derived one anchor from a box around all four wheels (so the box was the
+ *   whole car and every clone landed in the middle of it), which is why Aero and Five-spoke
+ *   looked identical and the arches were empty;
+ * - the quality ladder was capped at the device pixel ratio, so at DPR 1 every level drew at
+ *   1x and the control changed nothing but shadows;
+ * - the paint control stayed enabled on a body whose colour is a baked texture, where a
+ *   colour can only tint the photo.
+ *
+ * The wheel assertions are geometry, not pixels: they read the clone count, the distance
+ * between the two furthest clones and the geometry the clones carry off the viewer's own
+ * read-only surface, so they cannot pass by accident on a different model or a lucky frame.
+ */
+type StudioNumbers = {
+  __studio?: Record<string, number | string>;
+};
+
+async function openViewer(page: import('@playwright/test').Page, locale = 'en') {
+  await page.goto(`/${locale}/studio`);
+  const launch = page.locator('section').getByRole('button').first();
+  await expect(launch).toBeVisible({ timeout: 30_000 });
+  await launch.click();
+  await page.waitForFunction(() => window.__studio?.ready === 1, null, { timeout: 60_000 });
+}
+
+async function selectModel(page: import('@playwright/test').Page, model: string) {
+  await page.locator('select').nth(0).selectOption(model);
+  await page.waitForFunction(
+    (m) => window.__studio?.model === m && window.__studio?.ready === 1,
+    model,
+    { timeout: 60_000 },
+  );
+}
+
+test.describe('wheel mount', () => {
+  test('the replacement wheels are mounted at four corners, and Aero and Five-spoke differ', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await openViewer(page);
+    // A high LOD keeps the original wheel geometry large enough to locate, and stops the
+    // auto ladder from changing the model underneath the assertions.
+    await page.locator('select').nth(5).selectOption('0');
+    const wheelSelect = page.locator('select').nth(2);
+
+    for (const model of ['coupe', 'suv']) {
+      if (model !== 'coupe') await selectModel(page, model);
+      await wheelSelect.selectOption('aero');
+      await page.waitForFunction(() => (window.__studio?.wheelClones ?? 0) === 4, null, {
+        timeout: 60_000,
+      });
+      const mounted = await page.evaluate(() => {
+        const s = (window as unknown as StudioNumbers).__studio ?? {};
+        return {
+          clones: Number(s.wheelClones),
+          spread: Number(s.wheelSpreadM),
+          triangles: Number(s.wheelTriangles),
+        };
+      });
+      // four wheels, not four copies in one place: the furthest pair of centres spans a car,
+      // where the stacked clones measured 0.08 m apart
+      expect(mounted.clones).toBe(4);
+      expect(mounted.spread).toBeGreaterThan(1);
+      expect(mounted.triangles).toBeGreaterThan(0);
+
+      await wheelSelect.selectOption('spoke');
+      await page.waitForFunction(
+        (before) => {
+          const s = (window as unknown as StudioNumbers).__studio ?? {};
+          return Number(s.wheelClones) === 4 && Number(s.wheelTriangles) !== before;
+        },
+        mounted.triangles,
+        { timeout: 60_000 },
+      );
+      const spoke = await page.evaluate(() =>
+        Number((window as unknown as StudioNumbers).__studio?.wheelTriangles),
+      );
+      // the two wheel files carry different geometry (1472 and 1820 triangles); before the
+      // fix both mounted nothing, so both numbers were the same
+      expect(spoke).not.toBe(mounted.triangles);
+
+      await wheelSelect.selectOption('original');
+      await page.waitForFunction(() => (window.__studio?.wheelClones ?? -1) === 0, null, {
+        timeout: 60_000,
+      });
+    }
+  });
+});
+
+test.describe('quality ladder', () => {
+  test('low, medium and high change the drawing buffer of a fixed canvas box', async ({ page }) => {
+    test.setTimeout(120_000);
+    await openViewer(page);
+    const box = await page.evaluate(() => {
+      const c = document.querySelector('canvas');
+      return c ? { w: c.clientWidth, h: c.clientHeight } : null;
+    });
+    expect(box).not.toBeNull();
+    const ladder: [string, number][] = [
+      ['low', 1],
+      ['medium', 1.5],
+      ['high', 2],
+    ];
+    for (const [level, multiple] of ladder) {
+      await page.locator('select').nth(4).selectOption(level);
+      const expected = {
+        w: Math.round((box as { w: number }).w * multiple),
+        h: Math.round((box as { h: number }).h * multiple),
+      };
+      await page.waitForFunction(
+        (want) => {
+          const c = document.querySelector('canvas');
+          return !!c && Math.abs(c.width - want.w) <= 2 && Math.abs(c.height - want.h) <= 2;
+        },
+        expected,
+        { timeout: 30_000 },
+      );
+      const got = await page.evaluate(() => {
+        const c = document.querySelector('canvas');
+        return c ? { w: c.width, h: c.height } : null;
+      });
+      // the backing store itself, not a state variable: before the fix all three were 1x
+      expect(got?.w).toBeGreaterThanOrEqual(expected.w - 2);
+      expect(got?.w).toBeLessThanOrEqual(expected.w + 2);
+      expect(got?.h).toBeGreaterThanOrEqual(expected.h - 2);
+      expect(got?.h).toBeLessThanOrEqual(expected.h + 2);
+    }
+  });
+});
+
+test.describe('paint control', () => {
+  test('disabled with a reason on a baked-texture body, enabled on the coupe, in both locales', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const reason = { en: /baked texture/i, ar: /مخبوزة/ };
+    for (const locale of ['en', 'ar'] as const) {
+      await openViewer(page, locale);
+      const paint = page.locator('select').nth(1);
+      const note = page.locator('[data-no-paint]');
+
+      // the negative case: the coupe is paintable, so nothing is disabled and nothing is said
+      await expect(paint).toBeEnabled();
+      await expect(note).toHaveCount(0);
+
+      await selectModel(page, 'suv');
+      await expect(paint).toBeDisabled({ timeout: 30_000 });
+      await expect(note).toBeVisible();
+      await expect(note).toContainText(reason[locale]);
+    }
+  });
+});

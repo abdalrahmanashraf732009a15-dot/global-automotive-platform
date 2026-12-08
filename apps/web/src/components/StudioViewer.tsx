@@ -107,6 +107,8 @@ type Props = {
     canvasHint: string;
     webglUnavailable: string;
     contextLost: string;
+    /** Shown beside the paint control when the model's body is a baked texture. */
+    noPaint: string;
     /** Localised names for the fallback camera presets, keyed by preset code. */
     presetCodes: Record<string, string>;
     /** True when the page rendered the stored camera presets, so the fallback row stays out of the way. */
@@ -140,6 +142,9 @@ export default function StudioViewer({ labels }: Props) {
   const [model, setModel] = useState<ModelId>('coupe');
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
+  /* Whether this model's body can be repainted at all: a baked colour map multiplies any
+     colour set on it, so the paint would tint a photo instead of repainting a surface. */
+  const [paintable, setPaintable] = useState(true);
   const [wheels, setWheels] = useState<Wheels>('original');
   const [env, setEnv] = useState<Env>('studio');
   const [quality, setQuality] = useState<Quality>('auto');
@@ -172,6 +177,8 @@ export default function StudioViewer({ labels }: Props) {
     paintMats: import('three').MeshPhysicalMaterial[];
     origWheelNodes: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
+    /* Where the replacement wheels ended up, for the wheel-mount regression test. */
+    wheelStats: { clones: number; triangles: number; spread: number };
     envTex?: import('three').Texture;
     tris: number;
     loadMs: number;
@@ -190,6 +197,7 @@ export default function StudioViewer({ labels }: Props) {
   }>({
     paintMats: [],
     origWheelNodes: [],
+    wheelStats: { clones: 0, triangles: 0, spread: 0 },
     tris: 0,
     loadMs: 0,
     glbBytes: 0,
@@ -379,6 +387,10 @@ export default function StudioViewer({ labels }: Props) {
             loadMs: R.current.loadMs,
             ttfMs: R.current.tff,
             triangles: Math.round(R.current.tris),
+            // where the replacement wheels went: the wheel-mount test reads these
+            wheelClones: R.current.wheelStats.clones,
+            wheelTriangles: R.current.wheelStats.triangles,
+            wheelSpreadM: R.current.wheelStats.spread,
             fps,
             drawCalls: rnd.info.render.calls,
             // memory counters for the leak test (geometries/textures return to
@@ -459,10 +471,13 @@ export default function StudioViewer({ labels }: Props) {
   useEffect(() => {
     const { renderer, sun } = R.current;
     if (!renderer || !sun) return;
-    const dpr = window.devicePixelRatio || 1;
-    renderer.setPixelRatio(
-      level === 'high' ? Math.min(dpr, 2) : level === 'medium' ? Math.min(dpr, 1.5) : 1,
-    );
+    /* The resolution ladder is a multiple of the canvas box, not of the screen. Capping it at
+       the device pixel ratio made the control a no-op on a DPR 1 display: measured there, the
+       backing store stayed 1224x420 and the triangle count and frame rate did not move at low,
+       medium or high, so only the shadow half of the control did anything. High now renders at
+       2x and the browser downsamples it, medium at 1.5x, low at 1x; on a DPR 3 phone the same
+       ladder is below native, which is the direction a quality control should move. */
+    renderer.setPixelRatio(level === 'high' ? 2 : level === 'medium' ? 1.5 : 1);
     renderer.shadowMap.enabled = level !== 'low';
     sun.castShadow = level !== 'low';
     if (level !== 'low')
@@ -582,6 +597,11 @@ export default function StudioViewer({ labels }: Props) {
       });
       R.current.tris = tris;
       R.current.paintMats = paintMats;
+      /* A body material with a colour map is a photo of a painted surface: multiplying a
+         colour into it tints the photo and leaves the car the colour it was photographed
+         (measured on the SUV: Gloss red renders as dark grey). The control is disabled for
+         those models instead of pretending. */
+      setPaintable(paintMats.some((m) => !(m as unknown as { map?: unknown }).map));
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;
       scene.add(car);
@@ -600,6 +620,7 @@ export default function StudioViewer({ labels }: Props) {
 
   // ---------- paint ----------
   useEffect(() => {
+    if (!paintable) return;
     const p = PAINTS[paint];
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
@@ -609,7 +630,7 @@ export default function StudioViewer({ labels }: Props) {
       m.clearcoatRoughness = p.ccRough;
       m.needsUpdate = true;
     }
-  }, [paint, busy]);
+  }, [paint, busy, paintable]);
 
   // ---------- wheels ----------
   useEffect(() => {
@@ -624,38 +645,98 @@ export default function StudioViewer({ labels }: Props) {
         R.current.wheelClones = undefined;
       }
       origWheelNodes.forEach((n) => (n.visible = true));
-      if (wheels === 'original' || origWheelNodes.length === 0) return;
+      if (wheels === 'original' || origWheelNodes.length === 0) {
+        R.current.wheelStats = { clones: 0, triangles: 0, spread: 0 };
+        return;
+      }
       const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
       const loader = new GLTFLoader();
-      // anchors from the original wheel meshes (world space, after normalisation)
+      /* Anchors come from the geometry, not from a box around it. The original wheel meshes
+         group all four wheels into one mesh per material, so a single box around them is the
+         whole car and its centre is the middle of the car: mirroring that centre put all four
+         clones inside the body (measured on coupe: clones within 0.08 m of the centre line,
+         the arches left empty and Aero and Five-spoke rendering pixel-identically). Each
+         wheel is found instead by bucketing the vertices of the original wheel meshes by the
+         sign of their x and z: one bucket per corner. */
       car.updateMatrixWorld(true);
-      const box = new THREE.Box3();
-      origWheelNodes.forEach((n) => box.expandByObject(n));
-      const c = box.getCenter(new THREE.Vector3());
-      const diameter = box.getSize(new THREE.Vector3()).y;
-      const scale = diameter / 2 / 0.415;
+      const buckets = new Map<string, import('three').Box3>();
+      const vertex = new THREE.Vector3();
+      for (const node of origWheelNodes) {
+        node.traverse((o) => {
+          const mesh = o as import('three').Mesh;
+          if (!mesh.isMesh || !mesh.geometry) return;
+          const pos = mesh.geometry.attributes.position as
+            import('three').BufferAttribute | undefined;
+          if (!pos) return;
+          for (let i = 0; i < pos.count; i += 1) {
+            vertex.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+            /* A vertex on the centre line belongs to no corner; it cannot be one wheel. */
+            if (Math.abs(vertex.x) < 0.05 || Math.abs(vertex.z) < 0.05) continue;
+            const key = `${vertex.x < 0 ? 'L' : 'R'}${vertex.z < 0 ? 'B' : 'F'}`;
+            const box = buckets.get(key) ?? new THREE.Box3();
+            box.expandByPoint(vertex);
+            buckets.set(key, box);
+          }
+        });
+      }
+      const anchors = [...buckets.values()]
+        .map((box) => ({
+          centre: box.getCenter(new THREE.Vector3()),
+          diameter: box.getSize(new THREE.Vector3()).y,
+        }))
+        .filter((a) => a.diameter > 0.05);
+      if (anchors.length === 0) {
+        /* No wheel geometry to hang a replacement on: keep the car's own wheels rather than
+           hide them and show nothing. */
+        return;
+      }
       origWheelNodes.forEach((n) => (n.visible = false));
       const gltf = await loader.loadAsync(`/models/wheel-${wheels}.glb`);
       if (cancelled) {
         disposeObjectDeep(gltf.scene);
         return;
       }
+      const cloneDiameter = new THREE.Box3()
+        .setFromObject(gltf.scene)
+        .getSize(new THREE.Vector3()).y;
       const group = new THREE.Group();
-      // mirror the single anchor across x=0 and z=0 to get all four corners
-      for (const sx of [1, -1])
-        for (const sz of [1, -1]) {
-          const w = gltf.scene.clone(true);
-          w.scale.setScalar(scale);
-          w.position.set(c.x * sx, c.y, c.z * sz);
-          if (sx < 0) w.rotation.y = Math.PI;
-          w.traverse((o) => {
-            const m = o as import('three').Mesh;
-            if (m.isMesh) m.castShadow = true;
-          });
-          group.add(w);
-        }
+      for (const anchor of anchors) {
+        const w = gltf.scene.clone(true);
+        /* The wheel file is authored at its own size, centred on its origin, so one scalar
+           fits it to the wheel it replaces and its centre goes where the old wheel's was. */
+        w.scale.setScalar(anchor.diameter / (cloneDiameter || 0.83));
+        w.position.copy(anchor.centre);
+        if (anchor.centre.x < 0) w.rotation.y = Math.PI;
+        w.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (m.isMesh) m.castShadow = true;
+        });
+        group.add(w);
+      }
       R.current.wheelClones = group;
       scene.add(group);
+      {
+        let triangles = 0;
+        group.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (!m.isMesh || !m.geometry) return;
+          const index = m.geometry.index;
+          triangles += (index ? index.count : m.geometry.attributes.position.count) / 3;
+        });
+        const centres = group.children.map((c) => c.position.clone());
+        let spread = 0;
+        for (let i = 0; i < centres.length; i += 1)
+          for (let j = i + 1; j < centres.length; j += 1)
+            spread = Math.max(spread, centres[i].distanceTo(centres[j]));
+        /* Published on the viewer's read-only numbers surface so the wheel-mount test can
+           assert where the wheels went instead of guessing from pixels: how many clones, how
+           far apart the two furthest are, and how much geometry they carry. */
+        R.current.wheelStats = {
+          clones: group.children.length,
+          triangles: Math.round(triangles),
+          spread: +spread.toFixed(3),
+        };
+      }
     })().catch((e) => console.error('wheel swap failed', e));
     return () => {
       cancelled = true;
@@ -863,7 +944,12 @@ export default function StudioViewer({ labels }: Props) {
         </label>
         <label>
           {labels.paint}{' '}
-          <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+          <select
+            style={sel}
+            value={paint}
+            disabled={!paintable}
+            onChange={(e) => setPaint(Number(e.target.value))}
+          >
             {PAINTS.map((p, i) => (
               <option key={p.key} value={i}>
                 {labels.paints[p.key] ?? p.key}
@@ -915,6 +1001,11 @@ export default function StudioViewer({ labels }: Props) {
           </select>
         </label>
       </div>
+      {!paintable && (
+        <p className="note" data-no-paint="1">
+          {labels.noPaint}
+        </p>
+      )}
       {glState === null ? (
         <>
           <div

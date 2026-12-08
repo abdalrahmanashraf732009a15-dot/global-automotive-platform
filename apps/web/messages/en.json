@@ -83,6 +83,7 @@
       "silver": "Silver metallic",
       "matte": "Matte black"
     },
+    "noPaint": "This model's body is a baked texture, so its paint cannot be changed.",
     "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
     "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
     "placeholder": "PLACEHOLDER",

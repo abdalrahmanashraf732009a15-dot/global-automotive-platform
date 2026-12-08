@@ -22,7 +22,12 @@ export async function generateStaticParams() {
   /* The catalogue's own ids come from the dataset, not the API: one id per model,
      because the catalogue now shows one card per model. */
   const modelIds = catalogueModels().map((m) => m.id);
-  const ids = [...new Set([...items.map((v) => v.id), ...modelIds])];
+  /* Only real string ids become paths. The API list and the dataset are two
+     sources and either can hand back a hole (an item without an id, a model file
+     that failed to parse); a hole here is a build error, so it is dropped. */
+  const ids = [...new Set([...items.map((v) => v.id), ...modelIds])].filter(
+    (id): id is string => typeof id === 'string' && id.length > 0,
+  );
   return ids.flatMap((id) => [
     { locale: 'ar', id },
     { locale: 'en', id },

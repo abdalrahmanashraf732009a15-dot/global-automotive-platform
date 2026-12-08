@@ -173,12 +173,18 @@ export class VehiclesService {
       // that matches the model exactly must beat one that matches it as a substring.
       let relevance: string | null = null;
       if (q.q) {
-        const needle = `normalize_search(${bind(q.q)})`;
-        // Two ways to match, both indexable through the GIN trigram indexes: a substring match
-        // for a partial name, and the pg_trgm `%` operator for the misspellings a substring
-        // cannot catch ("كورلا" for "كورولا", "corola" for "corolla").
-        where.push(
-          `(normalize_search(b.name) LIKE '%' || ${needle} || '%'
+        // Every word has to match on its own. "toyota corolla" used to be one string compared
+        // against a name, and the brand alone cleared the similarity threshold, so the query
+        // answered every Toyota. A single word behaves exactly as before.
+        const tokens = q.q.split(/\s+/).filter(Boolean).slice(0, 8);
+        if (tokens.length) {
+          const parts = tokens.map((token) => {
+            const needle = `normalize_search(${bind(token)})`;
+            // Two ways to match, both indexable through the GIN trigram indexes: a substring
+            // match for a partial name, and the pg_trgm `%` operator for the misspellings a
+            // substring cannot catch ("كورلا" for "كورولا", "corola" for "corolla").
+            return {
+              match: `(normalize_search(b.name) LIKE '%' || ${needle} || '%'
             OR normalize_search(vm.name) LIKE '%' || ${needle} || '%'
             OR normalize_search(coalesce(t.name, '')) LIKE '%' || ${needle} || '%'
             OR normalize_search(coalesce(b.name_ar, '')) LIKE '%' || ${needle} || '%'
@@ -188,8 +194,7 @@ export class VehiclesService {
             OR normalize_search(coalesce(b.name_ar, '')) % ${needle}
             OR normalize_search(coalesce(vm.name_ar, '')) % ${needle}
             OR normalize_search(coalesce(t.name, '')) % ${needle})`,
-        );
-        relevance = `GREATEST(
+              score: `GREATEST(
           CASE WHEN normalize_search(vm.name) = ${needle} THEN 1.0 ELSE 0 END,
           CASE WHEN normalize_search(b.name) = ${needle} THEN 0.95 ELSE 0 END,
           CASE WHEN normalize_search(vm.name) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
@@ -202,7 +207,12 @@ export class VehiclesService {
           similarity(normalize_search(vm.name), ${needle}),
           similarity(normalize_search(b.name), ${needle}),
           similarity(normalize_search(coalesce(t.name, '')), ${needle}) * 0.9
-        )`;
+        )`,
+            };
+          });
+          where.push(`(${parts.map((part) => part.match).join(' AND ')})`);
+          relevance = parts.map((part) => part.score).join(' + ');
+        }
       }
       if (q.make) where.push(`b.slug = ${bind(q.make)}`);
       if (q.year && exclude !== 'year') where.push(`py.model_year = ${bind(q.year)}`);

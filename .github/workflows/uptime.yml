@@ -1,10 +1,10 @@
 # Phase 1 uptime check at zero cost: GitHub runs this on a schedule and a failed run emails the
 # repository watchers. It is a basic alert, not a replacement for an external uptime monitor
-# (see docs/ops/phase1-backup-monitoring.md). It does nothing until the repository variable
-# UPTIME_URL is set, so it never probes a URL nobody chose - and when it is unset the run goes
-# red and says why, so a run that probed nothing is never green. Note that GitHub Actions is
-# suspended for this repository while the private-repo allowance is used up, so this workflow
-# does not start at all until it resets.
+# (see docs/ops/phase1-backup-monitoring.md). The job is skipped while the repository variable
+# UPTIME_URL is empty, so a repository that has not chosen a URL gets no runs and no failure
+# mail; a green run always means a real probe answered, and a red run means the probe failed.
+# Note that GitHub Actions is suspended for this repository while the private-repo allowance is
+# used up, so this workflow does not start at all until it resets.
 name: uptime
 on:
   schedule:
@@ -13,6 +13,7 @@ on:
 permissions: {}
 jobs:
   health:
+    if: ${{ vars.UPTIME_URL != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

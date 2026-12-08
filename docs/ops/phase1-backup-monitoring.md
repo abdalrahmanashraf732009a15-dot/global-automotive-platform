@@ -58,11 +58,11 @@ not as monitoring that exists.
 
 - `/health` already answers 200 with `database: up`, or 503 `DATABASE_DOWN`.
 - `.github/workflows/uptime.yml` calls `/health` every 15 minutes and a failed run emails the
-  repository watchers. Set the repository variable `UPTIME_URL` to switch it on. Until it is
-  set the run proves nothing, so it fails on purpose: it writes an error annotation and a step
-  summary saying NOT CONFIGURED, so a green run always means a real probe happened. Because a
-  red run every 15 minutes is noise, either set the variable or disable the workflow until you
-  do.
+  repository watchers. The job is skipped entirely while the repository variable `UPTIME_URL` is
+  empty, so an unconfigured repository produces no runs and mails nobody. Once the variable is
+  set, green always means a real probe of `<UPTIME_URL>/health` answered `status: ok` with
+  `database: up`, and red means that probe failed. The step also fails on purpose if it ever
+  runs with the variable empty, as a belt-and-braces guard.
 - **Needs the owner (accounts), step by step in docs/ops/setup-uptime-monitoring.md and docs/ops/setup-error-tracking.md:** UptimeRobot free plan (50 monitors, 5-minute interval, keyword
   monitors and email alerts included, SMS/voice not included): add an HTTP(s) keyword monitor on
   `<api>/health` with keyword `"status":"ok"` and an email alert. For errors: the Sentry free

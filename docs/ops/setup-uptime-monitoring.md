@@ -25,8 +25,9 @@ of the setup.
    plan (extra seats are paid), so give them an email alias or a shared inbox that the owner's
    alert contact also goes to. Webhook and Telegram contacts need a paid plan.
 5. In GitHub: Settings > Secrets and variables > Actions > Variables, add `UPTIME_URL` =
-   `https://<api-host>`. `.github/workflows/uptime.yml` then checks every 15 minutes and a failed
-   run emails watchers. This is a second, independent alert, and it is the weaker one: GitHub
+   `https://<api-host>`. Until that variable exists the job is skipped, so nothing runs and
+   nobody is mailed. Once it is set, `.github/workflows/uptime.yml` checks every 15 minutes and
+   a failed run emails watchers. This is a second, independent alert, and it is the weaker one: GitHub
    Actions is suspended for this repository until the private-repo allowance resets (the
    workflow does not start at all), and GitHub pauses scheduled workflows in a public repository
    after 60 days without a commit. Do not count it as monitoring until a run has actually

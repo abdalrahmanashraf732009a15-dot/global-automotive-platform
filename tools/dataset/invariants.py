@@ -31,12 +31,14 @@ from common import FIELDS  # noqa: E402
 # batch-2026-12-08-nissan-uae adds the two Nissan models the Dubai distributor's site
 # prices for the UAE, Patrol (11 grades) and X-Trail (7 grades): 36 -> 38 models and
 # 86 -> 104 variants.
+# batch-2026-12-08-nissan-uae also adds the Kicks (4 grades) from the same site's
+# allnewkicks page: 38 -> 39 models and 104 -> 108 variants.
 # This is a fixture, not a threshold: it moves with the data, and the checks that matter
 # (every value has a source, every field is in the schema, every model has variants) are
 # unchanged.
 EXPECTED = {
-    "models": 38,
-    "variants": 104,
+    "models": 39,
+    "variants": 108,
     "values_without_source": 0,
 }
 

@@ -1,0 +1,681 @@
+{
+  "id": "kicks-ae",
+  "make": "nissan",
+  "model": "Kicks",
+  "market": "United Arab Emirates",
+  "sources": [
+    {
+      "url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+      "retrieved_at": "2026-12-08",
+      "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "SV",
+      "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Body Type Crossover"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, l 2.0",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 142,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142"
+        },
+        "torque_nm": {
+          "value": 190,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Length, mm 4,365",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Width without mirrors, mm 1,800",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2655,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Wheelbase, mm 2,655",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Tank Capacity, L 45",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Seating capacity 5"
+        },
+        "price_min": {
+          "value": 86900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV ; AED86,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 86900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV ; AED86,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV ; AED86,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "height_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 86,900"],
+      "trim_list": ["SV"]
+    },
+    {
+      "name": "SV+",
+      "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Body Type Crossover"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, l 2.0",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 142,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142"
+        },
+        "torque_nm": {
+          "value": 190,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Length, mm 4,365",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Width without mirrors, mm 1,800",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2655,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Wheelbase, mm 2,655",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Tank Capacity, L 45",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Seating capacity 5"
+        },
+        "price_min": {
+          "value": 94900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV+ ; AED94,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 94900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV+ ; AED94,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV+ ; AED94,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "height_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 94,900"],
+      "trim_list": ["SV+"]
+    },
+    {
+      "name": "SL",
+      "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Body Type Crossover"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, l 2.0",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 142,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142"
+        },
+        "torque_nm": {
+          "value": 190,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Length, mm 4,365",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Width without mirrors, mm 1,800",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2655,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Wheelbase, mm 2,655",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Tank Capacity, L 45",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Seating capacity 5"
+        },
+        "price_min": {
+          "value": 106900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SL ; AED106,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 106900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SL ; AED106,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SL ; AED106,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "height_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 106,900"],
+      "trim_list": ["SL"]
+    },
+    {
+      "name": "SR",
+      "fields": {
+        "body_style": {
+          "value": "Crossover",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Body Type Crossover"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, l 2.0",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 142,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, HP 142"
+        },
+        "torque_nm": {
+          "value": 190,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Torque, NM 190"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Length, mm 4,365",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Overall Width without mirrors, mm 1,800",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2655,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Wheelbase, mm 2,655",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Tank Capacity, L 45",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Seating capacity 5"
+        },
+        "price_min": {
+          "value": 109900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SR ; AED109,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 109900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SR ; AED109,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SR ; AED109,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type CVT",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels FWD",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "height_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "fuel_tank_l": "published tank capacity for that body",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 109,900"],
+      "trim_list": ["SR"]
+    }
+  ],
+  "needs_second_source": []
+}

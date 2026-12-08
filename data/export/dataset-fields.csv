@@ -393,6 +393,86 @@ mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,15.7,km/L,
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_price_min,88456,SAR,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_price_max,88456,SAR,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+nissan,Kicks,United Arab Emirates,SV,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SV,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SV,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SV,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SV,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SV,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SV,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SV,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SV,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SV,price_min,86900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV ; AED86,900"
+nissan,Kicks,United Arab Emirates,SV,price_max,86900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV ; AED86,900"
+nissan,Kicks,United Arab Emirates,SV,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV ; AED86,900"
+nissan,Kicks,United Arab Emirates,SV+,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SV+,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SV+,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SV+,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SV+,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV+,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV+,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV+,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV+,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV+,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV+,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV+,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV+,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SV+,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SV+,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SV+,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SV+,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SV+,price_min,94900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV+ ; AED94,900"
+nissan,Kicks,United Arab Emirates,SV+,price_max,94900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV+ ; AED94,900"
+nissan,Kicks,United Arab Emirates,SV+,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV+ ; AED94,900"
+nissan,Kicks,United Arab Emirates,SL,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SL,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SL,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SL,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SL,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SL,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SL,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SL,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SL,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SL,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SL,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SL,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SL,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SL,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SL,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SL,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SL,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SL,price_min,106900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SL ; AED106,900"
+nissan,Kicks,United Arab Emirates,SL,price_max,106900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SL ; AED106,900"
+nissan,Kicks,United Arab Emirates,SL,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SL ; AED106,900"
+nissan,Kicks,United Arab Emirates,SR,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SR,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SR,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SR,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SR,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SR,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SR,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SR,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SR,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SR,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SR,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SR,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SR,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SR,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SR,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SR,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SR,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SR,price_min,109900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SR ; AED109,900"
+nissan,Kicks,United Arab Emirates,SR,price_max,109900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SR ; AED109,900"
+nissan,Kicks,United Arab Emirates,SR,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SR ; AED109,900"
 nissan,Kicks,Saudi Arabia,S,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,S,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,S,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"

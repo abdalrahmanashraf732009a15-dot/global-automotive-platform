@@ -37,10 +37,10 @@
     "price_currency"
   ],
   "retrieved_at": "2026-12-04",
-  "models": 38,
-  "variants": 104,
-  "values_present": 1707,
-  "values_possible": 3536,
+  "models": 39,
+  "variants": 108,
+  "values_present": 1787,
+  "values_possible": 3672,
   "values_without_source": 0,
   "partial_records": [
     {
@@ -292,6 +292,42 @@
       "market": "Saudi Arabia",
       "variant": "MODEL-LEVEL",
       "published": 10,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "United Arab Emirates",
+      "variant": "SV",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "United Arab Emirates",
+      "variant": "SV+",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "United Arab Emirates",
+      "variant": "SL",
+      "published": 20,
+      "of": 34,
+      "level": "partial"
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "United Arab Emirates",
+      "variant": "SR",
+      "published": 20,
       "of": 34,
       "level": "partial"
     },
@@ -982,140 +1018,140 @@
   ],
   "per_field": {
     "body_style": {
-      "variants": 28,
-      "of": 104
+      "variants": 32,
+      "of": 108
     },
     "fuel_type": {
-      "variants": 61,
-      "of": 104
+      "variants": 65,
+      "of": 108
     },
     "electrification": {
       "variants": 4,
-      "of": 104
+      "of": 108
     },
     "displacement_l": {
-      "variants": 89,
-      "of": 104
+      "variants": 93,
+      "of": 108
     },
     "displacement_cc": {
       "variants": 13,
-      "of": 104
+      "of": 108
     },
     "cylinders": {
       "variants": 58,
-      "of": 104
+      "of": 108
     },
     "engine_description": {
-      "variants": 96,
-      "of": 104
+      "variants": 100,
+      "of": 108
     },
     "power_hp": {
-      "variants": 100,
-      "of": 104
+      "variants": 104,
+      "of": 108
     },
     "power_basis": {
-      "variants": 73,
-      "of": 104
+      "variants": 77,
+      "of": 108
     },
     "power_ps": {
       "variants": 3,
-      "of": 104
+      "of": 108
     },
     "torque_nm": {
-      "variants": 94,
-      "of": 104
+      "variants": 98,
+      "of": 108
     },
     "torque_basis": {
-      "variants": 70,
-      "of": 104
+      "variants": 74,
+      "of": 108
     },
     "torque_front_nm": {
       "variants": 1,
-      "of": 104
+      "of": 108
     },
     "torque_rear_nm": {
       "variants": 1,
-      "of": 104
+      "of": 108
     },
     "transmission": {
-      "variants": 96,
-      "of": 104
+      "variants": 100,
+      "of": 108
     },
     "transmission_code": {
-      "variants": 92,
-      "of": 104
+      "variants": 96,
+      "of": 108
     },
     "drivetrain": {
-      "variants": 71,
-      "of": 104
+      "variants": 75,
+      "of": 108
     },
     "drivetrain_code": {
-      "variants": 66,
-      "of": 104
+      "variants": 70,
+      "of": 108
     },
     "length_mm": {
-      "variants": 80,
-      "of": 104
+      "variants": 84,
+      "of": 108
     },
     "width_body_mm": {
       "variants": 62,
-      "of": 104
+      "of": 108
     },
     "width_with_mirrors_mm": {
-      "variants": 21,
-      "of": 104
+      "variants": 25,
+      "of": 108
     },
     "height_mm": {
       "variants": 78,
-      "of": 104
+      "of": 108
     },
     "wheelbase_mm": {
-      "variants": 39,
-      "of": 104
+      "variants": 43,
+      "of": 108
     },
     "fuel_tank_l": {
-      "variants": 77,
-      "of": 104
+      "variants": 81,
+      "of": 108
     },
     "seats": {
-      "variants": 67,
-      "of": 104
+      "variants": 71,
+      "of": 108
     },
     "fuel_consumption_km_per_l": {
       "variants": 52,
-      "of": 104
+      "of": 108
     },
     "kerb_weight_kg": {
       "variants": 31,
-      "of": 104
+      "of": 108
     },
     "boot_capacity_l": {
       "variants": 20,
-      "of": 104
+      "of": 108
     },
     "acceleration_0_100_kph_s": {
       "variants": 6,
-      "of": 104
+      "of": 108
     },
     "top_speed_kph": {
       "variants": 14,
-      "of": 104
+      "of": 108
     },
     "model_year": {
       "variants": 67,
-      "of": 104
+      "of": 108
     },
     "price_min": {
-      "variants": 27,
-      "of": 104
+      "variants": 31,
+      "of": 108
     },
     "price_max": {
-      "variants": 23,
-      "of": 104
+      "variants": 27,
+      "of": 108
     },
     "price_currency": {
-      "variants": 27,
-      "of": 104
+      "variants": 31,
+      "of": 108
     }
   },
   "per_model": [
@@ -1251,6 +1287,13 @@
       "market": "Saudi Arabia",
       "variants": 1,
       "values_present": 20
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "United Arab Emirates",
+      "variants": 4,
+      "values_present": 80
     },
     {
       "make": "nissan",

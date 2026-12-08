@@ -6,50 +6,50 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **38**
-- Variants (trims / engine versions as listed on the source page): **104**
-- Field values present: **1707** of 3536 possible (48.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1707 of 1707** (100.0%)
+- Models (one file each): **39**
+- Variants (trims / engine versions as listed on the source page): **108**
+- Field values present: **1787** of 3672 possible (48.7%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1787 of 1787** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
 | Field                     |  Variants |   % |
 | ------------------------- | --------: | --: |
-| body_style                |  28 / 104 | 27% |
-| fuel_type                 |  61 / 104 | 59% |
-| electrification           |   4 / 104 |  4% |
-| displacement_l            |  89 / 104 | 86% |
-| displacement_cc           |  13 / 104 | 12% |
-| cylinders                 |  58 / 104 | 56% |
-| engine_description        |  96 / 104 | 92% |
-| power_hp                  | 100 / 104 | 96% |
-| power_basis               |  73 / 104 | 70% |
-| power_ps                  |   3 / 104 |  3% |
-| torque_nm                 |  94 / 104 | 90% |
-| torque_basis              |  70 / 104 | 67% |
-| torque_front_nm           |   1 / 104 |  1% |
-| torque_rear_nm            |   1 / 104 |  1% |
-| transmission              |  96 / 104 | 92% |
-| transmission_code         |  92 / 104 | 88% |
-| drivetrain                |  71 / 104 | 68% |
-| drivetrain_code           |  66 / 104 | 63% |
-| length_mm                 |  80 / 104 | 77% |
-| width_body_mm             |  62 / 104 | 60% |
-| width_with_mirrors_mm     |  21 / 104 | 20% |
-| height_mm                 |  78 / 104 | 75% |
-| wheelbase_mm              |  39 / 104 | 38% |
-| fuel_tank_l               |  77 / 104 | 74% |
-| seats                     |  67 / 104 | 64% |
-| fuel_consumption_km_per_l |  52 / 104 | 50% |
-| kerb_weight_kg            |  31 / 104 | 30% |
-| boot_capacity_l           |  20 / 104 | 19% |
-| acceleration_0_100_kph_s  |   6 / 104 |  6% |
-| top_speed_kph             |  14 / 104 | 13% |
-| model_year                |  67 / 104 | 64% |
-| price_min                 |  27 / 104 | 26% |
-| price_max                 |  23 / 104 | 22% |
-| price_currency            |  27 / 104 | 26% |
+| body_style                |  32 / 108 | 30% |
+| fuel_type                 |  65 / 108 | 60% |
+| electrification           |   4 / 108 |  4% |
+| displacement_l            |  93 / 108 | 86% |
+| displacement_cc           |  13 / 108 | 12% |
+| cylinders                 |  58 / 108 | 54% |
+| engine_description        | 100 / 108 | 93% |
+| power_hp                  | 104 / 108 | 96% |
+| power_basis               |  77 / 108 | 71% |
+| power_ps                  |   3 / 108 |  3% |
+| torque_nm                 |  98 / 108 | 91% |
+| torque_basis              |  74 / 108 | 69% |
+| torque_front_nm           |   1 / 108 |  1% |
+| torque_rear_nm            |   1 / 108 |  1% |
+| transmission              | 100 / 108 | 93% |
+| transmission_code         |  96 / 108 | 89% |
+| drivetrain                |  75 / 108 | 69% |
+| drivetrain_code           |  70 / 108 | 65% |
+| length_mm                 |  84 / 108 | 78% |
+| width_body_mm             |  62 / 108 | 57% |
+| width_with_mirrors_mm     |  25 / 108 | 23% |
+| height_mm                 |  78 / 108 | 72% |
+| wheelbase_mm              |  43 / 108 | 40% |
+| fuel_tank_l               |  81 / 108 | 75% |
+| seats                     |  71 / 108 | 66% |
+| fuel_consumption_km_per_l |  52 / 108 | 48% |
+| kerb_weight_kg            |  31 / 108 | 29% |
+| boot_capacity_l           |  20 / 108 | 19% |
+| acceleration_0_100_kph_s  |   6 / 108 |  6% |
+| top_speed_kph             |  14 / 108 | 13% |
+| model_year                |  67 / 108 | 62% |
+| price_min                 |  31 / 108 | 29% |
+| price_max                 |  27 / 108 | 25% |
+| price_currency            |  31 / 108 | 29% |
 
 ## Coverage per model
 
@@ -74,6 +74,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | mitsubishi    | Outlander              | Saudi Arabia         |        1 |             13 |           38% |
 | mitsubishi    | Xpander                | Saudi Arabia         |        1 |             10 |           29% |
 | nissan        | Kicks                  | Saudi Arabia         |        1 |             20 |           59% |
+| nissan        | Kicks                  | United Arab Emirates |        4 |             80 |           59% |
 | nissan        | Patrol                 | Saudi Arabia         |        5 |            110 |           65% |
 | nissan        | Patrol                 | United Arab Emirates |       11 |            231 |           62% |
 | nissan        | Sentra                 | Egypt                |        1 |             22 |           65% |
@@ -130,6 +131,10 @@ It is never presented as a full spec sheet.
 | mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        12 |  34 | partial |
 | mitsubishi    | Outlander              | MODEL-LEVEL                                     |        13 |  34 | partial |
 | mitsubishi    | Xpander                | MODEL-LEVEL                                     |        10 |  34 | partial |
+| nissan        | Kicks                  | SV                                              |        20 |  34 | partial |
+| nissan        | Kicks                  | SV+                                             |        20 |  34 | partial |
+| nissan        | Kicks                  | SL                                              |        20 |  34 | partial |
+| nissan        | Kicks                  | SR                                              |        20 |  34 | partial |
 | nissan        | Kicks                  | S                                               |        20 |  34 | partial |
 | nissan        | Patrol                 | XE                                              |        21 |  34 | partial |
 | nissan        | Patrol                 | SE T2                                           |        21 |  34 | partial |

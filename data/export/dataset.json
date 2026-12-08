@@ -3787,6 +3787,12 @@
       "make": "mitsubishi",
       "model": "L200",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "ميتسوبيشي",
+        "source_url": "https://mitsubishi-motors.com.sa/cars/l200/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "ارتقِ بصلابة سيارتك ميتسوبيشي L200 إلى آفاق جديدة (page body)"
+      },
       "sources": [
         {
           "url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
@@ -4149,6 +4155,18 @@
       "make": "mitsubishi",
       "model": "Montero Sport",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "ميتسوبيشي",
+        "source_url": "https://mitsubishi-motors.com.sa/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "## ميتسوبيشي دائما في خدمتك لانطلاقة أقوى! (home page heading)"
+      },
+      "model_name_ar": {
+        "value": "مونتيرو سبورت",
+        "source_url": "https://mitsubishi-motors.com.sa/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "مونتيرو سبورت (model card on the home page); the Montero Sport page itself prints the name in Latin only"
+      },
       "sources": [
         {
           "url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
@@ -4685,6 +4703,18 @@
       "make": "mitsubishi",
       "model": "Outlander",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "ميتسوبيشي",
+        "source_url": "https://mitsubishi-motors.com.sa/cars/outlander/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تم تحسين نظام التعليق في ميتسوبيشي أوتلاندر الجديدة كليًا (page body); page title: اوتلاندر – Mitsubishi"
+      },
+      "model_name_ar": {
+        "value": "أوتلاندر",
+        "source_url": "https://mitsubishi-motors.com.sa/cars/outlander/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "### أوتلاندر 2.5 لتر دفع رباعي 7 مقاعد (BLACK SAM) 2027 (grade heading); the page title prints اوتلاندر without the hamza"
+      },
       "sources": [
         {
           "url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
@@ -4902,6 +4932,18 @@
       "make": "mitsubishi",
       "model": "Xpander",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "ميتسوبيشي",
+        "source_url": "https://mitsubishi-motors.com.sa/cars/expander/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تجمع ميتسوبيشي إكسباندر بين الأداء العملي والراحة اليومية (page body); page title: اكسباندر – Mitsubishi"
+      },
+      "model_name_ar": {
+        "value": "إكسباندر",
+        "source_url": "https://mitsubishi-motors.com.sa/cars/expander/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "### إكسباندر 1.5 لتر أوتوماتيك، 7 مقاعد، HL 2026 (grade heading); the page title prints اكسباندر without the hamza"
+      },
       "sources": [
         {
           "url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",

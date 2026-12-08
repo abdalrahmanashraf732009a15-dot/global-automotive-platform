@@ -151,7 +151,7 @@
     },
     {
       "path": "data/vehicles/mitsubishi/l200.json",
-      "sha256": "f1a59fa464ae25517a368e50bea29ca184eae58ffc15e2ab15238599bf539e4d",
+      "sha256": "c3004937e7795672b075bf567934fb6f6c9f0260db38e462ce5f07d2e29d538b",
       "make": "mitsubishi",
       "model": "L200",
       "market": "Saudi Arabia",
@@ -161,7 +161,7 @@
     },
     {
       "path": "data/vehicles/mitsubishi/montero-sport.json",
-      "sha256": "0960733868f078ee3ada86db031e4de2fa4bb6cb6173829cc8b519bc76ab2cb9",
+      "sha256": "1465c398ab2694e7240bfd32f4cb82eefd9fe4cfc3593b915356a0f413e7742b",
       "make": "mitsubishi",
       "model": "Montero Sport",
       "market": "Saudi Arabia",
@@ -171,7 +171,7 @@
     },
     {
       "path": "data/vehicles/mitsubishi/outlander.json",
-      "sha256": "9af83a96ccd3f43ebde94779b393c928a003c21cb871d3bdc30bd9114e8be566",
+      "sha256": "0a185cd192615064e9895f2ed06836c578fe2abab34bd40e9f0fe3e86da5e48e",
       "make": "mitsubishi",
       "model": "Outlander",
       "market": "Saudi Arabia",
@@ -181,7 +181,7 @@
     },
     {
       "path": "data/vehicles/mitsubishi/xpander.json",
-      "sha256": "2c91f1423a1501643635447202ceebeb21e63d27f19083c497a4fcf4b7e4b4b2",
+      "sha256": "97600fab1fb1cc63032ea2ca018c82d7c822e2d88cf33a13cdf0bd1c1b4c05a7",
       "make": "mitsubishi",
       "model": "Xpander",
       "market": "Saudi Arabia",

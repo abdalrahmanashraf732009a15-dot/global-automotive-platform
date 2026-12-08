@@ -8,7 +8,21 @@ export class Db implements OnApplicationShutdown {
   readonly pool: Pool;
   private readonly log = buildLogger(process.env.LOG_LEVEL ?? 'info');
   constructor(@Inject(APP_CONFIG) cfg: AppConfig) {
-    this.pool = new Pool({ connectionString: cfg.databaseUrl, max: 10 });
+    /* Timeouts are the difference between one slow query and an API that stops answering.
+       With none set, a lock on a single table made every request wait on the ten pool
+       connections until the client gave up, and the health probe waited with them.
+       statement_timeout ends the query in the database, query_timeout ends the wait in the
+       client, connectionTimeoutMillis stops a request queueing for a free connection for
+       ever, and idle_in_transaction_session_timeout frees a connection whose transaction
+       was abandoned. */
+    this.pool = new Pool({
+      connectionString: cfg.databaseUrl,
+      max: 10,
+      connectionTimeoutMillis: 5_000,
+      statement_timeout: 8_000,
+      query_timeout: 9_000,
+      idle_in_transaction_session_timeout: 10_000,
+    });
     /* An idle client that dies (server restart, an administrator terminating the backend,
        a network drop) emits 'error' on the pool, not on a query. Without a listener Node
        treats that as an uncaught exception and the whole API exits: a database restart

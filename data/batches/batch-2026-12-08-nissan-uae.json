@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "data/vehicles/nissan/patrol-ae.json",
-      "sha256": "4d84611bf21c34b06dd05c355cf09eb1d8325258e6743346894ba2af14c2b1c0",
+      "sha256": "3072b69fb04d5daf40a4c44ed84055db6fc1a777cd9413978d10bb00fd7c3adf",
       "make": "nissan",
       "model": "Patrol",
       "market": "United Arab Emirates",
@@ -15,7 +15,7 @@
     },
     {
       "path": "data/vehicles/nissan/x-trail-ae.json",
-      "sha256": "d4a9e3ad3761cf96b5b51cd1c0aadd4da316f4c95fddbf6298ecca05a6603991",
+      "sha256": "7bdda06b9a05b20294aacdb05b19fa3fcbcc827bf8fbc5b2ff778195b834aa7e",
       "make": "nissan",
       "model": "X-Trail",
       "market": "United Arab Emirates",
@@ -25,7 +25,7 @@
     },
     {
       "path": "data/vehicles/nissan/kicks-ae.json",
-      "sha256": "662cb0d45f8b94b63a4f82337e616a7b32c717e6ab8e92c683bcf48536aee824",
+      "sha256": "657360f3c609ac846b04ced5cdc827135311bf9fbd37d3bdff5f2bd38ab1537b",
       "make": "nissan",
       "model": "Kicks",
       "market": "United Arab Emirates",

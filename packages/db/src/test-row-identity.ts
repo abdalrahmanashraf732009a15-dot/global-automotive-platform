@@ -62,7 +62,10 @@ function writeBatch(): void {
       },
     ],
   };
-  writeFileSync(join(dataDir, 'batches', 'identity-fixture.json'), JSON.stringify(manifest, null, 2));
+  writeFileSync(
+    join(dataDir, 'batches', 'identity-fixture.json'),
+    JSON.stringify(manifest, null, 2),
+  );
 }
 
 type Summary = { inserted: number; updated: number; unchanged: number; rejected: number };
@@ -114,14 +117,23 @@ try {
   // ---- 1. the batch lands ----
   writeBatch();
   const first = runImport(db.url);
-  check('a fresh batch inserts every row', first.inserted === dataset.variants.length, JSON.stringify(first));
+  check(
+    'a fresh batch inserts every row',
+    first.inserted === dataset.variants.length,
+    JSON.stringify(first),
+  );
   const before = await client.query(rowQuery, [trim]);
-  check('the trim has one configuration after the first run', before.rowCount === 1, String(before.rowCount));
+  check(
+    'the trim has one configuration after the first run',
+    before.rowCount === 1,
+    String(before.rowCount),
+  );
   const rowId = before.rows[0]?.id as string;
   const rerun = runImport(db.url);
   check(
     'a second run with nothing changed touches nothing',
-    rerun.unchanged === dataset.variants.length && rerun.inserted + rerun.updated + rerun.rejected === 0,
+    rerun.unchanged === dataset.variants.length &&
+      rerun.inserted + rerun.updated + rerun.rejected === 0,
     JSON.stringify(rerun),
   );
   const oldPrice = before.rows[0]?.amount_min as string | null;
@@ -133,8 +145,7 @@ try {
   // Both ends of the range move together: the price row keeps amount_min <= amount_max.
   const correct = (key: string): number => {
     const field = dataset.variants[0].fields[key] as
-      | { value: unknown; evidence?: string }
-      | undefined;
+      { value: unknown; evidence?: string } | undefined;
     if (!field) return 0;
     const was = Number(field.value);
     const now = was + 1;
@@ -150,16 +161,37 @@ try {
   writeBatch();
   const second = runImport(db.url);
 
-
-  check('the corrected row is updated, not inserted', second.updated === 1 && second.inserted === 0, JSON.stringify(second));
-  check('the other rows are untouched', second.unchanged === dataset.variants.length - 1, JSON.stringify(second));
+  check(
+    'the corrected row is updated, not inserted',
+    second.updated === 1 && second.inserted === 0,
+    JSON.stringify(second),
+  );
+  check(
+    'the other rows are untouched',
+    second.unchanged === dataset.variants.length - 1,
+    JSON.stringify(second),
+  );
   const after = await client.query(rowQuery, [trim]);
   check('still one configuration on that trim', after.rowCount === 1, String(after.rowCount));
   check('same row id', after.rows[0]?.id === rowId, `${String(after.rows[0]?.id)} vs ${rowId}`);
-  check('new value stored', Number(after.rows[0]?.amount_min) === corrected, String(after.rows[0]?.amount_min));
-  check('old value gone', Number(after.rows[0]?.amount_min) !== Number(oldPrice), `${String(after.rows[0]?.amount_min)} vs ${String(oldPrice)}`);
-  const total = await client.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_configurations');
-  check('no row was added to the catalogue', total.rows[0].n === dataset.variants.length, String(total.rows[0].n));
+  check(
+    'new value stored',
+    Number(after.rows[0]?.amount_min) === corrected,
+    String(after.rows[0]?.amount_min),
+  );
+  check(
+    'old value gone',
+    Number(after.rows[0]?.amount_min) !== Number(oldPrice),
+    `${String(after.rows[0]?.amount_min)} vs ${String(oldPrice)}`,
+  );
+  const total = await client.query<{ n: number }>(
+    'SELECT count(*)::int AS n FROM vehicle_configurations',
+  );
+  check(
+    'no row was added to the catalogue',
+    total.rows[0].n === dataset.variants.length,
+    String(total.rows[0].n),
+  );
 
   // ---- 3. a genuine duplicate inside one batch is refused ----
   dataset.variants.push(JSON.parse(JSON.stringify(dataset.variants[0])));
@@ -171,7 +203,11 @@ try {
   const rejection = await client.query<{ reason_code: string }>(
     `SELECT reason_code FROM dataset_import_rejections ORDER BY created_at DESC LIMIT 1`,
   );
-  check('refused as duplicate_in_batch', rejection.rows[0]?.reason_code === 'duplicate_in_batch', String(rejection.rows[0]?.reason_code));
+  check(
+    'refused as duplicate_in_batch',
+    rejection.rows[0]?.reason_code === 'duplicate_in_batch',
+    String(rejection.rows[0]?.reason_code),
+  );
 
   // ---- 4. two rows with identical values on different trims both stay ----
   // dataset_row_id is a fingerprint of the values, so these two share it. That must not stop

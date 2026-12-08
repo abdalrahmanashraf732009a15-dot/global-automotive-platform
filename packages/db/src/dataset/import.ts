@@ -149,9 +149,9 @@ async function findByIdentity(
     engine_configuration_id: string | null;
     dataset_row_id: string | null;
   }>(
-    `SELECT id, trim_id, engine_configuration_id, dataset_row_id FROM vehicle_configurations WHERE row_identity = $1`, [
-    rowIdentity,
-  ]);
+    `SELECT id, trim_id, engine_configuration_id, dataset_row_id FROM vehicle_configurations WHERE row_identity = $1`,
+    [rowIdentity],
+  );
   return r.rows[0] ?? null;
 }
 
@@ -338,17 +338,17 @@ async function writePlan(
              (engine_id, power_hp, power_ps, power_basis, torque_nm, torque_basis,
               torque_front_nm, torque_rear_nm, electrification, verification_status, source_id)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'unverified',$10) RETURNING id`,
-          [
-            engineId,
-            plan.engineConfig?.powerHp ?? null,
-            plan.engineConfig?.powerPs ?? null,
-            plan.engineConfig?.powerBasis ?? null,
-            plan.engineConfig?.torqueNm ?? null,
-            plan.engineConfig?.torqueBasis ?? null,
-            plan.engineConfig?.torqueFrontNm ?? null,
-            plan.engineConfig?.torqueRearNm ?? null,
-            plan.engineConfig?.electrification ?? null,
-            sourceId,
+            [
+              engineId,
+              plan.engineConfig?.powerHp ?? null,
+              plan.engineConfig?.powerPs ?? null,
+              plan.engineConfig?.powerBasis ?? null,
+              plan.engineConfig?.torqueNm ?? null,
+              plan.engineConfig?.torqueBasis ?? null,
+              plan.engineConfig?.torqueFrontNm ?? null,
+              plan.engineConfig?.torqueRearNm ?? null,
+              plan.engineConfig?.electrification ?? null,
+              sourceId,
             ],
           )
         ).rows[0].id;

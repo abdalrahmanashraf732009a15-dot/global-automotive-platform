@@ -46,8 +46,6 @@ type WerksMessages = {
       home: string;
       catalog: string;
       studio: string;
-      mods: string;
-      garage: string;
       menu: string;
     };
     langShort: string;
@@ -111,9 +109,7 @@ export default async function LocaleLayout({
                     opacity="0.75"
                   />
                 </svg>
-                <span className="brand-word">
-                  <span className="brand-word-1">YOUR</span>CAR
-                </span>
+                <span className="brand-word">VISION</span>
                 <span className="sr-only"> — {w.brandName}</span>
               </Link>
               {/* The four section links plus the home link. NavLinks only adds the
@@ -124,8 +120,6 @@ export default async function LocaleLayout({
                   { href: `/${locale}`, label: w.nav.home, exact: true },
                   { href: `/${locale}/cars`, label: w.nav.catalog },
                   { href: `/${locale}/studio`, label: w.nav.studio },
-                  { href: `/${locale}#modifications`, label: w.nav.mods },
-                  { href: `/${locale}#garage`, label: w.nav.garage },
                 ]}
               />
               <div className="top-tools">
@@ -165,8 +159,6 @@ export default async function LocaleLayout({
                     { href: `/${locale}`, label: w.nav.home, exact: true },
                     { href: `/${locale}/cars`, label: w.nav.catalog },
                     { href: `/${locale}/studio`, label: w.nav.studio },
-                    { href: `/${locale}#modifications`, label: w.nav.mods },
-                    { href: `/${locale}#garage`, label: w.nav.garage },
                   ]}
                 />
               </div>

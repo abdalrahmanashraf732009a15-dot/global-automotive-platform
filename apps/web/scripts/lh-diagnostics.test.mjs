@@ -30,7 +30,8 @@ const lhr = ({
                 },
               ]
             : []),
-          { type: 'node', node: { selector } },
+          // The shape Lighthouse 13 emits: the selector sits on the item, not under `node`.
+          { type: 'node', lhId: 'node-1', path: '1,HTML,1,BODY', selector, boundingRect: {} },
         ],
       },
     },
@@ -49,6 +50,17 @@ test('a reading is described with its element, its subparts and the machine it r
 
 test('a missing subpart is left out, not written as zero', () => {
   assert.deepEqual(describeRun(lhr({ subparts: false }), 1).subpartsMs, {});
+});
+
+test('a node item that keeps the selector under node is still read', () => {
+  const older = {
+    audits: {
+      'lcp-breakdown-insight': {
+        details: { items: [{ type: 'node', node: { selector: 'h1.hero' } }] },
+      },
+    },
+  };
+  assert.equal(describeRun(older, 1).lcpElement, 'h1.hero');
 });
 
 test('the older element audit is used when the breakdown insight is absent', () => {

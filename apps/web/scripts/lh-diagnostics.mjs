@@ -17,12 +17,21 @@ function numeric(lhr, id) {
   return typeof value === 'number' ? value : null;
 }
 
-/** The selector of the LCP element, from the breakdown insight or the older
- *  element audit, whichever this Lighthouse version filled in. */
+/**
+ * The selector of the LCP element.
+ *
+ * The node item in `lcp-breakdown-insight` carries the selector on the item itself, not under a
+ * `node` key: `{type: 'node', lhId, path, selector, boundingRect, snippet}`. An earlier version
+ * of this file looked for `item.node.selector`, found nothing, and wrote `null` for every
+ * reading in a full CI run. The older `largest-contentful-paint-element` audit keeps the
+ * selector under `node`, and is still read as a fallback.
+ */
 function lcpElement(lhr) {
   const items = lhr?.audits?.['lcp-breakdown-insight']?.details?.items ?? [];
   for (const item of items) {
-    if (item?.type === 'node' && typeof item.node?.selector === 'string') return item.node.selector;
+    if (item?.type !== 'node') continue;
+    if (typeof item.selector === 'string' && item.selector) return item.selector;
+    if (typeof item.node?.selector === 'string' && item.node.selector) return item.node.selector;
   }
   const legacy = lhr?.audits?.['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0];
   return typeof legacy?.node?.selector === 'string' ? legacy.node.selector : null;

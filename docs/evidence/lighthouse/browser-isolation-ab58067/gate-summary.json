@@ -1,0 +1,1488 @@
+{
+  "policy": {
+    "runsPerUrl": 5,
+    "requiredPassing": 4,
+    "discardedReadings": 0,
+    "warmupRuns": 0,
+    "thresholds": {
+      "performance": 0.9,
+      "accessibility": 1,
+      "best-practices": 0.95,
+      "seo": 1
+    },
+    "metricThresholds": {
+      "largest-contentful-paint": 2500,
+      "cumulative-layout-shift": 0.1,
+      "total-blocking-time": 300
+    }
+  },
+  "measurement": {
+    "browserPerReading": true,
+    "profilePerReading": true,
+    "coldVisit": false,
+    "statement": "Every reading starts its own Chrome process with a new, empty profile, and the process is killed and the profile deleted before the next reading starts. The reading is a fresh browser, not a fully cold visit.",
+    "chromePath": "/usr/bin/google-chrome",
+    "chromeFlags": [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync",
+      "--disable-domain-reliability",
+      "--metrics-recording-only"
+    ],
+    "profileRoot": "/tmp",
+    "readingsPlanned": 10,
+    "readingsMeasured": 10,
+    "browsersLaunched": 10,
+    "distinctPids": 10,
+    "distinctProfiles": 10,
+    "independence": "ok",
+    "problems": [],
+    "isolated": [
+      "the browser process: a new OS process per reading, so a new renderer, GPU, network service and utility process, and no renderer that has been up for minutes",
+      "the profile: a new user-data-dir per reading, empty when the process starts and deleted when it exits",
+      "the browser-side caches that live in the profile: HTTP cache, cookies, service workers, GPU shader cache, compiled-code cache, back/forward cache, session and storage state",
+      "everything held in the previous browser process memory: compiled JS, layout and style state, the previous page documents",
+      "the DevTools target: Lighthouse attaches to a browser that has just started, not to a new tab inside a warm one",
+      "the browser start-up cost: every reading pays it, not only the first one"
+    ],
+    "notIsolated": [
+      "the server: the same Next.js process answers every reading, with its routes already compiled after the first request and its own in-memory caches. Reading 1 still pays for route compilation; the other readings do not",
+      "the operating system page cache: the served HTML, JS and CSS bytes are warm in RAM after the first reading",
+      "the resolver and the network path: the system DNS cache, the loopback or proxy path and any upstream or CDN cache are shared by every reading",
+      "the machine: same CPU, same memory bandwidth, same load from other processes, same thermal state. The Lighthouse benchmark index still moves between readings",
+      "Lighthouse itself: same version, same simulated throttling, same Node process",
+      "the Chrome binary and its shared libraries: same build, already in the page cache after reading 1"
+    ]
+  },
+  "commit": {
+    "sha": null,
+    "headSha": null,
+    "checkedOutSha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+    "matchesCheckout": null,
+    "ref": null,
+    "runId": null,
+    "runAttempt": null,
+    "workflow": null,
+    "job": null
+  },
+  "measuredAt": "2026-12-08T08:39:15.419Z",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux-x64",
+    "chrome": "Google Chrome 157.0.8103.78",
+    "lighthouse": "13.7.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "benchmarkIndex": 3184.5,
+    "runner": null
+  },
+  "failed": false,
+  "urls": [
+    {
+      "url": "/ar",
+      "reports": [
+        "lh_ar-run1.json",
+        "lh_ar-run2.json",
+        "lh_ar-run3.json",
+        "lh_ar-run4.json",
+        "lh_ar-run5.json"
+      ],
+      "readings": [
+        {
+          "run": 1,
+          "url": "http://localhost:8000/ar",
+          "path": "/ar",
+          "browser": {
+            "index": 1,
+            "pid": 2210,
+            "profileDir": "/tmp/lh-profile-pK4d8C",
+            "port": 45713,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:39:15.438Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-pK4d8C",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:39:23.397Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": true
+          },
+          "reportFile": "lh_ar-run1.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:39:15.438Z",
+          "durationMs": 7961,
+          "benchmarkIndex": 3184.5,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 792.2349999999999,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 2,
+          "url": "http://localhost:8000/ar",
+          "path": "/ar",
+          "browser": {
+            "index": 2,
+            "pid": 2409,
+            "profileDir": "/tmp/lh-profile-Vc5L1C",
+            "port": 39549,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:39:23.399Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-Vc5L1C",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:39:31.434Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_ar-run2.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:39:23.399Z",
+          "durationMs": 8041,
+          "benchmarkIndex": 2584.5,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 789.4853,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 3,
+          "url": "http://localhost:8000/ar",
+          "path": "/ar",
+          "browser": {
+            "index": 3,
+            "pid": 2602,
+            "profileDir": "/tmp/lh-profile-8EGXVw",
+            "port": 32923,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:39:31.443Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-8EGXVw",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:39:39.423Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_ar-run3.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:39:31.440Z",
+          "durationMs": 7981,
+          "benchmarkIndex": 2534,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 793.1002000000001,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 7,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 4,
+          "url": "http://localhost:8000/ar",
+          "path": "/ar",
+          "browser": {
+            "index": 4,
+            "pid": 2799,
+            "profileDir": "/tmp/lh-profile-TNd4OA",
+            "port": 37881,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:39:39.425Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-TNd4OA",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:39:47.247Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_ar-run4.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:39:39.424Z",
+          "durationMs": 7825,
+          "benchmarkIndex": 2814,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 786.4291000000001,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 5,
+          "url": "http://localhost:8000/ar",
+          "path": "/ar",
+          "browser": {
+            "index": 5,
+            "pid": 2991,
+            "profileDir": "/tmp/lh-profile-rDqx3a",
+            "port": 45479,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:39:47.249Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-rDqx3a",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:39:55.156Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_ar-run5.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:39:47.249Z",
+          "durationMs": 7910,
+          "benchmarkIndex": 2835,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 788.6984,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "id": "largest-contentful-paint",
+          "direction": "atMost",
+          "limit": 2500,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 792.2349999999999,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 789.4853,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 793.1002000000001,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 786.4291000000001,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 788.6984,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 789.4853,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "direction": "atMost",
+          "limit": 0.1,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 0,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 0,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "total-blocking-time",
+          "direction": "atMost",
+          "limit": 300,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 7,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 0,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 0,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        }
+      ],
+      "categories": [
+        {
+          "id": "performance",
+          "direction": "atLeast",
+          "limit": 0.9,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 1,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 1,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "accessibility",
+          "direction": "atLeast",
+          "limit": 1,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 1,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 1,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "best-practices",
+          "direction": "atLeast",
+          "limit": 0.95,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 0.96,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 0.96,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "seo",
+          "direction": "atLeast",
+          "limit": 1,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 1,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 1,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "url": "/en",
+      "reports": [
+        "lh_en-run1.json",
+        "lh_en-run2.json",
+        "lh_en-run3.json",
+        "lh_en-run4.json",
+        "lh_en-run5.json"
+      ],
+      "readings": [
+        {
+          "run": 1,
+          "url": "http://localhost:8000/en",
+          "path": "/en",
+          "browser": {
+            "index": 6,
+            "pid": 3187,
+            "profileDir": "/tmp/lh-profile-xjIORk",
+            "port": 45129,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:39:55.162Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-xjIORk",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:40:02.906Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_en-run1.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:39:55.162Z",
+          "durationMs": 7746,
+          "benchmarkIndex": 2657,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 788.1014,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 2,
+          "url": "http://localhost:8000/en",
+          "path": "/en",
+          "browser": {
+            "index": 7,
+            "pid": 3383,
+            "profileDir": "/tmp/lh-profile-7mRCT0",
+            "port": 43607,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:40:02.908Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-7mRCT0",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:40:10.018Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": true
+          },
+          "reportFile": "lh_en-run2.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:40:02.908Z",
+          "durationMs": 7113,
+          "benchmarkIndex": 2765,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 792.7618,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 3,
+          "url": "http://localhost:8000/en",
+          "path": "/en",
+          "browser": {
+            "index": 8,
+            "pid": 3580,
+            "profileDir": "/tmp/lh-profile-Gz82k0",
+            "port": 42285,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:40:10.021Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-Gz82k0",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:40:17.823Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_en-run3.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:40:10.021Z",
+          "durationMs": 7804,
+          "benchmarkIndex": 2569.5,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 784.8723,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 4,
+          "url": "http://localhost:8000/en",
+          "path": "/en",
+          "browser": {
+            "index": 9,
+            "pid": 3777,
+            "profileDir": "/tmp/lh-profile-Pj9dWn",
+            "port": 38899,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:40:17.825Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-Pj9dWn",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:40:24.982Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": true
+          },
+          "reportFile": "lh_en-run4.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:40:17.825Z",
+          "durationMs": 7160,
+          "benchmarkIndex": 2539,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 796.0349000000001,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        },
+        {
+          "run": 5,
+          "url": "http://localhost:8000/en",
+          "path": "/en",
+          "browser": {
+            "index": 10,
+            "pid": 3973,
+            "profileDir": "/tmp/lh-profile-22Imm5",
+            "port": 42041,
+            "profileAttached": true,
+            "launchedAt": "2026-12-08T08:40:24.985Z",
+            "args": [
+              "--headless=new",
+              "--no-sandbox",
+              "--disable-dev-shm-usage",
+              "--enable-unsafe-swiftshader",
+              "--use-angle=swiftshader",
+              "--no-first-run",
+              "--no-default-browser-check",
+              "--disable-background-networking",
+              "--disable-component-update",
+              "--disable-sync",
+              "--disable-domain-reliability",
+              "--metrics-recording-only",
+              "--user-data-dir=/tmp/lh-profile-22Imm5",
+              "--remote-debugging-port=0",
+              "about:blank"
+            ],
+            "closedAt": "2026-12-08T08:40:33.044Z",
+            "exited": true,
+            "exitCode": null,
+            "profileRemoved": false
+          },
+          "reportFile": "lh_en-run5.json",
+          "ok": true,
+          "error": null,
+          "sha": "ab58067109a4727f7502bf7ae5210ed4ef5fb961",
+          "startedAt": "2026-12-08T08:40:24.985Z",
+          "durationMs": 8061,
+          "benchmarkIndex": 2574.5,
+          "result": {
+            "performance": {
+              "value": 1,
+              "limit": 0.9,
+              "direction": "atLeast"
+            },
+            "accessibility": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "best-practices": {
+              "value": 0.96,
+              "limit": 0.95,
+              "direction": "atLeast"
+            },
+            "seo": {
+              "value": 1,
+              "limit": 1,
+              "direction": "atLeast"
+            },
+            "largest-contentful-paint": {
+              "value": 788.3068000000001,
+              "limit": 2500,
+              "direction": "atMost"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "limit": 0.1,
+              "direction": "atMost"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "limit": 300,
+              "direction": "atMost"
+            }
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "id": "largest-contentful-paint",
+          "direction": "atMost",
+          "limit": 2500,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 788.1014,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 792.7618,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 784.8723,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 796.0349000000001,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 788.3068000000001,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 788.3068000000001,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "direction": "atMost",
+          "limit": 0.1,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 0,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 0,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "total-blocking-time",
+          "direction": "atMost",
+          "limit": 300,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 0,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 0,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 0,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        }
+      ],
+      "categories": [
+        {
+          "id": "performance",
+          "direction": "atLeast",
+          "limit": 0.9,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 1,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 1,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "accessibility",
+          "direction": "atLeast",
+          "limit": 1,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 1,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 1,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "best-practices",
+          "direction": "atLeast",
+          "limit": 0.95,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 0.96,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 0.96,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 0.96,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        },
+        {
+          "id": "seo",
+          "direction": "atLeast",
+          "limit": 1,
+          "totalRuns": 5,
+          "expectedRuns": 5,
+          "required": 4,
+          "readings": [
+            {
+              "run": 1,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 2,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 3,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 4,
+              "value": 1,
+              "pass": true
+            },
+            {
+              "run": 5,
+              "value": 1,
+              "pass": true
+            }
+          ],
+          "missing": [],
+          "median": 1,
+          "passing": 5,
+          "medianPass": true,
+          "enoughPassing": true,
+          "complete": true,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

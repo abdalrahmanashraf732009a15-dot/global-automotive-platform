@@ -15,8 +15,10 @@
 // 5. A failed cycle is reported as a failure with its data. Nothing here retries
 //    it.
 //
-// The gate runs no warm-up pass, so reading 1 is the first visit to the page: the
-// first-visit experience is measured, not conditioned away.
+// The gate runs no warm-up pass. Each reading also gets its own Chrome process with
+// an empty profile (chrome-session.mjs), so reading 1 is not the only one that
+// starts from a browser that has just opened: all five do. That is not the same as
+// a fully cold visit, and the gate summary says what is isolated and what is not.
 
 import { formatMetric, metricUnit } from './lighthouse-format.mjs';
 
@@ -99,6 +101,26 @@ const show = (record, value) =>
     : `${formatMetric(record.id, value)}${metricUnit(record.id)}`;
 
 /**
+ * One reading's own numbers in one line: how many gated measurements it met, and
+ * what it measured. This is the reading's result, next to the browser that produced
+ * it, so a reviewer can see which reading disagreed instead of only the median.
+ */
+export function describeReadingResult(result) {
+  if (!result) return 'no report';
+  const entries = Object.entries(result);
+  const met = entries.filter(([, r]) => meetsThreshold(r.value, r.limit, r.direction)).length;
+  const parts = entries.map(([id, r]) => {
+    if (!isMeasured(r.value)) return `${id} no value`;
+    const shown =
+      r.direction === 'atMost'
+        ? `${formatMetric(id, r.value)}${metricUnit(id)}`
+        : r.value.toFixed(2);
+    return `${id} ${shown}`;
+  });
+  return `${met} of ${entries.length} met: ${parts.join(', ')}`;
+}
+
+/**
  * The report a reviewer reads: the policy in one paragraph, the verdict for every
  * gated measurement of every URL, and then the five readings behind each of them.
  * The same records are written to gate-summary.json, so the summary and the
@@ -145,6 +167,56 @@ export function renderSummaryMarkdown(gate) {
       );
     }
     lines.push('');
+  }
+  // Which browser produced each reading. A reading whose browser number, process
+  // or profile is missing from here is a reading that could not be tied to the
+  // browser that produced it, so the table shows the gap rather than hiding it.
+  const withReadings = gate.urls.filter((u) => Array.isArray(u.readings) && u.readings.length);
+  if (withReadings.length) {
+    lines.push('', '#### Each reading and the browser that produced it', '');
+    lines.push('| URL | reading | browser | pid | profile | report | result |');
+    lines.push('| --- | --- | --- | --- | --- | --- | --- |');
+    for (const url of withReadings) {
+      for (const reading of url.readings) {
+        const b = reading.browser ?? {};
+        const profile = b.profileDir ? b.profileDir.split('/').pop() : 'no profile';
+        const report = reading.reportFile ?? 'no report';
+        const result = reading.ok
+          ? describeReadingResult(reading.result).replaceAll('|', '/')
+          : `no reading (${String(reading.error ?? 'failed').replaceAll('|', '/')})`;
+        lines.push(
+          `| \`${url.url}\` | ${reading.run} | ${b.index ?? '-'} | ${b.pid ?? '-'} | ${profile} | ${report} | ${result} |`,
+        );
+      }
+    }
+    lines.push('');
+  }
+  // What the fresh browser per reading isolates, and what it does not. This is
+  // printed from the same lists the harness records in gate-summary.json, so the
+  // summary cannot claim more isolation than the measurement has.
+  if (Array.isArray(gate.measurement?.isolated) && gate.measurement.isolated.length) {
+    lines.push('', '#### What each reading isolates, and what it does not', '');
+    lines.push(
+      'Every reading starts its own Chrome process with an empty profile and closes it before the next reading starts. That isolates:',
+      '',
+    );
+    for (const item of gate.measurement.isolated) lines.push(`- ${item}`);
+    lines.push('', 'It does not isolate:', '');
+    for (const item of gate.measurement.notIsolated ?? []) lines.push(`- ${item}`);
+    lines.push(
+      '',
+      'A reading is therefore a fresh browser with an empty profile. It is not a fully cold visit, and this gate does not report one.',
+      '',
+    );
+  }
+  const commit = gate.commit;
+  if (commit) {
+    const tree = commit.checkedOutSha ?? commit.sha ?? 'unknown';
+    const note =
+      commit.matchesCheckout === false
+        ? ` (the workflow reports ${commit.sha}, which is not the checked-out tree; the reports follow the tree)`
+        : '';
+    lines.push(`Measured tree: \`${tree}\`${note}`, '');
   }
   return lines.join('\n');
 }

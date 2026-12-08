@@ -1,0 +1,111 @@
+Car detail target: vehicle 11111111-1111-4111-8111-111111111111
+/ar reading 1 of 5 in browser 1 (pid 2210, profile /tmp/lh-profile-pK4d8C) -> lh_ar-run1.json in 7961 ms
+/ar reading 2 of 5 in browser 2 (pid 2409, profile /tmp/lh-profile-Vc5L1C) -> lh_ar-run2.json in 8041 ms
+/ar reading 3 of 5 in browser 3 (pid 2602, profile /tmp/lh-profile-8EGXVw) -> lh_ar-run3.json in 7981 ms
+/ar reading 4 of 5 in browser 4 (pid 2799, profile /tmp/lh-profile-TNd4OA) -> lh_ar-run4.json in 7825 ms
+/ar reading 5 of 5 in browser 5 (pid 2991, profile /tmp/lh-profile-rDqx3a) -> lh_ar-run5.json in 7910 ms
+/ar largest-contentful-paint: readings [792.2 ms, 789.5 ms, 793.1 ms, 786.4 ms, 788.7 ms]; median 789.5 ms (limit 2500 ms); 5 of 5 meet the threshold; PASS
+/ar cumulative-layout-shift: readings [0.000, 0.000, 0.000, 0.000, 0.000]; median 0.000 (limit 0.1); 5 of 5 meet the threshold; PASS
+/ar total-blocking-time: readings [0.0 ms, 0.0 ms, 7.0 ms, 0.0 ms, 0.0 ms]; median 0.0 ms (limit 300 ms); 5 of 5 meet the threshold; PASS
+/ar performance: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 0.9); 5 of 5 meet the threshold; PASS
+/ar accessibility: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/ar best-practices: readings [0.96, 0.96, 0.96, 0.96, 0.96]; median 0.96 (limit 0.95); 5 of 5 meet the threshold; PASS
+/ar seo: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/ar audits below 1 in at least one of the five readings: max-potential-fid (0.99) 80 ms | errors-in-console (0)  | redirects (0) Est savings of 600 ms | document-latency-insight (0.5) Est savings of 0 ms | network-dependency-tree-insight (0) 
+/en reading 1 of 5 in browser 6 (pid 3187, profile /tmp/lh-profile-xjIORk) -> lh_en-run1.json in 7746 ms
+/en reading 2 of 5 in browser 7 (pid 3383, profile /tmp/lh-profile-7mRCT0) -> lh_en-run2.json in 7113 ms
+/en reading 3 of 5 in browser 8 (pid 3580, profile /tmp/lh-profile-Gz82k0) -> lh_en-run3.json in 7804 ms
+/en reading 4 of 5 in browser 9 (pid 3777, profile /tmp/lh-profile-Pj9dWn) -> lh_en-run4.json in 7160 ms
+/en reading 5 of 5 in browser 10 (pid 3973, profile /tmp/lh-profile-22Imm5) -> lh_en-run5.json in 8061 ms
+/en largest-contentful-paint: readings [788.1 ms, 792.8 ms, 784.9 ms, 796.0 ms, 788.3 ms]; median 788.3 ms (limit 2500 ms); 5 of 5 meet the threshold; PASS
+/en cumulative-layout-shift: readings [0.000, 0.000, 0.000, 0.000, 0.000]; median 0.000 (limit 0.1); 5 of 5 meet the threshold; PASS
+/en total-blocking-time: readings [0.0 ms, 0.0 ms, 0.0 ms, 0.0 ms, 0.0 ms]; median 0.0 ms (limit 300 ms); 5 of 5 meet the threshold; PASS
+/en performance: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 0.9); 5 of 5 meet the threshold; PASS
+/en accessibility: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/en best-practices: readings [0.96, 0.96, 0.96, 0.96, 0.96]; median 0.96 (limit 0.95); 5 of 5 meet the threshold; PASS
+/en seo: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/en audits below 1 in at least one of the five readings: errors-in-console (0)  | redirects (0) Est savings of 600 ms | document-latency-insight (0.5) Est savings of 10 ms | network-dependency-tree-insight (0)  | max-potential-fid (0.99) 70 ms
+Browsers: 10 launched, 10 distinct pids, 10 distinct profiles, independence ok
+
+### Performance gate: five readings per URL, four of five must pass
+
+Every URL is measured 5 times and all 5 readings count. The median is compared with the approved threshold, and separately at least 4 of the 5 readings must meet it. No reading is discarded and no warm-up pass is run, so reading 1 is a first visit. A failed cycle is reported with its data; it is not retried.
+
+| URL | measurement | readings | meet threshold | median | budget | result |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/ar` | largest-contentful-paint | 5 | 5 of 5 | 789.5 ms | <= 2500.0 ms | PASS |
+| `/ar` | cumulative-layout-shift | 5 | 5 of 5 | 0.000 | <= 0.100 | PASS |
+| `/ar` | total-blocking-time | 5 | 5 of 5 | 0.0 ms | <= 300.0 ms | PASS |
+| `/ar` | performance | 5 | 5 of 5 | 1.00 | >= 0.90 | PASS |
+| `/ar` | accessibility | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+| `/ar` | best-practices | 5 | 5 of 5 | 0.96 | >= 0.95 | PASS |
+| `/ar` | seo | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+| `/en` | largest-contentful-paint | 5 | 5 of 5 | 788.3 ms | <= 2500.0 ms | PASS |
+| `/en` | cumulative-layout-shift | 5 | 5 of 5 | 0.000 | <= 0.100 | PASS |
+| `/en` | total-blocking-time | 5 | 5 of 5 | 0.0 ms | <= 300.0 ms | PASS |
+| `/en` | performance | 5 | 5 of 5 | 1.00 | >= 0.90 | PASS |
+| `/en` | accessibility | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+| `/en` | best-practices | 5 | 5 of 5 | 0.96 | >= 0.95 | PASS |
+| `/en` | seo | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+
+#### The five readings behind each number
+
+`/ar`
+- largest-contentful-paint: 792.2 ms, 789.5 ms, 793.1 ms, 786.4 ms, 788.7 ms; median 789.5 ms against at most 2500.0 ms; 5 of 5 meet it; PASS
+- cumulative-layout-shift: 0.000, 0.000, 0.000, 0.000, 0.000; median 0.000 against at most 0.100; 5 of 5 meet it; PASS
+- total-blocking-time: 0.0 ms, 0.0 ms, 7.0 ms, 0.0 ms, 0.0 ms; median 0.0 ms against at most 300.0 ms; 5 of 5 meet it; PASS
+- performance: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 0.90; 5 of 5 meet it; PASS
+- accessibility: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+- best-practices: 0.96, 0.96, 0.96, 0.96, 0.96; median 0.96 against at least 0.95; 5 of 5 meet it; PASS
+- seo: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+
+`/en`
+- largest-contentful-paint: 788.1 ms, 792.8 ms, 784.9 ms, 796.0 ms, 788.3 ms; median 788.3 ms against at most 2500.0 ms; 5 of 5 meet it; PASS
+- cumulative-layout-shift: 0.000, 0.000, 0.000, 0.000, 0.000; median 0.000 against at most 0.100; 5 of 5 meet it; PASS
+- total-blocking-time: 0.0 ms, 0.0 ms, 0.0 ms, 0.0 ms, 0.0 ms; median 0.0 ms against at most 300.0 ms; 5 of 5 meet it; PASS
+- performance: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 0.90; 5 of 5 meet it; PASS
+- accessibility: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+- best-practices: 0.96, 0.96, 0.96, 0.96, 0.96; median 0.96 against at least 0.95; 5 of 5 meet it; PASS
+- seo: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+
+
+#### Each reading and the browser that produced it
+
+| URL | reading | browser | pid | profile | report | result |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/ar` | 1 | 1 | 2210 | lh-profile-pK4d8C | lh_ar-run1.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 792.2 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/ar` | 2 | 2 | 2409 | lh-profile-Vc5L1C | lh_ar-run2.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 789.5 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/ar` | 3 | 3 | 2602 | lh-profile-8EGXVw | lh_ar-run3.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 793.1 ms, cumulative-layout-shift 0.000, total-blocking-time 7.0 ms |
+| `/ar` | 4 | 4 | 2799 | lh-profile-TNd4OA | lh_ar-run4.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 786.4 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/ar` | 5 | 5 | 2991 | lh-profile-rDqx3a | lh_ar-run5.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 788.7 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/en` | 1 | 6 | 3187 | lh-profile-xjIORk | lh_en-run1.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 788.1 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/en` | 2 | 7 | 3383 | lh-profile-7mRCT0 | lh_en-run2.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 792.8 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/en` | 3 | 8 | 3580 | lh-profile-Gz82k0 | lh_en-run3.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 784.9 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/en` | 4 | 9 | 3777 | lh-profile-Pj9dWn | lh_en-run4.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 796.0 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+| `/en` | 5 | 10 | 3973 | lh-profile-22Imm5 | lh_en-run5.json | 7 of 7 met: performance 1.00, accessibility 1.00, best-practices 0.96, seo 1.00, largest-contentful-paint 788.3 ms, cumulative-layout-shift 0.000, total-blocking-time 0.0 ms |
+
+
+#### What each reading isolates, and what it does not
+
+Every reading starts its own Chrome process with an empty profile and closes it before the next reading starts. That isolates:
+
+- the browser process: a new OS process per reading, so a new renderer, GPU, network service and utility process, and no renderer that has been up for minutes
+- the profile: a new user-data-dir per reading, empty when the process starts and deleted when it exits
+- the browser-side caches that live in the profile: HTTP cache, cookies, service workers, GPU shader cache, compiled-code cache, back/forward cache, session and storage state
+- everything held in the previous browser process memory: compiled JS, layout and style state, the previous page documents
+- the DevTools target: Lighthouse attaches to a browser that has just started, not to a new tab inside a warm one
+- the browser start-up cost: every reading pays it, not only the first one
+
+It does not isolate:
+
+- the server: the same Next.js process answers every reading, with its routes already compiled after the first request and its own in-memory caches. Reading 1 still pays for route compilation; the other readings do not
+- the operating system page cache: the served HTML, JS and CSS bytes are warm in RAM after the first reading
+- the resolver and the network path: the system DNS cache, the loopback or proxy path and any upstream or CDN cache are shared by every reading
+- the machine: same CPU, same memory bandwidth, same load from other processes, same thermal state. The Lighthouse benchmark index still moves between readings
+- Lighthouse itself: same version, same simulated throttling, same Node process
+- the Chrome binary and its shared libraries: same build, already in the page cache after reading 1
+
+A reading is therefore a fresh browser with an empty profile. It is not a fully cold visit, and this gate does not report one.
+
+Measured tree: `ab58067109a4727f7502bf7ae5210ed4ef5fb961`
+

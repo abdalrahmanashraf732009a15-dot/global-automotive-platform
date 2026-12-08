@@ -1,0 +1,59 @@
+Car detail target: vehicle 11111111-1111-4111-8111-111111111111
+/ar largest-contentful-paint: readings [803.3 ms, 779.1 ms, 778.8 ms, 752.4 ms, 777.0 ms]; median 778.8 ms (limit 2500 ms); 5 of 5 meet the threshold; PASS
+/ar cumulative-layout-shift: readings [0.000, 0.000, 0.000, 0.000, 0.000]; median 0.000 (limit 0.1); 5 of 5 meet the threshold; PASS
+/ar total-blocking-time: readings [0.0 ms, 3.5 ms, 0.0 ms, 9.0 ms, 0.0 ms]; median 0.0 ms (limit 300 ms); 5 of 5 meet the threshold; PASS
+/ar performance: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 0.9); 5 of 5 meet the threshold; PASS
+/ar accessibility: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/ar best-practices: readings [0.96, 0.96, 0.96, 0.96, 0.96]; median 0.96 (limit 0.95); 5 of 5 meet the threshold; PASS
+/ar seo: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/ar audits below 1 in at least one of the five readings: max-potential-fid (0.99) 70 ms | errors-in-console (0)  | redirects (0) Est savings of 600 ms | document-latency-insight (0.5) Est savings of 10 ms | network-dependency-tree-insight (0) 
+/en largest-contentful-paint: readings [776.6 ms, 751.2 ms, 752.2 ms, 753.2 ms, 772.6 ms]; median 753.2 ms (limit 2500 ms); 5 of 5 meet the threshold; PASS
+/en cumulative-layout-shift: readings [0.000, 0.000, 0.000, 0.000, 0.000]; median 0.000 (limit 0.1); 5 of 5 meet the threshold; PASS
+/en total-blocking-time: readings [0.0 ms, 7.0 ms, 0.0 ms, 5.0 ms, 0.0 ms]; median 0.0 ms (limit 300 ms); 5 of 5 meet the threshold; PASS
+/en performance: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 0.9); 5 of 5 meet the threshold; PASS
+/en accessibility: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/en best-practices: readings [0.96, 0.96, 0.96, 0.96, 0.96]; median 0.96 (limit 0.95); 5 of 5 meet the threshold; PASS
+/en seo: readings [1.00, 1.00, 1.00, 1.00, 1.00]; median 1.00 (limit 1); 5 of 5 meet the threshold; PASS
+/en audits below 1 in at least one of the five readings: max-potential-fid (0.99) 70 ms | errors-in-console (0)  | redirects (0) Est savings of 600 ms | document-latency-insight (0.5) Est savings of 10 ms | network-dependency-tree-insight (0) 
+
+### Performance gate: five readings per URL, four of five must pass
+
+Every URL is measured undefined times and all undefined readings count. The median is compared with the approved threshold, and separately at least undefined of the undefined readings must meet it. No reading is discarded and no warm-up pass is run, so reading 1 is a first visit. A failed cycle is reported with its data; it is not retried.
+
+| URL | measurement | readings | meet threshold | median | budget | result |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/ar` | largest-contentful-paint | 5 | 5 of 5 | 778.8 ms | <= 2500.0 ms | PASS |
+| `/ar` | cumulative-layout-shift | 5 | 5 of 5 | 0.000 | <= 0.100 | PASS |
+| `/ar` | total-blocking-time | 5 | 5 of 5 | 0.0 ms | <= 300.0 ms | PASS |
+| `/ar` | performance | 5 | 5 of 5 | 1.00 | >= 0.90 | PASS |
+| `/ar` | accessibility | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+| `/ar` | best-practices | 5 | 5 of 5 | 0.96 | >= 0.95 | PASS |
+| `/ar` | seo | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+| `/en` | largest-contentful-paint | 5 | 5 of 5 | 753.2 ms | <= 2500.0 ms | PASS |
+| `/en` | cumulative-layout-shift | 5 | 5 of 5 | 0.000 | <= 0.100 | PASS |
+| `/en` | total-blocking-time | 5 | 5 of 5 | 0.0 ms | <= 300.0 ms | PASS |
+| `/en` | performance | 5 | 5 of 5 | 1.00 | >= 0.90 | PASS |
+| `/en` | accessibility | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+| `/en` | best-practices | 5 | 5 of 5 | 0.96 | >= 0.95 | PASS |
+| `/en` | seo | 5 | 5 of 5 | 1.00 | >= 1.00 | PASS |
+
+#### The five readings behind each number
+
+`/ar`
+- largest-contentful-paint: 803.3 ms, 779.1 ms, 778.8 ms, 752.4 ms, 777.0 ms; median 778.8 ms against at most 2500.0 ms; 5 of 5 meet it; PASS
+- cumulative-layout-shift: 0.000, 0.000, 0.000, 0.000, 0.000; median 0.000 against at most 0.100; 5 of 5 meet it; PASS
+- total-blocking-time: 0.0 ms, 3.5 ms, 0.0 ms, 9.0 ms, 0.0 ms; median 0.0 ms against at most 300.0 ms; 5 of 5 meet it; PASS
+- performance: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 0.90; 5 of 5 meet it; PASS
+- accessibility: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+- best-practices: 0.96, 0.96, 0.96, 0.96, 0.96; median 0.96 against at least 0.95; 5 of 5 meet it; PASS
+- seo: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+
+`/en`
+- largest-contentful-paint: 776.6 ms, 751.2 ms, 752.2 ms, 753.2 ms, 772.6 ms; median 753.2 ms against at most 2500.0 ms; 5 of 5 meet it; PASS
+- cumulative-layout-shift: 0.000, 0.000, 0.000, 0.000, 0.000; median 0.000 against at most 0.100; 5 of 5 meet it; PASS
+- total-blocking-time: 0.0 ms, 7.0 ms, 0.0 ms, 5.0 ms, 0.0 ms; median 0.0 ms against at most 300.0 ms; 5 of 5 meet it; PASS
+- performance: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 0.90; 5 of 5 meet it; PASS
+- accessibility: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+- best-practices: 0.96, 0.96, 0.96, 0.96, 0.96; median 0.96 against at least 0.95; 5 of 5 meet it; PASS
+- seo: 1.00, 1.00, 1.00, 1.00, 1.00; median 1.00 against at least 1.00; 5 of 5 meet it; PASS
+

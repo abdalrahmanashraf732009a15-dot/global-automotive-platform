@@ -608,6 +608,16 @@
         "operationId": "VehiclesController_list",
         "parameters": [
           {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Free text over the make, the model and the variant name. Case-insensitive, substring, and Arabic letter variants are folded, so \"كورلا\" finds \"كورولا\".",
+            "schema": {
+              "maxLength": 80,
+              "type": "string"
+            }
+          },
+          {
             "name": "make",
             "required": false,
             "in": "query",
@@ -628,10 +638,70 @@
             }
           },
           {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "description": "Market code, for example \"EG\"",
+            "schema": {
+              "maxLength": 10,
+              "type": "string"
+            }
+          },
+          {
+            "name": "bodyStyle",
+            "required": false,
+            "in": "query",
+            "description": "One member of the closed body-style set (Sedan, SUV, Crossover, Hatchback, MPV, Pickup, Coupe), matched exactly. A row whose source prints no body style cannot match.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fuel",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "petrol",
+                "diesel",
+                "hybrid",
+                "electric"
+              ]
+            }
+          },
+          {
+            "name": "transmission",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "automatic",
+                "cvt",
+                "dct"
+              ]
+            }
+          },
+          {
+            "name": "drivetrain",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AWD",
+                "FWD",
+                "RWD"
+              ]
+            }
+          },
+          {
             "name": "minLevel",
             "required": false,
             "in": "query",
-            "description": "Minimum EFFECTIVE content level (see GET /vehicles/:id)",
+            "description": "Minimum EFFECTIVE content level",
             "schema": {
               "minimum": 1,
               "maximum": 5,
@@ -639,11 +709,28 @@
             }
           },
           {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "relevance is make, then model, then newest year first",
+            "schema": {
+              "default": "relevance",
+              "type": "string",
+              "enum": [
+                "relevance",
+                "make",
+                "year_desc",
+                "year_asc"
+              ]
+            }
+          },
+          {
             "name": "take",
             "required": false,
             "in": "query",
+            "description": "Rows in this page. 0 returns the facets and no items, for a caller that only needs the counts.",
             "schema": {
-              "minimum": 1,
+              "minimum": 0,
               "maximum": 100,
               "default": 20,
               "type": "number"
@@ -677,6 +764,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/vehicles/markets": {
+      "get": {
+        "operationId": "VehiclesController_markets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleMarketList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/vehicles/brands": {
+      "get": {
+        "operationId": "VehiclesController_brands",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleBrandList"
                 }
               }
             }
@@ -1550,6 +1679,40 @@
           "localeCode"
         ]
       },
+      "VehicleStartingPrice": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "amountMin": {
+            "type": "number",
+            "nullable": true
+          },
+          "amountMax": {
+            "type": "number",
+            "nullable": true
+          },
+          "priceKind": {
+            "type": "string",
+            "enum": [
+              "official",
+              "dealer"
+            ]
+          },
+          "isStarting": {
+            "type": "boolean",
+            "description": "true when the source printed a starting price for this grade"
+          }
+        },
+        "required": [
+          "currency",
+          "amountMin",
+          "amountMax",
+          "priceKind",
+          "isStarting"
+        ]
+      },
       "VehicleSummary": {
         "type": "object",
         "properties": {
@@ -1562,21 +1725,40 @@
           "makeSlug": {
             "type": "string"
           },
+          "makeNameAr": {
+            "type": "string",
+            "nullable": true
+          },
           "model": {
             "type": "string"
           },
           "modelSlug": {
             "type": "string"
           },
-          "year": {
-            "type": "number"
+          "modelNameAr": {
+            "type": "string",
+            "nullable": true
           },
-          "trim": {
-            "type": "string"
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "variant": {
+            "type": "string",
+            "nullable": true
           },
           "bodyStyle": {
             "type": "string",
             "nullable": true
+          },
+          "powertrainState": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial",
+              "unknown"
+            ],
+            "description": "Which powertrain components the source published for this row"
           },
           "storedContentLevel": {
             "type": "number",
@@ -1589,19 +1771,100 @@
           "verificationStatus": {
             "type": "string",
             "example": "verified"
+          },
+          "specsKnown": {
+            "type": "number",
+            "description": "Specification facts this row carries a sourced value for"
+          },
+          "specsTotal": {
+            "type": "number",
+            "description": "Specification facts the schema defines for a row"
+          },
+          "startingPrice": {
+            "$ref": "#/components/schemas/VehicleStartingPrice"
           }
         },
         "required": [
           "id",
           "make",
           "makeSlug",
+          "makeNameAr",
           "model",
           "modelSlug",
+          "modelNameAr",
           "year",
-          "trim",
+          "variant",
+          "powertrainState",
           "storedContentLevel",
           "contentLevel",
-          "verificationStatus"
+          "verificationStatus",
+          "specsKnown",
+          "specsTotal"
+        ]
+      },
+      "VehicleFacetCount": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "SUV"
+          },
+          "count": {
+            "type": "number",
+            "example": 24
+          }
+        },
+        "required": [
+          "value",
+          "count"
+        ]
+      },
+      "VehicleYearFacetCount": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 2025
+          },
+          "count": {
+            "type": "number",
+            "example": 26
+          }
+        },
+        "required": [
+          "value",
+          "count"
+        ]
+      },
+      "VehicleFacets": {
+        "type": "object",
+        "properties": {
+          "bodyStyle": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleFacetCount"
+            }
+          },
+          "bodyStyleMissing": {
+            "type": "number",
+            "example": 76
+          },
+          "year": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleYearFacetCount"
+            }
+          },
+          "yearMissing": {
+            "type": "number",
+            "example": 41
+          }
+        },
+        "required": [
+          "bodyStyle",
+          "bodyStyleMissing",
+          "year",
+          "yearMissing"
         ]
       },
       "VehicleList": {
@@ -1621,13 +1884,108 @@
           },
           "skip": {
             "type": "number"
+          },
+          "facets": {
+            "$ref": "#/components/schemas/VehicleFacets"
           }
         },
         "required": [
           "items",
           "total",
           "take",
-          "skip"
+          "skip",
+          "facets"
+        ]
+      },
+      "VehicleMarket": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "SA"
+          },
+          "name": {
+            "type": "string",
+            "example": "Saudi Arabia"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "inScope": {
+            "type": "boolean",
+            "description": "In the catalogue scope the owner set (Egypt plus the GCC)"
+          },
+          "hasData": {
+            "type": "boolean",
+            "description": "True only when the catalogue holds at least one row for it"
+          },
+          "models": {
+            "type": "number"
+          },
+          "trims": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "notes",
+          "inScope",
+          "hasData",
+          "models",
+          "trims"
+        ]
+      },
+      "VehicleMarketList": {
+        "type": "object",
+        "properties": {
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleMarket"
+            }
+          }
+        },
+        "required": [
+          "markets"
+        ]
+      },
+      "VehicleBrand": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "models": {
+            "type": "number"
+          },
+          "trims": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "models",
+          "trims"
+        ]
+      },
+      "VehicleBrandList": {
+        "type": "object",
+        "properties": {
+          "brands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleBrand"
+            }
+          }
+        },
+        "required": [
+          "brands"
         ]
       },
       "VehicleSource": {
@@ -1650,6 +2008,133 @@
           "url"
         ]
       },
+      "VehicleSpec": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "value",
+              "unavailable",
+              "not_recorded",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "valueNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "valueText": {
+            "type": "string",
+            "nullable": true
+          },
+          "evidence": {
+            "type": "string",
+            "nullable": true,
+            "description": "The printed line the value came from, or the reason the dataset recorded for its absence"
+          },
+          "retrievedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "unit",
+          "state",
+          "valueNumber",
+          "valueText",
+          "evidence",
+          "retrievedAt",
+          "sourceUrl"
+        ]
+      },
+      "VehicleCompleteness": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "unavailable": {
+            "type": "number"
+          },
+          "not_recorded": {
+            "type": "number"
+          },
+          "unknown": {
+            "type": "number"
+          },
+          "not_applicable": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "unavailable",
+          "not_recorded",
+          "unknown",
+          "not_applicable",
+          "total"
+        ]
+      },
+      "VehiclePrice": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "isStarting": {
+            "type": "boolean",
+            "description": "true when the printed line says this is a starting price"
+          },
+          "amountMin": {
+            "type": "number",
+            "nullable": true
+          },
+          "amountMax": {
+            "type": "number",
+            "nullable": true
+          },
+          "priceKind": {
+            "type": "string",
+            "enum": [
+              "official",
+              "dealer"
+            ]
+          },
+          "retrievedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "currency",
+          "isStarting",
+          "amountMin",
+          "amountMax",
+          "priceKind",
+          "retrievedAt"
+        ]
+      },
       "VehicleDetail": {
         "type": "object",
         "properties": {
@@ -1662,21 +2147,40 @@
           "makeSlug": {
             "type": "string"
           },
+          "makeNameAr": {
+            "type": "string",
+            "nullable": true
+          },
           "model": {
             "type": "string"
           },
           "modelSlug": {
             "type": "string"
           },
-          "year": {
-            "type": "number"
+          "modelNameAr": {
+            "type": "string",
+            "nullable": true
           },
-          "trim": {
-            "type": "string"
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "variant": {
+            "type": "string",
+            "nullable": true
           },
           "bodyStyle": {
             "type": "string",
             "nullable": true
+          },
+          "powertrainState": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial",
+              "unknown"
+            ],
+            "description": "Which powertrain components the source published for this row"
           },
           "storedContentLevel": {
             "type": "number",
@@ -1690,8 +2194,20 @@
             "type": "string",
             "example": "verified"
           },
+          "specsKnown": {
+            "type": "number",
+            "description": "Specification facts this row carries a sourced value for"
+          },
+          "specsTotal": {
+            "type": "number",
+            "description": "Specification facts the schema defines for a row"
+          },
+          "startingPrice": {
+            "$ref": "#/components/schemas/VehicleStartingPrice"
+          },
           "market": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "engine": {
             "type": "object"
@@ -1719,24 +2235,48 @@
             "items": {
               "type": "object"
             }
+          },
+          "specs": {
+            "description": "Every specification the schema defines, each with its state and evidence",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSpec"
+            }
+          },
+          "completeness": {
+            "$ref": "#/components/schemas/VehicleCompleteness"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehiclePrice"
+            }
           }
         },
         "required": [
           "id",
           "make",
           "makeSlug",
+          "makeNameAr",
           "model",
           "modelSlug",
+          "modelNameAr",
           "year",
-          "trim",
+          "variant",
+          "powertrainState",
           "storedContentLevel",
           "contentLevel",
           "verificationStatus",
+          "specsKnown",
+          "specsTotal",
           "market",
           "engine",
           "drivetrain",
           "sources",
-          "media"
+          "media",
+          "specs",
+          "completeness",
+          "prices"
         ]
       },
       "MediaUploadResponse": {

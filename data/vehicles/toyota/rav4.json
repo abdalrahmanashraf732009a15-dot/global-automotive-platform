@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "RAV4",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/rav4",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا راف فور 2026 - مفعمة بالحياة | تويوتا السعودية"
+  },
+  "model_name_ar": {
+    "value": "راف فور",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/rav4",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا راف فور 2026 - مفعمة بالحياة | تويوتا السعودية"
+  },
   "sources": [
     {
       "url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",

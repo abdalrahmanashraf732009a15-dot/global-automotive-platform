@@ -12,8 +12,12 @@ export interface VehicleSummary {
   id: string;
   make: string;
   makeSlug: string;
+  /** The brand name the manufacturer's Arabic page prints, null where it prints none. */
+  makeNameAr: string | null;
   model: string;
   modelSlug: string;
+  /** The model name that page prints, null where it prints none. */
+  modelNameAr: string | null;
   /** null when the manufacturer's page prints no model year for this row. */
   year: number | null;
   variant: string;

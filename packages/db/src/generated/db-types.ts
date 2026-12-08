@@ -889,6 +889,10 @@ export interface VehiclePrices {
   created_at: Generated<Timestamp>;
   currency: string;
   id: Generated<string>;
+  /**
+   * true when the source printed a starting price ("Starting Price", "Starting from", يبدأ من) for this grade, so amount_min is a floor and not the price of the grade
+   */
+  is_starting: Generated<boolean>;
   market_id: string;
   notes: string | null;
   price_kind: PriceKind;

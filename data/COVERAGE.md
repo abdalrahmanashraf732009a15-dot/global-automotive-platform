@@ -8,8 +8,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **39**
 - Variants (trims / engine versions as listed on the source page): **108**
-- Field values present: **1787** of 3672 possible (48.7%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1787 of 1787** (100.0%)
+- Field values present: **1791** of 3672 possible (48.8%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1791 of 1791** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
@@ -48,7 +48,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | top_speed_kph             |  14 / 108 | 13% |
 | model_year                |  67 / 108 | 62% |
 | price_min                 |  31 / 108 | 29% |
-| price_max                 |  27 / 108 | 25% |
+| price_max                 |  31 / 108 | 29% |
 | price_currency            |  31 / 108 | 29% |
 
 ## Coverage per model
@@ -82,7 +82,7 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | nissan        | X-Trail                | Egypt                |        1 |             20 |           59% |
 | nissan        | X-Trail                | United Arab Emirates |        7 |            138 |           58% |
 | toyota        | Camry                  | Saudi Arabia         |        2 |             28 |           41% |
-| toyota        | Corolla                | Egypt                |        4 |             20 |           15% |
+| toyota        | Corolla                | Egypt                |        4 |             24 |           18% |
 | toyota        | Corolla                | Saudi Arabia         |        3 |             27 |           26% |
 | toyota        | Corolla Cross          | Saudi Arabia         |        1 |              8 |           24% |
 | toyota        | Fortuner               | Saudi Arabia         |        4 |             64 |           47% |
@@ -166,10 +166,10 @@ It is never presented as a full spec sheet.
 | toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
 | toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |
 | toyota        | Corolla Cross          | MODEL-LEVEL                                     |         8 |  34 | partial |
-| toyota        | Corolla                | Active                                          |         5 |  34 | partial |
-| toyota        | Corolla                | Comfort                                         |         5 |  34 | partial |
-| toyota        | Corolla                | Smart                                           |         5 |  34 | partial |
-| toyota        | Corolla                | Elegance                                        |         5 |  34 | partial |
+| toyota        | Corolla                | Active                                          |         6 |  34 | partial |
+| toyota        | Corolla                | Comfort                                         |         6 |  34 | partial |
+| toyota        | Corolla                | Smart                                           |         6 |  34 | partial |
+| toyota        | Corolla                | Elegance                                        |         6 |  34 | partial |
 | toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
 | toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
 | toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |

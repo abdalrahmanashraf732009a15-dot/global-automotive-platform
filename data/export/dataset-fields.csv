@@ -1094,22 +1094,26 @@ toyota,Corolla Cross,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,36,L,https://www.toyot
 toyota,Corolla,Egypt,Active,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
 toyota,Corolla,Egypt,Active,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
 toyota,Corolla,Egypt,Active,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
-toyota,Corolla,Egypt,Active,price_min,1280000,currency,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Active / 1,280,000 EGP"
+toyota,Corolla,Egypt,Active,price_min,1280000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Active / 1,280,000 EGP"
+toyota,Corolla,Egypt,Active,price_max,1280000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Active / 1,280,000 EGP"
 toyota,Corolla,Egypt,Active,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,280,000 EGP"
 toyota,Corolla,Egypt,Comfort,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
 toyota,Corolla,Egypt,Comfort,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
 toyota,Corolla,Egypt,Comfort,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
-toyota,Corolla,Egypt,Comfort,price_min,1380000,currency,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Comfort / 1,380,000 EGP"
+toyota,Corolla,Egypt,Comfort,price_min,1380000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Comfort / 1,380,000 EGP"
+toyota,Corolla,Egypt,Comfort,price_max,1380000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Comfort / 1,380,000 EGP"
 toyota,Corolla,Egypt,Comfort,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,380,000 EGP"
 toyota,Corolla,Egypt,Smart,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
 toyota,Corolla,Egypt,Smart,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
 toyota,Corolla,Egypt,Smart,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
-toyota,Corolla,Egypt,Smart,price_min,1480000,currency,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Smart / 1,480,000 EGP"
+toyota,Corolla,Egypt,Smart,price_min,1480000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Smart / 1,480,000 EGP"
+toyota,Corolla,Egypt,Smart,price_max,1480000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Smart / 1,480,000 EGP"
 toyota,Corolla,Egypt,Smart,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,480,000 EGP"
 toyota,Corolla,Egypt,Elegance,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
 toyota,Corolla,Egypt,Elegance,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
 toyota,Corolla,Egypt,Elegance,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
-toyota,Corolla,Egypt,Elegance,price_min,1630000,currency,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Elegance / 1,630,000 EGP"
+toyota,Corolla,Egypt,Elegance,price_min,1630000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Elegance / 1,630,000 EGP"
+toyota,Corolla,Egypt,Elegance,price_max,1630000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Elegance / 1,630,000 EGP"
 toyota,Corolla,Egypt,Elegance,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,630,000 EGP"
 toyota,Corolla,Saudi Arabia,MODEL-LEVEL,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
 toyota,Corolla,Saudi Arabia,MODEL-LEVEL,displacement_l,1.5,L,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"

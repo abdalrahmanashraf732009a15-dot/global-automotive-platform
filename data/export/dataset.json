@@ -11780,7 +11780,14 @@
               "source_url": "https://toyota.com.eg/en/models/corolla",
               "retrieved_at": "2026-12-08",
               "evidence": "Corolla - Active / 1,280,000 EGP",
-              "unit": "currency"
+              "unit": "EGP"
+            },
+            "price_max": {
+              "value": 1280000,
+              "source_url": "https://toyota.com.eg/en/models/corolla",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Corolla - Active / 1,280,000 EGP",
+              "unit": "EGP"
             },
             "price_currency": {
               "value": "EGP",
@@ -11790,7 +11797,7 @@
             }
           },
           "spec_completeness": {
-            "published": 5,
+            "published": 6,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -11825,7 +11832,14 @@
               "source_url": "https://toyota.com.eg/en/models/corolla",
               "retrieved_at": "2026-12-08",
               "evidence": "Corolla - Comfort / 1,380,000 EGP",
-              "unit": "currency"
+              "unit": "EGP"
+            },
+            "price_max": {
+              "value": 1380000,
+              "source_url": "https://toyota.com.eg/en/models/corolla",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Corolla - Comfort / 1,380,000 EGP",
+              "unit": "EGP"
             },
             "price_currency": {
               "value": "EGP",
@@ -11835,7 +11849,7 @@
             }
           },
           "spec_completeness": {
-            "published": 5,
+            "published": 6,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -11870,7 +11884,14 @@
               "source_url": "https://toyota.com.eg/en/models/corolla",
               "retrieved_at": "2026-12-08",
               "evidence": "Corolla - Smart / 1,480,000 EGP",
-              "unit": "currency"
+              "unit": "EGP"
+            },
+            "price_max": {
+              "value": 1480000,
+              "source_url": "https://toyota.com.eg/en/models/corolla",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Corolla - Smart / 1,480,000 EGP",
+              "unit": "EGP"
             },
             "price_currency": {
               "value": "EGP",
@@ -11880,7 +11901,7 @@
             }
           },
           "spec_completeness": {
-            "published": 5,
+            "published": 6,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -11915,7 +11936,14 @@
               "source_url": "https://toyota.com.eg/en/models/corolla",
               "retrieved_at": "2026-12-08",
               "evidence": "Corolla - Elegance / 1,630,000 EGP",
-              "unit": "currency"
+              "unit": "EGP"
+            },
+            "price_max": {
+              "value": 1630000,
+              "source_url": "https://toyota.com.eg/en/models/corolla",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Corolla - Elegance / 1,630,000 EGP",
+              "unit": "EGP"
             },
             "price_currency": {
               "value": "EGP",
@@ -11925,7 +11953,7 @@
             }
           },
           "spec_completeness": {
-            "published": 5,
+            "published": 6,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"

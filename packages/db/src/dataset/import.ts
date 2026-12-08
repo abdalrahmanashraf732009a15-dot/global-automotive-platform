@@ -493,11 +493,12 @@ async function writePlan(
     await client.query(
       `INSERT INTO vehicle_prices
          (vehicle_configuration_id, market_id, currency, amount_min, amount_max, price_kind,
-          source_id, retrieved_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+          is_starting, source_id, retrieved_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
        ON CONFLICT (vehicle_configuration_id, market_id, price_kind) DO UPDATE SET
          currency = EXCLUDED.currency, amount_min = EXCLUDED.amount_min,
-         amount_max = EXCLUDED.amount_max, source_id = EXCLUDED.source_id,
+         amount_max = EXCLUDED.amount_max, is_starting = EXCLUDED.is_starting,
+         source_id = EXCLUDED.source_id,
          retrieved_at = EXCLUDED.retrieved_at, updated_at = now()`,
       [
         configurationId,
@@ -506,6 +507,7 @@ async function writePlan(
         plan.price.min,
         plan.price.max,
         plan.price.kind,
+        plan.price.isStarting,
         sourceId,
         plan.retrievedAt,
       ],

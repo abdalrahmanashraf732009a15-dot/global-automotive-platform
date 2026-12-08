@@ -1,11 +1,11 @@
 {
   "id": "batch-2026-12-08-toyota-egypt",
   "description": "Toyota Egypt, Corolla 2026: the four grades the official Egyptian site prints, with its grade prices, read 2026-12-08.",
-  "createdAt": "2026-12-07",
+  "createdAt": "2026-12-08",
   "files": [
     {
       "path": "data/vehicles/toyota/corolla-eg.json",
-      "sha256": "2691ace43450277983bf75e91e2791d39703cf915b1b6cba4a6d0315bfb21107",
+      "sha256": "61b33843fecc982b333af2823bbfddd38ecf44bfb43e3e7907a5fdec75c10ec0",
       "make": "toyota",
       "model": "Corolla",
       "market": "Egypt",

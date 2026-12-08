@@ -39,7 +39,7 @@
   "retrieved_at": "2026-12-04",
   "models": 39,
   "variants": 108,
-  "values_present": 1787,
+  "values_present": 1791,
   "values_possible": 3672,
   "values_without_source": 0,
   "partial_records": [
@@ -615,7 +615,7 @@
       "model": "Corolla",
       "market": "Egypt",
       "variant": "Active",
-      "published": 5,
+      "published": 6,
       "of": 34,
       "level": "partial"
     },
@@ -624,7 +624,7 @@
       "model": "Corolla",
       "market": "Egypt",
       "variant": "Comfort",
-      "published": 5,
+      "published": 6,
       "of": 34,
       "level": "partial"
     },
@@ -633,7 +633,7 @@
       "model": "Corolla",
       "market": "Egypt",
       "variant": "Smart",
-      "published": 5,
+      "published": 6,
       "of": 34,
       "level": "partial"
     },
@@ -642,7 +642,7 @@
       "model": "Corolla",
       "market": "Egypt",
       "variant": "Elegance",
-      "published": 5,
+      "published": 6,
       "of": 34,
       "level": "partial"
     },
@@ -1146,7 +1146,7 @@
       "of": 108
     },
     "price_max": {
-      "variants": 27,
+      "variants": 31,
       "of": 108
     },
     "price_currency": {
@@ -1349,7 +1349,7 @@
       "model": "Corolla",
       "market": "Egypt",
       "variants": 4,
-      "values_present": 20
+      "values_present": 24
     },
     {
       "make": "toyota",

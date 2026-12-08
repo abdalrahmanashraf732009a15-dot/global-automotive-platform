@@ -254,8 +254,36 @@ export type RowPlan = {
     min: number | null;
     max: number | null;
     kind: 'official' | 'dealer';
+    /** true when the printed line says the figure is a starting price for the grade. */
+    isStarting: boolean;
   } | null;
 };
+
+/** The ten brands the owner approved for this phase (his decision, 2026-12-08). A make
+ *  outside this set is refused with `brand_not_approved` instead of being imported and
+ *  noticed later. */
+export const APPROVED_BRANDS: ReadonlySet<string> = new Set([
+  'audi',
+  'bmw',
+  'chery',
+  'chevrolet',
+  'lexus',
+  'mercedes-benz',
+  'mg',
+  'mitsubishi',
+  'nissan',
+  'toyota',
+]);
+
+/** A price cell's evidence is the line the manufacturer printed. "Starting Price" and
+ *  "Starting from" (and the Arabic "يبدأ من") mark a floor for the grade; a figure printed
+ *  against the trim name with no such words is that trim's price. The flag is derived from
+ *  the stored line, so no value is invented and no evidence is lost. */
+export const STARTING_PRICE_EVIDENCE = /(starting\s+price|starting\s+from|يبدأ\s*من)/i;
+
+export function isStartingPrice(evidence: string | null | undefined): boolean {
+  return typeof evidence === 'string' && STARTING_PRICE_EVIDENCE.test(evidence);
+}
 
 /** Display names for the makes the dataset holds. A make that is not listed gets a derived
  *  title-case name and a notice, rather than an invented brand. */
@@ -491,6 +519,20 @@ export function planRow(
       },
     };
   }
+  // The owner fixed the ten brands for this phase; the list does not grow without his
+  // approval. The importer is the only place that rule can actually be broken, so it is
+  // enforced here, with a reason code, and not only stated in a document.
+  const makeKey = make.toLowerCase();
+  if (!APPROVED_BRANDS.has(makeKey)) {
+    return {
+      ok: false,
+      rejection: {
+        reasonCode: 'brand_not_approved',
+        reason: `the brand "${make}" is not one of the ten approved brands; a new brand needs its own proposal and the owner's approval`,
+        details: { make: makeKey, approved: [...APPROVED_BRANDS] },
+      },
+    };
+  }
   if (!source?.url) {
     return {
       ok: false,
@@ -574,6 +616,7 @@ export function planRow(
           // dealer price, an official brand site is not. Never mixed in one row.
           kind: (priceStatus.price_source_type === 'distributor' ? 'dealer' : 'official') as
             'official' | 'dealer',
+          isStarting: isStartingPrice(fields.price_min?.evidence ?? fields.price_max?.evidence),
         }
       : null;
 

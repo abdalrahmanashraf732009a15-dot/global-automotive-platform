@@ -8,6 +8,7 @@ import {
   datasetRowId,
   drivetrainCode,
   factsFor,
+  isStartingPrice,
   makeName,
   planRow,
   transmissionType,
@@ -417,4 +418,84 @@ test('a make the dataset lists gets its printed name, an unlisted one a derived 
   assert.equal(makeName('toyota'), 'Toyota');
   assert.equal(makeName('mercedes-benz'), 'Mercedes-Benz');
   assert.equal(makeName('mg'), 'MG');
+});
+
+// ---------- the approved ten brands ----------
+
+test('a brand outside the ten approved brands is rejected as brand_not_approved', () => {
+  const r = planRow({
+    filePath: 'x.json',
+    model: model({ make: 'honda', model: 'civic' }),
+    variant: variant(),
+    schemaFields: SCHEMA_FIELDS,
+  });
+  assert.equal(r.ok, false);
+  if (r.ok) return;
+  assert.equal(r.rejection.reasonCode, 'brand_not_approved');
+  assert.equal(r.rejection.details?.make, 'honda');
+  assert.ok(Array.isArray(r.rejection.details?.approved));
+  assert.equal((r.rejection.details?.approved as string[]).length, 10);
+});
+
+test('every one of the ten approved brands plans a row', () => {
+  for (const make of [
+    'audi',
+    'bmw',
+    'chery',
+    'chevrolet',
+    'lexus',
+    'mercedes-benz',
+    'mg',
+    'mitsubishi',
+    'nissan',
+    'toyota',
+  ]) {
+    const r = planRow({
+      filePath: 'x.json',
+      model: model({ make, model: 'example' }),
+      variant: variant(),
+      schemaFields: SCHEMA_FIELDS,
+    });
+    assert.equal(r.ok, true, make + ' should be approved');
+  }
+});
+
+// ---------- a starting price is a floor, not the price ----------
+
+test('the starting-price flag comes from the printed line, in both languages', () => {
+  assert.equal(isStartingPrice('Starting Price ; SAR89,599'), true);
+  assert.equal(isStartingPrice('Starting from ; EGP 1,050,000'), true);
+  assert.equal(isStartingPrice('يبدأ من 89599 ريال'), true);
+  assert.equal(isStartingPrice('Corolla - Active / 1,280,000 EGP'), false);
+  assert.equal(isStartingPrice('XE ; AED254,900'), false);
+  assert.equal(isStartingPrice(null), false);
+  assert.equal(isStartingPrice(undefined), false);
+});
+
+test('a planned price carries the flag derived from its own evidence', () => {
+  const floor = plan({
+    variant: variant({
+      fields: {
+        price_currency: value('SAR'),
+        price_min: value(89599, { evidence: 'Starting Price ; SAR89,599' }),
+        price_max: value(89599, { evidence: 'Starting Price ; SAR89,599' }),
+      },
+    }),
+  });
+  assert.equal(floor.ok, true);
+  if (!floor.ok) return;
+  assert.equal(floor.plan.price?.isStarting, true);
+
+  const firm = plan({
+    variant: variant({
+      fields: {
+        price_currency: value('EGP'),
+        price_min: value(1280000, { evidence: 'Corolla - Active / 1,280,000 EGP' }),
+        price_max: value(1280000, { evidence: 'Corolla - Active / 1,280,000 EGP' }),
+      },
+    }),
+  });
+  assert.equal(firm.ok, true);
+  if (!firm.ok) return;
+  assert.equal(firm.plan.price?.isStarting, false);
 });

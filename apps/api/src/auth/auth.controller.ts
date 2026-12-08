@@ -43,7 +43,7 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AccessTokenResponse> {
-    const t = await this.auth.login(dto.email, dto.password, req.headers['user-agent']);
+    const t = await this.auth.login(dto.email, dto.password, req.headers['user-agent'], req.ip);
     res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
     return { access: t.access, expiresIn: t.expiresIn };
   }
@@ -60,7 +60,11 @@ export class AuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AccessTokenResponse> {
-    const t = await this.auth.refresh(req.cookies?.[REFRESH_COOKIE], req.headers['user-agent']);
+    const t = await this.auth.refresh(
+      req.cookies?.[REFRESH_COOKIE],
+      req.headers['user-agent'],
+      req.ip,
+    );
     res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
     return { access: t.access, expiresIn: t.expiresIn };
   }

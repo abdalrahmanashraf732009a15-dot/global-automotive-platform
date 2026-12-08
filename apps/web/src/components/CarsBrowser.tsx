@@ -21,8 +21,6 @@ type Props = {
   /** The cars the owner's own mockup shows, cut from it; every other car has no
    *  photograph and keeps the text-only card. */
   photos?: Record<string, string>;
-  /** Brand marks cut from the same mockup, keyed by make in lower case. */
-  logos?: Record<string, string>;
   /** The credit a sourced picture carries, keyed by vehicle id. */
   credits?: Record<string, PhotoCredit>;
 };
@@ -59,14 +57,12 @@ export function CarsListView({
   activeMake,
   completeness,
   photos,
-  logos,
   credits,
 }: Props) {
   const t = useTranslations('cars');
   const [model, setModel] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>('newest');
   const [chips, setChips] = useState<Chip[]>([]);
-  const [showNote, setShowNote] = useState(false);
 
   const byMake = filterByMake(items, activeMake);
 
@@ -100,9 +96,15 @@ export function CarsListView({
     setChips((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
   }
 
-  function goToResults(e: React.FormEvent) {
-    e.preventDefault();
-    document.getElementById('cat-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* The applied filters are shown as chips that can be taken off one at a time.
+     A filter the visitor cannot see is a filter that leaves them lost, which is the
+     one thing the owner asked this page not to do. */
+  function setMakeParam(value: string | null) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set('make', value);
+    else url.searchParams.delete('make');
+    window.history.replaceState(null, '', url.toString());
+    window.dispatchEvent(new PopStateEvent('popstate'));
   }
 
   return (
@@ -111,7 +113,7 @@ export function CarsListView({
           reference. Only الماركة and الموديل have data behind them today, so the
           four controls the records do not fill are drawn disabled with the
           reason spelled out rather than opening an empty menu. */}
-      <form className="cat-filters" id="filters" role="search" onSubmit={goToResults}>
+      <form className="cat-filters" id="filters" role="search">
         <div className="cat-row">
           <div className="cat-field">
             <label htmlFor="f-make">{t('brand')}</label>
@@ -120,12 +122,7 @@ export function CarsListView({
               value={activeMake ?? ''}
               onChange={(e) => {
                 setModel(null);
-                const v = e.target.value;
-                const url = new URL(window.location.href);
-                if (v) url.searchParams.set('make', v);
-                else url.searchParams.delete('make');
-                window.history.replaceState(null, '', url.toString());
-                window.dispatchEvent(new PopStateEvent('popstate'));
+                setMakeParam(e.target.value || null);
               }}
             >
               <option value="">{t('allBrands')}</option>
@@ -159,6 +156,7 @@ export function CarsListView({
             <select id="f-fuel" disabled title={t('noData')}>
               <option>{t('allFuels')}</option>
             </select>
+            <span className="cat-why">{t('noDataShort')}</span>
           </div>
 
           <div className="cat-field">
@@ -166,38 +164,9 @@ export function CarsListView({
             <select id="f-trans" disabled title={t('noData')}>
               <option>{t('allTrans')}</option>
             </select>
-          </div>
-
-          <div className="cat-field">
-            <label htmlFor="f-year">{t('yearLabel')}</label>
-            <select id="f-year" disabled title={t('noData')}>
-              <option>{t('allYears')}</option>
-            </select>
-          </div>
-
-          <div className="cat-field">
-            <label htmlFor="f-price">{t('price')}</label>
-            <select id="f-price" disabled title={t('noData')}>
-              <option>{t('anyPrice')}</option>
-            </select>
-          </div>
-
-          <div className="cat-actions">
-            <button
-              type="button"
-              className="cat-more"
-              aria-expanded={showNote}
-              onClick={() => setShowNote((v) => !v)}
-            >
-              {t('moreFilters')}
-            </button>
-            <button type="submit" className="cat-search">
-              {t('search')}
-            </button>
+            <span className="cat-why">{t('noDataShort')}</span>
           </div>
         </div>
-
-        {showNote ? <p className="cat-note">{t('noData')}</p> : null}
 
         <div className="cat-quick">
           <span className="cat-quick-label">{t('quick')}</span>
@@ -215,6 +184,47 @@ export function CarsListView({
             </button>
           ))}
         </div>
+
+        {activeMake || model ? (
+          <div className="cat-applied">
+            <span className="cat-applied-label">{t('applied')}</span>
+            {activeMake ? (
+              <button
+                type="button"
+                className="v-chip"
+                data-on="true"
+                onClick={() => {
+                  setModel(null);
+                  setMakeParam(null);
+                }}
+                aria-label={`${t('removeFilter')}: ${activeMake}`}
+              >
+                {activeMake} <span aria-hidden="true">✕</span>
+              </button>
+            ) : null}
+            {model ? (
+              <button
+                type="button"
+                className="v-chip"
+                data-on="true"
+                onClick={() => setModel(null)}
+                aria-label={`${t('removeFilter')}: ${model}`}
+              >
+                {model} <span aria-hidden="true">✕</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="cat-clear"
+              onClick={() => {
+                setModel(null);
+                setMakeParam(null);
+              }}
+            >
+              {t('clearAll')}
+            </button>
+          </div>
+        ) : null}
       </form>
 
       <div className="cat-bar">
@@ -238,13 +248,36 @@ export function CarsListView({
           <ul className="cat-grid">
             {shown.map((v, i) => {
               const photo = photos?.[v.id];
-              const logo = logos?.[v.make.toLowerCase()];
               const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
               const credit = credits?.[v.id];
+              const href = `/${locale}/cars/${v.id}`;
               return (
                 <li key={v.id}>
-                  <article className={`car-card${photo ? '' : ' no-media'}`}>
-                    <div className="car-card-head">
+                  <article className="v-card">
+                    <div className="v-card-media">
+                      <Link prefetch={false} href={href} className="v-card-media-link">
+                        {photo ? (
+                          <picture>
+                            {PHOTO_META[photo] ? (
+                              <source type="image/webp" srcSet={PHOTO_META[photo].webp} />
+                            ) : null}
+                            {/* The whole car stays in frame: the box fits the picture
+                                rather than cropping it, which is the rule the owner set
+                                for every car photograph on the site. */}
+                            <img
+                              src={photo}
+                              alt={`${v.make} ${v.model} ${v.year || ''}`.trim()}
+                              width={PHOTO_META[photo]?.w}
+                              height={PHOTO_META[photo]?.h}
+                              loading={i < 4 ? 'eager' : 'lazy'}
+                              fetchPriority={i === 0 ? 'high' : 'auto'}
+                              decoding="async"
+                            />
+                          </picture>
+                        ) : (
+                          <span className="v-card-nophoto">{t('noPhotoYet')}</span>
+                        )}
+                      </Link>
                       <FavoriteButton
                         car={{
                           id: v.id,
@@ -257,74 +290,64 @@ export function CarsListView({
                         labelSave={t('save')}
                         labelSaved={t('saved')}
                       />
-                      {logo ? <img className="car-logo" src={logo} alt={v.make} /> : null}
                     </div>
-
-                    {photo ? (
-                      <div className="car-media">
-                        <picture>
-                          {PHOTO_META[photo] ? (
-                            <source type="image/webp" srcSet={PHOTO_META[photo].webp} />
-                          ) : null}
-                          {/* The first card is the page's largest paint, so it is fetched at
-                              high priority with its real pixel size known up front. Every
-                              later card stays lazy. */}
-                          <img
-                            src={photo}
-                            alt={`${v.make} ${v.model} ${v.year}`}
-                            width={PHOTO_META[photo]?.w}
-                            height={PHOTO_META[photo]?.h}
-                            loading={i === 0 ? 'eager' : 'lazy'}
-                            fetchPriority={i === 0 ? 'high' : 'auto'}
-                            decoding="async"
-                          />
-                        </picture>
-                      </div>
-                    ) : null}
-
-                    <p className="car-credit" data-credit={credit ? 'sourced' : 'none'}>
-                      {credit ? (
-                        <>
-                          {t('photoCredit', { author: credit.author, license: credit.license })}{' '}
-                          <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
-                            {credit.sourceUrl}
-                          </a>
-                        </>
-                      ) : null}
-                    </p>
-
-                    <h2 className="car-name">
-                      <bdi>
-                        {v.make} {v.model}
-                      </bdi>
-                    </h2>
-                    <p className="car-year" dir="ltr">
-                      {v.year}
-                    </p>
-
-                    <ul className="car-specs">
+                    <div className="v-card-body">
+                      <h2 className="v-card-name">
+                        <Link prefetch={false} href={href}>
+                          <bdi>
+                            {v.year ? `${v.year} ` : ''}
+                            {v.make} {v.model}
+                          </bdi>
+                        </Link>
+                      </h2>
                       {v.trim ? (
-                        <li>
-                          <bdi>{v.trim}</bdi>
-                        </li>
+                        /* "MODEL-LEVEL" is the dataset's own placeholder for a row
+                           the source published only at model level, with no trim.
+                           It stays in the data; on the card it reads as a sentence. */
+                        <p
+                          className="v-card-trim"
+                          dir={v.trim === 'MODEL-LEVEL' ? undefined : 'ltr'}
+                        >
+                          {v.trim === 'MODEL-LEVEL' ? t('modelLevel') : v.trim}
+                        </p>
                       ) : null}
-                      {v.bodyStyle ? (
-                        <li>
-                          <bdi>{v.bodyStyle}</bdi>
+                      <ul className="v-card-chips">
+                        <li
+                          className="v-chip"
+                          data-tone={v.verificationStatus === 'sourced' ? 'ok' : undefined}
+                        >
+                          {v.verificationStatus === 'sourced' ? t('sourced') : t('needsSource')}
                         </li>
+                        {v.bodyStyle ? <li className="v-chip">{v.bodyStyle}</li> : null}
+                        {c ? (
+                          <li className="v-card-count">
+                            <bdi dir="ltr">
+                              {c.filled}/{c.total}
+                            </bdi>{' '}
+                            {t('specsComplete')}
+                          </li>
+                        ) : null}
+                      </ul>
+                      {photo ? <p className="v-card-note">{t('photoRepresentsModel')}</p> : null}
+                      {credit ? (
+                        /* CC BY-SA asks for the author, the licence and a link to
+                           each. The licence name is the link, so the line stays one
+                           line instead of repeating the name beside its own link. */
+                        <p className="v-card-credit">
+                          {t('photoBy', { author: credit.author })}{' '}
+                          <a
+                            href={credit.licenseUrl ?? credit.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                          >
+                            {credit.license}
+                          </a>{' '}
+                          <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+                            {t('photoSource')}
+                          </a>
+                        </p>
                       ) : null}
-                      {c ? (
-                        <li>
-                          <span className="spec-count" dir="ltr">
-                            {c.filled}/{c.total} {t('specsComplete')}
-                          </span>
-                        </li>
-                      ) : null}
-                    </ul>
-
-                    <Link className="car-cta" href={`/${locale}/cars/${v.id}`}>
-                      {t('details')}
-                    </Link>
+                    </div>
                   </article>
                 </li>
               );

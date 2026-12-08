@@ -52,6 +52,9 @@ export function photoForVehicle(
 export interface PhotoCredit {
   author: string;
   license: string;
+  /** The licence's own URL, so the credit line can link the licence itself and
+   *  not only the file page: CC BY-SA asks for the licence to be named and linked. */
+  licenseUrl?: string;
   sourceUrl: string;
 }
 
@@ -71,6 +74,7 @@ export function creditFor(photo: string): PhotoCredit | undefined {
         files?: string[];
         author?: string;
         license?: string;
+        licenseUrl?: string;
         sourceUrl?: string;
         attributionRequired?: boolean;
       }[];
@@ -79,7 +83,12 @@ export function creditFor(photo: string): PhotoCredit | undefined {
     const rec = (parsed.assets ?? []).find((a) => (a.files ?? []).includes(repoPath));
     if (!rec || !rec.attributionRequired) return undefined;
     if (!rec.author || !rec.license || !rec.sourceUrl) return undefined;
-    return { author: rec.author, license: rec.license, sourceUrl: rec.sourceUrl };
+    return {
+      author: rec.author,
+      license: rec.license,
+      licenseUrl: rec.licenseUrl,
+      sourceUrl: rec.sourceUrl,
+    };
   } catch {
     return undefined;
   }

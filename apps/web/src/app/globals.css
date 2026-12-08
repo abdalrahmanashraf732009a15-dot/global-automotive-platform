@@ -4435,3 +4435,347 @@ footer {
     padding-inline-start: 16px;
   }
 }
+
+/* ==========================================================================
+ * Catalogue, per the approved mockups 03 and 04: the band, the filter card,
+ * the result row and the car card. Every colour, radius and size comes from
+ * the --v-* tokens.
+ * ======================================================================== */
+
+/* ---- The band: full-bleed, no photograph until a licensed one exists ---- */
+.v-band {
+  margin-inline: calc(var(--v-gutter) * -1);
+  padding: 46px var(--v-gutter) 104px;
+  background:
+    radial-gradient(120% 160% at 85% -30%, rgb(255 42 26 / 16%), transparent 62%),
+    linear-gradient(#0a0a0c, var(--v-page));
+  border-bottom: 1px solid rgb(255 42 26 / 22%);
+  border-radius: 0 0 var(--v-r-panel) var(--v-r-panel);
+}
+.v-band-inner {
+  max-width: var(--v-maxw);
+  margin: 0 auto;
+}
+.v-band h1 {
+  margin: 0 0 6px;
+  font-family: var(--v-font-body);
+  font-size: var(--v-fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--v-fg);
+}
+.v-band p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--v-fg-2);
+}
+
+/* ---- The filter card, overlapping the band ---- */
+.cat-body {
+  position: relative;
+}
+.cat-filters {
+  position: relative;
+  z-index: 3;
+  margin: -64px 0 0;
+  padding: 22px;
+  background: var(--v-filter);
+  border: 1px solid var(--v-filter-line);
+  border-radius: var(--v-r-panel);
+  box-shadow: 0 0 30px var(--v-glow-soft);
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.cat-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--v-fg-4);
+}
+.cat-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-field);
+  background: var(--v-field);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 15px;
+}
+.cat-field select:disabled {
+  opacity: 0.4;
+}
+.cat-field .cat-why {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--v-fg-5);
+}
+
+/* The quick picks are a second row inside the same card: the owner asked that the
+   filters never leave a visitor lost, and these are the shortcuts that keep a
+   three-click search at one. */
+.cat-quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v-card-line);
+}
+.cat-quick-label {
+  font-size: 13px;
+  color: var(--v-fg-4);
+  margin-inline-end: 4px;
+}
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 18px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-pill);
+  background: rgb(12 12 14 / 85%);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+.cat-chip[aria-pressed='true'] {
+  border-color: var(--v-red-accent);
+  background: #240a08;
+  box-shadow: 0 0 14px rgb(255 30 10 / 50%);
+}
+.cat-chip[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cat-applied {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v-card-line);
+  font-size: 14px;
+  color: var(--v-fg-4);
+}
+.cat-applied .v-chip {
+  min-height: 30px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+.cat-clear {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--v-red-text);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---- Result row ---- */
+.cat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 26px 0 18px;
+  color: var(--v-fg-2);
+  font-size: 15px;
+}
+.cat-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--v-fg-4);
+}
+.cat-sort select {
+  padding: 8px 12px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-field);
+  background: var(--v-field);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+}
+
+/* ---- The car card ---- */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--v-gap-card);
+  margin: 0 0 60px;
+  padding: 0;
+  list-style: none;
+}
+.cat-grid > li {
+  display: flex;
+}
+.v-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--v-card);
+  border: 1px solid var(--v-card-line);
+  border-radius: var(--v-r-card);
+  overflow: hidden;
+}
+.v-card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 10px;
+  background: radial-gradient(70% 90% at 50% 110%, rgb(255 42 26 / 22%), transparent 70%), #08080a;
+  border-bottom: 1px solid rgb(255 42 26 / 33%);
+}
+.v-card-media-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+/* Fit, never fill: the whole car stays in frame, roof to wheels. */
+.v-card-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.v-card-nophoto {
+  font-size: 13px;
+  color: var(--v-fg-5);
+  text-align: center;
+  padding: 0 12px;
+}
+.v-card-media .fav-btn {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--v-field-line);
+  border-radius: 50%;
+  background: rgb(12 12 14 / 85%);
+  color: var(--v-fg-2);
+  cursor: pointer;
+}
+.v-card-media .fav-btn[aria-pressed='true'] {
+  color: var(--v-red-accent);
+  border-color: var(--v-red-accent);
+}
+.v-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+.v-card-name {
+  margin: 0;
+  font-family: var(--v-font-latin);
+  font-size: var(--v-fs-card);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--v-fg);
+}
+.v-card-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.v-card-name a:hover {
+  color: var(--v-red-accent);
+}
+.v-card-trim {
+  margin: 0;
+  font-family: var(--v-font-latin);
+  font-size: 13px;
+  color: var(--v-fg-4);
+}
+.v-card-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v-card-chips .v-chip {
+  min-height: 26px;
+  padding: 4px 11px;
+  font-size: 12px;
+  cursor: default;
+}
+.v-card-count {
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.v-card-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--v-fg-5);
+}
+.v-card-credit {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--v-fg-6);
+}
+.v-card-credit a {
+  color: var(--v-fg-4);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cat-empty {
+  margin: 0 0 60px;
+  color: var(--v-fg-4);
+}
+
+@media (max-width: 1100px) {
+  .cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v-band {
+    padding: 34px var(--v-gutter) 88px;
+  }
+}
+@media (max-width: 600px) {
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .cat-filters {
+    margin-top: -48px;
+    padding: 16px;
+  }
+  .cat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v-band h1 {
+    font-size: 32px;
+  }
+}

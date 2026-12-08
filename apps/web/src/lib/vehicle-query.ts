@@ -94,6 +94,14 @@ export function vehicleHref(
   return search ? `${basePath}?${search}` : basePath;
 }
 
+/** The URL a pager link points at. It carries the page number, which is what parseVehicleQuery
+ *  reads back, so following it lands on that page instead of re-rendering page one. */
+export function vehiclePageHref(basePath: string, query: VehicleQuery, page: number): string {
+  const params = new URLSearchParams(buildVehicleSearchParams({ ...query, skip: undefined }));
+  if (page > 1) params.set('page', String(page));
+  return `${basePath}?${params.toString()}`;
+}
+
 export function currentPage(query: VehicleQuery): number {
   const take = query.take ?? PAGE_SIZE;
   return Math.floor((query.skip ?? 0) / take) + 1;

@@ -8,6 +8,7 @@ import {
   pageCount,
   parseVehicleQuery,
   vehicleHref,
+  vehiclePageHref,
   withPage,
 } from '../src/lib/vehicle-query.ts';
 
@@ -77,8 +78,8 @@ test('page one writes no skip, and the pager counts from the total', () => {
     '/en/cars?q=patrol&sort=relevance&take=12',
   );
   assert.equal(
-    vehicleHref('/en/cars', withPage(query, 2)),
-    '/en/cars?q=patrol&sort=relevance&take=12&skip=12',
+    vehiclePageHref('/en/cars', query, 2),
+    '/en/cars?q=patrol&sort=relevance&take=12&page=2',
   );
   assert.equal(currentPage(withPage(query, 2)), 2);
   assert.equal(pageCount(108, 12), 9);

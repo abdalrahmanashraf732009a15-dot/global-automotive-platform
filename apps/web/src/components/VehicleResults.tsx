@@ -2,13 +2,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
 import type { StartingPrice, VehicleList, VehicleSummary } from '@/lib/api';
-import {
-  currentPage,
-  pageCount,
-  vehicleHref,
-  withPage,
-  type VehicleQuery,
-} from '@/lib/vehicle-query';
+import { currentPage, pageCount, vehiclePageHref, type VehicleQuery } from '@/lib/vehicle-query';
 
 type Props = {
   locale: string;
@@ -101,11 +95,11 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
       {pages > 1 ? (
         <nav aria-label={t('pagination')}>
           {page > 1 ? (
-            <Link href={vehicleHref(basePath, withPage(query, page - 1))}>{t('previous')}</Link>
+            <Link href={vehiclePageHref(basePath, query, page - 1)}>{t('previous')}</Link>
           ) : null}{' '}
           <span>{t('page', { page, pages })}</span>{' '}
           {page < pages ? (
-            <Link href={vehicleHref(basePath, withPage(query, page + 1))}>{t('next')}</Link>
+            <Link href={vehiclePageHref(basePath, query, page + 1)}>{t('next')}</Link>
           ) : null}
         </nav>
       ) : null}

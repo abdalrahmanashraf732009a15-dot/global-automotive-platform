@@ -339,7 +339,7 @@ export interface Engines {
   created_at: Generated<Timestamp>;
   cylinders: number | null;
   displacement_cc: number | null;
-  engine_code: string;
+  engine_code: string | null;
   fuel_type: string | null;
   id: Generated<string>;
   layout: string | null;
@@ -366,14 +366,14 @@ export interface Follows {
 }
 
 export interface Generations {
-  code: string;
+  code: string | null;
   created_at: Generated<Timestamp>;
   end_year: number | null;
   id: Generated<string>;
   model_id: string;
   name: string | null;
   sort_order: Generated<number | null>;
-  start_year: number;
+  start_year: number | null;
   updated_at: Generated<Timestamp>;
 }
 
@@ -756,7 +756,7 @@ export interface Vehicle3dModels {
 export interface VehicleConfigurations {
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
-  drivetrain_id: string;
+  drivetrain_id: string | null;
   engine_configuration_id: string;
   id: Generated<string>;
   is_default: Generated<boolean>;

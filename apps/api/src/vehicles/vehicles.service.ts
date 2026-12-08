@@ -128,7 +128,7 @@ export class VehiclesService {
        JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
        JOIN engines e ON e.id = ec.engine_id
        JOIN transmissions tr ON tr.id = vc.transmission_id
-       JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+       LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
        LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
        WHERE vc.id = $1`,
@@ -177,7 +177,12 @@ export class VehiclesService {
         emissionsStandard: r.emissions_standard,
       },
       transmission: { code: r.trans_code, type: r.trans_type, gears: r.gears, name: r.trans_name },
-      drivetrain: { code: r.drive_code, name: r.drive_name },
+      /* A configuration with no recorded drivetrain is a real configuration, so the
+         row is returned with a null drivetrain rather than dropped by the join. */
+      drivetrain:
+        r.drive_code === null && r.drive_name === null
+          ? null
+          : { code: r.drive_code, name: r.drive_name },
       dimensions: hasDimensions
         ? {
             lengthMm: r.length_mm,

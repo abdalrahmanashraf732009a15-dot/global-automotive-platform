@@ -6,13 +6,15 @@
 // This file changes nothing about the gate. It reads two gate-summary.json files
 // and prints a table.
 //
-// Usage: node apps/web/diag-old/compare-lighthouse.mjs <old-gate-summary.json> <new-gate-summary.json>
+// Usage: node apps/web/diag-old/compare-lighthouse.mjs <old-gate-summary.json> <new-gate-summary.json> [control-gate-summary.json]
 
 import { existsSync, readFileSync } from 'node:fs';
 
-const [oldPath, newPath] = process.argv.slice(2);
+const [oldPath, newPath, controlPath] = process.argv.slice(2);
 if (!oldPath || !newPath) {
-  console.error('usage: compare-lighthouse.mjs <old-gate-summary.json> <new-gate-summary.json>');
+  console.error(
+    'usage: compare-lighthouse.mjs <old-gate-summary.json> <new-gate-summary.json> [control-gate-summary.json]',
+  );
   process.exit(2);
 }
 
@@ -26,6 +28,7 @@ function load(path, label) {
 
 const oldGate = load(oldPath, 'old harness');
 const newGate = load(newPath, 'new harness');
+const controlGate = controlPath ? load(controlPath, 'control arm') : null;
 if (!oldGate || !newGate) process.exit(0);
 
 const IDS = [
@@ -120,5 +123,32 @@ for (const url of urls) {
   );
 }
 out.push('');
+if (controlGate) {
+  const controlUrls = byUrl(controlGate);
+  out.push('');
+  out.push('#### Control arm: one browser per reading, the five flags the gate used before');
+  out.push('');
+  out.push(
+    'This arm runs the same one-browser-per-reading harness as the new one and differs in one thing only: the seven flags that keep a fresh profile from doing first-run work are removed. It separates "the browser had just started" from "the browser started with different flags".',
+  );
+  out.push('');
+  out.push(
+    '| URL | measurement | control readings | control median | control meet | control spread |',
+  );
+  out.push('| --- | --- | --- | --- | --- | --- |');
+  for (const url of urls) {
+    const c = controlUrls.get(url) ?? new Map();
+    for (const id of ['performance', 'largest-contentful-paint', 'total-blocking-time']) {
+      const rc = c.get(id);
+      if (!rc) continue;
+      out.push(
+        `| \`${url}\` | ${id} | ${readings(rc, id)} | ${median(rc, id)} | ${met(rc)} | ${gap(rc, id)} |`,
+      );
+    }
+  }
+  out.push('');
+  out.push(`Control arm gate failed: ${controlGate.failed}.`);
+}
+
 out.push(`Old harness gate failed: ${oldGate.failed}. New harness gate failed: ${newGate.failed}.`);
 console.log(out.join('\n'));

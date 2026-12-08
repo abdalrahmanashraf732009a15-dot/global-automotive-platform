@@ -71,12 +71,16 @@ jobs:
       - name: New harness from this branch, one Chrome per reading
         continue-on-error: true
         run: node apps/web/scripts/lighthouse-ci.mjs apps/web/diag-new.config.json
+      - name: Control arm, one Chrome per reading and the five flags the gate used before
+        continue-on-error: true
+        run: node apps/web/diag-new-orig/lighthouse-ci.mjs apps/web/diag-new-orig.config.json
       - name: Old against new
         if: always()
         run: |
           node apps/web/diag-old/compare-lighthouse.mjs \
             docs/evidence/lighthouse/diag-old/gate-summary.json \
-            docs/evidence/lighthouse/diag-new/gate-summary.json | tee -a "$GITHUB_STEP_SUMMARY"
+            docs/evidence/lighthouse/diag-new/gate-summary.json \
+            docs/evidence/lighthouse/diag-new-orig/gate-summary.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,4 +88,5 @@ jobs:
           path: |
             docs/evidence/lighthouse/diag-old
             docs/evidence/lighthouse/diag-new
+            docs/evidence/lighthouse/diag-new-orig
           retention-days: 14

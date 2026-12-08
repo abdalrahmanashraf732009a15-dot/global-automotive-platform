@@ -27,6 +27,7 @@
     "level": "Content level {level}",
     "verified": "Verified",
     "unverified": "Unverified",
+    "specsPublished": "{known} of {total} specifications published",
     "year": "Year",
     "make": "Make",
     "all": "All",

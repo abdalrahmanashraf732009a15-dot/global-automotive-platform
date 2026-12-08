@@ -27,6 +27,7 @@
     "level": "مستوى المحتوى ⁦{level}⁩",
     "verified": "موثّق",
     "unverified": "غير موثّق",
+    "specsPublished": "⁦{known}⁩ من ⁦{total}⁩ مواصفة منشورة",
     "year": "السنة",
     "make": "الشركة",
     "all": "الكل",

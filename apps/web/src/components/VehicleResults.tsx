@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Badge, LevelBadge } from '@gap/ui';
+import { Badge } from '@gap/ui';
 import type { StartingPrice, VehicleList, VehicleSummary } from '@/lib/api';
 import { carCountLabel } from '@/lib/car-count';
 import {
@@ -103,17 +103,15 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
                   <p style={{ margin: '4px 0', fontSize: '0.85em' }} dir="auto">
                     {v.year === null ? t('yearUnknown') : String(v.year)}
                   </p>
-                  <LevelBadge
-                    level={v.contentLevel}
-                    label={t('level', { level: v.contentLevel })}
-                  />{' '}
                   {v.verificationStatus === 'verified' ? (
                     <Badge tone="verified">{t('verified')}</Badge>
                   ) : (
                     <Badge tone="warning">{t('unverified')}</Badge>
                   )}{' '}
-                  <span className="spec-count" dir="ltr">
-                    {v.specsKnown}/{v.specsTotal} {t('specsComplete')}
+                  {/* A visitor reads how much of the sheet is published, not which internal
+                      content level the row carries. */}
+                  <span className="spec-count" dir="auto">
+                    {t('specsPublished', { known: v.specsKnown, total: v.specsTotal })}
                   </span>
                   {price === null ? null : (
                     <p style={{ margin: '4px 0' }} dir="auto">
@@ -127,7 +125,7 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
         </ul>
       )}
       {pages > 1 ? (
-        <nav aria-label={t('pagination')}>
+        <nav className="pager" aria-label={t('pagination')}>
           {page > 1 ? (
             <Link href={vehicleHref(basePath, withPage(query, page - 1))}>{t('previous')}</Link>
           ) : null}{' '}

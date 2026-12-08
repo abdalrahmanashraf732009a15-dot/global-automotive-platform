@@ -1002,6 +1002,16 @@ th {
   unicode-bidi: isolate;
 }
 
+/* The pager is two links a thumb has to hit; Next measured 35x27 at 1440x900. */
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 12px;
+}
+
 /* Standard 3: camera preset buttons and the A-B comparison. WERKS palette, defined
    here so the components look the same whichever branch's tokens are loaded. */
 .presets,

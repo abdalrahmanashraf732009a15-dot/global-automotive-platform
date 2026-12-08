@@ -140,6 +140,7 @@ export interface Brands {
   logo_asset_id: string | null;
   manufacturer_id: string;
   name: string;
+  name_ar: string | null;
   slug: string;
   updated_at: Generated<Timestamp>;
 }
@@ -881,6 +882,7 @@ export interface VehicleModels {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   name: string;
+  name_ar: string | null;
   segment: string | null;
   slug: string;
   status: Generated<PublishStatus>;

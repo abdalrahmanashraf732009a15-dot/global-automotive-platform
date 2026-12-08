@@ -192,9 +192,10 @@ async function writePlan(
     );
     brandId = (
       await client.query<{ id: string }>(
-        `INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1,$2,$3)
-         ON CONFLICT (slug) DO UPDATE SET name = brands.name RETURNING id`,
-        [manufacturer.rows[0].id, plan.makeName, plan.makeSlug],
+        `INSERT INTO brands (manufacturer_id, name, slug, name_ar) VALUES ($1,$2,$3,$4)
+         ON CONFLICT (slug) DO UPDATE SET name = brands.name,
+           name_ar = COALESCE(EXCLUDED.name_ar, brands.name_ar) RETURNING id`,
+        [manufacturer.rows[0].id, plan.makeName, plan.makeSlug, plan.makeNameAr],
       )
     ).rows[0].id;
   }
@@ -217,11 +218,22 @@ async function writePlan(
   );
 
   const model = await client.query<{ id: string }>(
-    `INSERT INTO vehicle_models (brand_id, name, slug, status) VALUES ($1,$2,$3,'published')
-     ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name RETURNING id`,
-    [brandId, plan.modelName, plan.modelSlug],
+    `INSERT INTO vehicle_models (brand_id, name, slug, status, name_ar)
+     VALUES ($1,$2,$3,'published',$4)
+     ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name,
+       name_ar = COALESCE(EXCLUDED.name_ar, vehicle_models.name_ar) RETURNING id`,
+    [brandId, plan.modelName, plan.modelSlug, plan.modelNameAr],
   );
   const modelId = model.rows[0].id;
+  // The brand usually already exists, so its Arabic name is set here rather than only on the
+  // insert path above: an existing row would otherwise never receive it.
+  if (plan.makeNameAr) {
+    await client.query(
+      `UPDATE brands SET name_ar = $2, updated_at = now()
+        WHERE id = $1 AND name_ar IS DISTINCT FROM $2`,
+      [brandId, plan.makeNameAr],
+    );
+  }
 
   // The dataset publishes no generations. One unnamed generation per model is the honest
   // container for its production years; `code_source` says the code is unknown.

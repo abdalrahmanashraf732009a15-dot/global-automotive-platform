@@ -171,8 +171,12 @@ export class VehiclesService {
         `(normalize_search(b.name) LIKE '%' || ${needle} || '%'
           OR normalize_search(vm.name) LIKE '%' || ${needle} || '%'
           OR normalize_search(coalesce(t.name, '')) LIKE '%' || ${needle} || '%'
+          OR normalize_search(coalesce(b.name_ar, '')) LIKE '%' || ${needle} || '%'
+          OR normalize_search(coalesce(vm.name_ar, '')) LIKE '%' || ${needle} || '%'
           OR normalize_search(b.name) % ${needle}
           OR normalize_search(vm.name) % ${needle}
+          OR normalize_search(coalesce(b.name_ar, '')) % ${needle}
+          OR normalize_search(coalesce(vm.name_ar, '')) % ${needle}
           OR normalize_search(coalesce(t.name, '')) % ${needle})`,
       );
       relevance = `GREATEST(
@@ -180,6 +184,11 @@ export class VehiclesService {
         CASE WHEN normalize_search(b.name) = ${needle} THEN 0.95 ELSE 0 END,
         CASE WHEN normalize_search(vm.name) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
         CASE WHEN normalize_search(b.name) LIKE ${needle} || '%' THEN 0.85 ELSE 0 END,
+        CASE WHEN normalize_search(coalesce(vm.name_ar, '')) = ${needle} THEN 1.0 ELSE 0 END,
+        CASE WHEN normalize_search(coalesce(b.name_ar, '')) = ${needle} THEN 0.95 ELSE 0 END,
+        CASE WHEN normalize_search(coalesce(vm.name_ar, '')) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
+        similarity(normalize_search(coalesce(vm.name_ar, '')), ${needle}),
+        similarity(normalize_search(coalesce(b.name_ar, '')), ${needle}),
         similarity(normalize_search(vm.name), ${needle}),
         similarity(normalize_search(b.name), ${needle}),
         similarity(normalize_search(coalesce(t.name, '')), ${needle}) * 0.9

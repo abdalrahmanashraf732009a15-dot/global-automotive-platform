@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "Corolla",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://toyota.com.eg/ar/models/corolla",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كورولا 2026"
+  },
+  "model_name_ar": {
+    "value": "كورولا",
+    "source_url": "https://toyota.com.eg/ar/models/corolla",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كورولا 2026"
+  },
   "sources": [
     {
       "url": "https://toyota.com.eg/en/models/corolla",

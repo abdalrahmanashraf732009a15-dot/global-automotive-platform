@@ -180,6 +180,14 @@ export type DatasetVariant = {
   notes?: string[];
 };
 
+/** A name as the manufacturer's own Arabic page prints it, with the line that prints it. */
+export type ArabicName = {
+  value?: unknown;
+  source_url?: string;
+  retrieved_at?: string;
+  evidence?: string;
+};
+
 export type DatasetModel = {
   id?: string;
   make: string;
@@ -188,9 +196,20 @@ export type DatasetModel = {
   sources?: { url?: string; retrieved_at?: string; publisher?: string }[];
   variants?: DatasetVariant[];
   field_status?: Record<string, unknown>;
+  /** The brand and model name on the manufacturer's Arabic page. Absent where it prints none. */
+  make_name_ar?: ArabicName;
+  model_name_ar?: ArabicName;
   /** Rows the dataset itself asks to confirm against a second source. */
   needs_second_source?: { variant?: string; field?: string; value?: unknown; reason?: string }[];
 };
+
+/** A name the page printed, or nothing. Never transliterated, never translated, never guessed. */
+function arabicName(field: ArabicName | undefined): string | null {
+  const value = field?.value;
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed.slice(0, 120) : null;
+}
 
 export type Rejection = {
   reasonCode: string;
@@ -204,6 +223,8 @@ export type RowPlan = {
   makeSlug: string;
   makeName: string;
   modelName: string;
+  makeNameAr: string | null;
+  modelNameAr: string | null;
   modelSlug: string;
   marketAlias: string;
   marketCode: string;
@@ -636,6 +657,8 @@ export function planRow(
       makeSlug: make.toLowerCase().slice(0, 120),
       makeName: makeName(make.toLowerCase()),
       modelName: modelName.slice(0, 120),
+      makeNameAr: arabicName(model.make_name_ar),
+      modelNameAr: arabicName(model.model_name_ar),
       modelSlug: `${make.toLowerCase()}-${modelName.toLowerCase()}`
         .replace(/[^a-z0-9]+/g, '-')
         .slice(0, 160),

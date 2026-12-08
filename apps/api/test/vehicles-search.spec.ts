@@ -38,6 +38,23 @@ describe('catalogue list: filters beyond the first page, brands, and prices', ()
     expect(toyota.trims).toBe(1);
   });
 
+  it('finds a car by the Arabic name the manufacturer prints, not only by its Latin name', async () => {
+    // The two values are fixtures, not catalogue claims: they prove the search reads name_ar.
+    await db.query(`UPDATE vehicle_models SET name_ar = 'كورولا' WHERE name = 'GR86'`);
+    await db.query(`UPDATE brands SET name_ar = 'تويوتا' WHERE name = 'Toyota'`);
+
+    const byModel = (await get(`/vehicles?q=${encodeURIComponent('كورولا')}`).expect(200)).body;
+    expect(byModel.total).toBe(1);
+    expect(byModel.items[0].model).toBe('GR86');
+
+    const byBrand = (await get(`/vehicles?q=${encodeURIComponent('تويوتا')}`).expect(200)).body;
+    expect(byBrand.items.map((v: { model: string }) => v.model)).toContain('GR86');
+
+    // The Latin name keeps working: one catalogue, two names.
+    const latin = (await get('/vehicles?q=GR86').expect(200)).body;
+    expect(latin.total).toBe(1);
+  });
+
   it('finds a car that sits beyond the first page when a filter asks for it', async () => {
     const page1 = (await get('/vehicles?take=2').expect(200)).body;
     expect(page1.total).toBe(5);

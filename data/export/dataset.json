@@ -176,6 +176,9 @@
             "accessed_at": "2026-12-04",
             "terms_of_use": "reproduction_prohibited_without_written_approval"
           },
+          "unavailable_reason": {
+            "model_year": "the technical data sheet publishes no model year; the model file records model_year as unavailable"
+          },
           "spec_completeness": {
             "published": 17,
             "of": 34,
@@ -190,6 +193,26 @@
         "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
         "retrieved_at": "2026-12-04",
         "note": "Not published: the German technical data sheet names no generation code and no model year."
+      },
+      "field_status": {
+        "model_year": {
+          "state": "not_published",
+          "checked_at": "2026-12-04",
+          "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+          "reason": "the technical data sheet publishes no model year; the model file records model_year as unavailable"
+        },
+        "price": {
+          "price_source_type": "official_brand_site",
+          "distributor": "Audi AG technical data sheet (uploads.audi.com)",
+          "checked_at": "2026-12-04",
+          "expires_at": "2027-01-18",
+          "review_queue_days": 45,
+          "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+          "status": "no price published on the source page when checked on 2026-12-04",
+          "price_min": null,
+          "price_max": null,
+          "price_currency": null
+        }
       }
     },
     {
@@ -363,6 +386,9 @@
             "reader": "agent",
             "method": "pdftotext -layout, page 5, single-column table"
           },
+          "unavailable_reason": {
+            "model_year": "The brochure states no model year."
+          },
           "spec_completeness": {
             "published": 13,
             "of": 34,
@@ -377,6 +403,26 @@
         "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
         "retrieved_at": "2026-12-05",
         "note": "Not published: the brochure calls it 'The all-new Audi Q5' but prints no generation code (B10 or otherwise), so none is recorded."
+      },
+      "field_status": {
+        "model_year": {
+          "state": "not_published",
+          "checked_at": "2026-12-04",
+          "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+          "reason": "The brochure states no model year."
+        },
+        "price": {
+          "price_source_type": "official_brand_site",
+          "distributor": "Audi Middle East (media.audi.com, country/me brochure)",
+          "checked_at": "2026-12-05",
+          "expires_at": "2027-01-19",
+          "review_queue_days": 45,
+          "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
+          "status": "no price published on the source page when checked on 2026-12-05",
+          "price_min": null,
+          "price_max": null,
+          "price_currency": null
+        }
       }
     },
     {
@@ -526,6 +572,9 @@
             "reader": "agent",
             "method": "pdftotext -bbox word positions, page 22, column x 235-275"
           },
+          "unavailable_reason": {
+            "model_year": "The brochure states no model year for this column."
+          },
           "spec_completeness": {
             "published": 10,
             "of": 34,
@@ -540,6 +589,26 @@
         "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
         "retrieved_at": "2026-12-05",
         "note": "Not published: THE-3.pdf contains no generation code (G20 does not appear in the document), so no generation is recorded rather than assumed."
+      },
+      "field_status": {
+        "model_year": {
+          "state": "not_published",
+          "checked_at": "2026-12-04",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "reason": "The brochure states no model year for this column."
+        },
+        "price": {
+          "price_source_type": "official_brand_site",
+          "distributor": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+          "checked_at": "2026-12-05",
+          "expires_at": "2027-01-19",
+          "review_queue_days": 45,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
+          "status": "no price published on the source page when checked on 2026-12-05",
+          "price_min": null,
+          "price_max": null,
+          "price_currency": null
+        }
       }
     },
     {
@@ -703,6 +772,9 @@
             "accessed_at": "2026-12-04",
             "terms_of_use": "unverified"
           },
+          "unavailable_reason": {
+            "model_year": "the brochure publishes no model year; the model file records model_year as unavailable"
+          },
           "spec_completeness": {
             "published": 11,
             "of": 34,
@@ -717,6 +789,26 @@
         "source_url": "https://www.bmw-saudiarabia.com/models/the-new-x6/",
         "retrieved_at": "2026-12-04",
         "note": "Not published: neither THE-X6.pdf nor bmw-saudiarabia.com/models/the-new-x6/ states a generation code (G06) or a facelift year. The only year on the model page is 2023 inside a banner image filename, which is not a specification, so no generation is recorded."
+      },
+      "field_status": {
+        "model_year": {
+          "state": "not_published",
+          "checked_at": "2026-12-04",
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "reason": "the brochure publishes no model year; the model file records model_year as unavailable"
+        },
+        "price": {
+          "price_source_type": "official_brand_site",
+          "distributor": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+          "checked_at": "2026-12-04",
+          "expires_at": "2027-01-18",
+          "review_queue_days": 45,
+          "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+          "status": "no price published on the source page when checked on 2026-12-04",
+          "price_min": null,
+          "price_max": null,
+          "price_currency": null
+        }
       }
     },
     {
@@ -2817,6 +2909,20 @@
         "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
         "retrieved_at": "2026-12-04",
         "note": "The page's own asset path for this model reads c-class-saloon-w206-pi, and the variant is listed on the page as 'C 180 - MY26'."
+      },
+      "field_status": {
+        "price": {
+          "price_source_type": "official_brand_site",
+          "distributor": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+          "checked_at": "2026-12-04",
+          "expires_at": "2027-01-18",
+          "review_queue_days": 45,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+          "status": "no price published on the source page when checked on 2026-12-04",
+          "price_min": null,
+          "price_max": null,
+          "price_currency": null
+        }
       }
     },
     {
@@ -3076,6 +3182,20 @@
         "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
         "retrieved_at": "2026-12-05",
         "note": "Not published: the page names the variant and the model year (MY26) but prints no generation code (W167 or otherwise), so none is recorded."
+      },
+      "field_status": {
+        "price": {
+          "price_source_type": "official_brand_site",
+          "distributor": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+          "checked_at": "2026-12-05",
+          "expires_at": "2027-01-19",
+          "review_queue_days": 45,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+          "status": "no price published on the source page when checked on 2026-12-05",
+          "price_min": null,
+          "price_max": null,
+          "price_currency": null
+        }
       }
     },
     {

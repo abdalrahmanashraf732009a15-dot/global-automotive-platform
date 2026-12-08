@@ -249,5 +249,19 @@
     "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
     "retrieved_at": "2026-12-05",
     "note": "Not published: the page names the variant and the model year (MY26) but prints no generation code (W167 or otherwise), so none is recorded."
+  },
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+      "checked_at": "2026-12-05",
+      "expires_at": "2027-01-19",
+      "review_queue_days": 45,
+      "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+      "status": "no price published on the source page when checked on 2026-12-05",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
   }
 }

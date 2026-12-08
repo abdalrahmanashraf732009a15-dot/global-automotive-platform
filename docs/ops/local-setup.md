@@ -45,7 +45,7 @@ pnpm --filter @gap/web dev    # http://localhost:3000/ar and /en
 | Check                         | Command                                                    | Expected                       |
 | ----------------------------- | ---------------------------------------------------------- | ------------------------------ |
 | API up                        | `curl -s localhost:4000/health`                            | `{"status":"ok",...}` with 200 |
-| API docs                      | open `http://localhost:4000/docs`                          | Swagger UI, 16 operations      |
+| API docs                      | open `http://localhost:4000/docs`                          | Swagger UI, 18 operations      |
 | Web AR                        | `curl -s -o /dev/null -w '%{http_code}' localhost:3000/ar` | `200`                          |
 | Web EN                        | `curl -s -o /dev/null -w '%{http_code}' localhost:3000/en` | `200`                          |
 | Cars list shows 5 seeded cars | open `/ar/cars`                                            | 5 cards                        |

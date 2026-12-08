@@ -70,7 +70,7 @@ jobs:
         run: python3 tools/dataset/quality_selftest.py
       - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
         run: python3 tools/dataset/quality.py
-      - name: Row counts add up (142 -> 133 -> 93 -> 76)
+      - name: Row counts add up (148 -> 139 -> 91 -> 99 -> 82)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)
         run: python3 tools/dataset/test_rowcounts.py
@@ -86,6 +86,10 @@ jobs:
             exit 1
           fi
 
+  # The job name still says "76 constraint tests". It is left exactly as it is on purpose: a
+  # job name is the name of a required status check, and renaming it can leave main waiting on
+  # a check that never runs. The real count is printed by the constraint-test step below (87 at
+  # 5499487), and that step name, not this job name, is the one to read.
   database:
     name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
@@ -104,7 +108,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test:db
+      - name: constraint tests (the job name above still says 76; this step prints the real count)
+        run: pnpm test:db
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
@@ -145,6 +150,10 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @gap/api test
+      - name: The committed OpenAPI document still matches the controllers
+        run: |
+          pnpm --filter @gap/api openapi
+          git diff --exit-code docs/api/openapi.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
@@ -198,6 +207,10 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm --filter @gap/ui build-storybook
 
+  # The job name still says "median of 3", which is wrong: the gate has used five readings per
+  # URL since before the policy was approved. The name is left exactly as it is on purpose (a
+  # job name is a required status check name); the step name below and
+  # docs/evidence/lighthouse/measurement-policy.md carry the correct count.
   a11y-lighthouse:
     name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
     runs-on: ubuntu-24.04

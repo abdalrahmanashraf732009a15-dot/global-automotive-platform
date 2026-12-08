@@ -21,20 +21,25 @@ def main():
     src = json.loads(SRC.read_text(encoding="utf-8"))
     published, missing = src["published"], src["not_published"]
     rows_published = rows_missing = 0
-    report = ["# D1 model_year status", "", f"Each source page was fetched once on {CHECKED_AT}.", ""]
+    report = ["# D1 model_year status", "", "Each source page was fetched once; the date for each model is recorded in data/MODEL-YEAR-SOURCES.json.", ""]
     for path in sorted((ROOT / "data" / "vehicles").glob("*/*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
         key = f"{doc['make']}/{doc['model']}"
         if key in published:
             p = published[key]
             for v in doc["variants"]:
-                v["fields"]["model_year"] = {
-                    "value": p["model_year"],
-                    "source_url": p["source_url"],
-                    "retrieved_at": CHECKED_AT,
-                    "evidence": p["evidence"],
-                }
-                if "model_year" in v.get("unavailable", []):
+                # A row that already carries the same year keeps its own provenance: a hand-entered
+                # value can carry extra keys (hand_entered, page, page_label) that must not be lost
+                # by regenerating this report.
+                existing = v["fields"].get("model_year")
+                if not (existing and existing.get("value") == p["model_year"]):
+                    v["fields"]["model_year"] = {
+                        "value": p["model_year"],
+                        "source_url": p["source_url"],
+                        "retrieved_at": CHECKED_AT,
+                        "evidence": p["evidence"],
+                    }
+                if isinstance(v.get("unavailable"), list) and "model_year" in v["unavailable"]:
                     v["unavailable"].remove("model_year")
                 rows_published += 1
             report.append(f"- {key}: {p['model_year']} (evidence: {p['evidence']})")
@@ -52,7 +57,7 @@ def main():
                 "source_url": m["source_url"],
                 "reason": reason,
             }
-            report.append(f"- {key}: not published ({m['source_url']})")
+            report.append(f"- {key}: not published — {reason} ({m['source_url']})")
         else:
             raise SystemExit(f"{key} has no model-year status in {SRC.name}")
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -208,5 +208,19 @@
     "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
     "retrieved_at": "2026-12-04",
     "note": "The page's own asset path for this model reads c-class-saloon-w206-pi, and the variant is listed on the page as 'C 180 - MY26'."
+  },
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
   }
 }

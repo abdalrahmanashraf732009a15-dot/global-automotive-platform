@@ -169,6 +169,17 @@
       "colEmail": "البريد الإلكتروني",
       "colStatus": "الحالة",
       "colRoles": "الأدوار",
+      "roles": {
+        "user": "مستخدم",
+        "moderator": "مشرف",
+        "admin": "مدير"
+      },
+      "statuses": {
+        "pending": "قيد التفعيل",
+        "active": "نشط",
+        "suspended": "موقوف",
+        "deleted": "محذوف"
+      },
       "colCreated": "تاريخ الانضمام",
       "empty": "لا يوجد مستخدمون يطابقون هذه المرشحات.",
       "loading": "جارٍ تحميل المستخدمين",

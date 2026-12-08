@@ -169,6 +169,17 @@
       "colEmail": "Email",
       "colStatus": "Status",
       "colRoles": "Roles",
+      "roles": {
+        "user": "User",
+        "moderator": "Moderator",
+        "admin": "Administrator"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "active": "Active",
+        "suspended": "Suspended",
+        "deleted": "Deleted"
+      },
       "colCreated": "Joined",
       "empty": "No users match these filters.",
       "loading": "Loading users",

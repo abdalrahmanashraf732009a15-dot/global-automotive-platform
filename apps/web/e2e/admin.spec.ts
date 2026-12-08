@@ -92,7 +92,9 @@ test('admin flow: login, users, role change, moderation action, audit entry', as
   await page.waitForTimeout(700);
   await page.getByRole('button', { name: 'user1@example.test' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('checkbox', { name: 'moderator' }).check();
+  // The role labels are display labels now, not the raw codes, so the checkbox the
+  // drawer renders is named by what the admin sees: "moderator" -> "مشرف" in ar.
+  await page.getByRole('checkbox', { name: 'مشرف' }).check();
   await page.getByRole('button', { name: 'حفظ الأدوار' }).click();
   await page.waitForTimeout(800);
   await axeClean(page, 'ar/admin/users');

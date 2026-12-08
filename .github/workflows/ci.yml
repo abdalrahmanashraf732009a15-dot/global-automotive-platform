@@ -42,6 +42,8 @@ jobs:
         run: pnpm --filter @gap/web test:unit
       - name: The phase gate refuses what it must (its own tests)
         run: pnpm test:phase
+      - name: Every admin role and status has a label in both locales (its own test)
+        run: pnpm test:i18n-enums
       - name: The Arabic messages render, with the number isolated (its own test)
         run: pnpm test:i18n-render
       - name: pnpm audit --prod (non-blocking)

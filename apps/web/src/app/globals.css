@@ -1970,3 +1970,49 @@ footer p,
     bottom: 10px;
   }
 }
+
+/* Hero placeholder (owner decision 2026-12-08: no unlicensed images). The drawn car
+   fills the slot and carries a visible PLACEHOLDER label. */
+.hero-media.hero-placeholder .carsvg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-media.hero-placeholder > .ph-tag {
+  position: absolute;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 32px);
+  inset-block-end: 12px;
+  inset-inline-start: 140px;
+  z-index: 2;
+  padding: 2px 10px;
+  border: 1px dashed #fff;
+  color: #fff;
+  font: 600 12px/1.6 var(--font-latin, system-ui, sans-serif);
+  letter-spacing: 0.14em;
+  direction: ltr;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .hero-media.hero-placeholder > .ph-tag {
+    inset-inline-start: 16px;
+    inset-block-start: 12px;
+    inset-block-end: auto;
+  }
+}
+
+/* A control that is locked as coming soon: its name, the select and the note stay one unit. */
+.ctl-locked {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.ctl-locked .note {
+  font-size: 13px;
+  padding: 0;
+  background: none;
+}

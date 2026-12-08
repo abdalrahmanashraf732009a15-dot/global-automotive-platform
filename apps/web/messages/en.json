@@ -1,5 +1,5 @@
 {
-  "brand": "YOUR CAR",
+  "brand": "VISION",
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -45,7 +45,7 @@
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
   },
   "studio": {
-    "title": "Studio (3D spike)",
+    "title": "Studio (3D demo preview)",
     "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
     "model": "Model",
     "lod": "Detail level",
@@ -88,11 +88,11 @@
     "placeholder": "PLACEHOLDER",
     "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production.",
     "launch": {
-      "cta": "Start 3D customisation",
-      "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
+      "cta": "Open the demo model preview",
+      "hint": "Opens a 3D preview of a demo model, with paint and camera views. You can come back to this image at any time.",
       "posterAlt": "Coupe test model in a studio view",
       "back": "Back to the image",
-      "viewerLabel": "3D customisation viewer"
+      "viewerLabel": "3D demo model preview"
     },
     "presets": {
       "title": "Camera views",
@@ -131,9 +131,10 @@
       },
       "description": "Compare two saved builds side by side, slot by slot and option by option, with the differences marked."
     },
-    "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
+    "description": "Preview generic demo 3D models, with paint and camera views. The paint change may not show on some models (the SUV, for example). These are not real catalogue cars.",
     "testSport": "TEST SPORT 001",
-    "testSuv": "TEST SUV 001"
+    "testSuv": "TEST SUV 001",
+    "wheelsSoon": "Coming soon. This feature is not built yet."
   },
   "admin": {
     "login": {
@@ -260,14 +261,12 @@
     "preTitle": "Before it starts: what this device reports"
   },
   "werks": {
-    "brand": "CAR STUDIO",
-    "brandName": "YOUR CAR",
+    "brand": "VISION",
+    "brandName": "VISION",
     "skip": "Skip to content",
     "nav": {
       "catalog": "Catalog",
       "studio": "Studio",
-      "mods": "Modifications",
-      "garage": "Garage",
       "menu": "Menu",
       "label": "Main navigation",
       "home": "Home"
@@ -278,52 +277,9 @@
       "eyebrow": "From the catalog to the studio",
       "title1": "Build it exactly",
       "title2": "as you would have it.",
-      "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
-      "artAlt": "A dark grey sports car in a garage lit with red and white lights.",
+      "lede": "Browse cars with verified specs in the catalog, and try a paint change on a demo model in the studio.",
+      "artAlt": "A temporary illustration of a sports car. It is not a real photograph.",
       "ctaCatalog": "Browse the catalog"
-    },
-    "features": [
-      {
-        "k": "services",
-        "t": "Complete services",
-        "s": "From the car to the build"
-      },
-      {
-        "k": "tech",
-        "t": "Latest technology",
-        "s": "A sharper experience"
-      },
-      {
-        "k": "quality",
-        "t": "Guaranteed quality",
-        "s": "Built to last"
-      },
-      {
-        "k": "support",
-        "t": "Full technical support",
-        "s": "At every step"
-      }
-    ],
-    "sections": {
-      "title": "Our main sections",
-      "all": "View all",
-      "items": [
-        {
-          "t": "Exterior modifications"
-        },
-        {
-          "t": "Performance tuning"
-        },
-        {
-          "t": "Exhaust"
-        },
-        {
-          "t": "Tyres"
-        },
-        {
-          "t": "Car wash"
-        }
-      ]
     },
     "catalog": {
       "num": "01",
@@ -337,43 +293,35 @@
       "num": "02",
       "label": "Studio",
       "h2": "Change one thing. See it before you commit.",
-      "p": "The studio opens the car you picked, with that car's own data. Not a demo.",
+      "p": "The studio today is a demo with generic models, not the catalog cars yet.",
       "cards": [
         {
           "k": "01",
           "h": "Paint & finish",
-          "p": "Gloss, matte, metallic — the whole body, without bleeding into the wheels or the calipers."
+          "p": "Gloss, matte or metallic on a demo model, without touching the wheels or calipers. The change may not show on some models."
         },
         {
           "k": "02",
-          "h": "Wheels & tyres",
-          "p": "Real sizes and real models, fitted to the car at its own proportions."
+          "h": "Wheels",
+          "p": "Coming soon. This feature is not built yet."
         },
         {
           "k": "03",
           "h": "Ride height",
-          "p": "Drop it step by step, and see the difference in the same shot."
+          "p": "Coming soon. This feature is not built yet."
         },
         {
           "k": "04",
           "h": "Parts & mods",
-          "p": "Every part is a record with a brand and a source. Nothing is drawn on the car unless it exists."
+          "p": "Coming soon. This feature is not built yet."
         }
       ]
     },
     "mods": {
       "num": "03",
-      "label": "Modifications",
-      "h2": "Parts from companies that exist.",
-      "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
-      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
-    },
-    "garage": {
-      "num": "04",
-      "label": "Garage",
-      "h2": "Save your build. Come back to it as you left it.",
-      "p": "No account needed: the configuration you built stays tied to it, and reopens in the same shot.",
-      "cta": "Open the studio"
+      "label": "Coming soon",
+      "h2": "Parts and modifications",
+      "p": "Coming soon. The parts catalog is in preparation, and no part or price is shown until its source is recorded."
     },
     "footer": {
       "truth": "Every number on this site carries a source. Anything not measured is labelled as not measured.",

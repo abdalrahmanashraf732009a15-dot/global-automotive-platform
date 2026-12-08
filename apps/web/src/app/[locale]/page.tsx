@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { Chev, FeatureIcon } from '@/components/werks/Icons';
+import { Chev } from '@/components/werks/Icons';
+import { CarArt } from '@/components/werks/CarArt';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {
   HeightSteps,
@@ -9,61 +10,24 @@ import {
   WheelSet,
 } from '@/components/werks/OptionThumb';
 
-/* The approved information architecture, in the approved order:
- * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
- * The footer is rendered by the locale layout so every route shares it.
- *
- * The identity adds two bands the reference design carries: the four-item
- * features strip under the hero, and the main-sections strip above the catalog.
- * Neither invents a claim: the features are the four the reference names, and
- * the five section cards carry their labels only. They are not links, because
- * the site has no page per category yet, and a card that looks clickable but
- * leads nowhere is worse than a card that does not pretend.
+/* First-launch scope (owner decision 2026-12-08): hero, catalog, studio and a
+ * clearly marked "coming soon" modifications block. The garage, the build
+ * comparison, the feature-claims strip and the category cards are not on the
+ * page: none of them exists yet, and nothing here links to a feature that does
+ * not work. The footer is rendered by the locale layout.
  *
  * Every string comes from messages/<locale>.json under the `werks` namespace.
- * Nothing on this page is invented here: the six services and their order are
- * the ones the owner approved on 2026-12-04 (see docs/stage-04/IA).
  */
 
 type Card = { k: string; h: string; p: string };
-type Feature = { k: string; t: string; s: string };
-type SectionCard = { t: string };
-
-/* The hero photographs, in one place. The owner supplied two frames on
-   2026-12-06: a wide desktop frame (1916x821) and a tall mobile frame
-   (1429x1100) composed with empty space below the car for the copy. Each is
-   encoded into six files per direction and nothing else has to change:
-   hero-<dir>-desktop.{avif,webp,jpg} at the frame's own size, and
-   hero-<dir>-mobile-{780,1000}.{avif,webp,jpg} downscaled from the mobile
-   frame. Arabic uses the mirrored frame in both cases. */
-const HERO = {
-  rtl: { desktop: '/images/hero/hero-rtl-desktop', mobile: '/images/hero/hero-rtl-mobile' },
-  ltr: { desktop: '/images/hero/hero-ltr-desktop', mobile: '/images/hero/hero-ltr-mobile' },
-} as const;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('werks');
 
-  /* The hero photograph is picked by the page's writing direction, not flipped
-     in CSS. The car stands on the side away from the copy: Arabic is RTL with
-     the copy on the right, so the car is on the left; English is LTR with the
-     copy on the left, so the car is on the right. The Arabic frame is a
-     horizontal mirror of the owner's image, saved as its own file. */
-  const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
-
   const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
-  const parts = t.raw('mods.parts') as string[];
-  const features = t.raw('features') as Feature[];
-  const sections = t.raw('sections.items') as SectionCard[];
-
-  /* The five card pictures are cut from the owner's own reference mockup
-     (/downloads/image-e52f028a.jpg), in the order the sections are listed:
-     exterior, performance, exhaust, tyres, wash. They are his asset, not a
-     stock licence, and they live beside the page under public/images/sections. */
-  const sectionImages = ['exterior', 'performance', 'exhaust', 'tyres', 'wash'];
 
   /* Standard 5: every option card carries a preview of the thing it sells, in the
      same order as the four studio steps. The previews are the studio's own
@@ -101,99 +65,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
           </div>
-          {/* The hero photographs are the owner's own pair, supplied in chat
-              on 2026-12-06: desktop 1916x821, mobile 1429x1100. The Arabic
-              locale uses a horizontal mirror of each, saved as its own file,
-              so the car sits on the left away from the RTL copy. Rights status
-              is OWNER STATEMENT, NEEDS VERIFICATION; see
-              docs/licenses/images.json and docs/licenses/IMAGE-LOG.md. */}
-          <div className="hero-media">
-            <picture>
-              {/* The owner's own tall mobile frame per direction, so the band
-                  at 390 holds the whole car and the copy sits below it on the
-                  near-black space he left for it. Never the wide file
-                  squashed. */}
-              <source
-                media="(max-width: 1100px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.avif 780w, ${hero.mobile}-1000.avif 1000w`}
-                type="image/avif"
-              />
-              <source
-                media="(max-width: 1100px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
-                type="image/webp"
-              />
-              {/* A browser with neither AVIF nor WebP gets the mobile JPEG at
-                  the mobile width, not the wide file squeezed into the band. */}
-              <source
-                media="(max-width: 1100px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.jpg 780w, ${hero.mobile}-1000.jpg 1000w`}
-                type="image/jpeg"
-              />
-              <source srcSet={`${hero.desktop}.avif`} type="image/avif" />
-              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
-              <img
-                className="hero-photo"
-                src={`${hero.desktop}.jpg`}
-                alt={t('hero.artAlt')}
-                width={1916}
-                height={821}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-          </div>
-        </div>
-      </section>
-
-      {/* The four-service strip */}
-      <ul className="features">
-        {features.map((f) => (
-          <li key={f.k}>
-            <FeatureIcon name={f.k} />
-            <span>
-              <b className="f-t">{f.t}</b>
-              <span className="f-s">{f.s}</span>
+          {/* PLACEHOLDER: no hero photograph has a documented licence or a written
+              permission for commercial use, so the hero shows a drawn car and says so.
+              Replace it only when a written permission tied to the file name exists
+              (docs/licenses/IMAGE-LOG.md). */}
+          <div className="hero-media hero-placeholder">
+            <CarArt label={t('hero.artAlt')} />
+            <span className="ph-tag" aria-hidden="true">
+              PLACEHOLDER
             </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* The main sections */}
-      <section className="sec" id="sections" aria-labelledby="sections-title">
-        <div className="wrap">
-          <div className="sec-head sec-head-row">
-            <h2 id="sections-title">{t('sections.title')}</h2>
-            {/* The pill goes to the catalogue: the categories themselves have no
-                page yet, and the catalogue is where every one of them is listed. */}
-            <Link className="pill" href={`/${locale}/cars`}>
-              {t('sections.all')}
-              <Chev className="chev" />
-            </Link>
           </div>
-          <ul className="cards5">
-            {sections.map((s, i) => (
-              <li className="sec-card" key={s.t}>
-                <Link className="sec-card-link" href={`/${locale}/cars`}>
-                  <img
-                    src={`/images/sections/${sectionImages[i]}.jpg`}
-                    alt=""
-                    width={506}
-                    height={196}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="sec-label">{s.t}</span>
-                  <span className="sec-go" aria-hidden="true">
-                    <Chev className="chev" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -247,7 +128,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* 04 — modifications */}
+      {/* 03 — modifications: shown only as "coming soon", with no button or link. */}
       <section className="sec" id="modifications" aria-labelledby="mods-title">
         <div className="wrap">
           <div className="sec-head">
@@ -256,38 +137,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <span className="label">{t('mods.label')}</span>
             </p>
             <h2 id="mods-title">{t('mods.h2')}</h2>
-            <p>
-              <Mixed text={t('mods.p')} />
-            </p>
+            <p>{t('mods.p')}</p>
           </div>
-          <ul className="partrow">
-            {parts.map((p) => (
-              <li key={p}>
-                <span>
-                  <Latin>{p}</Latin>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 05 — garage */}
-      <section className="sec" id="garage" aria-labelledby="garage-title">
-        <div className="wrap garage-row">
-          <div className="sec-head">
-            <p>
-              <span className="num">{t('garage.num')}</span>
-              <span className="label">{t('garage.label')}</span>
-            </p>
-            <h2 id="garage-title">{t('garage.h2')}</h2>
-            <p>{t('garage.p')}</p>
-          </div>
-          <p style={{ margin: 0 }}>
-            <Link className="btn primary" href={`/${locale}/studio`}>
-              {t('garage.cta')}
-            </Link>
-          </p>
         </div>
       </section>
     </>

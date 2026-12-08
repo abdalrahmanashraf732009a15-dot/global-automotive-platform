@@ -1,5 +1,7 @@
 # Home page image log
 
+> **2026-12-08, owner decision: all 23 image files below were removed from `apps/web/public/images` (18 hero files, 5 section cards).** The product uses a drawn placeholder labelled PLACEHOLDER. No image returns until a written permission tied to its file name is recorded in `docs/licenses/images.json`; earlier chat statements are not proof. The table is the historical record of what was removed.
+
 Status as of 2026-12-06, branch feat/ui-06-visual-identity. The machine-readable record is `docs/licenses/images.json`; the licence gate (`pnpm check:licenses`) reads it.
 
 Rights basis: the images are the project owner's own original production. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered "اه" to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received. It is his statement, not a proven licence: nothing here is independently verified, there is no legal review and no external document, and licence and commercial use stay UNKNOWN. Presence in the repo is not proof of rights.

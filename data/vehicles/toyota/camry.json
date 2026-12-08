@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "Camry",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/camry",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كامري 2026- سيارة عائلية اقتصادية | تويوتا السعودية"
+  },
+  "model_name_ar": {
+    "value": "كامري",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/camry",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كامري 2026- سيارة عائلية اقتصادية | تويوتا السعودية"
+  },
   "sources": [
     {
       "url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",

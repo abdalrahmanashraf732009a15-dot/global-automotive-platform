@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "Corolla",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/corolla",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كورولا 2026 - سيارة عملية جداً | تويوتا السعودية"
+  },
+  "model_name_ar": {
+    "value": "كورولا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/corolla",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كورولا 2026 - سيارة عملية جداً | تويوتا السعودية"
+  },
   "sources": [
     {
       "url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",

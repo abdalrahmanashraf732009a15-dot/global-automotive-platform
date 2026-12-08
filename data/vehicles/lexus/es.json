@@ -3,6 +3,12 @@
   "make": "lexus",
   "model": "ES",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "لكزس",
+    "source_url": "https://www.lexus.com.sa/ar/vehicles/es-2026",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: لكزس ES 2026 - سيارة سيدان فاخرة | لكزس السعودية"
+  },
   "sources": [
     {
       "url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",

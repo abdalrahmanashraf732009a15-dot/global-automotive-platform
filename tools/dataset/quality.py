@@ -69,6 +69,7 @@ SEVERITY = {
     "model-year-out-of-range": "error",
     "duplicate-row": "error",
     "drivetrain-text-code-disagree": "error",
+    "field-both-value-and-unavailable": "error",
     "make-slug-not-canonical": "error",
     "make-not-equal-to-directory": "error",
     "directory-not-equal-to-make": "error",
@@ -167,6 +168,11 @@ def findings() -> list:
                     add("price-range-inverted", row, f"price_min {lo} > price_max {hi}", ["price_min", "price_max"])
             if ("price_min" in f or "price_max" in f) and "price_currency" not in f:
                 add("price-without-currency", row, "a price is present and price_currency is not", ["price_currency"])
+
+            declared_missing = set(v.get("unavailable") or ()) | set(v.get("not_recorded") or ())
+            for code in sorted(declared_missing & set(f)):
+                add("field-both-value-and-unavailable", row,
+                    f"{code} carries a value and is also declared unavailable/not recorded", [code])
 
             if "model_year" in f:
                 year = f["model_year"]["value"]

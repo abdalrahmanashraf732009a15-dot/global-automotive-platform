@@ -8,6 +8,7 @@ import { countKey } from '@/lib/plural';
 import { PHOTO_META } from '@/lib/photo-meta';
 import type { CatalogueModel } from '@/lib/catalogue';
 import type { PhotoCredit } from '@/lib/car-photos';
+import { specValue } from '@/lib/spec-values';
 import { FavoriteButton } from './werks/FavoriteButton';
 
 type Props = {
@@ -301,7 +302,11 @@ export function CarsListView({ locale, items, makes, activeMake, photos, credits
                         >
                           {v.verificationStatus === 'sourced' ? t('sourced') : t('needsSource')}
                         </li>
-                        {v.bodyStyle ? <li className="v-chip">{v.bodyStyle}</li> : null}
+                        {v.bodyStyle ? (
+                          <li className="v-chip">
+                            {specValue(locale, 'body_style', v.bodyStyle).text}
+                          </li>
+                        ) : null}
                       </ul>
                       {/* Model level: a per-trim figure on a model card would say
                           something the card does not claim. */}

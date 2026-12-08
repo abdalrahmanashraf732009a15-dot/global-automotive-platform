@@ -303,7 +303,14 @@ export function modelSpecs(id: string, trimIndex: number): ModelSpec[] {
       const fields = variant.fields ?? {};
       const missing = new Set(variant.unavailable ?? []);
       const rows: ModelSpec[] = [];
+      /* `*_basis` records how a figure was derived ("engine", "combined") and
+         `*_code` repeats the row above it in shorthand ("4wd", "5mt"). Neither is
+         a specification, so neither is a row: printing the basis as a value told
+         the reader the power basis was "engine". */
+      const isProvenance = (field: string): boolean =>
+        field.endsWith('_basis') || field.endsWith('_code');
       for (const [field, f] of Object.entries(fields)) {
+        if (isProvenance(field)) continue;
         if (f?.value === null || f?.value === undefined) continue;
         rows.push({
           field,
@@ -314,7 +321,7 @@ export function modelSpecs(id: string, trimIndex: number): ModelSpec[] {
         });
       }
       for (const field of missing) {
-        if (fields[field]) continue;
+        if (fields[field] || isProvenance(field)) continue;
         rows.push({ field, value: '', missing: true });
       }
       return rows;

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { CatalogueModel, ModelSpec } from '@/lib/catalogue';
 import { creditFor } from '@/lib/car-photos';
+import { specValue } from '@/lib/spec-values';
 import { PHOTO_META } from '@/lib/photo-meta';
 import PageShell from '@/components/PageShell';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
@@ -100,11 +101,15 @@ export default async function ModelView({
           {specs.map((row) => (
             <div key={row.field} className="model-spec">
               <dt>{labels[row.field] ?? row.field}</dt>
-              <dd dir={row.missing ? undefined : 'ltr'}>
+              <dd>
                 {row.missing ? (
                   <span className="model-missing">{t('unknown')}</span>
                 ) : (
-                  <bdi>{row.value}</bdi>
+                  <span data-latin={specValue(locale, row.field, row.value).data || undefined}>
+                    <bdi dir={specValue(locale, row.field, row.value).data ? 'ltr' : undefined}>
+                      {specValue(locale, row.field, row.value).text}
+                    </bdi>
+                  </span>
                 )}
               </dd>
             </div>

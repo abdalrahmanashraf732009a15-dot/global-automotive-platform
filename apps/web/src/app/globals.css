@@ -4409,6 +4409,13 @@ footer {
   }
   .brand-word {
     font-size: 26px;
+    /* The red I is a single bar, so its own sidebearings read as a space at this
+       size and the name looks like "VIS ON". The word closes up by the width of
+       those sidebearings; the letter itself is untouched. */
+    letter-spacing: 0;
+  }
+  .brand-word b {
+    margin: 0 -0.045em;
   }
   .lang {
     min-height: 40px;
@@ -4849,6 +4856,9 @@ footer {
   margin: 0;
   font-size: 14px;
   color: var(--v-fg-2);
+}
+.model-spec dd [data-latin] {
+  font-family: var(--v-font-latin);
 }
 .model-missing {
   color: var(--v-fg-6);

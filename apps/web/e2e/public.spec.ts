@@ -86,7 +86,7 @@ test.describe('cars list and detail', () => {
 });
 
 test.describe('language switch, RTL and keyboard', () => {
-  test('switching language keeps you on the cars page', async ({ page }) => {
+  test('switching language goes to the other locale home page', async ({ page }) => {
     await page.goto('/ar/cars');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     // the switcher goes to the other locale's home (not the same page)

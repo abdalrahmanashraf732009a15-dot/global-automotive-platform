@@ -220,7 +220,28 @@
           "page_label": "The technical data of the GLE / All technical data (Super)"
         }
       },
-      "unavailable": {
+      "unavailable": [
+        "wheelbase_mm",
+        "transmission_code",
+        "drivetrain_code",
+        "power_ps",
+        "displacement_l",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "fuel_consumption_km_per_l",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "engine_description"
+      ],
+      "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",
+      "notes": "Every value comes from the single table on the page, so no column mapping was needed this time: one variant, one column. Width is recorded twice because the table prints both, with and without mirrors.",
+      "provenance": {
+        "hand_entered": true,
+        "reader": "agent",
+        "method": "official page fetched and read; values copied from the printed table rows"
+      },
+      "unavailable_reason": {
         "wheelbase_mm": "Not listed in this table.",
         "transmission_code": "The table prints the marketing name 9G-TRONIC only, no separate code.",
         "drivetrain_code": "Not listed.",
@@ -233,13 +254,6 @@
         "price_max": "No price is shown in the fetched page text.",
         "price_currency": "No price is shown in the fetched page text.",
         "engine_description": "No engine type or engine code row is printed on the page; only engine size and cylinder count are given."
-      },
-      "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",
-      "notes": "Every value comes from the single table on the page, so no column mapping was needed this time: one variant, one column. Width is recorded twice because the table prints both, with and without mirrors.",
-      "provenance": {
-        "hand_entered": true,
-        "reader": "agent",
-        "method": "official page fetched and read; values copied from the printed table rows"
       }
     }
   ],

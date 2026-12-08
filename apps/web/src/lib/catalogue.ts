@@ -39,9 +39,19 @@ type ModelFile = {
   variants?: {
     name?: string;
     fields?: Record<string, { value?: unknown; source_url?: string | null }>;
-    unavailable?: string[];
+    unavailable?: string[] | Record<string, string>;
   }[];
 };
+
+/* Model files written before the shape was settled stored `unavailable` as a
+ * field-to-reason object; the schema and every tool since writes a list of field
+ * names and keeps the reasons in `unavailable_reason`. Reading both means one
+ * old file cannot take the build down, and normalising the files leaves one
+ * shape in the repository. */
+function unavailableFields(u?: string[] | Record<string, string> | null): string[] {
+  if (!u) return [];
+  return Array.isArray(u) ? u : Object.keys(u);
+}
 
 /** Brand spellings that are not title case of the slug. */
 const MAKE_DISPLAY: Record<string, string> = {
@@ -121,7 +131,7 @@ function readCatalogue(): CatalogueItem[] {
           signals: {
             needsSecondSource: needsSecond,
             allSourced,
-            unavailable: variant.unavailable?.length ?? 0,
+            unavailable: unavailableFields(variant.unavailable).length,
           },
           photo: photoFor(modelId, trim),
         });
@@ -217,7 +227,7 @@ function readModels(): CatalogueModel[] {
           index,
           sourced: values.length > 0 && values.every(([, f]) => Boolean(f.source_url)),
           needsSecondSource: needsSecond,
-          unavailable: variant.unavailable?.length ?? 0,
+          unavailable: unavailableFields(variant.unavailable).length,
         };
       });
       /* A year or a body style is published per trim. The card speaks for the
@@ -301,7 +311,7 @@ export function modelSpecs(id: string, trimIndex: number): ModelSpec[] {
       const variant = parsed.variants?.[trimIndex] ?? parsed.variants?.[0];
       if (!variant) return [];
       const fields = variant.fields ?? {};
-      const missing = new Set(variant.unavailable ?? []);
+      const missing = new Set(unavailableFields(variant.unavailable));
       const rows: ModelSpec[] = [];
       /* `*_basis` records how a figure was derived ("engine", "combined") and
          `*_code` repeats the row above it in shorthand ("4wd", "5mt"). Neither is

@@ -112,7 +112,40 @@
           "page_label": "42 | 43"
         }
       },
-      "unavailable": {
+      "unavailable": [
+        "fuel_type",
+        "transmission",
+        "drivetrain",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "length_mm",
+        "width_body_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "seats",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l"
+      ],
+      "measurement_definition": "Values as printed in the BMW 3 Series Saloon brochure technical data table, read from the column whose x-position matches the '320i' header. No conversion applied.",
+      "notes": "Only the rows this reading could place unambiguously in the 320i column are recorded. Column assignment was checked against the x-position of every value rather than the visual order, because the header labels are printed vertically.",
+      "provenance": {
+        "hand_entered": true,
+        "reader": "agent",
+        "method": "pdftotext -bbox word positions, page 22, column x 235-275"
+      },
+      "unavailable_reason": {
         "fuel_type": "The technical data table has no fuel-type row for this column, and 'petrol' appears only in marketing copy about other engines, so it is not recorded.",
         "transmission": "No transmission row was read from the table.",
         "drivetrain": "No drivetrain row was read from the table; this brochure prints xDrive variants as separate columns.",
@@ -137,13 +170,6 @@
         "drivetrain_code": "Not listed as a code; the table prints Rear-wheel / all-wheel in a row that was not mapped to this column.",
         "width_with_mirrors_mm": "Dimensions were not read from this document.",
         "fuel_consumption_km_per_l": "Not read; the table prints consumption in a unit and column layout that was not mapped, and no km per litre figure was derived."
-      },
-      "measurement_definition": "Values as printed in the BMW 3 Series Saloon brochure technical data table, read from the column whose x-position matches the '320i' header. No conversion applied.",
-      "notes": "Only the rows this reading could place unambiguously in the 320i column are recorded. Column assignment was checked against the x-position of every value rather than the visual order, because the header labels are printed vertically.",
-      "provenance": {
-        "hand_entered": true,
-        "reader": "agent",
-        "method": "pdftotext -bbox word positions, page 22, column x 235-275"
       }
     }
   ],

@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "X-Trail",
   "market": "United Arab Emirates",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan-dubai.com/vehicles/new/x-trail.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page body: نيسان X-Trail الجديدة (model page prints the model name in Latin only)"
+  },
+  "model_name_ar": {
+    "value": "أكس-تريل",
+    "source_url": "https://ar.nissan-dubai.com/vehicles.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "### أكس-تريل in the model list on the vehicles page; page title: تعرّف على مجموعة واسعة من سيارات نيسان المذهلة والمتنوعة | نيسان دبي"
+  },
   "sources": [
     {
       "url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",

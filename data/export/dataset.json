@@ -5077,6 +5077,12 @@
       "make": "nissan",
       "model": "Kicks",
       "market": "United Arab Emirates",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan-dubai.com/vehicles/new/allnewkicks.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان KICKS الجديدة كليًا - أفضل كروس أوفر | نيسان دبي"
+      },
       "sources": [
         {
           "url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",
@@ -5774,6 +5780,18 @@
       "make": "nissan",
       "model": "Kicks",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/kicks.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "نيسان كيكس تتمتع بشخصية أقوى من أي وقت مضى. (page heading); page title: كيكس| نيسان السعودية"
+      },
+      "model_name_ar": {
+        "value": "كيكس",
+        "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/kicks.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "# كيكس (page H1); page title: كيكس| نيسان السعودية"
+      },
       "sources": [
         {
           "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -6018,6 +6036,18 @@
       "make": "nissan",
       "model": "Patrol",
       "market": "United Arab Emirates",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan-dubai.com/vehicles/new/allnewpatrol.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان باترول الجديد كلياً - دفع رباعي فاخر | نيسان دبي"
+      },
+      "model_name_ar": {
+        "value": "باترول",
+        "source_url": "https://ar.nissan-dubai.com/vehicles/new/allnewpatrol.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان باترول الجديد كلياً - دفع رباعي فاخر | نيسان دبي"
+      },
       "sources": [
         {
           "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
@@ -8007,6 +8037,18 @@
       "make": "nissan",
       "model": "Patrol",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/patrol.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان باترول الجديد كلياً - بلاتينيوم ودفع رباعي | نيسان السعودية"
+      },
+      "model_name_ar": {
+        "value": "باترول",
+        "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/patrol.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان باترول الجديد كلياً - بلاتينيوم ودفع رباعي | نيسان السعودية"
+      },
       "sources": [
         {
           "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -9208,6 +9250,18 @@
       "make": "nissan",
       "model": "Sentra",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan.com.eg/vehicles/new/sentra.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: اشترِ نيسان سنترا سيدان للبيع | نيسان مصر"
+      },
+      "model_name_ar": {
+        "value": "سنترا",
+        "source_url": "https://ar.nissan.com.eg/vehicles/new/sentra.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "# سنترا and ## نيسان سنترا (page headings); page title: اشترِ نيسان سنترا سيدان للبيع | نيسان مصر"
+      },
       "sources": [
         {
           "url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
@@ -9432,6 +9486,18 @@
       "make": "nissan",
       "model": "Sunny",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan.com.eg/vehicles/new/sunny.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: اشترِ نيسان صني 2025 للبيع | نيسان مصر"
+      },
+      "model_name_ar": {
+        "value": "صني",
+        "source_url": "https://ar.nissan.com.eg/vehicles/new/sunny.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "# صني and ## نيسان صني (page headings); page title: اشترِ نيسان صني 2025 للبيع | نيسان مصر"
+      },
       "sources": [
         {
           "url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
@@ -9860,6 +9926,18 @@
       "make": "nissan",
       "model": "X-Trail",
       "market": "United Arab Emirates",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan-dubai.com/vehicles/new/x-trail.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page body: نيسان X-Trail الجديدة (model page prints the model name in Latin only)"
+      },
+      "model_name_ar": {
+        "value": "أكس-تريل",
+        "source_url": "https://ar.nissan-dubai.com/vehicles.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "### أكس-تريل in the model list on the vehicles page; page title: تعرّف على مجموعة واسعة من سيارات نيسان المذهلة والمتنوعة | نيسان دبي"
+      },
       "sources": [
         {
           "url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
@@ -11066,6 +11144,18 @@
       "make": "nissan",
       "model": "X-Trail",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "نيسان",
+        "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/x-trail.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان إكس-تريل الجديدة | نيسان السعودية"
+      },
+      "model_name_ar": {
+        "value": "إكس-تريل",
+        "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/x-trail.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: نيسان إكس-تريل الجديدة | نيسان السعودية"
+      },
       "sources": [
         {
           "url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",

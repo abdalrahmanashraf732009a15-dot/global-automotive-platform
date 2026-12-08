@@ -3,6 +3,12 @@
   "make": "nissan",
   "model": "Kicks",
   "market": "United Arab Emirates",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan-dubai.com/vehicles/new/allnewkicks.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان KICKS الجديدة كليًا - أفضل كروس أوفر | نيسان دبي"
+  },
   "sources": [
     {
       "url": "https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html",

@@ -191,7 +191,7 @@
     },
     {
       "path": "data/vehicles/nissan/kicks.json",
-      "sha256": "4a5f92cad1c61b81bbd6eb32d47762806d5934e5be62e9bf937b7a64040aaee5",
+      "sha256": "49e57ba6ad826f135b3fbc14ddbbca36543c3f8cda13f1e4f7b83b8c5bf44743",
       "make": "nissan",
       "model": "Kicks",
       "market": "Saudi Arabia",
@@ -201,7 +201,7 @@
     },
     {
       "path": "data/vehicles/nissan/patrol.json",
-      "sha256": "29b43fc73e82f487df75043cc06ecc69f0bfede7965a191df4eaa799a497df1a",
+      "sha256": "b6a7c8ad7bf11d62bbeaedb610e955f17ec10fbb780038f52a13dd6ddf5ed9b9",
       "make": "nissan",
       "model": "Patrol",
       "market": "Saudi Arabia",
@@ -213,7 +213,7 @@
     },
     {
       "path": "data/vehicles/nissan/sentra.json",
-      "sha256": "6e842bccadd42a1500a9a91e9b263d0adcae8f59cfa0e3ca3b79446d1069ad7c",
+      "sha256": "96ea59084de76a3d43da48aac36b692d7a427628ec5a5c35e3d70ca55119bdbb",
       "make": "nissan",
       "model": "Sentra",
       "market": "Egypt",
@@ -223,7 +223,7 @@
     },
     {
       "path": "data/vehicles/nissan/sunny.json",
-      "sha256": "0b056958a66768408d5e3553d3c546c824eb3878ab60eff96a973203fc4cc3c6",
+      "sha256": "bcf52044cda1b55f06e950c7fa28d0aaebab6eb93c0f51038eeb4aa06048f650",
       "make": "nissan",
       "model": "Sunny",
       "market": "Egypt",
@@ -233,7 +233,7 @@
     },
     {
       "path": "data/vehicles/nissan/x-trail.json",
-      "sha256": "03ac7c76f3b426e7838f684c53fdca41fce0c8bebb111ecf4dec2eb87965bff2",
+      "sha256": "31c15a1184e6d73ad321559b3f3db8e21337552fd958041018fde0bb871166ae",
       "make": "nissan",
       "model": "X-Trail",
       "market": "Egypt",

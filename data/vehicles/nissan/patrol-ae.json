@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "Patrol",
   "market": "United Arab Emirates",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan-dubai.com/vehicles/new/allnewpatrol.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان باترول الجديد كلياً - دفع رباعي فاخر | نيسان دبي"
+  },
+  "model_name_ar": {
+    "value": "باترول",
+    "source_url": "https://ar.nissan-dubai.com/vehicles/new/allnewpatrol.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان باترول الجديد كلياً - دفع رباعي فاخر | نيسان دبي"
+  },
   "sources": [
     {
       "url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",

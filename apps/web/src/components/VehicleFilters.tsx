@@ -84,7 +84,9 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
             <option value="">{t('marketAll')}</option>
             {markets.map((m) => (
               <option key={m.code} value={m.code} disabled={!m.hasData}>
-                {m.name}
+                {/* The market name comes from the API in English; the interface asks for a
+                    name in its own language, so a key per market wins over the raw field. */}
+                {t.has(`market_${m.code}`) ? t(`market_${m.code}`) : m.name}
               </option>
             ))}
           </select>

@@ -120,6 +120,74 @@ jobs:
       - run: pnpm db:types
       - run: git diff --exit-code packages/db/src/generated/db-types.ts
 
+  importer:
+    name: Importer (catalogue imported twice, row identity, HTTP search over imported data) in postgres:16 container
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      # The importer is the only writer of the catalogue and nothing in CI has ever run it.
+      # Each batch is imported through the manifest it is committed with, so a file edited
+      # without regenerating its manifest fails here.
+      - name: Import the catalogue (every batch, through its manifest)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/import
+          for b in batch-2026-12-07 batch-2026-12-08-nissan-uae batch-2026-12-08-toyota-egypt; do
+            packages/db/node_modules/.bin/tsx packages/db/src/dataset/import.ts --batch "$b" > "/tmp/import/$b.json"
+            cat "/tmp/import/$b.json"
+            jq -e '.rejected == 0 and .inserted > 0' "/tmp/import/$b.json" > /dev/null || {
+              echo "::error::$b did not import cleanly"; exit 1; }
+          done
+      - run: pnpm test:dataset-import
+      - run: pnpm --filter @gap/db test:row-identity
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      # The API specs run on five seeded vehicles, which says nothing about the imported
+      # catalogue. This searches the real one over HTTP: an Arabic name, a filter that reaches
+      # past the first page, and a market filter that narrows instead of mixing.
+      - name: Search the imported catalogue over HTTP
+        run: node tools/ci/check-imported-catalogue.mjs http://localhost:4000
+      - name: Import again and prove nothing moved
+        run: |
+          set -euo pipefail
+          before=$(curl -sf 'http://localhost:4000/vehicles?take=1' | jq -r '.total')
+          for b in batch-2026-12-07 batch-2026-12-08-nissan-uae batch-2026-12-08-toyota-egypt; do
+            packages/db/node_modules/.bin/tsx packages/db/src/dataset/import.ts --batch "$b" > "/tmp/import/again-$b.json"
+            cat "/tmp/import/again-$b.json"
+            jq -e '.inserted == 0 and .updated == 0 and .rejected == 0 and .unchanged > 0' "/tmp/import/again-$b.json" > /dev/null || {
+              echo "::error::the second import of $b was not a no-op"; exit 1; }
+          done
+          after=$(curl -sf 'http://localhost:4000/vehicles?take=1' | jq -r '.total')
+          test "$before" = "$after" || { echo "::error::catalogue total moved: $before -> $after"; exit 1; }
+          echo "catalogue total stayed at $after across a second import"
+
   api:
     name: API tests with coverage gate (80%)
     runs-on: ubuntu-24.04

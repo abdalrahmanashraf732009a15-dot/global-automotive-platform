@@ -1979,8 +1979,12 @@ footer p,
   width: 100%;
   height: auto;
 }
-.hero-placeholder .ph-tag {
+.hero-media.hero-placeholder > .ph-tag {
   position: absolute;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 32px);
   inset-block-end: 12px;
   inset-inline-start: 140px;
   z-index: 2;
@@ -1990,4 +1994,25 @@ footer p,
   font: 600 12px/1.6 var(--font-latin, system-ui, sans-serif);
   letter-spacing: 0.14em;
   direction: ltr;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .hero-media.hero-placeholder > .ph-tag {
+    inset-inline-start: 16px;
+    inset-block-start: 12px;
+    inset-block-end: auto;
+  }
+}
+
+/* A control that is locked as coming soon: its name, the select and the note stay one unit. */
+.ctl-locked {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.ctl-locked .note {
+  font-size: 13px;
+  padding: 0;
+  background: none;
 }

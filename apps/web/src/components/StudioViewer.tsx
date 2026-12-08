@@ -875,12 +875,23 @@ export default function StudioViewer({ labels }: Props) {
         {/* Wheel swap is locked until it is fixed: the Aero and Five-spoke choices hide the
             wheels instead of replacing them. The control stays visible, disabled and
             labelled, and the state can only be the original wheels. */}
-        <label>
-          {labels.wheels} <span className="note">({labels.wheelsSoon})</span>{' '}
-          <select style={sel} value="original" disabled aria-disabled="true">
-            <option value="original">{labels.wheelOriginal}</option>
-          </select>
-        </label>
+        <span className="ctl-locked">
+          <label>
+            {labels.wheels}{' '}
+            <select
+              style={sel}
+              value="original"
+              disabled
+              aria-disabled="true"
+              aria-describedby="wheels-soon"
+            >
+              <option value="original">{labels.wheelOriginal}</option>
+            </select>
+          </label>
+          <span id="wheels-soon" className="note">
+            {labels.wheelsSoon}
+          </span>
+        </span>
         <label>
           {labels.env}{' '}
           <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>

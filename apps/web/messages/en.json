@@ -45,7 +45,7 @@
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
   },
   "studio": {
-    "title": "Studio (3D spike)",
+    "title": "Studio (3D demo preview)",
     "spike": "Technical test with generic CC-BY models. Not real catalogue cars.",
     "model": "Model",
     "lod": "Detail level",

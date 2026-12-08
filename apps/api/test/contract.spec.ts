@@ -51,7 +51,10 @@ function strict<T>(node: T): T {
 }
 
 /** Documented (operation, status) pairs this suite cannot trigger on purpose. */
-const NOT_EXERCISED = new Set(['GET /health 503']);
+// GET /users/me 404: a suspended or deleted account's token is now stopped by the guard with
+// 401 SESSION_REVOKED (phase 1 decision 12), so 404 is left only for a row removed between the
+// guard and the handler, which a test cannot reach.
+const NOT_EXERCISED = new Set(['GET /health 503', 'GET /users/me 404']);
 
 describe('API contract vs docs/api/openapi.json', () => {
   let app: INestApplication;
@@ -277,6 +280,22 @@ describe('API contract vs docs/api/openapi.json', () => {
     // 204 has no body schema: recorded in the "no documented schema" list.
     check('POST', '/auth/logout', 204, logout.body);
 
+    // password change on its own account: ends every session and signs the caller in again
+    await createUser(db, 'j7-pw@example.test', PW);
+    const pwTok = (
+      await request(http)
+        .post('/auth/login')
+        .set('X-Forwarded-For', '10.9.8.8')
+        .send({ email: 'j7-pw@example.test', password: PW })
+        .expect(200)
+    ).body.access as string;
+    const pwRes = await request(http)
+      .post('/auth/password')
+      .set(bearer(pwTok))
+      .send({ currentPassword: PW, newPassword: 'a-new-long-password-1' })
+      .expect(200);
+    check('POST', '/auth/password', 200, pwRes.body);
+
     const me = await request(http).get('/users/me').set(bearer(userTok)).expect(200);
     check('GET', '/users/me', 200, me.body);
 
@@ -388,6 +407,34 @@ describe('API contract vs docs/api/openapi.json', () => {
     fail('POST', '/auth/login', 429, last as request.Response);
     fail('POST', '/auth/refresh', 401, await request(http).post('/auth/refresh'));
 
+    // POST /auth/password: 400 (too short), 401 (no token), 429 (one client address)
+    fail(
+      'POST',
+      '/auth/password',
+      400,
+      await request(http)
+        .post('/auth/password')
+        .set(bearer(userTok))
+        .send({ currentPassword: PW, newPassword: 'short' }),
+    );
+    fail(
+      'POST',
+      '/auth/password',
+      401,
+      await request(http)
+        .post('/auth/password')
+        .send({ currentPassword: PW, newPassword: 'a-new-long-password-1' }),
+    );
+    let lastPw: request.Response | undefined;
+    for (let i = 0; i < 14; i++) {
+      lastPw = await request(http)
+        .post('/auth/password')
+        .set('X-Forwarded-For', '10.7.0.9')
+        .send({ currentPassword: 'x' });
+      if (lastPw.status === 429) break;
+    }
+    fail('POST', '/auth/password', 429, lastPw as request.Response);
+
     // GET /users/me
     fail('GET', '/users/me', 401, await request(http).get('/users/me'));
     // A valid token for an account that is no longer active gets USER_NOT_FOUND.
@@ -400,7 +447,7 @@ describe('API contract vs docs/api/openapi.json', () => {
         .expect(200)
     ).body.access as string;
     await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
-    fail('GET', '/users/me', 404, await request(http).get('/users/me').set(bearer(goneTok)));
+    fail('GET', '/users/me', 401, await request(http).get('/users/me').set(bearer(goneTok)));
 
     // vehicles
     fail('GET', '/vehicles', 400, await request(http).get('/vehicles?take=-5'));
@@ -538,6 +585,17 @@ describe('API contract vs docs/api/openapi.json', () => {
       await request(http).post('/media').set(bearer(adminTok)).field('viewType', 'exterior'),
     );
     fail('POST', '/media', 401, await request(http).post('/media'));
+    // one byte over MEDIA_MAX_BYTES (10485760): refused by the server with 413
+    fail(
+      'POST',
+      '/media',
+      413,
+      await request(http)
+        .post('/media')
+        .set(bearer(adminTok))
+        .field('viewType', 'exterior')
+        .attach('file', Buffer.alloc(10485761, 1), 'big.png'),
+    );
     fail('POST', '/media', 403, await request(http).post('/media').set(bearer(plainTok)));
     fail(
       'POST',

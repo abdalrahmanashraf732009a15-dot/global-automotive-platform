@@ -353,7 +353,11 @@
     "buildLabel": "Build",
     "start": "Start the measurement",
     "preTitle": "Before it starts: what this device reports",
-    "heroChips": ["Three detail levels", "30 seconds each", "Nothing is uploaded"],
+    "heroChips": [
+      "Three detail levels",
+      "30 seconds each",
+      "Nothing is uploaded"
+    ],
     "toolTitle": "The measurement tool",
     "asideTitle": "Before it starts",
     "asideItems": [
@@ -440,7 +444,11 @@
       "h2": "Start with the marque, then the generation, then the trim.",
       "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
       "wave": "Wave 1",
-      "brands": ["BMW", "Mercedes-Benz", "Audi"]
+      "brands": [
+        "BMW",
+        "Mercedes-Benz",
+        "Audi"
+      ]
     },
     "studio": {
       "num": "03",
@@ -477,7 +485,15 @@
       "h2b": "that exist.",
       "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
       "artAlt": "The rear of a dark sports car in front of a lit wall of tuning-brand logos.",
-      "parts": ["Mansory", "AC Schnitzer", "Brabus", "Akrapovič", "Brembo", "KW", "BBS"]
+      "parts": [
+        "Mansory",
+        "AC Schnitzer",
+        "Brabus",
+        "Akrapovič",
+        "Brembo",
+        "KW",
+        "BBS"
+      ]
     },
     "garage": {
       "num": "05",
@@ -509,6 +525,14 @@
     "catalog": "Catalog",
     "kicker": "Error",
     "hint": "If someone sent you this link, ask them for it again."
+  },
+  "errors": {
+    "kicker": "Error",
+    "title": "This page could not load",
+    "body": "Something went wrong on our side while preparing this page. The rest of the site still works. Try again, or go back to the catalog.",
+    "retry": "Try again",
+    "catalog": "Catalog",
+    "hint": "If it keeps happening, reload the page in a moment."
   },
   "favorites": {
     "title": "Favourites",

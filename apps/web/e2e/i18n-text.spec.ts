@@ -31,7 +31,7 @@ const LOCALES = ['ar', 'en'] as const;
 
 /** A namespace followed by a key, e.g. "cars.count" or "werks.hero.title1". */
 const KEY_LEAK =
-  /\b(?:cars|car|studio|studioMeasure|werks|favorites|compare|register|admin|notFound)\.[a-zA-Z][\w.]*/;
+  /\b(?:cars|car|studio|studioMeasure|werks|favorites|compare|register|admin|notFound|errors)\.[a-zA-Z][\w.]*/;
 
 const visibleText = (page: Page) => page.evaluate(() => document.body.innerText);
 

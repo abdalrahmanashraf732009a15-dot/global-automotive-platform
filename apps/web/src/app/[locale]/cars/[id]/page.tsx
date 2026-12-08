@@ -25,7 +25,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
-  const v = await getVehicle(id);
+  /* Metadata must never be the reason a page fails. When the API is unreachable this
+     fetch throws, and a throw here skips the segment's error boundary: the reader gets
+     the framework's bare 500 instead of the site's own error page. The page body asks
+     for the same car, and that failure is what error.tsx is for, so a failed lookup
+     here returns no page title and lets the layout's title stand. */
+  const v = await getVehicle(id).catch(() => null);
   if (!v) return {};
   const title = `${v.year} ${v.make} ${v.model}`;
   return {

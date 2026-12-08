@@ -459,10 +459,13 @@ export default function StudioViewer({ labels }: Props) {
   useEffect(() => {
     const { renderer, sun } = R.current;
     if (!renderer || !sun) return;
-    const dpr = window.devicePixelRatio || 1;
-    renderer.setPixelRatio(
-      level === 'high' ? Math.min(dpr, 2) : level === 'medium' ? Math.min(dpr, 1.5) : 1,
-    );
+    /* The resolution ladder is a multiple of the canvas box, not of the screen. Capping it at
+       the device pixel ratio made the control a no-op on a DPR 1 display: measured there, the
+       backing store stayed 1224x420 and the triangle count and frame rate did not move at low,
+       medium or high, so only the shadow half of the control did anything. High now renders at
+       2x and the browser downsamples it, medium at 1.5x, low at 1x; on a DPR 3 phone the same
+       ladder is below native, which is the direction a quality control should move. */
+    renderer.setPixelRatio(level === 'high' ? 2 : level === 'medium' ? 1.5 : 1);
     renderer.shadowMap.enabled = level !== 'low';
     sun.castShadow = level !== 'low';
     if (level !== 'low')

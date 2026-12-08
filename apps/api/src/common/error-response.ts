@@ -21,6 +21,7 @@ const DESCRIPTIONS: Record<number, string> = {
   401: 'Missing or invalid credentials',
   403: 'Authenticated but not allowed',
   404: 'Not found',
+  413: 'A file is larger than MEDIA_MAX_BYTES',
   429: 'Rate limited',
   503: 'Database not reachable',
 };

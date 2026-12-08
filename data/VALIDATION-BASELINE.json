@@ -1,6 +1,6 @@
 {
   "generated_by": "tools/dataset/validate.py",
-  "flagged": 86,
+  "flagged": 91,
   "by_model": {
     "chery Tiggo 7 Pro": 2,
     "chevrolet Tahoe": 1,
@@ -15,13 +15,13 @@
     "mitsubishi Outlander": 2,
     "mitsubishi Xpander": 2,
     "nissan Kicks": 1,
-    "nissan Patrol": 2,
-    "nissan X-Trail": 1,
+    "nissan Patrol": 6,
+    "nissan X-Trail": 2,
     "toyota Corolla": 10,
     "toyota Fortuner": 2,
     "toyota Hilux": 7,
     "toyota Land Cruiser 300": 1,
     "toyota Land Cruiser 70 Pickup": 11
   },
-  "fingerprint": "15ecb48dc08528b5c5ba5aaccfbb9a02210b96feee281d1e763c691f3d6d5e0f"
+  "fingerprint": "64f9922d1e212781cedcf01aadbdd9932127fb73e4a5b9bea1172d73fefece78"
 }

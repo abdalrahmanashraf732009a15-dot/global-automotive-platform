@@ -6,50 +6,50 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **36**
-- Variants (trims / engine versions as listed on the source page): **86**
-- Field values present: **1338** of 2924 possible (45.8%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1338 of 1338** (100.0%)
+- Models (one file each): **38**
+- Variants (trims / engine versions as listed on the source page): **104**
+- Field values present: **1671** of 3536 possible (47.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1671 of 1671** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
-| Field                     | Variants |   % |
-| ------------------------- | -------: | --: |
-| body_style                |  17 / 86 | 20% |
-| fuel_type                 |  43 / 86 | 50% |
-| electrification           |   4 / 86 |  5% |
-| displacement_l            |  71 / 86 | 83% |
-| displacement_cc           |  13 / 86 | 15% |
-| cylinders                 |  58 / 86 | 67% |
-| engine_description        |  78 / 86 | 91% |
-| power_hp                  |  82 / 86 | 95% |
-| power_basis               |  55 / 86 | 64% |
-| power_ps                  |   3 / 86 |  3% |
-| torque_nm                 |  76 / 86 | 88% |
-| torque_basis              |  52 / 86 | 60% |
-| torque_front_nm           |   1 / 86 |  1% |
-| torque_rear_nm            |   1 / 86 |  1% |
-| transmission              |  78 / 86 | 91% |
-| transmission_code         |  74 / 86 | 86% |
-| drivetrain                |  53 / 86 | 62% |
-| drivetrain_code           |  48 / 86 | 56% |
-| length_mm                 |  62 / 86 | 72% |
-| width_body_mm             |  55 / 86 | 64% |
-| width_with_mirrors_mm     |  10 / 86 | 12% |
-| height_mm                 |  60 / 86 | 70% |
-| wheelbase_mm              |  21 / 86 | 24% |
-| fuel_tank_l               |  66 / 86 | 77% |
-| seats                     |  49 / 86 | 57% |
-| fuel_consumption_km_per_l |  45 / 86 | 52% |
-| kerb_weight_kg            |  24 / 86 | 28% |
-| boot_capacity_l           |  20 / 86 | 23% |
-| acceleration_0_100_kph_s  |   6 / 86 |  7% |
-| top_speed_kph             |  14 / 86 | 16% |
-| model_year                |  67 / 86 | 78% |
-| price_min                 |  12 / 86 | 14% |
-| price_max                 |   8 / 86 |  9% |
-| price_currency            |  12 / 86 | 14% |
+| Field                     |  Variants |   % |
+| ------------------------- | --------: | --: |
+| body_style                |  28 / 104 | 27% |
+| fuel_type                 |  61 / 104 | 59% |
+| electrification           |   4 / 104 |  4% |
+| displacement_l            |  89 / 104 | 86% |
+| displacement_cc           |  13 / 104 | 12% |
+| cylinders                 |  58 / 104 | 56% |
+| engine_description        |  96 / 104 | 92% |
+| power_hp                  | 100 / 104 | 96% |
+| power_basis               |  73 / 104 | 70% |
+| power_ps                  |   3 / 104 |  3% |
+| torque_nm                 |  94 / 104 | 90% |
+| torque_basis              |  70 / 104 | 67% |
+| torque_front_nm           |   1 / 104 |  1% |
+| torque_rear_nm            |   1 / 104 |  1% |
+| transmission              |  96 / 104 | 92% |
+| transmission_code         |  74 / 104 | 71% |
+| drivetrain                |  71 / 104 | 68% |
+| drivetrain_code           |  48 / 104 | 46% |
+| length_mm                 |  80 / 104 | 77% |
+| width_body_mm             |  62 / 104 | 60% |
+| width_with_mirrors_mm     |  21 / 104 | 20% |
+| height_mm                 |  78 / 104 | 75% |
+| wheelbase_mm              |  39 / 104 | 38% |
+| fuel_tank_l               |  77 / 104 | 74% |
+| seats                     |  67 / 104 | 64% |
+| fuel_consumption_km_per_l |  52 / 104 | 50% |
+| kerb_weight_kg            |  31 / 104 | 30% |
+| boot_capacity_l           |  20 / 104 | 19% |
+| acceleration_0_100_kph_s  |   6 / 104 |  6% |
+| top_speed_kph             |  14 / 104 | 13% |
+| model_year                |  67 / 104 | 64% |
+| price_min                 |  27 / 104 | 26% |
+| price_max                 |  23 / 104 | 22% |
+| price_currency            |  27 / 104 | 26% |
 
 ## Coverage per model
 
@@ -75,9 +75,11 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | mitsubishi    | Xpander                | Saudi Arabia         |        1 |             10 |           29% |
 | nissan        | Kicks                  | Saudi Arabia         |        1 |             20 |           59% |
 | nissan        | Patrol                 | Saudi Arabia         |        5 |            110 |           65% |
+| nissan        | Patrol                 | United Arab Emirates |       11 |            209 |           56% |
 | nissan        | Sentra                 | Egypt                |        1 |             22 |           65% |
 | nissan        | Sunny                  | Egypt                |        2 |             41 |           60% |
 | nissan        | X-Trail                | Egypt                |        1 |             20 |           59% |
+| nissan        | X-Trail                | United Arab Emirates |        7 |            124 |           52% |
 | toyota        | Camry                  | Saudi Arabia         |        2 |             28 |           41% |
 | toyota        | Corolla                | Egypt                |        4 |             20 |           15% |
 | toyota        | Corolla                | Saudi Arabia         |        3 |             27 |           26% |
@@ -129,6 +131,17 @@ It is never presented as a full spec sheet.
 | mitsubishi    | Outlander              | MODEL-LEVEL                                     |        13 |  34 | partial |
 | mitsubishi    | Xpander                | MODEL-LEVEL                                     |        10 |  34 | partial |
 | nissan        | Kicks                  | S                                               |        20 |  34 | partial |
+| nissan        | Patrol                 | XE                                              |        19 |  34 | partial |
+| nissan        | Patrol                 | SE T2                                           |        19 |  34 | partial |
+| nissan        | Patrol                 | SE TITANIUM                                     |        19 |  34 | partial |
+| nissan        | Patrol                 | SE PLATINUM CITY                                |        19 |  34 | partial |
+| nissan        | Patrol                 | LE T1                                           |        19 |  34 | partial |
+| nissan        | Patrol                 | LE T2                                           |        19 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM                                     |        19 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM+                                    |        19 |  34 | partial |
+| nissan        | Patrol                 | PRO-4X                                          |        19 |  34 | partial |
+| nissan        | Patrol                 | LE PLATINUM CITY                                |        19 |  34 | partial |
+| nissan        | Patrol                 | NISMO                                           |        19 |  34 | partial |
 | nissan        | Patrol                 | SE T2                                           |        22 |  34 | partial |
 | nissan        | Patrol                 | SE PLATINUM CITY                                |        22 |  34 | partial |
 | nissan        | Patrol                 | LE T1                                           |        22 |  34 | partial |
@@ -137,6 +150,13 @@ It is never presented as a full spec sheet.
 | nissan        | Sentra                 | Premium                                         |        22 |  34 | partial |
 | nissan        | Sunny                  | SUNNY Base MT                                   |        19 |  34 | partial |
 | nissan        | Sunny                  | SUNNY Base AT                                   |        22 |  34 | partial |
+| nissan        | X-Trail                | S 2WD 5 Seats                                   |        16 |  34 | partial |
+| nissan        | X-Trail                | S 4WD 5 Seats                                   |        16 |  34 | partial |
+| nissan        | X-Trail                | S 4WD 7 Seats                                   |        16 |  34 | partial |
+| nissan        | X-Trail                | SV 2WD                                          |        19 |  34 | partial |
+| nissan        | X-Trail                | SV 4WD                                          |        19 |  34 | partial |
+| nissan        | X-Trail                | ROCK CREEK                                      |        19 |  34 | partial |
+| nissan        | X-Trail                | SL                                              |        19 |  34 | partial |
 | nissan        | X-Trail                | Acenta Premium                                  |        20 |  34 | partial |
 | toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
 | toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |

@@ -1,0 +1,1178 @@
+{
+  "id": "x-trail-ae",
+  "make": "nissan",
+  "model": "X-Trail",
+  "market": "United Arab Emirates",
+  "sources": [
+    {
+      "url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+      "retrieved_at": "2026-12-08",
+      "publisher": "Nissan Dubai (en.nissan-dubai.com)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "S 2WD 5 Seats",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive (FWD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Front-Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 5"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 16.2,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 16.2",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1528,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,528",
+          "unit": "kg"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Front-Wheel Drive (FWD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height"
+      },
+      "notes": [],
+      "trim_list": ["S 2WD 5 Seats"]
+    },
+    {
+      "name": "S 4WD 5 Seats",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Intelligent All-Wheel Drive (4WD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 5"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.6,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 15.6",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1589,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,589",
+          "unit": "kg"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height"
+      },
+      "notes": [],
+      "trim_list": ["S 4WD 5 Seats"]
+    },
+    {
+      "name": "S 4WD 7 Seats",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Intelligent All-Wheel Drive (4WD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 7"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 15.1",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1687,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,687",
+          "unit": "kg"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height"
+      },
+      "notes": [],
+      "trim_list": ["S 4WD 7 Seats"]
+    },
+    {
+      "name": "SV 2WD",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive (FWD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Front-Wheel Drive (FWD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 7"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.9,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 15.9",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1603,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,603",
+          "unit": "kg"
+        },
+        "price_min": {
+          "value": 130900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV 2WD ; AED130,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 130900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV 2WD ; AED130,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV 2WD ; AED130,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Front-Wheel Drive (FWD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 130,900"],
+      "trim_list": ["SV 2WD"]
+    },
+    {
+      "name": "SV 4WD",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Intelligent All-Wheel Drive (4WD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 7"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 15.1",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1687,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,687",
+          "unit": "kg"
+        },
+        "price_min": {
+          "value": 136900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV 4WD ; AED136,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 136900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV 4WD ; AED136,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SV 4WD ; AED136,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 136,900"],
+      "trim_list": ["SV 4WD"]
+    },
+    {
+      "name": "ROCK CREEK",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Intelligent All-Wheel Drive (4WD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 7"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 15.1",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1687,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,687",
+          "unit": "kg"
+        },
+        "price_min": {
+          "value": 143900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "ROCK CREEK ; AED143,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 143900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "ROCK CREEK ; AED143,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "ROCK CREEK ; AED143,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 143,900"],
+      "trim_list": ["ROCK CREEK"]
+    },
+    {
+      "name": "SL",
+      "fields": {
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Fuel Type Petrol"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacity, liter 2.5",
+          "unit": "L"
+        },
+        "engine_description": {
+          "value": "DIG 16-valve 4-cylinder",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Type DIG 16-valve 4-cylinder"
+        },
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. Engine Power, hp @ rpm 181 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Max. torque, Nm @ rpm 244 @ 4,000"
+        },
+        "transmission": {
+          "value": "Xtronic CVT®",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "Intelligent All-Wheel Drive (4WD)",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall length, mm 4,690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall width, mm 1,840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Overall height, mm 1,730",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Exterior - Wheelbase, mm 2,705",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Capacities 7"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "City/Highway - Km/L 15.1",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 1687,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Curb Weights, kg 1,687",
+          "unit": "kg"
+        },
+        "price_min": {
+          "value": 154900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SL ; AED154,900",
+          "unit": "AED"
+        },
+        "price_max": {
+          "value": 154900,
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SL ; AED154,900",
+          "unit": "AED"
+        },
+        "price_currency": {
+          "value": "AED",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "SL ; AED154,900"
+        },
+        "transmission_code": {
+          "value": "cvt",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Transmission Type Xtronic CVT®",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+          "derived_from": "drivetrain"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "wheelbase_mm": "wheelbase",
+        "height_mm": "overall height",
+        "price_min": "published price, lowest figure for that variant (single published price)",
+        "price_max": "published price, highest figure for that variant (single published price)"
+      },
+      "notes": ["price as published for this grade: AED 154,900"],
+      "trim_list": ["SL"]
+    }
+  ],
+  "needs_second_source": [
+    {
+      "variant": "S 2WD 5 Seats",
+      "field": "seats",
+      "value": 5.0,
+      "reason": "the same page publishes 7.0 for S 4WD 7 Seats, seats should not differ between rows of one model"
+    }
+  ]
+}

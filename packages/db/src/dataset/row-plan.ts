@@ -281,6 +281,7 @@ const MAKE_NAMES: Record<string, string> = {
 export const MARKET_ALIASES: Record<string, { code: string; name: string; notes?: string }> = {
   'Saudi Arabia': { code: 'SA', name: 'Saudi Arabia' },
   Egypt: { code: 'EG', name: 'Egypt' },
+  'United Arab Emirates': { code: 'AE', name: 'United Arab Emirates' },
   Germany: { code: 'DE', name: 'Germany' },
   'Middle East': { code: 'ME', name: 'Middle East' },
   'Middle East (Arabia)': {

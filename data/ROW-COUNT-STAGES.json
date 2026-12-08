@@ -332,14 +332,34 @@
       "spec_blocks": 4,
       "after_identical_collapse": 4,
       "post_d3": true
+    },
+    "patrol-ae": {
+      "id": "patrol-ae",
+      "make": "nissan",
+      "model": "Patrol",
+      "parsed": 11,
+      "after_name_dedupe": 11,
+      "spec_blocks": 11,
+      "after_identical_collapse": 11,
+      "post_d3": true
+    },
+    "x-trail-ae": {
+      "id": "x-trail-ae",
+      "make": "nissan",
+      "model": "X-Trail",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
     }
   },
   "totals": {
-    "parsed": 152,
-    "named": 143,
-    "spec_blocks": 95,
-    "collapsed": 103,
-    "pre_d3": 103,
-    "final": 86
+    "parsed": 170,
+    "named": 161,
+    "spec_blocks": 113,
+    "collapsed": 121,
+    "pre_d3": 121,
+    "final": 104
   }
 }

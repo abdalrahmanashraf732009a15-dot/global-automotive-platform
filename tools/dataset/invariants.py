@@ -28,12 +28,15 @@ from common import FIELDS  # noqa: E402
 # Mercedes C-Class, Audi A6 Sedan), one variant each: 32 -> 35 models and 79 -> 82 variants.
 # batch-2026-12-08-toyota-egypt adds the Toyota Egypt Corolla 2026 with its four grades,
 # Active, Comfort, Smart and Elegance: 35 -> 36 models and 82 -> 86 variants.
+# batch-2026-12-08-nissan-uae adds the two Nissan models the Dubai distributor's site
+# prices for the UAE, Patrol (11 grades) and X-Trail (7 grades): 36 -> 38 models and
+# 86 -> 104 variants.
 # This is a fixture, not a threshold: it moves with the data, and the checks that matter
 # (every value has a source, every field is in the schema, every model has variants) are
 # unchanged.
 EXPECTED = {
-    "models": 36,
-    "variants": 86,
+    "models": 38,
+    "variants": 104,
     "values_without_source": 0,
 }
 

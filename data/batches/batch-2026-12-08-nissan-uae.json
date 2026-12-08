@@ -1,0 +1,27 @@
+{
+  "id": "batch-2026-12-08-nissan-uae",
+  "description": "Nissan UAE: the grades the Dubai distributor's official site prices for the UAE, Patrol and X-Trail, read 2026-12-08.",
+  "createdAt": "2026-12-08",
+  "files": [
+    {
+      "path": "data/vehicles/nissan/patrol-ae.json",
+      "sha256": "4d84611bf21c34b06dd05c355cf09eb1d8325258e6743346894ba2af14c2b1c0",
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "United Arab Emirates",
+      "retrievedAt": "2026-12-08",
+      "sources": ["https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html"],
+      "rows": 11
+    },
+    {
+      "path": "data/vehicles/nissan/x-trail-ae.json",
+      "sha256": "d4a9e3ad3761cf96b5b51cd1c0aadd4da316f4c95fddbf6298ecca05a6603991",
+      "make": "nissan",
+      "model": "X-Trail",
+      "market": "United Arab Emirates",
+      "retrievedAt": "2026-12-08",
+      "sources": ["https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html"],
+      "rows": 7
+    }
+  ]
+}

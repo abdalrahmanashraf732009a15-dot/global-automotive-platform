@@ -1,0 +1,365 @@
+{
+  "id": "batch-2026-12-07",
+  "description": "The curated catalogue as imported: nine makes across Egypt, Saudi Arabia, the United Arab Emirates and the wider Gulf, read from the manufacturers' own pages. Arabic brand and model names added where the manufacturer's Arabic page prints them.",
+  "createdAt": "2026-12-08",
+  "files": [
+    {
+      "path": "data/vehicles/audi/a6.json",
+      "sha256": "cca3375db7a27b8a94491f25dbe61131269f0beebb9e3e6b7b4d81d0cad3c2fe",
+      "make": "audi",
+      "model": "A6 Sedan",
+      "market": "Germany",
+      "retrievedAt": "2026-12-04",
+      "sources": [
+        "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf"
+      ],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/audi/q5.json",
+      "sha256": "7fe51d4b129f2ead5506408d358eb471cf0cfef32c397b3e3e48dd5e90c409cc",
+      "make": "audi",
+      "model": "Q5",
+      "market": "Middle East",
+      "retrievedAt": "2026-12-05",
+      "sources": ["https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/bmw/3-series.json",
+      "sha256": "045dcddae91ae435e36e3d465630e48c239909269100aa55a5d491f2a339502b",
+      "make": "bmw",
+      "model": "3 Series",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-05",
+      "sources": ["https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/bmw/x6.json",
+      "sha256": "75c0fea504d695466c3a3300f142fb828846c85646a262a92f0e15a8153dfc85",
+      "make": "bmw",
+      "model": "X6",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/chery/tiggo-7-pro.json",
+      "sha256": "5b5525b4e1e75f263356cf840de6639aa068a1638aedb99307c19370c0108d8f",
+      "make": "chery",
+      "model": "Tiggo 7 Pro",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.chery-eg.com/en/car/tiggo-7-pro"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/chevrolet/tahoe.json",
+      "sha256": "3bdbc4ae47e44d55090b35694322eda4fd9080e638a8f358ff0d7fac5695ad07",
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "market": "Middle East (Arabia)",
+      "retrievedAt": "2026-12-04",
+      "sources": [
+        "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html"
+      ],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/lexus/es.json",
+      "sha256": "13dfdd93e51ad4be3b67da21395991838a3c95941a764a25dd9fe31ae5e4a23d",
+      "make": "lexus",
+      "model": "ES",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.lexus.com.sa/en/vehicles/es-2026/full-specs"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/lexus/lx.json",
+      "sha256": "20810f4e2857c36e9ae7dcca86b9d1b9ff2abcbba6af0cce6ed51837f2f2521f",
+      "make": "lexus",
+      "model": "LX",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.lexus.com.sa/en/vehicles/lx/full-specs"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/lexus/rx.json",
+      "sha256": "333ec81fbebec8b64242d8707e5651d7f7a05298086dbc0964c53888815ab81a",
+      "make": "lexus",
+      "model": "RX",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.lexus.com.sa/en/vehicles/rx/full-specs"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/mercedes-benz/c-class.json",
+      "sha256": "dd5e53f84369ad4d656c75563c429501e3aeb3fcfc49b74685e05c0164c60972",
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": [
+        "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html"
+      ],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/mercedes-benz/gle.json",
+      "sha256": "19a87621ca7af82684d7ce9946daa1303e6a464c2428f9d73fedd8500d66e618",
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-05",
+      "sources": ["https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/mg/hs.json",
+      "sha256": "47ae3ed750e67278c731ce294a2dd7064a587c6914436886218daa6d5a676b91",
+      "make": "mg",
+      "model": "HS",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.mgmotor.com.eg/model/new-hs"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/mg/mg5.json",
+      "sha256": "1fcd86cf3f9c999b46f2a141257954b94c73afadd313c8fec49d1fc853e3b26b",
+      "make": "mg",
+      "model": "MG5",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.mgmotor.com.eg/model/mg5/"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/mg/zs.json",
+      "sha256": "44a3b0415fe495b77d7f26da259d23ea68ad2d596503f6093f1572b2fba587ac",
+      "make": "mg",
+      "model": "ZS",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.mgmotor.com.eg/model/all-new-zs/"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/mitsubishi/l200.json",
+      "sha256": "c3004937e7795672b075bf567934fb6f6c9f0260db38e462ce5f07d2e29d538b",
+      "make": "mitsubishi",
+      "model": "L200",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://mitsubishi-motors.com.sa/en/cars/l200/"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/mitsubishi/montero-sport.json",
+      "sha256": "1465c398ab2694e7240bfd32f4cb82eefd9fe4cfc3593b915356a0f413e7742b",
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://mitsubishi-motors.com.sa/en/cars/montero-sport/"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/mitsubishi/outlander.json",
+      "sha256": "0a185cd192615064e9895f2ed06836c578fe2abab34bd40e9f0fe3e86da5e48e",
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://mitsubishi-motors.com.sa/en/cars/outlander/"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/mitsubishi/xpander.json",
+      "sha256": "97600fab1fb1cc63032ea2ca018c82d7c822e2d88cf33a13cdf0bd1c1b4c05a7",
+      "make": "mitsubishi",
+      "model": "Xpander",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://mitsubishi-motors.com.sa/en/cars/xpander/"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/nissan/kicks.json",
+      "sha256": "49e57ba6ad826f135b3fbc14ddbbca36543c3f8cda13f1e4f7b83b8c5bf44743",
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/nissan/patrol.json",
+      "sha256": "b6a7c8ad7bf11d62bbeaedb610e955f17ec10fbb780038f52a13dd6ddf5ed9b9",
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": [
+        "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
+      ],
+      "rows": 5
+    },
+    {
+      "path": "data/vehicles/nissan/sentra.json",
+      "sha256": "96ea59084de76a3d43da48aac36b692d7a427628ec5a5c35e3d70ca55119bdbb",
+      "make": "nissan",
+      "model": "Sentra",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/nissan/sunny.json",
+      "sha256": "bcf52044cda1b55f06e950c7fa28d0aaebab6eb93c0f51038eeb4aa06048f650",
+      "make": "nissan",
+      "model": "Sunny",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/nissan/x-trail.json",
+      "sha256": "31c15a1184e6d73ad321559b3f3db8e21337552fd958041018fde0bb871166ae",
+      "make": "nissan",
+      "model": "X-Trail",
+      "market": "Egypt",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/toyota/camry.json",
+      "sha256": "3846a9f8568313729d77d01be92653092a056eb753a30f8b42ed1054dea5f293",
+      "make": "toyota",
+      "model": "Camry",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/camry/full-specs"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/toyota/corolla-cross.json",
+      "sha256": "f757205c02f80da95a20400cf87a9afb4d830b27014a15f56a966f7489afb697",
+      "make": "toyota",
+      "model": "Corolla Cross",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/corollacross/full-specs"],
+      "rows": 1
+    },
+    {
+      "path": "data/vehicles/toyota/corolla.json",
+      "sha256": "eb8e2977d300542ef09d39c6800be29d776351aeb1f34b477e41192e2eb29bdc",
+      "make": "toyota",
+      "model": "Corolla",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/corolla/full-specs"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/toyota/fortuner.json",
+      "sha256": "03fc070d708beca579805a1b4cc5c1294255462372f268dd33830b10524dd55b",
+      "make": "toyota",
+      "model": "Fortuner",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/fortuner/full-specs"],
+      "rows": 4
+    },
+    {
+      "path": "data/vehicles/toyota/hilux.json",
+      "sha256": "9a191e027564fa8f958f9bbd8751ee84b0a8ccee9277cd36dbc5164417661247",
+      "make": "toyota",
+      "model": "Hilux",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs"],
+      "rows": 9
+    },
+    {
+      "path": "data/vehicles/toyota/innova.json",
+      "sha256": "92313a83cd26c3f292cfaced00b98723d526903e88e902eae04970d55fe8ffdc",
+      "make": "toyota",
+      "model": "Innova",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/innova/full-specs"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/toyota/land-cruiser-300.json",
+      "sha256": "18e71039e71430bc0e885a31ac60273c9eee69c59d7f7b39d34b0ec010a6951f",
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/lc300/full-specs"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/toyota/land-cruiser-70-pickup.json",
+      "sha256": "aafadee10c9c0f6b5df4a63533f477912c3eb50d7626b8666a44a0c1438c79d0",
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs"],
+      "rows": 7
+    },
+    {
+      "path": "data/vehicles/toyota/land-cruiser-prado.json",
+      "sha256": "3f52cf0399fa577f47ed5d84fa203bf0d08eaad6d3fb0cc24594c7b7fdbdf318",
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/prado/full-specs"],
+      "rows": 6
+    },
+    {
+      "path": "data/vehicles/toyota/raize.json",
+      "sha256": "ed6f3f07e45e198cf91725149c936f1e52304cc70cdd73093d1a2139475f8820",
+      "make": "toyota",
+      "model": "Raize",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/raize/full-specs"],
+      "rows": 2
+    },
+    {
+      "path": "data/vehicles/toyota/rav4.json",
+      "sha256": "084dcc43901d96811f04b6f51fc187bc407ff431d9fd6325bf22a421489a021e",
+      "make": "toyota",
+      "model": "RAV4",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/rav4/full-specs"],
+      "rows": 3
+    },
+    {
+      "path": "data/vehicles/toyota/yaris.json",
+      "sha256": "ef0f604161fb11def999df7d3ebcd709bcf1517b502cb4743804fed5364ed2f4",
+      "make": "toyota",
+      "model": "Yaris",
+      "market": "Saudi Arabia",
+      "retrievedAt": "2026-12-04",
+      "sources": ["https://www.toyota.com.sa/en/vehicles/yaris/full-specs"],
+      "rows": 1
+    }
+  ]
+}

@@ -81,17 +81,23 @@ def parse(lines, url):
                 else:
                     v.put("torque_nm", int(n), ev, "Nm", basis="engine torque")
                     v.put("torque_basis", "engine", ev)
-            elif ll.startswith("overall length"):
+            elif ll.startswith("exterior - overall length") or ll.startswith("overall length"):
                 v.put("length_mm", int(n), ev, "mm")
-            elif ll.startswith("overall width"):
+            elif ll.startswith("exterior - overall width") or ll.startswith("overall width"):
                 if "mirror" in ll:
                     v.put("width_with_mirrors_mm", int(n), ev, "mm", basis="including mirrors")
                 else:
                     v.put("width_body_mm", int(n), ev, "mm", basis="excluding mirrors")
-            elif ll.startswith("overall height"):
+            elif ll.startswith("exterior - overall height") or ll.startswith("overall height"):
                 v.put("height_mm", int(n), ev, "mm")
-            elif ll.startswith("wheelbase"):
+            elif ll.startswith("exterior - wheelbase") or ll.startswith("wheelbase"):
                 v.put("wheelbase_mm", int(n), ev, "mm")
+            elif ll.startswith("curb weights"):
+                v.put("kerb_weight_kg", int(n), ev, "kg")
+            elif ll.startswith("city/highway"):
+                v.put("fuel_consumption_km_per_l", float(n), ev, "km/L")
+            elif ll == "capacities":
+                v.put("seats", int(n), ev)
             elif ll.startswith("fuel tank") or ll.startswith("fuel capacity"):
                 v.put("fuel_tank_l", int(n), ev, "L")
             elif ll.startswith("seating capacity"):

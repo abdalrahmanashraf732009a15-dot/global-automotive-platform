@@ -61,10 +61,10 @@ chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,length_mm,4500,mm,https://www.chery-eg.com/e
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,wheelbase_mm,2670,mm,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,"Wheelbase (mm) 2,670"
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,fuel_tank_l,51,L,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Fuel Tank Capacity (L) 51
 chery,Tiggo 7 Pro,Egypt,MODEL-LEVEL,kerb_weight_kg,1465,kg,https://www.chery-eg.com/en/car/tiggo-7-pro,2026-12-04,Curb Weight (kg.) 1465
-chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),engine_description,Available 5.3L & 6.2L V8,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,V8 Engine Available 5.3L & 6.2L
-chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),torque_nm,623.7,Nm,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,623.7 Nm Max available torque
-chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),transmission,10-speed automatic,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission
-chevrolet,Tahoe,Middle East (Arabia),model-level (page lists no per-trim spec table),transmission_code,10at,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission
+chevrolet,Tahoe,Middle East (Arabia),model-level,engine_description,Available 5.3L & 6.2L V8,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,V8 Engine Available 5.3L & 6.2L
+chevrolet,Tahoe,Middle East (Arabia),model-level,torque_nm,623.7,Nm,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,623.7 Nm Max available torque
+chevrolet,Tahoe,Middle East (Arabia),model-level,transmission,10-speed automatic,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission
+chevrolet,Tahoe,Middle East (Arabia),model-level,transmission_code,10at,,https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html,2026-12-04,5.3L EcoTec3 V8 engine with Dynamic Fuel Management and 10-speed automatic transmission
 lexus,ES,Saudi Arabia,ES 350 Premium,body_style,Luxury Medium Sedan,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Body Style : Luxury Medium Sedan
 lexus,ES,Saudi Arabia,ES 350 Premium,displacement_l,2.5,L,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine Size : 2.5 L
 lexus,ES,Saudi Arabia,ES 350 Premium,engine_description,I4 Hybrid,,https://www.lexus.com.sa/en/vehicles/es-2026/full-specs,2026-12-04,Engine : I4 Hybrid
@@ -393,6 +393,86 @@ mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,fuel_consumption_km_per_l,15.7,km/L,
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_year,2026,,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_price_min,88456,SAR,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
 mitsubishi,Xpander,Saudi Arabia,MODEL-LEVEL,model_price_max,88456,SAR,https://mitsubishi-motors.com.sa/en/cars/xpander/,2026-12-04,"Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+nissan,Kicks,United Arab Emirates,SV,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SV,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SV,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SV,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SV,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SV,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SV,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SV,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SV,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SV,price_min,86900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV ; AED86,900"
+nissan,Kicks,United Arab Emirates,SV,price_max,86900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV ; AED86,900"
+nissan,Kicks,United Arab Emirates,SV,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV ; AED86,900"
+nissan,Kicks,United Arab Emirates,SV+,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SV+,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SV+,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SV+,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SV+,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV+,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SV+,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV+,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SV+,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV+,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SV+,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV+,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SV+,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SV+,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SV+,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SV+,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SV+,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SV+,price_min,94900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV+ ; AED94,900"
+nissan,Kicks,United Arab Emirates,SV+,price_max,94900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV+ ; AED94,900"
+nissan,Kicks,United Arab Emirates,SV+,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SV+ ; AED94,900"
+nissan,Kicks,United Arab Emirates,SL,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SL,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SL,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SL,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SL,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SL,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SL,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SL,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SL,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SL,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SL,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SL,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SL,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SL,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SL,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SL,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SL,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SL,price_min,106900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SL ; AED106,900"
+nissan,Kicks,United Arab Emirates,SL,price_max,106900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SL ; AED106,900"
+nissan,Kicks,United Arab Emirates,SL,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SL ; AED106,900"
+nissan,Kicks,United Arab Emirates,SR,body_style,Crossover,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Body Type Crossover
+nissan,Kicks,United Arab Emirates,SR,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Kicks,United Arab Emirates,SR,displacement_l,2.0,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Capacity, l 2.0"
+nissan,Kicks,United Arab Emirates,SR,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,Kicks,United Arab Emirates,SR,power_hp,142,hp,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SR,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Engine Power, HP 142"
+nissan,Kicks,United Arab Emirates,SR,torque_nm,190,Nm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SR,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Max. Torque, NM 190"
+nissan,Kicks,United Arab Emirates,SR,transmission,CVT,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SR,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Transmission Type CVT
+nissan,Kicks,United Arab Emirates,SR,drivetrain,FWD,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SR,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Driven Wheels FWD
+nissan,Kicks,United Arab Emirates,SR,length_mm,4365,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Length, mm 4,365"
+nissan,Kicks,United Arab Emirates,SR,width_with_mirrors_mm,1800,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Overall Width without mirrors, mm 1,800"
+nissan,Kicks,United Arab Emirates,SR,wheelbase_mm,2655,mm,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Wheelbase, mm 2,655"
+nissan,Kicks,United Arab Emirates,SR,fuel_tank_l,45,L,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"Fuel Tank Capacity, L 45"
+nissan,Kicks,United Arab Emirates,SR,seats,5,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,Seating capacity 5
+nissan,Kicks,United Arab Emirates,SR,price_min,109900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SR ; AED109,900"
+nissan,Kicks,United Arab Emirates,SR,price_max,109900,AED,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SR ; AED109,900"
+nissan,Kicks,United Arab Emirates,SR,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html,2026-12-08,"SR ; AED109,900"
 nissan,Kicks,Saudi Arabia,S,body_style,Crossover,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Body Type Crossover
 nissan,Kicks,Saudi Arabia,S,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Kicks,Saudi Arabia,S,displacement_l,2.0,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Capacity, l 2.0"
@@ -413,6 +493,237 @@ nissan,Kicks,Saudi Arabia,S,model_year,2025,,https://en.nissan-saudiarabia.com/v
 nissan,Kicks,Saudi Arabia,S,price_min,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
 nissan,Kicks,Saudi Arabia,S,price_max,89599,SAR,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
 nissan,Kicks,Saudi Arabia,S,price_currency,SAR,,https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html,2026-12-04,"Starting Price ; SAR89,599"
+nissan,Patrol,United Arab Emirates,XE,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,XE,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,XE,displacement_l,3.8,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.8"
+nissan,Patrol,United Arab Emirates,XE,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS DIG Engine"
+nissan,Patrol,United Arab Emirates,XE,power_hp,316,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,XE,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,XE,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,XE,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,XE,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,XE,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,XE,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,XE,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,XE,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,XE,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,XE,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,XE,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,XE,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,XE,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,XE,price_min,254900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"XE ; AED254,900"
+nissan,Patrol,United Arab Emirates,XE,price_max,254900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"XE ; AED254,900"
+nissan,Patrol,United Arab Emirates,XE,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"XE ; AED254,900"
+nissan,Patrol,United Arab Emirates,SE T2,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,SE T2,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,SE T2,displacement_l,3.8,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.8"
+nissan,Patrol,United Arab Emirates,SE T2,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS DIG Engine"
+nissan,Patrol,United Arab Emirates,SE T2,power_hp,316,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,SE T2,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,SE T2,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,SE T2,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,SE T2,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE T2,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE T2,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE T2,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE T2,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,SE T2,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,SE T2,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,SE T2,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,SE T2,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,SE T2,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,SE T2,price_min,275900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE T2 ; AED275,900"
+nissan,Patrol,United Arab Emirates,SE T2,price_max,275900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE T2 ; AED275,900"
+nissan,Patrol,United Arab Emirates,SE T2,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE T2 ; AED275,900"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,SE TITANIUM,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,SE TITANIUM,displacement_l,3.8,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.8"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS DIG Engine"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,power_hp,316,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE TITANIUM,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE TITANIUM,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE TITANIUM,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE TITANIUM,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,SE TITANIUM,price_min,300900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE TITANIUM ; AED300,900"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,price_max,300900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE TITANIUM ; AED300,900"
+nissan,Patrol,United Arab Emirates,SE TITANIUM,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE TITANIUM ; AED300,900"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,displacement_l,3.8,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.8"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS DIG Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS DIG Engine"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,power_hp,316,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 316 @ 6,400"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,height_mm,1955,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,955"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,price_min,331900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE PLATINUM CITY ; AED331,900"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,price_max,331900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE PLATINUM CITY ; AED331,900"
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"SE PLATINUM CITY ; AED331,900"
+nissan,Patrol,United Arab Emirates,LE T1,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,LE T1,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,LE T1,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,LE T1,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,LE T1,power_hp,425,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE T1,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE T1,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE T1,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE T1,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE T1,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE T1,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE T1,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE T1,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,LE T1,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,LE T1,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,LE T1,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,LE T1,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,LE T1,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,LE T1,price_min,309900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE T1 ; AED309,900"
+nissan,Patrol,United Arab Emirates,LE T1,price_max,309900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE T1 ; AED309,900"
+nissan,Patrol,United Arab Emirates,LE T1,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE T1 ; AED309,900"
+nissan,Patrol,United Arab Emirates,LE T2,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,LE T2,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,LE T2,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,LE T2,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,LE T2,power_hp,425,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE T2,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE T2,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE T2,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE T2,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE T2,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE T2,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE T2,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE T2,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,LE T2,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,LE T2,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,LE T2,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,LE T2,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,LE T2,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,LE T2,price_min,332900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE T2 ; AED332,900"
+nissan,Patrol,United Arab Emirates,LE T2,price_max,332900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE T2 ; AED332,900"
+nissan,Patrol,United Arab Emirates,LE T2,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE T2 ; AED332,900"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,LE TITANIUM,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,LE TITANIUM,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,power_hp,425,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE TITANIUM,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE TITANIUM,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE TITANIUM,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE TITANIUM,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,LE TITANIUM,price_min,359900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE TITANIUM ; AED359,900"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,price_max,359900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE TITANIUM ; AED359,900"
+nissan,Patrol,United Arab Emirates,LE TITANIUM,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE TITANIUM ; AED359,900"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,power_hp,425,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,height_mm,1955,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,955"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,price_min,371900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE TITANIUM+ ; AED371,900"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,price_max,371900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE TITANIUM+ ; AED371,900"
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE TITANIUM+ ; AED371,900"
+nissan,Patrol,United Arab Emirates,PRO-4X,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,PRO-4X,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,PRO-4X,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,PRO-4X,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,PRO-4X,power_hp,425,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,PRO-4X,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,PRO-4X,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,PRO-4X,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,PRO-4X,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,PRO-4X,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,PRO-4X,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,PRO-4X,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,PRO-4X,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,PRO-4X,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,PRO-4X,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,PRO-4X,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,PRO-4X,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,PRO-4X,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,PRO-4X,price_min,374900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"PRO-4X ; AED374,900"
+nissan,Patrol,United Arab Emirates,PRO-4X,price_max,374900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"PRO-4X ; AED374,900"
+nissan,Patrol,United Arab Emirates,PRO-4X,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"PRO-4X ; AED374,900"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,power_hp,425,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 425 @ 5,600"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,price_min,398900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE PLATINUM CITY ; AED398,900"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,price_max,398900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE PLATINUM CITY ; AED398,900"
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"LE PLATINUM CITY ; AED398,900"
+nissan,Patrol,United Arab Emirates,NISMO,body_style,SUV,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Body Type SUV
+nissan,Patrol,United Arab Emirates,NISMO,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,Patrol,United Arab Emirates,NISMO,displacement_l,3.5,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Capacity, l 3.5"
+nissan,Patrol,United Arab Emirates,NISMO,engine_description,"DOHC, V6, CVTCS, DIG Twin Turbo Engine",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Type DOHC, V6, CVTCS, DIG Twin Turbo Engine"
+nissan,Patrol,United Arab Emirates,NISMO,power_hp,495,hp,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 495 @ 5,600"
+nissan,Patrol,United Arab Emirates,NISMO,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 495 @ 5,600"
+nissan,Patrol,United Arab Emirates,NISMO,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,NISMO,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
+nissan,Patrol,United Arab Emirates,NISMO,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,NISMO,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,NISMO,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,NISMO,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,NISMO,length_mm,5295,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length, mm 5295"
+nissan,Patrol,United Arab Emirates,NISMO,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
+nissan,Patrol,United Arab Emirates,NISMO,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
+nissan,Patrol,United Arab Emirates,NISMO,wheelbase_mm,3075,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Wheelbase, mm 3,075"
+nissan,Patrol,United Arab Emirates,NISMO,fuel_tank_l,97,L,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Fuel Tank Capacity, L 97"
+nissan,Patrol,United Arab Emirates,NISMO,seats,8,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Seating Capacity 8
+nissan,Patrol,United Arab Emirates,NISMO,price_min,459900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"NISMO ; AED459,900"
+nissan,Patrol,United Arab Emirates,NISMO,price_max,459900,AED,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"NISMO ; AED459,900"
+nissan,Patrol,United Arab Emirates,NISMO,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"NISMO ; AED459,900"
 nissan,Patrol,Saudi Arabia,SE T2,body_style,SUV,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Body Type SUV
 nissan,Patrol,Saudi Arabia,SE T2,fuel_type,Petrol,,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,Fuel Type Petrol
 nissan,Patrol,Saudi Arabia,SE T2,displacement_l,3.8,L,https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html,2026-12-04,"Capacity, l 3.8"
@@ -586,6 +897,144 @@ nissan,Sunny,Egypt,SUNNY Base AT,boot_capacity_l,490,L,https://en.nissan.com.eg/
 nissan,Sunny,Egypt,SUNNY Base AT,price_min,820000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
 nissan,Sunny,Egypt,SUNNY Base AT,price_max,820000,EGP,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
 nissan,Sunny,Egypt,SUNNY Base AT,price_currency,EGP,,https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html,2026-12-04,"Starting from ; EGP 820,000"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,seats,5,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 5
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,fuel_consumption_km_per_l,16.2,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 16.2
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,kerb_weight_kg,1528,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,528"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,seats,5,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 5
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,fuel_consumption_km_per_l,15.6,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 15.6
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,kerb_weight_kg,1589,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,589"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,seats,7,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 7
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,fuel_consumption_km_per_l,15.1,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 15.1
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,kerb_weight_kg,1687,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,687"
+nissan,X-Trail,United Arab Emirates,SV 2WD,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,SV 2WD,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,SV 2WD,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,SV 2WD,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,SV 2WD,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,SV 2WD,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,SV 2WD,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,SV 2WD,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SV 2WD,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SV 2WD,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
+nissan,X-Trail,United Arab Emirates,SV 2WD,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
+nissan,X-Trail,United Arab Emirates,SV 2WD,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,SV 2WD,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,SV 2WD,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,SV 2WD,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,SV 2WD,seats,7,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 7
+nissan,X-Trail,United Arab Emirates,SV 2WD,fuel_consumption_km_per_l,15.9,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 15.9
+nissan,X-Trail,United Arab Emirates,SV 2WD,kerb_weight_kg,1603,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,603"
+nissan,X-Trail,United Arab Emirates,SV 2WD,price_min,130900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SV 2WD ; AED130,900"
+nissan,X-Trail,United Arab Emirates,SV 2WD,price_max,130900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SV 2WD ; AED130,900"
+nissan,X-Trail,United Arab Emirates,SV 2WD,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SV 2WD ; AED130,900"
+nissan,X-Trail,United Arab Emirates,SV 4WD,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,SV 4WD,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,SV 4WD,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,SV 4WD,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,SV 4WD,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,SV 4WD,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,SV 4WD,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,SV 4WD,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SV 4WD,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SV 4WD,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,SV 4WD,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,SV 4WD,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,SV 4WD,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,SV 4WD,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,SV 4WD,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,SV 4WD,seats,7,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 7
+nissan,X-Trail,United Arab Emirates,SV 4WD,fuel_consumption_km_per_l,15.1,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 15.1
+nissan,X-Trail,United Arab Emirates,SV 4WD,kerb_weight_kg,1687,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,687"
+nissan,X-Trail,United Arab Emirates,SV 4WD,price_min,136900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SV 4WD ; AED136,900"
+nissan,X-Trail,United Arab Emirates,SV 4WD,price_max,136900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SV 4WD ; AED136,900"
+nissan,X-Trail,United Arab Emirates,SV 4WD,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SV 4WD ; AED136,900"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,seats,7,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 7
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,fuel_consumption_km_per_l,15.1,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 15.1
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,kerb_weight_kg,1687,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,687"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,price_min,143900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"ROCK CREEK ; AED143,900"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,price_max,143900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"ROCK CREEK ; AED143,900"
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"ROCK CREEK ; AED143,900"
+nissan,X-Trail,United Arab Emirates,SL,fuel_type,Petrol,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Fuel Type Petrol
+nissan,X-Trail,United Arab Emirates,SL,displacement_l,2.5,L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Capacity, liter 2.5"
+nissan,X-Trail,United Arab Emirates,SL,engine_description,DIG 16-valve 4-cylinder,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Type DIG 16-valve 4-cylinder
+nissan,X-Trail,United Arab Emirates,SL,power_hp,181,hp,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,SL,power_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. Engine Power, hp @ rpm 181 @ 6,000"
+nissan,X-Trail,United Arab Emirates,SL,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,SL,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
+nissan,X-Trail,United Arab Emirates,SL,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SL,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SL,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,SL,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,SL,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
+nissan,X-Trail,United Arab Emirates,SL,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
+nissan,X-Trail,United Arab Emirates,SL,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
+nissan,X-Trail,United Arab Emirates,SL,wheelbase_mm,2705,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Wheelbase, mm 2,705"
+nissan,X-Trail,United Arab Emirates,SL,seats,7,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Capacities 7
+nissan,X-Trail,United Arab Emirates,SL,fuel_consumption_km_per_l,15.1,km/L,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,City/Highway - Km/L 15.1
+nissan,X-Trail,United Arab Emirates,SL,kerb_weight_kg,1687,kg,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Curb Weights, kg 1,687"
+nissan,X-Trail,United Arab Emirates,SL,price_min,154900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SL ; AED154,900"
+nissan,X-Trail,United Arab Emirates,SL,price_max,154900,AED,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SL ; AED154,900"
+nissan,X-Trail,United Arab Emirates,SL,price_currency,AED,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"SL ; AED154,900"
 nissan,X-Trail,Egypt,Acenta Premium,fuel_type,Petrol / Electric,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,Fuel Type Petrol / Electric
 nissan,X-Trail,Egypt,Acenta Premium,electrification,hybrid,,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,Fuel Type Petrol / Electric
 nissan,X-Trail,Egypt,Acenta Premium,displacement_cc,1498,cc,https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html,2026-12-04,"Engine capacity, cc 1,498"
@@ -642,6 +1091,30 @@ toyota,Corolla Cross,Saudi Arabia,MODEL-LEVEL,power_basis,engine,,https://www.to
 toyota,Corolla Cross,Saudi Arabia,MODEL-LEVEL,transmission,CVT,,https://www.toyota.com.sa/en/vehicles/corollacross/full-specs,2026-12-04,Transmission: CVT
 toyota,Corolla Cross,Saudi Arabia,MODEL-LEVEL,transmission_code,cvt,,https://www.toyota.com.sa/en/vehicles/corollacross/full-specs,2026-12-04,Transmission: CVT
 toyota,Corolla Cross,Saudi Arabia,MODEL-LEVEL,fuel_tank_l,36,L,https://www.toyota.com.sa/en/vehicles/corollacross/full-specs,2026-12-04,Fuel Tank Capacity (Liter): 36
+toyota,Corolla,Egypt,Active,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
+toyota,Corolla,Egypt,Active,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
+toyota,Corolla,Egypt,Active,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
+toyota,Corolla,Egypt,Active,price_min,1280000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Active / 1,280,000 EGP"
+toyota,Corolla,Egypt,Active,price_max,1280000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Active / 1,280,000 EGP"
+toyota,Corolla,Egypt,Active,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,280,000 EGP"
+toyota,Corolla,Egypt,Comfort,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
+toyota,Corolla,Egypt,Comfort,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
+toyota,Corolla,Egypt,Comfort,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
+toyota,Corolla,Egypt,Comfort,price_min,1380000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Comfort / 1,380,000 EGP"
+toyota,Corolla,Egypt,Comfort,price_max,1380000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Comfort / 1,380,000 EGP"
+toyota,Corolla,Egypt,Comfort,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,380,000 EGP"
+toyota,Corolla,Egypt,Smart,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
+toyota,Corolla,Egypt,Smart,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
+toyota,Corolla,Egypt,Smart,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
+toyota,Corolla,Egypt,Smart,price_min,1480000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Smart / 1,480,000 EGP"
+toyota,Corolla,Egypt,Smart,price_max,1480000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Smart / 1,480,000 EGP"
+toyota,Corolla,Egypt,Smart,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,480,000 EGP"
+toyota,Corolla,Egypt,Elegance,displacement_cc,1598,cc,https://toyota.com.eg/en/models/corolla,2026-12-08,"Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)"
+toyota,Corolla,Egypt,Elegance,power_hp,120,hp,https://toyota.com.eg/en/models/corolla,2026-12-08,Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)
+toyota,Corolla,Egypt,Elegance,model_year,2026,year,https://toyota.com.eg/en/models/corolla,2026-12-08,Toyota Corolla 2026
+toyota,Corolla,Egypt,Elegance,price_min,1630000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Elegance / 1,630,000 EGP"
+toyota,Corolla,Egypt,Elegance,price_max,1630000,EGP,https://toyota.com.eg/en/models/corolla,2026-12-08,"Corolla - Elegance / 1,630,000 EGP"
+toyota,Corolla,Egypt,Elegance,price_currency,EGP,,https://toyota.com.eg/en/models/corolla,2026-12-08,"1,630,000 EGP"
 toyota,Corolla,Saudi Arabia,MODEL-LEVEL,fuel_type,Petrol,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
 toyota,Corolla,Saudi Arabia,MODEL-LEVEL,displacement_l,1.5,L,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
 toyota,Corolla,Saudi Arabia,MODEL-LEVEL,cylinders,3,,https://www.toyota.com.sa/en/vehicles/corolla/full-specs,2026-12-04,"Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
@@ -1016,7 +1489,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,torque_nm,360,Nm,https://
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Torque (N.m): 360 Nm / 3800 RPM
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,transmission,6-Speed Automatic,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,transmission_code,6at,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,width_body_mm,1800,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970
@@ -1036,7 +1509,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,torque_nm,360,Nm,ht
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Torque (N.m): 360 Nm / 3800 RPM
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,transmission,6-Speed Automatic,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,transmission_code,6at,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1955 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - SC 4x4 AT,width_body_mm,1870,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1955 (mm)
@@ -1056,7 +1529,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,torque_nm,360,Nm,ht
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,torque_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Torque (N.m): 360 Nm / 3800 RPM
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,transmission,6-Speed Automatic,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,transmission_code,6at,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1945 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX - DC 4x4 AT,width_body_mm,1870,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1945 (mm)
@@ -1074,7 +1547,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,power_hp,201,hp,ht
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 201 HP / 3400 RPM (150 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,transmission,5 Speed Manual,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 5 Speed Manual
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,transmission_code,5mt,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 5 Speed Manual
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DX DSL - SC 4x4 MT,width_body_mm,1800,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970 (mm)
@@ -1092,7 +1565,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,power_hp,201,hp,https://w
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 201 HP / 3400 RPM (150 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,transmission,6-Speed Automatic,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,transmission_code,6at,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,MODEL-LEVEL,width_body_mm,1800,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1800 - 1970 (mm)
@@ -1110,7 +1583,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,power_hp,201,hp,
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 201 HP / 3400 RPM (150 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,transmission,5 Speed Manual,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 5 Speed Manual
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,transmission_code,5mt,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 5 Speed Manual
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1955 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,DLX3 DSL - SC 4x4 MT,width_body_mm,1870,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1955 (mm)
@@ -1128,7 +1601,7 @@ toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,power_hp,201,hp
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,power_basis,engine,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Max Output (hp): 201 HP / 3400 RPM (150 KW)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,transmission,6-Speed Automatic,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,transmission_code,6at,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Transmission: 6-Speed Automatic
-toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,drivetrain,Power Train: Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
+toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,drivetrain,Four Wheel Drive (4x4),,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,drivetrain_code,4wd,,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Power Train: Four Wheel Drive (4x4)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,length_mm,5405,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1955 (mm)
 toyota,Land Cruiser 70 Pickup,Saudi Arabia,S-DLX DSL - SC 4x4 AT,width_body_mm,1870,mm,https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs,2026-12-04,Dimensions L - W - H (mm): 5405 - 1870 - 1955 (mm)

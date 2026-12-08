@@ -1,7 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
-import { isWebGLAvailable } from '@/lib/webgl';
 import { loadGlb } from '@/lib/glb-loader';
 import { DEFAULT_CAMERA_PRESETS, resolveCamera, type CameraPresetCode } from '@/lib/camera-presets';
 import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
@@ -258,10 +257,10 @@ export default function StudioViewer({ labels }: Props) {
 
   // ---------- renderer + scene, created once per GL epoch ----------
   useEffect(() => {
-    if (!isWebGLAvailable()) {
-      setGlState('unsupported');
-      return;
-    }
+    /* No probe here. The launcher asked the device for a context before it mounted this
+       component, and a context costs a synchronous GPU-process initialisation on a machine
+       without one; asking a second time bought nothing. A context refused at construction
+       is caught below, and that is the authority. */
     let disposed = false;
     let raf = 0;
     let frames = 0;

@@ -3,32 +3,31 @@ import { expect, test } from '@playwright/test';
 /**
  * Stage 03 (J6): WebGL unavailable -> localized static poster fallback.
  *
- * The studio now sits behind a launch control (StudioLaunch): at rest the page is a
- * poster still, and when WebGL is missing that control is deliberately not offered,
- * so the still plus a status line is the whole experience. The reachable fallback is
- * therefore the launch one; StudioViewer's own fallback cannot be reached on a device
- * without WebGL, because nothing there activates the viewer.
+ * The studio sits behind a launch control (StudioLaunch): at rest the page is a poster
+ * still. A device can be without WebGL in two ways, and both end at the same honest line
+ * rather than a dead control:
+ *
+ *  1. no WebGL API at all. The page says so at rest and offers no control that could not
+ *     work. This check must not create a context: asking for one during first hydration
+ *     initialised SwiftShader synchronously on a GPU-less machine and cost 895 ms of
+ *     blocking time (measured on /en/studio) for every visitor.
+ *  2. the API exists but refuses a context: a GPU blocklist, a policy, or a canvas whose
+ *     getContext returns null. The control stays visible, and pressing it produces the same
+ *     line. StudioViewer's own fallback cannot be reached here, because a refused context
+ *     never mounts the viewer.
  */
-// Disabling WebGL by browser flag only works in Chromium (--disable-webgl, --disable-3d-apis).
-// WebKit rejects those flags at launch, so the same condition is created in the page instead:
-// every getContext call for a webgl context returns null, which is what a device without WebGL
-// gives the app.
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (
-      this: HTMLCanvasElement,
-      type: string,
-      ...rest: unknown[]
-    ) {
-      if (typeof type === 'string' && type.toLowerCase().includes('webgl')) return null;
-      return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
-    } as typeof HTMLCanvasElement.prototype.getContext;
-  });
-});
 
-test.describe('WebGL disabled', () => {
-  test('shows the poster fallback instead of the 3D canvas (AR + EN)', async ({ page }) => {
+/** A browser with no WebGL constructors at all. */
+test.describe('WebGL API absent', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      for (const key of ['WebGL2RenderingContext', 'WebGLRenderingContext']) {
+        Object.defineProperty(window, key, { configurable: true, get: () => undefined });
+      }
+    });
+  });
+
+  test('shows the poster fallback at rest, with no launch control (AR + EN)', async ({ page }) => {
     for (const locale of ['ar', 'en']) {
       await page.goto(`/${locale}/studio`);
       const fallback = page.getByTestId('studio-launch-webgl-fallback');
@@ -37,7 +36,39 @@ test.describe('WebGL disabled', () => {
       await expect(poster).toBeVisible();
       const src = await poster.getAttribute('src');
       expect(src).toMatch(/\/models\/poster-(coupe|suv)\.webp$/);
-      // no WebGL -> the canvas mount must not exist
+      // Nothing to press: a control that cannot lead anywhere is not offered.
+      await expect(page.locator('section[aria-label] button.btn')).toHaveCount(0);
+      await expect(page.locator('canvas')).toHaveCount(0);
+    }
+  });
+});
+
+/** The API is there and every webgl getContext returns null, as a blocklist or a policy gives. */
+test.describe('WebGL context refused', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (
+        this: HTMLCanvasElement,
+        type: string,
+        ...rest: unknown[]
+      ) {
+        if (typeof type === 'string' && type.toLowerCase().includes('webgl')) return null;
+        return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+  });
+
+  test('keeps the control, and pressing it shows the same line with no canvas (AR + EN)', async ({
+    page,
+  }) => {
+    for (const locale of ['ar', 'en']) {
+      await page.goto(`/${locale}/studio`);
+      const control = page.locator('section[aria-label] button.btn');
+      await expect(control).toBeVisible({ timeout: 30_000 });
+      await control.click();
+      const fallback = page.getByTestId('studio-launch-webgl-fallback');
+      await expect(fallback).toBeVisible({ timeout: 30_000 });
       await expect(page.locator('canvas')).toHaveCount(0);
     }
   });

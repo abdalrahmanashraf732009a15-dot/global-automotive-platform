@@ -8,6 +8,27 @@ export function isWebGLAvailable(): boolean {
   }
 }
 
+/**
+ * Whether the browser exposes the WebGL API at all, without asking for a context.
+ *
+ * Creating a context is the expensive half: on a machine with no GPU, getContext('webgl2')
+ * initialises SwiftShader synchronously. Measured on /en/studio, a mount-time probe that
+ * did exactly that cost 895 ms of total blocking time, 79% of the page's blocking time, for
+ * every visitor before they had asked for anything. Reading two globals costs nothing, and
+ * a browser that exposes neither constructor can never hand back a context.
+ *
+ * This is a capability hint, not proof. A browser can expose the constructors and still
+ * refuse a context: policy, a GPU blocklist, or a canvas whose getContext is stubbed out.
+ * That is why the real probe, isWebGLAvailable(), runs when the visitor asks for the viewer.
+ */
+export function hasWebGLApi(): boolean {
+  const w = window as unknown as Record<string, unknown>;
+  return (
+    typeof w.WebGL2RenderingContext !== 'undefined' ||
+    typeof w.WebGLRenderingContext !== 'undefined'
+  );
+}
+
 export type WebGLProbe = {
   webgl2: boolean;
   webgl: boolean;

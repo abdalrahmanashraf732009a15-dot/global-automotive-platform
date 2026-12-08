@@ -1,7 +1,8 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { isWebGLAvailable } from '@/lib/webgl';
+import { hasWebGLApi, isWebGLAvailable } from '@/lib/webgl';
+import { preloadStudioAssets } from '@/lib/studio-preload';
 import type { StudioViewerLabels } from './StudioViewer';
 
 /**
@@ -51,10 +52,28 @@ export default function StudioLaunch({
   const scrollAtLaunch = useRef(0);
 
   /* Probed on the client: the server cannot know, and a wrong server answer would show a
-     launch control that leads nowhere. */
+     launch control that leads nowhere. The check here is deliberately the cheap one: asking
+     the device for a context during first hydration initialised SwiftShader on a machine
+     with no GPU and cost 895 ms of blocking time (measured on /en/studio) for a visitor who
+     had not asked for the 3D. Two property reads cost nothing. */
   useEffect(() => {
-    setWebgl(isWebGLAvailable());
+    setWebgl(hasWebGLApi());
   }, []);
+
+  /* The real probe runs here, on the visitor's click: this is the first moment the page asks
+     the device for a WebGL context. A refusal falls through to the same honest line a
+     browser without the API gets, so the control is never a dead end. */
+  const start = () => {
+    if (!isWebGLAvailable()) {
+      setWebgl(false);
+      return;
+    }
+    setWebgl(true);
+    /* The model and the environment start downloading now, in parallel with the chunk the
+       viewer is fetched as, instead of after it has parsed. Same bytes, shorter wait. */
+    preloadStudioAssets();
+    setActivated(true);
+  };
 
   useEffect(() => {
     if (activated) {
@@ -95,7 +114,7 @@ export default function StudioLaunch({
                 className="btn"
                 onClick={() => {
                   scrollAtLaunch.current = window.scrollY;
-                  setActivated(true);
+                  start();
                 }}
               >
                 {labels.cta}

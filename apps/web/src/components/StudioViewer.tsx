@@ -1,14 +1,25 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
-import { isWebGLAvailable } from '@/lib/webgl';
 import { loadGlb } from '@/lib/glb-loader';
 import { DEFAULT_CAMERA_PRESETS, resolveCamera, type CameraPresetCode } from '@/lib/camera-presets';
 import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
+import {
+  connectionHints,
+  envResolutionFor,
+  studioGlbUrl,
+  studioHdriUrl,
+  type LodLevel,
+} from '@/lib/studio-config';
+import { takePreload } from '@/lib/studio-preload';
 
 declare global {
   interface Window {
     __studio?: Record<string, number | string>;
+    /** Harness instrumentation: performance.now() of the first painted frame. */
+    __studioFirstFrameMs?: number;
+    /** Harness instrumentation: performance.now() of the first frame holding car + environment. */
+    __studioCarFrameMs?: number;
   }
 }
 
@@ -125,6 +136,38 @@ type Props = {
 /** The viewer's label set, so the page and the launcher share one type. */
 export type StudioViewerLabels = Props['labels'];
 
+/**
+ * The texture RGBELoader.load() would have produced, built from bytes we already hold.
+ *
+ * The loader's load() parses the file and then assembles a DataTexture from the result, with
+ * linear filtering and clamped edges. Going through parse() lets those bytes come from a
+ * download that started before the viewer mounted, without changing what is uploaded.
+ */
+function envTextureFromRgbe(
+  THREE: Three,
+  rgbe: {
+    width: number;
+    height: number;
+    data: Float32Array | Uint8Array;
+    type: import('three').TextureDataType;
+  },
+): import('three').Texture {
+  const tex = new THREE.DataTexture(
+    rgbe.data as unknown as Uint8Array<ArrayBuffer>,
+    rgbe.width,
+    rgbe.height,
+    THREE.RGBAFormat,
+    rgbe.type,
+  );
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearFilter;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 type Three = typeof import('three');
 type MeasureData = {
   userAgent: string;
@@ -206,6 +249,10 @@ export default function StudioViewer({ labels }: Props) {
     loads: number;
     inFlight: number;
     gpu?: string;
+    /** The environment could not be loaded: the car still renders, so the loop may start. */
+    envFailed?: boolean;
+    /** Starts the render loop once there is a car and an environment to draw. */
+    startWhenReady?: () => void;
   }>({
     paintMats: [],
     origWheelNodes: [],
@@ -254,10 +301,10 @@ export default function StudioViewer({ labels }: Props) {
 
   // ---------- renderer + scene, created once per GL epoch ----------
   useEffect(() => {
-    if (!isWebGLAvailable()) {
-      setGlState('unsupported');
-      return;
-    }
+    /* No probe here. The launcher asked the device for a context before it mounted this
+       component, and a context costs a synchronous GPU-process initialisation on a machine
+       without one; asking a second time bought nothing. A context refused at construction
+       is caught below, and that is the authority. */
     let disposed = false;
     let raf = 0;
     let frames = 0;
@@ -356,14 +403,43 @@ export default function StudioViewer({ labels }: Props) {
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
       const gpu = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : 'not available';
 
+      /* The loop runs only once there is something to show. Rendering an empty scene at
+         full rate while the model and the environment download spends blocking time on the
+         very main thread that has to parse them, and it delays the frame the visitor is
+         waiting for. One frame now, so the canvas is not blank, then nothing until both the
+         car and its environment are in the scene. */
+      let looping = false;
+      const startLoop = () => {
+        if (looping || disposed) return;
+        looping = true;
+        last = performance.now();
+        frames = 0;
+        raf = requestAnimationFrame(tick);
+      };
+      const startWhenReady = () => {
+        if (R.current.car && (R.current.envTex || R.current.envFailed)) startLoop();
+      };
+      R.current.startWhenReady = startWhenReady;
+
       const tick = () => {
         controls.update();
         rnd.render(scene, camera);
         const now = performance.now();
         const dt = now - last;
         frames++;
-        // first frame timestamp
-        if (R.current.tff === 0) R.current.tff = Math.round(now - R.current.mountTime);
+        // first frame timestamp. The two marks are for the performance harness: they
+        // record the exact instant of the first painted frame and of the first frame that
+        // has both the car and its environment, in the page's own timebase. Without them a
+        // reader can only see the once-a-second stats tick, which lags the frame it reports.
+        if (R.current.tff === 0) {
+          R.current.tff = Math.round(now - R.current.mountTime);
+          performance.mark('studio:first-frame');
+          window.__studioFirstFrameMs = now;
+        }
+        if (window.__studioCarFrameMs === undefined && R.current.car && R.current.envTex) {
+          performance.mark('studio:first-car-frame');
+          window.__studioCarFrameMs = now;
+        }
         // measure-mode frame times (first 20 s after first frame)
         if (R.current.frameTimes.length >= 0 && !R.current.measureDone && R.current.tff > 0) {
           const elapsed = now - R.current.mountTime - R.current.tff;
@@ -415,7 +491,8 @@ export default function StudioViewer({ labels }: Props) {
         }
         raf = requestAnimationFrame(tick);
       };
-      tick();
+      controls.update();
+      rnd.render(scene, camera);
 
       // Pause rendering while the tab is hidden; resume on return with a fresh
       // clock so the pause is not counted as one giant frame.
@@ -423,7 +500,7 @@ export default function StudioViewer({ labels }: Props) {
         if (document.hidden) {
           cancelAnimationFrame(raf);
           raf = 0;
-        } else if (!raf) {
+        } else if (!raf && looping) {
           last = performance.now();
           frames = 0;
           raf = requestAnimationFrame(tick);
@@ -557,13 +634,18 @@ export default function StudioViewer({ labels }: Props) {
       R.current.inFlight += 1;
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
-      const LOD_NAMES = ['high', 'medium', 'low'] as const;
-      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      const url = studioGlbUrl(model, effLod as LodLevel);
       let loaded;
       try {
         setLoadError(null);
         setProgress(0);
-        loaded = await loadGlb(url, { onProgress: (p) => setProgress(p.ratio) });
+        /* The launcher already started this download when the visitor pressed the control;
+           taking it here keeps its progress and does not ask for the bytes twice. */
+        const preloaded = takePreload(url, (p) => setProgress(p.ratio));
+        loaded = await loadGlb(url, {
+          onProgress: (p) => setProgress(p.ratio),
+          preloaded: preloaded?.promise,
+        });
       } catch (e) {
         // A failed load shows the reason instead of a blank canvas.
         setLoadError(e instanceof Error ? e.message : String(e));
@@ -643,6 +725,7 @@ export default function StudioViewer({ labels }: Props) {
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;
       scene.add(car);
+      R.current.startWhenReady?.();
       R.current.loads += 1;
       R.current.inFlight = Math.max(0, R.current.inFlight - 1);
       if (window.__studio) {
@@ -727,15 +810,18 @@ export default function StudioViewer({ labels }: Props) {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
       const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js');
-      /* 1k on every screen: the environment map is blurred reflections behind a
-         tone-mapped body, and the 2k file is 6.4 MB against 1.6 MB for a difference
-         that was not visible at 1440 px (measured: same frame, see the phase E report). */
-      const res = '1k';
-      const file =
-        env === 'studio'
-          ? `photo_studio_01_${res}.hdr`
-          : `kloofendal_48d_partly_cloudy_puresky_${res}.hdr`;
-      const tex = await new RGBELoader().loadAsync(`/hdri/${file}`);
+      /* 1k on a fast link, 512 on a metered or slow one: the map is only ever seen blurred
+         behind a tone-mapped body, and it is the largest single item in the wait for a first
+         frame (50 KB against 1.6 MB for the studio map). */
+      const url = studioHdriUrl(env, envResolutionFor(connectionHints()));
+      const preloaded = takePreload(url);
+      const bytes = preloaded
+        ? await preloaded.promise
+        : await fetch(url).then((r) => {
+            if (!r.ok) throw new Error(`HDRI ${url}: HTTP ${r.status}`);
+            return r.arrayBuffer();
+          });
+      const tex = envTextureFromRgbe(THREE, new RGBELoader().parse(bytes));
       if (cancelled) {
         tex.dispose();
         return;
@@ -749,8 +835,12 @@ export default function StudioViewer({ labels }: Props) {
       R.current.envTex?.dispose();
       R.current.envTex = tex;
       setEnvError(false);
+      R.current.startWhenReady?.();
     })().catch((e) => {
       setEnvError(true);
+      /* Without an environment the car renders dark, but it renders: the loop may start. */
+      R.current.envFailed = true;
+      R.current.startWhenReady?.();
       console.error('hdri load failed', e);
     });
     return () => {

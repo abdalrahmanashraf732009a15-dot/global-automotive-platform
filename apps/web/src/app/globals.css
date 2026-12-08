@@ -4883,13 +4883,17 @@ footer {
 }
 .mods-stage {
   position: relative;
-  height: 470px;
+  /* Sized to the photograph it shows (1200x800), not to the 3D canvas the mockup
+     assumed: at 1440 the old fixed height left two dead columns beside the car. */
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
   border: 1px solid #2a1210;
   border-radius: 22px;
   /* The whole car stays in frame: the picture is fitted into the stage, not
      cropped to fill it. */
-  background: var(--v-card) url('/images/cars/toyota-hilux-double-cab.jpg') center / contain
-    no-repeat;
+  background: var(--v-card) url('/images/cars/toyota-hilux-double-cab.jpg') center / cover no-repeat;
   box-shadow: 0 0 40px rgba(255, 30, 10, 0.25);
 }
 .mods-sel {
@@ -4987,6 +4991,29 @@ footer {
   font-weight: 600;
 }
 .mods-tile small {
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.mods-tile-nophoto {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.mods-tile-detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--v-fg-6);
+}
+.mods-credit {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.mods-note {
+  margin: 10px 0 0;
   font-size: 12px;
   color: var(--v-fg-5);
 }

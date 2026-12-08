@@ -6,9 +6,9 @@
  * catalogue is a list of real products and this repository holds none yet. A part
  * with no recorded options says so rather than showing an invented set.
  *
- * A wheel style has no licensed photograph in the repository, so its tile says so
- * in words instead of drawing a wheel. Paint is a colour, not a photograph, so a
- * paint option is shown as the colour itself.
+ * A wheel style has no licensed photograph in the repository. Its tile shows the
+ * finish colour and a line about the shape of the wheel itself, so the six options
+ * can be told apart without pretending a picture exists.
  */
 export type PartId = 'wheels' | 'paint' | 'calipers' | 'tint' | 'spoiler';
 
@@ -18,8 +18,12 @@ export interface PartOption {
   name: { ar: string; en: string };
   /** The finish or variant line under the name. */
   finish: { ar: string; en: string };
-  /** A CSS colour or gradient, for a part whose option is a colour. */
+  /** A CSS colour or gradient, for a part whose option is a colour: the paint
+   *  itself, or a wheel's finish. */
   swatch?: string;
+  /** A short description of the option's own shape, so two options without a
+   *  photograph can still be told apart. */
+  detail?: { ar: string; en: string };
 }
 
 export interface Part {
@@ -40,31 +44,46 @@ export const PARTS: Part[] = [
         id: 'double-five',
         name: { ar: '5 أذرع مزدوجة', en: '5 double spokes' },
         finish: { ar: 'أسود لامع', en: 'Gloss black' },
+        swatch: '#15161a',
+        detail: { ar: 'أذرع مزدوجة رقيقة، مركز مسطّح', en: 'Slim double spokes, flat centre' },
       },
       {
         id: 'cross-mesh',
         name: { ar: 'شبك متقاطع', en: 'Cross mesh' },
         finish: { ar: 'كروم', en: 'Chrome' },
+        swatch: '#c9ced6',
+        detail: { ar: 'شبكة متقاطعة عريضة، مركز عميق', en: 'Wide crossed mesh, deep centre' },
       },
       {
         id: 'deep-six',
         name: { ar: '6 أذرع عميقة', en: '6 deep spokes' },
         finish: { ar: 'برونزي', en: 'Bronze' },
+        swatch: '#8a6a3e',
+        detail: { ar: 'ستة أذرع عريضة، مركز مقعّر', en: 'Six wide spokes, dished centre' },
       },
       {
         id: 'turbine',
         name: { ar: 'توربين', en: 'Turbine' },
         finish: { ar: 'رمادي مطفي', en: 'Matte grey' },
+        swatch: '#6b6f76',
+        detail: { ar: 'أذرع ملتوية على شكل توربين', en: 'Twisted turbine blades' },
       },
       {
         id: 'forged-five',
         name: { ar: '5 أذرع مطروقة', en: '5 forged spokes' },
         finish: { ar: 'أبيض', en: 'White' },
+        swatch: '#e9eaec',
+        detail: {
+          ar: 'خمسة أذرع مطروقة بسماكة متفاوتة',
+          en: 'Five forged spokes of varying thickness',
+        },
       },
       {
         id: 'concave',
         name: { ar: 'مقعّرة', en: 'Concave' },
         finish: { ar: 'رمادي غامق', en: 'Dark grey' },
+        swatch: '#3a3d42',
+        detail: { ar: 'مركز مقعّر بعمق', en: 'Deep concave face' },
       },
     ],
   },

@@ -9,7 +9,20 @@ import { PARTS, type PartId } from '@/lib/modifications';
  * Choosing a part switches the strip; choosing an option marks it and writes the
  * choice into the preview's chip. State lives here and nowhere else, so the page
  * needs no backend to work. */
-export default function ModificationsStudio({ locale }: { locale: string }) {
+export interface StudioCredit {
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+}
+
+export default function ModificationsStudio({
+  locale,
+  credit,
+}: {
+  locale: string;
+  credit?: StudioCredit;
+}) {
   const t = useTranslations('mods');
   const [partId, setPartId] = useState<PartId>(PARTS[0].id);
   const [chosen, setChosen] = useState<Record<string, string>>({});
@@ -60,6 +73,9 @@ export default function ModificationsStudio({ locale }: { locale: string }) {
                 data-on={o.id === chosen[part.id] ? 'true' : undefined}
                 onClick={() => setChosen((prev) => ({ ...prev, [part.id]: o.id }))}
               >
+                {/* No wheel photograph exists in the repository, so the tile shows the
+                    finish colour and the shape of the wheel in words. Two options can
+                    be told apart without a picture standing in for one. */}
                 <span
                   className="mods-tile-im"
                   style={o.swatch ? { background: o.swatch } : undefined}
@@ -69,13 +85,28 @@ export default function ModificationsStudio({ locale }: { locale: string }) {
                 </span>
                 <b>{nameOf(o.name)}</b>
                 <small>{nameOf(o.finish)}</small>
+                {o.detail ? <span className="mods-tile-detail">{nameOf(o.detail)}</span> : null}
               </button>
             </li>
           ))}
         </ul>
       )}
 
-      <p className="mods-hint">{t('genericModel')}</p>
+      {credit ? (
+        <p className="mods-credit">
+          {t('photoCredit', { author: credit.author, license: credit.license })}{' '}
+          <a href={credit.licenseUrl} target="_blank" rel="noreferrer noopener">
+            {credit.license}
+          </a>{' '}
+          <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+            {t('sourceLink')}
+          </a>
+        </p>
+      ) : null}
+      {/* The caption says what the picture is. It used to say the model was generic,
+          which contradicted the catalogue car in the photograph. */}
+      {part.id === 'wheels' ? <p className="mods-note">{t('noWheelPhoto')}</p> : null}
+      <p className="mods-hint">{t('stageCaption')}</p>
     </>
   );
 }

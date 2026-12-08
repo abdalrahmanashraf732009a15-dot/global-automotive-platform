@@ -3,6 +3,10 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ModificationsStudio from '@/components/ModificationsStudio';
 import PageShell from '@/components/PageShell';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
+import { creditFor } from '@/lib/car-photos';
+
+/* The stage shows a licensed catalogue photograph, so its credit travels with it. */
+const STAGE_PHOTO = '/images/cars/toyota-hilux-double-cab.jpg';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -38,7 +42,20 @@ export default async function Modifications({ params }: { params: Promise<{ loca
         </div>
       </section>
       <div className="mods-body">
-        <ModificationsStudio locale={locale} />
+        <ModificationsStudio
+          locale={locale}
+          credit={
+            creditFor(STAGE_PHOTO)
+              ? {
+                  author: creditFor(STAGE_PHOTO)!.author,
+                  license: creditFor(STAGE_PHOTO)!.license,
+                  licenseUrl:
+                    creditFor(STAGE_PHOTO)!.licenseUrl ?? creditFor(STAGE_PHOTO)!.sourceUrl,
+                  sourceUrl: creditFor(STAGE_PHOTO)!.sourceUrl,
+                }
+              : undefined
+          }
+        />
       </div>
       <MobileTabBar locale={locale} active="modifications" />
     </PageShell>

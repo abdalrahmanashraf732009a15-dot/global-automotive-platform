@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Alert, Button, TextField } from '@gap/ui';
+import { track } from '@/lib/analytics';
 
 export function LoginForm({ locale }: { locale: string }) {
   const t = useTranslations('admin.login' as never);
@@ -29,9 +30,12 @@ export function LoginForm({ locale }: { locale: string }) {
         body: JSON.stringify({ email, password }),
       });
       if (!res.ok) {
+        // Phase K: the outcome only. Never the email, never the reason.
+        track('auth_event', { action: 'login', result: 'failure' });
         setError(t('failed' as never));
         return;
       }
+      track('auth_event', { action: 'login', result: 'success' });
       router.push(`/${locale}/admin`);
       router.refresh();
     } catch {

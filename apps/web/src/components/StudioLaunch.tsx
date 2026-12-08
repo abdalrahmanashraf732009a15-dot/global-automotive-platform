@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { isWebGLAvailable } from '@/lib/webgl';
+import { track } from '@/lib/analytics';
 import type { StudioViewerLabels } from './StudioViewer';
 
 /**
@@ -87,7 +88,13 @@ export default function StudioLaunch({
                 ref={launchRef}
                 type="button"
                 className="btn"
-                onClick={() => setActivated(true)}
+                onClick={() => {
+                  // Phase K: the heavy 3D chunk starts loading here, which is what
+                  // "started using the studio" means. Once per page load: going back
+                  // and pressing launch again is the same visit.
+                  track('studio_start', { webgl: webgl === true }, { once: 'studio' });
+                  setActivated(true);
+                }}
               >
                 {labels.cta}
               </button>

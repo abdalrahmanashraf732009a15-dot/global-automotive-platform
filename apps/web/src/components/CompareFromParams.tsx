@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { BuildComparison } from '@/lib/api';
 import BuildCompare, { type BuildCompareLabels } from './BuildCompare';
+import { track } from '@/lib/analytics';
 
 type State =
   | { status: 'reading' }
@@ -37,6 +38,12 @@ export default function CompareFromParams({
       return;
     }
     setState({ status: 'loading' });
+    // Phase K: a comparison was opened. Two builds, no vehicle id, nothing about who.
+    track(
+      'compare_started',
+      { surface: 'studio_compare', vehicle_count: 2 },
+      { once: `cmp:${a}:${b}` },
+    );
     let alive = true;
     fetch(`/api/builds/${encodeURIComponent(a)}/compare/${encodeURIComponent(b)}`)
       .then((r) => (r.ok ? (r.json() as Promise<BuildComparison>) : null))

@@ -12,6 +12,7 @@ All changes for Stage 02. Status: NOT APPROVED.
 - NestJS API: health, vehicles list and detail, login, refresh rotation, logout, `/users/me`, rate limit, helmet, CORS, OpenAPI file (C).
 - Next.js 15 web app with Arabic (default, RTL) and English; Home, Cars, Car detail; SEO metadata; `@gap/ui` with 8 components and Storybook (D).
 - `/studio` 3D page with two CC-BY test models, 3 LODs each, licence records (E).
+- Phase K measurement: `analytics_events` (migration 0017) with a closed event vocabulary and no personal data, `POST /analytics/events` ingest, admin-only `GET /analytics/report`, a `sendBeacon` collector, the `analytics:report` CLI, and `docs/analytics/EVENT-CATALOG.md`. Seven of the ten events are wired; three wait for their feature (docs/reports/PHASE-K-ANALYTICS.md).
 
 ### Changed
 

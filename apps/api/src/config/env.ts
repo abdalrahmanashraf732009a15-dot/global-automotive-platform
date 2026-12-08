@@ -34,6 +34,14 @@ export interface AppConfig {
   trustProxyHops: number;
   buildSha: string;
   logLevel: string;
+  /** Phase K analytics. ANALYTICS_ENABLED=false stops every write and keeps the report readable. */
+  analyticsEnabled: boolean;
+  /** Key for the daily session-hash salt. Derived, never stored, never logged. */
+  analyticsSaltSecret: string;
+  /** Timezone the reporting day is cut in, and the day the salt rotates on. */
+  analyticsReportTimezone: string;
+  /** Raw events older than this are deleted by purge_analytics_events(). */
+  analyticsRetentionDays: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -78,6 +86,16 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     trustProxyHops: intRange('TRUST_PROXY_HOPS', env.TRUST_PROXY_HOPS, 0, 0, 5),
     buildSha: env.BUILD_SHA ?? 'dev',
     logLevel: env.LOG_LEVEL ?? 'info',
+    analyticsEnabled: (env.ANALYTICS_ENABLED ?? 'true').toLowerCase() !== 'false',
+    analyticsSaltSecret: env.ANALYTICS_SALT_SECRET?.trim() || `${secret}:analytics-salt`,
+    analyticsReportTimezone: timeZone(env.ANALYTICS_REPORT_TZ),
+    analyticsRetentionDays: intRange(
+      'ANALYTICS_RETENTION_DAYS',
+      env.ANALYTICS_RETENTION_DAYS,
+      90,
+      1,
+      3650,
+    ),
   };
 }
 
@@ -103,6 +121,17 @@ function intAtLeast(name: string, raw: string | undefined, dflt: number, min: nu
     throw new Error(`${name} must be an integer >= ${min} (got "${raw}")`);
   }
   return n;
+}
+
+/** An IANA timezone, checked at boot: a typo here would break every ingest request. */
+function timeZone(raw: string | undefined): string {
+  const value = raw?.trim() || 'Africa/Cairo';
+  try {
+    new Intl.DateTimeFormat('en-CA', { timeZone: value });
+  } catch {
+    throw new Error(`ANALYTICS_REPORT_TZ must be an IANA timezone (got "${value}")`);
+  }
+  return value;
 }
 
 function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {

@@ -29,6 +29,10 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     trustProxyHops: 1,
     buildSha: 'test-sha',
     logLevel: 'info',
+    analyticsEnabled: true,
+    analyticsSaltSecret: 'test-analytics-salt-not-a-real-secret',
+    analyticsReportTimezone: 'Africa/Cairo',
+    analyticsRetentionDays: 90,
     ...over,
   };
 }

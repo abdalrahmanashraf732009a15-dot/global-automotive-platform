@@ -205,6 +205,10 @@ describe('API contract vs docs/api/openapi.json', () => {
 
     const list = await request(http).get('/vehicles').expect(200);
     check('GET', '/vehicles', 200, list.body);
+    const markets = await request(http).get('/vehicles/markets').expect(200);
+    check('GET', '/vehicles/markets', 200, markets.body);
+    const brands = await request(http).get('/vehicles/brands').expect(200);
+    check('GET', '/vehicles/brands', 200, brands.body);
     const vid = list.body.items[0].id as string;
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
@@ -249,6 +253,53 @@ describe('API contract vs docs/api/openapi.json', () => {
       .set(bearer(userTok))
       .expect(200);
     check('GET', '/builds/{id}/compare/{otherId}', 200, compare.body);
+
+    // Phase K: measurement. The ingest route is the only unauthenticated write, so its
+    // 202, its 400 and its own 429 all have to be real; the report is admin-only.
+    const event = {
+      name: 'catalog_view',
+      eventId: randomUUID(),
+      occurredAt: new Date().toISOString(),
+      locale: 'ar',
+      route: '/cars',
+      sessionId: randomUUID(),
+      props: { result_count: 5 },
+    };
+    const ingest = await request(http)
+      .post('/analytics/events')
+      .set('X-Forwarded-For', '10.44.0.1')
+      .send({ events: [event] });
+    check('POST', '/analytics/events', 202, ingest.body);
+    const badIngest = await request(http)
+      .post('/analytics/events')
+      .set('X-Forwarded-For', '10.44.0.2')
+      .send({ events: [{ ...event, name: 'page_hit' }] });
+    check('POST', '/analytics/events', 400, badIngest.body);
+    // The route's own limit is 60 requests a minute per client, so the 61st from one
+    // address is refused. A duplicate does not add a row, it still counts against the limit.
+    let limited = { body: {} };
+    for (let i = 0; i < 61; i += 1) {
+      limited = await request(http)
+        .post('/analytics/events')
+        .set('X-Forwarded-For', '10.44.9.9')
+        .send({ events: [event] });
+    }
+    check('POST', '/analytics/events', 429, limited.body);
+
+    const anonReport = await request(http).get('/analytics/report');
+    check('GET', '/analytics/report', 401, anonReport.body);
+    const plainReport = await request(http)
+      .get('/analytics/report')
+      .set('Authorization', `Bearer ${plainTok}`);
+    check('GET', '/analytics/report', 403, plainReport.body);
+    const badWindow = await request(http)
+      .get('/analytics/report?days=0')
+      .set('Authorization', `Bearer ${adminTok}`);
+    check('GET', '/analytics/report', 400, badWindow.body);
+    const report = await request(http)
+      .get('/analytics/report?days=7')
+      .set('Authorization', `Bearer ${adminTok}`);
+    check('GET', '/analytics/report', 200, report.body);
     expect(compare.body.buildA).toBe(buildIds[0]);
     expect(Array.isArray(compare.body.rows)).toBe(true);
 

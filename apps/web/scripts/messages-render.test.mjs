@@ -22,7 +22,8 @@ const LRI = '\u2066';
 const PDI = '\u2069';
 
 const cases = [
-  { key: 'cars.count', values: { count: 5 }, number: '5' },
+  { key: 'cars.count.few', values: { count: 5 }, number: '5' },
+  { key: 'cars.showCount.many', values: { count: 11 }, number: '11' },
   { key: 'cars.level', values: { level: 2 }, number: '2' },
   { key: 'studioMeasure.running', values: { lod: 0 }, number: '0' },
   {
@@ -43,6 +44,42 @@ for (const { key, values, number } of cases) {
     assert.ok(!out.includes('{'), `${key} left an unrendered placeholder: ${JSON.stringify(out)}`);
   });
 }
+
+// The count strings carry one message per Arabic plural category, and the component asks
+// Intl.PluralRules for the category. This walks the categories a catalogue really shows,
+// so a wrong word next to a number fails here rather than on the page.
+test('cars.count agrees with the count it is given', () => {
+  const rules = new Intl.PluralRules('ar');
+  const expected = [
+    [0, 'لا توجد سيارات'],
+    [1, 'سيارة واحدة'],
+    [2, 'سيارتان'],
+    [3, `${LRI}3${PDI} سيارات`],
+    [5, `${LRI}5${PDI} سيارات`],
+    [10, `${LRI}10${PDI} سيارات`],
+    [11, `${LRI}11${PDI} سيارة`],
+    [99, `${LRI}99${PDI} سيارة`],
+    [100, `${LRI}100${PDI} سيارة`],
+  ];
+  for (const [count, want] of expected) {
+    const got = t(`cars.count.${rules.select(count)}`, { count });
+    assert.equal(got, want, `cars.count for ${count}`);
+  }
+});
+
+test('cars.showCount agrees with the count it is given', () => {
+  const rules = new Intl.PluralRules('ar');
+  const expected = [
+    [1, 'عرض سيارة واحدة'],
+    [2, 'عرض سيارتين'],
+    [5, `عرض ${LRI}5${PDI} سيارات`],
+    [11, `عرض ${LRI}11${PDI} سيارة`],
+  ];
+  for (const [count, want] of expected) {
+    const got = t(`cars.showCount.${rules.select(count)}`, { count });
+    assert.equal(got, want, `cars.showCount for ${count}`);
+  }
+});
 
 test('the spelling with the isolation inside the braces cannot render', () => {
   // This is the other spelling, kept as a negative case: it is the reason the isolate

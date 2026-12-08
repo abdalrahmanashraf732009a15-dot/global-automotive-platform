@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listVehicles } from '@/lib/api';
+import { catalogueModels } from '@/lib/catalogue';
 import CarsBrowser from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
-import { completenessByModel } from '@/lib/completeness';
+import { MobileTabBar } from '@/components/werks/MobileTabBar';
+import { creditsFor } from '@/lib/car-photos';
+import { PHOTO_META } from '@/lib/photo-meta';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -28,29 +30,51 @@ export async function generateMetadata({
   };
 }
 
-// Static page (like the car detail page): async server pages get their
-// metadata streamed into <body>, which Lighthouse (and HTML-limited bots)
-// never see. The ?make= filter runs client-side in CarsBrowser, which also
-// makes it work on the static Netlify export where no server exists.
-//
-// No Suspense boundary here on purpose. useSearchParams suspends during
-// prerender, so wrapping the list in a boundary shipped the fallback as the
-// HTML and made React replace that whole subtree at hydration; the replacement
-// was charged to the largest-contentful paint of the first card heading
-// (observed 221 ms, simulated 3321 ms, docs/reports/PERFORMANCE-AUDIT.md).
-// CarsBrowser reads ?make= after mount instead, so the prerendered HTML is the
-// final DOM.
 export default async function Cars({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('cars');
-  const { items } = await listVehicles();
-  const completeness = completenessByModel();
-  const makes = [...new Set(items.map((v) => v.make))];
+  /* The dataset is the catalogue. The API used to return a slice of it, which is
+     why the site showed twelve cars while the repository held eighty-two. */
+  /* One card per model, as the owner chose: 35 cards, the trim is picked inside. */
+  const items = catalogueModels();
+  const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
+
+  const photos: Record<string, string> = {};
+  for (const v of items) if (v.photo) photos[v.id] = v.photo;
+  /* A sourced picture carries its author, licence and source wherever it is shown. */
+  const credits = creditsFor(photos);
+  /* The first card is the page's largest paint. Its file is announced in the head, in the
+     WebP the card offers first, so the fetch starts with the document instead of after
+     layout has run. Only the first one is preloaded; the rest stay lazy. */
+  const firstShown = [...items].filter((v) => photos[v.id]).sort((a, b) => b.year - a.year)[0];
+  const firstPhoto = firstShown ? photos[firstShown.id] : undefined;
+  const preloadHref = firstPhoto ? (PHOTO_META[firstPhoto]?.webp ?? firstPhoto) : undefined;
+
   return (
     <PageShell>
-      <h1>{t('title')}</h1>
-      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      {preloadHref ? (
+        <link rel="preload" as="image" href={preloadHref} fetchPriority="high" />
+      ) : null}
+      {/* The band carries the page title and nothing else: the photograph the mockup
+          puts behind it would have to be a licensed car picture, and inventing one is
+          the thing this design is not allowed to do. */}
+      <section className="v-band">
+        <div className="v-band-inner">
+          <h1>{t('bandTitle')}</h1>
+          <p>{t('bandSubtitle')}</p>
+        </div>
+      </section>
+      <div className="cat-body">
+        <CarsBrowser
+          locale={locale}
+          items={items}
+          makes={makes}
+          photos={photos}
+          credits={credits}
+        />
+      </div>
+      <MobileTabBar locale={locale} active="cars" />
     </PageShell>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "note": "Licence records for the home page images. Source: the images are the project owner's own original production, not stock, not third-party and not machine-generated. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered 'اه' to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received and is recorded here. It is his statement, not a proven licence: nothing in this file is independently verified, no legal review has taken place, and no external document or contract exists. Licence and commercial use stay UNKNOWN. Nothing here says how the images were produced, and nothing is claimed about the car or any brand shown.",
+  "note": "Licence records for the home page images. Source: the images are the project owner's own original production, not stock, not third-party and not machine-generated. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered 'اه' to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received and is recorded here. It is his statement, not a proven licence: nothing in this file is independently verified, no legal review has taken place, and no external document or contract exists. Licence and commercial use stay UNKNOWN. Nothing here says how the images were produced, and nothing is claimed about the car or any brand shown. Batch 1 of the sourced card pictures (Honda CR-V, Toyota GR86) added 2026-12-07 under their own Commons licences: the CR-V card is CC BY-SA 3.0 and needs the credit line, the GR86 card is CC0 and needs none.",
   "assets": [
     {
       "id": "img-home-hero",
@@ -119,6 +119,275 @@
       ],
       "source": "Owner's own original production: cut from the home and lower-home mockups he supplied on 2026-12-07.",
       "ownershipConfirmation": "The mockups are the owner's own; he supplied them in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
+    },
+    {
+      "id": "img-catalog-cards-and-marks",
+      "title": "Catalogue: the three car photographs and the three brand marks on the cards",
+      "author": "Project owner (his own original production; catalogue mockup supplied by him in chat on 2026-12-07, not legally verified)",
+      "sourceUrl": null,
+      "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-07",
+      "changes": "Cut from the 1600x900 catalogue mockup the owner sent in chat on 2026-12-07. mustang.jpg, mx5.jpg and civic.jpg are the three card photographs, cropped to the mockup's own picture area so the whole car shows roof to wheels, as the owner asked on 2026-12-07 ('اهم حاجه تكون العربيه كلها ظاهره'), and with the mockup's own heart and logo marks painted out of the top corners by continuing the surrounding dark backdrop, because the page draws its own heart and logo in the same corners. logo-ford.png, logo-mazda.png and logo-honda.png are the three brand marks cropped from the same cards. All six are soft on high-density screens: the mockup is 1600px wide for a 1440px layout. On 2026-12-08 each JPEG here was also re-encoded once to WebP at the same pixel size, and the card offers that copy first: civic.jpg -> civic.webp, mustang.jpg -> mustang.webp, mx5.jpg -> mx5.webp. A WebP is a derived copy of the JPEG named beside it, so it carries exactly that JPEG's author, licence, source URL and approval status, with no separate provenance; the re-encode is the only change.",
+      "logoCheck": "NOT CHECKED: the marks are Ford, Mazda and Honda. The mockup shows no other brand, and no other car in the catalogue has a photograph or a mark.",
+      "approvalStatus": "OWNER STATEMENT RECEIVED (2026-12-07); NOT LEGALLY VERIFIED",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/catalog/mustang.jpg",
+        "apps/web/public/images/catalog/mx5.jpg",
+        "apps/web/public/images/catalog/civic.jpg",
+        "apps/web/public/images/catalog/logo-ford.png",
+        "apps/web/public/images/catalog/logo-mazda.png",
+        "apps/web/public/images/catalog/logo-honda.png",
+        "apps/web/public/images/catalog/civic.webp",
+        "apps/web/public/images/catalog/mustang.webp",
+        "apps/web/public/images/catalog/mx5.webp"
+      ],
+      "source": "Owner's own original production: cut from the catalogue mockup he supplied on 2026-12-07.",
+      "ownershipConfirmation": "The mockup is the owner's own; he supplied it in chat on 2026-12-07 as the design he wants built. No legal verification, no external document."
+    },
+    {
+      "id": "img-catalog-crv",
+      "title": "Honda CR-V 2023 (6th generation, US market EX AWD) - catalogue card",
+      "author": "Mr.choppers (Wikimedia Commons user)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_EX_AWD_in_Lunar_Silver_Metallic,_front_left.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "commercialUseAllowed": "YES, with attribution and share-alike on the derivative",
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-07",
+      "sourceFile": "2023 Honda CR-V EX AWD in Lunar Silver Metallic, front left.jpg",
+      "sourceSize": "5172x2944",
+      "sourceDate": "2023-04-23",
+      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 0.95, saturation 1.26); red rim light added on the contour; the greenhouse was flattened to dark glass because the source windscreen reflected the street; the number plate was blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut. On 2026-12-08 each JPEG here was also re-encoded once to WebP at the same pixel size, and the card offers that copy first: crv-card.jpg -> crv-card.webp, crv-2x.jpg -> crv-2x.webp. A WebP is a derived copy of the JPEG named beside it, so it carries exactly that JPEG's author, licence, source URL and approval status, with no separate provenance; the re-encode is the only change.",
+      "logoCheck": "Honda badges, the CR-V wordmark and a yellow US plate are visible; not reviewed for trademark clearance.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/catalog/crv-card.jpg",
+        "internal/review/removed-images/catalog/crv-2x.jpg",
+        "internal/review/removed-images/catalog/crv-card.webp",
+        "internal/review/removed-images/catalog/crv-2x.webp"
+      ],
+      "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
+      "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source.",
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
+    },
+    {
+      "id": "img-catalog-gr86",
+      "title": "Toyota GR86 (ZN8 coupe) - catalogue card",
+      "author": "TTTNIS (Wikimedia Commons user)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Toyota_GR86_RZ.jpg",
+      "license": "CC0 1.0 (public domain dedication, no attribution required)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "commercialUseAllowed": "YES, CC0: no attribution required, no share-alike",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-07",
+      "sourceFile": "2025 Toyota GR86 RZ.jpg",
+      "sourceSize": "5545x2459",
+      "sourceDate": "2026-06-13",
+      "changes": "Background replaced with a dark studio backdrop; body graded (exposure 1.00, saturation 1.30); red rim light added on the contour; the greenhouse flattened to dark glass; the number plate blurred; two contact shadows added under the wheels; cropped to 1760x800 and resized to 720x327 and 360x164 (the 1600x727 large cut was not delivered with this batch). No part of the car is cut. On 2026-12-08 each JPEG here was also re-encoded once to WebP at the same pixel size, and the card offers that copy first: gr86-card.jpg -> gr86-card.webp, gr86-2x.jpg -> gr86-2x.webp. A WebP is a derived copy of the JPEG named beside it, so it carries exactly that JPEG's author, licence, source URL and approval status, with no separate provenance; the re-encode is the only change.",
+      "logoCheck": "Toyota and GR86 badges are visible; not reviewed for trademark clearance.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/catalog/gr86-card.jpg",
+        "apps/web/public/images/catalog/gr86-2x.jpg",
+        "apps/web/public/images/catalog/gr86-card.webp",
+        "apps/web/public/images/catalog/gr86-2x.webp"
+      ],
+      "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
+      "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source."
+    },
+    {
+      "id": "img-cars-toyota-hilux-double-cab",
+      "title": "2026 Toyota Hilux 2.8G Double Cab 4x4, Super White II",
+      "author": "Haysnawri10",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Toyota_Hilux_2.8G_Double_Cab_4x4_in_Super_White_II_01.jpg",
+      "sourceDate": "2026-10-17",
+      "sourceFile": "2026_Toyota_Hilux_2.8G_Double_Cab_4x4_in_Super_White_II_01.jpg",
+      "sourceSize": "4608x2942",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-08",
+      "changes": "Downscaled to 1200x766 (no crop: the whole vehicle stays in frame), saved as JPEG q84 and WebP q82. Nothing retouched, no watermark added or removed.",
+      "logoCheck": "The vehicle carries the manufacturer badges it was photographed with. No sponsor, dealer or tuning-brand marks were added; background signage belongs to the original photograph.",
+      "ownershipConfirmation": "Licence read from the file page wikitext on 2026-12-08: the uploader published their own work under this licence.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "representativeNote": "Representative model photograph: the white double cab shown is the Hilux double cab, not the exact trim of any card it appears on.",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/cars/toyota-hilux-double-cab.jpg",
+        "internal/review/removed-images/cars/toyota-hilux-double-cab.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
+    },
+    {
+      "id": "img-cars-toyota-hilux-single-cab",
+      "title": "2025 Toyota Hilux Travo Single-Cab 2.8 4TREX",
+      "author": "Chanokchon",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Toyota_Hilux_Travo_Single-Cab_2.8_4TREX.jpg",
+      "sourceDate": "2025-11-16",
+      "sourceFile": "2025_Toyota_Hilux_Travo_Single-Cab_2.8_4TREX.jpg",
+      "sourceSize": "4608x3456",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-08",
+      "changes": "Downscaled to 1200x900 (no crop: the whole vehicle stays in frame), saved as JPEG q84 and WebP q82. Nothing retouched, no watermark added or removed.",
+      "logoCheck": "The vehicle carries the manufacturer badges it was photographed with. No sponsor, dealer or tuning-brand marks were added; background signage belongs to the original photograph.",
+      "ownershipConfirmation": "Licence read from the file page wikitext on 2026-12-08: the uploader published their own work under this licence.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "representativeNote": "Representative model photograph: Thai-market Hilux Travo single cab with steel wheels in a showroom, model-level only.",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/cars/toyota-hilux-single-cab.jpg",
+        "internal/review/removed-images/cars/toyota-hilux-single-cab.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
+    },
+    {
+      "id": "img-cars-mercedes-benz-c-class",
+      "title": "2026 Mercedes-Benz C-Class C220d AMG Line Night Edition",
+      "author": "Chanokchon",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Mercedes-Benz_C-Class_C220d_AMG_Line_Night_Edition.jpg",
+      "sourceDate": "2026-02-05",
+      "sourceFile": "2026_Mercedes-Benz_C-Class_C220d_AMG_Line_Night_Edition.jpg",
+      "sourceSize": "4032x2268",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-08",
+      "changes": "Downscaled to 1200x675 (no crop: the whole vehicle stays in frame), saved as JPEG q84 and WebP q82. Nothing retouched, no watermark added or removed.",
+      "logoCheck": "The vehicle carries the manufacturer badges it was photographed with. No sponsor, dealer or tuning-brand marks were added; background signage belongs to the original photograph.",
+      "ownershipConfirmation": "Licence read from the file page wikitext on 2026-12-08: the uploader published their own work under this licence.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "representativeNote": "Representative model photograph: C220d AMG Line, not the C 180 trim the card names.",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/cars/mercedes-benz-c-class.jpg",
+        "internal/review/removed-images/cars/mercedes-benz-c-class.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
+    },
+    {
+      "id": "img-cars-mercedes-benz-gle",
+      "title": "Mercedes-Benz GLE AMG Line (V 167, facelift)",
+      "author": "M 93",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE_AMG_Line_(V_167,_Facelift)_–_f_14042024.jpg",
+      "sourceDate": "2024-04-14",
+      "sourceFile": "Mercedes-Benz_GLE_AMG_Line_(V_167,_Facelift)_–_f_14042024.jpg",
+      "sourceSize": "5990x3253",
+      "license": "CC BY-SA 3.0 DE",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-08",
+      "changes": "Downscaled to 1200x652 (no crop: the whole vehicle stays in frame), saved as JPEG q84 and WebP q82. Nothing retouched, no watermark added or removed.",
+      "logoCheck": "The vehicle carries the manufacturer badges it was photographed with. No sponsor, dealer or tuning-brand marks were added; background signage belongs to the original photograph.",
+      "ownershipConfirmation": "Licence read from the file page wikitext on 2026-12-08: the uploader published their own work under this licence.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "representativeNote": "Representative model photograph: GLE AMG Line, model-level for the GLE 450 card.",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/cars/mercedes-benz-gle.jpg",
+        "internal/review/removed-images/cars/mercedes-benz-gle.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
+    },
+    {
+      "id": "img-cars-toyota-land-cruiser-70-pickup",
+      "title": "Toyota Land Cruiser GDJ79 FL4 2.8 LX Double Cab, beige",
+      "author": "Ethan Llamas",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_GDJ79_FL4_2.8_LX_Double_Cab_Beige_01.jpg",
+      "sourceDate": "2025-03-23",
+      "sourceFile": "Toyota_Land_Cruiser_GDJ79_FL4_2.8_LX_Double_Cab_Beige_01.jpg",
+      "sourceSize": "4170x2780",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "retrievedAt": "2026-12-08",
+      "changes": "Downscaled to 1200x800 (no crop: the whole vehicle stays in frame), saved as JPEG q84 and WebP q82. Nothing retouched, no watermark added or removed.",
+      "logoCheck": "The vehicle carries the manufacturer badges it was photographed with. No sponsor, dealer or tuning-brand marks were added; background signage belongs to the original photograph.",
+      "ownershipConfirmation": "Licence read from the file page wikitext on 2026-12-08: the uploader published their own work under this licence.",
+      "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
+      "representativeNote": "Representative model photograph: GDJ79 double cab pickup, model-level for the Land Cruiser 70 pickup card.",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/cars/toyota-land-cruiser-70-pickup.jpg",
+        "internal/review/removed-images/cars/toyota-land-cruiser-70-pickup.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
+    },
+    {
+      "id": "img-gen-nissan-patrol",
+      "title": "Nissan Patrol: generated illustration, shipped on the card and the car page",
+      "kind": "generated",
+      "author": "Generated with an image model at the assistant's request; no photographer",
+      "sourceUrl": null,
+      "license": "NOT APPLICABLE: a generated illustration, not a photograph. No licence exists and none is claimed.",
+      "commercialUseAllowed": "NOT APPLICABLE",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-08",
+      "generatedAs": "2026 Nissan Patrol, Y63, Saudi SE grade, from data/vehicles/nissan/patrol.json; front-left three-quarter view",
+      "illustrative": true,
+      "changes": "Generated on 2026-12-08 as a 1536x1024 master, then rendered to 1600x1000 and 800x500 WebP for the car page and the card. Not retouched. What the generator reports as wrong with it: the grille is a rounded rectangle with four thick chrome bars where the real car has two thin full-width bars, a thicker top bar joining the headlights and a V-motion outline; the headlights stack projectors instead of the double C-shaped LED signature; the badge is a wide oval where the real emblem is a circle with a bar. Its own confidence that a Patrol owner accepts it as a 2026 car is about 85 percent.",
+      "logoCheck": "The Nissan badge is drawn by the generator and is not an accurate emblem; it is not a licensed mark use.",
+      "approvalStatus": "SHIPPED PENDING THE OWNER'S REVIEW: he asked to see one in place before the rest are made",
+      "type": "image",
+      "files": [
+        "internal/review/removed-images/generated/nissan-patrol-1600.webp",
+        "internal/review/removed-images/generated/nissan-patrol-800.webp"
+      ],
+      "source": "Generated at the assistant's request for the owner's catalogue, 2026-12-08.",
+      "ownershipConfirmation": "None needed: nothing in the picture is licensed from anyone.",
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     }
   ]
 }

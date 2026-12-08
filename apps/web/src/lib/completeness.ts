@@ -104,7 +104,10 @@ function readCompleteness(): Record<string, Completeness> {
         const model = JSON.parse(readFileSync(join(datasetDir, make, file), 'utf8')) as {
           make?: string;
           model?: string;
-          variants?: { fields?: Record<string, unknown>; unavailable?: string[] }[];
+          variants?: {
+            fields?: Record<string, unknown>;
+            unavailable?: string[] | Record<string, string>;
+          }[];
         };
         const variant = model.variants?.[0];
         if (!variant) continue;

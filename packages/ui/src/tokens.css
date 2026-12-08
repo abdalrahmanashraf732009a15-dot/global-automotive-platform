@@ -311,3 +311,135 @@
   --gap-focus: var(--yc-white);
   --gap-radius: var(--yc-r-sm);
 }
+/* ---- Approved design, 2026-12-08 (the owner's six mockups) ----
+ *
+ * These values come from the approved mockups' own source stylesheet, not from
+ * a screenshot, so they are exact. Every pairing used for text is recorded here
+ * with its WCAG 2.1 relative-luminance contrast ratio, computed on these hex
+ * values exactly as in the blocks above:
+ *
+ *    20.37:1  --v-fg on the page  (#ffffff on #050506)
+ *    19.54:1  --v-fg on a card  (#ffffff on #0c0c0e)
+ *    12.69:1  --v-fg-2 on the page  (#cccccc on #050506)
+ *    10.61:1  --v-fg-3 on the page  (#bbbbbb on #050506)
+ *     8.41:1  --v-fg-4 on a card  (#aaaaaa on #0c0c0e)
+ *     7.15:1  --v-fg-5 on the page  (#999999 on #050506)
+ *     5.75:1  --v-fg-6 on the page  (#888888 on #050506)
+ *    16.96:1  --v-nav on the header  (#eeeeee on #0b0b0c)
+ *     5.24:1  --v-red-accent on the header  (#ff2a1a on #0b0b0c)
+ *     5.43:1  --v-red-accent on the page  (#ff2a1a on #050506)
+ *     4.26:1  --v-red on the header (wordmark, 34px bold)  (#e5200f on #0b0b0c)
+ *     7.29:1  --v-red-text on the page  (#ff6b5e on #050506)
+ *    10.44:1  verified chip  (#6fe39a on #0d2216)
+ *     9.24:1  preview tag  (#e8c25a on #2a2208)
+ *     4.56:1  button label on the gradient light end  (#ffffff on #e5250f)
+ *     7.24:1  button label on the gradient dark end  (#ffffff on #b00c00)
+ *
+ * Two reds, and they are not interchangeable. --v-red is the fill and the
+ * wordmark red: it measures 4.26:1 on the header, so it is used only at display
+ * size or behind white at 4.62:1. --v-red-accent is the border, the glow and the
+ * active-link colour: 5.24:1 on the header and 5.43:1 on the page, so it is safe
+ * for the 18px nav. --v-red-text is the lifted red for small red copy.
+ *
+ * The button gradient is the mockup's shape darkened just enough that its white
+ * label clears 4.5:1 at the light end as well as the dark end; at the mockup's
+ * own #ff3b2a the label measured 3.55:1 and failed.
+ */
+:root {
+  /* surfaces */
+  --v-page: #050506;
+  --v-header-1: #0b0b0c;
+  --v-header-2: #050506;
+  --v-footer: #08080a;
+  --v-card: #0c0c0e;
+  --v-card-line: #26262a;
+  --v-panel: #0b0b0d;
+  --v-field: #151518;
+  --v-field-line: #333333;
+  --v-filter: #0e0e11;
+  --v-filter-line: #2c2c31;
+
+  /* red */
+  --v-red: #e5200f;
+  --v-red-accent: #ff2a1a;
+  --v-red-text: #ff6b5e;
+  --v-btn-1: #e5250f;
+  --v-btn-2: #b00c00;
+  --v-glow: rgb(255 30 10 / 55%);
+  --v-glow-soft: rgb(255 30 10 / 25%);
+
+  /* text */
+  --v-fg: #ffffff;
+  --v-fg-2: #cccccc;
+  --v-fg-3: #bbbbbb;
+  --v-fg-4: #aaaaaa;
+  --v-fg-5: #999999;
+  --v-fg-6: #888888;
+  --v-nav: #eeeeee;
+
+  /* chips */
+  --v-ok-fg: #6fe39a;
+  --v-ok-bg: #0d2216;
+  --v-ok-line: #1f6a3a;
+  --v-tag-fg: #e8c25a;
+  --v-tag-bg: #2a2208;
+  --v-tag-line: #6b5a1a;
+
+  /* geometry */
+  --v-maxw: 1440px;
+  --v-gutter: 64px;
+  --v-header-h: 84px;
+  --v-r-chrome: 28px;
+  --v-r-panel: 22px;
+  --v-r-card: 18px;
+  --v-r-tile: 16px;
+  --v-r-field: 12px;
+  --v-r-pill: 999px;
+  --v-gap-card: 22px;
+
+  /* type: the faces this stylesheet already @font-face's, no new font */
+  --v-font-body: 'Noto Kufi Arabic', 'Inter', system-ui, sans-serif;
+  --v-font-latin: 'Inter', system-ui, sans-serif;
+  --v-font-brand: 'Barlow Condensed', 'Noto Kufi Arabic', Impact, sans-serif;
+  --v-fs-hero: 66px;
+  --v-fs-title: 46px;
+  --v-fs-nav: 18px;
+  --v-fs-card: 21px;
+
+  /* Remap the earlier identity names onto the approved palette, so every page
+     that was styled against them inherits the new design without being edited. */
+  --yc-black: var(--v-page);
+  --yc-char-1: var(--v-header-1);
+  --yc-char-2: var(--v-card);
+  --yc-char-3: var(--v-field);
+  --yc-red: var(--v-red);
+  --yc-red-hi: var(--v-btn-1);
+  --yc-red-text: var(--v-red-accent);
+  --yc-white: var(--v-fg);
+  --yc-grey: var(--v-fg-4);
+  --yc-grey-2: var(--v-fg-6);
+  --yc-line: var(--v-card-line);
+  --yc-line-2: var(--v-field-line);
+  --yc-r-card: var(--v-r-card);
+  --yc-r-sm: var(--v-r-field);
+  --gap-bg: var(--v-page);
+  --gap-surface: var(--v-card);
+  --gap-fg: var(--v-fg);
+  --gap-fg-dim: var(--v-fg-4);
+  --gap-accent: var(--v-red);
+  --gap-accent-ink: #ffffff;
+  --gap-line: var(--v-card-line);
+  --gap-line-strong: var(--v-field-line);
+  --w-maxw: var(--v-maxw);
+  --w-gutter: var(--v-gutter);
+}
+
+/* Narrow screens: the approved 64px gutter is a desktop measure. On a phone it
+   left a 262px column, so the page sat in a strip down the middle of the screen.
+   The gutter shrinks here, and every derived bleed (calc(var(--v-gutter) * -1))
+   follows the same token, so nothing tears at the edge. */
+@media (max-width: 760px) {
+  :root {
+    --v-gutter: 20px;
+  }
+}

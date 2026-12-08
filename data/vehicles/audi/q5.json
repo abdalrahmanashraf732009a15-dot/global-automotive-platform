@@ -139,7 +139,37 @@
           "page_label": "Technical specifications"
         }
       },
-      "unavailable": {
+      "unavailable": [
+        "electrification",
+        "model_year",
+        "transmission_code",
+        "drivetrain_code",
+        "power_ps",
+        "displacement_l",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "seats",
+        "fuel_tank_l",
+        "fuel_consumption_km_per_l",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "measurement_definition": "Values as printed in the brochure's Technical specifications section, page 5. Single column, so no column mapping was needed; no conversion applied.",
+      "notes": "The brochure prints no trim designation (no 40 TFSI or similar) and no dimensions, so the row is recorded under the model name only and the missing fields are listed rather than filled from another source.",
+      "provenance": {
+        "hand_entered": true,
+        "reader": "agent",
+        "method": "pdftotext -layout, page 5, single-column table"
+      },
+      "unavailable_reason": {
         "electrification": "No hybrid or electric row is printed in this brochure.",
         "model_year": "The brochure states no model year.",
         "transmission_code": "Only the marketing name is printed.",
@@ -161,13 +191,6 @@
         "price_min": "No price in this document.",
         "price_max": "No price in this document.",
         "price_currency": "No price in this document."
-      },
-      "measurement_definition": "Values as printed in the brochure's Technical specifications section, page 5. Single column, so no column mapping was needed; no conversion applied.",
-      "notes": "The brochure prints no trim designation (no 40 TFSI or similar) and no dimensions, so the row is recorded under the model name only and the missing fields are listed rather than filled from another source.",
-      "provenance": {
-        "hand_entered": true,
-        "reader": "agent",
-        "method": "pdftotext -layout, page 5, single-column table"
       }
     }
   ],

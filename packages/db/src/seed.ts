@@ -14,12 +14,17 @@ interface Veh {
   manufacturer: { name: string; slug: string; country: string };
   brand: { name: string; slug: string };
   model: { name: string; slug: string; bodyStyle: string };
-  generation: { code: string; name: string; startYear: number; codeNote: string };
+  generation: {
+    code: string | null;
+    name: string | null;
+    startYear: number | null;
+    codeNote?: string;
+  } | null;
   market: { code: string; name: string };
   modelYear: number;
   trim: { name: string; code: string | null };
   engine: {
-    code: string;
+    code: string | null;
     name: string;
     layout: string;
     cylinders: number;
@@ -37,7 +42,7 @@ interface Veh {
     emissions?: string;
   };
   transmission: { code: string; type: string; gears: number | null; name: string } | null;
-  drivetrain: { code: string; name: string };
+  drivetrain: { code: string; name: string } | null;
   specs: { code: string; number: number }[];
   dimensions: Record<string, number | null> | null;
   sourceKeys: string[];
@@ -135,8 +140,15 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       ).id;
       const genId = (
         await one(
+          /* The generation code and start year are nullable (0006): a source that
+             publishes specifications without a platform code still seeds. */
           `INSERT INTO generations (model_id, code, name, start_year) VALUES ($1,$2,$3,$4) RETURNING id`,
-          [modelId, v.generation.code, v.generation.name, v.generation.startYear],
+          [
+            modelId,
+            v.generation?.code ?? null,
+            v.generation?.name ?? null,
+            v.generation?.startYear ?? null,
+          ],
         )
       ).id;
       const marketId = await once(
@@ -152,7 +164,12 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const pyId = (
         await one(
           `INSERT INTO production_years (generation_id, market_id, model_year, notes) VALUES ($1,$2,$3,$4) RETURNING id`,
-          [genId, marketId, v.modelYear, `Generation code note: ${v.generation.codeNote}`],
+          [
+            genId,
+            marketId,
+            v.modelYear,
+            v.generation?.codeNote ? `Generation code note: ${v.generation.codeNote}` : null,
+          ],
         )
       ).id;
       const trimId = (
@@ -227,16 +244,21 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
             )
           ).id,
       );
-      const dtId = await once(
-        `dt:${v.drivetrain.code}`,
-        async () =>
-          (
-            await one(`INSERT INTO drivetrains (code, name) VALUES ($1,$2) RETURNING id`, [
-              v.drivetrain.code,
-              v.drivetrain.name,
-            ])
-          ).id,
-      );
+      /* No recorded drivetrain seeds no drivetrain row: the configuration keeps a
+         null there rather than a placeholder (0006). */
+      const dt = v.drivetrain;
+      const dtId = dt
+        ? await once(
+            `dt:${dt.code}`,
+            async () =>
+              (
+                await one(`INSERT INTO drivetrains (code, name) VALUES ($1,$2) RETURNING id`, [
+                  dt.code,
+                  dt.name,
+                ])
+              ).id,
+          )
+        : null;
       const vcId = (
         await one(
           `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id)

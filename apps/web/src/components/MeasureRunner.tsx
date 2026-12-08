@@ -345,48 +345,40 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
       .replace('{tris}', r.triangles.toLocaleString());
 
   return (
-    <div>
-      <p>{labels.intro}</p>
+    <div className="msr-tool">
+      <p className="msr-intro">{labels.intro}</p>
       {!armed ? (
-        <section aria-live="polite">
-          <p style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 12px' }}>
-            {labels.preTitle}
-          </p>
-          <dl style={{ margin: '0 0 16px' }}>
+        <section className="msr-pre" aria-live="polite">
+          <h3 className="msr-pre-title">{labels.preTitle}</h3>
+          <dl className="msr-dl">
             {[
               [labels.diagWebgl2, pre?.probe.webgl2 ? labels.diagYes : labels.diagNo],
               [labels.diagWebgl, pre?.probe.webgl ? labels.diagYes : labels.diagNo],
               [labels.diagRenderer, pre?.probe.renderer ?? '-'],
               [labels.diagDevice, pre?.device ?? '-'],
             ].map(([term, value]) => (
-              <div key={term} style={{ margin: '0 0 10px' }}>
-                <dt style={{ fontSize: 14, opacity: 0.8 }}>{term}</dt>
-                <dd
-                  dir="ltr"
-                  style={{
-                    margin: 0,
-                    fontSize: '1.15rem',
-                    fontWeight: 700,
-                    wordBreak: 'break-word',
-                  }}
-                >
-                  {value}
-                </dd>
+              <div key={term} className="msr-row">
+                <dt>{term}</dt>
+                <dd dir="ltr">{value}</dd>
               </div>
             ))}
           </dl>
-          <p>
-            <button type="button" className="btn" onClick={() => setArmed(true)}>
+          <p className="msr-actions">
+            <button
+              type="button"
+              className="msr-btn msr-btn-primary"
+              onClick={() => setArmed(true)}
+            >
               {labels.start}
             </button>
           </p>
         </section>
       ) : failure ? (
-        <section data-testid="measure-diagnostic" aria-live="polite">
-          <p style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0 0 12px' }}>
+        <section className="msr-diag" data-testid="measure-diagnostic" aria-live="polite">
+          <h3 className="msr-pre-title">
             {failure.kind === 'no-webgl' ? labels.diagNoWebgl : labels.diagRuntime}
-          </p>
-          <dl style={{ margin: 0 }}>
+          </h3>
+          <dl className="msr-dl">
             {[
               [labels.diagWebgl2, failure.probe.webgl2 ? labels.diagYes : labels.diagNo],
               [labels.diagWebgl, failure.probe.webgl ? labels.diagYes : labels.diagNo],
@@ -400,52 +392,45 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
               [labels.diagScreen, `${failure.screen} @${failure.dpr}x`],
               [labels.diagUa, failure.ua],
             ].map(([term, value]) => (
-              <div key={term} style={{ margin: '0 0 10px' }}>
-                <dt style={{ fontSize: 14, opacity: 0.8 }}>{term}</dt>
-                <dd
-                  dir="ltr"
-                  style={{
-                    margin: 0,
-                    fontSize: '1.35rem',
-                    fontWeight: 700,
-                    wordBreak: 'break-word',
-                  }}
-                >
-                  {value}
-                </dd>
+              <div key={term} className="msr-row">
+                <dt>{term}</dt>
+                <dd dir="ltr">{value}</dd>
               </div>
             ))}
           </dl>
           {failure.stack && (
-            <p dir="ltr" style={{ fontSize: 12, wordBreak: 'break-word' }}>
+            <p className="msr-stack" dir="ltr">
               {failure.stack}
             </p>
           )}
-          <p>
-            <button type="button" className="btn" onClick={() => location.reload()}>
+          <p className="msr-actions">
+            <button
+              type="button"
+              className="msr-btn msr-btn-primary"
+              onClick={() => location.reload()}
+            >
               {labels.diagRetry}
             </button>
           </p>
         </section>
       ) : (
-        <>
-          <div
-            ref={mount}
-            style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}
-          />
-          <p aria-live="polite">{phase}</p>
-        </>
+        <div className="msr-run">
+          <div ref={mount} className="msr-mount" />
+          <p className="msr-phase" aria-live="polite">
+            {phase}
+          </p>
+        </div>
       )}
       {result && (
-        <>
-          <h2>{labels.summaryTitle}</h2>
-          <ul>
+        <section className="msr-results">
+          <h3 className="msr-h3">{labels.summaryTitle}</h3>
+          <ul className="msr-res-list">
             {result.results.map((r) => (
               <li key={r.lod}>{fmt(labels.line, r)}</li>
             ))}
           </ul>
-          <h2>{labels.deviceTitle}</h2>
-          <ul>
+          <h3 className="msr-h3">{labels.deviceTitle}</h3>
+          <ul className="msr-res-list">
             <li>
               {labels.gpu}: <span dir="ltr">{result.gpu}</span>
             </li>
@@ -459,18 +444,17 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
               {labels.battery}: {result.battery}
             </li>
           </ul>
-          <pre dir="ltr" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', fontSize: 12 }}>
+          <pre className="msr-json" dir="ltr">
             {JSON.stringify(result, null, 2)}
           </pre>
-          <button
-            style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' }}
-            onClick={() => copy(JSON.stringify(result))}
-          >
-            {labels.copyJson}
-          </button>{' '}
-          {copied && <span>{labels.copied}</span>}
-          <p style={{ fontSize: 14, opacity: 0.8 }}>{labels.offlineNote}</p>
-        </>
+          <p className="msr-actions">
+            <button type="button" className="msr-btn" onClick={() => copy(JSON.stringify(result))}>
+              {labels.copyJson}
+            </button>
+            {copied && <span className="msr-copied">{labels.copied}</span>}
+          </p>
+          <p className="msr-note">{labels.offlineNote}</p>
+        </section>
       )}
     </div>
   );

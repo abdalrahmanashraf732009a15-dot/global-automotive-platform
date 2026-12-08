@@ -11,6 +11,10 @@ export interface VehicleSummary {
 export interface VehicleDetail extends VehicleSummary {
   market: string;
   engine: Record<string, number | string | null>;
+  /* The API returns these as their own objects, not as engine fields: the engine tab
+     reads engine.*, and the two spec rows read these. */
+  transmission: Record<string, unknown> | null;
+  drivetrain: Record<string, unknown> | null;
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];

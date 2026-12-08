@@ -1,80 +1,345 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Badge, LevelBadge } from '@gap/ui';
 import { filterByMake } from '@/lib/car-filter';
-import type { VehicleSummary } from '@/lib/api';
-
-export type CompletenessMap = Record<string, { filled: number; total: number }>;
+import { countKey } from '@/lib/plural';
+import { PHOTO_META } from '@/lib/photo-meta';
+import type { CatalogueModel } from '@/lib/catalogue';
+import type { PhotoCredit } from '@/lib/car-photos';
+import { specValue } from '@/lib/spec-values';
+import { FavoriteButton } from './werks/FavoriteButton';
 
 type Props = {
   locale: string;
-  items: VehicleSummary[];
+  items: CatalogueModel[];
   makes: string[];
   activeMake: string | null;
-  completeness?: CompletenessMap;
+  /** The cars the owner's own mockup shows, cut from it; every other car has no
+   *  photograph and keeps the text-only card. */
+  photos?: Record<string, string>;
+  /** The credit a sourced picture carries, keyed by vehicle id. */
+  credits?: Record<string, PhotoCredit>;
 };
 
-/** Pure presentational list: rendered on the server for the full list, and again after the
- *  ?make= filter is read on the client. */
-export function CarsListView({ locale, items, makes, activeMake, completeness }: Props) {
+type Sort = 'newest' | 'oldest' | 'name';
+type Chip = 'recent' | 'lowKm' | 'sport' | 'family' | 'economy';
+
+/* A chip narrows the list by what the record actually carries: the year is a
+   real field, and the three body-style chips match the bodyStyle string the API
+   returns. Mileage is not recorded anywhere yet, so that chip is drawn disabled
+   instead of pretending to filter. */
+const BODY_MATCH: Record<Exclude<Chip, 'recent' | 'lowKm'>, RegExp> = {
+  sport: /coup|convert|roadster|sport/i,
+  family: /suv|van|wagon|mpv|crossover/i,
+  economy: /sedan|hatch|compact/i,
+};
+
+/* The chip says "under five years", so the window has to follow the clock rather
+   than a year typed into the file. */
+const THIS_YEAR = new Date().getFullYear();
+const RECENT_FROM = THIS_YEAR - 4;
+
+function matchesChip(v: CatalogueModel, chip: Chip): boolean {
+  if (chip === 'recent') return v.year >= RECENT_FROM;
+  if (chip === 'lowKm') return true;
+  const body = v.bodyStyle ?? '';
+  return BODY_MATCH[chip].test(body);
+}
+
+export function CarsListView({ locale, items, makes, activeMake, photos, credits }: Props) {
   const t = useTranslations('cars');
-  const filtered = filterByMake(items, activeMake);
+  const [model, setModel] = useState<string | null>(null);
+  const [sort, setSort] = useState<Sort>('newest');
+  const [chips, setChips] = useState<Chip[]>([]);
+
+  const byMake = filterByMake(items, activeMake);
+
+  const models = useMemo(() => {
+    const list = byMake.map((v) => v.model);
+    return [...new Set(list)].sort((a, b) => a.localeCompare(b));
+  }, [byMake]);
+
+  const shown = useMemo(() => {
+    let list = byMake;
+    if (model) list = list.filter((v) => v.model === model);
+    if (chips.length) list = list.filter((v) => chips.every((c) => matchesChip(v, c)));
+    const sorted = [...list];
+    if (sort === 'newest') sorted.sort((a, b) => b.year - a.year || a.make.localeCompare(b.make));
+    else if (sort === 'oldest')
+      sorted.sort((a, b) => a.year - b.year || a.make.localeCompare(b.make));
+    else sorted.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`));
+    return sorted;
+  }, [byMake, model, chips, sort]);
+
+  const chipLabels: Record<Chip, string> = {
+    recent: t('chipRecent'),
+    lowKm: t('chipLowKm'),
+    sport: t('chipSport'),
+    family: t('chipFamily'),
+    economy: t('chipEconomy'),
+  };
+
+  function toggleChip(c: Chip) {
+    if (c === 'lowKm') return;
+    setChips((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
+  }
+
+  /* The applied filters are shown as chips that can be taken off one at a time.
+     A filter the visitor cannot see is a filter that leaves them lost, which is the
+     one thing the owner asked this page not to do. */
+  function setMakeParam(value: string | null) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set('make', value);
+    else url.searchParams.delete('make');
+    window.history.replaceState(null, '', url.toString());
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  }
+
   return (
     <>
-      <p>{t('count', { count: filtered.length })}</p>
-      <nav aria-label={t('make')}>
-        <Link className="badge" href={`/${locale}/cars`}>
-          {t('all')}
-        </Link>
-        {makes.map((m) => (
-          <Link
-            key={m}
-            className="badge"
-            href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
-          >
-            {m}
-          </Link>
-        ))}
-      </nav>
-      {filtered.length === 0 ? (
-        <p>{t('empty')}</p>
-      ) : (
-        <ul className="grid">
-          {filtered.map((v) => (
-            <li key={v.id}>
-              <Link className="card" href={`/${locale}/cars/${v.id}`}>
-                <h2 style={{ margin: 0 }}>
-                  <bdi>
-                    {v.year} {v.make} {v.model}
-                  </bdi>
-                </h2>
-                <p style={{ margin: '4px 0' }}>
-                  <bdi>{v.trim}</bdi>
-                </p>
-                <LevelBadge level={v.contentLevel} label={t('level', { level: v.contentLevel })} />{' '}
-                <Badge tone="verified">{t('verified')}</Badge>
-                {(() => {
-                  const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
-                  if (!c) return null;
-                  // Honest partial completeness: 11 of 34 fields, not a percentage that
-                  // hides how much is missing.
-                  return (
-                    <>
-                      {' '}
-                      <span className="spec-count" dir="ltr">
-                        {c.filled}/{c.total} {t('specsComplete')}
-                      </span>
-                    </>
-                  );
-                })()}
-              </Link>
-            </li>
+      {/* The filter card sits over the bottom of the hero band, as in the
+          reference. Only الماركة and الموديل have data behind them today, so the
+          four controls the records do not fill are drawn disabled with the
+          reason spelled out rather than opening an empty menu. */}
+      <form className="cat-filters" id="filters" role="search">
+        <div className="cat-row">
+          <div className="cat-field">
+            <label htmlFor="f-make">{t('brand')}</label>
+            <select
+              id="f-make"
+              value={activeMake ?? ''}
+              onChange={(e) => {
+                setModel(null);
+                setMakeParam(e.target.value || null);
+              }}
+            >
+              <option value="">{t('allBrands')}</option>
+              {makes.map((m) => (
+                <option key={m} value={m.toLowerCase()}>
+                  {m}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="cat-field">
+            <label htmlFor="f-model">{t('model')}</label>
+            <select
+              id="f-model"
+              value={model ?? ''}
+              onChange={(e) => setModel(e.target.value || null)}
+              disabled={models.length === 0}
+            >
+              <option value="">{t('allModels')}</option>
+              {models.map((m) => (
+                <option key={m} value={m}>
+                  {m}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="cat-field">
+            <label htmlFor="f-fuel">{t('fuel')}</label>
+            <select id="f-fuel" disabled title={t('noData')}>
+              <option>{t('allFuels')}</option>
+            </select>
+            <span className="cat-why">{t('noDataShort')}</span>
+          </div>
+
+          <div className="cat-field">
+            <label htmlFor="f-trans">{t('transmission')}</label>
+            <select id="f-trans" disabled title={t('noData')}>
+              <option>{t('allTrans')}</option>
+            </select>
+            <span className="cat-why">{t('noDataShort')}</span>
+          </div>
+        </div>
+
+        <div className="cat-quick">
+          <span className="cat-quick-label">{t('quick')}</span>
+          {(Object.keys(chipLabels) as Chip[]).map((c) => (
+            <button
+              key={c}
+              type="button"
+              className="cat-chip"
+              aria-pressed={c === 'lowKm' ? undefined : chips.includes(c)}
+              aria-disabled={c === 'lowKm' ? true : undefined}
+              title={c === 'lowKm' ? t('noMileage') : undefined}
+              onClick={() => toggleChip(c)}
+            >
+              {chipLabels[c]}
+            </button>
           ))}
-        </ul>
-      )}
+        </div>
+
+        {activeMake || model ? (
+          <div className="cat-applied">
+            <span className="cat-applied-label">{t('applied')}</span>
+            {activeMake ? (
+              <button
+                type="button"
+                className="v-chip"
+                data-on="true"
+                onClick={() => {
+                  setModel(null);
+                  setMakeParam(null);
+                }}
+                aria-label={`${t('removeFilter')}: ${activeMake}`}
+              >
+                {activeMake} <span aria-hidden="true">✕</span>
+              </button>
+            ) : null}
+            {model ? (
+              <button
+                type="button"
+                className="v-chip"
+                data-on="true"
+                onClick={() => setModel(null)}
+                aria-label={`${t('removeFilter')}: ${model}`}
+              >
+                {model} <span aria-hidden="true">✕</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className="cat-clear"
+              onClick={() => {
+                setModel(null);
+                setMakeParam(null);
+              }}
+            >
+              {t('clearAll')}
+            </button>
+          </div>
+        ) : null}
+      </form>
+
+      <div className="cat-bar">
+        <span className="cat-count">
+          {t(countKey('showCount', locale, shown.length), { count: shown.length })}
+        </span>
+        <label className="cat-sort">
+          {t('sortBy')}
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+            <option value="newest">{t('sortNewest')}</option>
+            <option value="oldest">{t('sortOldest')}</option>
+            <option value="name">{t('sortName')}</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="cat-results">
+        {shown.length === 0 ? (
+          <p className="cat-empty">{t('empty')}</p>
+        ) : (
+          <ul className="cat-grid">
+            {shown.map((v, i) => {
+              const photo = photos?.[v.id];
+              const credit = credits?.[v.id];
+              const href = `/${locale}/cars/${v.id}`;
+              return (
+                <li key={v.id}>
+                  <article className="v-card">
+                    <div className="v-card-media">
+                      <Link prefetch={false} href={href} className="v-card-media-link">
+                        {photo ? (
+                          <picture>
+                            {PHOTO_META[photo] ? (
+                              <source type="image/webp" srcSet={PHOTO_META[photo].webp} />
+                            ) : null}
+                            {/* The whole car stays in frame: the box fits the picture
+                                rather than cropping it, which is the rule the owner set
+                                for every car photograph on the site. */}
+                            <img
+                              src={photo}
+                              alt={`${v.make} ${v.model} ${v.year || ''}`.trim()}
+                              width={PHOTO_META[photo]?.w}
+                              height={PHOTO_META[photo]?.h}
+                              loading={i < 4 ? 'eager' : 'lazy'}
+                              fetchPriority={i === 0 ? 'high' : 'auto'}
+                              decoding="async"
+                            />
+                          </picture>
+                        ) : (
+                          <span className="v-card-nophoto">{t('noPhotoYet')}</span>
+                        )}
+                      </Link>
+                      <FavoriteButton
+                        car={{
+                          id: v.id,
+                          make: v.make,
+                          model: v.model,
+                          year: v.year,
+                          trim: v.trims.length === 1 ? v.trims[0].name : '',
+                          photo,
+                        }}
+                        labelSave={t('save')}
+                        labelSaved={t('saved')}
+                      />
+                    </div>
+                    <div className="v-card-body">
+                      <h2 className="v-card-name">
+                        <Link prefetch={false} href={href}>
+                          <bdi>
+                            {v.year ? `${v.year} ` : ''}
+                            {v.make} {v.model}
+                          </bdi>
+                        </Link>
+                      </h2>
+                      {/* The card is the model, so it says how many trims it holds
+                          instead of printing one of them; the trim is chosen on the
+                          model page. */}
+                      <p className="v-card-trims">
+                        {t(countKey('trims', locale, v.trimCount), { count: v.trimCount })}
+                      </p>
+                      <ul className="v-card-chips">
+                        <li
+                          className="v-chip"
+                          data-tone={v.verificationStatus === 'sourced' ? 'ok' : undefined}
+                        >
+                          {v.verificationStatus === 'sourced' ? t('sourced') : t('needsSource')}
+                        </li>
+                        {v.bodyStyle ? (
+                          <li className="v-chip">
+                            {specValue(locale, 'body_style', v.bodyStyle).text}
+                          </li>
+                        ) : null}
+                      </ul>
+                      {/* Model level: a per-trim figure on a model card would say
+                          something the card does not claim. */}
+                      <p className="v-card-count">
+                        {t('trimsSourced', { sourced: v.trimsFullySourced, total: v.trimCount })}
+                      </p>
+                      {photo ? <p className="v-card-note">{t('photoRepresentsModel')}</p> : null}
+                      {credit ? (
+                        /* CC BY-SA asks for the author, the licence and a link to
+                           each. The licence name is the link, so the line stays one
+                           line instead of repeating the name beside its own link. */
+                        <p className="v-card-credit">
+                          {t('photoBy', { author: credit.author })}{' '}
+                          <a
+                            href={credit.licenseUrl ?? credit.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                          >
+                            {credit.license}
+                          </a>{' '}
+                          <a href={credit.sourceUrl} target="_blank" rel="noreferrer noopener">
+                            {t('photoSource')}
+                          </a>
+                        </p>
+                      ) : null}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </>
   );
 }

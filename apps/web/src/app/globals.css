@@ -2364,3 +2364,2764 @@ footer {
   max-width: calc(100% - 58px);
   font-size: 13px;
 }
+
+/* ============ CATALOG + FAVOURITES (owner reference, 2026-12-07) ============ */
+/* The owner sent the laptop and phone layouts of the catalogue on 2026-12-07:
+   a hero band with the search headline, a filter card sitting over its bottom
+   edge, the quick-pick chips, a results bar with the count and the sort, three
+   cards across on the laptop and two on the phone, and a bottom bar on the
+   phone. The card's picture comes from his own mockup for the three cars it
+   shows; every other car keeps a card with no picture area at all, because he
+   asked for no empty car slots («لا متشيلش عربيات»). */
+
+.cat-hero {
+  position: relative;
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 46px var(--w-gutter) 84px;
+  background: #060607 url('/images/home/garage.jpg') center / cover no-repeat;
+  border-bottom: 1px solid var(--yc-line);
+  overflow: hidden;
+}
+.cat-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgb(6 6 7 / 96%) 0%,
+    rgb(6 6 7 / 86%) 34%,
+    rgb(6 6 7 / 40%) 62%,
+    rgb(6 6 7 / 72%) 100%
+  );
+}
+[dir='ltr'] .cat-hero::after {
+  background: linear-gradient(
+    to right,
+    rgb(6 6 7 / 96%) 0%,
+    rgb(6 6 7 / 86%) 34%,
+    rgb(6 6 7 / 40%) 62%,
+    rgb(6 6 7 / 72%) 100%
+  );
+}
+.cat-hero > div {
+  position: relative;
+  z-index: 1;
+}
+.cat-hero h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.24;
+}
+.cat-hero h1 .accent {
+  color: var(--yc-red);
+}
+.cat-hero p {
+  margin: 10px 0 0;
+  color: rgb(255 255 255 / 62%);
+  font-size: 15px;
+}
+
+/* ---- the filter card ---- */
+.cat-filters {
+  position: relative;
+  z-index: 2;
+  margin-top: -58px;
+  border: 1px solid var(--yc-line);
+  border-radius: 18px;
+  background: rgb(11 12 16 / 96%);
+  padding: 16px 18px 14px;
+  display: grid;
+  gap: 12px;
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+.cat-field label {
+  display: block;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+  margin-bottom: 6px;
+}
+.cat-field select {
+  width: 100%;
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+}
+.cat-field select:disabled {
+  opacity: 0.45;
+}
+.cat-actions {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+.cat-more {
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cat-search {
+  background: var(--yc-red);
+  border: 0;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cat-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 55%);
+}
+.cat-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.cat-quick-label {
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.cat-chip {
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: rgb(255 255 255 / 78%);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cat-chip[aria-pressed='true'] {
+  border-color: var(--yc-red);
+  color: #fff;
+}
+.cat-chip[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- results bar ---- */
+.cat-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 14px;
+  flex-wrap: wrap;
+}
+.cat-count {
+  font-size: 14px;
+  color: rgb(255 255 255 / 80%);
+  margin-inline-end: auto;
+}
+.cat-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.cat-sort select {
+  background: #0a0b0f;
+  border: 1px solid var(--yc-line);
+  color: inherit;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+}
+.cat-empty {
+  padding: 40px 0;
+  color: rgb(255 255 255 / 60%);
+}
+
+/* ---- cards ---- */
+.cat-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  /* a card whose car has no photograph closes up around its text block instead
+     of being stretched to the height of a card that has one */
+  align-items: start;
+}
+.cat-grid > li {
+  display: flex;
+}
+.car-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 12px;
+}
+.car-card-head {
+  display: flex;
+  /* the heart sits at the inline-start edge and the brand mark at the
+     inline-end edge, as the owner's mockup draws them */
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+}
+.car-logo {
+  height: 24px;
+  width: auto;
+  max-width: 74px;
+  object-fit: contain;
+}
+/* A card whose car has no photograph yet: no picture box at all, so the card
+   closes up around its name, year and spec row instead of leaving a hole. */
+.car-card.no-media {
+  gap: 6px;
+  min-height: 0;
+}
+.car-card.no-media .car-name {
+  margin-top: 2px;
+}
+
+/* The owner's rule for every card picture: the whole car shows, roof to wheels,
+   nothing eaten by the frame. So the picture is fitted inside a fixed box on a
+   backdrop the same colour as the card, never filled and cropped. */
+.car-media {
+  aspect-ratio: 24 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0b0c10;
+}
+.car-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.car-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.car-name {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.car-year {
+  margin: 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+}
+.car-specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: rgb(255 255 255 / 68%);
+}
+.car-specs li {
+  border: 1px solid var(--yc-line);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.car-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-block;
+  border: 1px solid var(--yc-red);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #fff;
+  text-decoration: none;
+}
+.fav-btn {
+  background: none;
+  border: 0;
+  padding: 4px;
+  line-height: 0;
+  cursor: pointer;
+  color: rgb(255 255 255 / 82%);
+}
+.fav-btn[aria-pressed='true'] {
+  color: var(--yc-red);
+}
+
+/* ---- favourites page ---- */
+.fav-title {
+  margin: 28px 0 6px;
+  font-size: clamp(26px, 3vw, 40px);
+}
+.fav-lede {
+  margin: 0 0 6px;
+  color: rgb(255 255 255 / 70%);
+}
+.fav-empty {
+  padding: 34px 0 40px;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  color: rgb(255 255 255 / 70%);
+}
+
+/* ---- the phone bottom bar ---- */
+.cat-tabs,
+.cat-tabs-spacer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .cat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cat-actions {
+    grid-column: 1 / -1;
+  }
+  .cat-actions .cat-more,
+  .cat-actions .cat-search {
+    flex: 1;
+  }
+  .cat-filters {
+    margin-top: -46px;
+    padding: 14px;
+  }
+  .cat-hero {
+    padding: 34px var(--w-gutter) 74px;
+  }
+  /* the reference's phone heading is one line inside the gutter; at the laptop
+     size it overruns the band and gets clipped */
+  .cat-hero h1 {
+    font-size: 23px;
+    line-height: 1.45;
+  }
+  .cat-hero p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .car-card {
+    padding: 10px;
+  }
+  .car-name {
+    font-size: 15px;
+  }
+  .car-logo {
+    height: 20px;
+    max-width: 56px;
+  }
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    background: #0a0b0e;
+    border-top: 1px solid var(--yc-line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .cat-tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 0;
+    font-size: 11px;
+    text-decoration: none;
+    color: rgb(255 255 255 / 60%);
+  }
+  .cat-tabs a[aria-current='page'] {
+    color: var(--yc-red-text);
+  }
+  .cat-tabs-spacer {
+    display: block;
+    height: 62px;
+  }
+  /* The bar is fixed, so the page has to end below the footer rather than at
+     it: without this the footer's own bottom edge and its rounded corner stay
+     behind the bar forever, even scrolled all the way down. */
+  body:has(.cat-tabs) footer {
+    margin-bottom: calc(62px + 14px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Not only the footer: the bar is fixed over the page, so the content itself
+     keeps clear of it. A wrapped row of trim chips, a strip of wheel tiles or a
+     last row of the spec table must never end up half under the bar. */
+  body:has(.cat-tabs) main {
+    padding-bottom: calc(62px + 14px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ============ CAR DETAIL (owner reference, 2026-12-07) ============ */
+/* The owner's car page: the car over the dark band with the year and the name
+   beside it, then the four tabs and the row list, with the brand card at the
+   side and the sources underneath. Every value comes from the car's own record;
+   a field the manufacturer did not publish is written out as such. */
+
+.car-hero {
+  position: relative;
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 26px var(--w-gutter) 30px;
+  background: #060607;
+  border-bottom: 1px solid var(--yc-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.car-hero-media {
+  background: #060607;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.car-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.car-hero-copy {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.car-hero-copy .crumb {
+  margin: 0;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.car-hero-copy .crumb a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+.car-hero-copy h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.25;
+}
+.car-sub {
+  margin: 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / 62%);
+}
+
+.car-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  margin: 22px 0 18px;
+  align-items: start;
+}
+
+.spec-card {
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 14px;
+}
+.spec-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.spec-tab {
+  border: 1px solid var(--yc-line);
+  background: #0a0b0f;
+  color: rgb(255 255 255 / 75%);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.spec-tab[aria-selected='true'] {
+  background: var(--yc-red);
+  border-color: var(--yc-red);
+  color: #fff;
+}
+.spec-rows {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgb(255 255 255 / 3%);
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.spec-row dt {
+  font-size: 13px;
+  color: rgb(255 255 255 / 62%);
+}
+.spec-row dd {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.spec-empty {
+  margin: 6px 2px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+}
+
+.brand-card {
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+}
+.brand-mark {
+  height: 64px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+.brand-name {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.06em;
+}
+.brand-line {
+  margin: 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / 78%);
+}
+.brand-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  font-size: 12px;
+  color: rgb(255 255 255 / 62%);
+}
+.brand-facts li {
+  border: 1px solid var(--yc-line);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.brand-card .car-cta {
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.source-card {
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 16px 18px;
+  margin-bottom: 26px;
+}
+.source-card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.source-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 70%);
+}
+
+@media (max-width: 900px) {
+  .car-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px var(--w-gutter) 22px;
+    gap: 14px;
+  }
+  .car-hero-copy h1 {
+    font-size: 22px;
+  }
+  .car-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .spec-tab {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .spec-row {
+    padding: 9px 12px;
+  }
+  .spec-row dd {
+    font-size: 16px;
+  }
+  .brand-mark {
+    height: 48px;
+  }
+}
+
+/* ============ COMPARE (owner reference, 2026-12-07) ============ */
+/* The car-against-car page: the two cars either side of the VS badge, then the
+   four tabs over rows that hold both cars' values. The studio's build-against-
+   build comparison keeps its own page at /studio/compare. */
+
+.cmp-hero {
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 26px var(--w-gutter) 22px;
+  background: #060607;
+  border-bottom: 1px solid var(--yc-line);
+}
+.cmp-hero .crumb {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.cmp-hero .crumb a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+.cmp-hero h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.25;
+}
+
+.cmp-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+.cmp-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0b0c10;
+  padding: 12px;
+  min-height: 150px;
+}
+.cmp-shot {
+  border-radius: 10px;
+  background: #08090c;
+  aspect-ratio: 24 / 10;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.cmp-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cmp-noshot {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 45%);
+  text-align: center;
+  padding: 0 8px;
+}
+.cmp-meta {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+.cmp-name {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.cmp-logo {
+  height: 26px;
+  width: auto;
+  max-width: 90px;
+  object-fit: contain;
+}
+.cmp-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.cmp-chip {
+  border: 1px solid var(--yc-line);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  color: rgb(255 255 255 / 70%);
+  text-decoration: none;
+}
+.cmp-vs {
+  justify-self: center;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--yc-red);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 0 0 26px rgb(216 0 24 / 45%);
+}
+.cmp-empty {
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 50%);
+  font-size: 13px;
+}
+
+.cmp-card {
+  margin-bottom: 26px;
+}
+.cmp-rows {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.cmp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  background: rgb(255 255 255 / 3%);
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.cmp-row dt {
+  font-size: 13px;
+  color: rgb(255 255 255 / 62%);
+}
+.cmp-row dd {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+}
+.cmp-row .cmp-a {
+  border-inline-end: 1px solid rgb(216 0 24 / 45%);
+  padding-inline-end: 10px;
+}
+
+@media (max-width: 900px) {
+  .cmp-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .cmp-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cmp-vs {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+  .cmp-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .cmp-row dt {
+    font-size: 11px;
+  }
+  .cmp-row dd {
+    font-size: 14px;
+  }
+}
+
+/* ============ STUDIO (owner reference, 2026-12-07) ============ */
+/* The studio entrance: the two controls over the still on its lit platform, the four
+   cards that say what the viewer does, then the model credits. The still keeps its own
+   pixel size and the viewer still loads only on the launch control. */
+
+.std-hero {
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 40px var(--w-gutter) 34px;
+  background: radial-gradient(120% 60% at 50% -10%, rgb(216 0 24 / 22%), transparent 62%), #060607;
+  border-bottom: 1px solid var(--yc-line);
+  text-align: center;
+}
+.std-hero h1 {
+  margin: 0 auto;
+  max-width: 18ch;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.std-sub {
+  margin: 14px auto 0;
+  max-width: 48ch;
+  font-size: 15px;
+  color: rgb(255 255 255 / 62%);
+}
+
+.std-launch {
+  display: block;
+}
+.std-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 24px 0 0;
+}
+.std-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.std-btn:hover {
+  border-color: rgb(255 255 255 / 60%);
+}
+.std-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  box-shadow: 0 12px 30px rgb(216 0 24 / 38%);
+  font-weight: 700;
+}
+.std-play {
+  font-size: 10px;
+}
+
+/* The still sits on a lit disc: a soft red pool of light under the car and a thin ring
+   at floor level, with the image's own grey studio wall faded into the page black. */
+.std-stage {
+  position: relative;
+  margin: 30px auto 30px;
+  max-width: 900px;
+  isolation: isolate;
+}
+.std-stage::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  bottom: 4%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(216 0 24 / 50%), transparent 74%);
+  filter: blur(26px);
+  z-index: 1;
+  pointer-events: none;
+}
+/* The still's own studio wall is a flat grey. These fades sink its top and both sides
+   into the page black, so what is left is the car on its lit disc inside a dark room
+   instead of a grey rectangle pasted on the page. */
+.std-stage::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background:
+    linear-gradient(
+      180deg,
+      #060607 0%,
+      rgb(6 6 7 / 94%) 12%,
+      rgb(6 6 7 / 46%) 30%,
+      transparent 50%
+    ),
+    linear-gradient(90deg, #060607 0%, transparent 20%, transparent 80%, #060607 100%),
+    radial-gradient(64% 72% at 50% 66%, transparent 30%, #060607 80%);
+  pointer-events: none;
+  z-index: 2;
+}
+.std-ring {
+  position: absolute;
+  inset-inline: 26%;
+  bottom: 12%;
+  height: 26%;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 32%);
+  box-shadow: 0 0 40px rgb(216 0 24 / 60%) inset;
+  z-index: 3;
+  pointer-events: none;
+}
+.std-stage-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(1.18) contrast(1.08) brightness(0.72);
+}
+.std-hint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 45%);
+}
+.std-note {
+  margin: 6px auto 0;
+  max-width: 62ch;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 40%);
+}
+.std-note strong {
+  color: rgb(255 255 255 / 70%);
+}
+
+.std-features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 34px;
+  padding: 0;
+}
+.std-feature {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  border: 1px solid var(--yc-line);
+  border-radius: 14px;
+  background: #0b0c10;
+  color: rgb(255 255 255 / 85%);
+  font-size: 13px;
+  text-align: center;
+}
+.std-feature svg {
+  color: #fff;
+}
+
+.std-credits {
+  border-top: 1px solid var(--yc-line);
+  padding-top: 22px;
+}
+.std-credits h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 28px);
+  text-align: center;
+}
+.std-credits-note {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 50%);
+  text-align: center;
+}
+.std-credits .credits li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .std-hero {
+    padding: 26px var(--w-gutter) 24px;
+  }
+  .std-hero h1 {
+    max-width: 100%;
+    font-size: clamp(28px, 8vw, 34px);
+  }
+  .std-sub {
+    font-size: 14px;
+  }
+  .std-actions {
+    margin-top: 18px;
+  }
+  .std-btn {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+  /* On a phone the whole still would leave the car the size of a stamp, so the still is
+     zoomed onto the car and clipped; the lit disc keeps its place under it. */
+  .std-stage {
+    margin: 18px auto 18px;
+    overflow: hidden;
+  }
+  .std-stage-img {
+    transform: scale(1.55);
+    transform-origin: 50% 58%;
+  }
+  .std-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0 26px;
+  }
+  .std-feature {
+    padding: 16px 10px;
+    font-size: 12px;
+  }
+}
+
+/* ============ AUTH (owner reference, 2026-12-07) ============ */
+/* The admin sign-in and the create-account screen share one frame: the still on one
+   side, the panel on the other, and the same field and button styling. The panel is the
+   first column in the DOM, so it stays on the reading side in both directions. */
+
+.auth-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  background: #060607;
+  min-height: 520px;
+}
+.auth-panel {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 56px clamp(24px, 4vw, 72px);
+}
+.auth-title {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.25;
+  font-weight: 800;
+}
+.auth-title em {
+  color: var(--yc-red);
+  font-style: normal;
+}
+.auth-lead {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 14px;
+  color: rgb(255 255 255 / 62%);
+}
+.auth-notice {
+  margin: 0;
+  max-width: 440px;
+  border: 1px solid rgb(216 0 24 / 45%);
+  border-radius: 12px;
+  background: rgb(216 0 24 / 10%);
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 78%);
+}
+.auth-form {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+}
+.auth-form .gap-field {
+  display: grid;
+  gap: 0;
+}
+/* The field names are the placeholders the owner's design shows inside the boxes; the
+   label stays in the DOM for screen readers. */
+.auth-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.auth-form .gap-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #0d0e12;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 14px;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  padding: 16px 18px;
+  background-repeat: no-repeat;
+  background-size: 20px 20px;
+}
+/* The icon sits on the start side of the field in both directions, so the text keeps
+   clear of it there too. */
+.auth-form .gap-input {
+  padding-inline-start: 52px;
+}
+[dir='rtl'] .auth-form .gap-input {
+  background-position: right 18px center;
+}
+[dir='ltr'] .auth-form .gap-input {
+  background-position: left 18px center;
+}
+.auth-form input[type='email'] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.6'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2.5'/%3E%3Cpath d='M3.5 7.5 12 13l8.5-5.5'/%3E%3C/svg%3E");
+}
+.auth-form input[autocomplete='name'] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.6'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5'/%3E%3C/svg%3E");
+}
+.auth-form input[type='password'] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.6'%3E%3Crect x='4.5' y='10' width='15' height='10' rx='2.5'/%3E%3Cpath d='M8 10V7.5a4 4 0 0 1 8 0V10'/%3E%3C/svg%3E");
+}
+.auth-form .gap-input::placeholder {
+  color: rgb(255 255 255 / 55%);
+}
+.auth-form .gap-input:focus-visible {
+  outline: 2px solid rgb(216 0 24 / 70%);
+  outline-offset: 1px;
+}
+.auth-form .gap-btn {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgb(216 0 24 / 32%);
+}
+.auth-form .gap-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.auth-alt {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+}
+.auth-alt a {
+  color: #fff;
+}
+.auth-media {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+}
+.auth-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auth-media {
+    order: -1;
+    height: 220px;
+    min-height: 0;
+  }
+  .auth-panel {
+    padding: 22px var(--w-gutter) 30px;
+  }
+  .auth-form,
+  .auth-notice {
+    max-width: 100%;
+  }
+}
+
+/* ============ ADMIN (owner reference, 2026-12-07) ============ */
+/* The admin shell: the sections sit in a panel inside the page gutters beside the
+   content on a wide screen, and on a phone they fold into القائمة so the content keeps
+   the full width and the title stays readable. The content sits in a framed panel with
+   the section title and its red mark. */
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+  max-width: var(--w-maxw);
+  margin: 0 auto;
+  padding: 30px var(--w-gutter) 60px;
+  min-height: 60vh;
+}
+.admin-sidebar {
+  position: sticky;
+  top: 86px;
+  border: 1px solid var(--yc-line);
+  border-radius: 14px;
+  background: #0a0b0e;
+  padding: 10px;
+}
+.admin-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.admin-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border-inline-start: 2px solid transparent;
+  color: rgb(255 255 255 / 72%);
+  font-size: 14px;
+  text-decoration: none;
+}
+.admin-nav a:hover {
+  background: rgb(255 255 255 / 5%);
+  color: #fff;
+}
+.admin-nav a svg {
+  flex: 0 0 auto;
+  color: rgb(255 255 255 / 55%);
+}
+.admin-nav a[aria-current='page'] {
+  background: rgb(216 0 24 / 14%);
+  border-inline-start-color: var(--yc-red);
+  color: #fff;
+  font-weight: 600;
+}
+.admin-nav a[aria-current='page'] svg {
+  color: var(--yc-red);
+}
+
+.admin-main {
+  min-width: 0;
+}
+.adm-frame {
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0a0b0e;
+  padding: 22px clamp(14px, 2vw, 26px) 26px;
+  box-shadow:
+    0 0 0 1px rgb(216 0 24 / 8%),
+    0 26px 60px rgb(0 0 0 / 55%);
+  overflow-x: auto;
+}
+.adm-frame h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-size: clamp(23px, 2.8vw, 36px);
+  line-height: 1.25;
+}
+.adm-frame h1::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 4px;
+  height: 0.95em;
+  border-radius: 2px;
+  background: var(--yc-red);
+  transform: skewX(-18deg);
+}
+
+.adm-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.adm-stat {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  border: 1px solid var(--yc-line);
+  border-radius: 14px;
+  background: #0d0e12;
+  padding: 18px 18px 16px;
+}
+.adm-stat svg {
+  color: var(--yc-red);
+}
+.adm-stat-label {
+  font-size: 13px;
+  color: rgb(255 255 255 / 62%);
+}
+.adm-stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+}
+.adm-stat-link {
+  margin-top: 4px;
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(216 0 24 / 80%);
+}
+.adm-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 55%);
+}
+.adm-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 34px 12px;
+  text-align: center;
+  color: rgb(255 255 255 / 70%);
+}
+.adm-empty p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.admin-toolbar label {
+  font-size: 13px;
+  color: rgb(255 255 255 / 62%);
+}
+.admin-toolbar select {
+  margin-inline-start: 6px;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.admin-table th {
+  text-align: start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(255 255 255 / 55%);
+  padding: 10px 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+.admin-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 6%);
+  vertical-align: middle;
+}
+.admin-table tr:hover td {
+  background: rgb(255 255 255 / 3%);
+}
+.admin-pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 65%);
+}
+
+.admin-drawer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px var(--w-gutter) 40px;
+  }
+  .admin-sidebar {
+    display: none;
+  }
+  .admin-drawer {
+    display: block;
+    border: 1px solid var(--yc-line);
+    border-radius: 12px;
+    background: #0a0b0e;
+  }
+  .admin-drawer > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .admin-drawer > summary::-webkit-details-marker {
+    display: none;
+  }
+  .admin-drawer[open] > summary {
+    border-bottom: 1px solid var(--yc-line);
+  }
+  .admin-drawer .admin-nav {
+    padding: 8px;
+  }
+  .adm-frame {
+    padding: 16px 14px 20px;
+  }
+  .adm-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm-stat-value {
+    font-size: 32px;
+  }
+  .admin-table {
+    min-width: 480px;
+  }
+}
+
+/* ============ MEASURE + 404 (no owner reference: drawn in the set's language) ============ */
+/* Neither page appears in the drawings. Both keep the set's parts: the dark band, the
+   framed panel, the red mark beside the title, the pill controls. */
+
+.msr-hero {
+  margin-inline: calc(var(--w-gutter) * -1);
+  padding: 26px var(--w-gutter) 24px;
+  background: #060607;
+  border-bottom: 1px solid var(--yc-line);
+}
+.msr-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 50%);
+}
+.msr-kicker code {
+  font-family: var(--w-font-mono);
+  font-size: 12px;
+  color: rgb(255 255 255 / 82%);
+}
+.msr-hero h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.2;
+}
+.msr-sub {
+  margin: 12px 0 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 62%);
+}
+.msr-chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.msr-chips li {
+  border: 1px solid var(--yc-line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 4%);
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 72%);
+}
+
+.msr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  align-items: start;
+  gap: 22px;
+  margin: 26px 0 10px;
+}
+.msr-panel,
+.msr-aside {
+  border: 1px solid var(--yc-line);
+  border-radius: 16px;
+  background: #0a0b0e;
+  padding: 20px clamp(14px, 2vw, 24px) 24px;
+}
+.msr-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: clamp(19px, 2vw, 26px);
+  line-height: 1.3;
+}
+.msr-panel h2::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 4px;
+  height: 0.95em;
+  border-radius: 2px;
+  background: var(--yc-red);
+  transform: skewX(-18deg);
+}
+.msr-aside h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.msr-aside ol {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 68%);
+}
+.msr-aside-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--yc-line);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 45%);
+}
+
+.msr-intro {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 66%);
+}
+.msr-pre-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.msr-dl {
+  margin: 0 0 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.msr-row {
+  border: 1px solid var(--yc-line);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 3%);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.msr-row dt {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+}
+.msr-row dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  word-break: break-word;
+}
+.msr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.msr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+.msr-btn:hover {
+  border-color: rgb(255 255 255 / 60%);
+}
+.msr-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  box-shadow: 0 12px 30px rgb(216 0 24 / 32%);
+  font-weight: 700;
+}
+.msr-copied {
+  font-size: 13px;
+  color: rgb(255 255 255 / 70%);
+}
+.msr-mount {
+  width: 100%;
+  height: 420px;
+  border-radius: 14px;
+  border: 1px solid var(--yc-line);
+  background: #08090c;
+  overflow: hidden;
+}
+.msr-phase {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / 72%);
+}
+.msr-results {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--yc-line);
+}
+.msr-h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.msr-res-list {
+  margin: 0 0 18px;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 72%);
+}
+.msr-json {
+  margin: 0 0 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--yc-line);
+  background: #08090c;
+  font-family: var(--w-font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: rgb(255 255 255 / 78%);
+  max-height: 320px;
+  overflow: auto;
+}
+.msr-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 45%);
+}
+.msr-stack {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  word-break: break-word;
+  color: rgb(255 255 255 / 50%);
+}
+
+/* ---- 404 ---- */
+.nf {
+  display: grid;
+  place-items: center;
+  padding: 40px 0 56px;
+}
+.nf-panel {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid var(--yc-line);
+  border-radius: 18px;
+  background: #0a0b0e;
+  padding: 34px clamp(20px, 3vw, 40px) 30px;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgb(216 0 24 / 10%),
+    0 30px 70px rgb(0 0 0 / 55%);
+  overflow: hidden;
+}
+.nf-panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--yc-red), transparent);
+}
+.nf-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgb(255 255 255 / 45%);
+}
+.nf-panel h1.nf-code {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 22%);
+}
+/* The sentence under the code. It is not the heading: the code is, so that the
+   h1 a visitor and a test read is 404 itself. It keeps the type the heading had
+   while the sentence was the heading. */
+.nf-panel .nf-title {
+  margin: 6px 0 0;
+  font-family: var(--w-font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+[dir='rtl'] .nf-panel .nf-title {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.22;
+}
+.nf-body {
+  margin: 12px auto 0;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgb(255 255 255 / 62%);
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 22px 0 0;
+}
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  padding: 11px 26px;
+  text-decoration: none;
+}
+.nf-btn:hover {
+  border-color: rgb(255 255 255 / 60%);
+}
+.nf-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(180deg, #e8102a, #ab0016);
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgb(216 0 24 / 32%);
+}
+.nf-hint {
+  margin: 18px 0 0;
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 42%);
+}
+
+@media (max-width: 1000px) {
+  .msr-grid {
+    grid-template-columns: 1fr;
+  }
+  .msr-dl {
+    grid-template-columns: 1fr;
+  }
+  .msr-mount {
+    height: 300px;
+  }
+  .nf {
+    padding: 24px 0 40px;
+  }
+}
+
+/* The credit line a sourced car photograph carries, wherever the picture is
+   published. It names the author and the licence and links the source. */
+.car-credit {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 45%);
+  overflow-wrap: anywhere;
+  /* Two lines, always reserved, so a card with a sourced picture and a card
+     without one keep the same height in the grid. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 30px;
+}
+.car-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Blocks that sit below the fold on the studio page: the browser skips their layout and
+   paint until they scroll into view, which keeps the first paint's main-thread work to
+   the hero. The intrinsic size keeps the scrollbar and the page height stable. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+/* ==========================================================================
+ * Approved design, 2026-12-08: the chrome and the shared primitives.
+ *
+ * Values are the approved mockups' own, carried through the --v-* tokens in
+ * packages/ui/src/tokens.css, where each text pairing's contrast ratio is
+ * recorded. This block sits last on purpose: it is the identity every page
+ * now wears, and the blocks above it stay for the pages the later steps have
+ * not rebuilt yet.
+ * ======================================================================== */
+
+/* ---- Header ---- */
+.top {
+  position: relative;
+  z-index: 5;
+  height: var(--v-header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--v-gutter);
+  background: linear-gradient(var(--v-header-1), var(--v-header-2));
+  border-bottom: 1px solid var(--v-red-accent);
+  box-shadow: 0 2px 24px var(--v-glow);
+  border-radius: 0 0 var(--v-r-chrome) var(--v-r-chrome);
+}
+.top .inner {
+  max-width: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  gap: 24px;
+}
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-height: 44px;
+  padding-inline-end: 0;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v-fg);
+}
+/* The approved wordmark: a red arc over VIS|ON with the I in red. The arc is
+   decorative and drawn here rather than shipped as an image. */
+.brand-arc {
+  display: block;
+  width: 46px;
+  height: 12px;
+  border-top: 3px solid var(--v-red);
+  border-radius: 30px 30px 0 0;
+  margin-bottom: 2px;
+}
+.brand-word {
+  font-family: var(--v-font-brand);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 1px;
+  direction: ltr;
+  color: var(--v-fg);
+}
+.brand-word b {
+  color: var(--v-red);
+  font-weight: 800;
+}
+.brand svg {
+  display: none;
+}
+.links {
+  gap: 44px;
+  font-family: var(--v-font-body);
+  font-size: var(--v-fs-nav);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v-nav);
+}
+.links a {
+  min-height: 44px;
+  padding: 8px 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--v-nav);
+}
+.links a:hover {
+  color: var(--v-fg);
+  background: none;
+}
+.links a[aria-current='page'] {
+  color: var(--v-red-accent);
+  border-bottom-color: var(--v-red-accent);
+}
+.links a[aria-current='page']::after {
+  content: none;
+}
+.lang {
+  min-width: 0;
+  min-height: 44px;
+  margin-block: 0;
+  gap: 0;
+  padding: 9px 22px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-pill);
+  background: #101012;
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.lang:hover {
+  border-color: var(--v-red-accent);
+  color: var(--v-fg);
+}
+.lang svg {
+  display: none;
+}
+
+/* ---- Footer: the header mirrored, red rule on top ---- */
+footer {
+  margin-top: 0;
+  padding: 34px var(--v-gutter);
+  background: var(--v-footer);
+  border-top: 1px solid var(--v-red-accent);
+  box-shadow: 0 -2px 22px rgb(255 30 10 / 45%);
+  border-radius: var(--v-r-chrome) var(--v-r-chrome) 0 0;
+}
+.foot {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--v-fg-2);
+}
+.foot-rights,
+.foot-note {
+  margin: 0;
+  color: var(--v-fg-2);
+}
+.foot-note {
+  max-width: 380px;
+}
+.foot .foot-links {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--v-fg-2);
+}
+.foot .foot-links li {
+  padding-inline-start: 26px;
+  border-inline-start: 2px solid var(--v-red);
+}
+/* The red rule separates one link from the next. While the footer carries a
+   single link there is nothing to separate, and the rule reads as a stray bar. */
+.foot .foot-links li:only-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.foot .foot-links a {
+  min-height: 24px;
+  color: var(--v-fg-2);
+}
+.foot .foot-links a:hover {
+  color: var(--v-fg);
+}
+
+/* ---- Shared primitives: button, chip, tag ---- */
+.v-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 15px 36px;
+  border: 0;
+  border-radius: var(--v-r-pill);
+  background: linear-gradient(var(--v-btn-1), var(--v-btn-2));
+  box-shadow: 0 0 28px var(--v-glow);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v-btn:hover {
+  background: linear-gradient(var(--v-btn-2), var(--v-btn-1));
+}
+.v-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 9px 20px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-pill);
+  background: rgb(12 12 14 / 85%);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.v-chip[data-on='true'] {
+  border-color: var(--v-red-accent);
+  background: #240a08;
+  box-shadow: 0 0 14px rgb(255 30 10 / 50%);
+}
+.v-chip[data-tone='ok'] {
+  border-color: var(--v-ok-line);
+  background: var(--v-ok-bg);
+  color: var(--v-ok-fg);
+}
+.v-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--v-tag-line);
+  border-radius: 6px;
+  background: var(--v-tag-bg);
+  color: var(--v-tag-fg);
+  font-family: var(--v-font-body);
+  font-size: 12px;
+}
+
+/* ---- Below 760px: the chrome stacks, the nav moves into the menu ---- */
+@media (max-width: 760px) {
+  .top {
+    height: auto;
+    padding: 12px 20px;
+    border-radius: 0 0 20px 20px;
+  }
+  .brand-arc {
+    width: 36px;
+    height: 10px;
+    border-top-width: 2px;
+  }
+  .brand-word {
+    font-size: 26px;
+    /* The red I is a single bar, so its own sidebearings read as a space at this
+       size and the name looks like "VIS ON". The word closes up by the width of
+       those sidebearings; the letter itself is untouched. */
+    letter-spacing: 0;
+  }
+  .brand-word b {
+    margin: 0 -0.045em;
+  }
+  .lang {
+    min-height: 40px;
+    padding: 7px 16px;
+    font-size: 14px;
+  }
+  footer {
+    padding: 26px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 13px;
+  }
+  .foot-note {
+    max-width: none;
+  }
+  .foot .foot-links {
+    font-size: 13px;
+  }
+  .foot .foot-links li {
+    padding-inline-start: 16px;
+  }
+}
+
+/* ==========================================================================
+ * Catalogue, per the approved mockups 03 and 04: the band, the filter card,
+ * the result row and the car card. Every colour, radius and size comes from
+ * the --v-* tokens.
+ * ======================================================================== */
+
+/* ---- The band: full-bleed, no photograph until a licensed one exists ---- */
+.v-band {
+  margin-inline: calc(var(--v-gutter) * -1);
+  padding: 46px var(--v-gutter) 104px;
+  background:
+    radial-gradient(120% 160% at 85% -30%, rgb(255 42 26 / 16%), transparent 62%),
+    linear-gradient(#0a0a0c, var(--v-page));
+  border-bottom: 1px solid rgb(255 42 26 / 22%);
+  border-radius: 0 0 var(--v-r-panel) var(--v-r-panel);
+}
+.v-band-inner {
+  max-width: var(--v-maxw);
+  margin: 0 auto;
+}
+.v-band h1 {
+  margin: 0 0 6px;
+  font-family: var(--v-font-body);
+  font-size: var(--v-fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--v-fg);
+}
+.v-band p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--v-fg-2);
+}
+
+/* ---- The filter card, overlapping the band ---- */
+.cat-body {
+  position: relative;
+}
+.cat-filters {
+  position: relative;
+  z-index: 3;
+  margin: -64px 0 0;
+  padding: 22px;
+  background: var(--v-filter);
+  border: 1px solid var(--v-filter-line);
+  border-radius: var(--v-r-panel);
+  box-shadow: 0 0 30px var(--v-glow-soft);
+}
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.cat-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--v-fg-4);
+}
+.cat-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-field);
+  background: var(--v-field);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 15px;
+}
+.cat-field select:disabled {
+  opacity: 0.4;
+}
+.cat-field .cat-why {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--v-fg-5);
+}
+
+/* The quick picks are a second row inside the same card: the owner asked that the
+   filters never leave a visitor lost, and these are the shortcuts that keep a
+   three-click search at one. */
+.cat-quick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v-card-line);
+}
+.cat-quick-label {
+  font-size: 13px;
+  color: var(--v-fg-4);
+  margin-inline-end: 4px;
+}
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 18px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-pill);
+  background: rgb(12 12 14 / 85%);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+.cat-chip[aria-pressed='true'] {
+  border-color: var(--v-red-accent);
+  background: #240a08;
+  box-shadow: 0 0 14px rgb(255 30 10 / 50%);
+}
+.cat-chip[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cat-applied {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v-card-line);
+  font-size: 14px;
+  color: var(--v-fg-4);
+}
+.cat-applied .v-chip {
+  min-height: 30px;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+.cat-clear {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--v-red-text);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---- Result row ---- */
+.cat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 26px 0 18px;
+  color: var(--v-fg-2);
+  font-size: 15px;
+}
+.cat-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--v-fg-4);
+}
+.cat-sort select {
+  padding: 8px 12px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-field);
+  background: var(--v-field);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 14px;
+}
+
+/* ---- The car card ---- */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--v-gap-card);
+  margin: 0 0 60px;
+  /* every card in a row ends on the same line, with or without a photograph */
+  align-items: stretch;
+  padding: 0;
+  list-style: none;
+}
+.cat-grid > li {
+  display: flex;
+}
+.v-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--v-card);
+  border: 1px solid var(--v-card-line);
+  border-radius: var(--v-r-card);
+  overflow: hidden;
+}
+.v-card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 10px;
+  background: radial-gradient(70% 90% at 50% 110%, rgb(255 42 26 / 22%), transparent 70%), #08080a;
+  border-bottom: 1px solid rgb(255 42 26 / 33%);
+}
+.v-card-media-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+/* Fit, never fill: the whole car stays in frame, roof to wheels. */
+.v-card-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.v-card-nophoto {
+  font-size: 13px;
+  color: var(--v-fg-5);
+  text-align: center;
+  padding: 0 12px;
+}
+.v-card-media .fav-btn {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--v-field-line);
+  border-radius: 50%;
+  background: rgb(12 12 14 / 85%);
+  color: var(--v-fg-2);
+  cursor: pointer;
+}
+.v-card-media .fav-btn[aria-pressed='true'] {
+  color: var(--v-red-accent);
+  border-color: var(--v-red-accent);
+}
+.v-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+.v-card-name {
+  margin: 0;
+  font-family: var(--v-font-latin);
+  font-size: var(--v-fs-card);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--v-fg);
+}
+.v-card-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.v-card-name a:hover {
+  color: var(--v-red-accent);
+}
+.v-card-trims {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v-fg-4);
+}
+.v-card-trim {
+  margin: 0;
+  font-family: var(--v-font-latin);
+  font-size: 13px;
+  color: var(--v-fg-4);
+}
+.v-card-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v-card-chips .v-chip {
+  min-height: 26px;
+  padding: 4px 11px;
+  font-size: 12px;
+  cursor: default;
+}
+.v-card-count {
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.v-card-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--v-fg-5);
+}
+.v-card-credit {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--v-fg-6);
+}
+.v-card-credit a {
+  color: var(--v-fg-4);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cat-empty {
+  margin: 0 0 60px;
+  color: var(--v-fg-4);
+}
+
+@media (max-width: 1100px) {
+  .cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v-band {
+    padding: 34px var(--v-gutter) 88px;
+  }
+}
+@media (max-width: 600px) {
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .cat-filters {
+    margin-top: -48px;
+    padding: 16px;
+  }
+  .cat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v-band h1 {
+    font-size: 32px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The model page: the catalogue card's model, with its trims and their specs. */
+.model-body {
+  display: grid;
+  gap: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+.model-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--v-card);
+  border: 1px solid var(--v-card-line);
+  border-radius: var(--v-r-card);
+}
+.model-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* 31 of the 35 models have no licensed photograph yet. Reserving a car-sized
+   16:10 panel for the sentence that says so pushed the trims and the spec table
+   almost a screen down, so an empty box collapses to the height of its own
+   sentence. A model with a photograph keeps the full panel. */
+.model-photo:has(.v-card-nophoto) {
+  aspect-ratio: auto;
+  padding: 22px 16px;
+}
+.model-h2 {
+  margin: 26px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--v-fg-2);
+}
+.model-trims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-trims a {
+  text-decoration: none;
+}
+.model-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+.model-spec {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--v-card-line);
+}
+.model-spec dt {
+  font-size: 14px;
+  color: var(--v-fg-4);
+}
+.model-spec dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--v-fg-2);
+}
+.model-spec dd [data-latin] {
+  font-family: var(--v-font-latin);
+}
+.model-missing {
+  color: var(--v-fg-6);
+}
+.model-back {
+  justify-self: start;
+  margin-top: 24px;
+  color: var(--v-fg-3);
+}
+@media (max-width: 900px) {
+  .model-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The modifications page: one preview, five parts, one strip of options. */
+.mods-body {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 30px 64px 44px;
+}
+.mods-stage {
+  position: relative;
+  /* Sized to the photograph it shows (1200x800), not to the 3D canvas the mockup
+     assumed: at 1440 the old fixed height left two dead columns beside the car. */
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  border: 1px solid #2a1210;
+  border-radius: 22px;
+  /* No photograph here any more: the licensed one was withdrawn from the build
+     (internal/review/removed-images), so the stage is the plain card and the
+     no-photo line sits in the middle of it. Nothing is requested from a path
+     that no longer exists. */
+  background: var(--v-card);
+  box-shadow: 0 0 40px rgba(255, 30, 10, 0.25);
+}
+.mods-stage-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--v-fg-3);
+  font-size: 15px;
+}
+.mods-sel {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 18px;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: var(--v-fg-2);
+  background: rgba(12, 12, 14, 0.85);
+  border: 1px solid #3a3a3e;
+  border-radius: 30px;
+}
+.mods-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mods-tab {
+  white-space: nowrap;
+  padding: 10px 24px;
+  font-size: 16px;
+  color: var(--v-fg-3);
+  background: #0e0e11;
+  border: 1px solid #333;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.mods-tab[data-on='true'] {
+  color: var(--v-fg);
+  background: #240a08;
+  border-color: #ff2a1a;
+  box-shadow: 0 0 14px rgba(255, 30, 10, 0.5);
+}
+.mods-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: var(--v-fg-3);
+}
+/* The two circles beside the hint, as the reference design draws them. */
+.mods-strip-arrows {
+  display: flex;
+  gap: 8px;
+  direction: ltr;
+}
+.mods-strip-arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0 0 2px;
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.mods-strip-arrow:hover:not(:disabled) {
+  color: #ff2a1a;
+  border-color: #ff2a1a;
+}
+.mods-strip-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mods-strip-arrow:focus-visible {
+  outline: 2px solid #ff2a1a;
+  outline-offset: 2px;
+}
+.mods-strip {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+.mods-strip > li {
+  scroll-snap-align: start;
+}
+.mods-tile {
+  display: block;
+  width: 190px;
+  padding: 10px;
+  text-align: center;
+  color: inherit;
+  background: #0c0c0e;
+  border: 1px solid #26262a;
+  border-radius: 16px;
+  cursor: pointer;
+  position: relative;
+}
+.mods-tile[data-on='true'] {
+  border-color: #ff2a1a;
+  box-shadow: 0 0 18px rgba(255, 30, 10, 0.55);
+}
+.mods-tile[data-on='true']::after {
+  content: '✓';
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e5200f;
+  font-size: 15px;
+  line-height: 26px;
+}
+.mods-tile-im {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--v-fg-5);
+  background: #111;
+}
+.mods-tile b {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mods-tile small {
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.mods-tile-nophoto {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.mods-tile-detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--v-fg-6);
+}
+.mods-credit {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.mods-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.mods-empty,
+.mods-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--v-fg-5);
+}
+@media (max-width: 760px) {
+  .mods-body {
+    padding: 20px 20px 32px;
+  }
+  /* No fixed height here: the old 260px box was taller than the photograph's own
+     ratio at this width, so the picture was cropped to fill it. The box keeps the
+     photo's 3:2 and the picture is fitted inside it, whole. */
+  .mods-stage {
+    background-size: contain;
+  }
+  /* The chip used to sit on the white bodywork here. A near-opaque backdrop holds
+     the label against the car instead of over a dark corner. */
+  .mods-sel {
+    background: rgba(10, 10, 12, 0.94);
+    border-color: #4a4a50;
+  }
+  .mods-tile {
+    width: 150px;
+  }
+  .mods-strip-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+  .mods-tile-im {
+    height: 110px;
+  }
+}

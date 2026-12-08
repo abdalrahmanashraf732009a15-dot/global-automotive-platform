@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { apiWithAuth } from '@/lib/server-auth';
+import { AdminNav, type AdminNavItem } from '@/components/AdminNav';
 
 // Session-gated: never prerender this route at build time.
 export const dynamic = 'force-dynamic';
@@ -23,33 +23,55 @@ export default async function AdminLayout({
   if (res.status === 401) redirect(`/${locale}/login`);
   const forbidden = res.status === 403;
 
-  const nav = [
-    { href: `/${locale}/admin`, label: t('nav.dashboard' as never) },
-    { href: `/${locale}/admin/parts`, label: t('nav.parts' as never) },
-    { href: `/${locale}/admin/users`, label: t('nav.users' as never) },
-    { href: `/${locale}/admin/moderation`, label: t('nav.moderation' as never) },
+  const nav: AdminNavItem[] = [
+    {
+      href: `/${locale}/admin`,
+      label: t('nav.dashboard' as never),
+      icon: 'dashboard',
+      exact: true,
+    },
+    { href: `/${locale}/admin/parts`, label: t('nav.parts' as never), icon: 'parts' },
+    { href: `/${locale}/admin/users`, label: t('nav.users' as never), icon: 'users' },
+    {
+      href: `/${locale}/admin/moderation`,
+      label: t('nav.moderation' as never),
+      icon: 'moderation',
+    },
   ];
 
   return (
     <div className="admin-shell">
-      <aside className="admin-sidebar" aria-label={t('nav.label' as never)}>
-        <nav>
-          <ul>
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href}>{n.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      {/* Wide screens: the sidebar sits inside the page gutters, beside the content. */}
+      <aside className="admin-sidebar">
+        <AdminNav items={nav} label={t('nav.label' as never)} />
       </aside>
       <main className="admin-main">
+        {/* Narrow screens: the same list opens from القائمة, and the content keeps the
+            full width instead of being pushed off the screen by a sidebar. */}
+        <details className="admin-drawer">
+          <summary>
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <span>{t('nav.menu' as never)}</span>
+          </summary>
+          <AdminNav items={nav} label={t('nav.label' as never)} />
+        </details>
         {forbidden ? (
           <p role="alert" className="gap-alert" data-tone="error">
             {t('forbidden' as never)}
           </p>
         ) : (
-          children
+          <div className="adm-frame">{children}</div>
         )}
       </main>
     </div>

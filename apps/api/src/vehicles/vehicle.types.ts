@@ -29,7 +29,7 @@ export class VehicleSource {
 export class VehicleDetail extends VehicleSummary {
   @ApiProperty() market!: string;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
-  @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
+  @ApiProperty({ type: Object, nullable: true }) drivetrain!: Record<string, unknown> | null;
   @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<
     string,
     unknown

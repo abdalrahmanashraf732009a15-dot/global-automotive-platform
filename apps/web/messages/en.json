@@ -1,5 +1,5 @@
 {
-  "brand": "YOUR CAR",
+  "brand": "VISION",
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -14,16 +14,90 @@
   },
   "cars": {
     "title": "Cars",
-    "count": "{count} cars",
+    "count": {
+      "zero": "No cars",
+      "one": "1 car",
+      "two": "2 cars",
+      "few": "{count} cars",
+      "many": "{count} cars",
+      "other": "{count} cars"
+    },
     "empty": "No cars match.",
     "level": "Content level {level}",
     "verified": "Verified",
     "year": "Year",
     "make": "Make",
     "all": "All",
-    "specsComplete": "specs complete"
+    "specsComplete": "specs complete",
+    "heroTitle1": "Find",
+    "heroTitle2": "your perfect car",
+    "heroLede": "Search the catalogue with the filters below.",
+    "brand": "Make",
+    "model": "Model",
+    "fuel": "Fuel",
+    "transmission": "Transmission",
+    "yearLabel": "Year",
+    "price": "Approx. price",
+    "allBrands": "All makes",
+    "allModels": "All models",
+    "allFuels": "All types",
+    "allTrans": "All types",
+    "allYears": "All years",
+    "anyPrice": "Any price",
+    "moreFilters": "More filters",
+    "search": "Search",
+    "quick": "Quick picks",
+    "chipRecent": "Under 5 years",
+    "chipLowKm": "Under 100,000 km",
+    "chipSport": "Sport spec",
+    "chipFamily": "Family cars",
+    "chipEconomy": "Economy cars",
+    "showCount": {
+      "zero": "Showing 0 cars",
+      "one": "Showing 1 car",
+      "two": "Showing 2 cars",
+      "few": "Showing {count} cars",
+      "many": "Showing {count} cars",
+      "other": "Showing {count} cars"
+    },
+    "sortBy": "Sort by:",
+    "sortNewest": "Newest",
+    "sortOldest": "Oldest",
+    "sortName": "Name",
+    "details": "View details",
+    "save": "Save to favourites",
+    "saved": "Saved",
+    "noData": "Fuel, transmission, year and price are not recorded yet, so those menus are disabled.",
+    "noMileage": "Mileage is not recorded yet.",
+    "noSpecs": "No specs",
+    "modelLevel": "Model-level specs",
+    "tabsLabel": "Quick navigation",
+    "tabFavorites": "Favourites",
+    "tabCompare": "Compare",
+    "tabCars": "Cars",
+    "tabFilter": "Filter",
+    "tabHome": "Home",
+    "photoCredit": "Photo: {author}, {license}.",
+    "bandTitle": "Catalog",
+    "bandSubtitle": "Cars with sourced specifications",
+    "sourced": "Every field has a source",
+    "needsSource": "Needs a second source",
+    "photoRepresentsModel": "The photo shows this model, not the exact trim on this card.",
+    "noPhotoYet": "No licensed photo for this model yet.",
+    "applied": "Applied filters:",
+    "clearAll": "Clear all",
+    "removeFilter": "Remove filter",
+    "photoSource": "Source",
+    "noDataShort": "No data yet",
+    "photoBy": "Photo: {author}",
+    "trims": {
+      "one": "1 trim",
+      "other": "{count} trims"
+    },
+    "trimsSourced": "{sourced} of {total} trims fully sourced"
   },
   "car": {
+    "photoGenerated": "An illustrative image of the model, generated with a computer, not a photograph of the car.",
     "back": "All cars",
     "engine": "Engine",
     "dimensions": "Dimensions",
@@ -39,7 +113,70 @@
     "width": "Width (mm)",
     "height": "Height (mm)",
     "wheelbase": "Wheelbase (mm)",
-    "notFound": "Car not found"
+    "notFound": "Car not found",
+    "subtitle": "The car's details and specifications",
+    "tabBasics": "Main specs",
+    "tabDims": "Dimensions",
+    "tabEngine": "Engine and performance",
+    "tabFeatures": "Features",
+    "transmission": "Transmission",
+    "drive": "Drivetrain",
+    "fuel": "Fuel economy",
+    "fuelTank": "Fuel tank",
+    "engineEmpty": "No further engine fields are recorded for this car.",
+    "photoCredit": "Photo: {author}, {license}.",
+    "engName": "Engine",
+    "engLayout": "Layout",
+    "engAspiration": "Aspiration",
+    "engFuelType": "Fuel type",
+    "engPowerKw": "Power (kW)",
+    "engMaxRpm": "Max rpm",
+    "engEmissions": "Emissions standard",
+    "featuresEmpty": "No features are recorded for this car yet.",
+    "sourcesCta": "Data sources",
+    "noSources": "No sources are recorded for this car.",
+    "fields": {
+      "body_style": "Body style",
+      "fuel_type": "Fuel type",
+      "electrification": "Electrification",
+      "displacement_l": "Displacement (L)",
+      "displacement_cc": "Displacement (cc)",
+      "cylinders": "Cylinders",
+      "engine_description": "Engine",
+      "power_hp": "Power (hp)",
+      "power_basis": "Power basis",
+      "power_ps": "Power (PS)",
+      "torque_nm": "Torque (Nm)",
+      "torque_basis": "Torque basis",
+      "torque_front_nm": "Front torque (Nm)",
+      "torque_rear_nm": "Rear torque (Nm)",
+      "transmission": "Transmission",
+      "transmission_code": "Transmission code",
+      "drivetrain": "Drivetrain",
+      "drivetrain_code": "Drivetrain code",
+      "length_mm": "Length (mm)",
+      "width_body_mm": "Width (mm)",
+      "width_with_mirrors_mm": "Width with mirrors (mm)",
+      "height_mm": "Height (mm)",
+      "wheelbase_mm": "Wheelbase (mm)",
+      "fuel_tank_l": "Fuel tank (L)",
+      "seats": "Seats",
+      "fuel_consumption_km_per_l": "Fuel economy (km/L)",
+      "kerb_weight_kg": "Kerb weight (kg)",
+      "boot_capacity_l": "Boot capacity (L)",
+      "acceleration_0_100_kph_s": "0-100 km/h (s)",
+      "top_speed_kph": "Top speed (km/h)",
+      "model_year": "Model year",
+      "price_min": "Price from",
+      "price_max": "Price to",
+      "price_currency": "Currency"
+    },
+    "trimPick": "Trim",
+    "trimsTitle": "Trims",
+    "market": "Market",
+    "specsTitle": "Specifications",
+    "sourceLink": "Source",
+    "photoRepresentsModel": "The photo represents the model. Trim details can differ."
   },
   "footer": {
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
@@ -133,33 +270,53 @@
     },
     "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
     "testSport": "TEST SPORT 001",
-    "testSuv": "TEST SUV 001"
+    "testSuv": "TEST SUV 001",
+    "hero": {
+      "subtitle": "Explore the world of cars in high-quality 3D",
+      "start": "Start the experience",
+      "more": "More info"
+    },
+    "features": {
+      "threeD": "3D view",
+      "performance": "High performance",
+      "quality": "Guaranteed quality",
+      "devices": "Works on every device"
+    },
+    "creditsNote": "All rights reserved to the original sources"
   },
   "admin": {
     "login": {
       "title": "Admin sign in",
+      "titleLead": "Admin",
+      "titleAccent": "sign in",
       "email": "Email",
       "password": "Password",
       "signIn": "Sign in",
       "signingIn": "Signing in…",
-      "failed": "Sign-in failed. Check the email and password."
+      "failed": "Sign-in failed. Check the email and the password.",
+      "noAccount": "No account yet?",
+      "createAccount": "Create one"
     },
     "nav": {
       "label": "Admin sections",
       "dashboard": "Dashboard",
       "parts": "Parts catalogue",
       "users": "Users",
-      "moderation": "Moderation"
+      "moderation": "Moderation",
+      "menu": "Menu"
     },
     "forbidden": "Your account does not have access to the admin area.",
     "dashboard": {
       "title": "Dashboard",
       "usersTotal": "Registered users",
-      "moderationTotal": "Moderation items"
+      "moderationTotal": "Moderation items",
+      "open": "Open",
+      "unavailable": "The numbers could not be loaded from the server right now."
     },
     "parts": {
       "title": "Parts catalogue",
-      "placeholder": "This section will host the parts catalogue admin. It is a placeholder in this stage."
+      "placeholder": "This section will host the parts catalogue admin. It is a placeholder in this stage.",
+      "openCatalog": "Open the catalogue"
     },
     "users": {
       "title": "Users",
@@ -257,11 +414,20 @@
     "diagRetry": "Try again",
     "buildLabel": "Build",
     "start": "Start the measurement",
-    "preTitle": "Before it starts: what this device reports"
+    "preTitle": "Before it starts: what this device reports",
+    "heroChips": ["Three detail levels", "30 seconds each", "Nothing is uploaded"],
+    "toolTitle": "The measurement tool",
+    "asideTitle": "Before it starts",
+    "asideItems": [
+      "The page reads the graphics processor, the screen and the pixel ratio from this device.",
+      "The numbers stay on this device; the page sends nothing to any server.",
+      "If the device cannot run 3D, the page says why and offers a retry."
+    ],
+    "asideNote": "This page is not in the nav; it is the owner's own tool."
   },
   "werks": {
     "brand": "CAR STUDIO",
-    "brandName": "YOUR CAR",
+    "brandName": "VISION",
     "skip": "Skip to content",
     "nav": {
       "catalog": "Catalog",
@@ -276,9 +442,9 @@
     "langLabel": "Switch to Arabic",
     "hero": {
       "eyebrow": "Built from a passion for cars",
-      "title1": "Unleash",
-      "title2": "your car's performance.",
-      "lede": "Explore the world of modifications and high-quality parts, for the most performance and a drive you won't forget.",
+      "title1": "Know your car.",
+      "title2": "Pick its colour.",
+      "lede": "A catalogue built from manufacturer data, and a modifications page that lists the paint and wheel options on record.",
       "artAlt": "A dark grey sports car in a garage lit with red and white lights.",
       "ctaCatalog": "Browse the catalog"
     },
@@ -331,7 +497,7 @@
       "next": "Next sections"
     },
     "catalog": {
-      "num": "01",
+      "num": "02",
       "label": "Catalog",
       "h2": "Start with the marque, then the generation, then the trim.",
       "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
@@ -339,7 +505,7 @@
       "brands": ["BMW", "Mercedes-Benz", "Audi"]
     },
     "studio": {
-      "num": "02",
+      "num": "03",
       "label": "Studio",
       "h2": "Change one thing. See it before you commit.",
       "p": "The studio opens the car you picked, with that car's own data. Not a demo.",
@@ -367,7 +533,7 @@
       ]
     },
     "mods": {
-      "num": "03",
+      "num": "04",
       "label": "Modifications",
       "h2a": "Parts from companies",
       "h2b": "that exist.",
@@ -376,7 +542,7 @@
       "parts": ["Mansory", "AC Schnitzer", "Brabus", "Akrapovič", "Brembo", "KW", "BBS"]
     },
     "garage": {
-      "num": "04",
+      "num": "05",
       "label": "Garage",
       "h2a": "Save your build, and come back",
       "h2b": "to it as you left it.",
@@ -389,7 +555,8 @@
       "sources": "Sources",
       "real": "What is real",
       "credits": "3D model credits",
-      "rights": "© 2026"
+      "rights": "© 2026",
+      "copyright": "© 2026 VISION. All rights reserved."
     },
     "thumbs": {
       "paint": "Six studio paints: gloss red, blue, yellow and green, Metallic silver, Matte black",
@@ -402,6 +569,56 @@
     "title": "Page not found",
     "body": "That link is not on the site. Go back home or browse the catalog.",
     "home": "Home",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "kicker": "Error",
+    "hint": "If someone sent you this link, ask them for it again."
+  },
+  "favorites": {
+    "title": "Favourites",
+    "lede": "The cars you saved.",
+    "details": "View details",
+    "remove": "Remove from favourites",
+    "empty": "No saved cars yet. Tap the heart on any car in the catalogue.",
+    "emptyCta": "Browse the cars",
+    "local": "The list lives in this browser only: no account, no server, and clearing browser data clears it."
+  },
+  "compare": {
+    "title": "Compare two cars",
+    "lede": "Compare the specifications side by side.",
+    "home": "Home",
+    "catalogue": "Catalogue",
+    "none": "Not published by the manufacturer",
+    "noFeatures": "No features are recorded for these cars yet.",
+    "noCar": "No car chosen.",
+    "noPhoto": "No licensed photo for this car yet."
+  },
+  "register": {
+    "title": "Create an account",
+    "titleLead": "Create a",
+    "titleAccent": "new account",
+    "lead": "Fill in the form to create your account.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "confirm": "Confirm password",
+    "submit": "Create account",
+    "mismatch": "The two passwords do not match.",
+    "unavailable": "Account creation is not open on the site yet: the API has no registration endpoint, and nothing typed here is saved. Accounts are created by the platform team.",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "mods": {
+    "title": "Modifications",
+    "preview": "Preview build",
+    "parts": "Parts",
+    "dragHint": "scroll and pick",
+    "noOptions": "No options are recorded for this part yet.",
+    "noPhotoYet": "No licensed photo yet",
+    "stageCaption": "The options are examples; fitment on a specific car has not been checked.",
+    "photoCredit": "Photo: {author}",
+    "noWheelPhoto": "No licensed wheel photographs yet. The colour shows the finish.",
+    "sourceLink": "Source",
+    "prevOptions": "Previous options",
+    "nextOptions": "Next options"
   }
 }

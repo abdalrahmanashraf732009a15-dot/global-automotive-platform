@@ -26,6 +26,9 @@ type Labels = {
   back: string;
   viewerLabel: string;
   webglFallback: string;
+  /* Only read by the studio layout, where the entrance sits in the page's own hero and
+     carries a second, quieter control next to the launch button. */
+  more?: string;
 };
 
 /** ?model= as it is right now, read on the client because the page prerenders. */
@@ -37,9 +40,11 @@ function hasModelParam(): boolean {
 export default function StudioLaunch({
   labels,
   viewerLabels,
+  variant = 'plain',
 }: {
   labels: Labels;
   viewerLabels: StudioViewerLabels;
+  variant?: 'plain' | 'studio';
 }) {
   const [activated, setActivated] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -65,6 +70,52 @@ export default function StudioLaunch({
   }, [activated]);
 
   if (!activated) {
+    /* The studio layout: the two controls, then the still on its lit platform. The
+       "more" control is a link to the credits block, never a button, so the launch
+       control stays the first thing a keyboard or a test reaches. */
+    if (variant === 'studio') {
+      return (
+        <section className="std-launch" aria-label={labels.cta}>
+          <div className="std-actions">
+            {labels.more && (
+              <a className="std-btn" href="#studio-credits">
+                {labels.more}
+              </a>
+            )}
+            {webgl === false ? (
+              /* No WebGL: the still is the whole experience, and the page says so
+                 instead of offering a control that would fail. */
+              <p role="status" className="std-hint" data-testid="studio-launch-webgl-fallback">
+                {labels.webglFallback}
+              </p>
+            ) : (
+              <button
+                ref={launchRef}
+                type="button"
+                className="std-btn std-btn-primary"
+                onClick={() => setActivated(true)}
+              >
+                <span className="std-play" aria-hidden>
+                  ▶
+                </span>
+                {labels.cta}
+              </button>
+            )}
+          </div>
+          <div className="std-stage">
+            <span className="std-ring" aria-hidden />
+            <img
+              className="std-stage-img"
+              src="/models/poster-coupe.webp"
+              alt={labels.posterAlt}
+              width={1032}
+              height={421}
+            />
+          </div>
+          {webgl !== false && <p className="std-hint">{labels.hint}</p>}
+        </section>
+      );
+    }
     return (
       <section aria-label={labels.cta}>
         <img
@@ -106,7 +157,7 @@ export default function StudioLaunch({
       <p style={{ margin: '0 0 8px' }}>
         <button
           type="button"
-          className="btn"
+          className={variant === 'studio' ? 'std-btn' : 'btn'}
           onClick={() => {
             returnFocus.current = true;
             setActivated(false);

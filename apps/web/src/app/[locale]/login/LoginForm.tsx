@@ -44,10 +44,11 @@ export function LoginForm({ locale }: { locale: string }) {
   };
 
   return (
-    <form onSubmit={submit} data-hydrated={hydrated ? 'true' : 'false'}>
+    <form className="auth-form" onSubmit={submit} data-hydrated={hydrated ? 'true' : 'false'}>
       {error ? <Alert tone="error">{error}</Alert> : null}
       <TextField
         label={t('email' as never)}
+        placeholder={t('email' as never)}
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
@@ -56,6 +57,7 @@ export function LoginForm({ locale }: { locale: string }) {
       />
       <TextField
         label={t('password' as never)}
+        placeholder={t('password' as never)}
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}

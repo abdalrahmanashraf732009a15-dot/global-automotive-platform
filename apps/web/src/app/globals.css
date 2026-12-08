@@ -1982,7 +1982,7 @@ footer p,
 .hero-placeholder .ph-tag {
   position: absolute;
   inset-block-end: 12px;
-  inset-inline-end: 24px;
+  inset-inline-start: 140px;
   z-index: 2;
   padding: 2px 10px;
   border: 1px dashed #fff;

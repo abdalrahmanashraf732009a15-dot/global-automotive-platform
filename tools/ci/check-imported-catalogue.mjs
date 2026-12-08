@@ -4,7 +4,7 @@
  * The API specs run on the five seeded vehicles, which is the right fixture for them and no
  * evidence at all about the importer's output. This script is the other half: it assumes
  * DATABASE_URL points at a database the importer filled from data/vehicles, calls the running
- * API over HTTP, and checks the four things the catalogue must do with real data in it.
+ * API over HTTP, and checks the five things the catalogue must do with real data in it.
  *
  *   node tools/ci/check-imported-catalogue.mjs http://localhost:4000
  *
@@ -88,6 +88,33 @@ check(
     [...aeIds].every((id) => allIds.has(id)) &&
     allIds.size > aeIds.size,
   `AE ${aePatrol.total} of ${allPatrol.total}`,
+);
+
+// 5. Arabic fuzzy search, through the search a shopper actually uses. The needle is a
+// misspelling that is not a substring of any stored name (اكس ترييل against أكس-تريل), so
+// only the pg_trgm path can answer it. On a database created with a C or POSIX ctype locale
+// pg_trgm extracts no trigrams from Arabic at all, `%` is false for every Arabic pair, and
+// this returns nothing while the exact form keeps working: the search degrades silently
+// rather than failing. That is the failure this check exists for, and it is a database-locale
+// failure, not a code one (docs/ops/database-locale.md). A query that matches no name at all
+// is checked beside it, so "matches everything" cannot pass for fuzzy matching.
+const printed = await get(`/vehicles?q=${encodeURIComponent('اكس-تريل')}&take=100`);
+const misspelled = await get(`/vehicles?q=${encodeURIComponent('اكس ترييل')}&take=100`);
+const unmatched = await get(`/vehicles?q=${encodeURIComponent('زززززز')}&take=100`);
+const printedIds = new Set(printed.items.map((v) => v.id));
+const misspelledModels = [...new Set(misspelled.items.map((v) => v.model))];
+check(
+  'a misspelt Arabic name finds the car through the fuzzy path, not the substring',
+  printed.total >= 1 &&
+    misspelled.total >= 1 &&
+    misspelled.items.every((v) => printedIds.has(v.id)) &&
+    misspelledModels.includes('X-Trail'),
+  `printed ${printed.total}, misspelt ${misspelled.total}, models ${misspelledModels.join(',')}`,
+);
+check(
+  'a query that matches no name returns nothing',
+  unmatched.total === 0,
+  `total ${unmatched.total}`,
 );
 
 if (failures.length) {

@@ -722,7 +722,10 @@ export default function StudioViewer({ labels }: Props) {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
       const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js');
-      const res = window.innerWidth >= 768 ? '2k' : '1k';
+      /* 1k on every screen: the environment map is blurred reflections behind a
+         tone-mapped body, and the 2k file is 6.4 MB against 1.6 MB for a difference
+         that was not visible at 1440 px (measured: same frame, see the phase E report). */
+      const res = '1k';
       const file =
         env === 'studio'
           ? `photo_studio_01_${res}.hdr`

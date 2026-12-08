@@ -174,6 +174,10 @@ export default function StudioViewer({ labels }: Props) {
   // a shell with nothing inside is a control that pretends to be a feature.
   const [hasInterior, setHasInterior] = useState(false);
   const hydrated = useRef(false);
+  /* The stats line ("coupe Low: 5,450 tris, load 933 ms, 1 fps") is developer telemetry:
+     it names LOD levels, triangle counts and frame rates to a visitor. Behind ?debug=1
+     (or NEXT_PUBLIC_STUDIO_DEBUG=1) it stays available for the measurement work. */
+  const [debug, setDebug] = useState(false);
   const wroteOnce = useRef(false);
 
   const R = useRef<{
@@ -228,6 +232,7 @@ export default function StudioViewer({ labels }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     setMeasureOn(q.get('measure') === '1');
+    setDebug(q.get('debug') === '1' || process.env.NEXT_PUBLIC_STUDIO_DEBUG === '1');
     const l = q.get('lod');
     if (l === '0' || l === '1' || l === '2') {
       setLodSel(Number(l));
@@ -1011,9 +1016,14 @@ export default function StudioViewer({ labels }: Props) {
             </p>
           )}
           {/* A failed load has no stats to report; the old "0 tris" line read as a claim. */}
-          {!loadError && (
+          {!loadError && busy && (
             <p aria-live="polite" dir="ltr">
-              {busy ? labels.loading : stats} — {labels.active}: {level}
+              {labels.loading}
+            </p>
+          )}
+          {!loadError && !busy && debug && (
+            <p aria-live="polite" dir="ltr" data-debug-stats="1">
+              {stats} — {labels.active}: {level}
             </p>
           )}
         </>

@@ -98,15 +98,17 @@ describe('vehicles', () => {
     expect((await get('/vehicles?market=AE').expect(200)).body.total).toBe(0);
   });
 
+  it('take=0 returns the counts and no rows', async () => {
+    const page = (await get('/vehicles').expect(200)).body;
+    const res = (await get('/vehicles?take=0').expect(200)).body;
+    expect(res.take).toBe(0);
+    expect(res.items).toEqual([]);
+    expect(res.total).toBe(page.total);
+    expect(res.facets).toEqual(page.facets);
+  });
+
   it('rejects bad query values with VALIDATION_FAILED', async () => {
-    for (const q of [
-      'take=0',
-      'take=101',
-      'year=1800',
-      'minLevel=9',
-      'make=Honda%20Motor',
-      'bogus=1',
-    ]) {
+    for (const q of ['take=101', 'year=1800', 'minLevel=9', 'make=Honda%20Motor', 'bogus=1']) {
       const res = await get(`/vehicles?${q}`).expect(400);
       expect(res.body.code).toBe('VALIDATION_FAILED');
       expect(Array.isArray(res.body.details)).toBe(true);

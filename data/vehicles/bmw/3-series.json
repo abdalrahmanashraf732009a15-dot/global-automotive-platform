@@ -3,6 +3,12 @@
   "make": "bmw",
   "model": "3 Series",
   "market": "Saudi Arabia",
+  "model_name_ar": {
+    "value": "الفة الثالثة",
+    "source_url": "https://www.bmw-saudiarabia.com/ar/models/the-new-3/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page H1 and page title: الفة الثالثة — the manufacturer's Arabic page prints it this way, missing the hamza on الفئة; recorded verbatim, not corrected"
+  },
   "sources": [
     {
       "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",

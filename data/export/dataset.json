@@ -197,6 +197,12 @@
       "make": "audi",
       "model": "Q5",
       "market": "Middle East",
+      "make_name_ar": {
+        "value": "أودي",
+        "source_url": "https://www.audi-me.com/ar/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: أودي سيارات الدفع الرباعي، السيدان، المركبات الكهربائية والمزيد | اودي الشرق الأوسط"
+      },
       "sources": [
         {
           "url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
@@ -384,6 +390,12 @@
       "make": "bmw",
       "model": "3 Series",
       "market": "Saudi Arabia",
+      "model_name_ar": {
+        "value": "الفة الثالثة",
+        "source_url": "https://www.bmw-saudiarabia.com/ar/models/the-new-3/",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page H1 and page title: الفة الثالثة — the manufacturer's Arabic page prints it this way, missing the hamza on الفئة; recorded verbatim, not corrected"
+      },
       "sources": [
         {
           "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
@@ -724,6 +736,18 @@
       "make": "chery",
       "model": "Tiggo 7 Pro",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "شيري",
+        "source_url": "https://chery-eg.com/ar/car/tiggo-7-pro",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: شيري تيجو 7 برو | شيري مصر | جي بي أوتو"
+      },
+      "model_name_ar": {
+        "value": "تيجو 7 برو",
+        "source_url": "https://chery-eg.com/ar/car/tiggo-7-pro",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: شيري تيجو 7 برو | شيري مصر | جي بي أوتو"
+      },
       "sources": [
         {
           "url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
@@ -899,6 +923,18 @@
       "make": "chevrolet",
       "model": "Tahoe",
       "market": "Middle East (Arabia)",
+      "make_name_ar": {
+        "value": "شفروليه",
+        "source_url": "https://www.chevroletarabia.com/sa-ar/crossovers-and-suvs/tahoe",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: تاهو 2026 | سيارة دفع رباعي كاملة الحجم | شفروليه السعودية"
+      },
+      "model_name_ar": {
+        "value": "تاهو",
+        "source_url": "https://www.chevroletarabia.com/sa-ar/crossovers-and-suvs/tahoe",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: تاهو 2026 | سيارة دفع رباعي كاملة الحجم | شفروليه السعودية; page H1: تاهو"
+      },
       "sources": [
         {
           "url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
@@ -2624,6 +2660,18 @@
       "make": "mercedes-benz",
       "model": "C-Class",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "مرسيدس-بنز",
+        "source_url": "https://www.mercedes-benz.com.eg/ar",
+        "retrieved_at": "2026-12-08",
+        "evidence": "home page body: مرسيدس-بنز الكهربائية"
+      },
+      "model_name_ar": {
+        "value": "الفئة C",
+        "source_url": "https://www.mercedes-benz.com.eg/ar/passengercars/models/saloon/c-class/overview.html",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page H1: الفئة C سيدان"
+      },
       "sources": [
         {
           "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
@@ -2842,6 +2890,12 @@
       "make": "mercedes-benz",
       "model": "GLE",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "مرسيدس-بنز",
+        "source_url": "https://www.mercedes-benz.com.eg/ar",
+        "retrieved_at": "2026-12-08",
+        "evidence": "home page body: مرسيدس-بنز الكهربائية"
+      },
       "sources": [
         {
           "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
@@ -3375,7 +3429,7 @@
         "value": "إم جي 5",
         "source_url": "https://www.mgmotor.com.eg/model/mg5/?lang=ar",
         "retrieved_at": "2026-12-08",
-        "evidence": "page title: قيمة مقابل سعر | سيارة إم جي 5 من إم جي موتورز في مصر - MG (the model is named in Arabic only here, as the brand plus its number)"
+        "evidence": "page title: قيمة مقابل سعر | سيارة إم جي 5 من إم جي موتورز في مصر - MG. The name is the brand plus its number, exactly as the page prints it; it is not a transliteration, and the empty model names on HS and ZS mean their pages print nothing Arabic for the model, not that an Arabic name may not contain a digit."
       },
       "sources": [
         {

@@ -17,7 +17,7 @@
     },
     {
       "path": "data/vehicles/audi/q5.json",
-      "sha256": "6bfa08a64d1f253c62f9a20af093c8f42019116e1c80d450cb45bd4fb3cbb471",
+      "sha256": "7fe51d4b129f2ead5506408d358eb471cf0cfef32c397b3e3e48dd5e90c409cc",
       "make": "audi",
       "model": "Q5",
       "market": "Middle East",
@@ -27,7 +27,7 @@
     },
     {
       "path": "data/vehicles/bmw/3-series.json",
-      "sha256": "c961df61fc1218b3d4697c205069ae75a02d1716e5510d99a21a586d06b7d598",
+      "sha256": "88cff31348611a5b94e151d00cf947b8500f3b8ea97b14046f355ba22708f2e4",
       "make": "bmw",
       "model": "3 Series",
       "market": "Saudi Arabia",
@@ -47,7 +47,7 @@
     },
     {
       "path": "data/vehicles/chery/tiggo-7-pro.json",
-      "sha256": "79f078f406303ce8482112801af493974b1630bf6863bc4aff5952f733b61ea5",
+      "sha256": "5b5525b4e1e75f263356cf840de6639aa068a1638aedb99307c19370c0108d8f",
       "make": "chery",
       "model": "Tiggo 7 Pro",
       "market": "Egypt",
@@ -57,7 +57,7 @@
     },
     {
       "path": "data/vehicles/chevrolet/tahoe.json",
-      "sha256": "6dd2c46c8ef011472e067ba64b80521bf143f8c11ee293855b00b081f57d8420",
+      "sha256": "42de00d539084c0845f963544aa69bc5d6bc99e18bbe8791b261158f3597b3f9",
       "make": "chevrolet",
       "model": "Tahoe",
       "market": "Middle East (Arabia)",
@@ -99,7 +99,7 @@
     },
     {
       "path": "data/vehicles/mercedes-benz/c-class.json",
-      "sha256": "7f6f67fe1094a5f203a1ff4d45f9ba53041bcb75d0cfde8aabbf5082dfb228ba",
+      "sha256": "dd5e53f84369ad4d656c75563c429501e3aeb3fcfc49b74685e05c0164c60972",
       "make": "mercedes-benz",
       "model": "C-Class",
       "market": "Egypt",
@@ -111,7 +111,7 @@
     },
     {
       "path": "data/vehicles/mercedes-benz/gle.json",
-      "sha256": "348c6bbdaba79087a109d1390f1b0411e11ab0cb97aa7634cbd22cb5848f85e2",
+      "sha256": "19a87621ca7af82684d7ce9946daa1303e6a464c2428f9d73fedd8500d66e618",
       "make": "mercedes-benz",
       "model": "GLE",
       "market": "Egypt",
@@ -131,7 +131,7 @@
     },
     {
       "path": "data/vehicles/mg/mg5.json",
-      "sha256": "8e935b976b8ba5dde815e27bdaaa4c99656038a03d9882924f03ee7abb4817c6",
+      "sha256": "1fcd86cf3f9c999b46f2a141257954b94c73afadd313c8fec49d1fc853e3b26b",
       "make": "mg",
       "model": "MG5",
       "market": "Egypt",

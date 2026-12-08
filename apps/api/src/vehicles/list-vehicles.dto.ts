@@ -3,7 +3,12 @@ import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
 
 /** The catalogue's list query. Every filter runs in SQL: the web app may not filter a page
- *  it has already fetched, because a page is not the catalogue. */
+ *  it has already fetched, because a page is not the catalogue.
+ *
+ *  Free text is `q`, and `q` is the only text parameter. There is deliberately no `search`
+ *  alias: the validation pipe runs with `forbidNonWhitelisted`, so a request that sends
+ *  `search=` is refused with 400 rather than quietly returning the whole catalogue. The web
+ *  app and the CI check (tools/ci/check-imported-catalogue.mjs) both send `q`. */
 export class ListVehiclesDto {
   @ApiPropertyOptional({
     description:

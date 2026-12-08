@@ -16,8 +16,13 @@ export class VehicleSummary {
   @ApiProperty() id!: string;
   @ApiProperty() make!: string;
   @ApiProperty() makeSlug!: string;
+  /** The brand name the manufacturer's own Arabic page prints, or null where it prints none.
+   *  Sent alongside the Latin name so an Arabic list can show Arabic without a second call. */
+  @ApiProperty({ type: String, nullable: true }) makeNameAr!: string | null;
   @ApiProperty() model!: string;
   @ApiProperty() modelSlug!: string;
+  /** The model name that page prints, or null where it prints none. */
+  @ApiProperty({ type: String, nullable: true }) modelNameAr!: string | null;
   /** null when the manufacturer's page prints no model year for this row. The dataset
    *  records the absence; the API says so instead of inventing a year. */
   @ApiProperty({ type: Number, nullable: true }) year!: number | null;

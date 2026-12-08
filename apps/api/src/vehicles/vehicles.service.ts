@@ -75,7 +75,8 @@ LEFT JOIN LATERAL (
 ) pr ON true`;
 
 const SUMMARY_COLUMNS = `
-vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
+vc.id, b.name AS make, b.slug AS make_slug, b.name_ar AS make_name_ar,
+vm.name AS model, vm.slug AS model_slug, vm.name_ar AS model_name_ar,
 py.model_year AS year, t.name AS variant, coalesce(t.body_style, vm.body_style) AS body_style,
 vc.powertrain_state, vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level,
 vc.verification_status, sp.known AS specs_known, sp.total AS specs_total,
@@ -90,8 +91,10 @@ pr.price_kind, pr.is_starting`;
 type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_status'> & {
   make: Brands['name'];
   make_slug: Brands['slug'];
+  make_name_ar: string | null;
   model: VehicleModels['name'];
   model_slug: VehicleModels['slug'];
+  model_name_ar: string | null;
   year: ProductionYears['model_year'];
   variant: Trims['name'];
   body_style: string | null;
@@ -112,8 +115,10 @@ function toSummary(r: SummaryRow): VehicleSummary {
     id: r.id,
     make: r.make,
     makeSlug: r.make_slug,
+    makeNameAr: r.make_name_ar,
     model: r.model,
     modelSlug: r.model_slug,
+    modelNameAr: r.model_name_ar,
     year: r.year,
     variant: r.variant,
     bodyStyle: r.body_style,

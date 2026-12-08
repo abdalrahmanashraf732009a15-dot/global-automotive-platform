@@ -1724,11 +1724,19 @@
           "makeSlug": {
             "type": "string"
           },
+          "makeNameAr": {
+            "type": "string",
+            "nullable": true
+          },
           "model": {
             "type": "string"
           },
           "modelSlug": {
             "type": "string"
+          },
+          "modelNameAr": {
+            "type": "string",
+            "nullable": true
           },
           "year": {
             "type": "number",
@@ -1779,8 +1787,10 @@
           "id",
           "make",
           "makeSlug",
+          "makeNameAr",
           "model",
           "modelSlug",
+          "modelNameAr",
           "year",
           "variant",
           "powertrainState",
@@ -2067,11 +2077,19 @@
           "makeSlug": {
             "type": "string"
           },
+          "makeNameAr": {
+            "type": "string",
+            "nullable": true
+          },
           "model": {
             "type": "string"
           },
           "modelSlug": {
             "type": "string"
+          },
+          "modelNameAr": {
+            "type": "string",
+            "nullable": true
           },
           "year": {
             "type": "number",
@@ -2169,8 +2187,10 @@
           "id",
           "make",
           "makeSlug",
+          "makeNameAr",
           "model",
           "modelSlug",
+          "modelNameAr",
           "year",
           "variant",
           "powertrainState",

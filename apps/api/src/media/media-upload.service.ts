@@ -169,6 +169,18 @@ export class MediaUploadService {
         ],
       );
 
+      /* The files are written BEFORE the commit. Writing them after it meant a disk failure
+         answered 500 with the rows already committed: the caller was told the upload failed
+         while the database held two media_assets rows and a draft vehicle_images row, and a
+         retry duplicated them. Writing first makes the disk the first thing that can fail,
+         and the rollback then leaves nothing behind. The remaining cost is an orphan file
+         when the commit itself fails: invisible to users and sweepable, unlike a row the
+         user was told does not exist. */
+      await this.storage.put(`${imageKey}/original.webp`, processed.webp);
+      for (const s of processed.sizes)
+        await this.storage.put(`${imageKey}/w${s.width}.webp`, s.data);
+      await this.storage.put(evidenceKey, input.evidence);
+
       await this.audit(client, input.actorUserId, 'media.upload', 'media_asset', mediaId, {
         license_id: licenseId,
         evidence_media_asset_id: evidenceId,
@@ -177,12 +189,6 @@ export class MediaUploadService {
         ip_sha256: ipHash(input.actorIp),
       });
       await client.query('COMMIT');
-
-      // Files are written AFTER the commit: a disk failure cannot leave DB rows pointing nowhere.
-      await this.storage.put(`${imageKey}/original.webp`, processed.webp);
-      for (const s of processed.sizes)
-        await this.storage.put(`${imageKey}/w${s.width}.webp`, s.data);
-      await this.storage.put(evidenceKey, input.evidence);
       return { mediaAssetId: mediaId, licenseId };
     } catch (err) {
       await client.query('ROLLBACK').catch(() => {});

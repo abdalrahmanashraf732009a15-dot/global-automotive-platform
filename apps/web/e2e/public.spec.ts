@@ -41,28 +41,41 @@ test.describe('home', () => {
 });
 
 test.describe('cars list and detail', () => {
-  test('list shows the five seeded cars and the make filter works', async ({ page }) => {
+  test('list shows the five seeded cars, and the make filter is a query the server answers', async ({
+    page,
+  }) => {
     await page.goto('/en/cars');
     await expect(page.locator('h1')).toBeVisible();
     const cards = page.locator('main a.card');
     await expect(cards).toHaveCount(5);
     await shot(page, 'cars-en-1280');
-    // filter by make (client-side, static page)
-    await page
-      .getByRole('navigation', { name: 'Make' })
-      .getByRole('link', { name: 'Honda' })
-      .click();
-    await expect(cards).toHaveCount(2);
+    // The filter is a GET form: the make is a select, Apply submits it, and the list that comes
+    // back is the API's answer to the query. Nothing filters a list the browser already holds,
+    // which is why this asserts on the cards the server returned rather than on a re-render.
+    const form = page.locator('form.filters');
+    await form.locator('#make').selectOption('honda');
+    await form.getByRole('button', { name: 'Apply' }).click();
     await expect(page).toHaveURL(/make=honda/);
+    await expect(cards).toHaveCount(2);
+    for (const card of await cards.all()) {
+      expect((await card.innerText()).toLowerCase()).toContain('honda');
+    }
+    // The count line is the API's total for the query, not the number of cards on this page.
+    await expect(page.locator('main')).toContainText('2 cars');
     await page.setViewportSize({ width: 390, height: 844 });
     await shot(page, 'cars-en-390-filtered');
   });
 
   test('every car detail page renders, and unknown values say so', async ({ page }) => {
     await page.goto('/en/cars');
-    const hrefs = await page
-      .locator('main a.card')
-      .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string));
+    // The list streams: the page paints a loading state first and the cards arrive with the
+    // server's answer, so wait for the first card rather than reading the DOM the moment the
+    // document loads.
+    const cards = page.locator('main a.card');
+    await expect(cards.first()).toBeVisible();
+    const hrefs = await cards.evaluateAll((as) =>
+      as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string),
+    );
     expect(hrefs).toHaveLength(5);
     let pagesWithUnknown = 0;
     for (const [i, href] of hrefs.entries()) {
@@ -77,7 +90,9 @@ test.describe('cars list and detail', () => {
     expect(pagesWithUnknown).toBeGreaterThan(0);
   });
 
-  test('unknown car id shows the not-found page', async ({ page }) => {
+  test('unknown car id is a not-found from the route', async ({ page }) => {
+    // The route asks the API, gets nothing, and calls notFound(): the status is the route's,
+    // not a page that renders an error message under a 200.
     const res = await page.goto('/en/cars/00000000-0000-4000-8000-000000000000');
     expect(res?.status()).toBe(404);
     await expect(page.locator('h1')).toHaveText('404');
@@ -92,7 +107,11 @@ test.describe('language switch, RTL and keyboard', () => {
     await page.locator('header a.lang[lang="en"]').click();
     await page.waitForURL('**/en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('h1')).toHaveText('Build it exactly as you would have it.');
+    // The page being left streams its own content, so two headings can be in the DOM while the
+    // navigation settles: assert on the home hero by name rather than on whichever h1 is first.
+    await expect(
+      page.getByRole('heading', { name: 'Build it exactly as you would have it.' }),
+    ).toBeVisible();
   });
 
   test('keyboard: Tab reaches the nav and Enter navigates', async ({ page }) => {

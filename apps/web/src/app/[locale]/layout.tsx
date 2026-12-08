@@ -155,11 +155,10 @@ export default async function LocaleLayout({
           <footer>
             <div className="wrap foot">
               <p className="foot-rights">{w.footer.copyright}</p>
+              {/* The credits and truth links are held back until there is real
+                  content behind them: an outlined box in the footer reads as
+                  broken, not as pending. «المصادر» stays. */}
               <ul className="foot-links">
-                <li>
-                  <Link href={`/${locale}/studio#credits`}>{w.footer.credits}</Link>
-                </li>
-                <li>{w.footer.real}</li>
                 <li>{w.footer.sources}</li>
               </ul>
               <p className="foot-note">{w.footer.truth}</p>

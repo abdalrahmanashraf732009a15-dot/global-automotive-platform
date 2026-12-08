@@ -4329,6 +4329,12 @@ footer {
   padding-inline-start: 26px;
   border-inline-start: 2px solid var(--v-red);
 }
+/* The red rule separates one link from the next. While the footer carries a
+   single link there is nothing to separate, and the rule reads as a stray bar. */
+.foot .foot-links li:only-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
 .foot .foot-links a {
   min-height: 24px;
   color: var(--v-fg-2);

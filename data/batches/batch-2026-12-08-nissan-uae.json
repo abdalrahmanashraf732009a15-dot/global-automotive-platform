@@ -1,0 +1,37 @@
+{
+  "id": "batch-2026-12-08-nissan-uae",
+  "description": "Nissan UAE: the grades the Dubai distributor's official site prices for the UAE, Patrol, X-Trail and Kicks, read 2026-12-08.",
+  "createdAt": "2026-12-08",
+  "files": [
+    {
+      "path": "data/vehicles/nissan/patrol-ae.json",
+      "sha256": "07e8ff1928d79f9c243a305bb55aa0c1d6d81484b3b495c0e9343e0a2529a87b",
+      "make": "nissan",
+      "model": "Patrol",
+      "market": "United Arab Emirates",
+      "retrievedAt": "2026-12-08",
+      "sources": ["https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html"],
+      "rows": 11
+    },
+    {
+      "path": "data/vehicles/nissan/x-trail-ae.json",
+      "sha256": "b0130a96623915957b0db4e3d08b0a746bf10128d923fd5e078c2c0b833789b9",
+      "make": "nissan",
+      "model": "X-Trail",
+      "market": "United Arab Emirates",
+      "retrievedAt": "2026-12-08",
+      "sources": ["https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html"],
+      "rows": 7
+    },
+    {
+      "path": "data/vehicles/nissan/kicks-ae.json",
+      "sha256": "83b32aa9100b2bb031401c2606610cd4b649cb591ba29d7b98509fc75bd01052",
+      "make": "nissan",
+      "model": "Kicks",
+      "market": "United Arab Emirates",
+      "retrievedAt": "2026-12-08",
+      "sources": ["https://en.nissan-dubai.com/vehicles/new/allnewkicks/specifications.html"],
+      "rows": 4
+    }
+  ]
+}

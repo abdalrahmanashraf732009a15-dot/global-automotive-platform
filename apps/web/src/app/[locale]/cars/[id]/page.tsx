@@ -59,7 +59,7 @@ function priceText(price: VehiclePriceRow, locale: string): string {
   const amount = price.amountMin ?? price.amountMax;
   if (amount === null) return price.currency;
   try {
-    return new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
+    return new Intl.NumberFormat(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
       style: 'currency',
       currency: price.currency,
       maximumFractionDigits: 0,

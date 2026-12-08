@@ -150,10 +150,11 @@ describe('admin API (users + moderation)', () => {
       .expect(200);
     const last = await request(app.getHttpServer())
       .patch(`/admin/users/${admin2Id}/roles`)
-      .set('Authorization', `Bearer ${secondAdminTok}`) // secondAdmin is no longer admin -> 403 anyway
+      .set('Authorization', `Bearer ${secondAdminTok}`) // demoted a moment ago: the role change ended that token at once
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user'] });
-    expect(last.status).toBe(403);
+    expect(last.status).toBe(401);
+    expect(last.body.code).toBe('SESSION_REVOKED');
     // demote the first admin by the (reinstated) second? Instead: first admin tries to demote themselves is blocked by self rule.
     // Direct last-admin check: make target the only other admin, then try removing admin from first via target.
     await request(app.getHttpServer())

@@ -790,6 +790,10 @@ export interface Users {
   last_login_at: Timestamp | null;
   locale_code: string | null;
   password_hash: string | null;
+  /**
+   * Raised by every security-driven session revocation (password change, admin revoke, role change, refresh-token reuse). Access tokens carry the value they were issued under and are refused when it no longer matches.
+   */
+  session_epoch: Generated<number>;
   status: Generated<AccountStatus>;
   updated_at: Generated<Timestamp>;
 }

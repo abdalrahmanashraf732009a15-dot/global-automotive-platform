@@ -8,6 +8,7 @@ import { PoolClient } from 'pg';
 import { createHash } from 'node:crypto';
 import { Db } from '../db/db.module';
 import { ListUsersQuery } from './admin.dto';
+import { revokeSessionsNow } from '../auth/session-security';
 
 export function ipSha256(ip: string): string {
   return createHash('sha256').update(Buffer.from(ip)).digest('hex').slice(0, 32);
@@ -133,6 +134,9 @@ export class AdminUsersService {
       }
 
       await client.query('DELETE FROM user_roles WHERE user_id = $1', [targetId]);
+      // The roles live inside the access token, so a role change must end the tokens that still
+      // carry the old ones: a demoted admin cannot keep admin rights for 15 minutes.
+      await revokeSessionsNow(client, targetId);
       for (const code of uniqueRoles)
         await client.query(
           'INSERT INTO user_roles (user_id, role_id) SELECT $1, id FROM roles WHERE code = $2',
@@ -163,16 +167,15 @@ export class AdminUsersService {
       ]);
       if (!target.rows[0])
         throw new NotFoundException({ code: 'USER_NOT_FOUND', message: 'User not found' });
-      const res = await client.query(
-        'UPDATE auth_sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL',
-        [targetId],
-      );
+      // An admin revoking sessions is a security action: the access tokens end with the refresh
+      // sessions (session epoch), they do not run out their 15 minutes.
+      const revoked = await revokeSessionsNow(client, targetId);
       await this.audit(client, actorId, 'admin.users.sessions_revoke', 'user', targetId, {
-        sessions_revoked: res.rowCount,
+        sessions_revoked: revoked,
         ip_sha256: ipSha256(actorIp),
       });
       await client.query('COMMIT');
-      return { id: targetId, sessionsRevoked: res.rowCount };
+      return { id: targetId, sessionsRevoked: revoked };
     } catch (err) {
       await client.query('ROLLBACK').catch(() => {});
       throw err;

@@ -83,7 +83,11 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
                     level={v.contentLevel}
                     label={t('level', { level: v.contentLevel })}
                   />{' '}
-                  <Badge tone="verified">{t('verified')}</Badge>{' '}
+                  {v.verificationStatus === 'verified' ? (
+                    <Badge tone="verified">{t('verified')}</Badge>
+                  ) : (
+                    <Badge tone="warning">{t('unverified')}</Badge>
+                  )}{' '}
                   <span className="spec-count" dir="ltr">
                     {v.specsKnown}/{v.specsTotal} {t('specsComplete')}
                   </span>

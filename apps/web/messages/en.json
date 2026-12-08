@@ -19,6 +19,7 @@
     "empty": "No cars match.",
     "level": "Content level {level}",
     "verified": "Verified",
+    "unverified": "Unverified",
     "year": "Year",
     "make": "Make",
     "all": "All",

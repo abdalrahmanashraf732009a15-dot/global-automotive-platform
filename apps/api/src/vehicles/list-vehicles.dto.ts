@@ -41,7 +41,10 @@ export class ListVehiclesDto {
   @MaxLength(10)
   market?: string;
 
-  @ApiPropertyOptional({ description: 'Body style as printed, matched as a substring' })
+  @ApiPropertyOptional({
+    description:
+      'One member of the closed body-style set (Sedan, SUV, Crossover, Hatchback, MPV, Pickup, Coupe), matched exactly. A row whose source prints no body style cannot match.',
+  })
   @IsOptional()
   @IsString()
   @MaxLength(40)

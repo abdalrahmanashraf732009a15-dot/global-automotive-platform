@@ -651,7 +651,7 @@
             "name": "bodyStyle",
             "required": false,
             "in": "query",
-            "description": "Body style as printed, matched as a substring",
+            "description": "One member of the closed body-style set (Sedan, SUV, Crossover, Hatchback, MPV, Pickup, Coupe), matched exactly. A row whose source prints no body style cannot match.",
             "schema": {
               "type": "string"
             }
@@ -1801,6 +1801,71 @@
           "specsTotal"
         ]
       },
+      "VehicleFacetCount": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "SUV"
+          },
+          "count": {
+            "type": "number",
+            "example": 24
+          }
+        },
+        "required": [
+          "value",
+          "count"
+        ]
+      },
+      "VehicleYearFacetCount": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "example": 2025
+          },
+          "count": {
+            "type": "number",
+            "example": 26
+          }
+        },
+        "required": [
+          "value",
+          "count"
+        ]
+      },
+      "VehicleFacets": {
+        "type": "object",
+        "properties": {
+          "bodyStyle": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleFacetCount"
+            }
+          },
+          "bodyStyleMissing": {
+            "type": "number",
+            "example": 76
+          },
+          "year": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleYearFacetCount"
+            }
+          },
+          "yearMissing": {
+            "type": "number",
+            "example": 41
+          }
+        },
+        "required": [
+          "bodyStyle",
+          "bodyStyleMissing",
+          "year",
+          "yearMissing"
+        ]
+      },
       "VehicleList": {
         "type": "object",
         "properties": {
@@ -1818,13 +1883,17 @@
           },
           "skip": {
             "type": "number"
+          },
+          "facets": {
+            "$ref": "#/components/schemas/VehicleFacets"
           }
         },
         "required": [
           "items",
           "total",
           "take",
-          "skip"
+          "skip",
+          "facets"
         ]
       },
       "VehicleMarket": {

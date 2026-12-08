@@ -217,6 +217,37 @@ export type Rejection = {
   details?: Record<string, unknown>;
 };
 
+/**
+ * The body-style vocabulary, mapped onto the closed set the filter offers.
+ *
+ * The source pages print six strings for three shapes. "Saloon" is the British word for a
+ * Sedan, and the Lexus pages put a positioning adjective in front of the shape ("Luxury Medium
+ * SUV", "Luxury Large High SUV"): an adjective is a claim about the trim, not about the shape,
+ * so it does not belong in a filter. Nothing here is inferred: a row whose page prints no body
+ * style stays null, and the printed string stays in that field's own evidence line.
+ */
+const BODY_STYLE_CLOSED_SET: Record<string, string> = {
+  sedan: 'Sedan',
+  saloon: 'Sedan',
+  suv: 'SUV',
+  crossover: 'Crossover',
+  hatchback: 'Hatchback',
+  mpv: 'MPV',
+  pickup: 'Pickup',
+  coupe: 'Coupe',
+};
+
+/** The printed string mapped to its closed-set member, or the printed string unchanged when the
+ *  page printed a shape the set does not carry yet, so a new value is visible rather than
+ *  silently dropped. */
+export function closedBodyStyle(printed: string | undefined): string | null {
+  if (!printed) return null;
+  const key = printed.trim().toLowerCase();
+  if (BODY_STYLE_CLOSED_SET[key]) return BODY_STYLE_CLOSED_SET[key];
+  const last = key.split(/\s+/).pop() ?? '';
+  return BODY_STYLE_CLOSED_SET[last] ?? printed.trim().slice(0, 60);
+}
+
 export type RowPlan = {
   filePath: string;
   datasetRowId: string;
@@ -667,7 +698,7 @@ export function planRow(
       modelYear,
       variantName: isModelLevel ? null : variant.name.trim().slice(0, 120),
       trimKind: isModelLevel ? 'model_level' : 'named_trim',
-      bodyStyle: ((fields.body_style?.value as string | undefined) ?? null)?.slice(0, 60) ?? null,
+      bodyStyle: closedBodyStyle(fields.body_style?.value as string | undefined),
       sourceUrl: source.url,
       retrievedAt,
       sourceName: (source.publisher ?? new URL(source.url).hostname).slice(0, 200),

@@ -157,75 +157,121 @@ export class VehiclesService {
   ) {}
 
   async list(q: ListVehiclesDto): Promise<VehicleList> {
-    const where: string[] = [];
-    const params: unknown[] = [];
-    const bind = (value: unknown): string => {
-      params.push(value);
-      return `$${params.length}`;
+    // One builder for the list and for the facet counts, so a facet answers the same question the
+    // list does. A facet counts the rows that would match if that one dimension were not set:
+    // excluding the dimension it counts is what makes "SUV (24)" true on a page already narrowed
+    // by year, instead of a number copied from the unfiltered catalogue.
+    const build = (exclude?: 'bodyStyle' | 'year') => {
+      const where: string[] = [];
+      const params: unknown[] = [];
+      const bind = (value: unknown): string => {
+        params.push(value);
+        return `$${params.length}`;
+      };
+
+      // A score, not just a filter: "Corolla" must come before "Corolla Cross", and a query
+      // that matches the model exactly must beat one that matches it as a substring.
+      let relevance: string | null = null;
+      if (q.q) {
+        const needle = `normalize_search(${bind(q.q)})`;
+        // Two ways to match, both indexable through the GIN trigram indexes: a substring match
+        // for a partial name, and the pg_trgm `%` operator for the misspellings a substring
+        // cannot catch ("كورلا" for "كورولا", "corola" for "corolla").
+        where.push(
+          `(normalize_search(b.name) LIKE '%' || ${needle} || '%'
+            OR normalize_search(vm.name) LIKE '%' || ${needle} || '%'
+            OR normalize_search(coalesce(t.name, '')) LIKE '%' || ${needle} || '%'
+            OR normalize_search(coalesce(b.name_ar, '')) LIKE '%' || ${needle} || '%'
+            OR normalize_search(coalesce(vm.name_ar, '')) LIKE '%' || ${needle} || '%'
+            OR normalize_search(b.name) % ${needle}
+            OR normalize_search(vm.name) % ${needle}
+            OR normalize_search(coalesce(b.name_ar, '')) % ${needle}
+            OR normalize_search(coalesce(vm.name_ar, '')) % ${needle}
+            OR normalize_search(coalesce(t.name, '')) % ${needle})`,
+        );
+        relevance = `GREATEST(
+          CASE WHEN normalize_search(vm.name) = ${needle} THEN 1.0 ELSE 0 END,
+          CASE WHEN normalize_search(b.name) = ${needle} THEN 0.95 ELSE 0 END,
+          CASE WHEN normalize_search(vm.name) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
+          CASE WHEN normalize_search(b.name) LIKE ${needle} || '%' THEN 0.85 ELSE 0 END,
+          CASE WHEN normalize_search(coalesce(vm.name_ar, '')) = ${needle} THEN 1.0 ELSE 0 END,
+          CASE WHEN normalize_search(coalesce(b.name_ar, '')) = ${needle} THEN 0.95 ELSE 0 END,
+          CASE WHEN normalize_search(coalesce(vm.name_ar, '')) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
+          similarity(normalize_search(coalesce(vm.name_ar, '')), ${needle}),
+          similarity(normalize_search(coalesce(b.name_ar, '')), ${needle}),
+          similarity(normalize_search(vm.name), ${needle}),
+          similarity(normalize_search(b.name), ${needle}),
+          similarity(normalize_search(coalesce(t.name, '')), ${needle}) * 0.9
+        )`;
+      }
+      if (q.make) where.push(`b.slug = ${bind(q.make)}`);
+      if (q.year && exclude !== 'year') where.push(`py.model_year = ${bind(q.year)}`);
+      if (q.market) where.push(`mk.code = ${bind(q.market.toUpperCase())}`);
+      // Exact, not a substring: the column holds one member of the closed set, and a substring
+      // match on "SUV" would also return every row the vocabulary folded into it from a longer
+      // printed string. A row with no body style stores null and matches nothing here.
+      if (q.bodyStyle && exclude !== 'bodyStyle')
+        where.push(
+          `lower(coalesce(t.body_style, vm.body_style, '')) = lower(${bind(q.bodyStyle)})`,
+        );
+      if (q.fuel) where.push(`e.fuel_type = ${bind(q.fuel)}`);
+      if (q.transmission) where.push(`tr.type = ${bind(q.transmission)}`);
+      if (q.drivetrain) where.push(`dt.code = ${bind(q.drivetrain)}`);
+      if (q.minLevel) where.push(`${EFFECTIVE_LEVEL_SQL} >= ${bind(q.minLevel)}`);
+
+      return {
+        params,
+        relevance,
+        clause: where.length ? `WHERE ${where.join(' AND ')}` : '',
+      };
     };
 
-    // A score, not just a filter: "Corolla" must come before "Corolla Cross", and a query
-    // that matches the model exactly must beat one that matches it as a substring.
-    let relevance: string | null = null;
-    if (q.q) {
-      const needle = `normalize_search(${bind(q.q)})`;
-      // Two ways to match, both indexable through the GIN trigram indexes: a substring match
-      // for a partial name, and the pg_trgm `%` operator for the misspellings a substring
-      // cannot catch ("كورلا" for "كورولا", "corola" for "corolla").
-      where.push(
-        `(normalize_search(b.name) LIKE '%' || ${needle} || '%'
-          OR normalize_search(vm.name) LIKE '%' || ${needle} || '%'
-          OR normalize_search(coalesce(t.name, '')) LIKE '%' || ${needle} || '%'
-          OR normalize_search(coalesce(b.name_ar, '')) LIKE '%' || ${needle} || '%'
-          OR normalize_search(coalesce(vm.name_ar, '')) LIKE '%' || ${needle} || '%'
-          OR normalize_search(b.name) % ${needle}
-          OR normalize_search(vm.name) % ${needle}
-          OR normalize_search(coalesce(b.name_ar, '')) % ${needle}
-          OR normalize_search(coalesce(vm.name_ar, '')) % ${needle}
-          OR normalize_search(coalesce(t.name, '')) % ${needle})`,
-      );
-      relevance = `GREATEST(
-        CASE WHEN normalize_search(vm.name) = ${needle} THEN 1.0 ELSE 0 END,
-        CASE WHEN normalize_search(b.name) = ${needle} THEN 0.95 ELSE 0 END,
-        CASE WHEN normalize_search(vm.name) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
-        CASE WHEN normalize_search(b.name) LIKE ${needle} || '%' THEN 0.85 ELSE 0 END,
-        CASE WHEN normalize_search(coalesce(vm.name_ar, '')) = ${needle} THEN 1.0 ELSE 0 END,
-        CASE WHEN normalize_search(coalesce(b.name_ar, '')) = ${needle} THEN 0.95 ELSE 0 END,
-        CASE WHEN normalize_search(coalesce(vm.name_ar, '')) LIKE ${needle} || '%' THEN 0.9 ELSE 0 END,
-        similarity(normalize_search(coalesce(vm.name_ar, '')), ${needle}),
-        similarity(normalize_search(coalesce(b.name_ar, '')), ${needle}),
-        similarity(normalize_search(vm.name), ${needle}),
-        similarity(normalize_search(b.name), ${needle}),
-        similarity(normalize_search(coalesce(t.name, '')), ${needle}) * 0.9
-      )`;
-    }
-    if (q.make) where.push(`b.slug = ${bind(q.make)}`);
-    if (q.year) where.push(`py.model_year = ${bind(q.year)}`);
-    if (q.market) where.push(`mk.code = ${bind(q.market.toUpperCase())}`);
-    if (q.bodyStyle)
-      where.push(
-        `normalize_search(coalesce(t.body_style, vm.body_style, '')) LIKE '%' || normalize_search(${bind(q.bodyStyle)}) || '%'`,
-      );
-    if (q.fuel) where.push(`e.fuel_type = ${bind(q.fuel)}`);
-    if (q.transmission) where.push(`tr.type = ${bind(q.transmission)}`);
-    if (q.drivetrain) where.push(`dt.code = ${bind(q.drivetrain)}`);
-    if (q.minLevel) where.push(`${EFFECTIVE_LEVEL_SQL} >= ${bind(q.minLevel)}`);
-
-    const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
+    const main = build();
     const total = await this.db.query<{ n: number }>(
-      `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
-      params,
+      `SELECT count(*)::int AS n ${BASE_FROM} ${main.clause}`,
+      main.params,
     );
     const order =
-      (q.sort ?? 'relevance') === 'relevance' && relevance
-        ? `${relevance} DESC, ${ORDER_BY.relevance}`
+      (q.sort ?? 'relevance') === 'relevance' && main.relevance
+        ? `${main.relevance} DESC, ${ORDER_BY.relevance}`
         : (ORDER_BY[q.sort] ?? ORDER_BY.relevance);
+    const limit = `$${main.params.length + 1}`;
+    const offset = `$${main.params.length + 2}`;
     const rows = await this.db.query<SummaryRow>(
-      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ORDER BY ${order}
-       LIMIT ${bind(q.take)} OFFSET ${bind(q.skip)}`,
-      params,
+      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${main.clause} ORDER BY ${order}
+       LIMIT ${limit} OFFSET ${offset}`,
+      [...main.params, q.take, q.skip],
     );
-    return { items: rows.map(toSummary), total: total[0].n, take: q.take, skip: q.skip };
+
+    const body = build('bodyStyle');
+    const bodyRows = await this.db.query<{ v: string | null; n: number }>(
+      `SELECT coalesce(t.body_style, vm.body_style) AS v, count(*)::int AS n
+         ${BASE_FROM} ${body.clause} GROUP BY 1 ORDER BY 2 DESC, 1`,
+      body.params,
+    );
+    const year = build('year');
+    const yearRows = await this.db.query<{ v: number | null; n: number }>(
+      `SELECT py.model_year AS v, count(*)::int AS n
+         ${BASE_FROM} ${year.clause} GROUP BY 1 ORDER BY 1`,
+      year.params,
+    );
+
+    return {
+      items: rows.map(toSummary),
+      total: total[0].n,
+      take: q.take,
+      skip: q.skip,
+      facets: {
+        bodyStyle: bodyRows
+          .filter((r) => r.v !== null)
+          .map((r) => ({ value: r.v as string, count: r.n })),
+        bodyStyleMissing: bodyRows.filter((r) => r.v === null).reduce((sum, r) => sum + r.n, 0),
+        year: yearRows
+          .filter((r) => r.v !== null)
+          .map((r) => ({ value: r.v as number, count: r.n })),
+        yearMissing: yearRows.filter((r) => r.v === null).reduce((sum, r) => sum + r.n, 0),
+      },
+    };
   }
 
   /** Every market the catalogue knows, with the counts that say whether it holds anything.

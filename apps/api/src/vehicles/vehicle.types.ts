@@ -141,11 +141,36 @@ export class VehicleDetail extends VehicleSummary {
   @ApiProperty({ type: VehiclePrice, isArray: true }) prices!: VehiclePrice[];
 }
 
+/** One option a filter offers, with the number of rows behind it. A shopper sees the size of a
+ *  choice before making it, and a count is a fact about the catalogue rather than a guess. */
+export class VehicleFacetCount {
+  @ApiProperty({ example: 'SUV' }) value!: string;
+  @ApiProperty({ example: 24 }) count!: number;
+}
+
+export class VehicleYearFacetCount {
+  @ApiProperty({ example: 2025 }) value!: number;
+  @ApiProperty({ example: 26 }) count!: number;
+}
+
+/**
+ * What each filter dimension holds, counted under every other filter in force. `bodyStyleMissing`
+ * and `yearMissing` are the rows that publish no value for that dimension: they cannot match a
+ * filter on it, so the interface says the number out loud instead of hiding the rows silently.
+ */
+export class VehicleFacets {
+  @ApiProperty({ type: VehicleFacetCount, isArray: true }) bodyStyle!: VehicleFacetCount[];
+  @ApiProperty({ example: 76 }) bodyStyleMissing!: number;
+  @ApiProperty({ type: VehicleYearFacetCount, isArray: true }) year!: VehicleYearFacetCount[];
+  @ApiProperty({ example: 41 }) yearMissing!: number;
+}
+
 export class VehicleList {
   @ApiProperty({ type: VehicleSummary, isArray: true }) items!: VehicleSummary[];
   @ApiProperty() total!: number;
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
+  @ApiProperty({ type: VehicleFacets }) facets!: VehicleFacets;
 }
 
 /** One market the catalogue serves. `hasData` is computed from the catalogue, never from the

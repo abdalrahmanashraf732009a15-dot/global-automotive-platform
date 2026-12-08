@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  closedBodyStyle,
   canonicalDrivetrain,
   canonicalFuel,
   completenessOf,
@@ -498,4 +499,19 @@ test('a planned price carries the flag derived from its own evidence', () => {
   assert.equal(firm.ok, true);
   if (!firm.ok) return;
   assert.equal(firm.plan.price?.isStarting, false);
+});
+
+test('the body-style vocabulary maps the printed shapes onto the closed set, and invents nothing', () => {
+  // The six strings the source pages print, and the three shapes they describe.
+  assert.equal(closedBodyStyle('Saloon'), 'Sedan');
+  assert.equal(closedBodyStyle('Luxury Medium Sedan'), 'Sedan');
+  assert.equal(closedBodyStyle('SUV'), 'SUV');
+  assert.equal(closedBodyStyle('Luxury Medium SUV'), 'SUV');
+  assert.equal(closedBodyStyle('Luxury Large High SUV'), 'SUV');
+  assert.equal(closedBodyStyle('Crossover'), 'Crossover');
+  // A page that prints nothing leaves the column empty: no value is inferred from a model name.
+  assert.equal(closedBodyStyle(undefined), null);
+  assert.equal(closedBodyStyle(''), null);
+  // A shape the set does not carry yet stays visible as printed instead of being dropped.
+  assert.equal(closedBodyStyle('Sportback'), 'Sportback');
 });

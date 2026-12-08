@@ -47,8 +47,6 @@
     "sort": "الترتيب",
     "sort_relevance": "الأكثر صلة",
     "sort_make": "الشركة (أبجديًا)",
-    "sort_year_desc": "الأحدث أولاً",
-    "sort_year_asc": "الأقدم أولاً",
     "apply": "تطبيق",
     "clear": "مسح الفلاتر",
     "priceFrom": "ابتداءً من ⁦{price}⁩",

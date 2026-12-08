@@ -47,8 +47,6 @@
     "sort": "Sort",
     "sort_relevance": "Relevance",
     "sort_make": "Company, A to Z",
-    "sort_year_desc": "Newest first",
-    "sort_year_asc": "Oldest first",
     "apply": "Apply",
     "clear": "Clear filters",
     "priceFrom": "From {price}",

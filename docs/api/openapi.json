@@ -1983,6 +1983,15 @@
           },
           "facets": {
             "$ref": "#/components/schemas/VehicleFacets"
+          },
+          "marketStatus": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable",
+              "no_data"
+            ],
+            "description": "Present when a market filter was sent. unavailable: the market is outside the launch scope or unknown (for example DE, ME); no_data: in scope but holds no rows yet. In both cases items is empty and no other market is substituted."
           }
         },
         "required": [

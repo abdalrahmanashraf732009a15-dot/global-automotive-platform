@@ -120,6 +120,31 @@ jobs:
       - run: pnpm db:types
       - run: git diff --exit-code packages/db/src/generated/db-types.ts
 
+  backup-drill:
+    name: Backup and restore drill (tools/ops scripts, encrypted dump, restore, tamper check) in postgres:16 container
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
+      - name: backup, restore and tamper check
+        run: |
+          export PATH=/usr/lib/postgresql/16/bin:$PATH
+          tools/ops/backup-drill.sh 2>&1 | tee drill.log
+          { echo '### Backup and restore drill'; echo '```'; cat drill.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   importer:
     name: Importer (catalogue imported twice, row identity, HTTP search over imported data) in postgres:16 container
     runs-on: ubuntu-24.04

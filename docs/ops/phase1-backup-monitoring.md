@@ -21,7 +21,7 @@ tools/ops/restore-verify.sh /var/backups/gap/gap-<stamp>.dump.gpg   # weekly dri
 
 `pg_dump` must be the same major version as the server or newer (see backup-and-restore.md).
 
-**Needs the owner (an account, not created by us):** one free off-server store reachable by
+**Needs the owner (an account, not created by us). Step by step: docs/ops/setup-offsite-backup.md.** one free off-server store reachable by
 rclone: Cloudflare R2 (10 GB free), Backblaze B2 (10 GB free) or a private Google Drive folder.
 Steps: create the bucket, create an API key limited to that bucket, run `rclone config` on the
 server to add the remote, set `BACKUP_RCLONE_DEST`, add the cron line, keep the passphrase in
@@ -39,7 +39,7 @@ off-server copy, with the rclone listing as proof.
 - `.github/workflows/uptime.yml` calls `/health` every 15 minutes and a failed run emails the
   repository watchers. Set the repository variable `UPTIME_URL` to switch it on (until then it
   exits 0 without probing anything).
-- **Needs the owner (accounts):** UptimeRobot free plan (50 monitors, 5-minute interval): add an
+- **Needs the owner (accounts), step by step in docs/ops/setup-uptime-monitoring.md and docs/ops/setup-error-tracking.md:** UptimeRobot free plan (50 monitors, 5-minute interval): add an
   HTTP(s) monitor on `<api>/health` with keyword `"status":"ok"` and an email alert. For errors:
   Sentry free (or self-hosted GlitchTip) project for the API and one for the web app; put the
   DSNs in the environment. The code does not send errors to Sentry yet; wiring the SDK is a
@@ -47,11 +47,28 @@ off-server copy, with the rclone listing as proof.
 - **Evidence required before launch:** a test alert received (stop the API for 10 minutes, see
   the email) and one deliberate test error visible in the error tool.
 
+## CI evidence
+
+The `backup-drill` job in `.github/workflows/ci.yml` runs `tools/ops/backup-drill.sh` on every
+push in a clean `postgres:16` service container: migrate, seed, encrypted backup, restore into
+a scratch database, count comparison, and a tampered backup that must be refused. Its output is
+in the job log and in the run summary. Local run:
+`DATABASE_URL=<an empty database> tools/ops/backup-drill.sh`.
+
 ## 3. MFA
 
 Deferred to phase 2. Nothing in phase 1 depends on it.
 
 ## 4. Password recovery
+
+Decision 2026-12-08: real user accounts are part of the first launch, so recovery is required
+before public sign-up is switched on. **Public sign-up stays off** (there is no sign-up endpoint;
+`apps/api/test/registration-closed.spec.ts` fails if one appears unnoticed) until the email
+provider is set up and a real send has been tested. Recovery is built in a separate PR: a
+one-time expiring link, invalidated after use, identical public answers whether or not the
+email exists, all sessions revoked on change (use `revokeSessionsNow` in
+`apps/api/src/auth/session-security.ts`), tested including expiry and reuse. The email
+transport is the open piece: it needs a provider account and a sender domain.
 
 Today accounts are created by an admin (`docs/ops/create-admin-user.md`); there is no public
 sign-up endpoint and no recovery endpoint. A signed-in user can change the password

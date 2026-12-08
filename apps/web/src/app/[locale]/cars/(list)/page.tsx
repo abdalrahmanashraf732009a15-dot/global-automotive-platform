@@ -19,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'cars' });
-  const home = (await import(`../../../../messages/${locale}.json`)).default as {
+  const home = (await import(`../../../../../messages/${locale}.json`)).default as {
     home: { lead: string };
   };
   return {

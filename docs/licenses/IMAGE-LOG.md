@@ -74,3 +74,15 @@ rendered card carries that licence. The credit line above has to appear wherever
 the card is published. The GR86 card is CC0 and carries no such condition.
 Both are recorded in `docs/licenses/images.json` under `img-catalog-crv` and
 `img-catalog-gr86`. Neither has been legally reviewed.
+
+## Catalogue car photographs, 2026-12-08 (Wikimedia Commons)
+
+Every row below was read off its own Commons file page on 2026-12-08, not taken from a summary. All five are model-level photographs, not trim-exact, so each card that shows one carries the represents-the-model note. CC BY-SA requires the credit line wherever the picture is shown.
+
+| asset                                  | author       | licence         | licence URL                                        | photographed | checked    | files                                                                                                                         |
+| -------------------------------------- | ------------ | --------------- | -------------------------------------------------- | ------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| img-cars-toyota-hilux-double-cab       | Haysnawri10  | CC BY-SA 4.0    | https://creativecommons.org/licenses/by-sa/4.0/    | 2026-10-17   | 2026-12-08 | apps/web/public/images/cars/toyota-hilux-double-cab.jpg, apps/web/public/images/cars/toyota-hilux-double-cab.webp             |
+| img-cars-toyota-hilux-single-cab       | Chanokchon   | CC BY-SA 4.0    | https://creativecommons.org/licenses/by-sa/4.0/    | 2025-11-16   | 2026-12-08 | apps/web/public/images/cars/toyota-hilux-single-cab.jpg, apps/web/public/images/cars/toyota-hilux-single-cab.webp             |
+| img-cars-mercedes-benz-c-class         | Chanokchon   | CC BY-SA 4.0    | https://creativecommons.org/licenses/by-sa/4.0/    | 2026-02-05   | 2026-12-08 | apps/web/public/images/cars/mercedes-benz-c-class.jpg, apps/web/public/images/cars/mercedes-benz-c-class.webp                 |
+| img-cars-mercedes-benz-gle             | M 93         | CC BY-SA 3.0 DE | https://creativecommons.org/licenses/by-sa/3.0/de/ | 2024-04-14   | 2026-12-08 | apps/web/public/images/cars/mercedes-benz-gle.jpg, apps/web/public/images/cars/mercedes-benz-gle.webp                         |
+| img-cars-toyota-land-cruiser-70-pickup | Ethan Llamas | CC BY-SA 4.0    | https://creativecommons.org/licenses/by-sa/4.0/    | 2025-03-23   | 2026-12-08 | apps/web/public/images/cars/toyota-land-cruiser-70-pickup.jpg, apps/web/public/images/cars/toyota-land-cruiser-70-pickup.webp |

@@ -13,35 +13,35 @@
 
 ## 2. الحالة
 
-| #   | المكوّن                                    | التصنيف             | الدليل عند `5499487`                                                                                                       |
-| --- | ----------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| 1   | monorepo وبناء الحزم                      | IMPLEMENTED         | `pnpm typecheck` و`lint` و`format:check` ✓ هنا                                                                             |
-| 2   | هيكل الويب والتنقّل وRTL                   | PARTIALLY           | 20 مسارًا بُنيت ✓، لكن عيوب UI-05/UI-06 مسجّلة في `docs/stage-04/DEFECTS.md`                                                  |
-| 3   | الترجمة ar/en وعزل الاتجاه                | IMPLEMENTED         | `check:bidi` (12 حالة اختبار ذاتي، 0 مخالفة)، `test:i18n` 2/2، `test:i18n-render` 5/5                                      |
-| 4   | كتالوج السيارات (قائمة + تفصيل)           | IMPLEMENTED         | `GET /vehicles` + `/vehicles/:id`، 111 اختبار API ✓، صفحة `/ar/cars` مبنية                                                 |
-| 5   | واجهة قراءة السيارات                      | IMPLEMENTED         | `vehicles.spec.ts` ضمن 13 حزمة ناجحة                                                                                       |
-| 6   | المصادقة والجلسات والأدوار                | IMPLEMENTED         | `auth.spec.ts` + `security.spec.ts`، جدول `auth_sessions`، Argon2id، تدوير refresh                                         |
-| 7   | الإدارة: مستخدمون/أدوار/إبطال جلسات/إشراف | PARTIALLY           | 6 مسارات؛ الإشراف يغطي `'post' \| 'comment'` فقط (`admin-moderation.service.ts:8`)، وصفحة `admin/parts` تعرض `placeholder` |
-| 8   | عارض الاستوديو 3D                         | PARTIALLY           | `StudioViewer.tsx` (992 سطرًا)، موديلات موجودة، ميزانيات LOD ✓؛ عيبان مفتوحان UI-02/UI-03                                   |
-| 9   | صفحة القياس (أداة المالك)                 | PARTIALLY           | الصفحة + `MeasureRunner.tsx` (477 سطرًا)؛ عيب UI-04 في نافذة القياس، وservice worker يخزّن أي رد بما فيه صفحات الخطأ         |
-| 10  | صفحة مقارنة بناءين                        | PARTIALLY           | الصفحة + `GET /builds/:id/compare/:otherId`؛ **لا مسار كتابة** (لا `POST /builds`)                                         |
-| 11  | زوايا الكاميرا                            | IMPLEMENTED         | `GET /studio/models/:modelId/camera-presets` + `camera-presets.spec.ts`                                                    |
-| 12  | بناءات وتخصيص (مسار الكتابة)              | DATABASE ONLY       | `build_configurations`, `build_selections`, `saved_builds`, `customization_*`, `vehicle_slot_options` موجودة؛ لا كود كتابة |
-| 13  | رفع الوسائط                               | IMPLEMENTED         | `POST /media` + `GET /media/:id/licence` + `PATCH …/revoke`؛ `media-upload.spec.ts` ✓                                      |
-| 14  | نظام الترخيص والبوابة                     | IMPLEMENTED         | `check:licenses` PASS (51 ملفًا، 56 مسارًا) + `license_is_approved()` + triggers                                             |
-| 14b | اعتماد الأصول للإنتاج                     | **NOT IMPLEMENTED** | لا سجل واحد بعبارة «approved for production» (القسم 10)                                                                    |
-| 15  | خط أنابيب البيانات                        | IMPLEMENTED         | 7 بوابات Python ✓ هنا (35 موديلًا، 82 صفًا، 1318 قيمة)                                                                       |
-| 16  | المخطط والترحيلات                         | IMPLEMENTED         | 5 ترحيلات، 64 جدولًا + view، 87/87 اختبار قيد، rollback، backup/restore ✓ هنا                                               |
-| 17  | السوق — بائعون/منتجات/عروض                | **NOT IMPLEMENTED** | `marketplace.module.ts` وحدة فارغة؛ 0 مراجع للجداول في `apps/api/src`                                                      |
-| 18  | السوق — سلة/طلبات/مدفوعات                 | **NOT IMPLEMENTED** | نفس الوحدة الفارغة؛ لا كود دفع                                                                                             |
-| 19  | مخطط السوق                                | DATABASE ONLY       | 14 جدولًا في `0001`                                                                                                         |
-| 20  | قطع الغيار                                | **NOT IMPLEMENTED** | `parts.module.ts` فارغة، وصفحة `admin/parts` placeholder                                                                   |
-| 21  | المجتمع (منشورات/تعليقات/إعجاب/متابعة)    | PARTIALLY           | الجداول موجودة، والكتابة الوحيدة عبر الإشراف الإداري؛ `community.module.ts` فارغة؛ لا صفحة مجتمع                           |
-| 22  | العمل بلا اتصال في صفحة القياس            | PROTOTYPE           | `sw-measure.js` + `SwRegister.tsx`، بلا اختبار، ويخزّن كل رد                                                                |
-| 23  | ورقة الجهاز الحقيقي                       | UNVERIFIED          | `docs/REAL_DEVICE_SHEET.md` موجودة؛ لم أقس على جهاز                                                                        |
-| 24  | **مُستورِد بيانات السيارات إلى القاعدة**    | **NOT IMPLEMENTED** | لا كود يقرأ `data/vehicles` غير مؤشر الاكتمال (القسم 05)                                                                   |
-| 25  | مراقبة الأخطاء كخدمة                      | **NOT IMPLEMENTED** | لا Sentry/OTel/تنبيه (القسم 11)                                                                                            |
-| 26  | النشر                                     | **NOT IMPLEMENTED** | لا Dockerfile، لا وظيفة نشر، فرعا النشر قديمان (القسم 14)                                                                  |
+| #   | المكوّن                                    | التصنيف                        | الدليل عند `5499487`                                                                                                                          |
+| --- | ----------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | monorepo وبناء الحزم                      | IMPLEMENTED                    | `pnpm typecheck` و`lint` و`format:check` ✓ هنا                                                                                                |
+| 2   | هيكل الويب والتنقّل وRTL                   | PARTIALLY                      | 20 مسارًا بُنيت ✓، لكن عيوب UI-05/UI-06 مسجّلة في `docs/stage-04/DEFECTS.md`                                                                     |
+| 3   | الترجمة ar/en وعزل الاتجاه                | IMPLEMENTED                    | `check:bidi` (12 حالة اختبار ذاتي، 0 مخالفة)، `test:i18n` 2/2، `test:i18n-render` 5/5                                                         |
+| 4   | كتالوج السيارات (قائمة + تفصيل)           | IMPLEMENTED                    | `GET /vehicles` + `/vehicles/:id`، 111 اختبار API ✓، صفحة `/ar/cars` مبنية                                                                    |
+| 5   | واجهة قراءة السيارات                      | IMPLEMENTED                    | `vehicles.spec.ts` ضمن 13 حزمة ناجحة                                                                                                          |
+| 6   | المصادقة والجلسات والأدوار                | IMPLEMENTED                    | `auth.spec.ts` + `security.spec.ts`، جدول `auth_sessions`، Argon2id، تدوير refresh                                                            |
+| 7   | الإدارة: مستخدمون/أدوار/إبطال جلسات/إشراف | PARTIALLY                      | 6 مسارات؛ الإشراف يغطي `'post' \| 'comment'` فقط (`admin-moderation.service.ts:8`)، وصفحة `admin/parts` تعرض `placeholder`                    |
+| 8   | عارض الاستوديو 3D                         | PARTIALLY                      | `StudioViewer.tsx` (992 سطرًا)، موديلات موجودة، ميزانيات LOD ✓؛ عيبان مفتوحان UI-02/UI-03                                                      |
+| 9   | صفحة القياس (أداة المالك)                 | PARTIALLY                      | الصفحة + `MeasureRunner.tsx` (477 سطرًا)؛ عيب UI-04 في نافذة القياس، وservice worker يخزّن أي رد بما فيه صفحات الخطأ                            |
+| 10  | صفحة مقارنة بناءين                        | PARTIALLY                      | الصفحة + `GET /builds/:id/compare/:otherId`؛ **لا مسار كتابة** (لا `POST /builds`)                                                            |
+| 11  | زوايا الكاميرا                            | IMPLEMENTED                    | `GET /studio/models/:modelId/camera-presets` + `camera-presets.spec.ts`                                                                       |
+| 12  | بناءات وتخصيص (مسار الكتابة)              | DATABASE ONLY                  | `build_configurations`, `build_selections`, `saved_builds`, `customization_*`, `vehicle_slot_options` موجودة؛ لا كود كتابة                    |
+| 13  | رفع الوسائط                               | IMPLEMENTED                    | `POST /media` + `GET /media/:id/licence` + `PATCH …/revoke`؛ `media-upload.spec.ts` ✓                                                         |
+| 14  | نظام الترخيص والبوابة                     | IMPLEMENTED                    | `check:licenses` PASS (51 ملفًا، 56 مسارًا) + `license_is_approved()` + triggers                                                                |
+| 14b | اعتماد الأصول للإنتاج                     | **NOT IMPLEMENTED**            | لا سجل واحد بعبارة «approved for production» (القسم 10)                                                                                       |
+| 15  | خط أنابيب البيانات                        | IMPLEMENTED                    | 7 بوابات Python ✓ هنا (35 موديلًا، 82 صفًا، 1318 قيمة)                                                                                          |
+| 16  | المخطط والترحيلات                         | IMPLEMENTED                    | 5 ترحيلات، 64 جدولًا + view، 87/87 اختبار قيد، rollback، backup/restore ✓ هنا                                                                  |
+| 17  | السوق — بائعون/منتجات/عروض                | **NOT IMPLEMENTED**            | `marketplace.module.ts` وحدة فارغة؛ 0 مراجع للجداول في `apps/api/src`                                                                         |
+| 18  | السوق — سلة/طلبات/مدفوعات                 | **NOT IMPLEMENTED**            | نفس الوحدة الفارغة؛ لا كود دفع                                                                                                                |
+| 19  | مخطط السوق                                | DATABASE ONLY                  | 14 جدولًا في `0001`                                                                                                                            |
+| 20  | قطع الغيار                                | **NOT IMPLEMENTED**            | `parts.module.ts` فارغة، وصفحة `admin/parts` placeholder                                                                                      |
+| 21  | المجتمع (منشورات/تعليقات/إعجاب/متابعة)    | PARTIALLY                      | الجداول موجودة، والكتابة الوحيدة عبر الإشراف الإداري؛ `community.module.ts` فارغة؛ لا صفحة مجتمع                                              |
+| 22  | العمل بلا اتصال في صفحة القياس            | PROTOTYPE                      | `sw-measure.js` + `SwRegister.tsx`، بلا اختبار، ويخزّن كل رد                                                                                   |
+| 23  | ورقة الجهاز الحقيقي                       | UNVERIFIED                     | `docs/REAL_DEVICE_SHEET.md` موجودة؛ لم أقس على جهاز                                                                                           |
+| 24  | **مُستورِد بيانات السيارات إلى القاعدة**    | **NOT IMPLEMENTED على `main`** | لا كود يقرأ `data/vehicles` غير مؤشر الاكتمال (القسم 05). المُستورِد موجود على PR #86 (`packages/db/src/dataset/import.ts`، `48bfe93`) ولم يُدمج |
+| 25  | مراقبة الأخطاء كخدمة                      | **NOT IMPLEMENTED**            | لا Sentry/OTel/تنبيه (القسم 11)                                                                                                               |
+| 26  | النشر                                     | **NOT IMPLEMENTED**            | لا Dockerfile، لا وظيفة نشر، فرعا النشر قديمان (القسم 14)                                                                                     |
 
 ## 3. المكتمل باختصار (ما يمكن الاعتماد عليه اليوم)
 

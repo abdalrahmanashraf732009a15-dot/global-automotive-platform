@@ -62,11 +62,43 @@ export interface BrandSummary {
   slug: string;
   name: string;
 }
+export interface VehicleSpec {
+  code: string;
+  name: string;
+  unit: string | null;
+  /** value, unavailable, not_recorded, unknown or not_applicable. Only `value` has a figure. */
+  state: string;
+  valueNumber: number | null;
+  valueText: string | null;
+  evidence: string | null;
+  retrievedAt: string | null;
+  sourceUrl: string | null;
+}
+export interface VehicleCompleteness {
+  value: number;
+  unavailable: number;
+  not_recorded: number;
+  unknown: number;
+  not_applicable: number;
+  total: number;
+}
+export interface VehiclePriceRow {
+  currency: string;
+  amountMin: number | null;
+  amountMax: number | null;
+  priceKind: string;
+  isStarting: boolean;
+  retrievedAt: string | null;
+}
 export interface VehicleDetail extends VehicleSummary {
   market: string;
   engine: Record<string, number | string | null>;
+  transmission: { code: string; type: string; gears: number | null; name: string } | null;
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
+  specs: VehicleSpec[];
+  completeness: VehicleCompleteness;
+  prices: VehiclePriceRow[];
   media: unknown[];
 }
 import { buildVehicleSearchParams, type VehicleQuery } from './vehicle-query';

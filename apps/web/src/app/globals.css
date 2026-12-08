@@ -53,13 +53,132 @@
   font-display: swap;
 }
 
+/* ---- Fallback faces: the same metrics, without the download ----
+ *
+ * A swap from a fallback to the webfont reflows every line whose width changes.
+ * These faces are the fallbacks the stacks below already fell through to, given
+ * the real face's metrics, so the swap moves nothing.
+ *
+ * Measured in Chrome at font-size 100px on /ar/cars, one string per script: the
+ * 62 character Latin alphabet plus digits, and a 33 character Arabic model name.
+ * Each row is the real face against the local face the browser resolves for the
+ * same src list, measured on the element's own box (width, and the line box
+ * height with line-height: normal).
+ *
+ *   Barlow Condensed 600   width 2684.61 / fallback 3640.30   ascent 100  descent 20
+ *   Barlow Condensed 700   width 2750.61 / fallback 3640.30   ascent 100  descent 20
+ *   Inter 400              width 3574.22 / fallback 3640.30   ascent 97   descent 24
+ *   Inter 600              width 3704.38 / fallback 3640.30   ascent 97   descent 24
+ *   Inter 700              width 3769.36 / fallback 3640.30   ascent 97   descent 24
+ *   Noto Kufi Arabic 400   width 1516.31 / fallback 1459.64   ascent 128  descent 62
+ *   Noto Kufi Arabic 600   width 1617.72 / fallback 1459.64   ascent 128  descent 62
+ *   Noto Kufi Arabic 700   width 1668.31 / fallback 1459.64   ascent 128  descent 62
+ *
+ * size-adjust is the width ratio. The ascent and descent overrides are the real
+ * values divided by that same ratio, because size-adjust scales the overrides
+ * too. Re-measured with the overrides in place, width and line box height match
+ * the real face within 0.02% (Barlow Condensed 600: 2684.72 against 2684.61, and
+ * 120 against 120). Weights 500 and 100 are not solved and resolve to the
+ * nearest face below.
+ *
+ * The Latin list names Arial first, and Arial and Liberation Sans measure
+ * identically here, so the numbers hold on Windows and macOS and on the Linux
+ * image CI runs on. The Arabic list prefers a face that actually carries Arabic
+ * glyphs, because Arial on Linux does not; on this image it resolves to Noto
+ * Sans Arabic, and the numbers above are against that face.
+ *
+ * No preload: these faces are local, so there is nothing to fetch.
+ */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 73.75%;
+  ascent-override: 135.59%;
+  descent-override: 27.12%;
+}
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 75.56%;
+  ascent-override: 132.35%;
+  descent-override: 26.47%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 98.18%;
+  ascent-override: 98.8%;
+  descent-override: 24.45%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 101.76%;
+  ascent-override: 95.32%;
+  descent-override: 23.59%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 103.55%;
+  ascent-override: 93.67%;
+  descent-override: 23.18%;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic Fallback';
+  src:
+    local('Tahoma'), local('Segoe UI'), local('Noto Sans Arabic'), local('Geeza Pro'),
+    local('DejaVu Sans');
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 103.88%;
+  ascent-override: 123.22%;
+  descent-override: 59.68%;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic Fallback';
+  src:
+    local('Tahoma'), local('Segoe UI'), local('Noto Sans Arabic'), local('Geeza Pro'),
+    local('DejaVu Sans');
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 110.83%;
+  ascent-override: 115.49%;
+  descent-override: 55.94%;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic Fallback';
+  src:
+    local('Tahoma'), local('Segoe UI'), local('Noto Sans Arabic'), local('Geeza Pro'),
+    local('DejaVu Sans');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 114.3%;
+  ascent-override: 111.99%;
+  descent-override: 54.24%;
+}
+
 /* ---- Base ---- */
 :root {
   --w-maxw: 1320px;
   --w-gutter: 48px;
   --w-navh: 64px;
-  --w-font-display: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
-  --w-font-body: 'Inter', 'Noto Kufi Arabic', system-ui, sans-serif;
+  --w-font-display:
+    'Barlow Condensed', 'Barlow Condensed Fallback', 'Noto Kufi Arabic',
+    'Noto Kufi Arabic Fallback', sans-serif;
+  --w-font-body:
+    'Inter', 'Inter Fallback', 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', system-ui,
+    sans-serif;
   --w-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* car illustration ramp (decorative, never text) */
@@ -75,8 +194,12 @@
   --shadow-c: rgb(0 0 0 / 60%);
 }
 [dir='rtl'] {
-  --w-font-display: 'Noto Kufi Arabic', 'Barlow Condensed', sans-serif;
-  --w-font-body: 'Noto Kufi Arabic', 'Inter', system-ui, sans-serif;
+  --w-font-display:
+    'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', 'Barlow Condensed',
+    'Barlow Condensed Fallback', sans-serif;
+  --w-font-body:
+    'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', 'Inter', 'Inter Fallback', system-ui,
+    sans-serif;
 }
 
 *,
@@ -519,7 +642,9 @@ h2 {
   border-inline-end: 0;
 }
 .bn {
-  font-family: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
+  font-family:
+    'Barlow Condensed', 'Barlow Condensed Fallback', 'Noto Kufi Arabic',
+    'Noto Kufi Arabic Fallback', sans-serif;
   font-size: 30px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -635,7 +760,9 @@ h2 {
   padding-top: 24px;
 }
 .partrow span {
-  font-family: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
+  font-family:
+    'Barlow Condensed', 'Barlow Condensed Fallback', 'Noto Kufi Arabic',
+    'Noto Kufi Arabic Fallback', sans-serif;
   font-size: 14px;
   letter-spacing: 0.12em;
   text-transform: uppercase;

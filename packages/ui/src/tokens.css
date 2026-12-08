@@ -433,3 +433,13 @@
   --w-maxw: var(--v-maxw);
   --w-gutter: var(--v-gutter);
 }
+
+/* Narrow screens: the approved 64px gutter is a desktop measure. On a phone it
+   left a 262px column, so the page sat in a strip down the middle of the screen.
+   The gutter shrinks here, and every derived bleed (calc(var(--v-gutter) * -1))
+   follows the same token, so nothing tears at the edge. */
+@media (max-width: 760px) {
+  :root {
+    --v-gutter: 20px;
+  }
+}

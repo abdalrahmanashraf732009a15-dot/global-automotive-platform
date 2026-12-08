@@ -65,10 +65,10 @@ jobs:
             sleep 2
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
-      - name: Old harness (5499487): one shared Chrome for all fifteen readings
+      - name: Old harness from 5499487, one shared Chrome for all fifteen readings
         continue-on-error: true
         run: node apps/web/diag-old/lighthouse-ci.mjs apps/web/diag-old/old.config.json
-      - name: New harness (this branch): one Chrome per reading
+      - name: New harness from this branch, one Chrome per reading
         continue-on-error: true
         run: node apps/web/scripts/lighthouse-ci.mjs apps/web/diag-new.config.json
       - name: Old against new

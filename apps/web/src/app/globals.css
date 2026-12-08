@@ -2023,3 +2023,14 @@ footer p,
     grid-column: 1 / -1;
   }
 }
+
+/* Stage 1 phase H: the catalogue's filter controls measured 19 px (selects) and 21 px
+   (search field) tall on a 390 px phone — below the 24 px WCAG 2.2 SC 2.5.8 minimum and
+   far below a thumb. 44 px is the comfortable floor. The 16 px type is not decoration:
+   iOS zooms the whole page when a field under 16 px takes focus. */
+.filters input,
+.filters select,
+.filters button {
+  min-height: 44px;
+  font-size: 16px;
+}

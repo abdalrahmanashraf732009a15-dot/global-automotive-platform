@@ -2767,12 +2767,11 @@ footer {
     display: block;
     height: 62px;
   }
-  /* The bottom bar is fixed over the page, so on the pages that carry it the
-     footer reserves the bar's own height. Without this the last line of the
-     page, the sentence about every number having a source, ends up underneath
-     the bar and cannot be read. */
-  body:has(.cat-tabs) .foot {
-    padding-bottom: calc(62px + 14px + env(safe-area-inset-bottom, 0px));
+  /* The bar is fixed, so the page has to end below the footer rather than at
+     it: without this the footer's own bottom edge and its rounded corner stay
+     behind the bar forever, even scrolled all the way down. */
+  body:has(.cat-tabs) footer {
+    margin-bottom: calc(62px + 14px + env(safe-area-inset-bottom, 0px));
   }
   /* Not only the footer: the bar is fixed over the page, so the content itself
      keeps clear of it. A wrapped row of trim chips, a strip of wheel tiles or a

@@ -7,9 +7,21 @@ Owner decision, 2026-12-08 (the requirement list this document answers):
 - the public answer never says whether an email address has an account;
 - every existing session of the account is invalidated after the password changes;
 - the whole flow is tested, including expiry and reuse;
-- public registration stays off until a real email provider is configured and has sent a
-  real message, and stays closed while the provider is not ready;
+- public registration stays closed until the review of the account lifecycle, recovery,
+  security and sending is complete;
 - MFA is deferred to phase two.
+
+## Owner decisions after the first draft (12:40, 2026-12-08)
+
+- **Email provider: keep the outbox.** No external mail provider is added and no credential is
+  used before a separate decision of his. So `EMAIL_TRANSPORT` stays `outbox` here, and the http
+  transport ships unused until he names a provider.
+- **Registration stays closed, and one successful send is not the criterion.** It does not open
+  until the review of the account lifecycle, recovery, security and sending is complete.
+- **#126 stays a Draft and waits for #124.** When #124 lands: resolve the migration numbering,
+  regenerate `db:types` and `openapi.json`, and tie immediate session invalidation to the
+  approved implementation rather than the inline revocation here.
+- **Nothing merges without his explicit approval.**
 
 ## The two routes
 
@@ -115,15 +127,20 @@ registration.
 ## Public registration
 
 There is no signup route in this build, and `PUBLIC_REGISTRATION_ENABLED=true` refuses the boot
-(`assertAccountEmailConfig`) with the reason: the flow does not exist, and the owner decision is
-that it does not open before a real email provider has sent a real message. Opening it needs,
-in this order:
+(`assertAccountEmailConfig`) with the reason: the flow does not exist, and registration is
+closed by decision, not by a missing switch.
+
+The owner's criterion (12:40, 2026-12-08) is that registration does not open until the review of
+the account lifecycle, recovery, security and sending is complete. A single successful send is
+explicitly not sufficient. What has to exist before the switch can be turned on, in this order:
 
 1. a signup route that creates the account in `pending` and sends a verification email;
 2. a verification route that sets `users.email_verified_at` and activates the account;
 3. an activation path an operator can use when the email never arrives;
-4. a real provider configured with the variables above, and one real message received;
-5. only then, `PUBLIC_REGISTRATION_ENABLED=true`.
+4. a written review of the account lifecycle, recovery, security and sending, with its findings
+   closed or accepted;
+5. a provider chosen by the owner and one real message received through it;
+6. only then, `PUBLIC_REGISTRATION_ENABLED=true`.
 
 MFA is not part of any of this; the owner deferred it to phase two.
 
@@ -131,6 +148,10 @@ MFA is not part of any of this; the owner deferred it to phase two.
 
 ```
 pnpm --filter @gap/api test         15 suites, 132 passed, 1 skipped, coverage gate 80% met
+pnpm --filter @gap/web build        compiled, 24 routes
+node check-bundle-budget.mjs        24 routes within baseline + 8 kB
+playwright chromium e2e             35 passed (public 9, lod-policy 14, password-reset 5,
+                                    admin 3, studio-fallback 1, studio-launch-gate 3)
 pnpm --filter @gap/api typecheck    clean
 pnpm --filter @gap/web typecheck    clean
 pnpm --filter @gap/db db:types      regenerated (65 tables); committed
@@ -139,3 +160,17 @@ node tools/i18n/check-bidi.mjs      ok (2 message files)
 node --test apps/web/scripts/messages-placeholders.test.mjs \
             apps/web/scripts/messages-render.test.mjs   7 passed
 ```
+
+Not run, and why:
+
+- `e2e/studio.spec.ts` (the 3D WebGL test): it did not finish inside the 95 second command limit
+  in this environment. The other seven studio and admin specs passed.
+- The WebKit project: `playwright install webkit` downloads the browser, but the sandbox has no
+  root and the host is missing `libgtk-4.so.1`, `libevent-2.1.so.7`, `libgstcodecparsers-1.0.so.0`
+  and `libavif.so.13`, so the browser cannot launch here. CI's `--with-deps` installs them on the
+  runner.
+
+The e2e run earned its place: the first pass showed the new pages rendering raw message keys
+(`passwordReset.sent`) because `/[locale]/layout.tsx` hands only the `cars` and `admin`
+namespaces to client components. `passwordReset` is now in that list, and the pages show their
+Arabic and English text.

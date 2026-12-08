@@ -7,9 +7,17 @@
 -- Saudi model page, while the Egyptian page titles the same car إكس تريل with a space. 0006
 -- and 0008 folded letter variants, diacritics, tatweel, case and whitespace, but not the
 -- hyphen, so a shopper typing the Egyptian form searched for "اكس تريل" against a stored
--- "اكس-تريل" and the substring match found nothing. The trigram path does not rescue it:
--- pg_trgm extracts no trigrams from Arabic text on a C-locale database, so `%` is false for
--- every Arabic pair regardless of similarity.
+-- "اكس-تريل" and the substring match found nothing.
+--
+-- The trigram path cannot be relied on to rescue that either, and whether it can at all
+-- depends on the database, not on this schema. pg_trgm asks the ctype locale which
+-- characters are alphanumeric: on a database created with the C or POSIX locale it extracts
+-- no trigrams from Arabic at all, so `%` is false for every Arabic pair whatever the
+-- similarity, while a database created with a UTF-8 locale (en_US.utf8, C.utf8) extracts
+-- them and `%` can match. A misspelling is therefore found on one database and silently not
+-- found on another, with no error either way. The normalisation below has to work on its
+-- own, and the fuzzy path needs the locale to be right: see docs/ops/database-locale.md and
+-- the CI check in packages/db/src/test-search-locale.ts.
 --
 -- The function is IMMUTABLE and backs three GIN trigram indexes, so the indexes are rebuilt
 -- here: an index over the old definition would answer with the old normalisation.

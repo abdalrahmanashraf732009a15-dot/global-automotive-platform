@@ -85,7 +85,7 @@ export default async function ModelView({
             <li key={trim.index}>
               <Link
                 prefetch={false}
-                href={`/${locale}/cars/${model.id}?trim=${trim.index}`}
+                href={`/${locale}/cars/${model.id}/trim/${trim.index}`}
                 className="v-chip"
                 data-on={trim.index === (active?.index ?? 0) ? 'true' : undefined}
                 aria-current={trim.index === (active?.index ?? 0) ? 'true' : undefined}

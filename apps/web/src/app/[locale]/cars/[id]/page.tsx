@@ -80,30 +80,18 @@ function ownerPhoto(make: string, model: string): string | undefined {
   return undefined;
 }
 
-export default async function Car({
-  params,
-  searchParams,
-}: P & { searchParams: Promise<{ trim?: string }> }) {
+export default async function Car({ params }: P) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   /* A dataset model renders from the dataset; anything else keeps the API path
      below untouched. */
   const model = modelById(id);
   if (model) {
-    const { trim } = await searchParams;
-    const requested = Number(trim ?? 0);
-    const trimIndex =
-      Number.isInteger(requested) && requested >= 0 && requested < model.trims.length
-        ? requested
-        : 0;
-    return (
-      <ModelView
-        locale={locale}
-        model={model}
-        specs={modelSpecs(id, trimIndex)}
-        trimIndex={trimIndex}
-      />
-    );
+    /* The trims are their own addresses (/cars/<id>/trim/<n>), so this page is the
+       model's first trim. Reading searchParams here would make the page
+       unprerenderable, and a page that cannot be prerendered is a page a static
+       export has nothing to serve. */
+    return <ModelView locale={locale} model={model} specs={modelSpecs(id, 0)} trimIndex={0} />;
   }
   const v = await getVehicle(id);
   if (!v) notFound();

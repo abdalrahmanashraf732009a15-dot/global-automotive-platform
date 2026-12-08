@@ -1,20 +1,83 @@
 name: CI
+
+# Cost control, without weakening a gate.
+#
+# Every job still runs on a pull request to main and on a push to main, so nothing that can
+# reach main is ever skipped and no threshold changed. What changed is where the expensive
+# work happens. A push to a feature branch runs the cheap gates (lint/format/types, dataset,
+# API tests, web build) and leaves the four heavy jobs - database, docker compose, admin e2e
+# and a11y/Lighthouse - to the pull request that actually needs them. Path filters route the
+# cheap side: a docs-only change runs lint/format/types, a data-only change runs the dataset
+# gates, and only code changes pull in the API tests and the web build.
 on:
   push:
-    branches: [main, fix/stage-02-1]
+    branches: [main]
   pull_request:
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # one run per pull request and per branch; a new push cancels the superseded run instead
+  # of paying for both.
+  #
+  # Never on main: cancelling there would leave the previous main commit with no completed
+  # verification at all, which is the one thing a green main must not be able to say. A
+  # feature branch only ever cancels a commit that its own next push supersedes, and the
+  # pull request head always gets a run of its own.
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Route (what changed, so the expensive jobs run where they are needed)
+    runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+      data: ${{ steps.filter.outputs.data }}
+      main_scope: ${{ steps.filter.outputs.main_scope }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: filter
+        name: Classify the diff
+        run: |
+          set -eu
+          main_scope=false
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            if [ "${{ github.base_ref }}" = "main" ]; then main_scope=true; fi
+            base="origin/${{ github.base_ref }}"
+          else
+            if [ "${{ github.ref }}" = "refs/heads/main" ]; then main_scope=true; fi
+            base="${{ github.event.before }}"
+          fi
+          files=""
+          case "$base" in
+            ""|*0000000000000000000000000000000000000000) files="" ;;
+            *) files="$(git diff --name-only "$base"...HEAD 2>/dev/null || true)" ;;
+          esac
+          if [ -z "$files" ]; then
+            # No usable base means no way to prove what changed, so run everything.
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "data=true" >> "$GITHUB_OUTPUT"
+            echo "main_scope=$main_scope" >> "$GITHUB_OUTPUT"
+            echo "no usable diff base: routing to the full run"
+            exit 0
+          fi
+          code=false
+          data=false
+          if echo "$files" | grep -qE '^(apps/|packages/|tools/|scripts/|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.github/workflows/)'; then code=true; fi
+          if echo "$files" | grep -qE '^(data/|tools/dataset/)'; then data=true; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "data=$data" >> "$GITHUB_OUTPUT"
+          echo "main_scope=$main_scope" >> "$GITHUB_OUTPUT"
+          echo "code=$code data=$data main_scope=$main_scope"
+          echo "$files" | head -50
+
   quality:
     name: Lint, format, types
     runs-on: ubuntu-24.04
+    needs: changes
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -51,6 +114,8 @@ jobs:
   dataset:
     name: Dataset invariants (schema, coverage, row counts, dedupe provenance)
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true' || needs.changes.outputs.data == 'true' || needs.changes.outputs.code == 'true'
     steps:
       # the row-count and dedupe checks read the pre-D3 tree out of git history,
       # so this job needs the full history, not the default single commit
@@ -89,6 +154,8 @@ jobs:
   database:
     name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true'
     services:
       postgres:
         image: postgres:16
@@ -123,6 +190,8 @@ jobs:
   api:
     name: API tests with coverage gate (80%)
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true' || needs.changes.outputs.code == 'true'
     services:
       postgres:
         image: postgres:16
@@ -152,6 +221,8 @@ jobs:
   web-build:
     name: Web build + Storybook build (against the real API)
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true' || needs.changes.outputs.code == 'true'
     services:
       postgres:
         image: postgres:16
@@ -201,6 +272,8 @@ jobs:
   a11y-lighthouse:
     name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true'
     services:
       postgres:
         image: postgres:16
@@ -284,6 +357,8 @@ jobs:
   admin-e2e:
     name: Admin console e2e (Playwright) with axe and screenshots
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true'
     services:
       postgres:
         image: postgres:16
@@ -328,6 +403,13 @@ jobs:
             sleep 2
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      # Browsers are a 300 MB download per job; the cache key follows the lockfile, and
+      # install --with-deps still runs so a cold or partial cache cannot fake a pass.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console + studio fallback/leak/LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
@@ -354,6 +436,8 @@ jobs:
   compose:
     name: docker compose (postgres 16 + redis healthy, connection test, migrations)
     runs-on: ubuntu-24.04
+    needs: changes
+    if: needs.changes.outputs.main_scope == 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

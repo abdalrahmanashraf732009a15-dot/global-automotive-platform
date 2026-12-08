@@ -2,7 +2,7 @@ import { Controller, Get, Param, ParseUUIDPipe, Query } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
 import { ListVehiclesDto } from './list-vehicles.dto';
-import { VehicleDetail, VehicleList, VehicleMarketList } from './vehicle.types';
+import { VehicleBrandList, VehicleDetail, VehicleList, VehicleMarketList } from './vehicle.types';
 import { VehiclesService } from './vehicles.service';
 
 @ApiTags('vehicles')
@@ -23,6 +23,13 @@ export class VehiclesController {
   @ApiOkResponse({ type: VehicleMarketList })
   markets(): Promise<VehicleMarketList> {
     return this.vehicles.markets();
+  }
+
+  /** Before :id for the same reason as markets. */
+  @Get('brands')
+  @ApiOkResponse({ type: VehicleBrandList })
+  brands(): Promise<VehicleBrandList> {
+    return this.vehicles.brands();
   }
 
   @Get(':id')

@@ -1,5 +1,17 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
+/** The figure a list card may show: the cheapest official price the row has. `isStarting`
+ *  says the manufacturer printed a floor ("Starting Price"), so a card must say "from" rather
+ *  than present it as the price of that grade. */
+export class VehicleStartingPrice {
+  @ApiProperty() currency!: string;
+  @ApiProperty({ type: Number, nullable: true }) amountMin!: number | null;
+  @ApiProperty({ type: Number, nullable: true }) amountMax!: number | null;
+  @ApiProperty({ enum: ['official', 'dealer'] }) priceKind!: string;
+  @ApiProperty({ description: 'true when the source printed a starting price for this grade' })
+  isStarting!: boolean;
+}
+
 export class VehicleSummary {
   @ApiProperty() id!: string;
   @ApiProperty() make!: string;
@@ -29,6 +41,24 @@ export class VehicleSummary {
   specsKnown!: number;
   @ApiProperty({ description: 'Specification facts the schema defines for a row' })
   specsTotal!: number;
+  /** Absent when the manufacturer's page prints no price for this row. The absence is data,
+   *  not a gap to fill: the interface says the price is not published. It is omitted rather
+   *  than sent as null so the documented schema and the response agree for a missing price
+   *  (the detail endpoint's `prices: []` is the same fact in its own shape). */
+  @ApiPropertyOptional({ type: VehicleStartingPrice })
+  startingPrice?: VehicleStartingPrice;
+}
+
+/** One brand that actually holds catalogue rows, with the counts behind the make filter. */
+export class VehicleBrand {
+  @ApiProperty() slug!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty() models!: number;
+  @ApiProperty() trims!: number;
+}
+
+export class VehicleBrandList {
+  @ApiProperty({ type: [VehicleBrand] }) brands!: VehicleBrand[];
 }
 
 export class VehicleSource {
@@ -69,6 +99,8 @@ export class VehicleCompleteness {
 
 export class VehiclePrice {
   @ApiProperty() currency!: string;
+  @ApiProperty({ description: 'true when the printed line says this is a starting price' })
+  isStarting!: boolean;
   @ApiProperty({ type: Number, nullable: true }) amountMin!: number | null;
   @ApiProperty({ type: Number, nullable: true }) amountMax!: number | null;
   @ApiProperty({ enum: ['official', 'dealer'] }) priceKind!: string;

@@ -4,6 +4,7 @@ import { MediaService } from '../media/media.service';
 import { ListVehiclesDto } from './list-vehicles.dto';
 import {
   VehicleCompleteness,
+  VehicleBrandList,
   VehicleDetail,
   VehicleList,
   VehicleMarketList,
@@ -62,13 +63,24 @@ LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id
 LEFT JOIN LATERAL (
   SELECT count(*) FILTER (WHERE s.value_state = 'value')::int AS known, count(*)::int AS total
   FROM vehicle_specifications s WHERE s.vehicle_configuration_id = vc.id
-) sp ON true`;
+) sp ON true
+LEFT JOIN LATERAL (
+  -- The cheapest price a card may show, official before dealer: a distributor's figure never
+  -- stands in for the brand's own. is_starting travels with it so the card can say "from".
+  SELECT p.currency, p.amount_min, p.amount_max, p.price_kind, p.is_starting
+  FROM vehicle_prices p
+  WHERE p.vehicle_configuration_id = vc.id
+  ORDER BY (p.price_kind = 'official') DESC, p.amount_min ASC NULLS LAST
+  LIMIT 1
+) pr ON true`;
 
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
 py.model_year AS year, t.name AS variant, coalesce(t.body_style, vm.body_style) AS body_style,
 vc.powertrain_state, vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level,
-vc.verification_status, sp.known AS specs_known, sp.total AS specs_total`;
+vc.verification_status, sp.known AS specs_known, sp.total AS specs_total,
+pr.currency AS price_currency, pr.amount_min AS price_min, pr.amount_max AS price_max,
+pr.price_kind, pr.is_starting`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -88,6 +100,11 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   effective_level: Selectable<VehicleConfigurations>['content_level'];
   specs_known: number;
   specs_total: number;
+  price_currency: string | null;
+  price_min: string | null;
+  price_max: string | null;
+  price_kind: string | null;
+  is_starting: boolean | null;
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -106,6 +123,17 @@ function toSummary(r: SummaryRow): VehicleSummary {
     verificationStatus: r.verification_status,
     specsKnown: r.specs_known,
     specsTotal: r.specs_total,
+    ...(r.price_currency === null
+      ? {}
+      : {
+          startingPrice: {
+            currency: r.price_currency,
+            amountMin: r.price_min === null ? null : Number(r.price_min),
+            amountMax: r.price_max === null ? null : Number(r.price_max),
+            priceKind: r.price_kind ?? 'official',
+            isStarting: r.is_starting === true,
+          },
+        }),
   };
 }
 
@@ -223,6 +251,26 @@ export class VehiclesService {
     };
   }
 
+  /** The makes the catalogue actually holds rows for, with counts. The make filter is built
+   *  from this, not from the makes visible on the current page: a brand whose cars all sit
+   *  past the first page is still a brand in the catalogue. */
+  async brands(): Promise<VehicleBrandList> {
+    const rows = await this.db.query<{ slug: string; name: string; models: number; trims: number }>(
+      `SELECT b.slug, b.name,
+              count(DISTINCT vm.id)::int AS models,
+              count(DISTINCT t.id)::int AS trims
+         FROM brands b
+         JOIN vehicle_models vm ON vm.brand_id = b.id
+         JOIN generations g ON g.model_id = vm.id
+         JOIN production_years py ON py.generation_id = g.id
+         JOIN trims t ON t.production_year_id = py.id
+         JOIN vehicle_configurations vc ON vc.trim_id = t.id
+        GROUP BY b.slug, b.name
+        ORDER BY b.name`,
+    );
+    return { brands: rows };
+  }
+
   async one(id: string): Promise<VehicleDetail> {
     const rows = await this.db.query<SummaryRow & Record<string, unknown>>(
       `SELECT ${SUMMARY_COLUMNS}, mk.code AS market, py.id AS production_year_id, t.id AS trim_id,
@@ -284,9 +332,10 @@ export class VehiclesService {
       amount_min: string | null;
       amount_max: string | null;
       price_kind: string;
+      is_starting: boolean;
       retrieved_at: string | null;
     }>(
-      `SELECT p.currency, p.amount_min::text, p.amount_max::text, p.price_kind,
+      `SELECT p.currency, p.amount_min::text, p.amount_max::text, p.price_kind, p.is_starting,
               coalesce(p.retrieved_at, ds.retrieved_at)::text AS retrieved_at
          FROM vehicle_prices p LEFT JOIN data_sources ds ON ds.id = p.source_id
         WHERE p.vehicle_configuration_id = $1
@@ -334,6 +383,7 @@ export class VehiclesService {
       amountMin: p.amount_min === null ? null : Number(p.amount_min),
       amountMax: p.amount_max === null ? null : Number(p.amount_max),
       priceKind: p.price_kind,
+      isStarting: p.is_starting === true,
       retrievedAt: p.retrieved_at,
     }));
 

@@ -19,3 +19,4 @@ apps/web/test-results/
 
 # TypeScript build info is a build artifact, never tracked
 *.tsbuildinfo
+/backups/

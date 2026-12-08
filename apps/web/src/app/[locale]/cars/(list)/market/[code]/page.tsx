@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
+import { isRateLimited, listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
+import type { BrandSummary, VehicleFacets, VehicleList } from '@/lib/api';
 import { listMarkets } from '@/lib/markets';
-import { parseVehicleQuery } from '@/lib/vehicle-query';
+import { buildVehicleSearchParams, parseVehicleQuery } from '@/lib/vehicle-query';
+import CatalogueBusy from '@/components/CatalogueBusy';
 import PageShell from '@/components/PageShell';
 import { MarketFilter } from '@/components/MarketFilter';
 import VehicleFilters from '@/components/VehicleFilters';
@@ -20,6 +22,9 @@ type P = {
  * the query before the API is called, so no query string can make this page show another
  * market's cars or mix their specifications. The other filters still work here and still run
  * in SQL, inside that market.
+ *
+ * A rate-limited API (429) says the catalogue is busy and offers the same market again, exactly
+ * as the main list does.
  */
 export async function generateMetadata({
   params,
@@ -45,12 +50,20 @@ async function Results({
   locale,
   basePath,
   query,
+  retryHref,
 }: {
   locale: string;
   basePath: string;
   query: ReturnType<typeof parseVehicleQuery>;
+  retryHref: string;
 }) {
-  const data = await listVehicles(query);
+  let data: VehicleList;
+  try {
+    data = await listVehicles(query);
+  } catch (e) {
+    if (isRateLimited(e)) return <CatalogueBusy locale={locale} retryHref={retryHref} />;
+    throw e;
+  }
   return <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />;
 }
 
@@ -62,8 +75,19 @@ export default async function MarketCars({ params, searchParams }: P) {
   if (!market) notFound();
   const t = await getTranslations('cars');
   const query = parseVehicleQuery(await searchParams, { market: market.code });
+  const search = buildVehicleSearchParams(query);
+  const retryHref = search
+    ? `/${locale}/cars/market/${code}?${search}`
+    : `/${locale}/cars/market/${code}`;
   // Same split as the list: the heading and the filters are awaited, the rows stream.
-  const [facets, brands] = await Promise.all([listVehicleFacets(query), listBrands()]);
+  let facets: VehicleFacets;
+  let brands: BrandSummary[];
+  try {
+    [facets, brands] = await Promise.all([listVehicleFacets(query), listBrands()]);
+  } catch (e) {
+    if (isRateLimited(e)) return <CatalogueBusy locale={locale} retryHref={retryHref} />;
+    throw e;
+  }
   const basePath = `/${locale}/cars/market/${code}`;
   return (
     <PageShell>
@@ -74,7 +98,7 @@ export default async function MarketCars({ params, searchParams }: P) {
       {market.hasData ? null : <p>{t('marketNoData')}</p>}
       <VehicleFilters basePath={basePath} query={query} brands={brands} facets={facets} />
       <Suspense fallback={<p role="status">{t('loading')}</p>}>
-        <Results locale={locale} basePath={basePath} query={query} />
+        <Results locale={locale} basePath={basePath} query={query} retryHref={retryHref} />
       </Suspense>
     </PageShell>
   );

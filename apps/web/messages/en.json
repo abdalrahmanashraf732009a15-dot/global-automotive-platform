@@ -60,6 +60,8 @@
     "errorTitle": "The catalogue could not be loaded",
     "errorBody": "The list comes from the API and the API did not answer. Nothing is wrong with the filters you chose.",
     "retry": "Try again",
+    "busyTitle": "The catalogue is busy right now",
+    "busyBody": "More requests reached the catalogue in the last minute than it answers at once. Nothing is wrong with your filters: wait a moment and open the same page again.",
     "bodyStyleAny": "Any body style",
     "bodyStyle_Sedan": "Sedan",
     "bodyStyle_SUV": "SUV",

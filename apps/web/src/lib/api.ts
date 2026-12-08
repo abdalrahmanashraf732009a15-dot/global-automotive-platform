@@ -73,12 +73,42 @@ import { buildVehicleSearchParams, type VehicleQuery } from './vehicle-query';
 
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
 
+/** A call the API answered with a status other than 200, carrying that status. The page reads
+ *  it: a 429 is a busy API with its own honest message, not the generic "could not be loaded". */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly path: string,
+    readonly retryAfterSeconds: number | null = null,
+  ) {
+    super(`API ${path} ${status}`);
+    this.name = 'ApiError';
+  }
+}
+
+/** True when the API answered 429, so the page can say it is busy instead of broken. */
+export function isRateLimited(e: unknown): e is ApiError {
+  return e instanceof ApiError && e.status === 429;
+}
+
+/** The Retry-After the API sent, in seconds, when it sent a usable one. */
+function retryAfter(r: Response): number | null {
+  const raw = r.headers.get('retry-after');
+  if (raw === null) return null;
+  const seconds = Number(raw);
+  return Number.isFinite(seconds) && seconds >= 0 ? seconds : null;
+}
+
+function failed(r: Response, path: string): ApiError {
+  return new ApiError(r.status, path, retryAfter(r));
+}
+
 /** The catalogue, filtered in SQL. Every filter and the page boundary go to the API; nothing
  *  here trims a list the browser already holds. */
 export async function listVehicles(query: VehicleQuery = {}): Promise<VehicleList> {
   const search = buildVehicleSearchParams(query);
   const r = await fetch(`${base()}/vehicles?${search}`, { cache: 'no-store' });
-  if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
+  if (!r.ok) throw failed(r, '/vehicles');
   return r.json();
 }
 
@@ -90,21 +120,21 @@ export async function listVehicleFacets(query: VehicleQuery = {}): Promise<Vehic
   params.set('take', '0');
   params.delete('skip');
   const r = await fetch(`${base()}/vehicles?${params.toString()}`, { cache: 'no-store' });
-  if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
+  if (!r.ok) throw failed(r, '/vehicles');
   const body = (await r.json()) as VehicleList;
   return body.facets;
 }
 
 export async function listBrands(): Promise<BrandSummary[]> {
   const r = await fetch(`${base()}/vehicles/brands`, { next: { revalidate: 60 } });
-  if (!r.ok) throw new Error(`API /vehicles/brands ${r.status}`);
+  if (!r.ok) throw failed(r, '/vehicles/brands');
   const body = (await r.json()) as { brands: BrandSummary[] };
   return body.brands;
 }
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
   const r = await fetch(`${base()}/vehicles/${id}`, { next: { revalidate: 60 } });
   if (r.status === 404 || r.status === 400) return null;
-  if (!r.ok) throw new Error(`API /vehicles/${id} ${r.status}`);
+  if (!r.ok) throw failed(r, `/vehicles/${id}`);
   return r.json();
 }
 

@@ -407,6 +407,29 @@ describe('API contract vs docs/api/openapi.json', () => {
     fail('GET', '/vehicles/{id}', 400, await request(http).get('/vehicles/not-a-uuid'));
     fail('GET', '/vehicles/{id}', 404, await request(http).get(`/vehicles/${NIL}`));
 
+    // The catalogue read limit: an app whose read bucket holds one request answers 429 on every
+    // documented read route, with the documented error shape. A second app on purpose - the
+    // limit is configuration, and this is the only way to reach it without 600 requests.
+    const realId = (await request(http).get('/vehicles').expect(200)).body.items[0].id as string;
+    const reads = await createApp({ rateLimitReadsPerMinute: 1 });
+    try {
+      const rhttp = reads.getHttpServer();
+      const readIp = { 'X-Forwarded-For': '10.7.0.9' };
+      const readRoutes: [string, string][] = [
+        ['/vehicles', '/vehicles'],
+        ['/vehicles/markets', '/vehicles/markets'],
+        ['/vehicles/brands', '/vehicles/brands'],
+        [`/vehicles/${realId}`, '/vehicles/{id}'],
+      ];
+      for (const [path, template] of readRoutes) {
+        // One request fills the bucket (the limit is one), the next one is the 429.
+        await request(rhttp).get(path).set(readIp).expect(200);
+        fail('GET', template, 429, await request(rhttp).get(path).set(readIp));
+      }
+    } finally {
+      await reads.close();
+    }
+
     // admin users
     fail('GET', '/admin/users', 401, await request(http).get('/admin/users'));
     fail('GET', '/admin/users', 403, await request(http).get('/admin/users').set(bearer(plainTok)));

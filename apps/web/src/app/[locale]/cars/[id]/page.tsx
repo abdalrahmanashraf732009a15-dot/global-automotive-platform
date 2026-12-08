@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getVehicle, listVehicles } from '@/lib/api';
+import { getVehicle, isRateLimited, listVehicles } from '@/lib/api';
+import type { VehicleDetail } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
+import CatalogueBusy from '@/components/CatalogueBusy';
 import PageShell from '@/components/PageShell';
 
 type P = { params: Promise<{ locale: string; id: string }> };
@@ -23,7 +25,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
-  const v = await getVehicle(id);
+  let v: VehicleDetail | null;
+  try {
+    v = await getVehicle(id);
+  } catch (e) {
+    // A busy API has no metadata to offer and is not a missing car: the page below says so.
+    if (isRateLimited(e)) return {};
+    throw e;
+  }
   if (!v) return {};
   const title = `${v.year ?? ''} ${v.make} ${v.model}`.trim();
   const t = await getTranslations({ locale, namespace: 'car' });
@@ -43,7 +52,15 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Car({ params }: P) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const v = await getVehicle(id);
+  let v: VehicleDetail | null;
+  try {
+    v = await getVehicle(id);
+  } catch (e) {
+    // 429 is the API asking for a moment, not a car that does not exist: say which it is.
+    if (isRateLimited(e))
+      return <CatalogueBusy locale={locale} retryHref={`/${locale}/cars/${id}`} />;
+    throw e;
+  }
   if (!v) notFound();
   const t = await getTranslations('car');
   const val = (x: unknown) => (x === null || x === undefined ? t('unknown') : String(x));

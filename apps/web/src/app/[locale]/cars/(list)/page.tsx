@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
+import { isRateLimited, listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
+import type { BrandSummary, VehicleFacets, VehicleList } from '@/lib/api';
 import { listMarkets } from '@/lib/markets';
-import { parseVehicleQuery } from '@/lib/vehicle-query';
+import { buildVehicleSearchParams, parseVehicleQuery } from '@/lib/vehicle-query';
+import CatalogueBusy from '@/components/CatalogueBusy';
 import PageShell from '@/components/PageShell';
 import VehicleFilters from '@/components/VehicleFilters';
 import VehicleResults from '@/components/VehicleResults';
@@ -43,17 +45,28 @@ export async function generateMetadata({
  * painted late, and their metadata landed in the body instead of the head. The list itself is
  * the slow half and it streams below, under a loading state, which is where a shopper is
  * already looking.
+ *
+ * A rate-limited API (429) is a state of this route, not a failure: the page says the catalogue
+ * is busy and offers the same query again, instead of answering 500 and blaming the filters.
  */
 async function Results({
   locale,
   basePath,
   query,
+  retryHref,
 }: {
   locale: string;
   basePath: string;
   query: ReturnType<typeof parseVehicleQuery>;
+  retryHref: string;
 }) {
-  const data = await listVehicles(query);
+  let data: VehicleList;
+  try {
+    data = await listVehicles(query);
+  } catch (e) {
+    if (isRateLimited(e)) return <CatalogueBusy locale={locale} retryHref={retryHref} />;
+    throw e;
+  }
   return <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />;
 }
 
@@ -62,11 +75,17 @@ export default async function Cars({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('cars');
   const query = parseVehicleQuery(await searchParams);
-  const [facets, brands, markets] = await Promise.all([
-    listVehicleFacets(query),
-    listBrands(),
-    listMarkets(),
-  ]);
+  const search = buildVehicleSearchParams(query);
+  const retryHref = search ? `/${locale}/cars?${search}` : `/${locale}/cars`;
+  let facets: VehicleFacets;
+  let brands: BrandSummary[];
+  try {
+    [facets, brands] = await Promise.all([listVehicleFacets(query), listBrands()]);
+  } catch (e) {
+    if (isRateLimited(e)) return <CatalogueBusy locale={locale} retryHref={retryHref} />;
+    throw e;
+  }
+  const markets = await listMarkets();
   const basePath = `/${locale}/cars`;
   return (
     <PageShell>
@@ -79,7 +98,7 @@ export default async function Cars({ params, searchParams }: Props) {
         facets={facets}
       />
       <Suspense fallback={<p role="status">{t('loading')}</p>}>
-        <Results locale={locale} basePath={basePath} query={query} />
+        <Results locale={locale} basePath={basePath} query={query} retryHref={retryHref} />
       </Suspense>
     </PageShell>
   );

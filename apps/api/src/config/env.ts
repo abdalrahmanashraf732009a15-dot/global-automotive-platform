@@ -17,6 +17,12 @@ export interface AppConfig {
   accessTtlSeconds: number;
   refreshTtlDays: number;
   rateLimitPerMinute: number;
+  /**
+   * Catalogue read-route limit per minute (looser than the default). Sourced from
+   * RATE_LIMIT_READS_PER_MINUTE, default 600: a page open costs two requests on the list
+   * route and every reader shares the web server's bucket. See src/config/read-throttle.ts.
+   */
+  rateLimitReadsPerMinute: number;
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
   /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
@@ -60,6 +66,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
     rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
+    rateLimitReadsPerMinute: intAtLeast(
+      'RATE_LIMIT_READS_PER_MINUTE',
+      env.RATE_LIMIT_READS_PER_MINUTE,
+      600,
+      1,
+    ),
     authRateLimitPerMinute: intAtLeast(
       'AUTH_RATE_LIMIT_PER_MINUTE',
       env.AUTH_RATE_LIMIT_PER_MINUTE,

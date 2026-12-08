@@ -9,6 +9,10 @@ import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/
 declare global {
   interface Window {
     __studio?: Record<string, number | string>;
+    /** Harness instrumentation: performance.now() of the first painted frame. */
+    __studioFirstFrameMs?: number;
+    /** Harness instrumentation: performance.now() of the first frame holding car + environment. */
+    __studioCarFrameMs?: number;
   }
 }
 
@@ -362,8 +366,19 @@ export default function StudioViewer({ labels }: Props) {
         const now = performance.now();
         const dt = now - last;
         frames++;
-        // first frame timestamp
-        if (R.current.tff === 0) R.current.tff = Math.round(now - R.current.mountTime);
+        // first frame timestamp. The two marks are for the performance harness: they
+        // record the exact instant of the first painted frame and of the first frame that
+        // has both the car and its environment, in the page's own timebase. Without them a
+        // reader can only see the once-a-second stats tick, which lags the frame it reports.
+        if (R.current.tff === 0) {
+          R.current.tff = Math.round(now - R.current.mountTime);
+          performance.mark('studio:first-frame');
+          window.__studioFirstFrameMs = now;
+        }
+        if (window.__studioCarFrameMs === undefined && R.current.car && R.current.envTex) {
+          performance.mark('studio:first-car-frame');
+          window.__studioCarFrameMs = now;
+        }
         // measure-mode frame times (first 20 s after first frame)
         if (R.current.frameTimes.length >= 0 && !R.current.measureDone && R.current.tff > 0) {
           const elapsed = now - R.current.mountTime - R.current.tff;

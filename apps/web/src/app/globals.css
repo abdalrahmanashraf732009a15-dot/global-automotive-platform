@@ -4616,6 +4616,8 @@ footer {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--v-gap-card);
   margin: 0 0 60px;
+  /* every card in a row ends on the same line, with or without a photograph */
+  align-items: stretch;
   padding: 0;
   list-style: none;
 }
@@ -4626,6 +4628,7 @@ footer {
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 100%;
   background: var(--v-card);
   border: 1px solid var(--v-card-line);
   border-radius: var(--v-r-card);

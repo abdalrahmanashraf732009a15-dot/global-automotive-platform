@@ -1,7 +1,45 @@
-import { Global, Inject, Injectable, Module, OnApplicationShutdown } from '@nestjs/common';
+import {
+  Global,
+  Inject,
+  Injectable,
+  Module,
+  OnApplicationShutdown,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { Pool, QueryResultRow } from 'pg';
 import { APP_CONFIG, AppConfig } from '../config/env';
 import { buildLogger } from '../common/logger';
+
+/* Errors that mean "the database is not available right now" rather than "this code is
+   wrong": a statement cancelled by statement_timeout, an administrator or crash shutdown,
+   a refused or timed-out connection, too many connections. They are answered with 503 so a
+   dependency failure does not read like a bug in the code, and they are logged so an
+   outage reaches monitoring instead of hiding behind a generic 500. */
+const UNAVAILABLE_CODES = new Set([
+  '57014', // query_canceled, what statement_timeout raises
+  '57P01', // admin_shutdown
+  '57P02', // crash_shutdown
+  '57P03', // cannot_connect_now
+  '53300', // too_many_connections
+  '08000', // connection_exception
+  '08001', // sqlclient_unable_to_establish_sqlconnection
+  '08003', // connection_does_not_exist
+  '08006', // connection_failure
+  'ECONNREFUSED',
+  'ETIMEDOUT',
+  'ENOTFOUND',
+  'EHOSTUNREACH',
+]);
+
+function databaseUnavailable(err: unknown): boolean {
+  if (typeof err !== 'object' || err === null) return false;
+  const e = err as { code?: unknown; message?: unknown };
+  if (typeof e.code === 'string' && UNAVAILABLE_CODES.has(e.code)) return true;
+  const message = typeof e.message === 'string' ? e.message : '';
+  return /timeout exceeded when trying to connect|Connection terminated|connection timeout/i.test(
+    message,
+  );
+}
 
 @Injectable()
 export class Db implements OnApplicationShutdown {
@@ -40,7 +78,20 @@ export class Db implements OnApplicationShutdown {
     sql: string,
     params: unknown[] = [],
   ): Promise<T[]> {
-    return (await this.pool.query<T>(sql, params)).rows;
+    try {
+      return (await this.pool.query<T>(sql, params)).rows;
+    } catch (err) {
+      if (!databaseUnavailable(err)) throw err;
+      const e = err as { code?: string; message?: string };
+      this.log.error(
+        { event: 'db_unavailable', code: e.code ?? null, error: e.message ?? String(err) },
+        'database unavailable; answering 503',
+      );
+      throw new ServiceUnavailableException({
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'The database is not reachable right now',
+      });
+    }
   }
   async onApplicationShutdown(): Promise<void> {
     await this.pool.end();

@@ -21,6 +21,10 @@ Owner decision, 2026-12-08 (the requirement list this document answers):
 - **#126 stays a Draft and waits for #124.** When #124 lands: resolve the migration numbering,
   regenerate `db:types` and `openapi.json`, and tie immediate session invalidation to the
   approved implementation rather than the inline revocation here.
+  **Done 2026-12-09, still Draft:** the branch is rebased onto #124's head `00d1979e`, its
+  migration is renumbered `0020`, `db:types` and `openapi.json` are regenerated, and the
+  confirm transaction calls `revokeSessionsNow`. #124 itself is still open and unmerged, so the
+  blocker is narrower but not gone: what remains is #124 landing and the owner's approval.
 - **Nothing merges without his explicit approval.**
 
 ## The two routes
@@ -69,24 +73,29 @@ answer the question the response must not answer.
 
 ## Session invalidation after the change
 
-The confirm transaction revokes every live row of `auth_sessions` for the account, so no
-refresh token issued before the reset can be rotated afterwards. The test
-`password reset › sets the new password and signs every session of the account out` logs in,
-resets, and shows the old refresh cookie is refused with 401.
+The confirm transaction calls `revokeSessionsNow(client, row.user_id)` from
+`apps/api/src/auth/session-security.ts`, inside the same transaction that replaces the password
+hash. That revokes every live `auth_sessions` row of the account **and** raises
+`users.session_epoch`, and the auth guard refuses any access token whose `ep` claim no longer
+matches. So the reset ends the refresh sessions and the access tokens together, at once; it
+does not leave a 15-minute window.
 
-**The access token is the remaining window.** Access tokens are signed JWTs with a 15 minute
-life and are not looked up in the database, so an access token issued before the reset keeps
-working until it expires. PR #124 (`feat/phase1-markets-ops-limits`) closes that with
-`users.session_epoch`: its `revokeSessionsNow(q, userId)` in
-`apps/api/src/auth/session-security.ts` revokes the refresh sessions and raises the epoch in
-one statement list, and its auth guard refuses an access token whose epoch no longer matches.
+The branch is based on `feat/phase1-markets-ops-limits` (PR #124), where the epoch column and
+the guard exist, and its migration is `0020_password_reset_tokens` so it no longer collides
+with `0006_catalogue_thin_rows`. Earlier revisions of this document described the inline
+`UPDATE auth_sessions ...` and a 15-minute window; that was true of the branch cut from
+`main` and is not true of this one.
 
-When #124 lands, the wiring is one line: in
-`apps/api/src/auth/password-reset.service.ts`, inside the confirm transaction, replace the
-inline `UPDATE auth_sessions ...` with `revokeSessionsNow(client, row.user_id)`. Nothing else
-in this flow changes. The two are not merged here because this branch starts from `main`, where
-neither the column nor that function exists, and adding a second `session_epoch` column would
-collide with #124's migration.
+Measured on the running stack (2026-12-09, API on :4000, PostgreSQL 16.2, migration 0020):
+
+```
+session A issued, GET /users/me -> 200, users.session_epoch = 0
+POST /auth/password-reset/request  -> 202 {"status":"accepted"}   (same body for an unknown address)
+POST /auth/password-reset/confirm  -> 204 in 30 ms
+GET /users/me with session A       -> 401 SESSION_REVOKED         users.session_epoch = 1
+live refresh sessions for the user -> 0
+the same link a second time        -> 400 RESET_TOKEN_INVALID
+sign in with the new password      -> 200 ; with the old one -> 401
 
 ## Email transport
 

@@ -10,6 +10,7 @@ import { EmailService } from '../notifications/email/email.service';
 import type { AccountEmailLocale } from '../notifications/email/email.service';
 import { UsersService } from '../users/users.service';
 import { ARGON, sha256 } from './auth.service';
+import { revokeSessionsNow } from './session-security';
 
 /** 32 random bytes: 256 bits, base64url in the link, SHA-256 in the table. */
 const TOKEN_BYTES = 32;
@@ -132,19 +133,18 @@ export class PasswordResetService {
         'UPDATE password_reset_tokens SET used_at = now() WHERE user_id = $1 AND used_at IS NULL',
         [row.user_id],
       );
-      // A password change ends every session of the account. This revokes the refresh tokens
-      // here; access tokens already issued keep working until they expire (15 minutes), which
-      // is the window PR #124's users.session_epoch closes - see docs/security/password-reset.md.
-      const revoked = await client.query(
-        'UPDATE auth_sessions SET revoked_at = now() WHERE user_id = $1 AND revoked_at IS NULL',
-        [row.user_id],
-      );
+      // A password change is a security event: every session of the account ends now, access
+      // tokens included. revokeSessionsNow (auth/session-security.ts) revokes the refresh
+      // sessions and raises users.session_epoch in this same transaction, and the auth guard
+      // refuses any access token issued under an older epoch, so nothing waits out its 15
+      // minutes. See docs/security/password-reset.md and docs/security/session-revocation.md.
+      const revoked = await revokeSessionsNow(client, row.user_id);
       await this.audit(client, row.user_id, 'auth.password_reset.completed', {
-        sessions_revoked: revoked.rowCount ?? 0,
+        sessions_revoked: revoked,
         ip_sha256: ipHash(ip),
       });
       await client.query('COMMIT');
-      return { sessionsRevoked: revoked.rowCount ?? 0 };
+      return { sessionsRevoked: revoked };
     } catch (e) {
       await client.query('ROLLBACK').catch(() => undefined);
       throw e;

@@ -11289,6 +11289,18 @@
       "make": "toyota",
       "model": "Camry",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/camry",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا كامري 2026- سيارة عائلية اقتصادية | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "كامري",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/camry",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا كامري 2026- سيارة عائلية اقتصادية | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
@@ -11592,6 +11604,18 @@
       "make": "toyota",
       "model": "Corolla Cross",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/corollacross",
+        "retrieved_at": "2026-12-08",
+        "evidence": "كورولا كروس 2025 | تويوتا السعودية - عبد اللطيف جميل"
+      },
+      "model_name_ar": {
+        "value": "كورولا كروس",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/corollacross",
+        "retrieved_at": "2026-12-08",
+        "evidence": "كورولا كروس 2025 | تويوتا السعودية - عبد اللطيف جميل"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
@@ -12024,6 +12048,18 @@
       "make": "toyota",
       "model": "Corolla",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/corolla",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا كورولا 2026 - سيارة عملية جداً | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "كورولا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/corolla",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا كورولا 2026 - سيارة عملية جداً | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
@@ -12401,6 +12437,18 @@
       "make": "toyota",
       "model": "Fortuner",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/fortuner",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا فورتونر 2026 - فورويل قوية وفخمة | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "فورتونر",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/fortuner",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا فورتونر 2026 - فورويل قوية وفخمة | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
@@ -13021,6 +13069,18 @@
       "make": "toyota",
       "model": "Hilux",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/hilux-2027",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا هايلكس 2027 - الرفيق المثالي لكل مغامرة | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "هايلكس",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/hilux-2027",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا هايلكس 2027 - الرفيق المثالي لكل مغامرة | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
@@ -14633,6 +14693,18 @@
       "make": "toyota",
       "model": "Innova",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/innova",
+        "retrieved_at": "2026-12-08",
+        "evidence": "انوفا 2026 | تويوتا السعودية - عبد اللطيف جميل"
+      },
+      "model_name_ar": {
+        "value": "انوفا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/innova",
+        "retrieved_at": "2026-12-08",
+        "evidence": "انوفا 2026 | تويوتا السعودية - عبد اللطيف جميل"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
@@ -15065,6 +15137,18 @@
       "make": "toyota",
       "model": "Land Cruiser 300",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/lc300",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا لاند كروزر 300 2026 - أسطورة الطرق الوعرة |تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "لاند كروزر 300",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/lc300",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا لاند كروزر 300 2026 - أسطورة الطرق الوعرة |تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
@@ -15561,6 +15645,18 @@
       "make": "toyota",
       "model": "Land Cruiser 70 Pickup",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/lc70pickup/lc70-pu-specs",
+        "retrieved_at": "2026-12-08",
+        "evidence": "لاند كروزر بيك اب 2026 | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "لاند كروزر بيك اب",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/lc70pickup/lc70-pu-specs",
+        "retrieved_at": "2026-12-08",
+        "evidence": "لاند كروزر بيك اب 2026 | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
@@ -16791,6 +16887,18 @@
       "make": "toyota",
       "model": "Land Cruiser Prado",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/prado",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا برادو 2026 - مزيج الفخامة والمتانة | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "برادو",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/prado",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا برادو 2026 - مزيج الفخامة والمتانة | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
@@ -17767,6 +17875,18 @@
       "make": "toyota",
       "model": "Raize",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/raize",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا رايز 2026 - سيارة كروس أوفر  | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "رايز",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/raize",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا رايز 2026 - سيارة كروس أوفر  | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
@@ -18023,6 +18143,18 @@
       "make": "toyota",
       "model": "RAV4",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/rav4",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا راف فور 2026 - مفعمة بالحياة | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "راف فور",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/rav4",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا راف فور 2026 - مفعمة بالحياة | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
@@ -18483,6 +18615,18 @@
       "make": "toyota",
       "model": "Yaris",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "تويوتا",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/yaris",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا يارس 2026 - افضل سياره استعمال يومي | تويوتا السعودية"
+      },
+      "model_name_ar": {
+        "value": "يارس",
+        "source_url": "https://www.toyota.com.sa/ar/vehicles/yaris",
+        "retrieved_at": "2026-12-08",
+        "evidence": "تويوتا يارس 2026 - افضل سياره استعمال يومي | تويوتا السعودية"
+      },
       "sources": [
         {
           "url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",

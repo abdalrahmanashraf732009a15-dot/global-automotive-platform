@@ -1,7 +1,7 @@
 {
   "id": "batch-2026-12-07",
-  "description": "The curated dataset as first imported: 10 makes, 35 models, 82 rows, Egypt and Gulf markets, read from the pages each file cites.",
-  "createdAt": "2026-12-07",
+  "description": "The curated catalogue as imported: nine makes across Egypt, Saudi Arabia, the United Arab Emirates and the wider Gulf, read from the manufacturers' own pages. Arabic brand and model names added where the manufacturer's Arabic page prints them.",
+  "createdAt": "2026-12-08",
   "files": [
     {
       "path": "data/vehicles/audi/a6.json",
@@ -243,7 +243,7 @@
     },
     {
       "path": "data/vehicles/toyota/camry.json",
-      "sha256": "14820b413e9763b297f4a3b5aa014a66551998d46a3c3a7d2faf00c0f437ee4e",
+      "sha256": "3846a9f8568313729d77d01be92653092a056eb753a30f8b42ed1054dea5f293",
       "make": "toyota",
       "model": "Camry",
       "market": "Saudi Arabia",
@@ -253,7 +253,7 @@
     },
     {
       "path": "data/vehicles/toyota/corolla-cross.json",
-      "sha256": "43fe4fa9d8cba8cc2d9e288e18dd41dea4936e6c3b49e38355f78ff5c22a9ca2",
+      "sha256": "f757205c02f80da95a20400cf87a9afb4d830b27014a15f56a966f7489afb697",
       "make": "toyota",
       "model": "Corolla Cross",
       "market": "Saudi Arabia",
@@ -263,7 +263,7 @@
     },
     {
       "path": "data/vehicles/toyota/corolla.json",
-      "sha256": "482c0545fbbc82e18ae6c28871dc458153c1930c167edf68b4798a985cc2993e",
+      "sha256": "eb8e2977d300542ef09d39c6800be29d776351aeb1f34b477e41192e2eb29bdc",
       "make": "toyota",
       "model": "Corolla",
       "market": "Saudi Arabia",
@@ -273,7 +273,7 @@
     },
     {
       "path": "data/vehicles/toyota/fortuner.json",
-      "sha256": "04bdf37bdac4854de967e4967ddba7ab46b22e302f9e62cb424cd3f6117f6441",
+      "sha256": "03fc070d708beca579805a1b4cc5c1294255462372f268dd33830b10524dd55b",
       "make": "toyota",
       "model": "Fortuner",
       "market": "Saudi Arabia",
@@ -283,7 +283,7 @@
     },
     {
       "path": "data/vehicles/toyota/hilux.json",
-      "sha256": "f7e10a379a53cead41d841cd130acfcea012493882e3cf0f1b489d237983f48a",
+      "sha256": "9a191e027564fa8f958f9bbd8751ee84b0a8ccee9277cd36dbc5164417661247",
       "make": "toyota",
       "model": "Hilux",
       "market": "Saudi Arabia",
@@ -293,7 +293,7 @@
     },
     {
       "path": "data/vehicles/toyota/innova.json",
-      "sha256": "5329ab2ce0656b7e3115cb188d5fecb2ca4afdac3af86489fe0a5852fe43638f",
+      "sha256": "92313a83cd26c3f292cfaced00b98723d526903e88e902eae04970d55fe8ffdc",
       "make": "toyota",
       "model": "Innova",
       "market": "Saudi Arabia",
@@ -303,7 +303,7 @@
     },
     {
       "path": "data/vehicles/toyota/land-cruiser-300.json",
-      "sha256": "a4894e000f149132b94a7f1cb93b29675413e6bc161d6b9f28d354d094922db8",
+      "sha256": "18e71039e71430bc0e885a31ac60273c9eee69c59d7f7b39d34b0ec010a6951f",
       "make": "toyota",
       "model": "Land Cruiser 300",
       "market": "Saudi Arabia",
@@ -313,7 +313,7 @@
     },
     {
       "path": "data/vehicles/toyota/land-cruiser-70-pickup.json",
-      "sha256": "ce47063ff759ce4922a8edc021b7bcdb9647fc0a0387d4ff936ce9c6856d6133",
+      "sha256": "2bf228b312c29862f2f1909369f2e1bab51ea45f45cf22482c7bcb6cc18f89cf",
       "make": "toyota",
       "model": "Land Cruiser 70 Pickup",
       "market": "Saudi Arabia",
@@ -323,7 +323,7 @@
     },
     {
       "path": "data/vehicles/toyota/land-cruiser-prado.json",
-      "sha256": "09d867f53dba0e8018a2a421dfc00baf85735d8d2ac64799ec30f535b6b73ffa",
+      "sha256": "3f52cf0399fa577f47ed5d84fa203bf0d08eaad6d3fb0cc24594c7b7fdbdf318",
       "make": "toyota",
       "model": "Land Cruiser Prado",
       "market": "Saudi Arabia",
@@ -333,7 +333,7 @@
     },
     {
       "path": "data/vehicles/toyota/raize.json",
-      "sha256": "7a47873f0a0761cbd4befa7d9b61e5ca6648a0f7d52237a81e95b8f15411b4b7",
+      "sha256": "ed6f3f07e45e198cf91725149c936f1e52304cc70cdd73093d1a2139475f8820",
       "make": "toyota",
       "model": "Raize",
       "market": "Saudi Arabia",
@@ -343,7 +343,7 @@
     },
     {
       "path": "data/vehicles/toyota/rav4.json",
-      "sha256": "679a749ebc0e7242233f49efc506eed06b414c772bd0c1cb1c3d55c6b2f0cf81",
+      "sha256": "084dcc43901d96811f04b6f51fc187bc407ff431d9fd6325bf22a421489a021e",
       "make": "toyota",
       "model": "RAV4",
       "market": "Saudi Arabia",
@@ -353,7 +353,7 @@
     },
     {
       "path": "data/vehicles/toyota/yaris.json",
-      "sha256": "edd101140d913631fc31491d672103cfb5ca2702f537280881b3afbcdb3b462f",
+      "sha256": "ef0f604161fb11def999df7d3ebcd709bcf1517b502cb4743804fed5364ed2f4",
       "make": "toyota",
       "model": "Yaris",
       "market": "Saudi Arabia",

@@ -86,6 +86,44 @@ test('a pass that returns no report is refused rather than counted as a reading'
   );
 });
 
+test('the raw trace and DevTools log of a pass are written beside its report', async () => {
+  const written = new Map();
+  const assets = new Map();
+  let call = 0;
+  const lighthouse = async () => {
+    call += 1;
+    return call === 1
+      ? {
+          lhr: lhr(2720),
+          artifacts: {
+            Trace: { traceEvents: [] },
+            DevtoolsLog: [{ method: 'Page.loadEventFired' }],
+          },
+        }
+      : { lhr: lhr(1440) };
+  };
+  const out = await measureUrl({
+    path: '/ar',
+    url: 'http://localhost:3000/ar',
+    runs: 2,
+    lighthouse,
+    options: {},
+    reportDir: '/tmp/lh',
+    write: (file, body) => written.set(file, body),
+    writeAsset: (file, body) => assets.set(file, body),
+  });
+  assert.deepEqual(out.assets, [
+    'traces/ar-run1.trace.json.gz',
+    'traces/ar-run1.devtoolslog.json.gz',
+  ]);
+  assert.deepEqual(
+    [...assets.keys()],
+    ['/tmp/lh/traces/ar-run1.trace.json.gz', '/tmp/lh/traces/ar-run1.devtoolslog.json.gz'],
+  );
+  assert.equal(written.size, 2, 'one report per pass, whatever the artifacts hold');
+  assert.equal(out.lhrs.length, 2, 'a pass that returned no artifacts is still a reading');
+});
+
 test('report names are sequential, file safe, and keep the URL apart', () => {
   assert.equal(reportName('/ar', 1), 'lh_ar-run1.json');
   assert.equal(reportName('/ar/cars', 5), 'lh_ar_cars-run5.json');

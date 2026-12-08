@@ -74,6 +74,13 @@ jobs:
       - name: Control arm, one Chrome per reading and the five flags the gate used before
         continue-on-error: true
         run: node apps/web/diag-new-orig/lighthouse-ci.mjs apps/web/diag-new-orig.config.json
+      # Same harness as the arm above, same config, run last: by the time it starts,
+      # forty-five readings have already run on this runner, so the machine is warm
+      # and only the browser is new. It separates "the runner is cold" from "this
+      # browser has never run this code before".
+      - name: Warm-machine arm, one Chrome per reading after forty-five readings have warmed the runner
+        continue-on-error: true
+        run: node apps/web/scripts/lighthouse-ci.mjs apps/web/diag-new-2.config.json
       - name: Old against new
         if: always()
         run: |
@@ -89,4 +96,5 @@ jobs:
             docs/evidence/lighthouse/diag-old
             docs/evidence/lighthouse/diag-new
             docs/evidence/lighthouse/diag-new-orig
+            docs/evidence/lighthouse/diag-new-2
           retention-days: 14

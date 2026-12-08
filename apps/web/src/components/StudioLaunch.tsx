@@ -46,6 +46,9 @@ export default function StudioLaunch({
   const launchRef = useRef<HTMLButtonElement>(null);
   const viewerRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef(false);
+  /* Where the visitor was when they asked for the viewer: coming back has to put them
+     there, not at the top of the page. */
+  const scrollAtLaunch = useRef(0);
 
   /* Probed on the client: the server cannot know, and a wrong server answer would show a
      launch control that leads nowhere. */
@@ -60,7 +63,10 @@ export default function StudioLaunch({
       viewerRef.current?.focus();
     } else if (returnFocus.current) {
       returnFocus.current = false;
-      launchRef.current?.focus();
+      /* preventScroll: focusing a button near the top of the page scrolls it into view,
+         which undid the restore below (measured: 300 px -> 0). */
+      launchRef.current?.focus({ preventScroll: true });
+      window.scrollTo(0, scrollAtLaunch.current);
     }
   }, [activated]);
 
@@ -87,7 +93,10 @@ export default function StudioLaunch({
                 ref={launchRef}
                 type="button"
                 className="btn"
-                onClick={() => setActivated(true)}
+                onClick={() => {
+                  scrollAtLaunch.current = window.scrollY;
+                  setActivated(true);
+                }}
               >
                 {labels.cta}
               </button>

@@ -86,3 +86,17 @@ Every row below was read off its own Commons file page on 2026-12-08, not taken 
 | img-cars-mercedes-benz-c-class         | Chanokchon   | CC BY-SA 4.0    | https://creativecommons.org/licenses/by-sa/4.0/    | 2026-02-05   | 2026-12-08 | apps/web/public/images/cars/mercedes-benz-c-class.jpg, apps/web/public/images/cars/mercedes-benz-c-class.webp                 |
 | img-cars-mercedes-benz-gle             | M 93         | CC BY-SA 3.0 DE | https://creativecommons.org/licenses/by-sa/3.0/de/ | 2024-04-14   | 2026-12-08 | apps/web/public/images/cars/mercedes-benz-gle.jpg, apps/web/public/images/cars/mercedes-benz-gle.webp                         |
 | img-cars-toyota-land-cruiser-70-pickup | Ethan Llamas | CC BY-SA 4.0    | https://creativecommons.org/licenses/by-sa/4.0/    | 2025-03-23   | 2026-12-08 | apps/web/public/images/cars/toyota-land-cruiser-70-pickup.jpg, apps/web/public/images/cars/toyota-land-cruiser-70-pickup.webp |
+
+## 2026-12-08: CC BY-SA images and the generated Patrol illustration removed from the published preview
+
+Owner's order: no CC BY-SA image and no AI-generated car illustration stays in the
+published version. Six CC BY-SA photographs (fourteen files, jpg plus webp) and the
+two generated Nissan Patrol files were moved out of `apps/web/public` into
+`internal/review/removed-images/`, which the build does not publish. The code that
+referenced them now returns nothing, so those models fall back to the site's own
+no-picture state, and the stage credit on the modifications page is gone with the
+photograph. The originals are kept for review; see the README in that directory.
+
+The four CC BY-SA records below were the ones known when the audit ran; the count at
+removal time was six, because the two catalogue CR-V files (CC BY-SA 3.0) and the
+Mercedes GLE photograph (CC BY-SA 3.0 DE) are separate records.

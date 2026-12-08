@@ -70,23 +70,16 @@ function displayMake(slug: string): string {
     .join('-');
 }
 
-/** The licensed photograph for a model, by dataset model id.
+/** The licensed photographs have been withdrawn from the published build.
  *
- *  These five are the only licensed car photographs the repository holds. A model
- *  with no entry has no photograph, and the card says so instead of drawing a car. */
-const MODEL_PHOTOS: Record<string, string> = {
-  hilux: '/images/cars/toyota-hilux-double-cab.jpg',
-  'land-cruiser-70-pickup': '/images/cars/toyota-land-cruiser-70-pickup.jpg',
-  'c-class': '/images/cars/mercedes-benz-c-class.jpg',
-  gle: '/images/cars/mercedes-benz-gle.jpg',
-};
+ *  Every photograph this repository held under a CC BY-SA licence is out of
+ *  public/images: the files are kept for review in internal/review/removed-images
+ *  and are not served. A model with no entry has no photograph, and the card says so
+ *  in words instead of drawing a car, which is now the state of all thirty-five
+ *  models until pictures with clear commercial rights are sourced. */
+const MODEL_PHOTOS: Record<string, string> = {};
 
-/** The single-cab Hilux is a different body from the double cab, so it takes its
- *  own photograph rather than the double cab's. */
-function photoFor(modelId: string, trim: string): string | undefined {
-  if (modelId === 'hilux' && /^SC[-\s]/i.test(trim)) {
-    return '/images/cars/toyota-hilux-single-cab.jpg';
-  }
+function photoFor(modelId: string, _trim: string): string | undefined {
   return MODEL_PHOTOS[modelId];
 }
 

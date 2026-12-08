@@ -33,18 +33,11 @@ export interface GeneratedImageRecord {
 
 /** Keyed by catalogue model id (makeSlug plus the dataset model id). */
 export const GENERATED_IMAGES: Record<string, GeneratedImageRecord> = {
-  'nissan-patrol': {
-    generatedAs: '2026 Nissan Patrol, Y63, Saudi SE grade',
-    createdAt: '2026-12-08',
-    pixels: {
-      large: { w: 1600, h: 1000 },
-      small: { w: 800, h: 500 },
-    },
-    files: {
-      large: '/images/generated/nissan-patrol-1600.webp',
-      small: '/images/generated/nissan-patrol-800.webp',
-    },
-  },
+  /* Empty on purpose. The Nissan Patrol illustration was withdrawn from the published
+     build: a generated picture of a car is not something the owner asked to publish,
+     and the record and the two files are kept in internal/review/removed-images. A
+     model with no record here behaves as it did before any generated image existed:
+     no picture, and the page says so in words. */
 };
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');

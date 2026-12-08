@@ -165,13 +165,19 @@
       "approvalStatus": "LICENCE RECORDED FROM THE COMMONS FILE PAGE; NOT LEGALLY REVIEWED",
       "type": "image",
       "files": [
-        "apps/web/public/images/catalog/crv-card.jpg",
-        "apps/web/public/images/catalog/crv-2x.jpg",
-        "apps/web/public/images/catalog/crv-card.webp",
-        "apps/web/public/images/catalog/crv-2x.webp"
+        "internal/review/removed-images/catalog/crv-card.jpg",
+        "internal/review/removed-images/catalog/crv-2x.jpg",
+        "internal/review/removed-images/catalog/crv-card.webp",
+        "internal/review/removed-images/catalog/crv-2x.webp"
       ],
       "source": "Wikimedia Commons photograph, licence and author as recorded on the file page above.",
-      "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source."
+      "ownershipConfirmation": "No ownership claim: the licence on the Commons file page is the authority. The card is a derivative and carries the licence of its source.",
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     },
     {
       "id": "img-catalog-gr86",
@@ -220,9 +226,15 @@
       "representativeNote": "Representative model photograph: the white double cab shown is the Hilux double cab, not the exact trim of any card it appears on.",
       "type": "image",
       "files": [
-        "apps/web/public/images/cars/toyota-hilux-double-cab.jpg",
-        "apps/web/public/images/cars/toyota-hilux-double-cab.webp"
-      ]
+        "internal/review/removed-images/cars/toyota-hilux-double-cab.jpg",
+        "internal/review/removed-images/cars/toyota-hilux-double-cab.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     },
     {
       "id": "img-cars-toyota-hilux-single-cab",
@@ -245,9 +257,15 @@
       "representativeNote": "Representative model photograph: Thai-market Hilux Travo single cab with steel wheels in a showroom, model-level only.",
       "type": "image",
       "files": [
-        "apps/web/public/images/cars/toyota-hilux-single-cab.jpg",
-        "apps/web/public/images/cars/toyota-hilux-single-cab.webp"
-      ]
+        "internal/review/removed-images/cars/toyota-hilux-single-cab.jpg",
+        "internal/review/removed-images/cars/toyota-hilux-single-cab.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     },
     {
       "id": "img-cars-mercedes-benz-c-class",
@@ -270,9 +288,15 @@
       "representativeNote": "Representative model photograph: C220d AMG Line, not the C 180 trim the card names.",
       "type": "image",
       "files": [
-        "apps/web/public/images/cars/mercedes-benz-c-class.jpg",
-        "apps/web/public/images/cars/mercedes-benz-c-class.webp"
-      ]
+        "internal/review/removed-images/cars/mercedes-benz-c-class.jpg",
+        "internal/review/removed-images/cars/mercedes-benz-c-class.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     },
     {
       "id": "img-cars-mercedes-benz-gle",
@@ -295,9 +319,15 @@
       "representativeNote": "Representative model photograph: GLE AMG Line, model-level for the GLE 450 card.",
       "type": "image",
       "files": [
-        "apps/web/public/images/cars/mercedes-benz-gle.jpg",
-        "apps/web/public/images/cars/mercedes-benz-gle.webp"
-      ]
+        "internal/review/removed-images/cars/mercedes-benz-gle.jpg",
+        "internal/review/removed-images/cars/mercedes-benz-gle.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     },
     {
       "id": "img-cars-toyota-land-cruiser-70-pickup",
@@ -320,9 +350,15 @@
       "representativeNote": "Representative model photograph: GDJ79 double cab pickup, model-level for the Land Cruiser 70 pickup card.",
       "type": "image",
       "files": [
-        "apps/web/public/images/cars/toyota-land-cruiser-70-pickup.jpg",
-        "apps/web/public/images/cars/toyota-land-cruiser-70-pickup.webp"
-      ]
+        "internal/review/removed-images/cars/toyota-land-cruiser-70-pickup.jpg",
+        "internal/review/removed-images/cars/toyota-land-cruiser-70-pickup.webp"
+      ],
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered every CC BY-SA image and the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     },
     {
       "id": "img-gen-nissan-patrol",
@@ -341,11 +377,17 @@
       "approvalStatus": "SHIPPED PENDING THE OWNER'S REVIEW: he asked to see one in place before the rest are made",
       "type": "image",
       "files": [
-        "apps/web/public/images/generated/nissan-patrol-1600.webp",
-        "apps/web/public/images/generated/nissan-patrol-800.webp"
+        "internal/review/removed-images/generated/nissan-patrol-1600.webp",
+        "internal/review/removed-images/generated/nissan-patrol-800.webp"
       ],
       "source": "Generated at the assistant's request for the owner's catalogue, 2026-12-08.",
-      "ownershipConfirmation": "None needed: nothing in the picture is licensed from anyone."
+      "ownershipConfirmation": "None needed: nothing in the picture is licensed from anyone.",
+      "removedFromPublic": {
+        "at": "2026-12-08",
+        "reason": "the owner ordered the generated Patrol illustration out of the published preview",
+        "movedTo": "internal/review/removed-images/",
+        "note": "the files are kept for review and the record; nothing at these paths is served by the site"
+      }
     }
   ]
 }

@@ -11,16 +11,6 @@ export const PHOTO_META: Record<string, PhotoMeta> = {
     h: 204,
     webp: '/images/catalog/civic.webp',
   },
-  '/images/catalog/crv-2x.jpg': {
-    w: 720,
-    h: 327,
-    webp: '/images/catalog/crv-2x.webp',
-  },
-  '/images/catalog/crv-card.jpg': {
-    w: 360,
-    h: 164,
-    webp: '/images/catalog/crv-card.webp',
-  },
   '/images/catalog/gr86-2x.jpg': {
     w: 720,
     h: 327,

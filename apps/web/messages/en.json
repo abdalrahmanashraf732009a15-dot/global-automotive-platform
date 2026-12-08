@@ -196,7 +196,8 @@
       "password": "Password",
       "signIn": "Sign in",
       "signingIn": "Signing in…",
-      "failed": "Sign-in failed. Check the email and password."
+      "failed": "Sign-in failed. Check the email and password.",
+      "forgot": "Forgot your password?"
     },
     "nav": {
       "label": "Admin sections",
@@ -448,5 +449,27 @@
     "body": "That link is not on the site. Go back home or browse the catalog.",
     "home": "Home",
     "catalog": "Catalog"
+  },
+  "passwordReset": {
+    "forgotTitle": "Forgot your password?",
+    "forgotIntro": "Enter your email address. If it has an account, a link to set a new password is on its way.",
+    "email": "Email",
+    "send": "Send the link",
+    "sending": "Sending…",
+    "sent": "If that address has an account, the link is on its way. It works once and expires on its own.",
+    "invalidEmail": "That email address does not look right.",
+    "failed": "Could not send the request. Try again.",
+    "resetTitle": "Choose a new password",
+    "resetIntro": "Pick a new password for your account. Every device signed in to it will be signed out.",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the new password",
+    "mismatch": "The two passwords are not the same.",
+    "save": "Save the password",
+    "saving": "Saving…",
+    "saved": "Password changed. Sign in again.",
+    "tokenMissing": "The link is missing its token. Open the link from the email again.",
+    "tokenInvalid": "This link is not valid or has expired. Ask for a new one.",
+    "requestAnother": "Ask for a new link",
+    "backToLogin": "Back to sign in"
   }
 }

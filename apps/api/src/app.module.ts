@@ -39,6 +39,7 @@ import { HealthModule } from './health/health.module';
 import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
 import { MediaModule } from './media/media.module';
+import { EmailModule } from './notifications/email/email.module';
 import { PartsModule } from './parts/parts.module';
 import { UsersModule } from './users/users.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
@@ -65,6 +66,7 @@ export class AppModule {
           ...(rateLimitRedis ? { storage: new RedisThrottlerStorage(rateLimitRedis) } : {}),
         }),
         DbModule,
+        EmailModule.register(cfg),
         AuthModule,
         AdminModule,
         UsersModule,

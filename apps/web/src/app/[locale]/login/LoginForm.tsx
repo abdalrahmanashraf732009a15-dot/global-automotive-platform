@@ -65,6 +65,9 @@ export function LoginForm({ locale }: { locale: string }) {
       <Button type="submit" disabled={busy || !hydrated}>
         {busy ? t('signingIn' as never) : t('signIn' as never)}
       </Button>
+      <p>
+        <a href={`/${locale}/forgot-password`}>{t('forgot' as never)}</a>
+      </p>
     </form>
   );
 }

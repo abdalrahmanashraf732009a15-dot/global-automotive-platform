@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { configureApp } from './app.setup';
-import { loadConfig, proxyStartupWarnings } from './config/env';
+import { assertAccountEmailConfig, loadConfig, proxyStartupWarnings } from './config/env';
 import { assertPhaseAllowed } from './config/phase';
 import { buildLogger } from './common/logger';
 
@@ -16,6 +16,9 @@ async function bootstrap(): Promise<void> {
     webOrigins: cfg.webOrigins,
     nodeEnv: process.env.NODE_ENV,
   });
+  // Account email: refuse an outbox in production, and refuse a public-registration flag that
+  // this build cannot honour. Throws before Nest is created.
+  assertAccountEmailConfig(cfg, process.env.NODE_ENV);
   const bootLogger = buildLogger(cfg.logLevel);
   for (const w of proxyStartupWarnings(cfg, process.env.NODE_ENV)) bootLogger.warn(w);
   const app = await NestFactory.create(AppModule.register(cfg), { bufferLogs: false });

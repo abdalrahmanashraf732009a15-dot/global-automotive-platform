@@ -1,12 +1,13 @@
 import { INestApplication } from '@nestjs/common';
 import Ajv from 'ajv';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Pool } from 'pg';
 import request from 'supertest';
 import sharp from 'sharp';
 import { buildOpenApi } from '../src/app.setup';
+import { sha256 } from '../src/auth/auth.service';
 import { cookieValue, createApp, createUser, pool } from './helpers';
 
 /**
@@ -85,6 +86,7 @@ describe('API contract vs docs/api/openapi.json', () => {
     await createUser(db, 'j7-moderator@example.test', PW, { role: 'moderator' });
     userId = await createUser(db, 'j7-user@example.test', PW);
     await createUser(db, 'j7-plain@example.test', PW);
+    await createUser(db, 'j7-reset@example.test', PW);
     const post = await db.query<{ id: string }>(
       `INSERT INTO community_posts (user_id, post_type, title, body, visibility, status)
        VALUES ($1,'build','Synthetic contract post','body','public','published') RETURNING id`,
@@ -295,6 +297,46 @@ describe('API contract vs docs/api/openapi.json', () => {
       .send({ currentPassword: PW, newPassword: 'a-new-long-password-1' })
       .expect(200);
     check('POST', '/auth/password', 200, pwRes.body);
+    // Password reset: the answer never says whether an address has an account, the link is
+    // single use, and spending it signs the account out.
+    const resetAsk = await request(http)
+      .post('/auth/password-reset/request')
+      .set('X-Forwarded-For', '10.9.8.11')
+      .send({ email: 'j7-reset@example.test' })
+      .expect(202);
+    check('POST', '/auth/password-reset/request', 202, resetAsk.body);
+    const resetUnknown = await request(http)
+      .post('/auth/password-reset/request')
+      .set('X-Forwarded-For', '10.9.8.12')
+      .send({ email: 'j7-nobody@example.test' })
+      .expect(202);
+    check('POST', '/auth/password-reset/request', 202, resetUnknown.body);
+    expect(resetUnknown.body).toEqual(resetAsk.body);
+    const resetBad = await request(http)
+      .post('/auth/password-reset/request')
+      .set('X-Forwarded-For', '10.9.8.13')
+      .send({ email: 'not-an-email' })
+      .expect(400);
+    check('POST', '/auth/password-reset/request', 400, resetBad.body);
+
+    const resetToken = randomBytes(24).toString('base64url');
+    await db.query(
+      `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
+       SELECT id, $2, now() + interval '30 minutes' FROM users WHERE email = $1`,
+      ['j7-reset@example.test', sha256(resetToken)],
+    );
+    const resetDone = await request(http)
+      .post('/auth/password-reset/confirm')
+      .set('X-Forwarded-For', '10.9.8.14')
+      .send({ token: resetToken, password: 'contract-reset-password-1' })
+      .expect(204);
+    check('POST', '/auth/password-reset/confirm', 204, resetDone.body);
+    const resetReused = await request(http)
+      .post('/auth/password-reset/confirm')
+      .set('X-Forwarded-For', '10.9.8.15')
+      .send({ token: resetToken, password: 'contract-reset-password-2' })
+      .expect(400);
+    check('POST', '/auth/password-reset/confirm', 400, resetReused.body);
 
     const me = await request(http).get('/users/me').set(bearer(userTok)).expect(200);
     check('GET', '/users/me', 200, me.body);

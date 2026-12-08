@@ -5,14 +5,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PoolClient } from 'pg';
-import { createHash } from 'node:crypto';
 import { Db } from '../db/db.module';
+import { ipSha256 } from '../common/ip-hash';
 import { ListUsersQuery } from './admin.dto';
 import { revokeSessionsNow } from '../auth/session-security';
 
-export function ipSha256(ip: string): string {
-  return createHash('sha256').update(Buffer.from(ip)).digest('hex').slice(0, 32);
-}
+/** Kept exported here because the moderation service imports it from this module. */
+export { ipSha256 };
 
 export interface AdminUserRow {
   id: string;

@@ -8,7 +8,18 @@
 
 export const FUELS = ['petrol', 'diesel', 'hybrid', 'electric'] as const;
 export const TRANSMISSIONS = ['manual', 'automatic', 'cvt', 'dct'] as const;
-export const SORTS = ['relevance', 'make', 'year_desc', 'year_asc'] as const;
+/**
+ * The orders the catalogue offers, and therefore the only ones a URL may ask for: the API's
+ * default (company A to Z, or relevance while a search is active) and company A to Z itself.
+ *
+ * The owner's decision for this phase is one alphabetical order, with "most relevant" offered
+ * only while a search is active. A link that still carries an order the control no longer offers
+ * (year_desc, year_asc) is read as the default, so the list never comes back in an order the
+ * control cannot show and the reader never sees a selected option that is not the order of the
+ * rows below it. The API keeps its year orders for other callers; the catalogue does not ask for
+ * them.
+ */
+export const SORTS = ['relevance', 'make'] as const;
 
 export type Fuel = (typeof FUELS)[number];
 export type Transmission = (typeof TRANSMISSIONS)[number];
@@ -115,27 +126,20 @@ export function withPage(query: VehicleQuery, page: number): VehicleQuery {
 export type SortChoice = { value: '' | Sort; labelKey: string };
 
 /**
- * The sort options the control offers, with no two that lead to the same result.
+ * The sort options the control offers: one alphabetical order, and "most relevant" only while a
+ * search is active (without a search there is nothing to rank, so relevance and company A to Z
+ * are the same order and the control says the order the list actually gets).
  *
- * Without a search, relevance and "company A to Z" are the same order (the API ranks by relevance
- * only when there is text to rank), so the control offers company A to Z once and does not offer
- * "most relevant" at all. With a search, "most relevant" is the default and "company A to Z" is a
- * different order, so both are offered. The default option submits an empty value, so typing a
- * search into a form that was rendered without one still gets relevance, not a hard-coded sort.
+ * The default option submits an empty value, so typing a search into a form that was rendered
+ * without one still gets relevance rather than a hard-coded sort.
  */
 export function sortChoices(hasSearch: boolean): SortChoice[] {
   return hasSearch
     ? [
         { value: '', labelKey: 'sort_relevance' },
         { value: 'make', labelKey: 'sort_make' },
-        { value: 'year_desc', labelKey: 'sort_year_desc' },
-        { value: 'year_asc', labelKey: 'sort_year_asc' },
       ]
-    : [
-        { value: '', labelKey: 'sort_make' },
-        { value: 'year_desc', labelKey: 'sort_year_desc' },
-        { value: 'year_asc', labelKey: 'sort_year_asc' },
-      ];
+    : [{ value: '', labelKey: 'sort_make' }];
 }
 
 /** The option to show as selected for a query: its own sort when the control offers it, the

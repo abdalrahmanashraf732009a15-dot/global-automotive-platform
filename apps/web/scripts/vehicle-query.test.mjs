@@ -30,7 +30,7 @@ test('every filter the API accepts survives the URL, and skip comes from the pag
     transmission: 'cvt',
     bodyStyle: 'SUV',
     year: '2026',
-    sort: 'year_desc',
+    sort: 'make',
     page: '3',
   });
   assert.deepEqual(query, {
@@ -41,7 +41,7 @@ test('every filter the API accepts survives the URL, and skip comes from the pag
     fuel: 'hybrid',
     transmission: 'cvt',
     year: 2026,
-    sort: 'year_desc',
+    sort: 'make',
     take: 12,
     skip: 24,
   });
@@ -95,17 +95,30 @@ test('a changed filter keeps the rest of the query', () => {
   );
 });
 
-test('without a search the sort control has no relevance option and one company option', () => {
-  const values = sortChoices(false).map((c) => c.labelKey);
-  assert.deepEqual(values, ['sort_make', 'sort_year_desc', 'sort_year_asc']);
-  assert.equal(new Set(values).size, values.length);
+test('without a search the sort control offers one order: company A to Z', () => {
+  const choices = sortChoices(false);
+  assert.deepEqual(
+    choices.map((c) => [c.value, c.labelKey]),
+    [['', 'sort_make']],
+  );
 });
 
-test('with a search the sort control leads with relevance, and no two options share a result', () => {
+test('with a search the control leads with relevance and still offers the one alphabetical order', () => {
   const choices = sortChoices(true);
-  assert.equal(choices[0].labelKey, 'sort_relevance');
+  assert.deepEqual(
+    choices.map((c) => [c.value, c.labelKey]),
+    [
+      ['', 'sort_relevance'],
+      ['make', 'sort_make'],
+    ],
+  );
   assert.equal(new Set(choices.map((c) => c.value)).size, choices.length);
-  assert.equal(new Set(choices.map((c) => c.labelKey)).size, choices.length);
+});
+
+test('a link that still asks for a year order is read as the one order the control shows', () => {
+  assert.equal(parseVehicleQuery({ sort: 'year_desc' }).sort, 'relevance');
+  assert.equal(parseVehicleQuery({ sort: 'year_asc' }).sort, 'relevance');
+  assert.equal(parseVehicleQuery({ sort: 'make' }).sort, 'make');
 });
 
 test('a stale sort=relevance link on a page with no search selects the company option', () => {

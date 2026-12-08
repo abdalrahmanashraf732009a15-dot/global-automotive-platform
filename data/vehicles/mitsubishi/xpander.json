@@ -3,6 +3,18 @@
   "make": "mitsubishi",
   "model": "Xpander",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "ميتسوبيشي",
+    "source_url": "https://mitsubishi-motors.com.sa/cars/expander/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تجمع ميتسوبيشي إكسباندر بين الأداء العملي والراحة اليومية (page body); page title: اكسباندر – Mitsubishi"
+  },
+  "model_name_ar": {
+    "value": "إكسباندر",
+    "source_url": "https://mitsubishi-motors.com.sa/cars/expander/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "### إكسباندر 1.5 لتر أوتوماتيك، 7 مقاعد، HL 2026 (grade heading); the page title prints اكسباندر without the hamza"
+  },
   "sources": [
     {
       "url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",

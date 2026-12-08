@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "X-Trail",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/x-trail.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان إكس-تريل الجديدة | نيسان السعودية"
+  },
+  "model_name_ar": {
+    "value": "إكس-تريل",
+    "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/x-trail.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان إكس-تريل الجديدة | نيسان السعودية"
+  },
   "sources": [
     {
       "url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",

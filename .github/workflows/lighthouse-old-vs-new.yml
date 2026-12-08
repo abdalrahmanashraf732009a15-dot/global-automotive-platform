@@ -1,0 +1,87 @@
+name: Lighthouse old vs new (diagnostic, do not merge)
+
+# Diagnostic only. It runs the harness from 5499487 (one Chrome shared by every
+# reading) and the harness from this branch (one Chrome per reading) on the same
+# tree, the same runner and the same three pages, and prints both tables next to
+# each other. It changes no gate: same URLs, five readings per URL, same
+# thresholds, median of five, four of five. Nothing here is a policy change.
+
+on:
+  push:
+    branches: [diag/lighthouse-old-vs-new]
+  workflow_dispatch:
+
+concurrency:
+  group: diag-lighthouse-old-vs-new
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  old-vs-new:
+    name: Old harness vs new harness (five readings per URL, /ar /en /studio)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+      PR_HEAD_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - run: pnpm --filter @gap/web build
+      - name: Start web and wait
+        run: |
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            sleep 2
+          done
+          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      - name: Old harness (5499487): one shared Chrome for all fifteen readings
+        continue-on-error: true
+        run: node apps/web/diag-old/lighthouse-ci.mjs apps/web/diag-old/old.config.json
+      - name: New harness (this branch): one Chrome per reading
+        continue-on-error: true
+        run: node apps/web/scripts/lighthouse-ci.mjs apps/web/diag-new.config.json
+      - name: Old against new
+        if: always()
+        run: |
+          node apps/web/diag-old/compare-lighthouse.mjs \
+            docs/evidence/lighthouse/diag-old/gate-summary.json \
+            docs/evidence/lighthouse/diag-new/gate-summary.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-old-vs-new
+          path: |
+            docs/evidence/lighthouse/diag-old
+            docs/evidence/lighthouse/diag-new
+          retention-days: 14

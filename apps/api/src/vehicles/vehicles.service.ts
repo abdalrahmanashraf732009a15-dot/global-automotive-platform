@@ -380,13 +380,18 @@ export class VehiclesService {
       retrieved_at: string | null;
       source_url: string | null;
     }>(
-      `SELECT d.code, d.name, d.unit, s.value_state AS state,
+      // Every definition the catalogue tracks for a vehicle, not only the rows that exist: a
+      // configuration the sources say nothing about still has to say so. A definition with no
+      // row for this configuration is 'not_recorded' (nobody has read it), never a value and
+      // never silence.
+      `SELECT d.code, d.name, d.unit, coalesce(s.value_state::text, 'not_recorded') AS state,
               s.value_number::text AS value_number, s.value_text, s.evidence,
               coalesce(s.retrieved_at, ds.retrieved_at)::text AS retrieved_at, ds.url AS source_url
-         FROM vehicle_specifications s
-         JOIN specification_definitions d ON d.id = s.definition_id
+         FROM specification_definitions d
+         LEFT JOIN vehicle_specifications s
+                ON s.definition_id = d.id AND s.vehicle_configuration_id = $1
          LEFT JOIN data_sources ds ON ds.id = s.source_id
-        WHERE s.vehicle_configuration_id = $1
+        WHERE d.scope = 'vehicle'
         ORDER BY d.category NULLS LAST, d.code`,
       [id],
     );

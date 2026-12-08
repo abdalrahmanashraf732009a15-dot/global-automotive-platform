@@ -77,17 +77,21 @@ test.describe('cars list and detail', () => {
       as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string),
     );
     expect(hrefs).toHaveLength(5);
-    let pagesWithUnknown = 0;
+    let pagesWithMissing = 0;
     for (const [i, href] of hrefs.entries()) {
       await page.goto(href);
       await expect(page.locator('h1')).toBeVisible();
       const body = await page.locator('main').innerText();
       expect(body).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
-      if (body.includes('Not published by the manufacturer')) pagesWithUnknown += 1;
+      // A value the catalogue does not hold is stated with its reason: not printed by the
+      // manufacturer, not read yet, does not apply, or unknown. The page names the state
+      // instead of one blanket sentence, so any of them means the page says why.
+      if (/Not published by the manufacturer|Not read yet|Does not apply|Unknown/.test(body))
+        pagesWithMissing += 1;
       if (i === 0) await shot(page, 'car-detail-en-1280');
     }
-    // the seed leaves at least one specification unpublished
-    expect(pagesWithUnknown).toBeGreaterThan(0);
+    // the seed leaves definitions with no value, so at least one page has to say why
+    expect(pagesWithMissing).toBeGreaterThan(0);
   });
 
   test('unknown car id is a not-found from the route', async ({ page }) => {

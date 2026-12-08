@@ -27,6 +27,7 @@
     "marketAll": "All markets",
     "marketNoData": "No catalogue data for this market yet.",
     "marketNoDataTitle": "Listed in scope, no rows imported yet",
+    "marketNoDataLegend": "* listed in scope, no rows imported yet.",
     "filters": "Filters",
     "search": "Search",
     "searchPlaceholder": "Make, model or trim",

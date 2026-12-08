@@ -42,6 +42,9 @@ export async function MarketFilter({
           {m.hasData ? null : <span aria-hidden="true"> *</span>}
         </Link>
       ))}
+      {inScope.some((m) => !m.hasData) ? (
+        <p className="market-filter-note">{t('marketNoDataLegend')}</p>
+      ) : null}
     </nav>
   );
 }

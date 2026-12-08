@@ -61,6 +61,20 @@ export default async function MarketCars({ params, searchParams }: P) {
   const market = markets.find((m) => m.code.toLowerCase() === code.toLowerCase());
   if (!market) notFound();
   const t = await getTranslations('cars');
+  // A market with no rows says so once. It used to print the notice and then the whole filter
+  // form with "No cars match" underneath, which reads as a filter problem in a market that has
+  // nothing to filter. The switcher stays, because it is the way out.
+  if (!market.hasData) {
+    return (
+      <PageShell>
+        <h1>
+          {t('title')} - {market.name}
+        </h1>
+        <MarketFilter locale={locale} markets={markets} activeCode={market.code} />
+        <p>{t('marketNoData')}</p>
+      </PageShell>
+    );
+  }
   const query = parseVehicleQuery(await searchParams, { market: market.code });
   // Same split as the list: the heading and the filters are awaited, the rows stream.
   const [facets, brands] = await Promise.all([listVehicleFacets(query), listBrands()]);
@@ -71,7 +85,6 @@ export default async function MarketCars({ params, searchParams }: P) {
         {t('title')} - {market.name}
       </h1>
       <MarketFilter locale={locale} markets={markets} activeCode={market.code} />
-      {market.hasData ? null : <p>{t('marketNoData')}</p>}
       <VehicleFilters basePath={basePath} query={query} brands={brands} facets={facets} />
       <Suspense fallback={<p role="status">{t('loading')}</p>}>
         <Results locale={locale} basePath={basePath} query={query} />

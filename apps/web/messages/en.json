@@ -45,6 +45,7 @@
     "transmission_dct": "DCT",
     "sort": "Sort",
     "sort_relevance": "Relevance",
+    "sort_relevance_plain": "Company name, A to Z",
     "sort_make": "Make, A to Z",
     "sort_year_desc": "Newest first",
     "sort_year_asc": "Oldest first",

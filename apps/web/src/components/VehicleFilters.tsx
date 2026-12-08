@@ -147,7 +147,9 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
         <select id="sort" name="sort" defaultValue={query.sort ?? 'relevance'}>
           {SORTS.map((s) => (
             <option key={s} value={s}>
-              {t(`sort_${s}`)}
+              {/* With no search term the API's relevance order is the make order, so the
+                  option says what the list actually does instead of promising a ranking. */}
+              {t(s === 'relevance' && !query.q ? 'sort_relevance_plain' : `sort_${s}`)}
             </option>
           ))}
         </select>

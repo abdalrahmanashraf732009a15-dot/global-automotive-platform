@@ -264,7 +264,22 @@ export class VehiclesService {
       year.params,
     );
 
+    let marketStatus: VehicleList['marketStatus'];
+    if (q.market) {
+      const m = await this.db.query<{ in_scope: boolean; trims: number }>(
+        `SELECT mk.in_scope, count(t.id)::int AS trims
+           FROM markets mk
+           LEFT JOIN production_years py ON py.market_id = mk.id
+           LEFT JOIN trims t ON t.production_year_id = py.id
+          WHERE mk.code = $1 GROUP BY mk.in_scope`,
+        [q.market.toUpperCase()],
+      );
+      marketStatus =
+        !m[0] || !m[0].in_scope ? 'unavailable' : m[0].trims === 0 ? 'no_data' : 'available';
+    }
+
     return {
+      ...(marketStatus ? { marketStatus } : {}),
       items: rows.map(toSummary),
       total: total[0].n,
       take: q.take,

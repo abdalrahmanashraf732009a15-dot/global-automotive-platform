@@ -26,6 +26,7 @@
     "marketFilter": "السوق",
     "marketAll": "كل الأسواق",
     "marketNoData": "لا تتوفر بيانات لهذا السوق حاليًا",
+    "marketUnavailable": "هذا السوق غير متاح حاليًا",
     "marketNoDataTitle": "لا تتوفر بيانات لهذا السوق حاليًا",
     "filters": "الفلاتر",
     "search": "بحث",

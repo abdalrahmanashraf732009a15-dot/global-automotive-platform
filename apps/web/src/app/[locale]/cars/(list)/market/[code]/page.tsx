@@ -80,7 +80,7 @@ export default async function MarketCars({ params, searchParams }: P) {
         </>
       ) : (
         <p role="status" className="market-no-data">
-          {t('marketNoData')}
+          {t(market.inScope ? 'marketNoData' : 'marketUnavailable')}
         </p>
       )}
     </PageShell>

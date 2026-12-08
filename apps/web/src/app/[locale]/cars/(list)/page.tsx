@@ -73,6 +73,8 @@ export default async function Cars({ params, searchParams }: Props) {
   const noDataMarket =
     query.market !== undefined &&
     !marketAvailable(markets.find((m) => m.code.toUpperCase() === query.market));
+  const chosen = markets.find((m) => m.code.toUpperCase() === query.market);
+  const noticeKey = chosen && !chosen.inScope ? 'marketUnavailable' : 'marketNoData';
   return (
     <PageShell>
       <h1>{t('title')}</h1>
@@ -85,7 +87,7 @@ export default async function Cars({ params, searchParams }: Props) {
       />
       {noDataMarket ? (
         <p role="status" className="market-no-data">
-          {t('marketNoData')}
+          {t(noticeKey)}
         </p>
       ) : (
         <Suspense fallback={<p role="status">{t('loading')}</p>}>

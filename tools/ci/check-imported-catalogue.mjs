@@ -90,6 +90,43 @@ check(
   `AE ${aePatrol.total} of ${allPatrol.total}`,
 );
 
+// Owner decision 2026-12-08: DE and ME stay outside the launch even when asked for by name.
+// The answer says so, holds no cars, and never substitutes another market's cars. Their rows
+// (Audi A6, Audi Q5, Chevrolet Tahoe) stay in the database.
+for (const code of ['DE', 'ME', 'KW']) {
+  const r = await get(`/vehicles?market=${code}`);
+  check(
+    `market=${code} asked for by name is unavailable and returns no cars`,
+    r.total === 0 && r.items.length === 0 && r.marketStatus === 'unavailable',
+    `total ${r.total}, status ${r.marketStatus}`,
+  );
+}
+const hiddenModels = await get(`/vehicles?q=${encodeURIComponent('Tahoe')}`);
+check('an out-of-launch car is not found by search either', hiddenModels.total === 0);
+// The launch markets partition the default catalogue: each one answers with its own cars only,
+// no car appears under two markets, and together they are exactly the unfiltered list.
+const everything = await get('/vehicles?take=1');
+const seen = new Set();
+let sum = 0;
+let overlap = 0;
+for (const code of ['EG', 'AE', 'SA']) {
+  const r = await get(`/vehicles?market=${code}&take=100`);
+  check(
+    `market=${code} is available and holds cars`,
+    r.marketStatus === 'available' && r.total > 0,
+  );
+  sum += r.total;
+  for (const v of r.items) {
+    if (seen.has(v.id)) overlap += 1;
+    seen.add(v.id);
+  }
+}
+check(
+  'EG, AE and SA never share a car and add up to the default catalogue',
+  overlap === 0 && sum === everything.total,
+  `overlap ${overlap}, sum ${sum}, default ${everything.total}`,
+);
+
 if (failures.length) {
   console.error(`\nimported catalogue: ${failures.length} failed: ${failures.join(', ')}`);
   process.exit(1);

@@ -171,6 +171,12 @@ export class VehicleList {
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
   @ApiProperty({ type: VehicleFacets }) facets!: VehicleFacets;
+  @ApiPropertyOptional({
+    enum: ['available', 'unavailable', 'no_data'],
+    description:
+      'Present when a market filter was sent. unavailable: the market is outside the launch scope or unknown (for example DE, ME); no_data: in scope but holds no rows yet. In both cases items is empty and no other market is substituted.',
+  })
+  marketStatus?: 'available' | 'unavailable' | 'no_data';
 }
 
 /** One market the catalogue serves. `hasData` is computed from the catalogue, never from the

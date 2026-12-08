@@ -128,6 +128,22 @@ describe('vehicles', () => {
     expect((await get('/vehicles').expect(200)).body.total).toBe(before.total);
   });
 
+  it('a market outside the launch asked for by name answers unavailable, with no cars from another market', async () => {
+    const all = (await get('/vehicles').expect(200)).body;
+    expect(all.total).toBeGreaterThan(0);
+    for (const code of ['DE', 'ME', 'KW', 'zz']) {
+      const res = await get(`/vehicles?market=${code}`).expect(200);
+      expect(res.body.marketStatus).toBe('unavailable');
+      expect(res.body.total).toBe(0);
+      expect(res.body.items).toEqual([]);
+      expect(res.body.facets.year).toEqual([]);
+    }
+    // a launch market with no rows says no_data, and is not "unavailable"
+    expect((await get('/vehicles?market=AE').expect(200)).body.marketStatus).toBe('no_data');
+    // no market filter: no status field at all
+    expect(all.marketStatus).toBeUndefined();
+  });
+
   it('a market filter returns that market only, and an empty market returns nothing', async () => {
     const all = (await get('/vehicles').expect(200)).body;
     const us = (await get('/vehicles?market=US').expect(200)).body;

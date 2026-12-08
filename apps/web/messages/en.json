@@ -26,6 +26,7 @@
     "marketFilter": "Market",
     "marketAll": "All markets",
     "marketNoData": "No data is available for this market at the moment.",
+    "marketUnavailable": "This market is not available at the moment.",
     "marketNoDataTitle": "No data is available for this market at the moment",
     "filters": "Filters",
     "search": "Search",

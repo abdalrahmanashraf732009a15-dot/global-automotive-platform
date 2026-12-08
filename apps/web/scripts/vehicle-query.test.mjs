@@ -144,19 +144,27 @@ test('a changed filter keeps the rest of the query', () => {
 });
 
 // ---------------------------------------------------------------------------------------
-// The sort menu. The API's relevance order and its make order are the same ORDER BY when there
-// is no search term, so the list with no query printed two options that said the same thing and
-// did the same thing ("Company name, A to Z" and "Make, A to Z"). One order, one option.
+// The sort menu. The recorded decision is one alphabetical order, plus relevance only while a
+// search term is present: with no term the API's relevance order IS the make order (the same
+// ORDER BY), so the list without a query offers that one order.
 
-test('the sort menu with no search term offers each distinct order once', () => {
+test('the sort menu with no search term offers the single alphabetical order', () => {
   const labels = sortOptionsFor(parseVehicleQuery({}));
-  assert.deepEqual([...labels], ['relevance', 'year_desc', 'year_asc']);
-  assert.equal(new Set(labels).size, labels.length);
+  assert.deepEqual([...labels], ['relevance']);
 });
 
-test('the sort menu with a search term still offers all four approved sorts', () => {
+test('the sort menu with a search term offers the approved set, relevance included', () => {
   const labels = sortOptionsFor(parseVehicleQuery({ q: 'corolla' }));
   assert.deepEqual([...labels], ['relevance', 'make', 'year_desc', 'year_asc']);
+});
+
+test('a URL that asks for a year sort with no term keeps the option it is actually getting', () => {
+  assert.deepEqual(
+    [...sortOptionsFor(parseVehicleQuery({ sort: 'year_asc' }))],
+    ['relevance', 'year_asc'],
+  );
+  // ...and a URL naming the other name for the same order shows one option, not two.
+  assert.deepEqual([...sortOptionsFor(parseVehicleQuery({ sort: 'make' }))], ['relevance']);
 });
 
 // ---------------------------------------------------------------------------------------

@@ -119,12 +119,16 @@ export function isPastEnd(query: VehicleQuery, total: number): boolean {
   return currentPage(query) > pageCount(total, query.take ?? PAGE_SIZE);
 }
 
-/** The sorts this list offers. The API's relevance order is the make order when there is no
- *  search term (the same ORDER BY, in vehicles.service.ts), so a list with no query shows one
- *  option for that order instead of two that print the same words and do the same thing. Every
- *  approved order stays reachable: with a term all four, without one the three that differ. */
+/** The sorts this list offers. The recorded decision for the catalogue is one alphabetical order,
+ *  with relevance only while a search term is present: with no term the API's relevance order IS
+ *  the make order (the same ORDER BY, in vehicles.service.ts), so a list without a query offers
+ *  that one order and nothing else. A URL that asks for a year sort without a term keeps its own
+ *  option, because dropping it would leave the control describing an order the list is not in. */
 export function sortOptionsFor(query: VehicleQuery): readonly Sort[] {
-  return query.q ? SORTS : SORTS.filter((s) => s !== 'make');
+  if (query.q) return SORTS;
+  return query.sort === 'year_desc' || query.sort === 'year_asc'
+    ? ['relevance', query.sort]
+    : ['relevance'];
 }
 
 /** The facet value that means what the URL asked for, whatever case it was written in. The API

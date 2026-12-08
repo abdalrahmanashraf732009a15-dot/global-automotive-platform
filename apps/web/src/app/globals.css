@@ -5027,8 +5027,17 @@ footer {
   .mods-body {
     padding: 20px 20px 32px;
   }
+  /* No fixed height here: the old 260px box was taller than the photograph's own
+     ratio at this width, so the picture was cropped to fill it. The box keeps the
+     photo's 3:2 and the picture is fitted inside it, whole. */
   .mods-stage {
-    height: 260px;
+    background-size: contain;
+  }
+  /* The chip used to sit on the white bodywork here. A near-opaque backdrop holds
+     the label against the car instead of over a dark corner. */
+  .mods-sel {
+    background: rgba(10, 10, 12, 0.94);
+    border-color: #4a4a50;
   }
   .mods-tile {
     width: 150px;

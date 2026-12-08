@@ -614,7 +614,8 @@
     "noOptions": "No options are recorded for this part yet.",
     "noPhotoYet": "No licensed photo yet",
     "stageCaption": "The photograph is a catalogue car, the 2027 Toyota Hilux, under licence. The options are examples; fitment on this car has not been checked.",
-    "photoCredit": "Photo: {author}, {license}.",
-    "noWheelPhoto": "No licensed wheel photographs yet. The colour shows the finish."
+    "photoCredit": "Photo: {author}",
+    "noWheelPhoto": "No licensed wheel photographs yet. The colour shows the finish.",
+    "sourceLink": "Source"
   }
 }

@@ -2,16 +2,20 @@
 
 Nothing here has been done. It needs an account owned by the project owner. Do not paste keys
 into chat, issues or the repo. Limits below were read from the vendors' pricing pages on
-2026-12-08 and **must be re-checked on the day of setup**.
+**2026-12-09** and **must be re-checked on the day of setup**.
 
 |                | Cloudflare R2                                                                       | Backblaze B2                                           |
 | -------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Free storage   | 10 GB-month per month, Standard storage only (developers.cloudflare.com/r2/pricing) | first 10 GB free (backblaze.com/cloud-storage/pricing) |
-| Egress         | free                                                                                | free up to 3x stored data per month                    |
+| Free storage   | 10 GB-month per month, Standard storage only, plus 1M Class A and 10M Class B operations (developers.cloudflare.com/r2/pricing) | first 10 GB free, API calls free (backblaze.com/cloud-storage/pricing) |
+| Egress         | free, all storage classes                                                           | free up to 3x average monthly stored data              |
 | Payment method | may be asked at sign-up even for the free tier: check                               | may be asked: check                                    |
 
-The encrypted dump is a few hundred KB now, so either fits. Pick one. Do not enable anything
-that bills past the free tier without the owner's decision.
+The encrypted dump is 213 KB with the full 113-configuration catalogue, so either fits for
+years: 10 GB holds about 49,000 daily copies, and the lifecycle rule in step 7 keeps 30. Pick
+one. Do not enable anything that bills past the free tier without the owner's decision.
+
+R2's paid Standard storage price rises from $0.015 to $0.0185 per GB-month for new subscriptions
+from 2027-01-01; the free tier above is unchanged, and egress stays free.
 
 ## Steps (R2 as the example; B2 is the same shape)
 

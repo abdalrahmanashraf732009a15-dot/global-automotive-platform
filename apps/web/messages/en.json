@@ -70,7 +70,9 @@
     "facetOption": "{label} ({count})",
     "bodyStyleMissing": "{count} cars publish no body style and are not shown when you filter by body style.",
     "yearAny": "Any year",
-    "yearMissing": "{count} cars publish no year and are not shown when you filter by year."
+    "yearMissing": "{count} cars publish no year and are not shown when you filter by year.",
+    "metaDescription": "Every car in the catalogue, filtered by make, market, body style and year. Each figure carries the document it was read from.",
+    "metaDescriptionMarket": "{market}: the cars listed for this market, with the documents each figure was read from."
   },
   "car": {
     "yearUnknown": "Year not published",
@@ -89,7 +91,8 @@
     "width": "Width (mm)",
     "height": "Height (mm)",
     "wheelbase": "Wheelbase (mm)",
-    "notFound": "Car not found"
+    "notFound": "Car not found",
+    "metaDescription": "{car}: specifications, published prices and the sources each figure was read from."
   },
   "footer": {
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."

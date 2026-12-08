@@ -20,12 +20,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'cars' });
-  const home = (await import(`../../../../../messages/${locale}.json`)).default as {
-    home: { lead: string };
-  };
   return {
     title: t('title'),
-    description: home.home.lead,
+    // A description of this page, not the site's: a crawler that finds the catalogue should read
+    // what the catalogue is, and it is the same sentence in both locales.
+    description: t('metaDescription'),
     alternates: { canonical: `/${locale}/cars`, languages: { ar: '/ar/cars', en: '/en/cars' } },
   };
 }

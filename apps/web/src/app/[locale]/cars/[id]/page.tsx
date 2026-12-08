@@ -26,11 +26,13 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const v = await getVehicle(id);
   if (!v) return {};
   const title = `${v.year ?? ''} ${v.make} ${v.model}`.trim();
+  const t = await getTranslations({ locale, namespace: 'car' });
   return {
     title,
-    // No page-level description: this generateMetadata awaits the API, so Next
-    // streams it and the meta tag lands in <body>, where Lighthouse (and some
-    // crawlers) do not count it. The layout's description stays in <head>.
+    // The car's own sentence. It used to be omitted because this generateMetadata awaits the
+    // API and the tag landed in the body; the list's shell now waits for its facets, so the
+    // metadata resolves with the shell and the tag is measured in the head.
+    description: t('metaDescription', { car: title }),
     alternates: {
       canonical: `/${locale}/cars/${id}`,
       languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },

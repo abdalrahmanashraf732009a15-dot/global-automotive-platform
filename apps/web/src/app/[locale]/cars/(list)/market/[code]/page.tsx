@@ -33,6 +33,7 @@ export async function generateMetadata({
   if (!market) return {};
   return {
     title: `${t('title')} - ${market.name}`,
+    description: t('metaDescriptionMarket', { market: market.name }),
     alternates: {
       canonical: `/${locale}/cars/market/${code}`,
       languages: { ar: `/ar/cars/market/${code}`, en: `/en/cars/market/${code}` },

@@ -3237,7 +3237,6 @@ footer {
   position: relative;
   margin: 30px auto 30px;
   max-width: 900px;
-  isolation: isolate;
 }
 .std-stage::before {
   content: '';
@@ -3247,7 +3246,6 @@ footer {
   height: 52%;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(216 0 24 / 50%), transparent 74%);
-  filter: blur(26px);
   z-index: 1;
   pointer-events: none;
 }
@@ -3278,7 +3276,6 @@ footer {
   height: 26%;
   border-radius: 50%;
   border: 1px solid rgb(255 255 255 / 32%);
-  box-shadow: 0 0 40px rgb(216 0 24 / 60%) inset;
   z-index: 3;
   pointer-events: none;
 }
@@ -3286,7 +3283,6 @@ footer {
   display: block;
   width: 100%;
   height: auto;
-  filter: saturate(1.18) contrast(1.08) brightness(0.72);
 }
 .std-hint {
   margin: 14px 0 0;

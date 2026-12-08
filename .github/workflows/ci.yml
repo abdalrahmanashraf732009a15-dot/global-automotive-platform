@@ -70,6 +70,10 @@ jobs:
         run: python3 tools/dataset/quality_selftest.py
       - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
         run: python3 tools/dataset/quality.py
+      - name: Every field carries a source, a retrieval date and page evidence (its own negative test first)
+        run: |
+          python3 tools/dataset/test_verify.py
+          python3 tools/dataset/verify.py
       - name: Row counts add up (142 -> 133 -> 93 -> 76)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)

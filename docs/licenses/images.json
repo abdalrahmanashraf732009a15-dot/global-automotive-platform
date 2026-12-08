@@ -323,6 +323,29 @@
         "apps/web/public/images/cars/toyota-land-cruiser-70-pickup.jpg",
         "apps/web/public/images/cars/toyota-land-cruiser-70-pickup.webp"
       ]
+    },
+    {
+      "id": "img-gen-nissan-patrol",
+      "title": "Nissan Patrol: generated illustration, shipped on the card and the car page",
+      "kind": "generated",
+      "author": "Generated with an image model at the assistant's request; no photographer",
+      "sourceUrl": null,
+      "license": "NOT APPLICABLE: a generated illustration, not a photograph. No licence exists and none is claimed.",
+      "commercialUseAllowed": "NOT APPLICABLE",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-08",
+      "generatedAs": "2026 Nissan Patrol, Y63, Saudi SE grade, from data/vehicles/nissan/patrol.json; front-left three-quarter view",
+      "illustrative": true,
+      "changes": "Generated on 2026-12-08 as a 1536x1024 master, then rendered to 1600x1000 and 800x500 WebP for the car page and the card. Not retouched. What the generator reports as wrong with it: the grille is a rounded rectangle with four thick chrome bars where the real car has two thin full-width bars, a thicker top bar joining the headlights and a V-motion outline; the headlights stack projectors instead of the double C-shaped LED signature; the badge is a wide oval where the real emblem is a circle with a bar. Its own confidence that a Patrol owner accepts it as a 2026 car is about 85 percent.",
+      "logoCheck": "The Nissan badge is drawn by the generator and is not an accurate emblem; it is not a licensed mark use.",
+      "approvalStatus": "SHIPPED PENDING THE OWNER'S REVIEW: he asked to see one in place before the rest are made",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/generated/nissan-patrol-1600.webp",
+        "apps/web/public/images/generated/nissan-patrol-800.webp"
+      ],
+      "source": "Generated at the assistant's request for the owner's catalogue, 2026-12-08.",
+      "ownershipConfirmation": "None needed: nothing in the picture is licensed from anyone."
     }
   ]
 }

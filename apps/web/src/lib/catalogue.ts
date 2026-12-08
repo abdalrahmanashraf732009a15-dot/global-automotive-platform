@@ -1,3 +1,4 @@
+import { generatedFor } from './generated-images';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { VehicleSummary } from './api';
@@ -190,6 +191,8 @@ export interface CatalogueModel {
   market: string;
   bodyStyle: string | null;
   photo?: string;
+  /** Set when the picture is a generated illustration rather than a photograph. */
+  photoGenerated?: { generatedAs: string; createdAt: string };
   trims: CatalogueTrim[];
   trimCount: number;
   /** How many of the model's trims have every field sourced. */
@@ -241,6 +244,9 @@ function readModels(): CatalogueModel[] {
         .filter((b): b is string => typeof b === 'string' && b.length > 0);
       const oneBody = bodies.length > 0 && new Set(bodies).size === 1 ? bodies[0] : null;
       const trimsFullySourced = trims.filter((t) => t.sourced && !t.needsSecondSource).length;
+      /* A generated illustration wins over the licensed set for that model, and
+         the card takes the small file. */
+      const generated = generatedFor(`${makeSlug}-${modelId}`, 'small');
       models.push({
         id: `${makeSlug}-${modelId}`,
         makeSlug,
@@ -251,7 +257,10 @@ function readModels(): CatalogueModel[] {
         bodyStyle: oneBody,
         /* One photograph per model: the model's own picture, never the same file
            on two cards and never a variant's. */
-        photo: MODEL_PHOTOS[modelId],
+        photo: generated?.src ?? MODEL_PHOTOS[modelId],
+        photoGenerated: generated
+          ? { generatedAs: generated.generatedAs, createdAt: generated.createdAt }
+          : undefined,
         trims,
         trimCount: trims.length,
         trimsFullySourced,

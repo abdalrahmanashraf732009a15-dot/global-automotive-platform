@@ -97,6 +97,7 @@
     "trimsSourced": "{sourced} of {total} trims fully sourced"
   },
   "car": {
+    "photoGenerated": "An illustrative image of the model, generated with a computer, not a photograph of the car.",
     "back": "All cars",
     "engine": "Engine",
     "dimensions": "Dimensions",

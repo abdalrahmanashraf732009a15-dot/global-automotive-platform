@@ -4,6 +4,7 @@ import type { CatalogueModel, ModelSpec } from '@/lib/catalogue';
 import { creditFor } from '@/lib/car-photos';
 import { specValue } from '@/lib/spec-values';
 import { PHOTO_META } from '@/lib/photo-meta';
+import { generatedFor } from '@/lib/generated-images';
 import PageShell from '@/components/PageShell';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
 
@@ -28,8 +29,13 @@ export default async function ModelView({
   const t = await getTranslations('car');
   const labels = t.raw('fields') as Record<string, string>;
   const active = model.trims[trimIndex] ?? model.trims[0];
-  const credit = model.photo ? creditFor(model.photo) : undefined;
-  const meta = model.photo ? PHOTO_META[model.photo] : undefined;
+  /* The car page asks for the large generated file; a card asks for the small
+     one. A generated picture has no author and no licence, so it carries no
+     credit line and its own caption instead. */
+  const generated = generatedFor(model.id, 'large');
+  const photo = generated?.src ?? model.photo;
+  const credit = !generated && model.photo ? creditFor(model.photo) : undefined;
+  const meta = !generated && model.photo ? PHOTO_META[model.photo] : undefined;
   const title = `${model.year ? `${model.year} ` : ''}${model.make} ${model.model}`;
 
   return (
@@ -45,16 +51,16 @@ export default async function ModelView({
 
       <div className="model-body">
         <div className="model-photo">
-          {model.photo ? (
+          {photo ? (
             <picture>
               {meta ? <source type="image/webp" srcSet={meta.webp} /> : null}
               {/* The whole car stays in frame: the box fits the picture instead of
                   cropping it. */}
               <img
-                src={model.photo}
+                src={photo}
                 alt={title}
-                width={meta?.w}
-                height={meta?.h}
+                width={generated?.w ?? meta?.w}
+                height={generated?.h ?? meta?.h}
                 fetchPriority="high"
               />
             </picture>
@@ -62,7 +68,11 @@ export default async function ModelView({
             <span className="v-card-nophoto">{t('noMedia')}</span>
           )}
         </div>
-        {model.photo ? <p className="v-card-note">{t('photoRepresentsModel')}</p> : null}
+        {generated ? (
+          <p className="v-card-note">{t('photoGenerated')}</p>
+        ) : photo ? (
+          <p className="v-card-note">{t('photoRepresentsModel')}</p>
+        ) : null}
         {credit ? (
           <p className="v-card-credit">
             {t('photoCredit', { author: credit.author, license: credit.license })}{' '}

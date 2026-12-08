@@ -76,7 +76,7 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
                       <bdi>{v.variant}</bdi>
                     </p>
                   ) : null}
-                  <p style={{ margin: '4px 0', fontSize: '0.85em' }} dir="auto">
+                  <p style={{ margin: '4px 0', fontSize: '12px' }} dir="auto">
                     {v.year === null ? t('yearUnknown') : String(v.year)}
                   </p>
                   <LevelBadge

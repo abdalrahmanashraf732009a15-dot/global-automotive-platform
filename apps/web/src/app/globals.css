@@ -2034,3 +2034,14 @@ footer p,
   min-height: 44px;
   font-size: 16px;
 }
+
+/* Stage 1 phase H: no readable text sits below 12 px. Measured on a 390 px phone
+   before this rule: section numbers and labels 10 px, brand marks and card keys
+   11 px, the catalogue card's own line 11.9 px (that one is set inline in VehicleResults.tsx). The sizes were picked for a
+   desktop poster grid and are below the comfortable floor on a phone. */
+.sec-head span.num,
+.sec-head span.label,
+.brands li.brand-item em,
+.grid4 article span.k {
+  font-size: 12px;
+}

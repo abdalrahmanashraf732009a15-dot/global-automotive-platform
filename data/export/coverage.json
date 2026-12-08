@@ -39,7 +39,7 @@
   "retrieved_at": "2026-12-04",
   "models": 38,
   "variants": 104,
-  "values_present": 1671,
+  "values_present": 1707,
   "values_possible": 3536,
   "values_without_source": 0,
   "partial_records": [
@@ -309,7 +309,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "XE",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -318,7 +318,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "SE T2",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -327,7 +327,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "SE TITANIUM",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -336,7 +336,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "SE PLATINUM CITY",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -345,7 +345,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "LE T1",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -354,7 +354,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "LE T2",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -363,7 +363,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "LE TITANIUM",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -372,7 +372,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "LE TITANIUM+",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -381,7 +381,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "PRO-4X",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -390,7 +390,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "LE PLATINUM CITY",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -399,7 +399,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variant": "NISMO",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -480,7 +480,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "S 2WD 5 Seats",
-      "published": 16,
+      "published": 18,
       "of": 34,
       "level": "partial"
     },
@@ -489,7 +489,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "S 4WD 5 Seats",
-      "published": 16,
+      "published": 18,
       "of": 34,
       "level": "partial"
     },
@@ -498,7 +498,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "S 4WD 7 Seats",
-      "published": 16,
+      "published": 18,
       "of": 34,
       "level": "partial"
     },
@@ -507,7 +507,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "SV 2WD",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -516,7 +516,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "SV 4WD",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -525,7 +525,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "ROCK CREEK",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -534,7 +534,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variant": "SL",
-      "published": 19,
+      "published": 21,
       "of": 34,
       "level": "partial"
     },
@@ -1042,7 +1042,7 @@
       "of": 104
     },
     "transmission_code": {
-      "variants": 74,
+      "variants": 92,
       "of": 104
     },
     "drivetrain": {
@@ -1050,7 +1050,7 @@
       "of": 104
     },
     "drivetrain_code": {
-      "variants": 48,
+      "variants": 66,
       "of": 104
     },
     "length_mm": {
@@ -1264,7 +1264,7 @@
       "model": "Patrol",
       "market": "United Arab Emirates",
       "variants": 11,
-      "values_present": 209
+      "values_present": 231
     },
     {
       "make": "nissan",
@@ -1292,7 +1292,7 @@
       "model": "X-Trail",
       "market": "United Arab Emirates",
       "variants": 7,
-      "values_present": 124
+      "values_present": 138
     },
     {
       "make": "toyota",

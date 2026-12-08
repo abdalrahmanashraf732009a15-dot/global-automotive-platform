@@ -8,8 +8,8 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 
 - Models (one file each): **38**
 - Variants (trims / engine versions as listed on the source page): **104**
-- Field values present: **1671** of 3536 possible (47.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1671 of 1671** (100.0%)
+- Field values present: **1707** of 3536 possible (48.3%)
+- Field values present that carry a source URL, retrieval date and page evidence: **1707 of 1707** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
@@ -31,9 +31,9 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | torque_front_nm           |   1 / 104 |  1% |
 | torque_rear_nm            |   1 / 104 |  1% |
 | transmission              |  96 / 104 | 92% |
-| transmission_code         |  74 / 104 | 71% |
+| transmission_code         |  92 / 104 | 88% |
 | drivetrain                |  71 / 104 | 68% |
-| drivetrain_code           |  48 / 104 | 46% |
+| drivetrain_code           |  66 / 104 | 63% |
 | length_mm                 |  80 / 104 | 77% |
 | width_body_mm             |  62 / 104 | 60% |
 | width_with_mirrors_mm     |  21 / 104 | 20% |
@@ -75,11 +75,11 @@ The same numbers are written to `data/export/coverage.json` for machine use.
 | mitsubishi    | Xpander                | Saudi Arabia         |        1 |             10 |           29% |
 | nissan        | Kicks                  | Saudi Arabia         |        1 |             20 |           59% |
 | nissan        | Patrol                 | Saudi Arabia         |        5 |            110 |           65% |
-| nissan        | Patrol                 | United Arab Emirates |       11 |            209 |           56% |
+| nissan        | Patrol                 | United Arab Emirates |       11 |            231 |           62% |
 | nissan        | Sentra                 | Egypt                |        1 |             22 |           65% |
 | nissan        | Sunny                  | Egypt                |        2 |             41 |           60% |
 | nissan        | X-Trail                | Egypt                |        1 |             20 |           59% |
-| nissan        | X-Trail                | United Arab Emirates |        7 |            124 |           52% |
+| nissan        | X-Trail                | United Arab Emirates |        7 |            138 |           58% |
 | toyota        | Camry                  | Saudi Arabia         |        2 |             28 |           41% |
 | toyota        | Corolla                | Egypt                |        4 |             20 |           15% |
 | toyota        | Corolla                | Saudi Arabia         |        3 |             27 |           26% |
@@ -131,17 +131,17 @@ It is never presented as a full spec sheet.
 | mitsubishi    | Outlander              | MODEL-LEVEL                                     |        13 |  34 | partial |
 | mitsubishi    | Xpander                | MODEL-LEVEL                                     |        10 |  34 | partial |
 | nissan        | Kicks                  | S                                               |        20 |  34 | partial |
-| nissan        | Patrol                 | XE                                              |        19 |  34 | partial |
-| nissan        | Patrol                 | SE T2                                           |        19 |  34 | partial |
-| nissan        | Patrol                 | SE TITANIUM                                     |        19 |  34 | partial |
-| nissan        | Patrol                 | SE PLATINUM CITY                                |        19 |  34 | partial |
-| nissan        | Patrol                 | LE T1                                           |        19 |  34 | partial |
-| nissan        | Patrol                 | LE T2                                           |        19 |  34 | partial |
-| nissan        | Patrol                 | LE TITANIUM                                     |        19 |  34 | partial |
-| nissan        | Patrol                 | LE TITANIUM+                                    |        19 |  34 | partial |
-| nissan        | Patrol                 | PRO-4X                                          |        19 |  34 | partial |
-| nissan        | Patrol                 | LE PLATINUM CITY                                |        19 |  34 | partial |
-| nissan        | Patrol                 | NISMO                                           |        19 |  34 | partial |
+| nissan        | Patrol                 | XE                                              |        21 |  34 | partial |
+| nissan        | Patrol                 | SE T2                                           |        21 |  34 | partial |
+| nissan        | Patrol                 | SE TITANIUM                                     |        21 |  34 | partial |
+| nissan        | Patrol                 | SE PLATINUM CITY                                |        21 |  34 | partial |
+| nissan        | Patrol                 | LE T1                                           |        21 |  34 | partial |
+| nissan        | Patrol                 | LE T2                                           |        21 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM                                     |        21 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM+                                    |        21 |  34 | partial |
+| nissan        | Patrol                 | PRO-4X                                          |        21 |  34 | partial |
+| nissan        | Patrol                 | LE PLATINUM CITY                                |        21 |  34 | partial |
+| nissan        | Patrol                 | NISMO                                           |        21 |  34 | partial |
 | nissan        | Patrol                 | SE T2                                           |        22 |  34 | partial |
 | nissan        | Patrol                 | SE PLATINUM CITY                                |        22 |  34 | partial |
 | nissan        | Patrol                 | LE T1                                           |        22 |  34 | partial |
@@ -150,13 +150,13 @@ It is never presented as a full spec sheet.
 | nissan        | Sentra                 | Premium                                         |        22 |  34 | partial |
 | nissan        | Sunny                  | SUNNY Base MT                                   |        19 |  34 | partial |
 | nissan        | Sunny                  | SUNNY Base AT                                   |        22 |  34 | partial |
-| nissan        | X-Trail                | S 2WD 5 Seats                                   |        16 |  34 | partial |
-| nissan        | X-Trail                | S 4WD 5 Seats                                   |        16 |  34 | partial |
-| nissan        | X-Trail                | S 4WD 7 Seats                                   |        16 |  34 | partial |
-| nissan        | X-Trail                | SV 2WD                                          |        19 |  34 | partial |
-| nissan        | X-Trail                | SV 4WD                                          |        19 |  34 | partial |
-| nissan        | X-Trail                | ROCK CREEK                                      |        19 |  34 | partial |
-| nissan        | X-Trail                | SL                                              |        19 |  34 | partial |
+| nissan        | X-Trail                | S 2WD 5 Seats                                   |        18 |  34 | partial |
+| nissan        | X-Trail                | S 4WD 5 Seats                                   |        18 |  34 | partial |
+| nissan        | X-Trail                | S 4WD 7 Seats                                   |        18 |  34 | partial |
+| nissan        | X-Trail                | SV 2WD                                          |        21 |  34 | partial |
+| nissan        | X-Trail                | SV 4WD                                          |        21 |  34 | partial |
+| nissan        | X-Trail                | ROCK CREEK                                      |        21 |  34 | partial |
+| nissan        | X-Trail                | SL                                              |        21 |  34 | partial |
 | nissan        | X-Trail                | Acenta Premium                                  |        20 |  34 | partial |
 | toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
 | toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |

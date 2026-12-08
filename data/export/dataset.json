@@ -5456,6 +5456,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "XE ; AED254,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -5487,8 +5501,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 254,900"],
+          "trim_list": ["XE"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -5620,6 +5635,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "SE T2 ; AED275,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -5651,8 +5680,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 275,900"],
+          "trim_list": ["SE T2"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -5784,6 +5814,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "SE TITANIUM ; AED300,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -5815,8 +5859,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 300,900"],
+          "trim_list": ["SE TITANIUM"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -5948,6 +5993,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "SE PLATINUM CITY ; AED331,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -5979,8 +6038,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 331,900"],
+          "trim_list": ["SE PLATINUM CITY"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -6112,6 +6172,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "LE T1 ; AED309,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -6143,8 +6217,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 309,900"],
+          "trim_list": ["LE T1"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -6276,6 +6351,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "LE T2 ; AED332,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -6307,8 +6396,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 332,900"],
+          "trim_list": ["LE T2"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -6440,6 +6530,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "LE TITANIUM ; AED359,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -6471,8 +6575,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 359,900"],
+          "trim_list": ["LE TITANIUM"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -6604,6 +6709,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "LE TITANIUM+ ; AED371,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -6635,8 +6754,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 371,900"],
+          "trim_list": ["LE TITANIUM+"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -6768,6 +6888,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "PRO-4X ; AED374,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -6799,8 +6933,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 374,900"],
+          "trim_list": ["PRO-4X"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -6932,6 +7067,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "LE PLATINUM CITY ; AED398,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -6963,8 +7112,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 398,900"],
+          "trim_list": ["LE PLATINUM CITY"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -7096,6 +7246,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "NISMO ; AED459,900"
+            },
+            "transmission_code": {
+              "value": "at",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Automatic ; Number of Gears 9",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "4wd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels 4WD",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -7127,8 +7291,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 459,900"],
+          "trim_list": ["NISMO"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -9136,6 +9301,20 @@
               "retrieved_at": "2026-12-08",
               "evidence": "Curb Weights, kg 1,528",
               "unit": "kg"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "fwd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Front-Wheel Drive (FWD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -9167,8 +9346,9 @@
             "height_mm": "overall height"
           },
           "notes": [],
+          "trim_list": ["S 2WD 5 Seats"],
           "spec_completeness": {
-            "published": 16,
+            "published": 18,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -9281,6 +9461,20 @@
               "retrieved_at": "2026-12-08",
               "evidence": "Curb Weights, kg 1,589",
               "unit": "kg"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "awd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -9312,8 +9506,9 @@
             "height_mm": "overall height"
           },
           "notes": [],
+          "trim_list": ["S 4WD 5 Seats"],
           "spec_completeness": {
-            "published": 16,
+            "published": 18,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -9426,6 +9621,20 @@
               "retrieved_at": "2026-12-08",
               "evidence": "Curb Weights, kg 1,687",
               "unit": "kg"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "awd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -9457,8 +9666,9 @@
             "height_mm": "overall height"
           },
           "notes": [],
+          "trim_list": ["S 4WD 7 Seats"],
           "spec_completeness": {
-            "published": 16,
+            "published": 18,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -9591,6 +9801,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "SV 2WD ; AED130,900"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "fwd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Front-Wheel Drive (FWD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -9621,8 +9845,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 130,900"],
+          "trim_list": ["SV 2WD"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -9755,6 +9980,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "SV 4WD ; AED136,900"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "awd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -9785,8 +10024,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 136,900"],
+          "trim_list": ["SV 4WD"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -9919,6 +10159,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "ROCK CREEK ; AED143,900"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "awd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -9949,8 +10203,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 143,900"],
+          "trim_list": ["ROCK CREEK"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
@@ -10083,6 +10338,20 @@
               "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
               "retrieved_at": "2026-12-08",
               "evidence": "SL ; AED154,900"
+            },
+            "transmission_code": {
+              "value": "cvt",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Transmission Type Xtronic CVT®",
+              "derived_from": "transmission"
+            },
+            "drivetrain_code": {
+              "value": "awd",
+              "source_url": "https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html",
+              "retrieved_at": "2026-12-08",
+              "evidence": "Driven Wheels Intelligent All-Wheel Drive (4WD)",
+              "derived_from": "drivetrain"
             }
           },
           "unavailable": [
@@ -10113,8 +10382,9 @@
             "price_max": "published price, highest figure for that variant (single published price)"
           },
           "notes": ["price as published for this grade: AED 154,900"],
+          "trim_list": ["SL"],
           "spec_completeness": {
-            "published": 19,
+            "published": 21,
             "of": 34,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"

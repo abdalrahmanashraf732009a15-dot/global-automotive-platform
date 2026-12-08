@@ -422,7 +422,9 @@ nissan,Patrol,United Arab Emirates,XE,power_basis,engine,,https://en.nissan-duba
 nissan,Patrol,United Arab Emirates,XE,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,XE,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,XE,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,XE,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,XE,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,XE,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,XE,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,XE,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,XE,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -441,7 +443,9 @@ nissan,Patrol,United Arab Emirates,SE T2,power_basis,engine,,https://en.nissan-d
 nissan,Patrol,United Arab Emirates,SE T2,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,SE T2,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,SE T2,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE T2,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,SE T2,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE T2,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,SE T2,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,SE T2,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,SE T2,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -460,7 +464,9 @@ nissan,Patrol,United Arab Emirates,SE TITANIUM,power_basis,engine,,https://en.ni
 nissan,Patrol,United Arab Emirates,SE TITANIUM,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,SE TITANIUM,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,SE TITANIUM,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE TITANIUM,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,SE TITANIUM,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE TITANIUM,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,SE TITANIUM,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,SE TITANIUM,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,SE TITANIUM,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -479,7 +485,9 @@ nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,power_basis,engine,,https://
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,torque_nm,386,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 386 @ 4,400"
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,SE PLATINUM CITY,height_mm,1955,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,955"
@@ -498,7 +506,9 @@ nissan,Patrol,United Arab Emirates,LE T1,power_basis,engine,,https://en.nissan-d
 nissan,Patrol,United Arab Emirates,LE T1,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE T1,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE T1,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE T1,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,LE T1,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE T1,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,LE T1,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,LE T1,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,LE T1,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -517,7 +527,9 @@ nissan,Patrol,United Arab Emirates,LE T2,power_basis,engine,,https://en.nissan-d
 nissan,Patrol,United Arab Emirates,LE T2,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE T2,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE T2,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE T2,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,LE T2,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE T2,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,LE T2,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,LE T2,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,LE T2,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -536,7 +548,9 @@ nissan,Patrol,United Arab Emirates,LE TITANIUM,power_basis,engine,,https://en.ni
 nissan,Patrol,United Arab Emirates,LE TITANIUM,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE TITANIUM,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE TITANIUM,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE TITANIUM,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,LE TITANIUM,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE TITANIUM,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,LE TITANIUM,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,LE TITANIUM,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,LE TITANIUM,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -555,7 +569,9 @@ nissan,Patrol,United Arab Emirates,LE TITANIUM+,power_basis,engine,,https://en.n
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE TITANIUM+,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,LE TITANIUM+,height_mm,1955,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,955"
@@ -574,7 +590,9 @@ nissan,Patrol,United Arab Emirates,PRO-4X,power_basis,engine,,https://en.nissan-
 nissan,Patrol,United Arab Emirates,PRO-4X,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,PRO-4X,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,PRO-4X,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,PRO-4X,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,PRO-4X,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,PRO-4X,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,PRO-4X,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,PRO-4X,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,PRO-4X,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -593,7 +611,9 @@ nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,power_basis,engine,,https://
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,length_mm,5350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length with Pintle Hook, mm 5,350"
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,LE PLATINUM CITY,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -612,7 +632,9 @@ nissan,Patrol,United Arab Emirates,NISMO,power_basis,engine,,https://en.nissan-d
 nissan,Patrol,United Arab Emirates,NISMO,torque_nm,700,Nm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,NISMO,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 700 @ 3,600"
 nissan,Patrol,United Arab Emirates,NISMO,transmission,"Automatic, 9 gears",,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
+nissan,Patrol,United Arab Emirates,NISMO,transmission_code,at,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Transmission Type Automatic ; Number of Gears 9
 nissan,Patrol,United Arab Emirates,NISMO,drivetrain,4WD,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
+nissan,Patrol,United Arab Emirates,NISMO,drivetrain_code,4wd,,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,Driven Wheels 4WD
 nissan,Patrol,United Arab Emirates,NISMO,length_mm,5295,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Length, mm 5295"
 nissan,Patrol,United Arab Emirates,NISMO,width_with_mirrors_mm,2350,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Width with mirrors, mm 2,350"
 nissan,Patrol,United Arab Emirates,NISMO,height_mm,1945,mm,https://en.nissan-dubai.com/vehicles/new/allnewpatrol/specifications.html,2026-12-08,"Overall Height (unladen), mm 1,945"
@@ -803,7 +825,9 @@ nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,power_basis,engine,,https://en
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
+nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,S 2WD 5 Seats,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
@@ -819,7 +843,9 @@ nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,power_basis,engine,,https://en
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,S 4WD 5 Seats,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
@@ -835,7 +861,9 @@ nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,power_basis,engine,,https://en
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,S 4WD 7 Seats,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
@@ -851,7 +879,9 @@ nissan,X-Trail,United Arab Emirates,SV 2WD,power_basis,engine,,https://en.nissan
 nissan,X-Trail,United Arab Emirates,SV 2WD,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,SV 2WD,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,SV 2WD,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SV 2WD,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,SV 2WD,drivetrain,Front-Wheel Drive (FWD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
+nissan,X-Trail,United Arab Emirates,SV 2WD,drivetrain_code,fwd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Front-Wheel Drive (FWD)
 nissan,X-Trail,United Arab Emirates,SV 2WD,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,SV 2WD,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,SV 2WD,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
@@ -870,7 +900,9 @@ nissan,X-Trail,United Arab Emirates,SV 4WD,power_basis,engine,,https://en.nissan
 nissan,X-Trail,United Arab Emirates,SV 4WD,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,SV 4WD,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,SV 4WD,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SV 4WD,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,SV 4WD,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,SV 4WD,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
 nissan,X-Trail,United Arab Emirates,SV 4WD,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,SV 4WD,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,SV 4WD,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
@@ -889,7 +921,9 @@ nissan,X-Trail,United Arab Emirates,ROCK CREEK,power_basis,engine,,https://en.ni
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,ROCK CREEK,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,ROCK CREEK,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"
@@ -908,7 +942,9 @@ nissan,X-Trail,United Arab Emirates,SL,power_basis,engine,,https://en.nissan-dub
 nissan,X-Trail,United Arab Emirates,SL,torque_nm,244,Nm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,SL,torque_basis,engine,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Max. torque, Nm @ rpm 244 @ 4,000"
 nissan,X-Trail,United Arab Emirates,SL,transmission,Xtronic CVT®,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
+nissan,X-Trail,United Arab Emirates,SL,transmission_code,cvt,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Transmission Type Xtronic CVT®
 nissan,X-Trail,United Arab Emirates,SL,drivetrain,Intelligent All-Wheel Drive (4WD),,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
+nissan,X-Trail,United Arab Emirates,SL,drivetrain_code,awd,,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,Driven Wheels Intelligent All-Wheel Drive (4WD)
 nissan,X-Trail,United Arab Emirates,SL,length_mm,4690,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall length, mm 4,690"
 nissan,X-Trail,United Arab Emirates,SL,width_body_mm,1840,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall width, mm 1,840"
 nissan,X-Trail,United Arab Emirates,SL,height_mm,1730,mm,https://en.nissan-dubai.com/vehicles/new/x-trail/specifications.html,2026-12-08,"Exterior - Overall height, mm 1,730"

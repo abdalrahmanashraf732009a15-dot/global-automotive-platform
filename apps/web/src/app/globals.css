@@ -4873,3 +4873,140 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * The modifications page: one preview, five parts, one strip of options. */
+.mods-body {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 30px 64px 44px;
+}
+.mods-stage {
+  position: relative;
+  height: 470px;
+  border: 1px solid #2a1210;
+  border-radius: 22px;
+  /* The whole car stays in frame: the picture is fitted into the stage, not
+     cropped to fill it. */
+  background: var(--v-card) url('/images/cars/toyota-hilux-double-cab.jpg') center / contain
+    no-repeat;
+  box-shadow: 0 0 40px rgba(255, 30, 10, 0.25);
+}
+.mods-sel {
+  position: absolute;
+  inset-block-start: 18px;
+  inset-inline-end: 18px;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: var(--v-fg-2);
+  background: rgba(12, 12, 14, 0.85);
+  border: 1px solid #3a3a3e;
+  border-radius: 30px;
+}
+.mods-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mods-tab {
+  white-space: nowrap;
+  padding: 10px 24px;
+  font-size: 16px;
+  color: var(--v-fg-3);
+  background: #0e0e11;
+  border: 1px solid #333;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.mods-tab[data-on='true'] {
+  color: var(--v-fg);
+  background: #240a08;
+  border-color: #ff2a1a;
+  box-shadow: 0 0 14px rgba(255, 30, 10, 0.5);
+}
+.mods-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: var(--v-fg-3);
+}
+.mods-strip {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  overflow-x: auto;
+}
+.mods-tile {
+  display: block;
+  width: 190px;
+  padding: 10px;
+  text-align: center;
+  color: inherit;
+  background: #0c0c0e;
+  border: 1px solid #26262a;
+  border-radius: 16px;
+  cursor: pointer;
+  position: relative;
+}
+.mods-tile[data-on='true'] {
+  border-color: #ff2a1a;
+  box-shadow: 0 0 18px rgba(255, 30, 10, 0.55);
+}
+.mods-tile[data-on='true']::after {
+  content: '✓';
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e5200f;
+  font-size: 15px;
+  line-height: 26px;
+}
+.mods-tile-im {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--v-fg-5);
+  background: #111;
+}
+.mods-tile b {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mods-tile small {
+  font-size: 12px;
+  color: var(--v-fg-5);
+}
+.mods-empty,
+.mods-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--v-fg-5);
+}
+@media (max-width: 760px) {
+  .mods-body {
+    padding: 20px 20px 32px;
+  }
+  .mods-stage {
+    height: 260px;
+  }
+  .mods-tile {
+    width: 150px;
+  }
+  .mods-tile-im {
+    height: 110px;
+  }
+}

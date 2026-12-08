@@ -79,6 +79,9 @@ export default async function LocaleLayout({
     admin: (messages as Record<string, unknown>).admin,
     favorites: (messages as Record<string, unknown>).favorites,
     register: (messages as Record<string, unknown>).register,
+    /* The modifications page picks its parts and options in the browser, so its
+       strings have to travel with it. */
+    mods: (messages as Record<string, unknown>).mods,
   };
   const m = messages as unknown as WerksMessages;
   const w = m.werks;
@@ -116,7 +119,7 @@ export default async function LocaleLayout({
                   { href: `/${locale}`, label: w.nav.home, exact: true },
                   { href: `/${locale}/cars`, label: w.nav.catalog },
                   { href: `/${locale}/studio`, label: w.nav.studio },
-                  { href: `/${locale}#modifications`, label: w.nav.mods },
+                  { href: `/${locale}/modifications`, label: w.nav.mods },
                   { href: `/${locale}#garage`, label: w.nav.garage },
                 ]}
               />
@@ -141,7 +144,7 @@ export default async function LocaleLayout({
                     { href: `/${locale}`, label: w.nav.home, exact: true },
                     { href: `/${locale}/cars`, label: w.nav.catalog },
                     { href: `/${locale}/studio`, label: w.nav.studio },
-                    { href: `/${locale}#modifications`, label: w.nav.mods },
+                    { href: `/${locale}/modifications`, label: w.nav.mods },
                     { href: `/${locale}#garage`, label: w.nav.garage },
                   ]}
                 />

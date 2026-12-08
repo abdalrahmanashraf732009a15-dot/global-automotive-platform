@@ -4,7 +4,15 @@ import { useTranslations } from 'next-intl';
 /* The bottom bar from the owner's catalogue reference. Every item goes to a
    page that exists: the favourites list built for this design, the studio's
    build comparison, the catalogue, the filter card on this page, and home. */
-export function MobileTabBar({ locale, active }: { locale: string; active: 'cars' | 'favorites' }) {
+/* `modifications` marks no tab: the bar has no slot for that page yet, and
+   marking a neighbouring tab as current would say the visitor is somewhere else. */
+export function MobileTabBar({
+  locale,
+  active,
+}: {
+  locale: string;
+  active: 'cars' | 'favorites' | 'modifications';
+}) {
   const t = useTranslations('cars');
   return (
     <>

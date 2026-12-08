@@ -605,5 +605,14 @@
     "unavailable": "Account creation is not open on the site yet: the API has no registration endpoint, and nothing typed here is saved. Accounts are created by the platform team.",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in"
+  },
+  "mods": {
+    "title": "Modifications",
+    "preview": "Preview build",
+    "parts": "Parts",
+    "dragHint": "scroll and pick",
+    "noOptions": "No options are recorded for this part yet.",
+    "noPhotoYet": "No licensed photo yet",
+    "genericModel": "The preview model is generic and is not a car from the catalogue."
   }
 }

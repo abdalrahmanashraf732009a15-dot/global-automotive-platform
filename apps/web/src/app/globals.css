@@ -674,7 +674,9 @@ footer {
 .foot-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  /* A thumb target, not a line of text: this link measured 72x24 at 1440x900. */
+  min-height: 44px;
+  min-width: 44px;
   color: var(--gap-fg-dim);
 }
 .foot-links a:hover {
@@ -1968,5 +1970,70 @@ footer p,
     height: 28px;
     inset-inline-start: 10px;
     bottom: 10px;
+  }
+}
+
+/* The catalogue filters. One column on a phone, three from 1024 up: the same controls with the
+   same labels in both languages, only the number of columns changes. Stacking everywhere turned
+   the desktop page into a phone layout, and a single row everywhere overflowed the page in
+   Arabic, so the breakpoint is the fix for both. */
+.filters {
+  display: grid;
+  gap: 12px 16px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 24rem;
+  margin-block: 16px;
+}
+.filters p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.filters label {
+  display: block;
+}
+.filters input,
+.filters select {
+  width: 100%;
+  max-width: none;
+}
+.filters p.filters-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Apply and Clear are the two controls used on every filter change, and they measured 50x21 and
+   71x24 at 1440x900. Both now reach a 44px target; the row is unchanged otherwise. */
+.filters button[type='submit'],
+.filters p.filters-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 16px;
+}
+
+/* The count a filter cannot reach, said in words under the control rather than left implicit.
+   A row that publishes no value for a dimension is not in the options, so the note is the only
+   place that says how many rows the filter leaves out. */
+.filters .facet-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--gap-fg-dim);
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 46ch;
+}
+@media (min-width: 1024px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 64rem;
+  }
+  .filters p.filters-actions {
+    grid-column: 1 / -1;
   }
 }

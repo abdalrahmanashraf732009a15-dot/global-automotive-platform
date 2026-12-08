@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PARTS, type PartId } from '@/lib/modifications';
 
@@ -30,6 +30,41 @@ export default function ModificationsStudio({
   const selected = part.options.find((o) => o.id === chosen[part.id]);
   const nameOf = (p: { ar: string; en: string }) => (locale === 'ar' ? p.ar : p.en);
 
+  /* The strip scrolls sideways, and the arrows beside the hint move it one screen
+   * at a time. They are the same two circles the reference design puts there; they
+   * do something now instead of only looking like they would. An arrow goes quiet
+   * when there is nothing further that way, so a click is never a no-op. */
+  const stripRef = useRef<HTMLUListElement>(null);
+  const rtl = locale === 'ar';
+  const [edges, setEdges] = useState({ back: false, next: false });
+
+  const measure = useCallback(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const span = el.scrollWidth - el.clientWidth;
+    if (span <= 1) {
+      setEdges({ back: false, next: false });
+      return;
+    }
+    /* In a right-to-left strip the browser reports scrollLeft as 0 at the start
+     * edge and negative from there, so the distance travelled is its magnitude. */
+    const at = rtl ? -el.scrollLeft : el.scrollLeft;
+    setEdges({ back: at > 2, next: at < span - 2 });
+  }, [rtl]);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure, partId]);
+
+  const page = (way: 1 | -1) => {
+    const el = stripRef.current;
+    if (!el) return;
+    const step = Math.max(220, Math.round(el.clientWidth * 0.8));
+    el.scrollBy({ left: (rtl ? -1 : 1) * way * step, behavior: 'smooth' });
+  };
+
   return (
     <>
       <div className="mods-stage">
@@ -56,6 +91,26 @@ export default function ModificationsStudio({
       </div>
 
       <div className="mods-strip-head">
+        <div className="mods-strip-arrows" dir="ltr">
+          <button
+            type="button"
+            className="mods-strip-arrow"
+            aria-label={t('prevOptions')}
+            disabled={!edges.back}
+            onClick={() => page(-1)}
+          >
+            {rtl ? '›' : '‹'}
+          </button>
+          <button
+            type="button"
+            className="mods-strip-arrow"
+            aria-label={t('nextOptions')}
+            disabled={!edges.next}
+            onClick={() => page(1)}
+          >
+            {rtl ? '‹' : '›'}
+          </button>
+        </div>
         <span className="mods-strip-hint">
           {nameOf(part.name)} · {t('dragHint')}
         </span>
@@ -64,7 +119,7 @@ export default function ModificationsStudio({
       {part.options.length === 0 ? (
         <p className="mods-empty">{t('noOptions')}</p>
       ) : (
-        <ul className="mods-strip">
+        <ul className="mods-strip" ref={stripRef} onScroll={measure}>
           {part.options.map((o) => (
             <li key={o.id}>
               <button

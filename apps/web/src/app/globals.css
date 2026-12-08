@@ -4917,10 +4917,20 @@ footer {
   margin-inline: auto;
   border: 1px solid #2a1210;
   border-radius: 22px;
-  /* The whole car stays in frame: the picture is fitted into the stage, not
-     cropped to fill it. */
-  background: var(--v-card) url('/images/cars/toyota-hilux-double-cab.jpg') center / cover no-repeat;
+  /* No photograph here any more: the licensed one was withdrawn from the build
+     (internal/review/removed-images), so the stage is the plain card and the
+     no-photo line sits in the middle of it. Nothing is requested from a path
+     that no longer exists. */
+  background: var(--v-card);
   box-shadow: 0 0 40px rgba(255, 30, 10, 0.25);
+}
+.mods-stage-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--v-fg-3);
+  font-size: 15px;
 }
 .mods-sel {
   position: absolute;

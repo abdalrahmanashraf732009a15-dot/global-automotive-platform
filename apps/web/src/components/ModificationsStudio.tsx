@@ -68,6 +68,7 @@ export default function ModificationsStudio({
   return (
     <>
       <div className="mods-stage">
+        <span className="mods-stage-empty">{t('noPhotoYet')}</span>
         <span className="mods-sel">
           {nameOf(part.name)}
           {selected ? `: ${nameOf(selected.name)}` : ''}

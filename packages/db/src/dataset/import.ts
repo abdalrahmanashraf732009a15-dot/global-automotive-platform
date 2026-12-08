@@ -14,11 +14,14 @@
  *   * read the files at request time. The API and the web app read Postgres only.
  *
  * Usage:
- *   pnpm db:import-dataset                 # the whole dataset
+ *   pnpm db:import-dataset                 # one batch, when data/batches holds exactly one
  *   pnpm db:import-dataset -- --dry-run    # validate and report, write nothing
  *   pnpm db:import-dataset -- --file data/vehicles/toyota/corolla.json
  *   pnpm db:import-dataset -- --make toyota
- *   pnpm db:import-dataset -- --batch batch-2026-12-07
+ *   pnpm db:import-dataset -- --batch batch-2026-12-07   # one named batch
+ *
+ * A tree with several batches is imported one batch at a time, oldest first, so every run row
+ * names the manifest it applied; the command without --batch prints the batches and the order.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -95,8 +98,16 @@ function loadManifest(args: Args): BatchManifest | null {
   const found = readdirSync(dir).filter((f) => f.endsWith('.json'));
   if (found.length === 0) return null;
   if (found.length > 1) {
+    // The command in the header used to say "the whole dataset" and then fail here with a
+    // sentence that did not say what to type. A tree with several batches is imported one
+    // batch at a time on purpose: the run row records which manifest it applied, and the
+    // manifest is what proves the files were reviewed. So the message names the batches and
+    // gives the command, in the order they were created.
+    const ids = found.map((f) => f.replace(/\.json$/, '')).sort((a, b) => a.localeCompare(b));
     throw new Error(
-      `${found.length} manifests in data/batches: pass --batch <id> so the run says which one it applied`,
+      `${found.length} manifests in data/batches, so one run applies one batch and says which: ` +
+        ids.map((id) => `--batch ${id}`).join(' | ') +
+        `. Import them in that order to load the whole dataset.`,
     );
   }
   return JSON.parse(readFileSync(join(dir, found[0]), 'utf8')) as BatchManifest;

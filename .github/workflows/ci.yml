@@ -38,6 +38,10 @@ jobs:
       - run: pnpm check:phase
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)
         run: pnpm test:i18n
+      - name: Both message files carry the same keys, every plural carries its six categories, no namespace is dead
+        run: pnpm test:i18n-parity
+      - name: No reviewed dialect form reaches the messages, and the Arabic glossary is still in use
+        run: pnpm test:i18n-dialect
       - name: The LOD policy and the dataset-root resolver (their own tests)
         run: pnpm --filter @gap/web test:unit
       - name: The phase gate refuses what it must (its own tests)

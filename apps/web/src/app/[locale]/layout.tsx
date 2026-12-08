@@ -35,8 +35,6 @@ export async function generateMetadata({
 
 type WerksMessages = {
   brand: string;
-  nav: { home: string; cars: string; studio: string; language: string };
-  footer: { note: string };
   werks: {
     brand: string;
     brandName: string;

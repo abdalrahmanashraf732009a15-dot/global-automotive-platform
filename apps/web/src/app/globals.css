@@ -1970,3 +1970,43 @@ footer p,
     bottom: 10px;
   }
 }
+
+/* The catalogue filters. One column on a phone, three from 1024 up: the same controls with the
+   same labels in both languages, only the number of columns changes. Stacking everywhere turned
+   the desktop page into a phone layout, and a single row everywhere overflowed the page in
+   Arabic, so the breakpoint is the fix for both. */
+.filters {
+  display: grid;
+  gap: 12px 16px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 24rem;
+  margin-block: 16px;
+}
+.filters p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.filters label {
+  display: block;
+}
+.filters input,
+.filters select {
+  width: 100%;
+  max-width: none;
+}
+.filters-actions {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+@media (min-width: 1024px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 64rem;
+  }
+  .filters-actions {
+    grid-column: 1 / -1;
+  }
+}

@@ -674,7 +674,9 @@ footer {
 .foot-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  /* A thumb target, not a line of text: this link measured 72x24 at 1440x900. */
+  min-height: 44px;
+  min-width: 44px;
   color: var(--gap-fg-dim);
 }
 .foot-links a:hover {
@@ -2001,6 +2003,18 @@ footer p,
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+
+/* Apply and Clear are the two controls used on every filter change, and they measured 50x21 and
+   71x24 at 1440x900. Both now reach a 44px target; the row is unchanged otherwise. */
+.filters button[type='submit'],
+.filters p.filters-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 16px;
 }
 
 /* The count a filter cannot reach, said in words under the control rather than left implicit.

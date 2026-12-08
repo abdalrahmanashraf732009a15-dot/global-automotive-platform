@@ -3,6 +3,18 @@
   "make": "mitsubishi",
   "model": "Montero Sport",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "ميتسوبيشي",
+    "source_url": "https://mitsubishi-motors.com.sa/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "## ميتسوبيشي دائما في خدمتك لانطلاقة أقوى! (home page heading)"
+  },
+  "model_name_ar": {
+    "value": "مونتيرو سبورت",
+    "source_url": "https://mitsubishi-motors.com.sa/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "مونتيرو سبورت (model card on the home page); the Montero Sport page itself prints the name in Latin only"
+  },
   "sources": [
     {
       "url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",

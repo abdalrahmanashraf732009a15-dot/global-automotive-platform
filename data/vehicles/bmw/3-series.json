@@ -3,6 +3,11 @@
   "make": "bmw",
   "model": "3 Series",
   "market": "Saudi Arabia",
+  "model_name_ar": {
+    "source_url": "https://www.bmw-saudiarabia.com/ar/models/the-new-3/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "The page prints the model as الفة الثالثة in its H1 and its title, missing the hamza on الفئة. Not recorded: a shopper types the correct spelling, so a typo in the column would serve neither the truth nor the search. The column stays empty until the page prints a form someone would type."
+  },
   "sources": [
     {
       "url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",

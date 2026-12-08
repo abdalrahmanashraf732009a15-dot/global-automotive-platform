@@ -116,6 +116,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           canvasHint: t('canvasHint'),
           webglUnavailable: t('webglUnavailable'),
           contextLost: t('contextLost'),
+          noPaint: t('noPaint'),
           presetCodes: t.raw('presets.codes') as Record<string, string>,
           storedPresets: false,
           viewerLabel: t('launch.viewerLabel'),

@@ -107,6 +107,8 @@ type Props = {
     canvasHint: string;
     webglUnavailable: string;
     contextLost: string;
+    /** Shown beside the paint control when the model's body is a baked texture. */
+    noPaint: string;
     /** Localised names for the fallback camera presets, keyed by preset code. */
     presetCodes: Record<string, string>;
     /** True when the page rendered the stored camera presets, so the fallback row stays out of the way. */
@@ -140,6 +142,9 @@ export default function StudioViewer({ labels }: Props) {
   const [model, setModel] = useState<ModelId>('coupe');
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
+  /* Whether this model's body can be repainted at all: a baked colour map multiplies any
+     colour set on it, so the paint would tint a photo instead of repainting a surface. */
+  const [paintable, setPaintable] = useState(true);
   const [wheels, setWheels] = useState<Wheels>('original');
   const [env, setEnv] = useState<Env>('studio');
   const [quality, setQuality] = useState<Quality>('auto');
@@ -585,6 +590,11 @@ export default function StudioViewer({ labels }: Props) {
       });
       R.current.tris = tris;
       R.current.paintMats = paintMats;
+      /* A body material with a colour map is a photo of a painted surface: multiplying a
+         colour into it tints the photo and leaves the car the colour it was photographed
+         (measured on the SUV: Gloss red renders as dark grey). The control is disabled for
+         those models instead of pretending. */
+      setPaintable(paintMats.some((m) => !(m as unknown as { map?: unknown }).map));
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;
       scene.add(car);
@@ -603,6 +613,7 @@ export default function StudioViewer({ labels }: Props) {
 
   // ---------- paint ----------
   useEffect(() => {
+    if (!paintable) return;
     const p = PAINTS[paint];
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
@@ -612,7 +623,7 @@ export default function StudioViewer({ labels }: Props) {
       m.clearcoatRoughness = p.ccRough;
       m.needsUpdate = true;
     }
-  }, [paint, busy]);
+  }, [paint, busy, paintable]);
 
   // ---------- wheels ----------
   useEffect(() => {
@@ -901,7 +912,12 @@ export default function StudioViewer({ labels }: Props) {
         </label>
         <label>
           {labels.paint}{' '}
-          <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+          <select
+            style={sel}
+            value={paint}
+            disabled={!paintable}
+            onChange={(e) => setPaint(Number(e.target.value))}
+          >
             {PAINTS.map((p, i) => (
               <option key={p.key} value={i}>
                 {labels.paints[p.key] ?? p.key}
@@ -953,6 +969,11 @@ export default function StudioViewer({ labels }: Props) {
           </select>
         </label>
       </div>
+      {!paintable && (
+        <p className="note" data-no-paint="1">
+          {labels.noPaint}
+        </p>
+      )}
       {glState === null ? (
         <>
           <div

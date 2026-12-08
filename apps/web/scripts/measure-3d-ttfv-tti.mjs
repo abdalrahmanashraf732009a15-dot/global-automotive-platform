@@ -185,7 +185,7 @@ const summary = [...combos.entries()].map(([k, rs]) => {
   };
 });
 const doc = {
-  note: 'EMULATED: headless Chrome, software WebGL (SwiftShader), network + CPU emulation. NOT real devices. No FPS reported (order P8c). Definitions: wallTtfvMs = navigation to first rendered frame (script wall clock); activationMs = the click on the studio launch control to the first frame of the requested model+LOD (the studio mounts its viewer only after that click, so this is the cost the launch gate adds); appTtfMs = component mount to first frame (app instrumentation); ttiMs = navigation until the controls are hydrated (React props present on the detail-level select; a proxy for interactive). 5 runs per combination; median with min-max spread.',
+  note: `EMULATED: headless Chrome, software WebGL (SwiftShader), network + CPU emulation. NOT real devices. No FPS reported (order P8c). Definitions: wallTtfvMs = navigation to first rendered frame (script wall clock); activationMs = the click on the studio launch control to the first frame of the requested model+LOD (the studio mounts its viewer only after that click, so this is the cost the launch gate adds); appTtfMs = component mount to first frame (app instrumentation); ttiMs = navigation until the controls are hydrated (React props present on the detail-level select; a proxy for interactive). ${RUNS} runs per combination; median with min-max spread.`,
   measuredAt: new Date().toISOString(),
   summary,
   runs,

@@ -1,16 +1,21 @@
-"""D3 row-count reconciliation: 142 -> 133 -> 93 -> 76, per model, with the commands.
+"""D3 row-count reconciliation: 152 -> 143 -> 95 -> 86, per model, with the commands.
 
 The reviewer's question was whether the row counts add up, and why data/DUPLICATES.md
-reported 85 distinct spec blocks when the state before D3 had 93 rows. Both numbers are
+reported 85 distinct spec blocks when the state before D3 had 95 rows. Both numbers are
 correct and they measure different things:
 
-  142  raw variant blocks the page parsers read from the 29 pages
-  133  after dropping exact duplicate trim names inside one model
-   93  after collapsing trims whose spec block is identical on the same page, EXCEPT the
+  152  raw variant blocks the page parsers read from the 29 pages
+  143  after dropping exact duplicate trim names inside one model
+   95  after collapsing trims whose spec block is identical on the same page, EXCEPT the
        Nissan grades that share a spec block but publish a different price each: a price
        is part of the row, so those are not duplicates
-   85  the same collapse ignoring prices, which is the count data/DUPLICATES.md reports
-   76  after D3 merges the remaining rows that describe one configuration
+   85  the same collapse ignoring prices over the D3-era page set, which is the count
+       data/DUPLICATES.md reports
+   86  after D3 merges the remaining rows that describe one configuration
+
+The counts stood at 142 / 133 / 93 / 76 until the Toyota Egypt batch (2026-12-08) added
+data/vehicles/toyota/corolla-eg.json with four grades; they are recomputed, never typed in,
+by --write-baseline.
 
 Every number is recomputed, never typed in:
 

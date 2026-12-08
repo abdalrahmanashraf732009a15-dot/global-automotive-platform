@@ -177,6 +177,8 @@ export default function StudioViewer({ labels }: Props) {
     paintMats: import('three').MeshPhysicalMaterial[];
     origWheelNodes: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
+    /* Where the replacement wheels ended up, for the wheel-mount regression test. */
+    wheelStats: { clones: number; triangles: number; spread: number };
     envTex?: import('three').Texture;
     tris: number;
     loadMs: number;
@@ -195,6 +197,7 @@ export default function StudioViewer({ labels }: Props) {
   }>({
     paintMats: [],
     origWheelNodes: [],
+    wheelStats: { clones: 0, triangles: 0, spread: 0 },
     tris: 0,
     loadMs: 0,
     glbBytes: 0,
@@ -384,6 +387,10 @@ export default function StudioViewer({ labels }: Props) {
             loadMs: R.current.loadMs,
             ttfMs: R.current.tff,
             triangles: Math.round(R.current.tris),
+            // where the replacement wheels went: the wheel-mount test reads these
+            wheelClones: R.current.wheelStats.clones,
+            wheelTriangles: R.current.wheelStats.triangles,
+            wheelSpreadM: R.current.wheelStats.spread,
             fps,
             drawCalls: rnd.info.render.calls,
             // memory counters for the leak test (geometries/textures return to
@@ -638,7 +645,10 @@ export default function StudioViewer({ labels }: Props) {
         R.current.wheelClones = undefined;
       }
       origWheelNodes.forEach((n) => (n.visible = true));
-      if (wheels === 'original' || origWheelNodes.length === 0) return;
+      if (wheels === 'original' || origWheelNodes.length === 0) {
+        R.current.wheelStats = { clones: 0, triangles: 0, spread: 0 };
+        return;
+      }
       const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
       const loader = new GLTFLoader();
       /* Anchors come from the geometry, not from a box around it. The original wheel meshes
@@ -705,6 +715,28 @@ export default function StudioViewer({ labels }: Props) {
       }
       R.current.wheelClones = group;
       scene.add(group);
+      {
+        let triangles = 0;
+        group.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (!m.isMesh || !m.geometry) return;
+          const index = m.geometry.index;
+          triangles += (index ? index.count : m.geometry.attributes.position.count) / 3;
+        });
+        const centres = group.children.map((c) => c.position.clone());
+        let spread = 0;
+        for (let i = 0; i < centres.length; i += 1)
+          for (let j = i + 1; j < centres.length; j += 1)
+            spread = Math.max(spread, centres[i].distanceTo(centres[j]));
+        /* Published on the viewer's read-only numbers surface so the wheel-mount test can
+           assert where the wheels went instead of guessing from pixels: how many clones, how
+           far apart the two furthest are, and how much geometry they carry. */
+        R.current.wheelStats = {
+          clones: group.children.length,
+          triangles: Math.round(triangles),
+          spread: +spread.toFixed(3),
+        };
+      }
     })().catch((e) => console.error('wheel swap failed', e));
     return () => {
       cancelled = true;

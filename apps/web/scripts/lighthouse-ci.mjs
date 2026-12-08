@@ -223,7 +223,7 @@ try {
 } finally {
   proc.kill('SIGKILL');
 }
-const markdown = renderSummaryMarkdown(gate);
+const markdown = renderSummaryMarkdown({ ...gate, ...gate.policy });
 console.log(`\n${markdown}`);
 writeFileSync(join(reportDir, 'gate-summary.json'), JSON.stringify(gate, null, 2));
 // The job summary is where a reviewer reads the result, and it is written from

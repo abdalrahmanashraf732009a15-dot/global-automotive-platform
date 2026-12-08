@@ -31,11 +31,31 @@ export interface VehicleSummary {
   startingPrice?: StartingPrice;
 }
 
+/** One option a filter offers, with the number of rows behind it. */
+export interface FacetCount {
+  value: string;
+  count: number;
+}
+export interface YearFacetCount {
+  value: number;
+  count: number;
+}
+/** What each filter dimension holds, counted under every other filter in force. The two
+ *  "missing" numbers are the rows that publish no value for that dimension and therefore
+ *  cannot match a filter on it. */
+export interface VehicleFacets {
+  bodyStyle: FacetCount[];
+  bodyStyleMissing: number;
+  year: YearFacetCount[];
+  yearMissing: number;
+}
+
 export interface VehicleList {
   items: VehicleSummary[];
   total: number;
   take: number;
   skip: number;
+  facets: VehicleFacets;
 }
 
 export interface BrandSummary {

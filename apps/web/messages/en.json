@@ -58,7 +58,19 @@
     "loading": "Loading cars…",
     "errorTitle": "The catalogue could not be loaded",
     "errorBody": "The list comes from the API and the API did not answer. Nothing is wrong with the filters you chose.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "bodyStyleAny": "Any body style",
+    "bodyStyle_Sedan": "Sedan",
+    "bodyStyle_SUV": "SUV",
+    "bodyStyle_Crossover": "Crossover",
+    "bodyStyle_Hatchback": "Hatchback",
+    "bodyStyle_MPV": "MPV",
+    "bodyStyle_Pickup": "Pickup",
+    "bodyStyle_Coupe": "Coupe",
+    "facetOption": "{label} ({count})",
+    "bodyStyleMissing": "{count} cars publish no body style and are not shown when you filter by body style.",
+    "yearAny": "Any year",
+    "yearMissing": "{count} cars publish no year and are not shown when you filter by year."
   },
   "car": {
     "yearUnknown": "Year not published",

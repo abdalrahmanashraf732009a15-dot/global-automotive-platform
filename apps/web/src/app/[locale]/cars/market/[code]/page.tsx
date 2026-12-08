@@ -56,7 +56,7 @@ export default async function MarketCars({ params, searchParams }: P) {
       </h1>
       <MarketFilter locale={locale} markets={markets} activeCode={market.code} />
       {market.hasData ? null : <p>{t('marketNoData')}</p>}
-      <VehicleFilters basePath={basePath} query={query} brands={brands} />
+      <VehicleFilters basePath={basePath} query={query} brands={brands} facets={data.facets} />
       <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />
     </PageShell>
   );

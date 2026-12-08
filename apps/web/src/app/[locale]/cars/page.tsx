@@ -59,6 +59,7 @@ export default async function Cars({ params, searchParams }: Props) {
         query={query}
         brands={brands}
         markets={markets.filter((m) => m.inScope)}
+        facets={data.facets}
       />
       <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />
     </PageShell>

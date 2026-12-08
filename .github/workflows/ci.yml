@@ -199,7 +199,7 @@ jobs:
       - run: pnpm --filter @gap/ui build-storybook
 
   a11y-lighthouse:
-    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
+    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, five runs per URL, median of 5)
     runs-on: ubuntu-24.04
     services:
       postgres:

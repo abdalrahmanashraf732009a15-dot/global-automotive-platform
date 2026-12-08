@@ -95,6 +95,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
             matte: t('paints.matte'),
           },
           wheels: t('wheels'),
+          wheelsSoon: t('wheelsSoon'),
           wheelOriginal: t('wheelOriginal'),
           wheelAero: t('wheelAero'),
           wheelSpoke: t('wheelSpoke'),

@@ -86,6 +86,7 @@ type Props = {
     paint: string;
     paints: Record<string, string>;
     wheels: string;
+    wheelsSoon: string;
     wheelOriginal: string;
     wheelAero: string;
     wheelSpoke: string;
@@ -140,7 +141,7 @@ export default function StudioViewer({ labels }: Props) {
   const [model, setModel] = useState<ModelId>('coupe');
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
-  const [wheels, setWheels] = useState<Wheels>('original');
+  const [wheels] = useState<Wheels>('original');
   const [env, setEnv] = useState<Env>('studio');
   const [quality, setQuality] = useState<Quality>('auto');
   const [autoLevel, setAutoLevel] = useState<'high' | 'medium' | 'low'>('high');
@@ -871,12 +872,13 @@ export default function StudioViewer({ labels }: Props) {
             ))}
           </select>
         </label>
+        {/* Wheel swap is locked until it is fixed: the Aero and Five-spoke choices hide the
+            wheels instead of replacing them. The control stays visible, disabled and
+            labelled, and the state can only be the original wheels. */}
         <label>
-          {labels.wheels}{' '}
-          <select style={sel} value={wheels} onChange={(e) => setWheels(e.target.value as Wheels)}>
+          {labels.wheels} <span className="note">({labels.wheelsSoon})</span>{' '}
+          <select style={sel} value="original" disabled aria-disabled="true">
             <option value="original">{labels.wheelOriginal}</option>
-            <option value="aero">{labels.wheelAero}</option>
-            <option value="spoke">{labels.wheelSpoke}</option>
           </select>
         </label>
         <label>

@@ -18,12 +18,12 @@
 -- One kind of row has no name to be identified by: a model-level row, from a page that printed
 -- no per-trim table. Its identity is the powertrain triple that defines it (engine configuration,
 -- transmission, drivetrain). Measured on the 108 configurations present when this migration was
--- written: 79 named trims, all unique on (production year, name); 29 model-level rows, which
--- carry no powertrain at all, so their triple is identical and 11 production years hold them.
--- Where a year holds more than one such row the triple cannot separate them and the identity
--- keeps the value fingerprint instead: 18 of the 108 rows, on the models listed in the commit
--- message. A correction to one of those still reads as a different row, and that limit is stated
--- here rather than hidden.
+-- written: 79 named trims, all unique on (production year, name), and 29 model-level rows, whose
+-- triples are distinct too, so all 108 get a distinct identity on this rule and none needs the
+-- fallback below. The fallback stays for a production year that holds more than one model-level
+-- row with the same triple: there the triple cannot separate them and the identity keeps the
+-- value fingerprint, which means a correction to such a row would read as a different row. No
+-- row in the current catalogue is in that case.
 --
 -- What happens to the rows that already exist: the backfill writes the identity for all of
 -- them from their own trim, no id is re-keyed, and no row is merged or deleted. Measured on

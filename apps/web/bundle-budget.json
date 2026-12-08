@@ -18,6 +18,7 @@
     "/[locale]/studio/measure": 106,
     "/_not-found": 104,
     "/api/admin/[...path]": 103,
+    "/api/analytics/[...path]": 103,
     "/api/auth/login": 103,
     "/api/auth/logout": 103,
     "/api/builds/[...path]": 103,

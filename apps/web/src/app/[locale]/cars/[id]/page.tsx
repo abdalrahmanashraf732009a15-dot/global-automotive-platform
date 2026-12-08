@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
+import TrackEvent from '@/components/TrackEvent';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -70,6 +71,8 @@ export default async function Car({ params }: P) {
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      {/* Phase K: the page itself stays a server component; this reports the view. */}
+      <TrackEvent name="vehicle_view" props={{ vehicle_id: v.id }} once={`v:${v.id}`} />
       <p>
         <Link href={`/${locale}/cars`}>{t('back')}</Link>
       </p>

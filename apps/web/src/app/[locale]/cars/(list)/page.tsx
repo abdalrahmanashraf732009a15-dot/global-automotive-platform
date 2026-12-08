@@ -7,6 +7,7 @@ import { parseVehicleQuery } from '@/lib/vehicle-query';
 import PageShell from '@/components/PageShell';
 import VehicleFilters from '@/components/VehicleFilters';
 import VehicleResults from '@/components/VehicleResults';
+import TrackCatalogue from '@/components/TrackCatalogue';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -54,7 +55,13 @@ async function Results({
   query: ReturnType<typeof parseVehicleQuery>;
 }) {
   const data = await listVehicles(query);
-  return <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />;
+  return (
+    <>
+      {/* Phase K: one catalogue view, one search event, one event per applied filter. */}
+      <TrackCatalogue resultCount={data.total} />
+      <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />
+    </>
+  );
 }
 
 export default async function Cars({ params, searchParams }: Props) {

@@ -56,6 +56,19 @@ export type VerificationStatus =
 
 export type Visibility = 'private' | 'public' | 'unlisted';
 
+export interface AnalyticsEvents {
+  event_id: string;
+  event_name: string;
+  id: Generated<Int8>;
+  locale: string;
+  occurred_at: Timestamp;
+  occurred_day: Timestamp;
+  props: Generated<Json>;
+  received_at: Generated<Timestamp>;
+  route: string;
+  session_hash: Buffer;
+}
+
 export interface Articles {
   article_type: ArticleType;
   author_id: string;
@@ -934,6 +947,7 @@ export interface VehicleSpecifications {
 }
 
 export interface DB {
+  analytics_events: AnalyticsEvents;
   articles: Articles;
   asset_licenses: AssetLicenses;
   assets_3d: Assets3d;

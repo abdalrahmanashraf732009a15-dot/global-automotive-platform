@@ -1268,6 +1268,125 @@
           "studio"
         ]
       }
+    },
+    "/analytics/events": {
+      "post": {
+        "operationId": "AnalyticsController_ingest",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsBatchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Batch accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsIngestResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "analytics"
+        ]
+      }
+    },
+    "/analytics/report": {
+      "get": {
+        "operationId": "AnalyticsController_report",
+        "parameters": [
+          {
+            "name": "days",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 365,
+              "default": 7,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aggregate metrics for the last N days",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "analytics"
+        ]
+      }
     }
   },
   "info": {
@@ -2592,6 +2711,360 @@
           "kind",
           "items",
           "interiorCount"
+        ]
+      },
+      "AnalyticsEventDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "catalog_view",
+              "search_performed",
+              "filter_applied",
+              "vehicle_view",
+              "compare_started",
+              "garage_save",
+              "studio_start",
+              "design_created",
+              "share_created",
+              "auth_event"
+            ]
+          },
+          "eventId": {
+            "type": "string",
+            "description": "Client-generated id for this event; the retry key"
+          },
+          "occurredAt": {
+            "type": "string",
+            "description": "Client time of the event (ISO 8601)"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ]
+          },
+          "route": {
+            "type": "string",
+            "description": "Path template such as '/cars/[id]', never a full URL"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Random per-tab id; the API stores only a daily-salted hash"
+          },
+          "props": {
+            "type": "object",
+            "description": "Closed set of properties per event"
+          }
+        },
+        "required": [
+          "name",
+          "eventId",
+          "occurredAt",
+          "locale",
+          "route",
+          "sessionId"
+        ]
+      },
+      "AnalyticsBatchDto": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "description": "1..20 events",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsEventDto"
+            }
+          }
+        },
+        "required": [
+          "events"
+        ]
+      },
+      "AnalyticsIngestResponse": {
+        "type": "object",
+        "properties": {
+          "accepted": {
+            "type": "number",
+            "description": "Rows written (duplicates are not counted)"
+          },
+          "duplicates": {
+            "type": "number",
+            "description": "Events already stored under the same session and event id"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "False when collection is switched off on this instance"
+          }
+        },
+        "required": [
+          "accepted",
+          "duplicates",
+          "enabled"
+        ]
+      },
+      "AnalyticsReportWindow": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "number"
+          },
+          "from": {
+            "type": "string",
+            "example": "2026-12-02"
+          },
+          "to": {
+            "type": "string",
+            "example": "2026-12-08"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Africa/Cairo"
+          }
+        },
+        "required": [
+          "days",
+          "from",
+          "to",
+          "timezone"
+        ]
+      },
+      "AnalyticsReportTotals": {
+        "type": "object",
+        "properties": {
+          "events": {
+            "type": "number"
+          },
+          "events_by_name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "events",
+          "events_by_name"
+        ]
+      },
+      "AnalyticsDailyRow": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "example": "2026-12-08"
+          },
+          "sessions": {
+            "type": "number",
+            "example": 12
+          },
+          "events": {
+            "type": "number",
+            "example": 34
+          }
+        },
+        "required": [
+          "day",
+          "sessions",
+          "events"
+        ]
+      },
+      "AnalyticsCatalogueSection": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          },
+          "sessions": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count",
+          "sessions"
+        ]
+      },
+      "AnalyticsSearchesSection": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          },
+          "zero_results": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count",
+          "zero_results"
+        ]
+      },
+      "AnalyticsFilterCount": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "filter",
+          "value",
+          "count"
+        ]
+      },
+      "AnalyticsVehicleCount": {
+        "type": "object",
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "vehicle_id",
+          "count"
+        ]
+      },
+      "AnalyticsVehiclesSection": {
+        "type": "object",
+        "properties": {
+          "viewed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsVehicleCount"
+            }
+          },
+          "compared": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsVehicleCount"
+            }
+          },
+          "saved": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsVehicleCount"
+            }
+          }
+        },
+        "required": [
+          "viewed",
+          "compared",
+          "saved"
+        ]
+      },
+      "AnalyticsStudioSection": {
+        "type": "object",
+        "properties": {
+          "started": {
+            "type": "number"
+          },
+          "started_sessions": {
+            "type": "number"
+          },
+          "designs_created": {
+            "type": "number"
+          },
+          "design_sessions": {
+            "type": "number"
+          },
+          "design_rate": {
+            "type": "number",
+            "nullable": true,
+            "description": "design sessions / studio sessions"
+          }
+        },
+        "required": [
+          "started",
+          "started_sessions",
+          "designs_created",
+          "design_sessions",
+          "design_rate"
+        ]
+      },
+      "AnalyticsReturningSection": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "available",
+          "reason"
+        ]
+      },
+      "AnalyticsReportResponse": {
+        "type": "object",
+        "properties": {
+          "window": {
+            "$ref": "#/components/schemas/AnalyticsReportWindow"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/AnalyticsReportTotals"
+          },
+          "active_sessions_daily": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsDailyRow"
+            }
+          },
+          "catalogue": {
+            "$ref": "#/components/schemas/AnalyticsCatalogueSection"
+          },
+          "searches": {
+            "$ref": "#/components/schemas/AnalyticsSearchesSection"
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsFilterCount"
+            }
+          },
+          "vehicles": {
+            "$ref": "#/components/schemas/AnalyticsVehiclesSection"
+          },
+          "studio": {
+            "$ref": "#/components/schemas/AnalyticsStudioSection"
+          },
+          "auth": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "returning_sessions": {
+            "$ref": "#/components/schemas/AnalyticsReturningSection"
+          }
+        },
+        "required": [
+          "window",
+          "totals",
+          "active_sessions_daily",
+          "catalogue",
+          "searches",
+          "filters",
+          "vehicles",
+          "studio",
+          "auth",
+          "returning_sessions"
         ]
       }
     }

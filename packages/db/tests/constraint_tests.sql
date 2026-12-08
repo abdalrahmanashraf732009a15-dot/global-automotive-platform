@@ -727,4 +727,60 @@ SELECT expect_reject_msg('0013: a second model-level row reusing an identity is 
            '30000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000006|model_level|||#c0ffee')$$,
  'uq_vcfg_row_identity');
 
+-- ---------- Phase K: analytics_events (migration 0017) ----------
+-- The point of these checks is that the table itself refuses anything that is not one
+-- of the ten declared events with a closed property set, so a later code change cannot
+-- quietly widen what is stored.
+SELECT expect_accept('phase K: a declared event with a hashed session is accepted',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id, props)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'ar', '/cars',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000001'::uuid,
+           '{"result_count": 5}'::jsonb)$$);
+SELECT expect_reject_msg('phase K: an event name outside the closed vocabulary is refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'page_hit', 'ar', '/cars',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000002'::uuid)$$,
+ 'analytics_events_name_closed');
+SELECT expect_reject_msg('phase K: a locale other than ar/en is refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'fr', '/cars',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000003'::uuid)$$,
+ 'analytics_events_locale_closed');
+SELECT expect_reject_msg('phase K: a route carrying a query string is refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'ar', '/cars?q=name',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000004'::uuid)$$,
+ 'analytics_events_route_is_template');
+SELECT expect_reject_msg('phase K: a session hash that is not 16 bytes is refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'ar', '/cars',
+           decode(repeat('ab',8),'hex'), '90000000-0000-0000-0000-000000000005'::uuid)$$,
+ 'analytics_events_session_hash_16');
+SELECT expect_reject_msg('phase K: props that are not an object are refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id, props)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'ar', '/cars',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000006'::uuid, '["x"]'::jsonb)$$,
+ 'analytics_events_props_object');
+SELECT expect_reject_msg('phase K: props larger than 512 bytes are refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id, props)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'ar', '/cars',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000007'::uuid,
+           jsonb_build_object('result_count', repeat('x', 600)))$$,
+ 'analytics_events_props_small');
+SELECT expect_reject_msg('phase K: the same session and event id cannot be stored twice',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id, props)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date, 'catalog_view', 'ar', '/cars',
+           decode(repeat('ab',16),'hex'), '90000000-0000-0000-0000-000000000001'::uuid,
+           '{"result_count": 5}'::jsonb)$$,
+ 'analytics_events_session_event_unique');
+SELECT expect_reject_msg('phase K: a reporting day far from the event time is refused',
+ $$INSERT INTO analytics_events (occurred_at, occurred_day, event_name, locale, route, session_hash, event_id)
+   VALUES (now(), (now() AT TIME ZONE 'UTC')::date - 10, 'catalog_view', 'ar', '/cars',
+           decode(repeat('cd',16),'hex'), '90000000-0000-0000-0000-000000000008'::uuid)$$,
+ 'analytics_events_day_matches_time');
+SELECT expect_reject_msg('phase K: purge_analytics_events refuses a zero-day window',
+ $$SELECT purge_analytics_events(0)$$, 'keep_days');
+SELECT expect_reject_msg('phase K: analytics_report refuses a zero-day window',
+ $$SELECT analytics_report(0)$$, 'p_days');
+
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

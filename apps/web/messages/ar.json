@@ -1,5 +1,5 @@
 {
-  "brand": "YOUR CAR",
+  "brand": "VISION",
   "nav": {
     "home": "الرئيسية",
     "cars": "السيارات",
@@ -366,7 +366,7 @@
   },
   "werks": {
     "brand": "استوديو السيارات",
-    "brandName": "YOUR CAR",
+    "brandName": "VISION",
     "skip": "تجاوز إلى المحتوى",
     "nav": {
       "catalog": "الكتالوج",
@@ -494,7 +494,8 @@
       "sources": "المصادر",
       "real": "بيان الحقيقة",
       "credits": "حقوق النماذج",
-      "rights": "© 2026"
+      "rights": "© 2026",
+      "copyright": "© 2026 ⁦VISION⁩. جميع الحقوق محفوظة"
     },
     "thumbs": {
       "paint": "ستة طلاءات من الاستوديو: أحمر وأزرق وأصفر وأخضر لامع، فضي ⁦Metallic⁩، أسود ⁦Matte⁩",

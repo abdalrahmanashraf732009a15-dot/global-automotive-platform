@@ -52,7 +52,14 @@ type WerksMessages = {
     };
     langShort: string;
     langLabel: string;
-    footer: { truth: string; sources: string; real: string; credits: string; rights: string };
+    footer: {
+      truth: string;
+      sources: string;
+      real: string;
+      credits: string;
+      rights: string;
+      copyright: string;
+    };
   };
 };
 
@@ -92,29 +99,12 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                {/* The identity mark: a car outline over the wordmark, drawn
-                    inline so it inherits currentColor and needs no image
-                    request. Decorative: the name is in the text beside it. */}
-                <svg viewBox="0 0 46 19" aria-hidden="true" focusable="false">
-                  <path
-                    d="M2.4 15.2c0-1.6 1.2-2.3 3.2-2.6l5-.7c2.8-3.7 6.4-5.6 10.4-5.6 4.2 0 7.6 1.8 10 4.8l7.4 1.3c3.2.5 5.2 1.2 5.2 3"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M13.2 11.6c2.4-3 5.2-4.2 8-4.2 3 0 5.6 1.2 7.8 3.8"
-                    fill="none"
-                    stroke="var(--yc-white)"
-                    strokeWidth="1.1"
-                    strokeLinecap="round"
-                    opacity="0.75"
-                  />
-                </svg>
-                <span className="brand-word">
-                  <span className="brand-word-1">YOUR</span>CAR
+                {/* The approved wordmark: a red arc over VIS|ON with the I in red,
+                    drawn in CSS so it costs no image request and the name stays
+                    real text. The arc is decorative; the name is in the text. */}
+                <span className="brand-arc" aria-hidden="true" />
+                <span className="brand-word" dir="ltr">
+                  VIS<b>I</b>ON
                 </span>
                 <span className="sr-only"> — {w.brandName}</span>
               </Link>
@@ -141,22 +131,6 @@ export default async function LocaleLayout({
                   lang={other}
                   dir={otherDir}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="9"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                    />
-                    <path
-                      d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                    />
-                  </svg>
                   <span>{w.langShort}</span>
                   <span className="sr-only"> — {w.langLabel}</span>
                 </Link>
@@ -177,15 +151,15 @@ export default async function LocaleLayout({
           <main id="content">{children}</main>
           <footer>
             <div className="wrap foot">
-              <p style={{ margin: 0, maxWidth: '46ch' }}>{w.footer.truth}</p>
+              <p className="foot-rights">{w.footer.copyright}</p>
               <ul className="foot-links">
-                <li>{w.footer.sources}</li>
-                <li>{w.footer.real}</li>
                 <li>
                   <Link href={`/${locale}/studio#credits`}>{w.footer.credits}</Link>
                 </li>
-                <li>© 2026</li>
+                <li>{w.footer.real}</li>
+                <li>{w.footer.sources}</li>
               </ul>
+              <p className="foot-note">{w.footer.truth}</p>
             </div>
           </footer>
         </NextIntlClientProvider>

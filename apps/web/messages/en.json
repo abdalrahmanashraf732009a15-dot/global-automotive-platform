@@ -1,5 +1,5 @@
 {
-  "brand": "YOUR CAR",
+  "brand": "VISION",
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -366,7 +366,7 @@
   },
   "werks": {
     "brand": "CAR STUDIO",
-    "brandName": "YOUR CAR",
+    "brandName": "VISION",
     "skip": "Skip to content",
     "nav": {
       "catalog": "Catalog",
@@ -494,7 +494,8 @@
       "sources": "Sources",
       "real": "What is real",
       "credits": "3D model credits",
-      "rights": "© 2026"
+      "rights": "© 2026",
+      "copyright": "© 2026 VISION. All rights reserved."
     },
     "thumbs": {
       "paint": "Six studio paints: gloss red, blue, yellow and green, Metallic silver, Matte black",

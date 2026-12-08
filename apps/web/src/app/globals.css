@@ -4168,3 +4168,270 @@ footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 520px;
 }
+
+/* ==========================================================================
+ * Approved design, 2026-12-08: the chrome and the shared primitives.
+ *
+ * Values are the approved mockups' own, carried through the --v-* tokens in
+ * packages/ui/src/tokens.css, where each text pairing's contrast ratio is
+ * recorded. This block sits last on purpose: it is the identity every page
+ * now wears, and the blocks above it stay for the pages the later steps have
+ * not rebuilt yet.
+ * ======================================================================== */
+
+/* ---- Header ---- */
+.top {
+  position: relative;
+  z-index: 5;
+  height: var(--v-header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--v-gutter);
+  background: linear-gradient(var(--v-header-1), var(--v-header-2));
+  border-bottom: 1px solid var(--v-red-accent);
+  box-shadow: 0 2px 24px var(--v-glow);
+  border-radius: 0 0 var(--v-r-chrome) var(--v-r-chrome);
+}
+.top .inner {
+  max-width: none;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  gap: 24px;
+}
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-height: 44px;
+  padding-inline-end: 0;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v-fg);
+}
+/* The approved wordmark: a red arc over VIS|ON with the I in red. The arc is
+   decorative and drawn here rather than shipped as an image. */
+.brand-arc {
+  display: block;
+  width: 46px;
+  height: 12px;
+  border-top: 3px solid var(--v-red);
+  border-radius: 30px 30px 0 0;
+  margin-bottom: 2px;
+}
+.brand-word {
+  font-family: var(--v-font-brand);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 1px;
+  direction: ltr;
+  color: var(--v-fg);
+}
+.brand-word b {
+  color: var(--v-red);
+  font-weight: 800;
+}
+.brand svg {
+  display: none;
+}
+.links {
+  gap: 44px;
+  font-family: var(--v-font-body);
+  font-size: var(--v-fs-nav);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v-nav);
+}
+.links a {
+  min-height: 44px;
+  padding: 8px 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--v-nav);
+}
+.links a:hover {
+  color: var(--v-fg);
+  background: none;
+}
+.links a[aria-current='page'] {
+  color: var(--v-red-accent);
+  border-bottom-color: var(--v-red-accent);
+}
+.links a[aria-current='page']::after {
+  content: none;
+}
+.lang {
+  min-width: 0;
+  min-height: 44px;
+  margin-block: 0;
+  gap: 0;
+  padding: 9px 22px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-pill);
+  background: #101012;
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.lang:hover {
+  border-color: var(--v-red-accent);
+  color: var(--v-fg);
+}
+.lang svg {
+  display: none;
+}
+
+/* ---- Footer: the header mirrored, red rule on top ---- */
+footer {
+  margin-top: 0;
+  padding: 34px var(--v-gutter);
+  background: var(--v-footer);
+  border-top: 1px solid var(--v-red-accent);
+  box-shadow: 0 -2px 22px rgb(255 30 10 / 45%);
+  border-radius: var(--v-r-chrome) var(--v-r-chrome) 0 0;
+}
+.foot {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--v-fg-2);
+}
+.foot-rights,
+.foot-note {
+  margin: 0;
+  color: var(--v-fg-2);
+}
+.foot-note {
+  max-width: 380px;
+}
+.foot .foot-links {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--v-fg-2);
+}
+.foot .foot-links li {
+  padding-inline-start: 26px;
+  border-inline-start: 2px solid var(--v-red);
+}
+.foot .foot-links a {
+  min-height: 24px;
+  color: var(--v-fg-2);
+}
+.foot .foot-links a:hover {
+  color: var(--v-fg);
+}
+
+/* ---- Shared primitives: button, chip, tag ---- */
+.v-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 15px 36px;
+  border: 0;
+  border-radius: var(--v-r-pill);
+  background: linear-gradient(var(--v-btn-1), var(--v-btn-2));
+  box-shadow: 0 0 28px var(--v-glow);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v-btn:hover {
+  background: linear-gradient(var(--v-btn-2), var(--v-btn-1));
+}
+.v-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 9px 20px;
+  border: 1px solid var(--v-field-line);
+  border-radius: var(--v-r-pill);
+  background: rgb(12 12 14 / 85%);
+  color: var(--v-fg);
+  font-family: var(--v-font-body);
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.v-chip[data-on='true'] {
+  border-color: var(--v-red-accent);
+  background: #240a08;
+  box-shadow: 0 0 14px rgb(255 30 10 / 50%);
+}
+.v-chip[data-tone='ok'] {
+  border-color: var(--v-ok-line);
+  background: var(--v-ok-bg);
+  color: var(--v-ok-fg);
+}
+.v-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--v-tag-line);
+  border-radius: 6px;
+  background: var(--v-tag-bg);
+  color: var(--v-tag-fg);
+  font-family: var(--v-font-body);
+  font-size: 12px;
+}
+
+/* ---- Below 760px: the chrome stacks, the nav moves into the menu ---- */
+@media (max-width: 760px) {
+  .top {
+    height: auto;
+    padding: 12px 20px;
+    border-radius: 0 0 20px 20px;
+  }
+  .brand-arc {
+    width: 36px;
+    height: 10px;
+    border-top-width: 2px;
+  }
+  .brand-word {
+    font-size: 26px;
+  }
+  .lang {
+    min-height: 40px;
+    padding: 7px 16px;
+    font-size: 14px;
+  }
+  footer {
+    padding: 26px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 13px;
+  }
+  .foot-note {
+    max-width: none;
+  }
+  .foot .foot-links {
+    font-size: 13px;
+  }
+  .foot .foot-links li {
+    padding-inline-start: 16px;
+  }
+}

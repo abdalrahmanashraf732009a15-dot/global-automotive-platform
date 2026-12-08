@@ -627,33 +627,68 @@ export default function StudioViewer({ labels }: Props) {
       if (wheels === 'original' || origWheelNodes.length === 0) return;
       const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
       const loader = new GLTFLoader();
-      // anchors from the original wheel meshes (world space, after normalisation)
+      /* Anchors come from the geometry, not from a box around it. The original wheel meshes
+         group all four wheels into one mesh per material, so a single box around them is the
+         whole car and its centre is the middle of the car: mirroring that centre put all four
+         clones inside the body (measured on coupe: clones within 0.08 m of the centre line,
+         the arches left empty and Aero and Five-spoke rendering pixel-identically). Each
+         wheel is found instead by bucketing the vertices of the original wheel meshes by the
+         sign of their x and z: one bucket per corner. */
       car.updateMatrixWorld(true);
-      const box = new THREE.Box3();
-      origWheelNodes.forEach((n) => box.expandByObject(n));
-      const c = box.getCenter(new THREE.Vector3());
-      const diameter = box.getSize(new THREE.Vector3()).y;
-      const scale = diameter / 2 / 0.415;
+      const buckets = new Map<string, import('three').Box3>();
+      const vertex = new THREE.Vector3();
+      for (const node of origWheelNodes) {
+        node.traverse((o) => {
+          const mesh = o as import('three').Mesh;
+          if (!mesh.isMesh || !mesh.geometry) return;
+          const pos = mesh.geometry.attributes.position as
+            import('three').BufferAttribute | undefined;
+          if (!pos) return;
+          for (let i = 0; i < pos.count; i += 1) {
+            vertex.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+            /* A vertex on the centre line belongs to no corner; it cannot be one wheel. */
+            if (Math.abs(vertex.x) < 0.05 || Math.abs(vertex.z) < 0.05) continue;
+            const key = `${vertex.x < 0 ? 'L' : 'R'}${vertex.z < 0 ? 'B' : 'F'}`;
+            const box = buckets.get(key) ?? new THREE.Box3();
+            box.expandByPoint(vertex);
+            buckets.set(key, box);
+          }
+        });
+      }
+      const anchors = [...buckets.values()]
+        .map((box) => ({
+          centre: box.getCenter(new THREE.Vector3()),
+          diameter: box.getSize(new THREE.Vector3()).y,
+        }))
+        .filter((a) => a.diameter > 0.05);
+      if (anchors.length === 0) {
+        /* No wheel geometry to hang a replacement on: keep the car's own wheels rather than
+           hide them and show nothing. */
+        return;
+      }
       origWheelNodes.forEach((n) => (n.visible = false));
       const gltf = await loader.loadAsync(`/models/wheel-${wheels}.glb`);
       if (cancelled) {
         disposeObjectDeep(gltf.scene);
         return;
       }
+      const cloneDiameter = new THREE.Box3()
+        .setFromObject(gltf.scene)
+        .getSize(new THREE.Vector3()).y;
       const group = new THREE.Group();
-      // mirror the single anchor across x=0 and z=0 to get all four corners
-      for (const sx of [1, -1])
-        for (const sz of [1, -1]) {
-          const w = gltf.scene.clone(true);
-          w.scale.setScalar(scale);
-          w.position.set(c.x * sx, c.y, c.z * sz);
-          if (sx < 0) w.rotation.y = Math.PI;
-          w.traverse((o) => {
-            const m = o as import('three').Mesh;
-            if (m.isMesh) m.castShadow = true;
-          });
-          group.add(w);
-        }
+      for (const anchor of anchors) {
+        const w = gltf.scene.clone(true);
+        /* The wheel file is authored at its own size, centred on its origin, so one scalar
+           fits it to the wheel it replaces and its centre goes where the old wheel's was. */
+        w.scale.setScalar(anchor.diameter / (cloneDiameter || 0.83));
+        w.position.copy(anchor.centre);
+        if (anchor.centre.x < 0) w.rotation.y = Math.PI;
+        w.traverse((o) => {
+          const m = o as import('three').Mesh;
+          if (m.isMesh) m.castShadow = true;
+        });
+        group.add(w);
+      }
       R.current.wheelClones = group;
       scene.add(group);
     })().catch((e) => console.error('wheel swap failed', e));

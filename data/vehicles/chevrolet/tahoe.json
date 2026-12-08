@@ -3,6 +3,18 @@
   "make": "chevrolet",
   "model": "Tahoe",
   "market": "Middle East (Arabia)",
+  "make_name_ar": {
+    "value": "شفروليه",
+    "source_url": "https://www.chevroletarabia.com/sa-ar/crossovers-and-suvs/tahoe",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: تاهو 2026 | سيارة دفع رباعي كاملة الحجم | شفروليه السعودية"
+  },
+  "model_name_ar": {
+    "value": "تاهو",
+    "source_url": "https://www.chevroletarabia.com/sa-ar/crossovers-and-suvs/tahoe",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: تاهو 2026 | سيارة دفع رباعي كاملة الحجم | شفروليه السعودية; page H1: تاهو"
+  },
   "sources": [
     {
       "url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",

@@ -5,6 +5,7 @@
     "/en",
     "/ar/cars",
     "/ar/cars/:first-vehicle",
+    "/ar/cars/market/sa",
     "/ar/studio",
     "/en/studio",
     "/ar/studio/compare",

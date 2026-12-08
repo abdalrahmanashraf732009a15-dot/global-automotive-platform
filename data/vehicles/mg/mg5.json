@@ -3,6 +3,18 @@
   "make": "mg",
   "model": "MG5",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "إم جي",
+    "source_url": "https://www.mgmotor.com.eg/model/mg5/?lang=ar",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: قيمة مقابل سعر | سيارة إم جي 5 من إم جي موتورز في مصر - MG"
+  },
+  "model_name_ar": {
+    "value": "إم جي 5",
+    "source_url": "https://www.mgmotor.com.eg/model/mg5/?lang=ar",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: قيمة مقابل سعر | سيارة إم جي 5 من إم جي موتورز في مصر - MG (the model is named in Arabic only here, as the brand plus its number)"
+  },
   "sources": [
     {
       "url": "https://www.mgmotor.com.eg/model/mg5/",

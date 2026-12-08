@@ -69,7 +69,7 @@
     },
     {
       "path": "data/vehicles/lexus/es.json",
-      "sha256": "5177283595ffc350438892c6738e59a9afa4459a717f486e8f2d2dadc1a003d2",
+      "sha256": "13dfdd93e51ad4be3b67da21395991838a3c95941a764a25dd9fe31ae5e4a23d",
       "make": "lexus",
       "model": "ES",
       "market": "Saudi Arabia",
@@ -79,7 +79,7 @@
     },
     {
       "path": "data/vehicles/lexus/lx.json",
-      "sha256": "f11249515aefef20ea02c9a7281dd142661cf4483ea790ebfea34b7db11e4da2",
+      "sha256": "20810f4e2857c36e9ae7dcca86b9d1b9ff2abcbba6af0cce6ed51837f2f2521f",
       "make": "lexus",
       "model": "LX",
       "market": "Saudi Arabia",
@@ -89,7 +89,7 @@
     },
     {
       "path": "data/vehicles/lexus/rx.json",
-      "sha256": "17ca3a041c45b0142150931f9d06a9e77301a9423cf8b6cc3882666091b9ee48",
+      "sha256": "333ec81fbebec8b64242d8707e5651d7f7a05298086dbc0964c53888815ab81a",
       "make": "lexus",
       "model": "RX",
       "market": "Saudi Arabia",
@@ -121,7 +121,7 @@
     },
     {
       "path": "data/vehicles/mg/hs.json",
-      "sha256": "d2ec9e31a069b983c310ae1bd18fa27d11b1890bb8969f4f7b9c3c293c467d86",
+      "sha256": "47ae3ed750e67278c731ce294a2dd7064a587c6914436886218daa6d5a676b91",
       "make": "mg",
       "model": "HS",
       "market": "Egypt",
@@ -131,7 +131,7 @@
     },
     {
       "path": "data/vehicles/mg/mg5.json",
-      "sha256": "821f531f016f21bea2684fea9ce8500f93025f9d2855e9c1ae0ff0bdbf2ccfd5",
+      "sha256": "8e935b976b8ba5dde815e27bdaaa4c99656038a03d9882924f03ee7abb4817c6",
       "make": "mg",
       "model": "MG5",
       "market": "Egypt",
@@ -141,7 +141,7 @@
     },
     {
       "path": "data/vehicles/mg/zs.json",
-      "sha256": "07075b3a8cf5abece47b8b4acb8c5fae6c9a072eb3001556b93086bab9d2662f",
+      "sha256": "44a3b0415fe495b77d7f26da259d23ea68ad2d596503f6093f1572b2fba587ac",
       "make": "mg",
       "model": "ZS",
       "market": "Egypt",

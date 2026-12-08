@@ -1019,6 +1019,12 @@
       "make": "lexus",
       "model": "ES",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "لكزس",
+        "source_url": "https://www.lexus.com.sa/ar/vehicles/es-2026",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: لكزس ES 2026 - سيارة سيدان فاخرة | لكزس السعودية"
+      },
       "sources": [
         {
           "url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
@@ -1430,6 +1436,12 @@
       "make": "lexus",
       "model": "LX",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "لكزس",
+        "source_url": "https://www.lexus.com.sa/ar/vehicles/lx",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: لكزس LX 2026 - SUV فاخرة بمحرك V6 توربو مزدوج بقوة 409 حصاناً | لكزس السعودية"
+      },
       "sources": [
         {
           "url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
@@ -2029,6 +2041,12 @@
       "make": "lexus",
       "model": "RX",
       "market": "Saudi Arabia",
+      "make_name_ar": {
+        "value": "لكزس",
+        "source_url": "https://www.lexus.com.sa/ar/vehicles/rx",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: لكزس RX 2026 - سيارة SUV فاخرة بنزين وهجين بقوة 366 حصاناً | لكزس السعودية"
+      },
       "sources": [
         {
           "url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -3083,6 +3101,12 @@
       "make": "mg",
       "model": "HS",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "إم جي",
+        "source_url": "https://www.mgmotor.com.eg/model/new-hs/?lang=ar",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: رياضي، مريح وفاخر | سيارة HS من إم جي موتورز في مصر - MG"
+      },
       "sources": [
         {
           "url": "https://www.mgmotor.com.eg/model/new-hs",
@@ -3341,6 +3365,18 @@
       "make": "mg",
       "model": "MG5",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "إم جي",
+        "source_url": "https://www.mgmotor.com.eg/model/mg5/?lang=ar",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: قيمة مقابل سعر | سيارة إم جي 5 من إم جي موتورز في مصر - MG"
+      },
+      "model_name_ar": {
+        "value": "إم جي 5",
+        "source_url": "https://www.mgmotor.com.eg/model/mg5/?lang=ar",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: قيمة مقابل سعر | سيارة إم جي 5 من إم جي موتورز في مصر - MG (the model is named in Arabic only here, as the brand plus its number)"
+      },
       "sources": [
         {
           "url": "https://www.mgmotor.com.eg/model/mg5/",
@@ -3509,6 +3545,12 @@
       "make": "mg",
       "model": "ZS",
       "market": "Egypt",
+      "make_name_ar": {
+        "value": "إم جي",
+        "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/?lang=ar",
+        "retrieved_at": "2026-12-08",
+        "evidence": "page title: All-New MG ZS | إم جي موتورز مصر - MG"
+      },
       "sources": [
         {
           "url": "https://www.mgmotor.com.eg/model/all-new-zs/",

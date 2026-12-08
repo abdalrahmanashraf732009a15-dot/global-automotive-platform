@@ -171,6 +171,9 @@
         "page_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
         "accessed_at": "2026-12-04",
         "terms_of_use": "reproduction_prohibited_without_written_approval"
+      },
+      "unavailable_reason": {
+        "model_year": "the technical data sheet publishes no model year; the model file records model_year as unavailable"
       }
     }
   ],
@@ -180,5 +183,25 @@
     "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
     "retrieved_at": "2026-12-04",
     "note": "Not published: the German technical data sheet names no generation code and no model year."
+  },
+  "field_status": {
+    "model_year": {
+      "state": "not_published",
+      "checked_at": "2026-12-04",
+      "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+      "reason": "the technical data sheet publishes no model year; the model file records model_year as unavailable"
+    },
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Audi AG technical data sheet (uploads.audi.com)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
   }
 }

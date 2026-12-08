@@ -17,6 +17,36 @@
       "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA",
       "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs"
     },
+    "mercedes-benz/C-Class": {
+      "model_year": 2026,
+      "evidence": "the variant is listed on the page as 'C 180 - MY26'",
+      "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html"
+    },
+    "mercedes-benz/GLE": {
+      "model_year": 2026,
+      "evidence": "column header 'GLE 450 4MATIC - MY26'",
+      "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html"
+    },
+    "mitsubishi/L200": {
+      "model_year": 2026,
+      "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/"
+    },
+    "mitsubishi/Montero Sport": {
+      "model_year": 2025,
+      "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/"
+    },
+    "mitsubishi/Outlander": {
+      "model_year": 2027,
+      "evidence": "### Outlander 2.5L 2WD LL 7S 2027",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/"
+    },
+    "mitsubishi/Xpander": {
+      "model_year": 2026,
+      "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026",
+      "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/"
+    },
     "nissan/Kicks": {
       "model_year": 2025,
       "evidence": "# All-New Kicks 2025 prices & specs",
@@ -76,29 +106,25 @@
       "model_year": 2026,
       "evidence": "[1] Toyota Yaris 2026 Full Specifications | Toyota KSA - ALJ",
       "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs"
-    },
-    "mitsubishi/L200": {
-      "model_year": 2026,
-      "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026",
-      "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/"
-    },
-    "mitsubishi/Montero Sport": {
-      "model_year": 2025,
-      "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025",
-      "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/"
-    },
-    "mitsubishi/Outlander": {
-      "model_year": 2027,
-      "evidence": "### Outlander 2.5L 2WD LL 7S 2027",
-      "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/"
-    },
-    "mitsubishi/Xpander": {
-      "model_year": 2026,
-      "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026",
-      "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/"
     }
   },
   "not_published": {
+    "audi/A6 Sedan": {
+      "reason": "the technical data sheet publishes no model year; the model file records model_year as unavailable",
+      "source_url": "https://uploads.audi.com/system/production/car_motorizations/1702/file_en/febad59c6ec7141aea704c6e7c49da98ad3fef55/eTD-Audi-A6-Sedan-TFSI-quattro-200kW-S_tronic_260528.pdf"
+    },
+    "audi/Q5": {
+      "reason": "The brochure states no model year.",
+      "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf"
+    },
+    "bmw/3 Series": {
+      "reason": "The brochure states no model year for this column.",
+      "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf"
+    },
+    "bmw/X6": {
+      "reason": "the brochure publishes no model year; the model file records model_year as unavailable",
+      "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf"
+    },
     "chery/Tiggo 7 Pro": {
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04",
       "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro"

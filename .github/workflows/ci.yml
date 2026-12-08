@@ -70,7 +70,7 @@ jobs:
         run: python3 tools/dataset/quality_selftest.py
       - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
         run: python3 tools/dataset/quality.py
-      - name: Row counts add up (142 -> 133 -> 93 -> 76)
+      - name: Row counts add up (148 -> 139 -> 91 -> 99 -> 82)
         run: python3 tools/dataset/rowcounts.py --check
       - name: The row-count gate still fails when the baseline drifts (negative tests)
         run: python3 tools/dataset/test_rowcounts.py
@@ -87,7 +87,7 @@ jobs:
           fi
 
   database:
-    name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -145,6 +145,10 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @gap/api test
+      - name: The committed OpenAPI document still matches the controllers
+        run: |
+          pnpm --filter @gap/api openapi
+          git diff --exit-code docs/api/openapi.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
@@ -199,7 +203,7 @@ jobs:
       - run: pnpm --filter @gap/ui build-storybook
 
   a11y-lighthouse:
-    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
+    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, five runs per URL, median of 5)
     runs-on: ubuntu-24.04
     services:
       postgres:

@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "Patrol",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/patrol.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان باترول الجديد كلياً - بلاتينيوم ودفع رباعي | نيسان السعودية"
+  },
+  "model_name_ar": {
+    "value": "باترول",
+    "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/patrol.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: نيسان باترول الجديد كلياً - بلاتينيوم ودفع رباعي | نيسان السعودية"
+  },
   "sources": [
     {
       "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",

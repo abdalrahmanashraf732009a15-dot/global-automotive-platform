@@ -3,6 +3,18 @@
   "make": "chery",
   "model": "Tiggo 7 Pro",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "شيري",
+    "source_url": "https://chery-eg.com/ar/car/tiggo-7-pro",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: شيري تيجو 7 برو | شيري مصر | جي بي أوتو"
+  },
+  "model_name_ar": {
+    "value": "تيجو 7 برو",
+    "source_url": "https://chery-eg.com/ar/car/tiggo-7-pro",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: شيري تيجو 7 برو | شيري مصر | جي بي أوتو"
+  },
   "sources": [
     {
       "url": "https://www.chery-eg.com/en/car/tiggo-7-pro",

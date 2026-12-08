@@ -1,4 +1,4 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { Inject, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
@@ -17,6 +17,10 @@ export const ARGON = {
 
 export const sha256 = (s: string): string => createHash('sha256').update(s).digest('hex');
 
+/** An IP is personal data; the audit log keeps a truncated hash, as the admin actions do. */
+export const hashIp = (ip: string | undefined): string | null =>
+  ip ? sha256(ip).slice(0, 32) : null;
+
 export interface IssuedTokens {
   access: string;
   expiresIn: number;
@@ -26,6 +30,7 @@ export interface IssuedTokens {
 @Injectable()
 export class AuthService {
   private dummyHash?: Promise<string>;
+  private readonly log = new Logger(AuthService.name);
 
   constructor(
     private readonly db: Db,
@@ -34,7 +39,12 @@ export class AuthService {
     @Inject(APP_CONFIG) private readonly cfg: AppConfig,
   ) {}
 
-  async login(email: string, password: string, userAgent?: string): Promise<IssuedTokens> {
+  async login(
+    email: string,
+    password: string,
+    userAgent?: string,
+    ip?: string,
+  ): Promise<IssuedTokens> {
     const user = await this.users.findByEmail(email);
     let ok = false;
     if (user?.passwordHash) {
@@ -45,17 +55,27 @@ export class AuthService {
       await argon2.verify(await this.dummyHash, password);
     }
     if (!user || !ok || user.status !== 'active') {
+      /* Sign-in attempts belong in the audit trail, not only in transient request logs: an
+         investigation needs to see who tried, from where, and how often, and a log line
+         that rolls over is not a record. The email is stored as a hash so the trail does
+         not become a list of addresses someone typed wrongly. */
+      await this.audit('auth.login_failed', null, user?.id ?? null, {
+        email_sha256: sha256(email.trim().toLowerCase()).slice(0, 32),
+        reason: !user ? 'unknown_email' : !ok ? 'wrong_password' : 'inactive',
+        ip_sha256: hashIp(ip),
+      });
       throw new UnauthorizedException({
         code: 'INVALID_CREDENTIALS',
         message: 'Email or password is wrong',
       });
     }
     await this.users.touchLogin(user.id);
+    await this.audit('auth.login', user.id, user.id, { ip_sha256: hashIp(ip) });
     return this.issue(user.id, randomUUID(), userAgent);
   }
 
   /** Rotates the refresh token. Presenting a token that was already rotated revokes the whole family. */
-  async refresh(token: string | undefined, userAgent?: string): Promise<IssuedTokens> {
+  async refresh(token: string | undefined, userAgent?: string, ip?: string): Promise<IssuedTokens> {
     if (!token)
       throw new UnauthorizedException({
         code: 'MISSING_REFRESH_TOKEN',
@@ -84,6 +104,9 @@ export class AuthService {
           [s.family_id],
         );
         await client.query('COMMIT');
+        /* A rotated-away token coming back is the signature of a stolen session, so it is
+           recorded where it can be found later, not only as a 401 in a request log. */
+        await this.audit('auth.refresh_reuse', s.user_id, s.user_id, { ip_sha256: hashIp(ip) });
         throw new UnauthorizedException({
           code: 'REFRESH_TOKEN_REUSED',
           message: 'Refresh token was already used. Sign in again.',
@@ -156,6 +179,30 @@ export class AuthService {
       ],
     );
     return { ...(await this.accessFor(userId)), refresh };
+  }
+
+  /**
+   * An audit write must never decide whether someone can sign in: a failure here is logged
+   * and the request continues. The trade-off is stated rather than hidden: if the database
+   * refuses the audit row, the sign-in still happens and the trail has a gap.
+   */
+  private async audit(
+    action: string,
+    actorUserId: string | null,
+    entityId: string | null,
+    changes: Record<string, unknown>,
+  ): Promise<void> {
+    try {
+      await this.db.query(
+        `INSERT INTO audit_logs (actor_user_id, action, entity_type, entity_id, changes)
+         VALUES ($1,$2,'user',$3,$4)`,
+        [actorUserId, action, entityId, JSON.stringify(changes)],
+      );
+    } catch (err) {
+      this.log.warn(
+        `audit write failed for ${action}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
   }
 
   private async accessFor(userId: string): Promise<{ access: string; expiresIn: number }> {

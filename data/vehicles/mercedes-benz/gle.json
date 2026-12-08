@@ -3,6 +3,12 @@
   "make": "mercedes-benz",
   "model": "GLE",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "مرسيدس-بنز",
+    "source_url": "https://www.mercedes-benz.com.eg/ar",
+    "retrieved_at": "2026-12-08",
+    "evidence": "home page body: مرسيدس-بنز الكهربائية"
+  },
   "sources": [
     {
       "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",

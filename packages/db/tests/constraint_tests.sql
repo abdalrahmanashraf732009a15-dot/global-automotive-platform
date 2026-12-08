@@ -77,8 +77,8 @@ INSERT INTO engines (id,engine_code) VALUES ('30000000-0000-0000-0000-0000000000
 INSERT INTO engine_configurations (id,engine_id) VALUES ('30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-000000000008');
 INSERT INTO transmissions (id,code,type) VALUES ('30000000-0000-0000-0000-00000000000a','AT8','automatic');
 INSERT INTO drivetrains (id,code,name) VALUES ('30000000-0000-0000-0000-00000000000b','RWD','Rear wheel drive');
-INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
- VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b');
+INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+ VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-1');
 INSERT INTO specification_definitions (id,code,name,data_type) VALUES ('30000000-0000-0000-0000-00000000000d','top_speed','Top speed','number');
 INSERT INTO product_brands (id,name,slug) VALUES ('40000000-0000-0000-0000-000000000001','PB','pb');
 INSERT INTO product_categories (id,code,name) VALUES ('40000000-0000-0000-0000-000000000002','wheels','Wheels');
@@ -221,21 +221,38 @@ SELECT expect_accept('second config with a different spec block is accepted (000
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d1','30000000-0000-0000-0000-000000000006','Long wheelbase') RETURNING id),
    c AS (
-     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-     SELECT '30000000-0000-0000-0000-0000000000e1', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+     SELECT '30000000-0000-0000-0000-0000000000e1', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-2' FROM t
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
    SELECT id, 4600, 1800, 1450, 2700 FROM c$$);
-SELECT expect_reject_msg('second config with the same spec block is rejected (0003)',
+-- 0011: two grades of one model that share a powertrain and differ only in trim are two cars,
+-- each with its own price (Toyota Egypt prints exactly this for the Corolla). The trim is now
+-- part of the spec-block key, so this is accepted instead of collapsing the second grade away.
+SELECT expect_accept('two grades sharing a spec block, differing only in trim, are both accepted (0011)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
-     VALUES ('30000000-0000-0000-0000-0000000000d2','30000000-0000-0000-0000-000000000006','Same spec, other trim') RETURNING id),
+     VALUES ('30000000-0000-0000-0000-0000000000d7','30000000-0000-0000-0000-000000000006','Same spec, other grade') RETURNING id),
    c AS (
-     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-     SELECT '30000000-0000-0000-0000-0000000000e2', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+     SELECT '30000000-0000-0000-0000-0000000000e7', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-3' FROM t
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
-   SELECT id, 4600, 1800, 1450, 2700 FROM c$$, 'spec block already stored');
+   SELECT id, 4600, 1800, 1450, 2700 FROM c$$);
+INSERT INTO vehicle_prices (vehicle_configuration_id,market_id,currency,amount_min,price_kind) VALUES
+ ('30000000-0000-0000-0000-0000000000e1','30000000-0000-0000-0000-000000000005','EUR',1000000,'official'),
+ ('30000000-0000-0000-0000-0000000000e7','30000000-0000-0000-0000-000000000005','EUR',1100000,'official');
+SELECT expect_accept('each of the two grades keeps its own price (0011)',
+ $q$DO $x$ BEGIN
+     IF (SELECT count(*) FROM vehicle_prices
+          WHERE vehicle_configuration_id IN ('30000000-0000-0000-0000-0000000000e1','30000000-0000-0000-0000-0000000000e7')) <> 2
+     THEN RAISE EXCEPTION 'expected two prices, one per grade'; END IF;
+   END $x$$q$);
+SELECT expect_reject_msg('a second config on the SAME trim with the same powertrain is still refused (uq_vehicle_config)',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000e2','30000000-0000-0000-0000-0000000000d7',
+           '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-4')$$,
+ 'uq_vehicle_config');
 
 -- ---------- 6. the spec block is compared on content, and nothing is skipped ----------
 -- Two engine_configurations rows can point at two engines rows that describe the same engine,
@@ -251,33 +268,35 @@ SELECT expect_accept('first config on a content-identified engine is accepted (0
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d3','30000000-0000-0000-0000-000000000006','Content engine') RETURNING id),
    c AS (
-     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-     SELECT '30000000-0000-0000-0000-0000000000e3', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+     SELECT '30000000-0000-0000-0000-0000000000e3', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-5' FROM t
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
    SELECT id, 4700, 1850, 1460, 2750 FROM c$$);
-SELECT expect_reject_msg('a different engine_configuration id with the same engine content is rejected (0003)',
- $$WITH t AS (
-     INSERT INTO trims (id,production_year_id,name)
-     VALUES ('30000000-0000-0000-0000-0000000000d4','30000000-0000-0000-0000-000000000006','Same engine content') RETURNING id),
-   c AS (
-     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-     SELECT '30000000-0000-0000-0000-0000000000e4', id, '30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
+-- The index above compares ids, so it cannot see this: two engine_configurations rows point at
+-- two engines rows that describe the same engine. On the same trim, that is one car stored
+-- twice, and the function must still refuse it (0011 keeps this; the trim is in the key, so
+-- the comparison now happens within the trim instead of across the production year).
+SELECT expect_reject_msg('a different engine_configuration id with the same engine content on the same trim is rejected (0003/0011)',
+ $$WITH c AS (
+     INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+     VALUES ('30000000-0000-0000-0000-0000000000e4','30000000-0000-0000-0000-0000000000d3',
+             '30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-6')
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
-   SELECT id, 4700, 1850, 1460, 2750 FROM c$$, 'spec block already stored');
+   SELECT id, 4700, 1850, 1460, 2750 FROM c$$,
+ 'spec block already stored');
 SELECT expect_accept('a configuration with no dimensions row is accepted (0003)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d5','30000000-0000-0000-0000-000000000006','No dimensions yet') RETURNING id)
-   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-   SELECT '30000000-0000-0000-0000-0000000000e5', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$);
-SELECT expect_reject_msg('a second configuration with no dimensions row is rejected (0003)',
- $$WITH t AS (
-     INSERT INTO trims (id,production_year_id,name)
-     VALUES ('30000000-0000-0000-0000-0000000000d6','30000000-0000-0000-0000-000000000006','No dimensions either') RETURNING id)
-   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-   SELECT '30000000-0000-0000-0000-0000000000e6', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$, 'spec block already stored');
+   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+   SELECT '30000000-0000-0000-0000-0000000000e5', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-7' FROM t$$);
+SELECT expect_reject_msg('a second configuration with no dimensions row on the same trim is rejected (0003/0011)',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000e6','30000000-0000-0000-0000-0000000000d5',
+           '30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b','fix-8')$$,
+ 'spec block already stored');
 
 -- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
 -- Standard 1: a published asset needs a licence, a poly count and a compression.
@@ -558,5 +577,154 @@ SELECT expect_reject_msg('standard 4: revoking the record behind an offered fitm
 SELECT expect_accept('standard 4: revoking a record for a product that is not offered is allowed',
  $$UPDATE compatibility_records SET verification_status='unverified'
    WHERE product_id='80000000-0000-0000-0000-000000000022' AND generation_id='30000000-0000-0000-0000-000000000004'$$);
+
+
+-- ---------- 0006: a catalogue row that can be thin ----------
+-- A row whose page publishes no powertrain is storable, and the state column cannot lie
+-- about the columns. The trims below hang off the same production year as the fixture.
+INSERT INTO trims (id,production_year_id,name,trim_kind) VALUES
+ ('30000000-0000-0000-0000-0000000000e1','30000000-0000-0000-0000-000000000006','Thin','named_trim'),
+ ('30000000-0000-0000-0000-0000000000e2','30000000-0000-0000-0000-000000000006','Thin two','named_trim'),
+ ('30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000006','Partial','named_trim');
+INSERT INTO trims (id,production_year_id,name,trim_kind) VALUES
+ ('30000000-0000-0000-0000-0000000000e4','30000000-0000-0000-0000-000000000006',NULL,'model_level');
+
+SELECT expect_accept('0006: a row with no powertrain at all is storable',
+ $$INSERT INTO vehicle_configurations (id,trim_id,powertrain_state,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000f1','30000000-0000-0000-0000-0000000000e1','unknown','thin-1')$$);
+
+SELECT expect_reject_msg('0006: powertrain_state complete with a missing transmission is refused',
+ $$INSERT INTO vehicle_configurations (trim_id,engine_configuration_id,powertrain_state,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000009','complete','thin-2')$$,
+ 'ck_vcfg_powertrain_state');
+
+SELECT expect_reject_msg('0006: powertrain_state unknown with an engine set is refused',
+ $$INSERT INTO vehicle_configurations (trim_id,engine_configuration_id,powertrain_state,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000009','unknown','thin-3')$$,
+ 'ck_vcfg_powertrain_state');
+
+SELECT expect_accept('0006: a partial powertrain (engine only) is storable',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,powertrain_state,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000f2','30000000-0000-0000-0000-0000000000e3','30000000-0000-0000-0000-000000000009','partial','thin-4')$$);
+
+-- The 0003 key with placeholders: two thin rows in one production year with the same
+-- (absent) powertrain and the same (absent) dimensions are the same spec block.
+SELECT expect_reject_msg('0006: a second identical thin row on the same trim is refused',
+ $$INSERT INTO vehicle_configurations (trim_id,powertrain_state,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000e1','unknown','thin-5')$$,
+ 'spec block already stored');
+
+SELECT expect_reject_msg('0006: a non-value spec row may not carry a value',
+ $$INSERT INTO vehicle_specifications (vehicle_configuration_id,definition_id,value_number,value_state)
+   VALUES ('30000000-0000-0000-0000-0000000000f1','30000000-0000-0000-0000-00000000000d',1,'unavailable')$$,
+ 'ck_vspec_state_matches_value');
+
+SELECT expect_accept('0006: an unavailable spec row with no value is storable',
+ $$INSERT INTO vehicle_specifications (vehicle_configuration_id,definition_id,value_state,evidence)
+   VALUES ('30000000-0000-0000-0000-0000000000f1','30000000-0000-0000-0000-00000000000d','unavailable','No dimensions table in this brochure.')$$);
+
+SELECT expect_accept('0006: a production year with no model year is storable',
+ $$INSERT INTO production_years (generation_id,market_id,model_year)
+   VALUES ('30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000005',NULL)$$);
+
+SELECT expect_reject('0006: the same known model year twice in one market is still refused',
+ $$INSERT INTO production_years (generation_id,market_id,model_year)
+   VALUES ('30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000005',2021)$$);
+
+SELECT expect_reject_msg('0006: a named trim without a name is refused',
+ $$INSERT INTO trims (production_year_id,name,trim_kind)
+   VALUES ('30000000-0000-0000-0000-000000000006',NULL,'named_trim')$$,
+ 'ck_trim_name_matches_kind');
+
+SELECT expect_reject_msg('0006: a price row with no amount is refused',
+ $$INSERT INTO vehicle_prices (vehicle_configuration_id,market_id,currency,price_kind)
+   VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000005','EGP','official')$$,
+ 'ck_vprice_has_amount');
+
+SELECT expect_accept('0006: an official price row with a range is storable',
+ $$INSERT INTO vehicle_prices (vehicle_configuration_id,market_id,currency,amount_min,amount_max,price_kind)
+   VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000005','EGP',1000000,1200000,'official')$$);
+
+SELECT expect_reject_msg('0006: an import run with an unknown status is refused',
+ $$INSERT INTO dataset_import_runs (source_path,status) VALUES ('data','finished')$$,
+ 'ck_import_run_status');
+
+SELECT expect_accept('0006: an import run with a known status is storable',
+ $$INSERT INTO dataset_import_runs (source_path,status) VALUES ('data','completed')$$);
+
+
+-- ---------- 0007: a batch is a recorded object ----------
+SELECT expect_reject_msg('0007: a batch with no files is refused',
+ $$INSERT INTO dataset_batches (id,description,manifest_sha256,file_count,row_count)
+   VALUES ('b-empty','nothing',repeat('a',64),0,0)$$,
+ 'ck_batch_has_content');
+
+SELECT expect_accept('0007: a batch with content is storable',
+ $$INSERT INTO dataset_batches (id,description,manifest_sha256,file_count,row_count,first_retrieved_at,last_retrieved_at)
+   VALUES ('b-1','test batch',repeat('b',64),2,5,'2026-12-04','2026-12-05')$$);
+
+SELECT expect_reject('0007: an import run cannot name a batch that does not exist',
+ $$INSERT INTO dataset_import_runs (source_path,batch_id) VALUES ('data','b-missing')$$);
+
+SELECT expect_accept('0007: an import run can name a stored batch',
+ $$INSERT INTO dataset_import_runs (source_path,batch_id,manifest_sha256)
+   VALUES ('data','b-1',repeat('b',64))$$);
+
+
+-- ---------- 0010: an image cannot exist without a rights record ----------
+SELECT expect_accept('0010: a placeholder image needs no file and no licence',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder)
+   VALUES ('30000000-0000-0000-0000-000000000006','exterior',true)$$);
+
+SELECT expect_reject_msg('0010: a placeholder carrying a file is refused',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder,media_asset_id)
+   VALUES ('30000000-0000-0000-0000-000000000006','interior',true,'10000000-0000-0000-0000-000000000003')$$,
+ 'ck_vimg_placeholder_rights');
+
+SELECT expect_reject_msg('0010: a real image with no file behind it is refused',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder)
+   VALUES ('30000000-0000-0000-0000-000000000006','detail',false)$$,
+ 'ck_vimg_placeholder_rights');
+
+SELECT expect_accept('0010: a real image with a file is storable',
+ $$INSERT INTO vehicle_images (production_year_id,view_type,is_placeholder,media_asset_id,license_id)
+   VALUES ('30000000-0000-0000-0000-000000000006','exterior',false,
+           '10000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000001')$$);
+
+SELECT expect_reject_msg('0010: a licence that expires before it was obtained is refused',
+ $$UPDATE asset_licenses SET obtained_at='2026-12-01', expires_at='2026-11-01'
+    WHERE id='20000000-0000-0000-0000-000000000002'$$,
+ 'ck_licence_expiry_after_obtained');
+
+-- 0013: a row's identity is where it lives. Two rows may not share one, whatever trim they sit on.
+SELECT expect_reject_msg('0013: a second configuration carrying an existing identity is refused',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000f8','30000000-0000-0000-0000-0000000000d3',
+           '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a',
+           '30000000-0000-0000-0000-00000000000b','fix-1')$$,
+ 'uq_vcfg_row_identity');
+
+SELECT expect_accept('0013: two model-level configurations in one production year are storable',
+ $$WITH t1 AS (INSERT INTO trims (id,production_year_id,trim_kind)
+               VALUES ('30000000-0000-0000-0000-0000000000fa','30000000-0000-0000-0000-000000000006','model_level')
+               RETURNING id),
+        t2 AS (INSERT INTO trims (id,production_year_id,trim_kind)
+               VALUES ('30000000-0000-0000-0000-0000000000fd','30000000-0000-0000-0000-000000000006','model_level')
+               RETURNING id),
+        c1 AS (INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+               SELECT '30000000-0000-0000-0000-0000000000fb', id, '30000000-0000-0000-0000-000000000009',
+                      '30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b',
+                      '30000000-0000-0000-0000-000000000006|model_level|||' FROM t1 RETURNING id)
+   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+   SELECT '30000000-0000-0000-0000-0000000000fc', id, '30000000-0000-0000-0000-000000000009',
+          '30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b',
+          '30000000-0000-0000-0000-000000000006|model_level|||#c0ffee' FROM t2$$);
+
+SELECT expect_reject_msg('0013: a second model-level row reusing an identity is refused',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id,row_identity)
+   VALUES ('30000000-0000-0000-0000-0000000000fe','30000000-0000-0000-0000-0000000000fd',
+           '30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000a',
+           '30000000-0000-0000-0000-00000000000b','30000000-0000-0000-0000-000000000006|model_level|||#c0ffee')$$,
+ 'uq_vcfg_row_identity');
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

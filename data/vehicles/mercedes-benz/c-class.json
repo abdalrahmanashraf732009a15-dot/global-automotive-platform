@@ -3,6 +3,18 @@
   "make": "mercedes-benz",
   "model": "C-Class",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "مرسيدس-بنز",
+    "source_url": "https://www.mercedes-benz.com.eg/ar",
+    "retrieved_at": "2026-12-08",
+    "evidence": "home page body: مرسيدس-بنز الكهربائية"
+  },
+  "model_name_ar": {
+    "value": "الفئة C",
+    "source_url": "https://www.mercedes-benz.com.eg/ar/passengercars/models/saloon/c-class/overview.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page H1: الفئة C سيدان"
+  },
   "sources": [
     {
       "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",

@@ -72,17 +72,60 @@ describe('vehicles', () => {
     const byCode = Object.fromEntries(
       (res.markets as { code: string }[]).map((m) => [m.code, m as Record<string, unknown>]),
     );
-    for (const code of ['EG', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM']) {
+    // First launch (owner, 2026-12-08, migration 0019): Egypt, the Emirates and Saudi Arabia are
+    // served; Kuwait, Qatar, Bahrain and Oman stay in the table and out of the launch.
+    for (const code of ['EG', 'SA', 'AE']) {
       expect(byCode[code]).toBeDefined();
       expect(byCode[code].inScope).toBe(true);
     }
-    // The seed holds US and EU rows, so those two have data; the five GCC markets the
-    // owner added are listed and empty, and the API says so rather than implying coverage.
+    for (const code of ['KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code]).toBeDefined();
+      expect(byCode[code].inScope).toBe(false);
+    }
+    // The seed holds US and EU rows, so those two have data; the GCC markets with no rows are
+    // listed and empty, and the API says so rather than implying coverage.
     expect(byCode.US.hasData).toBe(true);
     for (const code of ['AE', 'KW', 'QA', 'BH', 'OM']) {
       expect(byCode[code].hasData).toBe(false);
       expect(byCode[code].trims).toBe(0);
     }
+  });
+
+  it('the market decides visibility: a car in a market outside the scope stays in the database but is not listed', async () => {
+    const before = (await get('/vehicles').expect(200)).body;
+    const eu = (await get('/vehicles?market=EU').expect(200)).body;
+    expect(eu.total).toBe(1);
+    const hiddenId = eu.items[0].id as string;
+    const makeSlug = eu.items[0].makeSlug as string;
+    await db.query(`UPDATE markets SET in_scope = false WHERE code = 'EU'`);
+    try {
+      const after = (await get('/vehicles').expect(200)).body;
+      expect(after.total).toBe(before.total - 1);
+      expect((after.items as { id: string }[]).map((v) => v.id)).not.toContain(hiddenId);
+      // asking for the market explicitly narrows inside the scope; it cannot widen it
+      expect((await get('/vehicles?market=EU').expect(200)).body.total).toBe(0);
+      // search, brand filter, facets and the brand list all honour the same scope
+      expect((await get('/vehicles?q=mustang').expect(200)).body.total).toBe(0);
+      expect((await get(`/vehicles?make=${makeSlug}`).expect(200)).body.total).toBe(0);
+      const brands = (await get('/vehicles/brands').expect(200)).body.brands as { slug: string }[];
+      expect(brands.map((b) => b.slug)).not.toContain(makeSlug);
+      const facetYears = (after.facets.year as { value: number; count: number }[]).reduce(
+        (n, y) => n + y.count,
+        0,
+      );
+      expect(facetYears + after.facets.yearMissing).toBe(after.total);
+      // the record is not deleted: the row is still there and its page still answers
+      const rows = await db.query(
+        `SELECT count(*)::int n FROM vehicle_configurations WHERE id = $1`,
+        [hiddenId],
+      );
+      expect(rows.rows[0].n).toBe(1);
+      await get(`/vehicles/${hiddenId}`).expect(200);
+    } finally {
+      await db.query(`UPDATE markets SET in_scope = true WHERE code = 'EU'`);
+    }
+    // Back in scope, it is listed again: the market is the only thing that changed.
+    expect((await get('/vehicles').expect(200)).body.total).toBe(before.total);
   });
 
   it('a market filter returns that market only, and an empty market returns nothing', async () => {

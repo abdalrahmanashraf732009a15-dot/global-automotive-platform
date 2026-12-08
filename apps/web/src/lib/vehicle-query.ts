@@ -109,3 +109,39 @@ export function withPage(query: VehicleQuery, page: number): VehicleQuery {
   const skip = (Math.max(1, page) - 1) * take;
   return { ...query, skip: skip || undefined };
 }
+
+/** One entry of the sort control. `value` is what the form submits: the empty string means "the
+ *  API's default order", which is relevance when there is a search and company name otherwise. */
+export type SortChoice = { value: '' | Sort; labelKey: string };
+
+/**
+ * The sort options the control offers, with no two that lead to the same result.
+ *
+ * Without a search, relevance and "company A to Z" are the same order (the API ranks by relevance
+ * only when there is text to rank), so the control offers company A to Z once and does not offer
+ * "most relevant" at all. With a search, "most relevant" is the default and "company A to Z" is a
+ * different order, so both are offered. The default option submits an empty value, so typing a
+ * search into a form that was rendered without one still gets relevance, not a hard-coded sort.
+ */
+export function sortChoices(hasSearch: boolean): SortChoice[] {
+  return hasSearch
+    ? [
+        { value: '', labelKey: 'sort_relevance' },
+        { value: 'make', labelKey: 'sort_make' },
+        { value: 'year_desc', labelKey: 'sort_year_desc' },
+        { value: 'year_asc', labelKey: 'sort_year_asc' },
+      ]
+    : [
+        { value: '', labelKey: 'sort_make' },
+        { value: 'year_desc', labelKey: 'sort_year_desc' },
+        { value: 'year_asc', labelKey: 'sort_year_asc' },
+      ];
+}
+
+/** The option to show as selected for a query: its own sort when the control offers it, the
+ *  default otherwise (sort=relevance on a page with no search is the default order). */
+export function selectedSort(query: VehicleQuery): '' | Sort {
+  const choices = sortChoices(Boolean(query.q));
+  const sort = query.sort ?? 'relevance';
+  return choices.some((c) => c.value === sort) && sort !== 'relevance' ? sort : '';
+}

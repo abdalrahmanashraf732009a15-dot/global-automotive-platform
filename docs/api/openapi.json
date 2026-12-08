@@ -117,6 +117,72 @@
         ]
       }
     },
+    "/auth/password": {
+      "post": {
+        "operationId": "AuthController_changePassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Changes the password. Every session of the user, access tokens included, ends at once; this response signs the caller in again with a new session and sets a new gap_rt cookie",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/admin/users": {
       "get": {
         "operationId": "AdminUsersController_list",
@@ -931,6 +997,16 @@
                 }
               }
             }
+          },
+          "413": {
+            "description": "A file is larger than MEDIA_MAX_BYTES",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1364,6 +1440,26 @@
           "message",
           "requestId",
           "timestamp"
+        ]
+      },
+      "ChangePasswordDto": {
+        "type": "object",
+        "properties": {
+          "currentPassword": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "newPassword": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 128,
+            "description": "Same 12-character floor as create-user"
+          }
+        },
+        "required": [
+          "currentPassword",
+          "newPassword"
         ]
       },
       "AdminUser": {
@@ -1887,6 +1983,15 @@
           },
           "facets": {
             "$ref": "#/components/schemas/VehicleFacets"
+          },
+          "marketStatus": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable",
+              "no_data"
+            ],
+            "description": "Present when a market filter was sent. unavailable: the market is outside the launch scope or unknown (for example DE, ME); no_data: in scope but holds no rows yet. In both cases items is empty and no other market is substituted."
           }
         },
         "required": [

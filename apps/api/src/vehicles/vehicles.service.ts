@@ -162,7 +162,11 @@ export class VehiclesService {
     // excluding the dimension it counts is what makes "SUV (24)" true on a page already narrowed
     // by year, instead of a number copied from the unfiltered catalogue.
     const build = (exclude?: 'bodyStyle' | 'year') => {
-      const where: string[] = [];
+      // The market decides what is visible. A row belongs to the default catalogue only when its
+      // market is in scope (markets.in_scope), so a car from a market outside the launch stays in
+      // the database but is not listed, counted or faceted, whatever else is asked. An explicit
+      // market filter narrows inside that scope; it cannot widen it.
+      const where: string[] = ['mk.in_scope = true'];
       const params: unknown[] = [];
       const bind = (value: unknown): string => {
         params.push(value);
@@ -260,7 +264,22 @@ export class VehiclesService {
       year.params,
     );
 
+    let marketStatus: VehicleList['marketStatus'];
+    if (q.market) {
+      const m = await this.db.query<{ in_scope: boolean; trims: number }>(
+        `SELECT mk.in_scope, count(t.id)::int AS trims
+           FROM markets mk
+           LEFT JOIN production_years py ON py.market_id = mk.id
+           LEFT JOIN trims t ON t.production_year_id = py.id
+          WHERE mk.code = $1 GROUP BY mk.in_scope`,
+        [q.market.toUpperCase()],
+      );
+      marketStatus =
+        !m[0] || !m[0].in_scope ? 'unavailable' : m[0].trims === 0 ? 'no_data' : 'available';
+    }
+
     return {
+      ...(marketStatus ? { marketStatus } : {}),
       items: rows.map(toSummary),
       total: total[0].n,
       take: q.take,
@@ -329,6 +348,8 @@ export class VehiclesService {
          JOIN production_years py ON py.generation_id = g.id
          JOIN trims t ON t.production_year_id = py.id
          JOIN vehicle_configurations vc ON vc.trim_id = t.id
+         JOIN markets mk ON mk.id = py.market_id
+        WHERE mk.in_scope = true
         GROUP BY b.slug, b.name
         ORDER BY b.name`,
     );

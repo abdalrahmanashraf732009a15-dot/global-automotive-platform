@@ -31,6 +31,14 @@ export class UsersService {
     return rows.map((r) => r.code);
   }
 
+  async epochOf(userId: string): Promise<number> {
+    const rows = await this.db.query<{ session_epoch: number }>(
+      'SELECT session_epoch FROM users WHERE id = $1',
+      [userId],
+    );
+    return rows[0]?.session_epoch ?? 0;
+  }
+
   async touchLogin(userId: string): Promise<void> {
     await this.db.query('UPDATE users SET last_login_at = now() WHERE id = $1', [userId]);
   }

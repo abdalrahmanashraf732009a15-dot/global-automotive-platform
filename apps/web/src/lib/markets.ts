@@ -32,3 +32,11 @@ export async function listVehicles(
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
 }
+
+/** A market the catalogue can show cars for: in the launch scope and holding rows. Anything
+ *  else gets the "no data for this market" message, never an empty list that looks like a
+ *  filter that matched nothing, and never another market's cars. `hasData` alone is not enough:
+ *  a market can hold rows and still be outside the launch (Germany, the Middle East). */
+export function marketAvailable(market: MarketSummary | undefined): boolean {
+  return Boolean(market && market.inScope && market.hasData);
+}

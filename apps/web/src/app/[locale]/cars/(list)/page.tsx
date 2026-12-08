@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
-import { listMarkets } from '@/lib/markets';
+import { listMarkets, marketAvailable } from '@/lib/markets';
 import { parseVehicleQuery } from '@/lib/vehicle-query';
 import PageShell from '@/components/PageShell';
 import VehicleFilters from '@/components/VehicleFilters';
@@ -68,6 +68,13 @@ export default async function Cars({ params, searchParams }: Props) {
     listMarkets(),
   ]);
   const basePath = `/${locale}/cars`;
+  // A market chosen in the filter that holds no data (or is outside the launch) says so; it does
+  // not fall through to an empty list, and it does not quietly show the unfiltered catalogue.
+  const noDataMarket =
+    query.market !== undefined &&
+    !marketAvailable(markets.find((m) => m.code.toUpperCase() === query.market));
+  const chosen = markets.find((m) => m.code.toUpperCase() === query.market);
+  const noticeKey = chosen && !chosen.inScope ? 'marketUnavailable' : 'marketNoData';
   return (
     <PageShell>
       <h1>{t('title')}</h1>
@@ -78,9 +85,15 @@ export default async function Cars({ params, searchParams }: Props) {
         markets={markets.filter((m) => m.inScope)}
         facets={facets}
       />
-      <Suspense fallback={<p role="status">{t('loading')}</p>}>
-        <Results locale={locale} basePath={basePath} query={query} />
-      </Suspense>
+      {noDataMarket ? (
+        <p role="status" className="market-no-data">
+          {t(noticeKey)}
+        </p>
+      ) : (
+        <Suspense fallback={<p role="status">{t('loading')}</p>}>
+          <Results locale={locale} basePath={basePath} query={query} />
+        </Suspense>
+      )}
     </PageShell>
   );
 }

@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
-import { listMarkets } from '@/lib/markets';
+import { listMarkets, marketAvailable } from '@/lib/markets';
 import { parseVehicleQuery } from '@/lib/vehicle-query';
 import PageShell from '@/components/PageShell';
 import { MarketFilter } from '@/components/MarketFilter';
@@ -71,11 +71,18 @@ export default async function MarketCars({ params, searchParams }: P) {
         {t('title')} - {market.name}
       </h1>
       <MarketFilter locale={locale} markets={markets} activeCode={market.code} />
-      {market.hasData ? null : <p>{t('marketNoData')}</p>}
-      <VehicleFilters basePath={basePath} query={query} brands={brands} facets={facets} />
-      <Suspense fallback={<p role="status">{t('loading')}</p>}>
-        <Results locale={locale} basePath={basePath} query={query} />
-      </Suspense>
+      {marketAvailable(market) ? (
+        <>
+          <VehicleFilters basePath={basePath} query={query} brands={brands} facets={facets} />
+          <Suspense fallback={<p role="status">{t('loading')}</p>}>
+            <Results locale={locale} basePath={basePath} query={query} />
+          </Suspense>
+        </>
+      ) : (
+        <p role="status" className="market-no-data">
+          {t(market.inScope ? 'marketNoData' : 'marketUnavailable')}
+        </p>
+      )}
     </PageShell>
   );
 }

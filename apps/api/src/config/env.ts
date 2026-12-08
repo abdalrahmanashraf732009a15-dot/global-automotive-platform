@@ -1,9 +1,10 @@
+import { ACCESS_TTL_CEILING_SECONDS } from '../auth/session-security';
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
-/** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved).
+/** Max upload size in bytes. Default 10 MB (10485760), set by the owner on 2026-12-08 for phase 1; MEDIA_MAX_BYTES overrides it.
  *  Exported so the multipart parser can reject an oversized part before it is
  *  buffered, using the same default the service-level check uses. */
 export const MEDIA_MAX_BYTES_DEFAULT = 10_485_760;
@@ -21,7 +22,7 @@ export interface AppConfig {
   authRateLimitPerMinute: number;
   /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
   mediaDir: string;
-  /** Max upload size in bytes. PROPOSED default 10 MB (not owner-approved). */
+  /** Max upload size in bytes. Default 10 MB (10485760), set by the owner on 2026-12-08 for phase 1; MEDIA_MAX_BYTES overrides it. */
   mediaMaxBytes: number;
   /** Redis connection string for the shared rate limit store. Null = in-memory store (local dev / tests). */
   redisUrl: string | null;
@@ -57,7 +58,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       .filter(Boolean),
     jwtAccessSecret: secret,
     cookieSecure: env.COOKIE_SECURE !== 'false',
-    accessTtlSeconds: 15 * 60,
+    accessTtlSeconds: ACCESS_TTL_CEILING_SECONDS,
     refreshTtlDays: 30,
     rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
     authRateLimitPerMinute: intAtLeast(

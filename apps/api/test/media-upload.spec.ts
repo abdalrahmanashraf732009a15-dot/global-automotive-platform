@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import sharp from 'sharp';
 import * as piexif from 'piexifjs';
-import { MEDIA_MAX_BYTES_DEFAULT } from '../src/config/env';
+import { MEDIA_MAX_BYTES_DEFAULT, loadConfig } from '../src/config/env';
 import { createApp, createUser, LogCapture, pool } from './helpers';
 
 const PW = 'test-password-fake-000';
@@ -217,6 +217,9 @@ describe('media upload with licence evidence', () => {
       .field('sourceName', 'Test')
       .field('commercialUseAllowed', 'true');
     expect(res.status).toBe(413);
+    expect(res.body.code).toBe('FILE_TOO_LARGE');
+    expect(res.body.details).toEqual([`maxBytes=${MEDIA_MAX_BYTES_DEFAULT}`]);
+    expect(res.body.message).toContain(String(MEDIA_MAX_BYTES_DEFAULT));
   });
 
   it('strips EXIF GPS metadata from the stored file', async () => {
@@ -355,5 +358,66 @@ describe('media upload with licence evidence', () => {
       .expect(200);
     expect(lic.body.license_type).toBe('CC-BY-SA-4.0');
     expect(lic.body.id).toBe(res.body.licenseId);
+  });
+});
+
+/** The limit is configuration (MEDIA_MAX_BYTES), enforced by the server's multipart parser:
+ *  lowering it refuses what the default would have accepted, and a larger file is not accepted
+ *  just because a client says so. */
+describe('media upload size limit is configurable and enforced on the server', () => {
+  let app: INestApplication;
+  const p = pool();
+  let adminTok: string;
+  let vcfgId: string;
+  const LIMIT = 20_000;
+
+  beforeAll(async () => {
+    app = await createApp({ mediaMaxBytes: LIMIT });
+    await createUser(p, 'j4-limit-admin@example.test', PW, { role: 'admin' });
+    adminTok = await login(app, 'j4-limit-admin@example.test');
+    const v = await p.query<{ id: string }>('SELECT id FROM vehicle_configurations LIMIT 1');
+    vcfgId = v.rows[0].id;
+  }, 120_000);
+
+  afterAll(async () => {
+    await app.close();
+    await p.end();
+  });
+
+  const send = (image: Buffer) =>
+    request(app.getHttpServer())
+      .post('/media')
+      .set('X-Forwarded-For', fwd())
+      .set('Authorization', `Bearer ${adminTok}`)
+      .attach('file', image, 'x.png')
+      .attach('evidence', pdfEvidence(), 'licence.pdf')
+      .field('vehicleConfigurationId', vcfgId)
+      .field('viewType', 'exterior')
+      .field('licenseType', 'CC-BY-4.0')
+      .field('sourceUrl', 'https://example.test/lic')
+      .field('sourceName', 'Test')
+      .field('commercialUseAllowed', 'true');
+
+  it('refuses a file one byte over the configured limit with 413 and the limit named', async () => {
+    const res = await send(Buffer.alloc(LIMIT + 1, 0x41));
+    expect(res.status).toBe(413);
+    expect(res.body.code).toBe('FILE_TOO_LARGE');
+    expect(res.body.details).toEqual([`maxBytes=${LIMIT}`]);
+  });
+
+  it('accepts a real image under the configured limit', async () => {
+    const res = await send(await solidPng());
+    expect(res.status).toBe(201);
+  });
+
+  it('reads MEDIA_MAX_BYTES from the environment, defaults to 10485760, and refuses nonsense', () => {
+    const base = {
+      DATABASE_URL: 'postgresql://x@localhost/x',
+      JWT_ACCESS_SECRET: 'x'.repeat(40),
+    };
+    expect(MEDIA_MAX_BYTES_DEFAULT).toBe(10_485_760);
+    expect(loadConfig(base).mediaMaxBytes).toBe(10_485_760);
+    expect(loadConfig({ ...base, MEDIA_MAX_BYTES: '5242880' }).mediaMaxBytes).toBe(5_242_880);
+    expect(() => loadConfig({ ...base, MEDIA_MAX_BYTES: 'ten' })).toThrow(/MEDIA_MAX_BYTES/);
   });
 });

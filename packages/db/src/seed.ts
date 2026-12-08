@@ -142,11 +142,13 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const marketId = await once(
         `market:${v.market.code}`,
         async () =>
+          // The demo seed's own markets are in scope so the demo cars list. A launch database
+          // is not seeded; it is imported, and its markets are set by migration 0019.
           (
-            await one(`INSERT INTO markets (code, name) VALUES ($1,$2) RETURNING id`, [
-              v.market.code,
-              v.market.name,
-            ])
+            await one(
+              `INSERT INTO markets (code, name, in_scope) VALUES ($1,$2,true) RETURNING id`,
+              [v.market.code, v.market.name],
+            )
           ).id,
       );
       const pyId = (

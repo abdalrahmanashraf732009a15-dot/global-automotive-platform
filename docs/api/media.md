@@ -88,14 +88,14 @@ level falls back to 1. An `audit_logs` row `media.licence.revoke` is written.
 
 ## Rejection cases
 
-| Case                                               | Status | Code              |
-| -------------------------------------------------- | ------ | ----------------- |
-| No evidence file                                   | 400    | VALIDATION        |
-| Unknown `licenseType`                              | 400    | VALIDATION        |
-| Magic bytes OK but body is not an image (polyglot) | 400    | UNREADABLE_IMAGE  |
-| Pixel count above the 40 MP ceiling                | 400    | UNREADABLE_IMAGE  |
-| File above MEDIA_MAX_BYTES (10 MB, PROPOSED)       | 413    | -                 |
-| Unknown vehicleConfigurationId                     | 404    | VEHICLE_NOT_FOUND |
+| Case                                                                 | Status | Code                                            |
+| -------------------------------------------------------------------- | ------ | ----------------------------------------------- |
+| No evidence file                                                     | 400    | VALIDATION                                      |
+| Unknown `licenseType`                                                | 400    | VALIDATION                                      |
+| Magic bytes OK but body is not an image (polyglot)                   | 400    | UNREADABLE_IMAGE                                |
+| Pixel count above the 40 MP ceiling                                  | 400    | UNREADABLE_IMAGE                                |
+| File above MEDIA_MAX_BYTES (10485760 = 10 MB, phase 1, set from env) | 413    | FILE_TOO_LARGE, details `["maxBytes=10485760"]` |
+| Unknown vehicleConfigurationId                                       | 404    | VEHICLE_NOT_FOUND                               |
 
 Allowed licence types (PROPOSED list, owner can extend): CC0-1.0, CC-BY-4.0,
 CC-BY-SA-4.0, OFL-1.1, MIT, PUBLIC-DOMAIN.

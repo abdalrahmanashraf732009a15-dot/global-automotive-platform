@@ -56,6 +56,8 @@ export interface VehicleList {
   take: number;
   skip: number;
   facets: VehicleFacets;
+  /** Present when a market filter was sent; anything but 'available' means no cars. */
+  marketStatus?: 'available' | 'unavailable' | 'no_data';
 }
 
 export interface BrandSummary {

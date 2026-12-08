@@ -2,7 +2,13 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { BrandSummary, VehicleFacets } from '@/lib/api';
 import type { MarketSummary } from '@/lib/markets';
-import { FUELS, SORTS, TRANSMISSIONS, type VehicleQuery } from '@/lib/vehicle-query';
+import {
+  FUELS,
+  TRANSMISSIONS,
+  selectedSort,
+  sortChoices,
+  type VehicleQuery,
+} from '@/lib/vehicle-query';
 
 type Props = {
   /** The route this form posts back to, for example /en/cars or /en/cars/market/eg. */
@@ -83,7 +89,7 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
           <select id="market" name="market" defaultValue={query.market ?? ''}>
             <option value="">{t('marketAll')}</option>
             {markets.map((m) => (
-              <option key={m.code} value={m.code} disabled={!m.hasData}>
+              <option key={m.code} value={m.code}>
                 {m.name}
               </option>
             ))}
@@ -144,12 +150,10 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
       </p>
       <p>
         <label htmlFor="sort">{t('sort')}</label>
-        <select id="sort" name="sort" defaultValue={query.sort ?? 'relevance'}>
-          {SORTS.map((s) => (
-            <option key={s} value={s}>
-              {/* With no search term the API's relevance order is the make order, so the
-                  option says what the list actually does instead of promising a ranking. */}
-              {t(s === 'relevance' && !query.q ? 'sort_relevance_plain' : `sort_${s}`)}
+        <select id="sort" name="sort" defaultValue={selectedSort(query)}>
+          {sortChoices(Boolean(query.q)).map((c) => (
+            <option key={c.value || 'default'} value={c.value}>
+              {t(c.labelKey)}
             </option>
           ))}
         </select>

@@ -119,6 +119,23 @@ The honest wording, which replaces the earlier "no other URL regressed": no page
 one page that changed decisively is `/ar/cars` and it improved, and every other URL's movement is smaller than the
 run-to-run spread these runs themselves show (the same URL's TBT samples have spanned 329 ms to 34.5 ms).
 
+## Correction: the studio TBT attribution is withdrawn (2026-12-08)
+
+The audit attributed the studio route's TBT to the studio work by comparing medians taken from separate CI runs. That comparison cannot support the claim, and the evidence is the instrument itself.
+
+One unchanged tree, 885d09b, measured four times on the same host under the same policy (mobile, five readings per URL, median of five):
+
+- run 47953460543: /ar/studio 339.0 ms, /en/studio 351.0 ms
+- run 47961499524: /ar 365.0 ms, /en 371.0 ms
+- run 47962475561: /ar 372.0 ms, /en 385.0 ms
+- run 47968409142: /ar 557.0 ms, /en 536.0 ms
+
+Identical code throughout. The span across the four runs is 218 ms on Arabic and 185 ms on English. The fourth run also failed the performance score itself, 0.86 and 0.87, where the first gave 0.91. Inside that fourth run alone the ordinary readings span 116 ms on Arabic and 431 ms on English, and the first reading of every run is a first-visit outlier between 1603 and 2333 ms.
+
+Every difference cited in the audit is smaller than the instrument's own spread on unchanged code: 339/351 against 366/393 for the cv-auto change, 343/314 for the raster-off tree, and 197/201 on the bisect tree. None of those is an attribution. On this CI host the studio TBT gate cannot resolve a difference below roughly 200 ms, and the gate's shape makes that worse than the median suggests, because a URL fails when any single reading misses the threshold: the market page failed on a 767 ms median because two of its five readings landed near 2.87 s.
+
+This does not say the studio page is fast. It says we cannot measure whether it is, with this instrument on this host. Both levers tried, cv-auto and raster-off, were measured, moved less than the noise, and were reverted, which is recorded here rather than dropped.
+
 ### Why the full workflow was red on `17c75c0`
 
 The Lighthouse job in run `47719765517` passed. The workflow failed in "Lint, format, types", because Prettier wanted to

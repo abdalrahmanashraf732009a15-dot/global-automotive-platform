@@ -97,13 +97,14 @@
       "attributionRequired": false,
       "attributionText": "Photo Studio 01 HDRI by Poly Haven (https://polyhaven.com/a/photo_studio_01), CC0 (https://polyhaven.com/license). 1k and 2k .hdr files downloaded 2026-12-03.",
       "retrievedAt": "2026-12-03",
-      "changes": "None; used as downloaded (1k mobile, 2k desktop).",
+      "changes": "None; used as downloaded (1k, 2k). A 512 map was derived from the 1k on 2026-12-09 by tools/3d/downscale-hdri.mjs (2x2 box average in linear light) for metered and slow connections.",
       "logoCheck": "Environment map, no vehicle branding. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "CC0, cleared",
       "type": "hdri",
       "files": [
         "apps/web/public/hdri/photo_studio_01_1k.hdr",
-        "apps/web/public/hdri/photo_studio_01_2k.hdr"
+        "apps/web/public/hdri/photo_studio_01_2k.hdr",
+        "apps/web/public/hdri/photo_studio_01_512.hdr"
       ]
     },
     {
@@ -118,13 +119,14 @@
       "attributionRequired": false,
       "attributionText": "Kloofendal 48d Partly Cloudy PureSky HDRI by Poly Haven (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), CC0 (https://polyhaven.com/license). 1k and 2k .hdr files downloaded 2026-12-03.",
       "retrievedAt": "2026-12-03",
-      "changes": "None; used as downloaded (1k mobile, 2k desktop).",
+      "changes": "None; used as downloaded (1k, 2k). A 512 map was derived from the 1k on 2026-12-09 by tools/3d/downscale-hdri.mjs (2x2 box average in linear light) for metered and slow connections.",
       "logoCheck": "Environment map, no vehicle branding. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "CC0, cleared",
       "type": "hdri",
       "files": [
         "apps/web/public/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
-        "apps/web/public/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr"
+        "apps/web/public/hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+        "apps/web/public/hdri/kloofendal_48d_partly_cloudy_puresky_512.hdr"
       ]
     },
     {

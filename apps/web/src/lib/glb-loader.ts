@@ -19,6 +19,8 @@ export interface LoadProgress {
 export interface LoadGlbOptions {
   onProgress?: (progress: LoadProgress) => void;
   signal?: AbortSignal;
+  /** A download already in flight (see lib/studio-preload.ts), so the bytes are not asked for twice. */
+  preloaded?: Promise<ArrayBuffer>;
 }
 
 export interface LoadedGlb {
@@ -97,7 +99,7 @@ export async function fetchGlb(url: string, opts: LoadGlbOptions = {}): Promise<
 
 /** Fetches, parses and returns a GLB with a dispose that frees it completely. */
 export async function loadGlb(url: string, opts: LoadGlbOptions = {}): Promise<LoadedGlb> {
-  const buf = await fetchGlb(url, opts);
+  const buf = opts.preloaded ? await opts.preloaded : await fetchGlb(url, opts);
   try {
     const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
       import('three/examples/jsm/loaders/GLTFLoader.js'),

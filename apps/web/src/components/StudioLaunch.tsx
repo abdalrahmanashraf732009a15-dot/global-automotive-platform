@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { hasWebGLApi, isWebGLAvailable } from '@/lib/webgl';
+import { preloadStudioAssets } from '@/lib/studio-preload';
 import type { StudioViewerLabels } from './StudioViewer';
 
 /**
@@ -68,6 +69,9 @@ export default function StudioLaunch({
       return;
     }
     setWebgl(true);
+    /* The model and the environment start downloading now, in parallel with the chunk the
+       viewer is fetched as, instead of after it has parsed. Same bytes, shorter wait. */
+    preloadStudioAssets();
     setActivated(true);
   };
 

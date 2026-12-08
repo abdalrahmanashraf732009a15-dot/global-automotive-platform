@@ -124,7 +124,9 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
         </select>
         {facets && facets.bodyStyleMissing > 0 ? (
           <small className="facet-note">
-            {t('bodyStyleMissing', { count: facets.bodyStyleMissing })}
+            {t(facets.bodyStyleMissing === 1 ? 'bodyStyleMissingOne' : 'bodyStyleMissing', {
+              count: facets.bodyStyleMissing,
+            })}
           </small>
         ) : null}
       </p>
@@ -139,7 +141,11 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
           ))}
         </select>
         {facets && facets.yearMissing > 0 ? (
-          <small className="facet-note">{t('yearMissing', { count: facets.yearMissing })}</small>
+          <small className="facet-note">
+            {t(facets.yearMissing === 1 ? 'yearMissingOne' : 'yearMissing', {
+              count: facets.yearMissing,
+            })}
+          </small>
         ) : null}
       </p>
       <p>

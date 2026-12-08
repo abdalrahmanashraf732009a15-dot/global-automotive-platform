@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
 import type { StartingPrice, VehicleList, VehicleSummary } from '@/lib/api';
+import { carCountLabel } from '@/lib/car-count';
 import {
   currentPage,
   pageCount,
@@ -76,7 +77,7 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
 
   return (
     <>
-      <p>{t('count', { count: data.total })}</p>
+      <p>{carCountLabel(t, locale, data.total)}</p>
       {data.items.length === 0 ? (
         <p>{t('empty')}</p>
       ) : (

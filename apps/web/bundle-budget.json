@@ -1,5 +1,6 @@
 {
   "$comment": "First-load JS baselines in kB, taken from the `next build` route table in run 47725235638 on fcd0432c. A route may grow by allowanceKb before the gate fails. A route that is not listed here fails until its baseline is added on purpose, which is how /[locale]/login, the /api handlers and /icon.svg were caught the first time this gate ran.",
+  "$comment/sitemap.xml": "103 is the First Load JS the route table reports for /sitemap.xml. For a route handler that column is the shared client baseline every dynamic route carries (the same 103 as /robots.txt and the /api handlers), not the sitemap's payload. The payload is XML, about 90 kB with 236 URLs today (113 cars x 2 locales, home, list and 3 market pages) and about 85 kB with the 108-car launch catalogue; this gate does not measure it, so growth in the catalogue will not trip it.",
   "allowanceKb": 8,
   "sharedKb": 111,
   "routes": {
@@ -23,6 +24,7 @@
     "/api/builds/[...path]": 103,
     "/api/studio/[...path]": 103,
     "/icon.svg": 0,
-    "/robots.txt": 103
+    "/robots.txt": 103,
+    "/sitemap.xml": 103
   }
 }

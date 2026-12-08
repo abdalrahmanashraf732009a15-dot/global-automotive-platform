@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "Sentra",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan.com.eg/vehicles/new/sentra.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: اشترِ نيسان سنترا سيدان للبيع | نيسان مصر"
+  },
+  "model_name_ar": {
+    "value": "سنترا",
+    "source_url": "https://ar.nissan.com.eg/vehicles/new/sentra.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "# سنترا and ## نيسان سنترا (page headings); page title: اشترِ نيسان سنترا سيدان للبيع | نيسان مصر"
+  },
   "sources": [
     {
       "url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",

@@ -25,12 +25,14 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
   const v = await getVehicle(id);
   if (!v) return {};
-  const title = `${v.year} ${v.make} ${v.model}`;
+  const title = `${v.year ?? ''} ${v.make} ${v.model}`.trim();
+  const t = await getTranslations({ locale, namespace: 'car' });
   return {
     title,
-    // No page-level description: this generateMetadata awaits the API, so Next
-    // streams it and the meta tag lands in <body>, where Lighthouse (and some
-    // crawlers) do not count it. The layout's description stays in <head>.
+    // The car's own sentence. It used to be omitted because this generateMetadata awaits the
+    // API and the tag landed in the body; the list's shell now waits for its facets, so the
+    // metadata resolves with the shell and the tag is measured in the head.
+    description: t('metaDescription', { car: title }),
     alternates: {
       canonical: `/${locale}/cars/${id}`,
       languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
@@ -60,10 +62,10 @@ export default async function Car({ params }: P) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',
-    name: `${v.year} ${v.make} ${v.model}`,
+    name: `${v.year ?? ''} ${v.make} ${v.model}`.trim(),
     brand: { '@type': 'Brand', name: v.make },
     model: v.model,
-    vehicleModelDate: String(v.year),
+    ...(v.year === null ? {} : { vehicleModelDate: String(v.year) }),
   };
   return (
     <PageShell>
@@ -73,11 +75,11 @@ export default async function Car({ params }: P) {
       </p>
       <h1>
         <bdi>
-          {v.year} {v.make} {v.model}
+          {v.year ?? t('yearUnknown')} {v.make} {v.model}
         </bdi>
       </h1>
       <p>
-        <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
+        <bdi>{v.variant}</bdi> · <bdi>{v.market}</bdi>
       </p>
       <p>{t('noMedia')}</p>
       <table>

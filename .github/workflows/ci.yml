@@ -86,8 +86,12 @@ jobs:
             exit 1
           fi
 
+  # The job name still says "76 constraint tests". It is left exactly as it is on purpose: a
+  # job name is the name of a required status check, and renaming it can leave main waiting on
+  # a check that never runs. The real count is printed by the constraint-test step below (87 at
+  # 5499487), and that step name, not this job name, is the one to read.
   database:
-    name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -104,7 +108,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test:db
+      - name: constraint tests (the job name above still says 76; this step prints the real count)
+        run: pnpm test:db
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
@@ -202,8 +207,12 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - run: pnpm --filter @gap/ui build-storybook
 
+  # The job name still says "median of 3", which is wrong: the gate has used five readings per
+  # URL since before the policy was approved. The name is left exactly as it is on purpose (a
+  # job name is a required status check name); the step name below and
+  # docs/evidence/lighthouse/measurement-policy.md carry the correct count.
   a11y-lighthouse:
-    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, five runs per URL, median of 5)
+    name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
     runs-on: ubuntu-24.04
     services:
       postgres:

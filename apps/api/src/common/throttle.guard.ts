@@ -91,6 +91,7 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
   ): Promise<void> {
     const seconds = Math.max(1, Math.ceil(detail.timeToBlockExpire / 1000));
     const windowSeconds = Math.max(1, Math.round(detail.ttl / 1000));
+    const second = seconds === 1 ? 'second' : 'seconds';
     const { res } = this.getRequestResponse(context);
     this.setResponseHeader(res, 'Retry-After', seconds);
     // The wait is in the Retry-After header, which is where a client looks for it, and in the
@@ -101,7 +102,7 @@ export class ClientThrottlerGuard extends ThrottlerGuard {
         code: 'RATE_LIMITED',
         message:
           `Too many requests: this client may make ${detail.limit} requests per ` +
-          `${windowSeconds} seconds on this route. Try again in ${seconds} seconds.`,
+          `${windowSeconds} seconds on this route. Try again in ${seconds} ${second}.`,
       },
       429,
     );

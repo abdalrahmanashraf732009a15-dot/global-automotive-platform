@@ -2,7 +2,14 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { BrandSummary, VehicleFacets } from '@/lib/api';
 import type { MarketSummary } from '@/lib/markets';
-import { FUELS, SORTS, TRANSMISSIONS, type VehicleQuery } from '@/lib/vehicle-query';
+import { marketLabel } from '@/lib/market-label';
+import {
+  FUELS,
+  TRANSMISSIONS,
+  selectedFacetValue,
+  sortOptionsFor,
+  type VehicleQuery,
+} from '@/lib/vehicle-query';
 
 type Props = {
   /** The route this form posts back to, for example /en/cars or /en/cars/market/eg. */
@@ -26,8 +33,21 @@ type Props = {
  * everywhere, the same form turned a desktop page into a phone layout. The breakpoint is the
  * fix for both, and it is the same form in both languages.
  */
-/** The order a shopper expects shapes in, rather than the order the counts happen to sort to. */
-const BODY_STYLE_ORDER = ['Sedan', 'SUV', 'Crossover', 'Hatchback', 'MPV', 'Pickup', 'Coupe'];
+/** The order a shopper expects shapes in, rather than the order the counts happen to sort to.
+ *  The values are the canonical ones the API returns (apps/api/src/vehicles/body-style.ts), so
+ *  "suv" and "SUV" arrive here as one value and get one option. */
+const BODY_STYLE_ORDER = [
+  'Sedan',
+  'SUV',
+  'Crossover',
+  'Hatchback',
+  'MPV',
+  'Pickup',
+  'Coupe',
+  'Roadster',
+  'Convertible',
+  'Wagon',
+];
 
 export default function VehicleFilters({ basePath, query, brands, markets, facets }: Props) {
   const t = useTranslations('cars');
@@ -37,9 +57,14 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.value.localeCompare(b.value);
   });
   // A selected value that has no rows under the current filters still belongs in the list, or
-  // the form would silently drop the filter the URL is carrying.
-  if (query.bodyStyle && !bodyStyles.some((b) => b.value === query.bodyStyle)) {
-    bodyStyles.push({ value: query.bodyStyle, count: 0 });
+  // the form would silently drop the filter the URL is carrying. It is matched to the facet
+  // whatever case the URL used, so ?bodyStyle=suv selects the SUV option.
+  const selectedBodyStyle = selectedFacetValue(
+    bodyStyles.map((b) => b.value),
+    query.bodyStyle,
+  );
+  if (selectedBodyStyle && !bodyStyles.some((b) => b.value === selectedBodyStyle)) {
+    bodyStyles.push({ value: selectedBodyStyle, count: 0 });
   }
   const years = [...(facets?.year ?? [])].sort((a, b) => b.value - a.value);
   if (query.year !== undefined && !years.some((y) => y.value === query.year)) {
@@ -84,7 +109,7 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
             <option value="">{t('marketAll')}</option>
             {markets.map((m) => (
               <option key={m.code} value={m.code} disabled={!m.hasData}>
-                {m.name}
+                {marketLabel(t, m)}
               </option>
             ))}
           </select>
@@ -114,7 +139,7 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
       </p>
       <p>
         <label htmlFor="bodyStyle">{t('bodyStyle')}</label>
-        <select id="bodyStyle" name="bodyStyle" defaultValue={query.bodyStyle ?? ''}>
+        <select id="bodyStyle" name="bodyStyle" defaultValue={selectedBodyStyle ?? ''}>
           <option value="">{t('bodyStyleAny')}</option>
           {bodyStyles.map((b) => (
             <option key={b.value} value={b.value}>
@@ -145,10 +170,11 @@ export default function VehicleFilters({ basePath, query, brands, markets, facet
       <p>
         <label htmlFor="sort">{t('sort')}</label>
         <select id="sort" name="sort" defaultValue={query.sort ?? 'relevance'}>
-          {SORTS.map((s) => (
+          {sortOptionsFor(query).map((s) => (
             <option key={s} value={s}>
-              {/* With no search term the API's relevance order is the make order, so the
-                  option says what the list actually does instead of promising a ranking. */}
+              {/* With no search term the API's relevance order is the make order, so the option
+                  says what the list actually does instead of promising a ranking, and the
+                  make option is not repeated beside it. */}
               {t(s === 'relevance' && !query.q ? 'sort_relevance_plain' : `sort_${s}`)}
             </option>
           ))}

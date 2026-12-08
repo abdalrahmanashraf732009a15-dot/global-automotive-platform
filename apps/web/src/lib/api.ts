@@ -82,17 +82,24 @@ export async function listVehicles(query: VehicleQuery = {}): Promise<VehicleLis
   return r.json();
 }
 
-/** The counts behind the filters, without the rows. take 0 tells the API to skip the items
- *  query, so the page can paint its heading and its filters from the facets and stream the
- *  list behind them. */
-export async function listVehicleFacets(query: VehicleQuery = {}): Promise<VehicleFacets> {
+/** The counts behind the filters, without the rows, plus the total the same query returns. take
+ *  0 tells the API to skip the items query, so the page can paint its heading and its filters from
+ *  the facets and stream the list behind them. `total` travels with them because it is what says
+ *  how many pages exist: a page number past the last one has to be caught before the list is
+ *  asked for, not after it comes back empty. */
+export interface VehicleFacetPage {
+  facets: VehicleFacets;
+  total: number;
+}
+
+export async function listVehicleFacets(query: VehicleQuery = {}): Promise<VehicleFacetPage> {
   const params = new URLSearchParams(buildVehicleSearchParams(query));
   params.set('take', '0');
   params.delete('skip');
   const r = await fetch(`${base()}/vehicles?${params.toString()}`, { cache: 'no-store' });
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   const body = (await r.json()) as VehicleList;
-  return body.facets;
+  return { facets: body.facets, total: body.total };
 }
 
 export async function listBrands(): Promise<BrandSummary[]> {

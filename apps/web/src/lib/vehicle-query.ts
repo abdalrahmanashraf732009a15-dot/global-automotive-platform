@@ -111,6 +111,33 @@ export function pageCount(total: number, take: number = PAGE_SIZE): number {
   return Math.max(1, Math.ceil(total / Math.max(1, take)));
 }
 
+/** A page number past the last real page. The list answers this before it renders: the full
+ *  count above an empty grid and a pager reading "Page 99 of 10" is a dead end, not a state of
+ *  the catalogue. `total` is the API's total for the same query, so the last page here is the
+ *  last page the API will actually fill. */
+export function isPastEnd(query: VehicleQuery, total: number): boolean {
+  return currentPage(query) > pageCount(total, query.take ?? PAGE_SIZE);
+}
+
+/** The sorts this list offers. The API's relevance order is the make order when there is no
+ *  search term (the same ORDER BY, in vehicles.service.ts), so a list with no query shows one
+ *  option for that order instead of two that print the same words and do the same thing. Every
+ *  approved order stays reachable: with a term all four, without one the three that differ. */
+export function sortOptionsFor(query: VehicleQuery): readonly Sort[] {
+  return query.q ? SORTS : SORTS.filter((s) => s !== 'make');
+}
+
+/** The facet value that means what the URL asked for, whatever case it was written in. The API
+ *  canonicalises the value it filters on, so "suv" in a URL is the "SUV" option; without this
+ *  the select would show no selection and the reader would think the filter had been dropped. */
+export function selectedFacetValue(
+  values: readonly string[],
+  requested: string | undefined,
+): string | undefined {
+  if (!requested) return undefined;
+  return values.find((v) => v.toLowerCase() === requested.toLowerCase()) ?? requested;
+}
+
 /** The same query on another page. Page 1 is written as no skip at all. */
 export function withPage(query: VehicleQuery, page: number): VehicleQuery {
   const take = query.take ?? PAGE_SIZE;

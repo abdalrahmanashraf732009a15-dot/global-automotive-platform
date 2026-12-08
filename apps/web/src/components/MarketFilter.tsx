@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { MarketSummary } from '@/lib/markets';
+import { marketLabel } from '@/lib/market-label';
 
 /**
  * The catalogue's market filter: plain links between statically generated pages, so it works
@@ -38,7 +39,7 @@ export async function MarketFilter({
           aria-current={activeCode === m.code ? 'page' : undefined}
           title={m.hasData ? undefined : t('marketNoData')}
         >
-          {m.name}
+          {marketLabel(t, m)}
           {m.hasData ? null : <span aria-hidden="true"> *</span>}
         </Link>
       ))}

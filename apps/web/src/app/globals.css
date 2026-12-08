@@ -2767,6 +2767,19 @@ footer {
     display: block;
     height: 62px;
   }
+  /* The bottom bar is fixed over the page, so on the pages that carry it the
+     footer reserves the bar's own height. Without this the last line of the
+     page, the sentence about every number having a source, ends up underneath
+     the bar and cannot be read. */
+  body:has(.cat-tabs) .foot {
+    padding-bottom: calc(62px + 14px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Not only the footer: the bar is fixed over the page, so the content itself
+     keeps clear of it. A wrapped row of trim chips, a strip of wheel tiles or a
+     last row of the spec table must never end up half under the bar. */
+  body:has(.cat-tabs) main {
+    padding-bottom: calc(62px + 14px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* ============ CAR DETAIL (owner reference, 2026-12-07) ============ */
@@ -4823,6 +4836,14 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* 31 of the 35 models have no licensed photograph yet. Reserving a car-sized
+   16:10 panel for the sentence that says so pushed the trims and the spec table
+   almost a screen down, so an empty box collapses to the height of its own
+   sentence. A model with a photograph keeps the full panel. */
+.model-photo:has(.v-card-nophoto) {
+  aspect-ratio: auto;
+  padding: 22px 16px;
 }
 .model-h2 {
   margin: 26px 0 0;

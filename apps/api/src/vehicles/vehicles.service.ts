@@ -79,7 +79,8 @@ vc.id, b.name AS make, b.slug AS make_slug, b.name_ar AS make_name_ar,
 vm.name AS model, vm.slug AS model_slug, vm.name_ar AS model_name_ar,
 py.model_year AS year, t.name AS variant, coalesce(t.body_style, vm.body_style) AS body_style,
 vc.powertrain_state, vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level,
-vc.verification_status, sp.known AS specs_known, sp.total AS specs_total,
+vc.verification_status, mk.code AS market_code, mk.name AS market_name,
+sp.known AS specs_known, sp.total AS specs_total,
 pr.currency AS price_currency, pr.amount_min AS price_min, pr.amount_max AS price_max,
 pr.price_kind, pr.is_starting`;
 
@@ -98,6 +99,8 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   variant: Trims['name'];
   body_style: string | null;
+  market_code: string;
+  market_name: string;
   powertrain_state: string;
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
@@ -126,6 +129,8 @@ function toSummary(r: SummaryRow): VehicleSummary {
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
+    marketCode: r.market_code,
+    marketName: r.market_name,
     specsKnown: r.specs_known,
     specsTotal: r.specs_total,
     ...(r.price_currency === null

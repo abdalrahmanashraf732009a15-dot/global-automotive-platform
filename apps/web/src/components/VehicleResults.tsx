@@ -33,6 +33,24 @@ function priceText(price: StartingPrice, locale: string): string | null {
   }
 }
 
+/** The market names the catalogue serves, in Arabic. The database holds the English name
+ *  only; a code with no Arabic name here falls back to the name the API sent. */
+const MARKET_AR: Record<string, string> = {
+  EG: 'مصر',
+  SA: 'السعودية',
+  AE: 'الإمارات',
+  KW: 'الكويت',
+  QA: 'قطر',
+  BH: 'البحرين',
+  OM: 'عمان',
+  ME: 'الشرق الأوسط',
+  DE: 'ألمانيا',
+};
+
+function marketLabel(locale: string, v: VehicleSummary): string {
+  return locale === 'ar' ? (MARKET_AR[v.marketCode] ?? v.marketName) : v.marketName;
+}
+
 /** The name the reader's language wants: the Arabic name the manufacturer prints when the
  *  locale is Arabic and the row has one, the Latin name otherwise. A row with no Arabic name
  *  falls back to Latin rather than showing a gap. */
@@ -71,6 +89,11 @@ export default function VehicleResults({ locale, basePath, query, data }: Props)
                   <h2 style={{ margin: 0 }} dir="auto">
                     <bdi>{carName(locale, v)}</bdi>
                   </h2>
+                  {/* Two markets can list the same car at different prices, so the card says
+                      which market this row belongs to. */}
+                  <p style={{ margin: '4px 0', fontSize: '0.85em' }} dir="auto">
+                    <bdi>{marketLabel(locale, v)}</bdi>
+                  </p>
                   {v.variant ? (
                     <p style={{ margin: '4px 0' }} dir="auto">
                       <bdi>{v.variant}</bdi>

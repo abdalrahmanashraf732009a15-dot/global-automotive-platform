@@ -19,6 +19,10 @@ export class VehicleSummary {
   /** The brand name the manufacturer's own Arabic page prints, or null where it prints none.
    *  Sent alongside the Latin name so an Arabic list can show Arabic without a second call. */
   @ApiProperty({ type: String, nullable: true }) makeNameAr!: string | null;
+  /** The market this row is listed for. The same car can be listed for two markets at
+   *  different prices, so a card has to say which one it is showing. */
+  @ApiProperty({ description: 'Market code, for example "EG"' }) marketCode!: string;
+  @ApiProperty({ description: 'Market name in English, for example "Egypt"' }) marketName!: string;
   @ApiProperty() model!: string;
   @ApiProperty() modelSlug!: string;
   /** The model name that page prints, or null where it prints none. */

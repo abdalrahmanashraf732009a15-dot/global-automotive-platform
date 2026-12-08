@@ -14,6 +14,9 @@ export interface VehicleSummary {
   makeSlug: string;
   /** The brand name the manufacturer's Arabic page prints, null where it prints none. */
   makeNameAr: string | null;
+  /** The market this row is listed for, so two listings of one car can be told apart. */
+  marketCode: string;
+  marketName: string;
   model: string;
   modelSlug: string;
   /** The model name that page prints, null where it prints none. */

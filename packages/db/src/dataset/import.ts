@@ -19,6 +19,13 @@
  *   pnpm db:import-dataset -- --file data/vehicles/toyota/corolla.json
  *   pnpm db:import-dataset -- --make toyota
  *   pnpm db:import-dataset -- --batch batch-2026-12-07
+ *   pnpm db:import-dataset -- --rebuild  # delete the catalogue rows, then import clean
+ *
+ * What it refuses to do, continued: import into a catalogue that already holds rows unless
+ * `--rebuild` says to rebuild it. A row's identity includes the trim kind, the trim name and
+ * the resolved powertrain, so a corrected row whose identity changed arrives as a new row and
+ * the old one stays behind. Nothing here deletes it, so a second import of corrected data used
+ * to grow the catalogue in silence. See docs/data/DATASET-IMPORT.md.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -37,19 +44,60 @@ import {
   type RowPlan,
 } from './row-plan.js';
 
-type Args = { dryRun: boolean; file: string | null; make: string | null; batch: string | null };
+type Args = {
+  dryRun: boolean;
+  rebuild: boolean;
+  file: string | null;
+  make: string | null;
+  batch: string | null;
+};
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { dryRun: false, file: null, make: null, batch: null };
+  const args: Args = { dryRun: false, rebuild: false, file: null, make: null, batch: null };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--dry-run') args.dryRun = true;
+    else if (a === '--rebuild') args.rebuild = true;
     else if (a === '--file') args.file = argv[++i] ?? null;
     else if (a === '--make') args.make = argv[++i] ?? null;
     else if (a === '--batch') args.batch = argv[++i] ?? null;
   }
   return args;
 }
+
+/**
+ * Tables outside the catalogue that reference it. A rebuild deletes catalogue rows, and a row
+ * here would either block that delete or be lost with it, so a rebuild refuses to run while any
+ * of them holds a row. The importer does not own any of this data.
+ */
+const DEPENDENT_TABLES = [
+  'user_vehicles',
+  'cart_items',
+  'saved_builds',
+  'favorites',
+  'compatibility_records',
+  'vehicle_3d_models',
+  'articles',
+  'product_specifications',
+] as const;
+
+/**
+ * The rows a rebuild deletes, children before parents. Vocabulary the importer upserts by code
+ * (brands, markets, drivetrains, specification definitions) is left alone: it cannot duplicate
+ * and other domains reference it. `dimensions` is here because the importer writes it too.
+ */
+const CATALOGUE_DELETE_ORDER = [
+  'vehicle_specifications',
+  'vehicle_prices',
+  'vehicle_images',
+  'dimensions',
+  'vehicle_configurations',
+  'trims',
+  'production_years',
+  'generations',
+  'vehicle_models',
+  'engine_configurations',
+] as const;
 
 const repoRoot = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const dataDir = process.env.GAP_DATA_DIR ?? join(repoRoot, 'data');
@@ -660,6 +708,11 @@ async function main(): Promise<void> {
 
   const client = new pg.Client({ connectionString: databaseUrl });
   await client.connect();
+  const catalogue = await client.query<{ n: number }>(
+    'SELECT count(*)::int AS n FROM vehicle_configurations',
+  );
+  const catalogueBefore = catalogue.rows[0].n;
+  let catalogueAfter: number | null = null;
   let runId: string | null = null;
   try {
     if (!args.dryRun) {
@@ -697,6 +750,31 @@ async function main(): Promise<void> {
       // The run row is written before the data transaction so a failure can still be
       // recorded against it; the rows themselves commit or roll back together.
       await client.query('BEGIN');
+      // The rows that were here before this run, kept for the duplicate check at the end.
+      await client.query(
+        `CREATE TEMP TABLE pre_existing ON COMMIT DROP AS
+           SELECT vc.id, t.production_year_id AS py, t.name AS trim_name,
+                  vc.engine_configuration_id AS engine, vc.transmission_id AS transmission,
+                  vc.drivetrain_id AS drivetrain
+             FROM vehicle_configurations vc JOIN trims t ON t.id = vc.trim_id`,
+      );
+      if (args.rebuild && catalogueBefore > 0) {
+        const blocking: string[] = [];
+        for (const table of DEPENDENT_TABLES) {
+          const held = await client.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${table}`);
+          if (held.rows[0].n > 0) blocking.push(`${table} (${held.rows[0].n})`);
+        }
+        if (blocking.length > 0) {
+          throw new Error(
+            'Refusing --rebuild: tables this importer does not own still reference the ' +
+              `catalogue: ${blocking.join(', ')}. Rebuilding would delete or orphan those ` +
+              'rows, so nothing was deleted.',
+          );
+        }
+        for (const table of CATALOGUE_DELETE_ORDER) {
+          await client.query(`DELETE FROM ${table}`);
+        }
+      }
     }
 
     // One set for the whole run: a duplicate inside one batch is refused rather than merged.
@@ -757,6 +835,49 @@ async function main(): Promise<void> {
       }
     }
 
+    // The harm this guards against: a row whose identity changed arrives as a new row and the
+    // old one stays, so the catalogue ends up holding the same car twice and nothing in the run
+    // says so. The test is a new configuration that describes a car the catalogue already had:
+    // same production year, same engine/transmission/drivetrain, and the same trim name or a
+    // blank one on either side (the shape a trim takes when it becomes model level). A genuinely
+    // new grade of an existing car has a different name, and a new car has a different
+    // production year or powertrain, so neither is touched. The run is one transaction, so a
+    // collision rolls the whole import back instead of leaving it half applied.
+    if (!args.dryRun && !args.rebuild) {
+      const duplicates = await client.query<{ n: number }>(
+        `WITH fresh AS (
+           SELECT vc.id, t.production_year_id AS py, t.name AS trim_name,
+                  vc.engine_configuration_id AS engine, vc.transmission_id AS transmission,
+                  vc.drivetrain_id AS drivetrain
+             FROM vehicle_configurations vc JOIN trims t ON t.id = vc.trim_id
+            WHERE NOT EXISTS (SELECT 1 FROM pre_existing p WHERE p.id = vc.id)
+         )
+         SELECT count(*)::int AS n FROM fresh f
+          WHERE EXISTS (
+            SELECT 1 FROM pre_existing p
+             WHERE p.py = f.py
+               AND p.engine IS NOT DISTINCT FROM f.engine
+               AND p.transmission IS NOT DISTINCT FROM f.transmission
+               AND p.drivetrain IS NOT DISTINCT FROM f.drivetrain
+               AND (p.trim_name IS NOT DISTINCT FROM f.trim_name
+                    OR coalesce(p.trim_name, '') = ''
+                    OR coalesce(f.trim_name, '') = ''))`,
+      );
+      const collisions = duplicates.rows[0].n;
+      if (collisions > 0) {
+        throw new Error(
+          `Refusing to commit: this import adds ${collisions} configuration(s) for a car the ` +
+            'catalogue already holds under a different identity, because a row whose identity ' +
+            'changed (a trim that becomes model level, a component that resolves differently) ' +
+            'arrived as a new row while the old one stayed. Nothing was written. Use --rebuild to ' +
+            'delete the catalogue rows and import into an empty catalogue.',
+        );
+      }
+    }
+    const after = await client.query<{ n: number }>(
+      'SELECT count(*)::int AS n FROM vehicle_configurations',
+    );
+    catalogueAfter = after.rows[0].n;
     if (runId) await client.query('COMMIT');
     if (runId) {
       await client.query(
@@ -792,6 +913,9 @@ async function main(): Promise<void> {
 
   const summary = {
     dryRun: args.dryRun,
+    rebuild: args.rebuild,
+    catalogueBefore,
+    catalogueAfter,
     files: files.length,
     inserted: counts.inserted,
     updated: counts.updated,

@@ -105,6 +105,12 @@ type Props = {
     copied: string;
     measuring: string;
     canvasHint: string;
+    /** Shown when the model itself could not be fetched or parsed. */
+    loadFailed: string;
+    /** Shown when the environment map failed but the car still renders. */
+    envFailed: string;
+    /** Shown beside the interior presets when the model has no interior geometry. */
+    noInterior: string;
     webglUnavailable: string;
     contextLost: string;
     /** Localised names for the fallback camera presets, keyed by preset code. */
@@ -160,6 +166,15 @@ export default function StudioViewer({ labels }: Props) {
   // bumped when the renderer+scene are created: makes the model-load effect
   // deterministic instead of relying on the 1s stats re-render to notice
   const [rendererReady, setRendererReady] = useState(0);
+  // The environment map is optional for rendering and mandatory for looking right:
+  // without it the body renders almost black (measured), so its failure is shown.
+  const [envError, setEnvError] = useState(false);
+  // Whether the model in the manifest has interior geometry at all. The interior
+  // camera presets are only offered when it does, because a camera that moves into
+  // a shell with nothing inside is a control that pretends to be a feature.
+  const [hasInterior, setHasInterior] = useState(false);
+  const hydrated = useRef(false);
+  const wroteOnce = useRef(false);
 
   const R = useRef<{
     THREE?: Three;
@@ -455,6 +470,44 @@ export default function StudioViewer({ labels }: Props) {
     R.current.model = model;
   }, [model]);
 
+  // The configuration lives in the query string, so a design survives a reload, a Back
+  // and a link sent to someone else. replaceState, so it adds no history entries.
+  useEffect(() => {
+    if (!hydrated.current) return;
+    if (!wroteOnce.current) {
+      wroteOnce.current = true;
+      return;
+    }
+    const q = new URLSearchParams(window.location.search);
+    q.set('v', model);
+    q.set('p', String(paint));
+    q.set('w', wheels);
+    q.set('e', env);
+    q.set('q', quality);
+    q.set('l', String(lodSel));
+    window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
+  }, [model, paint, wheels, env, quality, lodSel]);
+
+  // Read that configuration once, after the device policy has picked its defaults and
+  // before anything writes the URL back.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const v = q.get('v');
+    if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001') setModel(v);
+    const p = Number(q.get('p'));
+    if (Number.isInteger(p) && p >= 0 && p < PAINTS.length) setPaint(p);
+    const w = q.get('w');
+    if (w === 'original' || w === 'aero' || w === 'spoke') setWheels(w);
+    const e = q.get('e');
+    if (e === 'studio' || e === 'outdoor') setEnv(e);
+    const qq = q.get('q');
+    if (qq === 'auto' || qq === 'low' || qq === 'medium' || qq === 'high') setQuality(qq);
+    const l = q.get('l');
+    if (l === 'auto' || l === '0' || l === '1' || l === '2')
+      setLodSel(l === 'auto' ? 'auto' : Number(l));
+    hydrated.current = true;
+  }, []);
+
   // ---------- quality application ----------
   useEffect(() => {
     const { renderer, sun } = R.current;
@@ -687,7 +740,11 @@ export default function StudioViewer({ labels }: Props) {
       scene.environmentIntensity = 0.9;
       R.current.envTex?.dispose();
       R.current.envTex = tex;
-    })().catch((e) => console.error('hdri load failed', e));
+      setEnvError(false);
+    })().catch((e) => {
+      setEnvError(true);
+      console.error('hdri load failed', e);
+    });
     return () => {
       cancelled = true;
     };
@@ -786,7 +843,9 @@ export default function StudioViewer({ labels }: Props) {
         const v = findVehicle(m, model);
         if (!alive || !v) return;
         const lvl = effLod === 0 || effLod === 1 ? effLod : 2;
-        setBounds(lodFor(v, lvl).bounds);
+        const lod = lodFor(v, lvl);
+        setBounds(lod.bounds);
+        setHasInterior(lod.nodes.some((n) => n.role === 'interior'));
       })
       .catch(() => setBounds(null));
     return () => {
@@ -815,38 +874,52 @@ export default function StudioViewer({ labels }: Props) {
     <div className="studio-app">
       {!labels.storedPresets && (
         <ul className="preset-list" data-camera-presets="fallback">
-          {DEFAULT_CAMERA_PRESETS.map((p) => (
-            <li key={p.code}>
-              <button
-                type="button"
-                style={{
-                  ...presetBtn,
-                  /* Identity tokens, not literals: the selected preset used to be
-                     painted with the previous red. */
-                  borderColor:
-                    presetCode === p.code ? 'var(--gap-accent-text)' : 'var(--gap-line-strong)',
-                  opacity: bounds ? 1 : 0.5,
-                }}
-                data-preset={p.code}
-                data-kind={p.kind}
-                aria-pressed={presetCode === p.code}
-                disabled={!bounds}
-                onClick={() => {
-                  setPresetCode(p.code);
-                  if (!bounds) return;
-                  const cam = resolveCamera(p, bounds);
-                  window.dispatchEvent(
-                    new CustomEvent('gap:preset', {
-                      detail: { position: cam.position, target: cam.target, fov: cam.fov },
-                    }),
-                  );
-                }}
-              >
-                {p.code === '360' ? '360' : (labels.presetCodes[p.code] ?? p.code)}
-              </button>
-            </li>
-          ))}
+          {DEFAULT_CAMERA_PRESETS.map((p) => {
+            /* Interior views exist only for a model that has interior geometry, and no
+               preset does anything once the model itself failed to load. */
+            const unavailable =
+              !bounds || Boolean(loadError) || (p.kind === 'interior' && !hasInterior);
+            return (
+              <li key={p.code}>
+                <button
+                  type="button"
+                  style={{
+                    ...presetBtn,
+                    /* Identity tokens, not literals: the selected preset used to be
+                       painted with the previous red. */
+                    borderColor:
+                      presetCode === p.code ? 'var(--gap-accent-text)' : 'var(--gap-line-strong)',
+                    opacity: unavailable ? 0.5 : 1,
+                  }}
+                  data-preset={p.code}
+                  data-kind={p.kind}
+                  aria-pressed={presetCode === p.code}
+                  disabled={unavailable}
+                  aria-describedby={
+                    p.kind === 'interior' && !hasInterior ? 'studio-no-interior' : undefined
+                  }
+                  onClick={() => {
+                    setPresetCode(p.code);
+                    if (unavailable) return;
+                    const cam = resolveCamera(p, bounds);
+                    window.dispatchEvent(
+                      new CustomEvent('gap:preset', {
+                        detail: { position: cam.position, target: cam.target, fov: cam.fov },
+                      }),
+                    );
+                  }}
+                >
+                  {p.code === '360' ? '360' : (labels.presetCodes[p.code] ?? p.code)}
+                </button>
+              </li>
+            );
+          })}
         </ul>
+      )}
+      {!labels.storedPresets && !hasInterior && (
+        <p id="studio-no-interior" className="note" data-no-interior="1">
+          {labels.noInterior}
+        </p>
       )}
       {progress !== null && (
         <p data-load-progress={Math.round(progress * 100)}>
@@ -855,7 +928,10 @@ export default function StudioViewer({ labels }: Props) {
       )}
       {loadError && (
         <p data-load-error="1" role="alert">
-          {loadError}
+          {labels.loadFailed}{' '}
+          <span className="note" dir="ltr" style={{ fontSize: 13 }}>
+            ({loadError})
+          </span>
         </p>
       )}
       <aside className="studio-panel" aria-label={labels.paint}>
@@ -941,9 +1017,17 @@ export default function StudioViewer({ labels }: Props) {
             onKeyDown={onCanvasKey}
           />
           <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
-          <p aria-live="polite" dir="ltr">
-            {busy ? labels.loading : stats} — {labels.active}: {level}
-          </p>
+          {envError && (
+            <p role="status" data-env-error="1">
+              {labels.envFailed}
+            </p>
+          )}
+          {/* A failed load has no stats to report; the old "0 tris" line read as a claim. */}
+          {!loadError && (
+            <p aria-live="polite" dir="ltr">
+              {busy ? labels.loading : stats} — {labels.active}: {level}
+            </p>
+          )}
         </>
       ) : (
         <div data-testid="studio-webgl-fallback">

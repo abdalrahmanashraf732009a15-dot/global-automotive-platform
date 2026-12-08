@@ -336,6 +336,30 @@ jobs:
       - name: e2e WebKit (same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit
+      # The studio mounts its viewer only after its launch control is pressed, so the
+      # Lighthouse URL set never measures activation: the three.js chunk, the GLB and the
+      # HDRI are all fetched after the click. This runs the 3D timing script against the
+      # same served build, on the production path. NON-BLOCKING on purpose: software WebGL
+      # on a shared runner is not a device, and a step that goes red for machine noise
+      # teaches people to ignore it. The numbers are in the log and in the artifact.
+      - name: 3D studio activation timing (EMULATED, non-blocking)
+        if: always()
+        continue-on-error: true
+        env:
+          BASE: http://localhost:3000
+          RUNS: '3'
+          MODELS: coupe
+          LODS: '2'
+          OUT: /tmp/3d-activation.json
+        run: |
+          node apps/web/scripts/measure-3d-ttfv-tti.mjs
+          node -e "const d=require('/tmp/3d-activation.json'); console.log(JSON.stringify(d.summary,null,2))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 3d-activation-timing
+          path: /tmp/3d-activation.json
+          retention-days: 14
       # The failure page and Playwright's own report only exist on the runner. Uploading
       # them is what makes the next WebKit failure diagnosable instead of a guess.
       - uses: actions/upload-artifact@v4

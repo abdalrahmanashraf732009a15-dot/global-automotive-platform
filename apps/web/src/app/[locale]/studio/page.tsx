@@ -119,6 +119,9 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 testSport: t('testSport'),
                 testSuv: t('testSuv'),
                 loading: t('loading'),
+                loadFailed: t('loadFailed'),
+                envFailed: t('envFailed'),
+                noInterior: t('presets.noInterior'),
                 stats: t('stats'),
                 paint: t('paint'),
                 paints: {
@@ -172,6 +175,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
         </div>
         <h2>{t('credits')}</h2>
         {/* The attribution text carries long licence URLs. Without this they push the
+
           page wider than a phone, and the studio scrolls sideways on mobile. */}
         <ul className="credits">
           {licenses.assets.map((a) => (

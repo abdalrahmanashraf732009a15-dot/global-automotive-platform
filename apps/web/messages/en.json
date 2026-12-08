@@ -99,6 +99,8 @@
     "copied": "Copied",
     "measuring": "Measuring for 20 seconds… keep the page open.",
     "canvasHint": "Drag to orbit. Keyboard: focus the viewer and use the arrow keys.",
+    "loadFailed": "The 3D model could not be loaded. Check your connection and try again.",
+    "envFailed": "The studio lighting could not be loaded, so the car is shown with basic lighting.",
     "paints": {
       "red": "Gloss red",
       "blue": "Gloss blue",
@@ -123,6 +125,7 @@
       "interior": "Interior",
       "exterior": "Exterior",
       "none": "No camera views are stored for this model.",
+      "noInterior": "This model has no interior, so the interior views are disabled.",
       "loading": "Loading the camera views for this model…",
       "codes": {
         "exterior_front_quarter": "Front quarter",

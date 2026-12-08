@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "Corolla Cross",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/corollacross",
+    "retrieved_at": "2026-12-08",
+    "evidence": "كورولا كروس 2025 | تويوتا السعودية - عبد اللطيف جميل"
+  },
+  "model_name_ar": {
+    "value": "كورولا كروس",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/corollacross",
+    "retrieved_at": "2026-12-08",
+    "evidence": "كورولا كروس 2025 | تويوتا السعودية - عبد اللطيف جميل"
+  },
   "sources": [
     {
       "url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",

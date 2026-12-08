@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "Fortuner",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/fortuner",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا فورتونر 2026 - فورويل قوية وفخمة | تويوتا السعودية"
+  },
+  "model_name_ar": {
+    "value": "فورتونر",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/fortuner",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا فورتونر 2026 - فورويل قوية وفخمة | تويوتا السعودية"
+  },
   "sources": [
     {
       "url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",

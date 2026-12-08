@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getVehicle, listVehicles } from '@/lib/api';
+import { getVehicle, isRateLimited, listVehicles } from '@/lib/api';
+import type { VehicleDetail } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
+import CatalogueBusy from '@/components/CatalogueBusy';
 import PageShell from '@/components/PageShell';
 
 type P = { params: Promise<{ locale: string; id: string }> };
@@ -23,14 +25,23 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
-  const v = await getVehicle(id);
+  let v: VehicleDetail | null;
+  try {
+    v = await getVehicle(id);
+  } catch (e) {
+    // A busy API has no metadata to offer and is not a missing car: the page below says so.
+    if (isRateLimited(e)) return {};
+    throw e;
+  }
   if (!v) return {};
-  const title = `${v.year} ${v.make} ${v.model}`;
+  const title = `${v.year ?? ''} ${v.make} ${v.model}`.trim();
+  const t = await getTranslations({ locale, namespace: 'car' });
   return {
     title,
-    // No page-level description: this generateMetadata awaits the API, so Next
-    // streams it and the meta tag lands in <body>, where Lighthouse (and some
-    // crawlers) do not count it. The layout's description stays in <head>.
+    // The car's own sentence. It used to be omitted because this generateMetadata awaits the
+    // API and the tag landed in the body; the list's shell now waits for its facets, so the
+    // metadata resolves with the shell and the tag is measured in the head.
+    description: t('metaDescription', { car: title }),
     alternates: {
       canonical: `/${locale}/cars/${id}`,
       languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
@@ -41,7 +52,15 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Car({ params }: P) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  const v = await getVehicle(id);
+  let v: VehicleDetail | null;
+  try {
+    v = await getVehicle(id);
+  } catch (e) {
+    // 429 is the API asking for a moment, not a car that does not exist: say which it is.
+    if (isRateLimited(e))
+      return <CatalogueBusy locale={locale} retryHref={`/${locale}/cars/${id}`} />;
+    throw e;
+  }
   if (!v) notFound();
   const t = await getTranslations('car');
   const val = (x: unknown) => (x === null || x === undefined ? t('unknown') : String(x));
@@ -60,10 +79,10 @@ export default async function Car({ params }: P) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',
-    name: `${v.year} ${v.make} ${v.model}`,
+    name: `${v.year ?? ''} ${v.make} ${v.model}`.trim(),
     brand: { '@type': 'Brand', name: v.make },
     model: v.model,
-    vehicleModelDate: String(v.year),
+    ...(v.year === null ? {} : { vehicleModelDate: String(v.year) }),
   };
   return (
     <PageShell>
@@ -73,11 +92,11 @@ export default async function Car({ params }: P) {
       </p>
       <h1>
         <bdi>
-          {v.year} {v.make} {v.model}
+          {v.year ?? t('yearUnknown')} {v.make} {v.model}
         </bdi>
       </h1>
       <p>
-        <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
+        <bdi>{v.variant}</bdi> · <bdi>{v.market}</bdi>
       </p>
       <p>{t('noMedia')}</p>
       <table>

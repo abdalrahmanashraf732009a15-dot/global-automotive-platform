@@ -3,6 +3,12 @@
   "make": "mitsubishi",
   "model": "L200",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "ميتسوبيشي",
+    "source_url": "https://mitsubishi-motors.com.sa/cars/l200/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "ارتقِ بصلابة سيارتك ميتسوبيشي L200 إلى آفاق جديدة (page body)"
+  },
   "sources": [
     {
       "url": "https://mitsubishi-motors.com.sa/en/cars/l200/",

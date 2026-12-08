@@ -23,8 +23,36 @@ const DEFAULT_CODES: Record<number, string> = {
   403: 'FORBIDDEN',
   404: 'NOT_FOUND',
   409: 'CONFLICT',
+  413: 'FILE_TOO_LARGE',
+  415: 'UNSUPPORTED_MEDIA_TYPE',
   429: 'RATE_LIMITED',
 };
+
+const CLIENT_MESSAGES: Record<number, string> = {
+  413: 'Request body is too large',
+  415: 'Unsupported media type',
+};
+
+/**
+ * body-parser and multer raise plain errors that carry an HTTP status instead of Nest
+ * HttpExceptions. A 1 MB JSON body arrived as an unhandled PayloadTooLargeError, was
+ * answered with 500 Internal server error, and was written to the error log: a client
+ * mistake recorded as a server fault, which is exactly what hides a real failure from
+ * monitoring. Anything in the 4xx range is now answered with its own status and a stable
+ * code and is not logged at error level. Only 5xx reaches the error log.
+ */
+function clientStatusOf(exception: unknown): number | null {
+  if (typeof exception !== 'object' || exception === null) return null;
+  const e = exception as { status?: unknown; statusCode?: unknown };
+  const raw =
+    typeof e.status === 'number'
+      ? e.status
+      : typeof e.statusCode === 'number'
+        ? e.statusCode
+        : null;
+  if (raw === null || raw < 400 || raw > 499) return null;
+  return raw;
+}
 
 /** One error shape everywhere: { statusCode, code, message, requestId, timestamp }. */
 @Catch()
@@ -57,7 +85,14 @@ export class ErrorFilter implements ExceptionFilter {
         if (o.details !== undefined) details = o.details;
       }
     } else {
-      this.log.error(exception instanceof Error ? exception.stack : String(exception));
+      const clientStatus = clientStatusOf(exception);
+      if (clientStatus !== null) {
+        statusCode = clientStatus;
+        code = DEFAULT_CODES[clientStatus] ?? 'CLIENT_ERROR';
+        message = CLIENT_MESSAGES[clientStatus] ?? 'Request could not be processed';
+      } else {
+        this.log.error(exception instanceof Error ? exception.stack : String(exception));
+      }
     }
 
     const body: ErrorBody = {

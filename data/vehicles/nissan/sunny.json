@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "Sunny",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan.com.eg/vehicles/new/sunny.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: اشترِ نيسان صني 2025 للبيع | نيسان مصر"
+  },
+  "model_name_ar": {
+    "value": "صني",
+    "source_url": "https://ar.nissan.com.eg/vehicles/new/sunny.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "# صني and ## نيسان صني (page headings); page title: اشترِ نيسان صني 2025 للبيع | نيسان مصر"
+  },
   "sources": [
     {
       "url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",

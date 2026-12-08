@@ -3,6 +3,18 @@
   "make": "mitsubishi",
   "model": "Outlander",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "ميتسوبيشي",
+    "source_url": "https://mitsubishi-motors.com.sa/cars/outlander/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تم تحسين نظام التعليق في ميتسوبيشي أوتلاندر الجديدة كليًا (page body); page title: اوتلاندر – Mitsubishi"
+  },
+  "model_name_ar": {
+    "value": "أوتلاندر",
+    "source_url": "https://mitsubishi-motors.com.sa/cars/outlander/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "### أوتلاندر 2.5 لتر دفع رباعي 7 مقاعد (BLACK SAM) 2027 (grade heading); the page title prints اوتلاندر without the hamza"
+  },
   "sources": [
     {
       "url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",

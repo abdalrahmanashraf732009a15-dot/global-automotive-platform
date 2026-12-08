@@ -50,6 +50,7 @@ CASES = {
     "unit-not-recognised": row("A", {"length_mm": cell(4700, "cm")}),
     "model-year-out-of-range": row("A", {"model_year": cell(1899)}),
     "price-without-currency": row("A", {"price_min": cell(100)}),
+    "field-both-value-and-unavailable": {"name": "A", "fields": {"seats": cell(5)}, "unavailable": ["seats"]},
 }
 
 

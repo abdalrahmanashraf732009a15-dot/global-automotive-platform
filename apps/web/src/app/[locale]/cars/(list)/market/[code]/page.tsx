@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listBrands, listVehicles } from '@/lib/api';
+import { listBrands, listVehicleFacets, listVehicles } from '@/lib/api';
 import { listMarkets } from '@/lib/markets';
 import { parseVehicleQuery } from '@/lib/vehicle-query';
 import PageShell from '@/components/PageShell';
@@ -39,6 +40,19 @@ export async function generateMetadata({
   };
 }
 
+async function Results({
+  locale,
+  basePath,
+  query,
+}: {
+  locale: string;
+  basePath: string;
+  query: ReturnType<typeof parseVehicleQuery>;
+}) {
+  const data = await listVehicles(query);
+  return <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />;
+}
+
 export default async function MarketCars({ params, searchParams }: P) {
   const { locale, code } = await params;
   setRequestLocale(locale);
@@ -47,7 +61,8 @@ export default async function MarketCars({ params, searchParams }: P) {
   if (!market) notFound();
   const t = await getTranslations('cars');
   const query = parseVehicleQuery(await searchParams, { market: market.code });
-  const [data, brands] = await Promise.all([listVehicles(query), listBrands()]);
+  // Same split as the list: the heading and the filters are awaited, the rows stream.
+  const [facets, brands] = await Promise.all([listVehicleFacets(query), listBrands()]);
   const basePath = `/${locale}/cars/market/${code}`;
   return (
     <PageShell>
@@ -56,8 +71,10 @@ export default async function MarketCars({ params, searchParams }: P) {
       </h1>
       <MarketFilter locale={locale} markets={markets} activeCode={market.code} />
       {market.hasData ? null : <p>{t('marketNoData')}</p>}
-      <VehicleFilters basePath={basePath} query={query} brands={brands} facets={data.facets} />
-      <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />
+      <VehicleFilters basePath={basePath} query={query} brands={brands} facets={facets} />
+      <Suspense fallback={<p role="status">{t('loading')}</p>}>
+        <Results locale={locale} basePath={basePath} query={query} />
+      </Suspense>
     </PageShell>
   );
 }

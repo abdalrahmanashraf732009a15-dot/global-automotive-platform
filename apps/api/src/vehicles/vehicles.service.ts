@@ -235,13 +235,17 @@ export class VehiclesService {
       (q.sort ?? 'relevance') === 'relevance' && main.relevance
         ? `${main.relevance} DESC, ${ORDER_BY.relevance}`
         : (ORDER_BY[q.sort] ?? ORDER_BY.relevance);
-    const limit = `$${main.params.length + 1}`;
-    const offset = `$${main.params.length + 2}`;
-    const rows = await this.db.query<SummaryRow>(
-      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${main.clause} ORDER BY ${order}
-       LIMIT ${limit} OFFSET ${offset}`,
-      [...main.params, q.take, q.skip],
-    );
+    // take 0 is a caller that wants the counts and not the rows: the page uses it to render its
+    // filters from the facets while the list itself streams. The items query is skipped rather
+    // than run and discarded.
+    const rows: SummaryRow[] =
+      q.take === 0
+        ? []
+        : await this.db.query<SummaryRow>(
+            `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${main.clause} ORDER BY ${order}
+             LIMIT $${main.params.length + 1} OFFSET $${main.params.length + 2}`,
+            [...main.params, q.take, q.skip],
+          );
 
     const body = build('bodyStyle');
     const bodyRows = await this.db.query<{ v: string | null; n: number }>(

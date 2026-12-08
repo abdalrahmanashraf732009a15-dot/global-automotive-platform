@@ -82,11 +82,17 @@ export class ListVehiclesDto {
   @IsIn(['relevance', 'make', 'year_desc', 'year_asc'])
   sort: string = 'relevance';
 
-  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
+  @ApiPropertyOptional({
+    minimum: 0,
+    maximum: 100,
+    default: 20,
+    description:
+      'Rows in this page. 0 returns the facets and no items, for a caller that only needs the counts.',
+  })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
-  @Min(1)
+  @Min(0)
   @Max(100)
   take: number = 20;
 

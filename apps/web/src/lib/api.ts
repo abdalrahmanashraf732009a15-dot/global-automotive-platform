@@ -82,6 +82,19 @@ export async function listVehicles(query: VehicleQuery = {}): Promise<VehicleLis
   return r.json();
 }
 
+/** The counts behind the filters, without the rows. take 0 tells the API to skip the items
+ *  query, so the page can paint its heading and its filters from the facets and stream the
+ *  list behind them. */
+export async function listVehicleFacets(query: VehicleQuery = {}): Promise<VehicleFacets> {
+  const params = new URLSearchParams(buildVehicleSearchParams(query));
+  params.set('take', '0');
+  params.delete('skip');
+  const r = await fetch(`${base()}/vehicles?${params.toString()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
+  const body = (await r.json()) as VehicleList;
+  return body.facets;
+}
+
 export async function listBrands(): Promise<BrandSummary[]> {
   const r = await fetch(`${base()}/vehicles/brands`, { next: { revalidate: 60 } });
   if (!r.ok) throw new Error(`API /vehicles/brands ${r.status}`);

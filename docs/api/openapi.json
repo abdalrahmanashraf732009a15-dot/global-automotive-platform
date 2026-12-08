@@ -728,8 +728,9 @@
             "name": "take",
             "required": false,
             "in": "query",
+            "description": "Rows in this page. 0 returns the facets and no items, for a caller that only needs the counts.",
             "schema": {
-              "minimum": 1,
+              "minimum": 0,
               "maximum": 100,
               "default": 20,
               "type": "number"

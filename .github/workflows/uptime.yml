@@ -1,9 +1,10 @@
 # Phase 1 uptime check at zero cost: GitHub runs this on a schedule and a failed run emails the
 # repository watchers. It is a basic alert, not a replacement for an external uptime monitor
 # (see docs/ops/phase1-backup-monitoring.md). It does nothing until the repository variable
-# UPTIME_URL is set, so it never probes a URL nobody chose - and when it is unset the run says
-# so instead of passing quietly. Note that GitHub Actions is suspended for this repository while
-# the private-repo allowance is used up, so this workflow does not start at all until it resets.
+# UPTIME_URL is set, so it never probes a URL nobody chose - and when it is unset the run goes
+# red and says why, so a run that probed nothing is never green. Note that GitHub Actions is
+# suspended for this repository while the private-repo allowance is used up, so this workflow
+# does not start at all until it resets.
 name: uptime
 on:
   schedule:
@@ -20,12 +21,12 @@ jobs:
           UPTIME_URL: ${{ vars.UPTIME_URL }}
         run: |
           if [ -z "$UPTIME_URL" ]; then
-            echo "::warning title=Uptime check is not configured::UPTIME_URL is not set, so this run probed nothing and is not evidence that the site is up"
+            echo "::error title=Uptime check is not configured::UPTIME_URL is not set, so this run probed nothing and is not evidence that the site is up. Set the UPTIME_URL repository variable to enable this check."
             {
               echo '### Uptime check'
-              echo 'NOT CONFIGURED: `UPTIME_URL` is not set, so nothing was probed. This run is not evidence that the site is up.'
+              echo 'NOT CONFIGURED: `UPTIME_URL` is not set, so nothing was probed. This run is not evidence that the site is up, and it fails on purpose so it cannot be mistaken for one.'
             } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
           body="$(curl -fsS --max-time 20 --retry 2 --retry-delay 5 "${UPTIME_URL%/}/health")"
           echo "$body"

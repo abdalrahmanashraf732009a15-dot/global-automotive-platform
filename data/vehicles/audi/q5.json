@@ -3,6 +3,12 @@
   "make": "audi",
   "model": "Q5",
   "market": "Middle East",
+  "make_name_ar": {
+    "value": "أودي",
+    "source_url": "https://www.audi-me.com/ar/",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: أودي سيارات الدفع الرباعي، السيدان، المركبات الكهربائية والمزيد | اودي الشرق الأوسط"
+  },
   "sources": [
     {
       "url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",

@@ -3,6 +3,18 @@
   "make": "nissan",
   "model": "Kicks",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "نيسان",
+    "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/kicks.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "نيسان كيكس تتمتع بشخصية أقوى من أي وقت مضى. (page heading); page title: كيكس| نيسان السعودية"
+  },
+  "model_name_ar": {
+    "value": "كيكس",
+    "source_url": "https://ar.nissan-saudiarabia.com/vehicles/new/kicks.html",
+    "retrieved_at": "2026-12-08",
+    "evidence": "# كيكس (page H1); page title: كيكس| نيسان السعودية"
+  },
   "sources": [
     {
       "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",

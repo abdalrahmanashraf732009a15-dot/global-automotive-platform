@@ -3,6 +3,12 @@
   "make": "mg",
   "model": "HS",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "إم جي",
+    "source_url": "https://www.mgmotor.com.eg/model/new-hs/?lang=ar",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: رياضي، مريح وفاخر | سيارة HS من إم جي موتورز في مصر - MG"
+  },
   "sources": [
     {
       "url": "https://www.mgmotor.com.eg/model/new-hs",

@@ -39,15 +39,76 @@ describe('vehicles', () => {
     expect(page.total).toBe(5);
   });
 
+  it('searches by make, by model and by part of a name, whatever the case', async () => {
+    expect((await get('/vehicles?q=honda').expect(200)).body.total).toBe(2);
+    const civic = (await get('/vehicles?q=CIVIC').expect(200)).body;
+    expect(civic.total).toBe(1);
+    expect(civic.items[0].model).toBe('Civic Type R');
+    expect((await get('/vehicles?q=civic').expect(200)).body.total).toBe(1);
+    expect((await get('/vehicles?q=musta').expect(200)).body.total).toBe(1);
+  });
+
+  it('a search never returns a row from a market other than the selected one', async () => {
+    // Honda is a US-market make in the seed, so the same search under EU must find nothing
+    // rather than fall back to the unfiltered catalogue.
+    expect((await get('/vehicles?q=honda&market=US').expect(200)).body.total).toBe(2);
+    expect((await get('/vehicles?q=honda&market=EU').expect(200)).body.total).toBe(0);
+    expect((await get('/vehicles?q=honda&market=AE').expect(200)).body.total).toBe(0);
+  });
+
+  it('returns an empty page, not an error, when nothing matches', async () => {
+    const res = await get('/vehicles?q=zzzznotacar').expect(200);
+    expect(res.body).toMatchObject({ total: 0, items: [], take: 20, skip: 0 });
+  });
+
+  it('keeps the search inside the pagination: a filtered page reports the filtered total', async () => {
+    const res = (await get('/vehicles?q=honda&take=1&skip=0').expect(200)).body;
+    expect(res.total).toBe(2);
+    expect(res.items).toHaveLength(1);
+  });
+
+  it('lists the markets it serves and says which of them hold real data', async () => {
+    const res = (await get('/vehicles/markets').expect(200)).body;
+    const byCode = Object.fromEntries(
+      (res.markets as { code: string }[]).map((m) => [m.code, m as Record<string, unknown>]),
+    );
+    for (const code of ['EG', 'SA', 'AE', 'KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code]).toBeDefined();
+      expect(byCode[code].inScope).toBe(true);
+    }
+    // The seed holds US and EU rows, so those two have data; the five GCC markets the
+    // owner added are listed and empty, and the API says so rather than implying coverage.
+    expect(byCode.US.hasData).toBe(true);
+    for (const code of ['AE', 'KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code].hasData).toBe(false);
+      expect(byCode[code].trims).toBe(0);
+    }
+  });
+
+  it('a market filter returns that market only, and an empty market returns nothing', async () => {
+    const all = (await get('/vehicles').expect(200)).body;
+    const us = (await get('/vehicles?market=US').expect(200)).body;
+    const eu = (await get('/vehicles?market=EU').expect(200)).body;
+    expect(us.total).toBeGreaterThan(0);
+    expect(us.total + eu.total).toBe(all.total);
+    for (const item of us.items) {
+      const detail = (await get(`/vehicles/${item.id}`).expect(200)).body;
+      expect(detail.market).toBe('US');
+    }
+    expect((await get('/vehicles?market=AE').expect(200)).body.total).toBe(0);
+  });
+
+  it('take=0 returns the counts and no rows', async () => {
+    const page = (await get('/vehicles').expect(200)).body;
+    const res = (await get('/vehicles?take=0').expect(200)).body;
+    expect(res.take).toBe(0);
+    expect(res.items).toEqual([]);
+    expect(res.total).toBe(page.total);
+    expect(res.facets).toEqual(page.facets);
+  });
+
   it('rejects bad query values with VALIDATION_FAILED', async () => {
-    for (const q of [
-      'take=0',
-      'take=101',
-      'year=1800',
-      'minLevel=9',
-      'make=Honda%20Motor',
-      'bogus=1',
-    ]) {
+    for (const q of ['take=101', 'year=1800', 'minLevel=9', 'make=Honda%20Motor', 'bogus=1']) {
       const res = await get(`/vehicles?${q}`).expect(400);
       expect(res.body.code).toBe('VALIDATION_FAILED');
       expect(Array.isArray(res.body.details)).toBe(true);
@@ -296,8 +357,8 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
 
     // The second record stores 2, which is what its own evidence allows.
     await db.query(
-      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status)
-       VALUES ($1,$2,$3,$4,$5,true,2,'verified')`,
+      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, row_identity)
+       VALUES ($1,$2,$3,$4,$5,true,2,'verified',format('%s|seed|%s|%s|%s',$2::uuid,$3::uuid,$4::uuid,$5::uuid))`,
       [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain],
     );
 

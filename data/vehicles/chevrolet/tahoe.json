@@ -25,7 +25,7 @@
   ],
   "variants": [
     {
-      "name": "model-level (page lists no per-trim spec table)",
+      "name": "model-level",
       "fields": {
         "engine_description": {
           "value": "Available 5.3L & 6.2L V8",
@@ -88,11 +88,13 @@
       "measurement_definition": {
         "torque_nm": "engine torque"
       },
-      "notes": [],
+      "notes": [
+        "the page lists no per-trim spec table, so the row is recorded at model level and no grade was invented"
+      ],
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": ["model-level (page lists no per-trim spec table)"]
+      "trim_list": ["model-level"]
     }
   ],
   "field_status": {
@@ -117,7 +119,7 @@
   },
   "needs_second_source": [
     {
-      "variant": "model-level (page lists no per-trim spec table)",
+      "variant": "model-level",
       "field": "torque_basis",
       "value": null,
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"

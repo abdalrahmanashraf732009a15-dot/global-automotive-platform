@@ -7,7 +7,7 @@ independent second source agrees with it.
 
 - chery Tiggo 7 Pro | MODEL-LEVEL | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
 - chery Tiggo 7 Pro | MODEL-LEVEL | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
-- chevrolet Tahoe | model-level (page lists no per-trim spec table) | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
+- chevrolet Tahoe | model-level | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
 - lexus ES | ES 350 Premium | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared
 - lexus ES | ES 350 Premium | torque_basis = None | torque_nm is published but torque_basis is not, so the figure cannot be compared
 - lexus ES | ES 350 Luxury AWD | power_basis = None | power_hp is published but power_basis is not, so the figure cannot be compared

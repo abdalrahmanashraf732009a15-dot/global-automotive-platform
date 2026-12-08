@@ -101,113 +101,113 @@ A record that does not publish every schema field is a partial specification. Th
 renders it as one: the published field count, the unavailable list, and no empty spec table.
 It is never presented as a full spec sheet.
 
-| Make          | Model                  | Variant                                         | Published |  Of | Level   |
-| ------------- | ---------------------- | ----------------------------------------------- | --------: | --: | ------- |
-| audi          | A6 Sedan               | A6 Sedan TFSI quattro 200 kW S tronic           |        17 |  34 | partial |
-| audi          | Q5                     | Q5                                              |        13 |  34 | partial |
-| bmw           | 3 Series               | 320i                                            |        10 |  34 | partial |
-| bmw           | X6                     | M50i                                            |        11 |  34 | partial |
-| chery         | Tiggo 7 Pro            | MODEL-LEVEL                                     |        11 |  34 | partial |
-| chevrolet     | Tahoe                  | model-level (page lists no per-trim spec table) |         4 |  34 | partial |
-| lexus         | ES                     | ES 350 Premium                                  |        19 |  34 | partial |
-| lexus         | ES                     | ES 350 Luxury AWD                               |        19 |  34 | partial |
-| lexus         | LX                     | LX 600 BB                                       |        19 |  34 | partial |
-| lexus         | LX                     | LX 600 FF                                       |        17 |  34 | partial |
-| lexus         | LX                     | LX 700h OH                                      |        17 |  34 | partial |
-| lexus         | RX                     | RX 350 BB                                       |        19 |  34 | partial |
-| lexus         | RX                     | RX 350h BH                                      |        19 |  34 | partial |
-| lexus         | RX                     | RX 500h FH                                      |        17 |  34 | partial |
-| mercedes-benz | C-Class                | C 180 - MY26                                    |        22 |  34 | partial |
-| mercedes-benz | GLE                    | GLE 450 4MATIC - MY26                           |        22 |  34 | partial |
-| mg            | HS                     | Hybrid                                          |         7 |  34 | partial |
-| mg            | HS                     | Luxury                                          |         7 |  34 | partial |
-| mg            | MG5                    | MODEL-LEVEL                                     |         9 |  34 | partial |
-| mg            | ZS                     | MODEL-LEVEL                                     |         8 |  34 | partial |
-| mg            | ZS                     | Luxury Turbo                                    |         8 |  34 | partial |
-| mitsubishi    | L200                   | MODEL-LEVEL                                     |        16 |  34 | partial |
-| mitsubishi    | L200                   | MODEL-LEVEL                                     |        14 |  34 | partial |
-| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        13 |  34 | partial |
-| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        13 |  34 | partial |
-| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        12 |  34 | partial |
-| mitsubishi    | Outlander              | MODEL-LEVEL                                     |        13 |  34 | partial |
-| mitsubishi    | Xpander                | MODEL-LEVEL                                     |        10 |  34 | partial |
-| nissan        | Kicks                  | SV                                              |        20 |  34 | partial |
-| nissan        | Kicks                  | SV+                                             |        20 |  34 | partial |
-| nissan        | Kicks                  | SL                                              |        20 |  34 | partial |
-| nissan        | Kicks                  | SR                                              |        20 |  34 | partial |
-| nissan        | Kicks                  | S                                               |        20 |  34 | partial |
-| nissan        | Patrol                 | XE                                              |        21 |  34 | partial |
-| nissan        | Patrol                 | SE T2                                           |        21 |  34 | partial |
-| nissan        | Patrol                 | SE TITANIUM                                     |        21 |  34 | partial |
-| nissan        | Patrol                 | SE PLATINUM CITY                                |        21 |  34 | partial |
-| nissan        | Patrol                 | LE T1                                           |        21 |  34 | partial |
-| nissan        | Patrol                 | LE T2                                           |        21 |  34 | partial |
-| nissan        | Patrol                 | LE TITANIUM                                     |        21 |  34 | partial |
-| nissan        | Patrol                 | LE TITANIUM+                                    |        21 |  34 | partial |
-| nissan        | Patrol                 | PRO-4X                                          |        21 |  34 | partial |
-| nissan        | Patrol                 | LE PLATINUM CITY                                |        21 |  34 | partial |
-| nissan        | Patrol                 | NISMO                                           |        21 |  34 | partial |
-| nissan        | Patrol                 | SE T2                                           |        22 |  34 | partial |
-| nissan        | Patrol                 | SE PLATINUM CITY                                |        22 |  34 | partial |
-| nissan        | Patrol                 | LE T1                                           |        22 |  34 | partial |
-| nissan        | Patrol                 | LE TITANIUM+                                    |        22 |  34 | partial |
-| nissan        | Patrol                 | NISMO                                           |        22 |  34 | partial |
-| nissan        | Sentra                 | Premium                                         |        22 |  34 | partial |
-| nissan        | Sunny                  | SUNNY Base MT                                   |        19 |  34 | partial |
-| nissan        | Sunny                  | SUNNY Base AT                                   |        22 |  34 | partial |
-| nissan        | X-Trail                | S 2WD 5 Seats                                   |        18 |  34 | partial |
-| nissan        | X-Trail                | S 4WD 5 Seats                                   |        18 |  34 | partial |
-| nissan        | X-Trail                | S 4WD 7 Seats                                   |        18 |  34 | partial |
-| nissan        | X-Trail                | SV 2WD                                          |        21 |  34 | partial |
-| nissan        | X-Trail                | SV 4WD                                          |        21 |  34 | partial |
-| nissan        | X-Trail                | ROCK CREEK                                      |        21 |  34 | partial |
-| nissan        | X-Trail                | SL                                              |        21 |  34 | partial |
-| nissan        | X-Trail                | Acenta Premium                                  |        20 |  34 | partial |
-| toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
-| toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |
-| toyota        | Corolla Cross          | MODEL-LEVEL                                     |         8 |  34 | partial |
-| toyota        | Corolla                | Active                                          |         6 |  34 | partial |
-| toyota        | Corolla                | Comfort                                         |         6 |  34 | partial |
-| toyota        | Corolla                | Smart                                           |         6 |  34 | partial |
-| toyota        | Corolla                | Elegance                                        |         6 |  34 | partial |
-| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
-| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
-| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
-| toyota        | Fortuner               | MODEL-LEVEL                                     |        16 |  34 | partial |
-| toyota        | Fortuner               | GX2 4X4 DSL                                     |        16 |  34 | partial |
-| toyota        | Fortuner               | MODEL-LEVEL                                     |        16 |  34 | partial |
-| toyota        | Fortuner               | VX2-S DSL                                       |        16 |  34 | partial |
-| toyota        | Hilux                  | SC-GL-2.7L-4X4 MT                               |        20 |  34 | partial |
-| toyota        | Hilux                  | SC-GL-DSL 2.8L-4X4 MT                           |        20 |  34 | partial |
-| toyota        | Hilux                  | SC-GL- DSL 2.8L-4X4 AT                          |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-GL 2.7L- 4X4 MT                              |        20 |  34 | partial |
-| toyota        | Hilux                  | DC- SGLX -2.7L- 4X4 AT                          |        20 |  34 | partial |
-| toyota        | Hilux                  | DC- Premium - 4.0L - 4X4 AT                     |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 MT                           |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 AT                           |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-SGLX-DSL 2.8L-4X4 AT                         |        20 |  34 | partial |
-| toyota        | Innova                 | MODEL-LEVEL                                     |        14 |  34 | partial |
-| toyota        | Innova                 | GL HEV                                          |        14 |  34 | partial |
-| toyota        | Innova                 | VIP7 HEV                                        |        14 |  34 | partial |
-| toyota        | Land Cruiser 300       | MODEL-LEVEL                                     |        17 |  34 | partial |
-| toyota        | Land Cruiser 300       | MODEL-LEVEL                                     |        17 |  34 | partial |
-| toyota        | Land Cruiser 300       | GXR-S HEV MAX                                   |        17 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                                     |        20 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | S-DLX - SC 4x4 AT                               |        20 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT                               |        20 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | DX DSL - SC 4x4 MT                              |        18 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | DLX3 DSL - SC 4x4 MT                            |        18 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | S-DLX DSL - SC 4x4 AT                           |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | TXL-1                                           |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | VXL-3                                           |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | TX-2 DSL                                        |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Raize                  | MODEL-LEVEL                                     |        11 |  34 | partial |
-| toyota        | Raize                  | Limited                                         |        11 |  34 | partial |
-| toyota        | RAV4                   | MODEL-LEVEL                                     |        14 |  34 | partial |
-| toyota        | RAV4                   | LE 4X2 HEV                                      |        14 |  34 | partial |
-| toyota        | RAV4                   | MODEL-LEVEL                                     |        15 |  34 | partial |
-| toyota        | Yaris                  | MODEL-LEVEL                                     |        14 |  34 | partial |
+| Make          | Model                  | Variant                               | Published |  Of | Level   |
+| ------------- | ---------------------- | ------------------------------------- | --------: | --: | ------- |
+| audi          | A6 Sedan               | A6 Sedan TFSI quattro 200 kW S tronic |        17 |  34 | partial |
+| audi          | Q5                     | Q5                                    |        13 |  34 | partial |
+| bmw           | 3 Series               | 320i                                  |        10 |  34 | partial |
+| bmw           | X6                     | M50i                                  |        11 |  34 | partial |
+| chery         | Tiggo 7 Pro            | MODEL-LEVEL                           |        11 |  34 | partial |
+| chevrolet     | Tahoe                  | model-level                           |         4 |  34 | partial |
+| lexus         | ES                     | ES 350 Premium                        |        19 |  34 | partial |
+| lexus         | ES                     | ES 350 Luxury AWD                     |        19 |  34 | partial |
+| lexus         | LX                     | LX 600 BB                             |        19 |  34 | partial |
+| lexus         | LX                     | LX 600 FF                             |        17 |  34 | partial |
+| lexus         | LX                     | LX 700h OH                            |        17 |  34 | partial |
+| lexus         | RX                     | RX 350 BB                             |        19 |  34 | partial |
+| lexus         | RX                     | RX 350h BH                            |        19 |  34 | partial |
+| lexus         | RX                     | RX 500h FH                            |        17 |  34 | partial |
+| mercedes-benz | C-Class                | C 180 - MY26                          |        22 |  34 | partial |
+| mercedes-benz | GLE                    | GLE 450 4MATIC - MY26                 |        22 |  34 | partial |
+| mg            | HS                     | Hybrid                                |         7 |  34 | partial |
+| mg            | HS                     | Luxury                                |         7 |  34 | partial |
+| mg            | MG5                    | MODEL-LEVEL                           |         9 |  34 | partial |
+| mg            | ZS                     | MODEL-LEVEL                           |         8 |  34 | partial |
+| mg            | ZS                     | Luxury Turbo                          |         8 |  34 | partial |
+| mitsubishi    | L200                   | MODEL-LEVEL                           |        16 |  34 | partial |
+| mitsubishi    | L200                   | MODEL-LEVEL                           |        14 |  34 | partial |
+| mitsubishi    | Montero Sport          | MODEL-LEVEL                           |        13 |  34 | partial |
+| mitsubishi    | Montero Sport          | MODEL-LEVEL                           |        13 |  34 | partial |
+| mitsubishi    | Montero Sport          | MODEL-LEVEL                           |        12 |  34 | partial |
+| mitsubishi    | Outlander              | MODEL-LEVEL                           |        13 |  34 | partial |
+| mitsubishi    | Xpander                | MODEL-LEVEL                           |        10 |  34 | partial |
+| nissan        | Kicks                  | SV                                    |        20 |  34 | partial |
+| nissan        | Kicks                  | SV+                                   |        20 |  34 | partial |
+| nissan        | Kicks                  | SL                                    |        20 |  34 | partial |
+| nissan        | Kicks                  | SR                                    |        20 |  34 | partial |
+| nissan        | Kicks                  | S                                     |        20 |  34 | partial |
+| nissan        | Patrol                 | XE                                    |        21 |  34 | partial |
+| nissan        | Patrol                 | SE T2                                 |        21 |  34 | partial |
+| nissan        | Patrol                 | SE TITANIUM                           |        21 |  34 | partial |
+| nissan        | Patrol                 | SE PLATINUM CITY                      |        21 |  34 | partial |
+| nissan        | Patrol                 | LE T1                                 |        21 |  34 | partial |
+| nissan        | Patrol                 | LE T2                                 |        21 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM                           |        21 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM+                          |        21 |  34 | partial |
+| nissan        | Patrol                 | PRO-4X                                |        21 |  34 | partial |
+| nissan        | Patrol                 | LE PLATINUM CITY                      |        21 |  34 | partial |
+| nissan        | Patrol                 | NISMO                                 |        21 |  34 | partial |
+| nissan        | Patrol                 | SE T2                                 |        22 |  34 | partial |
+| nissan        | Patrol                 | SE PLATINUM CITY                      |        22 |  34 | partial |
+| nissan        | Patrol                 | LE T1                                 |        22 |  34 | partial |
+| nissan        | Patrol                 | LE TITANIUM+                          |        22 |  34 | partial |
+| nissan        | Patrol                 | NISMO                                 |        22 |  34 | partial |
+| nissan        | Sentra                 | Premium                               |        22 |  34 | partial |
+| nissan        | Sunny                  | SUNNY Base MT                         |        19 |  34 | partial |
+| nissan        | Sunny                  | SUNNY Base AT                         |        22 |  34 | partial |
+| nissan        | X-Trail                | S 2WD 5 Seats                         |        18 |  34 | partial |
+| nissan        | X-Trail                | S 4WD 5 Seats                         |        18 |  34 | partial |
+| nissan        | X-Trail                | S 4WD 7 Seats                         |        18 |  34 | partial |
+| nissan        | X-Trail                | SV 2WD                                |        21 |  34 | partial |
+| nissan        | X-Trail                | SV 4WD                                |        21 |  34 | partial |
+| nissan        | X-Trail                | ROCK CREEK                            |        21 |  34 | partial |
+| nissan        | X-Trail                | SL                                    |        21 |  34 | partial |
+| nissan        | X-Trail                | Acenta Premium                        |        20 |  34 | partial |
+| toyota        | Camry                  | Grande                                |        14 |  34 | partial |
+| toyota        | Camry                  | MODEL-LEVEL                           |        14 |  34 | partial |
+| toyota        | Corolla Cross          | MODEL-LEVEL                           |         8 |  34 | partial |
+| toyota        | Corolla                | Active                                |         6 |  34 | partial |
+| toyota        | Corolla                | Comfort                               |         6 |  34 | partial |
+| toyota        | Corolla                | Smart                                 |         6 |  34 | partial |
+| toyota        | Corolla                | Elegance                              |         6 |  34 | partial |
+| toyota        | Corolla                | MODEL-LEVEL                           |         9 |  34 | partial |
+| toyota        | Corolla                | MODEL-LEVEL                           |         9 |  34 | partial |
+| toyota        | Corolla                | MODEL-LEVEL                           |         9 |  34 | partial |
+| toyota        | Fortuner               | MODEL-LEVEL                           |        16 |  34 | partial |
+| toyota        | Fortuner               | GX2 4X4 DSL                           |        16 |  34 | partial |
+| toyota        | Fortuner               | MODEL-LEVEL                           |        16 |  34 | partial |
+| toyota        | Fortuner               | VX2-S DSL                             |        16 |  34 | partial |
+| toyota        | Hilux                  | SC-GL-2.7L-4X4 MT                     |        20 |  34 | partial |
+| toyota        | Hilux                  | SC-GL-DSL 2.8L-4X4 MT                 |        20 |  34 | partial |
+| toyota        | Hilux                  | SC-GL- DSL 2.8L-4X4 AT                |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-GL 2.7L- 4X4 MT                    |        20 |  34 | partial |
+| toyota        | Hilux                  | DC- SGLX -2.7L- 4X4 AT                |        20 |  34 | partial |
+| toyota        | Hilux                  | DC- Premium - 4.0L - 4X4 AT           |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 MT                 |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 AT                 |        20 |  34 | partial |
+| toyota        | Hilux                  | DC-SGLX-DSL 2.8L-4X4 AT               |        20 |  34 | partial |
+| toyota        | Innova                 | MODEL-LEVEL                           |        14 |  34 | partial |
+| toyota        | Innova                 | GL HEV                                |        14 |  34 | partial |
+| toyota        | Innova                 | VIP7 HEV                              |        14 |  34 | partial |
+| toyota        | Land Cruiser 300       | MODEL-LEVEL                           |        17 |  34 | partial |
+| toyota        | Land Cruiser 300       | MODEL-LEVEL                           |        17 |  34 | partial |
+| toyota        | Land Cruiser 300       | GXR-S HEV MAX                         |        17 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                           |        20 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | S-DLX - SC 4x4 AT                     |        20 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT                     |        20 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | DX DSL - SC 4x4 MT                    |        18 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                           |        18 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | DLX3 DSL - SC 4x4 MT                  |        18 |  34 | partial |
+| toyota        | Land Cruiser 70 Pickup | S-DLX DSL - SC 4x4 AT                 |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | MODEL-LEVEL                           |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | TXL-1                                 |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | MODEL-LEVEL                           |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | VXL-3                                 |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | TX-2 DSL                              |        18 |  34 | partial |
+| toyota        | Land Cruiser Prado     | MODEL-LEVEL                           |        18 |  34 | partial |
+| toyota        | Raize                  | MODEL-LEVEL                           |        11 |  34 | partial |
+| toyota        | Raize                  | Limited                               |        11 |  34 | partial |
+| toyota        | RAV4                   | MODEL-LEVEL                           |        14 |  34 | partial |
+| toyota        | RAV4                   | LE 4X2 HEV                            |        14 |  34 | partial |
+| toyota        | RAV4                   | MODEL-LEVEL                           |        15 |  34 | partial |
+| toyota        | Yaris                  | MODEL-LEVEL                           |        14 |  34 | partial |

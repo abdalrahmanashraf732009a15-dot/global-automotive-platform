@@ -1,0 +1,269 @@
+{
+  "id": "corolla-eg",
+  "make": "toyota",
+  "model": "Corolla",
+  "market": "Egypt",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://toyota.com.eg/ar/models/corolla",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كورولا 2026"
+  },
+  "model_name_ar": {
+    "value": "كورولا",
+    "source_url": "https://toyota.com.eg/ar/models/corolla",
+    "retrieved_at": "2026-12-08",
+    "evidence": "تويوتا كورولا 2026"
+  },
+  "sources": [
+    {
+      "url": "https://toyota.com.eg/en/models/corolla",
+      "retrieved_at": "2026-12-08",
+      "publisher": "Toyota Egypt (toyota.com.eg)",
+      "publisher_type": "official national brand site (the Egyptian distributor's own site, in English and Arabic)"
+    }
+  ],
+  "field_status": {
+    "price": {
+      "price_source_type": "official_brand_site"
+    }
+  },
+  "notes": [
+    "The page states the engine once, in the model header (Engine Capacity 1598 CC, Horse Power 120 HP/ 6000 RPM), not per grade. Each grade row carries that fact with the header quoted in its evidence line, so a reader can see it was stated for the model.",
+    "Transmission is left unavailable on purpose: the Active card lists 'Automatic CVT' in its features while its own subtitle reads 'Active M/T', and the other three cards print no transmission at all. Two readings of one page is a contradiction, not a value, so it waits for a second source.",
+    "The page states no body style, dimensions, weight, fuel tank, boot capacity, seats, torque, top speed, acceleration or fuel consumption. Those fields are recorded as unavailable with the reason, never estimated.",
+    "Prices are the grade prices the page prints, in EGP, as official list prices. The page also shows a 'From 1,280,000 EGP' figure, which is the Active grade's own price."
+  ],
+  "variants": [
+    {
+      "name": "Active",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Toyota Corolla 2026",
+          "unit": "year"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 120,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)",
+          "unit": "hp"
+        },
+        "price_min": {
+          "value": 1280000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Active / 1,280,000 EGP",
+          "unit": "EGP"
+        },
+        "price_max": {
+          "value": 1280000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Active / 1,280,000 EGP",
+          "unit": "EGP"
+        },
+        "price_currency": {
+          "value": "EGP",
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "1,280,000 EGP"
+        }
+      }
+    },
+    {
+      "name": "Comfort",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Toyota Corolla 2026",
+          "unit": "year"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 120,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)",
+          "unit": "hp"
+        },
+        "price_min": {
+          "value": 1380000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Comfort / 1,380,000 EGP",
+          "unit": "EGP"
+        },
+        "price_max": {
+          "value": 1380000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Comfort / 1,380,000 EGP",
+          "unit": "EGP"
+        },
+        "price_currency": {
+          "value": "EGP",
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "1,380,000 EGP"
+        }
+      }
+    },
+    {
+      "name": "Smart",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Toyota Corolla 2026",
+          "unit": "year"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 120,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)",
+          "unit": "hp"
+        },
+        "price_min": {
+          "value": 1480000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Smart / 1,480,000 EGP",
+          "unit": "EGP"
+        },
+        "price_max": {
+          "value": 1480000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Smart / 1,480,000 EGP",
+          "unit": "EGP"
+        },
+        "price_currency": {
+          "value": "EGP",
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "1,480,000 EGP"
+        }
+      }
+    },
+    {
+      "name": "Elegance",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Toyota Corolla 2026",
+          "unit": "year"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Engine Capacity 1598 CC (stated once for the model in the page header, not per grade)",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 120,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Horse Power 120 HP/ 6000 RPM (stated once for the model in the page header)",
+          "unit": "hp"
+        },
+        "price_min": {
+          "value": 1630000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Elegance / 1,630,000 EGP",
+          "unit": "EGP"
+        },
+        "price_max": {
+          "value": 1630000,
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "Corolla - Elegance / 1,630,000 EGP",
+          "unit": "EGP"
+        },
+        "price_currency": {
+          "value": "EGP",
+          "source_url": "https://toyota.com.eg/en/models/corolla",
+          "retrieved_at": "2026-12-08",
+          "evidence": "1,630,000 EGP"
+        }
+      }
+    }
+  ],
+  "unavailable": [
+    "body_style",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "torque_nm",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "wheelbase_mm",
+    "kerb_weight_kg",
+    "fuel_tank_l",
+    "boot_capacity_l",
+    "seats",
+    "top_speed_kph",
+    "acceleration_0_100_kph_s",
+    "fuel_consumption_km_per_l"
+  ],
+  "needs_second_source": [
+    {
+      "variant": "Active",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Comfort",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Smart",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    },
+    {
+      "variant": "Elegance",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
+    }
+  ]
+}

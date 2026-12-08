@@ -33,7 +33,8 @@
     "db:import-dataset": "pnpm --filter @gap/db import-dataset",
     "test:dataset-import": "pnpm --filter @gap/db test:dataset-import",
     "db:make-batch": "pnpm --filter @gap/db make-batch",
-    "test:row-identity": "pnpm --filter @gap/db test:row-identity"
+    "test:row-identity": "pnpm --filter @gap/db test:row-identity",
+    "test:search-locale": "pnpm --filter @gap/db test:search-locale"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

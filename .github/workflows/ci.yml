@@ -145,6 +145,13 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
+      # Arabic fuzzy search is a property of the database, not of the code: pg_trgm asks the
+      # ctype locale which characters are alphanumeric, so under C or POSIX it extracts no
+      # trigrams from Arabic and the search silently degrades to substring only. This fails
+      # in seconds when the container's database is created with the wrong locale, before
+      # the build and the HTTP search run.
+      - name: Prove Arabic fuzzy search is live in this database
+        run: pnpm --filter @gap/db test:search-locale
       # The importer is the only writer of the catalogue and nothing in CI has ever run it.
       # Each batch is imported through the manifest it is committed with, so a file edited
       # without regenerating its manifest fails here.

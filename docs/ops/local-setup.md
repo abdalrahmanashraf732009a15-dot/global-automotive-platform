@@ -8,7 +8,7 @@ that run on a Linux machine with Node 22.23.5 and pnpm 10.9.
 
 - Node 22 (`node --version` -> v22.x)
 - pnpm 10.9: `corepack enable`
-- PostgreSQL 16, either Docker (`docker compose up -d`) or any PostgreSQL 16 server you already run
+- PostgreSQL 16, either Docker (`docker compose up -d`) or any PostgreSQL 16 server you already run, created with a UTF-8 ctype locale (`docs/ops/database-locale.md`: a `C`/`POSIX` locale silently disables Arabic fuzzy search)
 - Optional: Docker, only for the database. `pnpm doctor` checks your machine.
 
 ## Steps

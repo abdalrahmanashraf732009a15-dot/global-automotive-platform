@@ -114,7 +114,7 @@ try {
   // ---- 1. the batch lands ----
   writeBatch();
   const first = runImport(db.url);
-  check('a fresh batch inserts every row', first.inserted === dataset.variants.length, JSON.stringify(first.counts));
+  check('a fresh batch inserts every row', first.inserted === dataset.variants.length, JSON.stringify(first));
   const before = await client.query(rowQuery, [trim]);
   check('the trim has one configuration after the first run', before.rowCount === 1, String(before.rowCount));
   const rowId = before.rows[0]?.id as string;
@@ -151,8 +151,8 @@ try {
   const second = runImport(db.url);
 
 
-  check('the corrected row is updated, not inserted', second.updated === 1 && second.inserted === 0, JSON.stringify(second.counts));
-  check('the other rows are untouched', second.unchanged === dataset.variants.length - 1, JSON.stringify(second.counts));
+  check('the corrected row is updated, not inserted', second.updated === 1 && second.inserted === 0, JSON.stringify(second));
+  check('the other rows are untouched', second.unchanged === dataset.variants.length - 1, JSON.stringify(second));
   const after = await client.query(rowQuery, [trim]);
   check('still one configuration on that trim', after.rowCount === 1, String(after.rowCount));
   check('same row id', after.rows[0]?.id === rowId, `${String(after.rows[0]?.id)} vs ${rowId}`);
@@ -166,12 +166,39 @@ try {
   writeBatch();
   const third = runImport(db.url);
 
-  check('the duplicate is refused', third.rejected === 1, JSON.stringify(third.counts));
-  check('and nothing is inserted for it', third.inserted === 0, JSON.stringify(third.counts));
+  check('the duplicate is refused', third.rejected === 1, JSON.stringify(third));
+  check('and nothing is inserted for it', third.inserted === 0, JSON.stringify(third));
   const rejection = await client.query<{ reason_code: string }>(
     `SELECT reason_code FROM dataset_import_rejections ORDER BY created_at DESC LIMIT 1`,
   );
   check('refused as duplicate_in_batch', rejection.rows[0]?.reason_code === 'duplicate_in_batch', String(rejection.rows[0]?.reason_code));
+
+  // ---- 4. two rows with identical values on different trims both stay ----
+  // dataset_row_id is a fingerprint of the values, so these two share it. That must not stop
+  // them existing: they are different cars (different trim names, different identities).
+  dataset.variants.pop();
+  const twin = JSON.parse(JSON.stringify(dataset.variants[0])) as Dataset['variants'][number];
+  twin.name = 'Active Twin';
+  dataset.variants.push(twin);
+  writeBatch();
+  const fourth = runImport(db.url);
+  check(
+    'a second trim carrying identical values is inserted, not refused',
+    fourth.inserted === 1 && fourth.rejected === 0,
+    JSON.stringify(fourth),
+  );
+  const shared = await client.query<{ n: number }>(
+    `SELECT count(*)::int AS n
+       FROM vehicle_configurations vc
+      WHERE vc.dataset_row_id = (SELECT dataset_row_id FROM vehicle_configurations WHERE id = $1)`,
+    [rowId],
+  );
+  check('both rows carry the same fingerprint', shared.rows[0]?.n === 2, String(shared.rows[0]?.n));
+  const twins = await client.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM trims WHERE name IN ($1,'Active Twin')`,
+    [trim],
+  );
+  check('both trims are there', twins.rows[0]?.n === 2, String(twins.rows[0]?.n));
 } finally {
   await client.end();
   await db.drop();

@@ -124,22 +124,32 @@ export function rowIdentityOf(productionYearId: string, variantName: string | nu
  *  told apart by it and the fingerprint has to separate them. `shared` is that count. */
 export function modelLevelIdentityOf(
   productionYearId: string,
+  engineConfigurationId: string | null,
+  transmissionId: string | null,
+  drivetrainId: string | null,
   datasetRowId: string,
   shared: boolean,
 ): string {
-  const triple = `${productionYearId}|model_level|||`;
+  const triple = `${productionYearId}|model_level|${engineConfigurationId ?? ''}|${transmissionId ?? ''}|${drivetrainId ?? ''}`;
   return shared ? `${triple}|#${datasetRowId}` : triple;
 }
 
 async function findByIdentity(
   client: pg.Client,
   rowIdentity: string,
-): Promise<{ id: string; trim_id: string; engine_configuration_id: string | null } | null> {
+): Promise<{
+  id: string;
+  trim_id: string;
+  engine_configuration_id: string | null;
+  dataset_row_id: string | null;
+} | null> {
   const r = await client.query<{
     id: string;
     trim_id: string;
     engine_configuration_id: string | null;
-  }>(`SELECT id, trim_id, engine_configuration_id FROM vehicle_configurations WHERE row_identity = $1`, [
+    dataset_row_id: string | null;
+  }>(
+    `SELECT id, trim_id, engine_configuration_id, dataset_row_id FROM vehicle_configurations WHERE row_identity = $1`, [
     rowIdentity,
   ]);
   return r.rows[0] ?? null;
@@ -257,25 +267,147 @@ async function writePlan(
     ).rows[0].id;
   }
 
+  // ---------- powertrain ----------
+  let engineConfigurationId: string | null = null;
+  if (plan.engine) {
+    const sameEngine = await client.query<{ id: string }>(
+      `SELECT id FROM engines
+        WHERE name IS NOT DISTINCT FROM $1
+          AND displacement_cc IS NOT DISTINCT FROM $2
+          AND cylinders IS NOT DISTINCT FROM $3
+          AND fuel_type IS NOT DISTINCT FROM $4
+        ORDER BY created_at LIMIT 1`,
+      [
+        plan.engine.description,
+        plan.engine.displacementCc,
+        plan.engine.cylinders,
+        plan.engine.fuelType,
+      ],
+    );
+    const engineId =
+      sameEngine.rows[0]?.id ??
+      (
+        await client.query<{ id: string }>(
+          `INSERT INTO engines (engine_code, name, cylinders, displacement_cc, fuel_type)
+         VALUES (NULL,$1,$2,$3,$4) RETURNING id`,
+          [
+            plan.engine.description,
+            plan.engine.cylinders,
+            plan.engine.displacementCc,
+            plan.engine.fuelType,
+          ],
+        )
+      ).rows[0].id;
+
+    if (engineConfigurationId) {
+      await client.query(
+        `UPDATE engine_configurations SET engine_id=$2, power_hp=$3, power_ps=$4, power_basis=$5,
+                torque_nm=$6, torque_basis=$7, torque_front_nm=$8, torque_rear_nm=$9,
+                electrification=$10, source_id=$11, updated_at=now()
+          WHERE id = $1`,
+        [
+          engineConfigurationId,
+          engineId,
+          plan.engineConfig?.powerHp ?? null,
+          plan.engineConfig?.powerPs ?? null,
+          plan.engineConfig?.powerBasis ?? null,
+          plan.engineConfig?.torqueNm ?? null,
+          plan.engineConfig?.torqueBasis ?? null,
+          plan.engineConfig?.torqueFrontNm ?? null,
+          plan.engineConfig?.torqueRearNm ?? null,
+          plan.engineConfig?.electrification ?? null,
+          sourceId,
+        ],
+      );
+    } else {
+      // Idempotent: the same engine with the same numbers is the same configuration, so a
+      // re-run updates it instead of stacking a new one behind every import.
+      const sameConfig = await client.query<{ id: string }>(
+        `SELECT id FROM engine_configurations
+          WHERE engine_id = $1
+            AND power_hp IS NOT DISTINCT FROM $2
+            AND torque_nm IS NOT DISTINCT FROM $3
+          ORDER BY created_at LIMIT 1`,
+        [engineId, plan.engineConfig?.powerHp ?? null, plan.engineConfig?.torqueNm ?? null],
+      );
+      engineConfigurationId =
+        sameConfig.rows[0]?.id ??
+        (
+          await client.query<{ id: string }>(
+            `INSERT INTO engine_configurations
+             (engine_id, power_hp, power_ps, power_basis, torque_nm, torque_basis,
+              torque_front_nm, torque_rear_nm, electrification, verification_status, source_id)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'unverified',$10) RETURNING id`,
+          [
+            engineId,
+            plan.engineConfig?.powerHp ?? null,
+            plan.engineConfig?.powerPs ?? null,
+            plan.engineConfig?.powerBasis ?? null,
+            plan.engineConfig?.torqueNm ?? null,
+            plan.engineConfig?.torqueBasis ?? null,
+            plan.engineConfig?.torqueFrontNm ?? null,
+            plan.engineConfig?.torqueRearNm ?? null,
+            plan.engineConfig?.electrification ?? null,
+            sourceId,
+            ],
+          )
+        ).rows[0].id;
+    }
+  }
+
+  const transmissionId = plan.transmission
+    ? (
+        await client.query<{ id: string }>(
+          `INSERT INTO transmissions (code, type, name) VALUES ($1,$2,$3)
+           ON CONFLICT (code) DO UPDATE SET
+             type = COALESCE(transmissions.type, EXCLUDED.type),
+             name = COALESCE(transmissions.name, EXCLUDED.name)
+           RETURNING id`,
+          [plan.transmission.code, plan.transmission.type, plan.transmission.name],
+        )
+      ).rows[0].id
+    : null;
+
+  const drivetrainId = plan.drivetrain
+    ? (
+        await client.query<{ id: string }>(
+          `INSERT INTO drivetrains (code, name) VALUES ($1,$2)
+           ON CONFLICT (code) DO UPDATE SET name = COALESCE(drivetrains.name, EXCLUDED.name)
+           RETURNING id`,
+          [plan.drivetrain.code, plan.drivetrain.name],
+        )
+      ).rows[0].id
+    : null;
+
+  const present = [engineConfigurationId, transmissionId, drivetrainId].filter(Boolean).length;
+  const powertrainState = present === 3 ? 'complete' : present === 0 ? 'unknown' : 'partial';
+
   // ---------- is this row already here? ----------
-  // By identity, not by fingerprint: a corrected value must update the row it belongs to.
-  const plainIdentity =
+  // By identity, not by fingerprint: a corrected value must update the row it belongs to. The
+  // powertrain is resolved above, so a model-level row's identity carries the real components
+  // rather than an empty triple.
+  const identityOf = (shared: boolean): string =>
     plan.trimKind === 'named_trim'
       ? rowIdentityOf(productionYearId, plan.variantName)
-      : modelLevelIdentityOf(productionYearId, plan.datasetRowId, false);
-  let rowIdentity = plainIdentity;
+      : modelLevelIdentityOf(
+          productionYearId,
+          engineConfigurationId,
+          transmissionId,
+          drivetrainId,
+          plan.datasetRowId,
+          shared,
+        );
+
+  let rowIdentity = identityOf(false);
   let existingConfig = await findByIdentity(client, rowIdentity);
-  if (!existingConfig && plan.trimKind === 'model_level') {
-    const siblings = await client.query<{ n: number }>(
-      `SELECT count(*)::int AS n
-         FROM vehicle_configurations vc JOIN trims t ON t.id = vc.trim_id
-        WHERE t.production_year_id = $1 AND t.trim_kind = 'model_level'`,
-      [productionYearId],
-    );
-    if ((siblings.rows[0]?.n ?? 0) > 0) {
-      rowIdentity = modelLevelIdentityOf(productionYearId, plan.datasetRowId, true);
-      existingConfig = await findByIdentity(client, rowIdentity);
-    }
+  if (
+    plan.trimKind === 'model_level' &&
+    (!existingConfig || existingConfig.dataset_row_id !== plan.datasetRowId)
+  ) {
+    // Either a sibling of the same production year already holds the plain identity, or the year
+    // already holds model-level rows: the triple cannot separate them and the fingerprint does.
+    rowIdentity = identityOf(true);
+    existingConfig = await findByIdentity(client, rowIdentity);
   }
   if (seenIdentities) {
     if (seenIdentities.has(rowIdentity)) {
@@ -330,109 +462,6 @@ async function writePlan(
       )
     ).rows[0].id;
   }
-
-  // ---------- powertrain ----------
-  let engineConfigurationId = existingConfig?.engine_configuration_id ?? null;
-  if (plan.engine) {
-    const sameEngine = await client.query<{ id: string }>(
-      `SELECT id FROM engines
-        WHERE name IS NOT DISTINCT FROM $1
-          AND displacement_cc IS NOT DISTINCT FROM $2
-          AND cylinders IS NOT DISTINCT FROM $3
-          AND fuel_type IS NOT DISTINCT FROM $4
-        ORDER BY created_at LIMIT 1`,
-      [
-        plan.engine.description,
-        plan.engine.displacementCc,
-        plan.engine.cylinders,
-        plan.engine.fuelType,
-      ],
-    );
-    const engineId =
-      sameEngine.rows[0]?.id ??
-      (
-        await client.query<{ id: string }>(
-          `INSERT INTO engines (engine_code, name, cylinders, displacement_cc, fuel_type)
-         VALUES (NULL,$1,$2,$3,$4) RETURNING id`,
-          [
-            plan.engine.description,
-            plan.engine.cylinders,
-            plan.engine.displacementCc,
-            plan.engine.fuelType,
-          ],
-        )
-      ).rows[0].id;
-
-    if (engineConfigurationId) {
-      await client.query(
-        `UPDATE engine_configurations SET engine_id=$2, power_hp=$3, power_ps=$4, power_basis=$5,
-                torque_nm=$6, torque_basis=$7, torque_front_nm=$8, torque_rear_nm=$9,
-                electrification=$10, source_id=$11, updated_at=now()
-          WHERE id = $1`,
-        [
-          engineConfigurationId,
-          engineId,
-          plan.engineConfig?.powerHp ?? null,
-          plan.engineConfig?.powerPs ?? null,
-          plan.engineConfig?.powerBasis ?? null,
-          plan.engineConfig?.torqueNm ?? null,
-          plan.engineConfig?.torqueBasis ?? null,
-          plan.engineConfig?.torqueFrontNm ?? null,
-          plan.engineConfig?.torqueRearNm ?? null,
-          plan.engineConfig?.electrification ?? null,
-          sourceId,
-        ],
-      );
-    } else {
-      engineConfigurationId = (
-        await client.query<{ id: string }>(
-          `INSERT INTO engine_configurations
-             (engine_id, power_hp, power_ps, power_basis, torque_nm, torque_basis,
-              torque_front_nm, torque_rear_nm, electrification, verification_status, source_id)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'unverified',$10) RETURNING id`,
-          [
-            engineId,
-            plan.engineConfig?.powerHp ?? null,
-            plan.engineConfig?.powerPs ?? null,
-            plan.engineConfig?.powerBasis ?? null,
-            plan.engineConfig?.torqueNm ?? null,
-            plan.engineConfig?.torqueBasis ?? null,
-            plan.engineConfig?.torqueFrontNm ?? null,
-            plan.engineConfig?.torqueRearNm ?? null,
-            plan.engineConfig?.electrification ?? null,
-            sourceId,
-          ],
-        )
-      ).rows[0].id;
-    }
-  }
-
-  const transmissionId = plan.transmission
-    ? (
-        await client.query<{ id: string }>(
-          `INSERT INTO transmissions (code, type, name) VALUES ($1,$2,$3)
-           ON CONFLICT (code) DO UPDATE SET
-             type = COALESCE(transmissions.type, EXCLUDED.type),
-             name = COALESCE(transmissions.name, EXCLUDED.name)
-           RETURNING id`,
-          [plan.transmission.code, plan.transmission.type, plan.transmission.name],
-        )
-      ).rows[0].id
-    : null;
-
-  const drivetrainId = plan.drivetrain
-    ? (
-        await client.query<{ id: string }>(
-          `INSERT INTO drivetrains (code, name) VALUES ($1,$2)
-           ON CONFLICT (code) DO UPDATE SET name = COALESCE(drivetrains.name, EXCLUDED.name)
-           RETURNING id`,
-          [plan.drivetrain.code, plan.drivetrain.name],
-        )
-      ).rows[0].id
-    : null;
-
-  const present = [engineConfigurationId, transmissionId, drivetrainId].filter(Boolean).length;
-  const powertrainState = present === 3 ? 'complete' : present === 0 ? 'unknown' : 'partial';
 
   // ---------- configuration ----------
   let outcome: 'inserted' | 'updated' | 'unchanged';
@@ -588,9 +617,17 @@ class RowRejected extends Error {
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const fields = schemaFields();
-  const files = datasetFiles(args);
   const counts: Counts = { inserted: 0, updated: 0, unchanged: 0, rejected: 0 };
   const manifest = loadManifest(args);
+  // A named batch replays its own files and nothing else: a file that belongs to another
+  // manifest is not this run's business, which is what lets a batch be replayed after later
+  // batches have landed. The protection stays: a listed file that is missing from disk or does
+  // not match its recorded hash still refuses the run. Without --batch, or when --file or
+  // --make narrows the run, the file set is what the tree holds and the check compares it whole.
+  const files =
+    manifest && !args.file && !args.make
+      ? manifest.files.map((f) => resolve(repoRoot, f.path))
+      : datasetFiles(args);
   let batchSha: string | null = null;
   if (manifest) {
     const check = verifyBatch(

@@ -89,7 +89,16 @@
     "removeFilter": "إزالة الفلتر",
     "photoSource": "المصدر",
     "noDataShort": "لا توجد بيانات بعد",
-    "photoBy": "الصورة: ⁦{author}⁩"
+    "photoBy": "الصورة: ⁦{author}⁩",
+    "trims": {
+      "zero": "لا فئات",
+      "one": "فئة واحدة",
+      "two": "فئتان",
+      "few": "⁦{count}⁩ فئات",
+      "many": "⁦{count}⁩ فئة",
+      "other": "⁦{count}⁩ فئة"
+    },
+    "trimsSourced": "⁦{sourced}⁩ من ⁦{total}⁩ فئات موثّقة بالكامل"
   },
   "car": {
     "back": "كل السيارات",
@@ -128,7 +137,49 @@
     "engEmissions": "معيار الانبعاثات",
     "featuresEmpty": "لا توجد مميزات مسجّلة لهذه السيارة بعد.",
     "sourcesCta": "مصادر البيانات",
-    "noSources": "لا توجد مصادر مسجّلة لهذه السيارة."
+    "noSources": "لا توجد مصادر مسجّلة لهذه السيارة.",
+    "fields": {
+      "body_style": "نوع الهيكل",
+      "fuel_type": "نوع الوقود",
+      "electrification": "نوع الكهربة",
+      "displacement_l": "سعة المحرك (لتر)",
+      "displacement_cc": "سعة المحرك (سم³)",
+      "cylinders": "عدد الأسطوانات",
+      "engine_description": "المحرك",
+      "power_hp": "القوة (حصان)",
+      "power_basis": "أساس القوة",
+      "power_ps": "القوة (⁦PS⁩)",
+      "torque_nm": "العزم (نيوتن.متر)",
+      "torque_basis": "أساس العزم",
+      "torque_front_nm": "عزم المحور الأمامي (نيوتن.متر)",
+      "torque_rear_nm": "عزم المحور الخلفي (نيوتن.متر)",
+      "transmission": "ناقل الحركة",
+      "transmission_code": "رمز ناقل الحركة",
+      "drivetrain": "نظام الدفع",
+      "drivetrain_code": "رمز نظام الدفع",
+      "length_mm": "الطول (مم)",
+      "width_body_mm": "العرض (مم)",
+      "width_with_mirrors_mm": "العرض مع المرايا (مم)",
+      "height_mm": "الارتفاع (مم)",
+      "wheelbase_mm": "قاعدة العجلات (مم)",
+      "fuel_tank_l": "سعة خزان الوقود (لتر)",
+      "seats": "عدد المقاعد",
+      "fuel_consumption_km_per_l": "استهلاك الوقود (كم/لتر)",
+      "kerb_weight_kg": "الوزن الفارغ (كجم)",
+      "boot_capacity_l": "سعة الصندوق (لتر)",
+      "acceleration_0_100_kph_s": "التسارع ٠-١٠٠ كم/س (ثانية)",
+      "top_speed_kph": "السرعة القصوى (كم/س)",
+      "model_year": "سنة الموديل",
+      "price_min": "السعر من",
+      "price_max": "السعر إلى",
+      "price_currency": "العملة"
+    },
+    "trimPick": "الفئة",
+    "trimsTitle": "الفئات",
+    "market": "السوق",
+    "specsTitle": "المواصفات",
+    "sourceLink": "المصدر",
+    "photoRepresentsModel": "الصورة تمثّل هذا الموديل، وليست مطابقة للفئة المعروضة."
   },
   "footer": {
     "note": "السيارات المعروضة بيانات أولية من وثائق الشركات. لا صور قبل ترخيصها."

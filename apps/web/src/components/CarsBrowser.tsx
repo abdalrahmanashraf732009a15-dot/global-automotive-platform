@@ -6,18 +6,15 @@ import { useTranslations } from 'next-intl';
 import { filterByMake } from '@/lib/car-filter';
 import { countKey } from '@/lib/plural';
 import { PHOTO_META } from '@/lib/photo-meta';
-import type { VehicleSummary } from '@/lib/api';
+import type { CatalogueModel } from '@/lib/catalogue';
 import type { PhotoCredit } from '@/lib/car-photos';
 import { FavoriteButton } from './werks/FavoriteButton';
 
-export type CompletenessMap = Record<string, { filled: number; total: number }>;
-
 type Props = {
   locale: string;
-  items: VehicleSummary[];
+  items: CatalogueModel[];
   makes: string[];
   activeMake: string | null;
-  completeness?: CompletenessMap;
   /** The cars the owner's own mockup shows, cut from it; every other car has no
    *  photograph and keeps the text-only card. */
   photos?: Record<string, string>;
@@ -43,22 +40,14 @@ const BODY_MATCH: Record<Exclude<Chip, 'recent' | 'lowKm'>, RegExp> = {
 const THIS_YEAR = new Date().getFullYear();
 const RECENT_FROM = THIS_YEAR - 4;
 
-function matchesChip(v: VehicleSummary, chip: Chip): boolean {
+function matchesChip(v: CatalogueModel, chip: Chip): boolean {
   if (chip === 'recent') return v.year >= RECENT_FROM;
   if (chip === 'lowKm') return true;
   const body = v.bodyStyle ?? '';
   return BODY_MATCH[chip].test(body);
 }
 
-export function CarsListView({
-  locale,
-  items,
-  makes,
-  activeMake,
-  completeness,
-  photos,
-  credits,
-}: Props) {
+export function CarsListView({ locale, items, makes, activeMake, photos, credits }: Props) {
   const t = useTranslations('cars');
   const [model, setModel] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>('newest');
@@ -248,7 +237,6 @@ export function CarsListView({
           <ul className="cat-grid">
             {shown.map((v, i) => {
               const photo = photos?.[v.id];
-              const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
               const credit = credits?.[v.id];
               const href = `/${locale}/cars/${v.id}`;
               return (
@@ -284,7 +272,7 @@ export function CarsListView({
                           make: v.make,
                           model: v.model,
                           year: v.year,
-                          trim: v.trim,
+                          trim: v.trims.length === 1 ? v.trims[0].name : '',
                           photo,
                         }}
                         labelSave={t('save')}
@@ -300,17 +288,12 @@ export function CarsListView({
                           </bdi>
                         </Link>
                       </h2>
-                      {v.trim ? (
-                        /* "MODEL-LEVEL" is the dataset's own placeholder for a row
-                           the source published only at model level, with no trim.
-                           It stays in the data; on the card it reads as a sentence. */
-                        <p
-                          className="v-card-trim"
-                          dir={v.trim === 'MODEL-LEVEL' ? undefined : 'ltr'}
-                        >
-                          {v.trim === 'MODEL-LEVEL' ? t('modelLevel') : v.trim}
-                        </p>
-                      ) : null}
+                      {/* The card is the model, so it says how many trims it holds
+                          instead of printing one of them; the trim is chosen on the
+                          model page. */}
+                      <p className="v-card-trims">
+                        {t(countKey('trims', locale, v.trimCount), { count: v.trimCount })}
+                      </p>
                       <ul className="v-card-chips">
                         <li
                           className="v-chip"
@@ -319,15 +302,12 @@ export function CarsListView({
                           {v.verificationStatus === 'sourced' ? t('sourced') : t('needsSource')}
                         </li>
                         {v.bodyStyle ? <li className="v-chip">{v.bodyStyle}</li> : null}
-                        {c ? (
-                          <li className="v-card-count">
-                            <bdi dir="ltr">
-                              {c.filled}/{c.total}
-                            </bdi>{' '}
-                            {t('specsComplete')}
-                          </li>
-                        ) : null}
                       </ul>
+                      {/* Model level: a per-trim figure on a model card would say
+                          something the card does not claim. */}
+                      <p className="v-card-count">
+                        {t('trimsSourced', { sourced: v.trimsFullySourced, total: v.trimCount })}
+                      </p>
                       {photo ? <p className="v-card-note">{t('photoRepresentsModel')}</p> : null}
                       {credit ? (
                         /* CC BY-SA asks for the author, the licence and a link to

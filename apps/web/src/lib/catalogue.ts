@@ -150,3 +150,175 @@ export function catalogueItems(): CatalogueItem[] {
   }
   return cache;
 }
+
+/* ---------------------------------------------------------------------------
+ * The catalogue shows one card per model, and the trims are chosen inside it.
+ * The owner's decision: a model keeps one card, and the trim is picked within
+ * it. So the grid is 35 models, a photograph appears once per model and never
+ * repeats across cards, and the filters and the result count count models. */
+
+export interface CatalogueTrim {
+  /** The dataset's own trim string, spacing and all. */
+  name: string;
+  /** Position in the model file; the model page selects a trim by this. */
+  index: number;
+  /** Every field this trim carries has a source URL recorded with it. */
+  sourced: boolean;
+  /** The dataset flags at least one field of this trim for a second source. */
+  needsSecondSource: boolean;
+  unavailable: number;
+}
+
+export interface CatalogueModel {
+  /** makeSlug plus the dataset model id: toyota-hilux, mercedes-benz-c-class. */
+  id: string;
+  makeSlug: string;
+  make: string;
+  model: string;
+  /** The model year the dataset records, or 0 when it records none. */
+  year: number;
+  market: string;
+  bodyStyle: string | null;
+  photo?: string;
+  trims: CatalogueTrim[];
+  trimCount: number;
+  /** How many of the model's trims have every field sourced. */
+  trimsFullySourced: number;
+  /** sourced when every trim is fully sourced and none needs a second source. */
+  verificationStatus: 'sourced' | 'partial';
+}
+
+function readModels(): CatalogueModel[] {
+  const datasetDir = join(findDataDir(), 'vehicles');
+  const models: CatalogueModel[] = [];
+  for (const make of readdirSync(datasetDir, { withFileTypes: true })) {
+    if (!make.isDirectory()) continue;
+    const dir = join(datasetDir, make.name);
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      let parsed: ModelFile;
+      try {
+        parsed = JSON.parse(readFileSync(join(dir, file), 'utf8')) as ModelFile;
+      } catch {
+        continue;
+      }
+      const makeSlug = (parsed.make ?? make.name).toLowerCase();
+      const modelId = parsed.id ?? file.replace(/\.json$/, '');
+      const variants = parsed.variants ?? [];
+      if (variants.length === 0) continue;
+      const trims: CatalogueTrim[] = variants.map((variant, index) => {
+        const fields = variant.fields ?? {};
+        const values = Object.entries(fields).filter(
+          ([, f]) => f?.value !== null && f?.value !== undefined,
+        );
+        const name = variant.name ?? '';
+        const needsSecond = (parsed.needs_second_source ?? []).some((n) => n.variant === name);
+        return {
+          name,
+          index,
+          sourced: values.length > 0 && values.every(([, f]) => Boolean(f.source_url)),
+          needsSecondSource: needsSecond,
+          unavailable: variant.unavailable?.length ?? 0,
+        };
+      });
+      /* A year or a body style is published per trim. The card speaks for the
+         model, so it takes the year the file records and shows a body style only
+         when every trim agrees on one. */
+      const years = variants
+        .map((v) => v.fields?.model_year?.value)
+        .filter((y): y is number => typeof y === 'number');
+      const bodies = variants
+        .map((v) => v.fields?.body_style?.value)
+        .filter((b): b is string => typeof b === 'string' && b.length > 0);
+      const oneBody = bodies.length > 0 && new Set(bodies).size === 1 ? bodies[0] : null;
+      const trimsFullySourced = trims.filter((t) => t.sourced && !t.needsSecondSource).length;
+      models.push({
+        id: `${makeSlug}-${modelId}`,
+        makeSlug,
+        make: displayMake(makeSlug),
+        model: parsed.model ?? modelId,
+        year: years.length ? Math.max(...years) : 0,
+        market: parsed.market ?? '',
+        bodyStyle: oneBody,
+        /* One photograph per model: the model's own picture, never the same file
+           on two cards and never a variant's. */
+        photo: MODEL_PHOTOS[modelId],
+        trims,
+        trimCount: trims.length,
+        trimsFullySourced,
+        verificationStatus:
+          trimsFullySourced === trims.length && trims.length > 0 ? 'sourced' : 'partial',
+      });
+    }
+  }
+  models.sort((a, b) => a.make.localeCompare(b.make) || a.model.localeCompare(b.model));
+  return models;
+}
+
+let modelCache: CatalogueModel[] | null = null;
+
+/** Every model in the dataset, one entry each. Never throws: a deployment built
+ *  without the dataset beside the app renders an empty catalogue rather than a 500. */
+export function catalogueModels(): CatalogueModel[] {
+  if (modelCache) return modelCache;
+  try {
+    modelCache = readModels();
+  } catch {
+    modelCache = [];
+  }
+  return modelCache;
+}
+
+/** One model by its catalogue id, for the model page. */
+export function modelById(id: string): CatalogueModel | undefined {
+  return catalogueModels().find((m) => m.id === id);
+}
+
+/** The spec fields a model file carries, for the model page's table.
+ *  Field names stay as the dataset writes them; the page labels them. */
+export type ModelSpec = {
+  field: string;
+  value: string;
+  unit?: string;
+  source?: string;
+  missing: boolean;
+};
+
+export function modelSpecs(id: string, trimIndex: number): ModelSpec[] {
+  const datasetDir = join(findDataDir(), 'vehicles');
+  for (const make of readdirSync(datasetDir, { withFileTypes: true })) {
+    if (!make.isDirectory()) continue;
+    const dir = join(datasetDir, make.name);
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      let parsed: ModelFile;
+      try {
+        parsed = JSON.parse(readFileSync(join(dir, file), 'utf8')) as ModelFile;
+      } catch {
+        continue;
+      }
+      const makeSlug = (parsed.make ?? make.name).toLowerCase();
+      const modelId = parsed.id ?? file.replace(/\.json$/, '');
+      if (`${makeSlug}-${modelId}` !== id) continue;
+      const variant = parsed.variants?.[trimIndex] ?? parsed.variants?.[0];
+      if (!variant) return [];
+      const fields = variant.fields ?? {};
+      const missing = new Set(variant.unavailable ?? []);
+      const rows: ModelSpec[] = [];
+      for (const [field, f] of Object.entries(fields)) {
+        if (f?.value === null || f?.value === undefined) continue;
+        rows.push({
+          field,
+          value: String(f.value),
+          unit: (f as { unit?: string }).unit,
+          source: f.source_url ?? undefined,
+          missing: false,
+        });
+      }
+      for (const field of missing) {
+        if (fields[field]) continue;
+        rows.push({ field, value: '', missing: true });
+      }
+      return rows;
+    }
+  }
+  return [];
+}

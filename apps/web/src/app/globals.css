@@ -4703,6 +4703,11 @@ footer {
 .v-card-name a:hover {
   color: var(--v-red-accent);
 }
+.v-card-trims {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v-fg-4);
+}
 .v-card-trim {
   margin: 0;
   font-family: var(--v-font-latin);
@@ -4780,5 +4785,81 @@ footer {
   }
   .v-band h1 {
     font-size: 32px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The model page: the catalogue card's model, with its trims and their specs. */
+.model-body {
+  display: grid;
+  gap: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+.model-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--v-card);
+  border: 1px solid var(--v-card-line);
+  border-radius: var(--v-r-card);
+}
+.model-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.model-h2 {
+  margin: 26px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--v-fg-2);
+}
+.model-trims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-trims a {
+  text-decoration: none;
+}
+.model-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+.model-spec {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--v-card-line);
+}
+.model-spec dt {
+  font-size: 14px;
+  color: var(--v-fg-4);
+}
+.model-spec dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--v-fg-2);
+}
+.model-missing {
+  color: var(--v-fg-6);
+}
+.model-back {
+  justify-self: start;
+  margin-top: 24px;
+  color: var(--v-fg-3);
+}
+@media (max-width: 900px) {
+  .model-specs {
+    grid-template-columns: 1fr;
   }
 }

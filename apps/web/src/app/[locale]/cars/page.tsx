@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { catalogueItems } from '@/lib/catalogue';
+import { catalogueModels } from '@/lib/catalogue';
 import CarsBrowser from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
 import { MobileTabBar } from '@/components/werks/MobileTabBar';
-import { completenessByModel } from '@/lib/completeness';
 import { creditsFor } from '@/lib/car-photos';
 import { PHOTO_META } from '@/lib/photo-meta';
 
@@ -37,8 +36,8 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('cars');
   /* The dataset is the catalogue. The API used to return a slice of it, which is
      why the site showed twelve cars while the repository held eighty-two. */
-  const items = catalogueItems();
-  const completeness = completenessByModel();
+  /* One card per model, as the owner chose: 35 cards, the trim is picked inside. */
+  const items = catalogueModels();
   const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
 
   const photos: Record<string, string> = {};
@@ -71,7 +70,6 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           locale={locale}
           items={items}
           makes={makes}
-          completeness={completeness}
           photos={photos}
           credits={credits}
         />

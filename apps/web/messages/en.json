@@ -89,7 +89,12 @@
     "removeFilter": "Remove filter",
     "photoSource": "Source",
     "noDataShort": "No data yet",
-    "photoBy": "Photo: {author}"
+    "photoBy": "Photo: {author}",
+    "trims": {
+      "one": "1 trim",
+      "other": "{count} trims"
+    },
+    "trimsSourced": "{sourced} of {total} trims fully sourced"
   },
   "car": {
     "back": "All cars",
@@ -128,7 +133,49 @@
     "engEmissions": "Emissions standard",
     "featuresEmpty": "No features are recorded for this car yet.",
     "sourcesCta": "Data sources",
-    "noSources": "No sources are recorded for this car."
+    "noSources": "No sources are recorded for this car.",
+    "fields": {
+      "body_style": "Body style",
+      "fuel_type": "Fuel type",
+      "electrification": "Electrification",
+      "displacement_l": "Displacement (L)",
+      "displacement_cc": "Displacement (cc)",
+      "cylinders": "Cylinders",
+      "engine_description": "Engine",
+      "power_hp": "Power (hp)",
+      "power_basis": "Power basis",
+      "power_ps": "Power (PS)",
+      "torque_nm": "Torque (Nm)",
+      "torque_basis": "Torque basis",
+      "torque_front_nm": "Front torque (Nm)",
+      "torque_rear_nm": "Rear torque (Nm)",
+      "transmission": "Transmission",
+      "transmission_code": "Transmission code",
+      "drivetrain": "Drivetrain",
+      "drivetrain_code": "Drivetrain code",
+      "length_mm": "Length (mm)",
+      "width_body_mm": "Width (mm)",
+      "width_with_mirrors_mm": "Width with mirrors (mm)",
+      "height_mm": "Height (mm)",
+      "wheelbase_mm": "Wheelbase (mm)",
+      "fuel_tank_l": "Fuel tank (L)",
+      "seats": "Seats",
+      "fuel_consumption_km_per_l": "Fuel economy (km/L)",
+      "kerb_weight_kg": "Kerb weight (kg)",
+      "boot_capacity_l": "Boot capacity (L)",
+      "acceleration_0_100_kph_s": "0-100 km/h (s)",
+      "top_speed_kph": "Top speed (km/h)",
+      "model_year": "Model year",
+      "price_min": "Price from",
+      "price_max": "Price to",
+      "price_currency": "Currency"
+    },
+    "trimPick": "Trim",
+    "trimsTitle": "Trims",
+    "market": "Market",
+    "specsTitle": "Specifications",
+    "sourceLink": "Source",
+    "photoRepresentsModel": "The photo represents the model. Trim details can differ."
   },
   "footer": {
     "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."

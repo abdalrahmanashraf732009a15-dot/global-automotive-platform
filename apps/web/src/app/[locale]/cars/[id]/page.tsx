@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getVehicle, listVehicles } from '@/lib/api';
+import { catalogueModels, modelById, modelSpecs } from '@/lib/catalogue';
+import ModelView from '@/components/ModelView';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { CarSpecTabs, type SpecTab } from '@/components/werks/CarSpecTabs';
@@ -17,14 +19,29 @@ type P = { params: Promise<{ locale: string; id: string }> };
 export const revalidate = 60;
 export async function generateStaticParams() {
   const { items } = await listVehicles();
-  return items.flatMap((v) => [
-    { locale: 'ar', id: v.id },
-    { locale: 'en', id: v.id },
+  /* The catalogue's own ids come from the dataset, not the API: one id per model,
+     because the catalogue now shows one card per model. */
+  const modelIds = catalogueModels().map((m) => m.id);
+  const ids = [...new Set([...items.map((v) => v.id), ...modelIds])];
+  return ids.flatMap((id) => [
+    { locale: 'ar', id },
+    { locale: 'en', id },
   ]);
 }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
+  const model = modelById(id);
+  if (model) {
+    const title = `${model.year ? `${model.year} ` : ''}${model.make} ${model.model}`;
+    return {
+      title,
+      alternates: {
+        canonical: `/${locale}/cars/${id}`,
+        languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
+      },
+    };
+  }
   const v = await getVehicle(id);
   if (!v) return {};
   const title = `${v.year} ${v.make} ${v.model}`;
@@ -58,9 +75,31 @@ function ownerPhoto(make: string, model: string): string | undefined {
   return undefined;
 }
 
-export default async function Car({ params }: P) {
+export default async function Car({
+  params,
+  searchParams,
+}: P & { searchParams: Promise<{ trim?: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+  /* A dataset model renders from the dataset; anything else keeps the API path
+     below untouched. */
+  const model = modelById(id);
+  if (model) {
+    const { trim } = await searchParams;
+    const requested = Number(trim ?? 0);
+    const trimIndex =
+      Number.isInteger(requested) && requested >= 0 && requested < model.trims.length
+        ? requested
+        : 0;
+    return (
+      <ModelView
+        locale={locale}
+        model={model}
+        specs={modelSpecs(id, trimIndex)}
+        trimIndex={trimIndex}
+      />
+    );
+  }
   const v = await getVehicle(id);
   if (!v) notFound();
   const t = await getTranslations('car');

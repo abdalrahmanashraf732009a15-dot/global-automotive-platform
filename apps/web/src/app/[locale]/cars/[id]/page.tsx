@@ -77,7 +77,7 @@ export default async function Car({ params }: P) {
         </bdi>
       </h1>
       <p>
-        <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
+        <bdi>{v.variant}</bdi> · <bdi>{v.market}</bdi>
       </p>
       <p>{t('noMedia')}</p>
       <table>

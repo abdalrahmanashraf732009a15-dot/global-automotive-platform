@@ -1,35 +1,30 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listMarkets, listVehicles } from '@/lib/markets';
-import CarsBrowser from '@/components/CarsBrowser';
-import { MarketFilter } from '@/components/MarketFilter';
+import { listBrands, listVehicles } from '@/lib/api';
+import { listMarkets } from '@/lib/markets';
+import { parseVehicleQuery } from '@/lib/vehicle-query';
 import PageShell from '@/components/PageShell';
-import { completenessByModel } from '@/lib/completeness';
+import { MarketFilter } from '@/components/MarketFilter';
+import VehicleFilters from '@/components/VehicleFilters';
+import VehicleResults from '@/components/VehicleResults';
 
-type P = { params: Promise<{ locale: string; code: string }> };
+type P = {
+  params: Promise<{ locale: string; code: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 /**
- * One statically generated page per market in scope, with that market's rows baked in at
- * build time. The catalogue's market filter is links between these pages, so the filter works
- * without JavaScript and costs the existing /cars page nothing.
- *
- * Rows come from the API with `market=<code>`, which filters in SQL: a page for one market
- * cannot show another market's car, and it never mixes their specifications.
+ * One market's slice of the catalogue. The market is the route, not a filter: it is pinned in
+ * the query before the API is called, so no query string can make this page show another
+ * market's cars or mix their specifications. The other filters still work here and still run
+ * in SQL, inside that market.
  */
-export const revalidate = 60;
-
-export async function generateStaticParams() {
-  const markets = await listMarkets();
-  return markets
-    .filter((m) => m.inScope)
-    .flatMap((m) => [
-      { locale: 'ar', code: m.code.toLowerCase() },
-      { locale: 'en', code: m.code.toLowerCase() },
-    ]);
-}
-
-export async function generateMetadata({ params }: P): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; code: string }>;
+}): Promise<Metadata> {
   const { locale, code } = await params;
   const markets = await listMarkets();
   const market = markets.find((m) => m.code.toLowerCase() === code.toLowerCase());
@@ -44,16 +39,16 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   };
 }
 
-export default async function MarketCars({ params }: P) {
+export default async function MarketCars({ params, searchParams }: P) {
   const { locale, code } = await params;
   setRequestLocale(locale);
   const markets = await listMarkets();
   const market = markets.find((m) => m.code.toLowerCase() === code.toLowerCase());
   if (!market) notFound();
   const t = await getTranslations('cars');
-  const { items } = await listVehicles({ market: market.code });
-  const completeness = completenessByModel();
-  const makes = [...new Set(items.map((v) => v.make))];
+  const query = parseVehicleQuery(await searchParams, { market: market.code });
+  const [data, brands] = await Promise.all([listVehicles(query), listBrands()]);
+  const basePath = `/${locale}/cars/market/${code}`;
   return (
     <PageShell>
       <h1>
@@ -61,7 +56,8 @@ export default async function MarketCars({ params }: P) {
       </h1>
       <MarketFilter locale={locale} markets={markets} activeCode={market.code} />
       {market.hasData ? null : <p>{t('marketNoData')}</p>}
-      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      <VehicleFilters basePath={basePath} query={query} brands={brands} />
+      <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />
     </PageShell>
   );
 }

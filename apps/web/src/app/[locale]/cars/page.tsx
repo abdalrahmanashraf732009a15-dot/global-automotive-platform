@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listVehicles } from '@/lib/api';
-import CarsBrowser from '@/components/CarsBrowser';
+import { listBrands, listVehicles } from '@/lib/api';
+import { listMarkets } from '@/lib/markets';
+import { parseVehicleQuery } from '@/lib/vehicle-query';
 import PageShell from '@/components/PageShell';
-import { completenessByModel } from '@/lib/completeness';
+import VehicleFilters from '@/components/VehicleFilters';
+import VehicleResults from '@/components/VehicleResults';
 
-export function generateStaticParams() {
-  return [{ locale: 'ar' }, { locale: 'en' }];
-}
-
-export const revalidate = 60;
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export async function generateMetadata({
   params,
@@ -28,29 +29,38 @@ export async function generateMetadata({
   };
 }
 
-// Static page (like the car detail page): async server pages get their
-// metadata streamed into <body>, which Lighthouse (and HTML-limited bots)
-// never see. The ?make= filter runs client-side in CarsBrowser, which also
-// makes it work on the static Netlify export where no server exists.
-//
-// No Suspense boundary here on purpose. useSearchParams suspends during
-// prerender, so wrapping the list in a boundary shipped the fallback as the
-// HTML and made React replace that whole subtree at hydration; the replacement
-// was charged to the largest-contentful paint of the first card heading
-// (observed 221 ms, simulated 3321 ms, docs/reports/PERFORMANCE-AUDIT.md).
-// CarsBrowser reads ?make= after mount instead, so the prerendered HTML is the
-// final DOM.
-export default async function Cars({ params }: { params: Promise<{ locale: string }> }) {
+/**
+ * The catalogue, filtered by the URL and answered by the API.
+ *
+ * Every filter in the query string becomes a SQL filter: q, make, market, fuel, transmission,
+ * bodyStyle, year and sort, with take and skip as the page boundary. Nothing here filters a
+ * list it has already fetched, so a car on page four is found by a query rather than missed
+ * because it was not on page one.
+ *
+ * The page reads searchParams, so it is rendered per request instead of prerendered. The list
+ * is the API's answer to a URL; a build-time copy of it would answer a different question.
+ */
+export default async function Cars({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('cars');
-  const { items } = await listVehicles();
-  const completeness = completenessByModel();
-  const makes = [...new Set(items.map((v) => v.make))];
+  const query = parseVehicleQuery(await searchParams);
+  const [data, brands, markets] = await Promise.all([
+    listVehicles(query),
+    listBrands(),
+    listMarkets(),
+  ]);
+  const basePath = `/${locale}/cars`;
   return (
     <PageShell>
       <h1>{t('title')}</h1>
-      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      <VehicleFilters
+        basePath={basePath}
+        query={query}
+        brands={brands}
+        markets={markets.filter((m) => m.inScope)}
+      />
+      <VehicleResults locale={locale} basePath={basePath} query={query} data={data} />
     </PageShell>
   );
 }

@@ -1,13 +1,42 @@
+export interface StartingPrice {
+  currency: string;
+  amountMin: number | null;
+  amountMax: number | null;
+  priceKind: string;
+  /** True only when the source calls the figure a starting price, which is when a card may
+   *  say "from". A distributor's figure never stands in for the brand's own. */
+  isStarting: boolean;
+}
+
 export interface VehicleSummary {
   id: string;
   make: string;
+  makeSlug: string;
   model: string;
+  modelSlug: string;
   /** null when the manufacturer's page prints no model year for this row. */
   year: number | null;
-  trim: string;
+  variant: string;
   bodyStyle: string | null;
+  powertrainState: string;
+  storedContentLevel: number;
   contentLevel: number;
   verificationStatus: string;
+  specsKnown: number;
+  specsTotal: number;
+  startingPrice?: StartingPrice;
+}
+
+export interface VehicleList {
+  items: VehicleSummary[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+export interface BrandSummary {
+  slug: string;
+  name: string;
 }
 export interface VehicleDetail extends VehicleSummary {
   market: string;
@@ -16,15 +45,24 @@ export interface VehicleDetail extends VehicleSummary {
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];
 }
+import { buildVehicleSearchParams, type VehicleQuery } from './vehicle-query';
+
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
 
-export async function listVehicles(
-  make?: string,
-): Promise<{ items: VehicleSummary[]; total: number }> {
-  const q = make ? `?make=${encodeURIComponent(make)}` : '';
-  const r = await fetch(`${base()}/vehicles${q}`, { next: { revalidate: 60 } });
+/** The catalogue, filtered in SQL. Every filter and the page boundary go to the API; nothing
+ *  here trims a list the browser already holds. */
+export async function listVehicles(query: VehicleQuery = {}): Promise<VehicleList> {
+  const search = buildVehicleSearchParams(query);
+  const r = await fetch(`${base()}/vehicles?${search}`, { cache: 'no-store' });
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
+}
+
+export async function listBrands(): Promise<BrandSummary[]> {
+  const r = await fetch(`${base()}/vehicles/brands`, { next: { revalidate: 60 } });
+  if (!r.ok) throw new Error(`API /vehicles/brands ${r.status}`);
+  const body = (await r.json()) as { brands: BrandSummary[] };
+  return body.brands;
 }
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
   const r = await fetch(`${base()}/vehicles/${id}`, { next: { revalidate: 60 } });

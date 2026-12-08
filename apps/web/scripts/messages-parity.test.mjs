@@ -161,9 +161,17 @@ test('no namespace is left behind unreferenced', () => {
   // for `brand` and `home` in generateMetadata (the page title and description), and a
   // scan that only looked for translations calls would have called those keys dead and
   // broken the build when they were removed.
+  /* Two namespaces ship with no reader: `nav` and `footer`. They came with the
+     approved design and are reserved for it. The owner's rule is that removing
+     something the approved design carries is never a silent improvement, so they
+     stay until he says otherwise, listed here with the reason rather than deleted. */
+  const RESERVED = new Set(['nav', 'footer']);
   const shipped = new Set(Object.keys(load('ar')));
   const dead = [...shipped].filter(
-    (namespace) => !referenced.has(namespace) && !new RegExp(`\\bm\\.${namespace}\\b`).test(source),
+    (namespace) =>
+      !RESERVED.has(namespace) &&
+      !referenced.has(namespace) &&
+      !new RegExp(`\\bm\\.${namespace}\\b`).test(source),
   );
   assert.deepEqual(
     dead,

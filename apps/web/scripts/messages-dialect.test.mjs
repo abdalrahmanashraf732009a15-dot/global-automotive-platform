@@ -47,6 +47,10 @@ const NOT_PROSE = [
   /^werks\.(brandName|langShort|footer\.rights)$/,
   /^studio\.(testSport|testSuv)$/,
   /^studioMeasure\.diagWebgl2?$/,
+  // A language switch names the language it leads to in that language, so the Arabic
+  // file carries the Latin word "English" on purpose. nav is a reserved namespace
+  // with no reader yet; it keeps the same value the header uses.
+  /^nav\.language$/,
 ];
 
 test('no message carries a dialect form from the reviewed list', () => {

@@ -1,5 +1,11 @@
 {
   "brand": "YOUR CAR",
+  "nav": {
+    "home": "Home",
+    "cars": "Cars",
+    "language": "العربية",
+    "studio": "Studio"
+  },
   "home": {
     "title": "Verified car data, with the source on every number",
     "lead": "Specs come from manufacturer documents. Photos and 3D models appear only when their licence is approved.",
@@ -110,6 +116,9 @@
     "featuresEmpty": "No features are recorded for this car yet.",
     "sourcesCta": "Data sources",
     "noSources": "No sources are recorded for this car."
+  },
+  "footer": {
+    "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
   },
   "studio": {
     "title": "Studio (3D spike)",

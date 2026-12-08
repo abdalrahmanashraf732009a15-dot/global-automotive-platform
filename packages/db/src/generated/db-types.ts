@@ -835,6 +835,10 @@ export interface VehicleConfigurations {
   id: Generated<string>;
   is_default: Generated<boolean>;
   powertrain_state: Generated<PowertrainState>;
+  /**
+   * where the row lives: production_year_id|trim_kind|trim name. Identity for imports; dataset_row_id is the fingerprint of the values it was last written from
+   */
+  row_identity: string;
   source_id: string | null;
   transmission_id: string | null;
   trim_id: string;

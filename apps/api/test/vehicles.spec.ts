@@ -355,8 +355,8 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
 
     // The second record stores 2, which is what its own evidence allows.
     await db.query(
-      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status)
-       VALUES ($1,$2,$3,$4,$5,true,2,'verified')`,
+      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, row_identity)
+       VALUES ($1,$2,$3,$4,$5,true,2,'verified',format('%s|seed|%s|%s|%s',$2::uuid,$3::uuid,$4::uuid,$5::uuid))`,
       [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain],
     );
 

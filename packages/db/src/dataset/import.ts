@@ -112,11 +112,45 @@ function readOrNull(path: string): string | null {
 
 type Counts = { inserted: number; updated: number; unchanged: number; rejected: number };
 
+/** A row's identity: where it lives, not what it says. Two rows with the same identity are the
+ *  same car, so a corrected value updates the row it belongs to instead of arriving as a new
+ *  one. Kept byte-identical to migration 0013's backfill. */
+export function rowIdentityOf(productionYearId: string, variantName: string | null): string {
+  return `${productionYearId}|named_trim|${variantName ?? ''}`;
+}
+
+/** A model-level row has no trim name. Its identity is the powertrain triple that defines it,
+ *  which for these rows is empty, so a production year holding more than one of them cannot be
+ *  told apart by it and the fingerprint has to separate them. `shared` is that count. */
+export function modelLevelIdentityOf(
+  productionYearId: string,
+  datasetRowId: string,
+  shared: boolean,
+): string {
+  const triple = `${productionYearId}|model_level|||`;
+  return shared ? `${triple}|#${datasetRowId}` : triple;
+}
+
+async function findByIdentity(
+  client: pg.Client,
+  rowIdentity: string,
+): Promise<{ id: string; trim_id: string; engine_configuration_id: string | null } | null> {
+  const r = await client.query<{
+    id: string;
+    trim_id: string;
+    engine_configuration_id: string | null;
+  }>(`SELECT id, trim_id, engine_configuration_id FROM vehicle_configurations WHERE row_identity = $1`, [
+    rowIdentity,
+  ]);
+  return r.rows[0] ?? null;
+}
+
 /** One row, written inside a savepoint so a constraint refusal costs that row and nothing
  *  else. Returns 'inserted' | 'updated' | 'unchanged'. */
 async function writePlan(
   client: pg.Client,
   plan: RowPlan,
+  seenIdentities: Set<string> | null = null,
 ): Promise<'inserted' | 'updated' | 'unchanged'> {
   // ---------- provenance ----------
   const source = await client.query<{ id: string }>(
@@ -224,15 +258,35 @@ async function writePlan(
   }
 
   // ---------- is this row already here? ----------
-  const existing = await client.query<{
-    id: string;
-    trim_id: string;
-    engine_configuration_id: string | null;
-  }>(
-    `SELECT id, trim_id, engine_configuration_id FROM vehicle_configurations WHERE dataset_row_id = $1`,
-    [plan.datasetRowId],
-  );
-  const existingConfig = existing.rows[0] ?? null;
+  // By identity, not by fingerprint: a corrected value must update the row it belongs to.
+  const plainIdentity =
+    plan.trimKind === 'named_trim'
+      ? rowIdentityOf(productionYearId, plan.variantName)
+      : modelLevelIdentityOf(productionYearId, plan.datasetRowId, false);
+  let rowIdentity = plainIdentity;
+  let existingConfig = await findByIdentity(client, rowIdentity);
+  if (!existingConfig && plan.trimKind === 'model_level') {
+    const siblings = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n
+         FROM vehicle_configurations vc JOIN trims t ON t.id = vc.trim_id
+        WHERE t.production_year_id = $1 AND t.trim_kind = 'model_level'`,
+      [productionYearId],
+    );
+    if ((siblings.rows[0]?.n ?? 0) > 0) {
+      rowIdentity = modelLevelIdentityOf(productionYearId, plan.datasetRowId, true);
+      existingConfig = await findByIdentity(client, rowIdentity);
+    }
+  }
+  if (seenIdentities) {
+    if (seenIdentities.has(rowIdentity)) {
+      throw new RowRejected(
+        'duplicate_in_batch',
+        `this batch carries two rows for the same trim "${plan.variantName ?? '-'}" in the same model year; one car, one row`,
+        { row_identity: rowIdentity },
+      );
+    }
+    seenIdentities.add(rowIdentity);
+  }
 
   // ---------- trim ----------
   let trimId: string;
@@ -388,10 +442,11 @@ async function writePlan(
     const updated = await client.query<{ id: string }>(
       `UPDATE vehicle_configurations SET
          trim_id = $2, engine_configuration_id = $3, transmission_id = $4, drivetrain_id = $5,
-         powertrain_state = $6, source_id = $7, updated_at = now()
+         powertrain_state = $6, source_id = $7, dataset_row_id = $8, updated_at = now()
        WHERE id = $1
-         AND (trim_id, engine_configuration_id, transmission_id, drivetrain_id, powertrain_state)
-             IS DISTINCT FROM ($2::uuid, $3::uuid, $4::uuid, $5::uuid, $6::powertrain_state)
+         AND (trim_id, engine_configuration_id, transmission_id, drivetrain_id, powertrain_state,
+              dataset_row_id)
+             IS DISTINCT FROM ($2::uuid, $3::uuid, $4::uuid, $5::uuid, $6::powertrain_state, $8::text)
        RETURNING id`,
       [
         existingConfig.id,
@@ -401,6 +456,7 @@ async function writePlan(
         drivetrainId,
         powertrainState,
         sourceId,
+        plan.datasetRowId,
       ],
     );
     outcome = updated.rows[0] ? 'updated' : 'unchanged';
@@ -408,8 +464,9 @@ async function writePlan(
     const inserted = await client.query<{ id: string }>(
       `INSERT INTO vehicle_configurations
          (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default,
-          content_level, verification_status, source_id, powertrain_state, dataset_row_id)
-       VALUES ($1,$2,$3,$4,true,1,$5,$6,$7,$8) RETURNING id`,
+          content_level, verification_status, source_id, powertrain_state, dataset_row_id,
+          row_identity)
+       VALUES ($1,$2,$3,$4,true,1,$5,$6,$7,$8,$9) RETURNING id`,
       [
         trimId,
         engineConfigurationId,
@@ -419,6 +476,7 @@ async function writePlan(
         sourceId,
         powertrainState,
         plan.datasetRowId,
+        rowIdentity,
       ],
     );
     configurationId = inserted.rows[0].id;
@@ -592,6 +650,8 @@ async function main(): Promise<void> {
       await client.query('BEGIN');
     }
 
+    // One set for the whole run: a duplicate inside one batch is refused rather than merged.
+    const seenIdentities = new Set<string>();
     for (const file of files) {
       const rel = relative(repoRoot, file);
       let model: DatasetModel;
@@ -627,7 +687,7 @@ async function main(): Promise<void> {
         }
         await client.query('SAVEPOINT row');
         try {
-          const outcome = await writePlan(client, planned.plan);
+          const outcome = await writePlan(client, planned.plan, seenIdentities);
           await client.query('RELEASE SAVEPOINT row');
           counts[outcome] += 1;
         } catch (error) {

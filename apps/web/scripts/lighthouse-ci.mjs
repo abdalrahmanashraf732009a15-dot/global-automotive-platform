@@ -27,11 +27,13 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  rmSync,
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
 import { formatMetric, metricUnit } from './lighthouse-format.mjs';
+import { describeUrl } from './lh-diagnostics.mjs';
 import { measureUrl } from './run-measure.mjs';
 import {
   REQUIRED_PASSING,
@@ -96,8 +98,13 @@ mkdirSync(reportDir, { recursive: true });
 // and read as if this run had measured it. The directory is emptied first, so
 // every lh_*.json in the artifact was produced by the run that uploaded it.
 for (const f of readdirSync(reportDir)) {
-  if (/^lh_.*\.json$/.test(f) || f === 'gate-summary.json') unlinkSync(join(reportDir, f));
+  if (/^lh_.*\.json$/.test(f) || f === 'gate-summary.json' || f === 'lh-diagnostics.json') {
+    unlinkSync(join(reportDir, f));
+  }
 }
+// The traces of an earlier run would read as this run's, so the directory is
+// emptied for the same reason the reports are.
+rmSync(join(reportDir, 'traces'), { recursive: true, force: true });
 // One set of options for every run, so the five readings are the same
 // measurement repeated and can be compared with each other.
 const lighthouseOptions = {
@@ -146,13 +153,17 @@ const gate = {
   failed: false,
   urls: [],
 };
+// The same readings, described instead of scored: the LCP element, its four
+// subparts, the machine's benchmarkIndex. It is written next to the gate summary
+// and changes nothing in it.
+const diagnostics = { urls: [] };
 const metricIds = Object.keys(cfg.metricThresholds ?? {});
 try {
   for (const path of cfg.urls) {
     const url = cfg.baseUrl.replace(/\/$/, '') + path;
     // Run 1 is the first visit: nothing is run before it, nothing is thrown away
     // after it, and no pass is repeated because its reading was not liked.
-    const { lhrs, files } = await measureUrl({
+    const { lhrs, files, assets } = await measureUrl({
       path,
       url,
       runs,
@@ -219,6 +230,17 @@ try {
       );
     }
     gate.urls.push({ url: path, reports: files, metrics, categories });
+    const described = describeUrl(path, lhrs);
+    for (const r of described.readings) {
+      console.log(
+        `${path} run ${r.run}: LCP ${r.lcpMs} ms on ${r.lcpElement ?? 'no element'}; ` +
+          `subparts ${JSON.stringify(r.subpartsMs)}; benchmarkIndex ${r.benchmarkIndex}`,
+      );
+    }
+    console.log(
+      `${path}: ${assets.length} raw artifacts written (trace and DevTools log per pass)`,
+    );
+    diagnostics.urls.push(described);
   }
 } finally {
   proc.kill('SIGKILL');
@@ -226,6 +248,10 @@ try {
 const markdown = renderSummaryMarkdown(gate);
 console.log(`\n${markdown}`);
 writeFileSync(join(reportDir, 'gate-summary.json'), JSON.stringify(gate, null, 2));
+writeFileSync(
+  join(reportDir, 'lh-diagnostics.json'),
+  JSON.stringify({ commit: gate.commit, environment: gate.environment, ...diagnostics }, null, 2),
+);
 // The job summary is where a reviewer reads the result, and it is written from
 // the same records as the artifact.
 if (process.env.GITHUB_STEP_SUMMARY) {

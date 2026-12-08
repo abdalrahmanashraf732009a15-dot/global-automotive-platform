@@ -4,7 +4,7 @@
  * The API specs run on the five seeded vehicles, which is the right fixture for them and no
  * evidence at all about the importer's output. This script is the other half: it assumes
  * DATABASE_URL points at a database the importer filled from data/vehicles, calls the running
- * API over HTTP, and checks the three things the catalogue must do with real data in it.
+ * API over HTTP, and checks the four things the catalogue must do with real data in it.
  *
  *   node tools/ci/check-imported-catalogue.mjs http://localhost:4000
  *
@@ -41,7 +41,19 @@ check(
   `total ${arabic.total}, models ${arabicModels.join(',')}`,
 );
 
-// 2. A filter reaches a car that the first page does not show: filtering happens in the
+// 2. The same name as a shopper types it, without the hyphen the page prints. Nissan's
+// Egyptian page titles the car إكس تريل while the Saudi and UAE pages print إكس-تريل and
+// أكس-تريل, and a shopper does not reproduce the hyphen. The normalisation reads a hyphen as a
+// space, so the three forms are one needle; if it stops doing that, this fails.
+const spaced = await get(`/vehicles?q=${encodeURIComponent('إكس تريل')}`);
+const spacedModels = [...new Set(spaced.items.map((v) => v.model))];
+check(
+  'a printed name typed without its hyphen still finds the car',
+  spacedModels.includes('X-Trail'),
+  `total ${spaced.total}, models ${spacedModels.join(',')}`,
+);
+
+// 3. A filter reaches a car that the first page does not show: filtering happens in the
 // database over the whole catalogue, not over the page the browser already has.
 const page1 = await get('/vehicles?take=5');
 const onPage1 = new Set(page1.items.map((v) => v.id));
@@ -63,7 +75,7 @@ check(
     : 'no brand had a car off page 1',
 );
 
-// 3. A search never crosses markets: the market-filtered answer is a subset of the unfiltered
+// 4. A search never crosses markets: the market-filtered answer is a subset of the unfiltered
 // one, and the unfiltered one really does hold cars from other markets.
 const allPatrol = await get(`/vehicles?q=patrol&take=100`);
 const aePatrol = await get(`/vehicles?q=patrol&market=AE&take=100`);

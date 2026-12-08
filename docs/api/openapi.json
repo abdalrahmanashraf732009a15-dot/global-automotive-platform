@@ -1729,6 +1729,14 @@
             "type": "string",
             "nullable": true
           },
+          "marketCode": {
+            "type": "string",
+            "description": "Market code, for example \"EG\""
+          },
+          "marketName": {
+            "type": "string",
+            "description": "Market name in English, for example \"Egypt\""
+          },
           "model": {
             "type": "string"
           },
@@ -1789,6 +1797,8 @@
           "make",
           "makeSlug",
           "makeNameAr",
+          "marketCode",
+          "marketName",
           "model",
           "modelSlug",
           "modelNameAr",
@@ -2151,6 +2161,14 @@
             "type": "string",
             "nullable": true
           },
+          "marketCode": {
+            "type": "string",
+            "description": "Market code, for example \"EG\""
+          },
+          "marketName": {
+            "type": "string",
+            "description": "Market name in English, for example \"Egypt\""
+          },
           "model": {
             "type": "string"
           },
@@ -2258,6 +2276,8 @@
           "make",
           "makeSlug",
           "makeNameAr",
+          "marketCode",
+          "marketName",
           "model",
           "modelSlug",
           "modelNameAr",

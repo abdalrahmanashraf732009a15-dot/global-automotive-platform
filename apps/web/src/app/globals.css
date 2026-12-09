@@ -3176,3 +3176,16 @@ input {
   padding: 2px 10px;
   font-weight: 700;
 }
+
+/* On a phone the fixed label column ate almost the whole table, leaving the car
+   columns a few pixels wide. Below 720px the table keeps its natural widths and
+   scrolls inside its own frame instead of crushing the columns. */
+@media (max-width: 720px) {
+  .cmp-table {
+    table-layout: auto;
+    min-width: 560px;
+  }
+  .cmp-table col.cmp-col-label {
+    width: auto;
+  }
+}

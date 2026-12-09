@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { listVehicles } from '@/lib/api';
@@ -6,6 +7,22 @@ import { LoginForm } from './LoginForm';
 
 // Session-gated: never prerender this route at build time.
 export const dynamic = 'force-dynamic';
+
+/* This is the admin console's sign-in, not a public user login: accounts are
+ * excluded from Phase 1. It is not linked from the public navigation and it is
+ * not indexed, so a visitor never lands here by accident. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'admin.login' as never });
+  return {
+    title: t('title' as never),
+    robots: { index: false, follow: false },
+  };
+}
 
 /** The sign-in screen, laid out like the reference: a dark brand panel on the
  *  reading side and the form card beside it.

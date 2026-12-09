@@ -612,103 +612,35 @@
       "allCars": "All cars",
       "missingPhoto": "No photograph yet",
       "priceUnavailable": "Price unavailable",
-      "emptyBody": "No markets are published yet."
+      "emptyBody": "No markets are published yet.",
+      "availableNow": "Markets available today",
+      "expansionNote": "Market coverage grows in steps: new markets are added once their data is prepared and verified."
     },
     "workshops": {
-      "title": "Workshops & services",
-      "lead": "Documented maintenance and tuning workshops, with what they actually offer and what they do not.",
+      "title": "Workshops and services",
+      "lead": "Documented maintenance and setup workshops, with what they do and what they do not.",
       "crumbHome": "Home",
-      "crumb": "Workshops & services",
-      "fields": [
-        {
-          "label": "Country",
-          "options": ["All countries", "Egypt"]
-        },
-        {
-          "label": "City",
-          "options": ["All cities", "Cairo", "Giza", "Alexandria"]
-        },
-        {
-          "label": "Radius",
-          "options": ["Any radius", "5 km", "15 km", "50 km"]
-        }
-      ],
-      "searchLabel": "Search",
-      "searchPlaceholder": "Workshop or service name",
-      "search": "Search",
-      "countLabel": "documented workshops",
-      "barNote": "The filters sit where the design puts them but they are disabled: no workshop is published yet, so there is nothing to filter.",
-      "railTitle": "Filter workshops",
-      "railNote": "Every count is zero because no workshop is documented in the database yet.",
-      "rail": [
-        {
-          "title": "Service type",
-          "items": ["Scheduled maintenance", "Mechanical", "Electrical", "Body and paint", "Tuning"]
-        },
-        {
-          "title": "Verification",
-          "items": ["Source verified", "Under review"]
-        },
-        {
-          "title": "City",
-          "items": ["Cairo", "Giza", "Alexandria", "Menoufia"]
-        }
-      ],
+      "crumb": "Workshops and services",
       "state": {
-        "title": "The workshop directory is empty",
-        "body": "No workshop is published and there are no ratings. A workshop appears only after its services and sources are documented, and once the table and the API exist."
-      }
+        "title": "No workshops are published yet",
+        "body": "Workshops appear once their data is verified and approved. We do not show unverified workshops, addresses or ratings."
+      },
+      "stateNote": "The structure is ready for them: name, address, services, and a source for every claim.",
+      "ctaCars": "Browse the catalogue",
+      "ctaStudio": "Open the studio"
     },
     "dealers": {
-      "title": "Dealers & showrooms",
-      "lead": "Documented showrooms and dealers, with no unconfirmed prices or offers.",
+      "title": "Dealers and showrooms",
+      "lead": "Verified dealers and showrooms, with no unconfirmed prices or offers.",
       "crumbHome": "Home",
-      "crumb": "Dealers & showrooms",
-      "fields": [
-        {
-          "label": "Country",
-          "options": ["All countries", "Egypt"]
-        },
-        {
-          "label": "City",
-          "options": ["All cities", "Cairo", "Giza", "Alexandria"]
-        },
-        {
-          "label": "Dealership type",
-          "options": ["All types", "Official dealer", "Independent showroom"]
-        }
-      ],
-      "searchLabel": "Search",
-      "searchPlaceholder": "Showroom or marque name",
-      "search": "Search",
-      "countLabel": "documented dealerships",
-      "viewOnMap": "View on map",
-      "barNote": "The filters sit where the design puts them but they are disabled: no dealership is published yet.",
-      "railTitle": "Filter dealerships",
-      "railNote": "Every count is zero because no dealer or showroom is documented in the data yet.",
-      "rail": [
-        {
-          "title": "Dealership category",
-          "items": [
-            "Official brand showroom",
-            "Luxury and exotic",
-            "Certified pre-owned",
-            "EV specialists"
-          ]
-        },
-        {
-          "title": "Brands carried",
-          "items": ["Toyota", "Honda", "Mazda", "Ford"]
-        },
-        {
-          "title": "Services and features",
-          "items": ["Financing", "Global shipping", "Trade-in", "Extended warranty"]
-        }
-      ],
+      "crumb": "Dealers and showrooms",
       "state": {
-        "title": "No dealerships are published",
-        "body": "No dealer or showroom is documented in the data. A showroom appears only after its name, address and source are documented."
-      }
+        "title": "No dealers or showrooms are published yet",
+        "body": "Data is published after the name, address and source are verified. We do not invent a showroom, and we do not show an empty map."
+      },
+      "stateNote": "The structure is ready for them: name, address, marques, and after-sales services.",
+      "ctaCars": "Browse the catalogue",
+      "ctaStudio": "Open the studio"
     },
     "garage": {
       "title": "My Garage",

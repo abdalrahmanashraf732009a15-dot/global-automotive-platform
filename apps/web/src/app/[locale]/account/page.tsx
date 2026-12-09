@@ -14,7 +14,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.account' });
-  return { title: t('title'), description: t('lead') };
+  /* Excluded from Phase 1: kept as a reference, not indexed, nothing links here. */
+  return { title: t('title'), description: t('lead'), robots: { index: false, follow: false } };
 }
 
 /** Account settings (design page 11).

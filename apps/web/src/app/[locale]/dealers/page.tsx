@@ -15,26 +15,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pages.dealers' });
-  return { title: t('title'), description: t('lead') };
+  return { title: t('title'), description: t('lead'), robots: { index: false, follow: true } };
 }
 
 /**
- * Dealers & Showrooms (design page 9).
+ * Dealers (design page 9).
  *
- * The design's frame: breadcrumb, title, the filter row with the country, city
- * and dealership type, the count and the map link, then the filter rail and the
- * card grid. There are no dealers or showrooms in the database, so every count
- * is a real zero, the controls are present but disabled, and the results area
- * holds one honest empty state.
+ * No dealer records exist, so there is no filter row, no map link and no empty
+ * map: one honest empty state, and the structure a real dealer page will need.
+ * The owner's audit of 2026-12-09 asked for exactly this, and for the page to
+ * stay out of the index until it has a record to show.
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.dealers');
-  const fields = t.raw('fields') as { label: string; options: string[] }[];
-  const rail = t.raw('rail') as { title: string; items: string[] }[];
   const state = t.raw('state') as { title: string; body: string };
-  const count = 0;
 
   return (
     <PageShell>
@@ -47,60 +43,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h1>{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
 
-      <form className="secbar" aria-describedby="dealers-bar-note">
-        {fields.map((f) => (
-          <label className="secbar-field" key={f.label}>
-            <span>{f.label}</span>
-            <select disabled defaultValue={f.options[0]}>
-              {f.options.map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-          </label>
-        ))}
-        <label className="secbar-field secbar-search">
-          <span>{t('searchLabel')}</span>
-          <input type="search" placeholder={t('searchPlaceholder')} disabled />
-        </label>
-        <button className="btn primary" type="submit" disabled>
-          {t('search')}
-        </button>
-        <span className="secbar-count">
-          <b dir="ltr">{count}</b> {t('countLabel')}
-        </span>
-        <span className="pill" aria-disabled="true">
-          {t('viewOnMap')}
-        </span>
-      </form>
-      <p className="secbar-note" id="dealers-bar-note">
-        {t('barNote')}
-      </p>
-
-      <div className="sect">
-        <aside className="sect-rail" aria-label={t('railTitle')}>
-          <h2>{t('railTitle')}</h2>
-          {rail.map((g) => (
-            <div className="sect-group" key={g.title}>
-              <h3>{g.title}</h3>
-              <ul>
-                {g.items.map((i) => (
-                  <li key={i}>
-                    <span>{i}</span>
-                    <b className="c" dir="ltr">
-                      0
-                    </b>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <p className="sect-note">{t('railNote')}</p>
-        </aside>
-
-        <div className="sect-main">
-          <StateBlock kind="empty" title={state.title} body={state.body} />
+      <div className="sect-main sect-solo">
+        <StateBlock kind="empty" title={state.title} body={state.body} />
+        <p className="sect-note">{t('stateNote')}</p>
+        <div className="state-actions">
+          <Link className="btn primary" href={`/${locale}/cars`}>
+            {t('ctaCars')}
+          </Link>
+          <Link className="btn ghost" href={`/${locale}/studio`}>
+            {t('ctaStudio')}
+          </Link>
         </div>
       </div>
     </PageShell>

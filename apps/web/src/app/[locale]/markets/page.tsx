@@ -73,6 +73,15 @@ export default async function Page({
 
       <h1>{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
+      {/* The owner's decision of 2026-12-09: only the markets the database holds
+          are shown, labelled as what is available today, and the page says the
+          coverage grows in steps. Egypt and the Gulf are not listed until their
+          records exist. */}
+      {markets.length > 0 ? (
+        <p className="markets-scope">
+          <b>{t('availableNow')}:</b> <span dir="ltr">{markets.join(' · ')}</span>
+        </p>
+      ) : null}
 
       {markets.length > 0 ? (
         <>
@@ -94,6 +103,8 @@ export default async function Page({
               {t('apply')}
             </button>
           </form>
+
+          <p className="markets-note">{t('expansionNote')}</p>
 
           <div className="marketgrid">
             <section className="mappanel" aria-labelledby="markets-panel-title">

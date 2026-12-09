@@ -16,9 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'compare' });
+  /* Deferred from Phase 1: the page stays as a reference and is reachable by
+     URL, but it is not indexed and nothing links to it. */
   return {
     title: t('title'),
     alternates: { canonical: `/${locale}/cars/compare` },
+    robots: { index: false, follow: false },
   };
 }
 

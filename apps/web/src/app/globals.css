@@ -3459,3 +3459,33 @@ body:has(.studio-dark) .wrap {
     display: grid;
   }
 }
+
+/* ---- A page that is one honest state ----
+ * Workshops and dealers have no records yet, so their body is a single empty
+ * state with the structure a real record will use, not a search frame full of
+ * zeros. */
+.sect-solo {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 24px;
+}
+.sect-solo .state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---- Markets: what is covered today, and how coverage grows ----
+ * The page shows the markets the database actually holds and says so in one
+ * line, so nobody reads a two-market list as the platform's whole ambition. */
+.markets-scope,
+.markets-note {
+  margin: 10px 0 0;
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.markets-scope b {
+  color: var(--gap-navy-800);
+}

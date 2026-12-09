@@ -216,7 +216,7 @@ export function fitBoxDistance(
   aspect: number,
   azimuthDeg = 0,
   elevationDeg = 0,
-  margin = 1.08,
+  margin = 1.14,
 ): number {
   const vFov = (fovDeg * Math.PI) / 180;
   const hFov = 2 * Math.atan(Math.tan(vFov / 2) * Math.max(aspect, 0.2));
@@ -229,9 +229,13 @@ export function fitBoxDistance(
   const ca = Math.abs(Math.cos(az));
   const se = Math.abs(Math.sin(el));
   const ce = Math.abs(Math.cos(el));
-  /* Half the box as seen along the camera's right and up vectors. */
+  /* Half the box as seen along the camera's right, up and forward vectors. */
   const halfW = hx * ca + hz * sa;
   const halfH = hx * se * sa + hy * ce + hz * se * ca;
+  /* The near corner of a long box sits closer to the camera than its centre and so
+     projects larger than an orthographic fit predicts. The margin carries that: at
+     these distances a car needs a few percent of pull-back to clear the frame edge,
+     and adding the box's half depth instead would double the padding. */
   const dH = halfW / Math.tan(hFov / 2);
   const dV = halfH / Math.tan(vFov / 2);
   return Math.max(dH, dV) * margin;

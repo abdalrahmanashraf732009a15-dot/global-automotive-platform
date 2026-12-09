@@ -202,6 +202,8 @@ export default function StudioViewer({ labels }: Props) {
     controls?: import('three/examples/jsm/controls/OrbitControls.js').OrbitControls;
     sun?: import('three').DirectionalLight;
     car?: import('three').Group;
+    /* The box the camera fits: measured from the loaded meshes, not the manifest. */
+    fitBounds?: AssetBounds;
     paintMats: import('three').MeshPhysicalMaterial[];
     origWheelNodes: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
@@ -670,8 +672,25 @@ export default function StudioViewer({ labels }: Props) {
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;
-      /* The model's real box exists only now, so this is the first moment the fit can
-         measure what is actually drawn instead of the declared asset size. */
+      /* The declared box in the manifest and the model on screen are not the same
+         size: the viewer normalises every model to the same longest side. Meshes only,
+         so a ground plane, a light or an empty cannot stretch the box the camera
+         frames. This box is what the fit measures from now on. */
+      const meshBox = new THREE.Box3();
+      car.updateMatrixWorld(true);
+      car.traverse((o) => {
+        const m = o as import('three').Mesh;
+        if (m.isMesh && m.geometry) meshBox.expandByObject(m);
+      });
+      if (!meshBox.isEmpty()) {
+        const mn = meshBox.min;
+        const mx = meshBox.max;
+        R.current.fitBounds = {
+          min: [mn.x, mn.y, mn.z],
+          max: [mx.x, mx.y, mx.z],
+          size: [mx.x - mn.x, mx.y - mn.y, mx.z - mn.z],
+        };
+      }
       fitRef.current();
       scene.add(car);
       R.current.loads += 1;
@@ -896,7 +915,7 @@ export default function StudioViewer({ labels }: Props) {
   const fitCamera = useCallback(
     (code: CameraPresetCode = presetRef.current) => {
       const { camera, controls } = R.current;
-      const b = boundsRef.current;
+      const b = R.current.fitBounds ?? boundsRef.current;
       if (!camera || !controls || !b) return false;
       const preset =
         DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];

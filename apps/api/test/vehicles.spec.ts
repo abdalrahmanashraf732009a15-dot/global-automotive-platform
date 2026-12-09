@@ -23,7 +23,9 @@ describe('vehicles', () => {
     expect(res.body.items).toHaveLength(5);
     for (const v of res.body.items) {
       expect(v.contentLevel).toBe(1);
-      expect(v.verificationStatus).toBe('verified');
+      // Decision 1: the seed has one source per vehicle, so nothing it writes is confirmed.
+      // 'verified' is only reachable once two independent publishers agree (migration 0021).
+      expect(v.verificationStatus).toBe('unverified');
     }
   });
 

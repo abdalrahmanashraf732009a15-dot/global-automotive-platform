@@ -709,7 +709,9 @@ async function writePlan(
           fact.valueNumber,
           fact.valueText,
           null,
-          fact.evidence,
+          // A blank line is not evidence, and the claim's check refuses it; sending '' here
+          // would cost the whole car for a missing quote, so it is recorded as no quote.
+          fact.evidence && fact.evidence.trim() ? fact.evidence : null,
           'agrees',
         ]);
       } else if (report) {

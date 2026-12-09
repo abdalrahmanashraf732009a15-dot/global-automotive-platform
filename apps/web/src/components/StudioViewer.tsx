@@ -285,6 +285,7 @@ export default function StudioViewer({ labels }: Props) {
     let onVis: (() => void) | null = null;
     (async () => {
       const THREE = await import('three');
+      R.current.THREE = THREE;
       const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
       const el = mount.current;
       if (!el || disposed) return;
@@ -678,10 +679,38 @@ export default function StudioViewer({ labels }: Props) {
          frames. This box is what the fit measures from now on. */
       const meshBox = new THREE.Box3();
       car.updateMatrixWorld(true);
+      /* The box the camera frames is the car, not everything in the file. A mesh
+         counts when the visitor can see it, when its name is not the ground, the
+         shadow or the body shell, and when it has height to be part of a car at all
+         (measured: the shadow plane is 2.64 x 0 x 4.6 against a 1.37 x 0.84 x 3.3
+         body, and Box3 counts hidden children). */
+      const shown = (o: import('three').Object3D) => {
+        let n: import('three').Object3D | null = o;
+        while (n && n !== car) {
+          if (!n.visible) return false;
+          n = n.parent;
+        }
+        return true;
+      };
+      const debug = new URLSearchParams(window.location.search).has('debug');
+      const rows: { n: string; s: number[]; v: boolean; in: boolean }[] = [];
       car.traverse((o) => {
         const m = o as import('three').Mesh;
-        if (m.isMesh && m.geometry) meshBox.expandByObject(m);
+        if (!m.isMesh || !m.geometry) return;
+        const bb = new THREE.Box3().setFromObject(m);
+        const size = bb.getSize(new THREE.Vector3());
+        const kept =
+          shown(m) && size.y >= 0.2 && !/shadow|ground|plane|floor|body_shell/i.test(m.name);
+        if (debug)
+          rows.push({
+            n: m.name || '(noname)',
+            s: [size.x, size.y, size.z].map((v) => Number(v.toFixed(2))),
+            v: shown(m),
+            in: kept,
+          });
+        if (kept) meshBox.union(bb);
       });
+      if (debug) console.log('FITBOX', JSON.stringify(rows));
       if (!meshBox.isEmpty()) {
         const mn = meshBox.min;
         const mx = meshBox.max;
@@ -921,9 +950,14 @@ export default function StudioViewer({ labels }: Props) {
         DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];
       const aspect = stageAspect();
       const cam = refitCamera(resolveCamera(preset, b, undefined, aspect), b, aspect);
-      camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
-      controls.target.set(cam.target[0], cam.target[1], cam.target[2]);
+      /* A car is bottom heavy in frame: the sills and the near wheel project below the
+         box centre while the roof leaves air above it, so aiming at the centre cut the
+         bumper at the bottom edge. Camera and aim drop together into the body. */
+      const drop = b.size[1] * 0.12;
+      camera.position.set(cam.position[0], cam.position[1] - drop, cam.position[2]);
+      controls.target.set(cam.target[0], cam.target[1] - drop, cam.target[2]);
       camera.fov = cam.fov;
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       controls.update();
       return true;

@@ -2965,6 +2965,40 @@ input {
   border-color: rgb(255 255 255 / 22%);
   color: var(--gap-fg-inverse);
 }
+/* The attribution list folds shut at the end of the studio page: it is a legal
+   record, not part of the trial, and the owner asked for it out of the middle of
+   the experience. */
+.studio-credits {
+  margin-top: 24px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: var(--gap-radius-lg);
+  padding: 0 16px;
+}
+.studio-credits > summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-md);
+  color: var(--gap-fg-inverse);
+  list-style: none;
+}
+.studio-credits > summary::-webkit-details-marker {
+  display: none;
+}
+.studio-credits > summary::after {
+  content: '+';
+  float: inline-end;
+  font-size: var(--gap-text-lg);
+  line-height: 1;
+  color: rgb(255 255 255 / 70%);
+}
+.studio-credits[open] > summary::after {
+  content: '−';
+}
+.studio-credits > summary:focus-visible {
+  outline: 2px solid var(--gap-focus, #7fb0ff);
+  outline-offset: 2px;
+}
 .studio-dark .credits li {
   font-size: var(--gap-text-xs);
   color: rgb(255 255 255 / 62%);

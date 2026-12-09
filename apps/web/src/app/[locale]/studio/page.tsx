@@ -173,17 +173,22 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
             <p className="studio-panel-note">{t('panel.note')}</p>
           </aside>
         </div>
-        <h2>{t('credits')}</h2>
-        {/* The attribution text carries long licence URLs. Without this they push the
-
-          page wider than a phone, and the studio scrolls sideways on mobile. */}
-        <ul className="credits">
-          {licenses.assets.map((a) => (
-            <li key={a.id} dir="ltr">
-              {a.attributionText}
-            </li>
-          ))}
-        </ul>
+        {/* The attribution list is a legal record, not part of the experience: the
+          owner's audit asked for it out of the middle of the trial ("13 numbered
+          lines under the panels") and into its own section or a details panel. It is
+          folded shut at the end of the page, and the full text is inside. */}
+        <details className="studio-credits">
+          <summary>{t('credits')}</summary>
+          {/* The attribution text carries long licence URLs. Without this they push the
+            page wider than a phone, and the studio scrolls sideways on mobile. */}
+          <ul className="credits">
+            {licenses.assets.map((a) => (
+              <li key={a.id} dir="ltr">
+                {a.attributionText}
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </PageShell>
   );

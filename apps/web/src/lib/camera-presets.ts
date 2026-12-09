@@ -52,10 +52,15 @@ export const DEFAULT_CAMERA_PRESETS: readonly CameraPreset[] = [
   {
     code: '360',
     kind: 'exterior',
+    /* A longer lens than the first pass. At 40 degrees the camera had to stand about
+       three car-lengths-and-a-half away to fill a wide stage, and at that distance the
+       near corner of the car projected far larger than the far one: the bumper ran off
+       the frame. The same framing from further back with a narrower lens keeps the car
+       in the frame without stretching it. */
     azimuthDeg: 35,
     elevationDeg: 12,
     distanceFactor: 1.9,
-    fovDeg: 40,
+    fovDeg: 26,
     sortOrder: 0,
   },
   {

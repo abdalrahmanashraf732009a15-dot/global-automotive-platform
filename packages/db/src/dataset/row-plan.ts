@@ -515,6 +515,22 @@ export function factsFor(
     const entry = fields[code];
     if (entry && entry.value !== null && entry.value !== undefined) {
       const numeric = asNumber(entry.value);
+      // A numeric field whose printed value is not a number is not a value. Writing it as one
+      // would put a `value` row in the database with neither a number nor a text, which the
+      // schema refuses (ck_vspec_state_matches_value), and that refusal would drop the whole
+      // car over one unreadable number. So the field is recorded as unknown, and what the page
+      // printed is kept as the reason so nothing is silently discarded.
+      if (NUMERIC_FIELDS.has(code) && numeric === null) {
+        return {
+          code,
+          state: 'unknown' as ValueState,
+          valueNumber: null,
+          valueText: null,
+          sourceUrl: entry.source_url ?? fallback.sourceUrl,
+          retrievedAt: entry.retrieved_at ?? fallback.retrievedAt,
+          evidence: `the page printed ${JSON.stringify(String(entry.value))}, which is not a number`,
+        };
+      }
       return {
         code,
         state: 'value' as ValueState,

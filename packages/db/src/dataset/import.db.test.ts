@@ -234,7 +234,11 @@ describe('import pipeline, against a database', () => {
       ),
     });
     const run = runImport(dir, ['--file', join(dir, 'vehicles/chery/badyear.json')]);
-    assert.equal(run.summary?.inserted, 1, 'the car is real; only the year is unreadable');
+    assert.equal(
+      run.summary?.inserted,
+      1,
+      `the car is real; only the year is unreadable: ${JSON.stringify(run.summary)}`,
+    );
     assert.equal(run.summary?.rejected, 0);
     const years = await count(
       `SELECT count(*) AS n FROM production_years py

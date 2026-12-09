@@ -226,6 +226,22 @@ test('one fact exists per schema field, whatever its state', () => {
   );
 });
 
+test('a numeric field whose printed value is not a number is unknown, never a value', () => {
+  // The schema refuses a `value` row that carries neither a number nor a text
+  // (ck_vspec_state_matches_value), and a refusal there drops the whole car over one
+  // unreadable number. So the fact is an unknown one, and it keeps what the page printed.
+  const facts = factsFor(
+    variant({ fields: { power_hp: value('one hundred and forty') } }),
+    SCHEMA_FIELDS,
+    { sourceUrl: URL_MAIN, retrievedAt: '2026-11-02' },
+  );
+  const fact = facts.find((f) => f.code === 'power_hp');
+  assert.equal(fact?.state, 'unknown');
+  assert.equal(fact?.valueNumber, null);
+  assert.equal(fact?.valueText, null);
+  assert.match(fact?.evidence ?? '', /one hundred and forty/);
+});
+
 test('a value fact keeps the source and retrieval date the dataset printed', () => {
   const facts = factsFor(
     variant({

@@ -18,6 +18,9 @@ export type CatalogueItem = VehicleSummary & {
   powerHp: number | null;
   torqueNm: number | null;
   displacementCc: number | null;
+  /* Read on the compare board only. */
+  cylinders?: number | null;
+  wheelbaseMm?: number | null;
   /* Dimensions are only read on the compare board; the catalogue grid leaves them off. */
   lengthMm?: number | null;
   widthMm?: number | null;

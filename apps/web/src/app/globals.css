@@ -1120,50 +1120,14 @@ svg {
   }
 }
 
-/* ---- Compare board ---- */
+/* ---- Compare board ----
+ * The reference screen: a card per chosen car with an empty slot to add one, a
+ * toolbar over it, then one table whose header and section bars are the inverse
+ * navy. Numbers carry the best mark; a missing value says it is unavailable. */
 .cmp {
   display: grid;
   gap: 18px;
-  margin-top: 12px;
-}
-.cmp-pick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.cmp-pick label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 10px 16px;
-  border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius);
-  background: var(--gap-surface);
-  cursor: pointer;
-}
-.cmp-pick label.on {
-  border-color: var(--gap-accent);
-  background: var(--gap-accent-soft);
-}
-.cmp-pick input {
-  accent-color: var(--gap-accent);
-  width: 18px;
-  height: 18px;
-}
-.cmp-pick span {
-  display: grid;
-}
-.cmp-pick b {
-  font-size: var(--gap-text-sm);
-  color: var(--gap-navy-800);
-}
-.cmp-pick small {
-  font-size: var(--gap-text-xs);
-  color: var(--gap-fg-dim);
+  margin-top: 14px;
 }
 .cmp-bar {
   display: flex;
@@ -1171,9 +1135,20 @@ svg {
   align-items: center;
   gap: 14px;
 }
-.cmp-bar p {
+.cmp-count {
   margin: 0;
   font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.cmp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-inline-start: auto;
+}
+.cmp-hint {
+  font-size: var(--gap-text-xs);
   color: var(--gap-fg-dim);
 }
 .cmp-toggle {
@@ -1187,6 +1162,142 @@ svg {
   accent-color: var(--gap-accent);
   width: 18px;
   height: 18px;
+}
+.cmp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.cmp-card-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--gap-surface-2);
+}
+.cmp-card-media img,
+.cmp-card-media .vphoto-missing {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cmp-card-body {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px 14px;
+}
+.cmp-card-badges {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.cmp-card-badges span {
+  padding: 2px 8px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface-2);
+}
+.cmp-card h2 {
+  margin: 0;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-lg);
+  color: var(--gap-navy-800);
+}
+.cmp-card-trim {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.cmp-card-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--gap-line);
+}
+.cmp-card-price small {
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.cmp-card-price b {
+  font-size: var(--gap-text-sm);
+  color: var(--gap-navy-800);
+}
+.cmp-card-remove {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--gap-line);
+  border-radius: 50%;
+  background: var(--gap-surface);
+  color: var(--gap-fg-dim);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cmp-card-remove:hover {
+  border-color: var(--gap-warning);
+  color: var(--gap-warning);
+}
+.cmp-add {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 22px 16px;
+  border: 1px dashed var(--gap-line-strong);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface-2);
+  text-align: center;
+}
+.cmp-add-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gap-surface);
+  color: var(--gap-accent);
+  font-size: 20px;
+  line-height: 1;
+}
+.cmp-add b {
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-base);
+  color: var(--gap-navy-800);
+}
+.cmp-add small {
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.cmp-add select {
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font-size: var(--gap-text-sm);
 }
 .cmp-empty {
   padding: 28px;
@@ -1203,35 +1314,42 @@ svg {
 }
 .cmp-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: var(--gap-text-sm);
 }
+/* The label column keeps its width and the car columns share the rest, so a row
+   never collapses to the left of the frame. */
+.cmp-table col.cmp-col-label {
+  width: 220px;
+}
 .cmp-table th,
 .cmp-table td {
-  padding: 12px 16px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--gap-line);
   text-align: start;
 }
 .cmp-table thead th {
-  background: var(--gap-surface-2);
+  background: var(--gap-navy-900);
   vertical-align: top;
 }
-.cmp-table thead b {
+.cmp-table thead th b {
   display: block;
+  font-family: var(--gap-font-display);
   font-size: var(--gap-text-base);
-  color: var(--gap-navy-800);
+  color: #ffffff;
 }
-.cmp-table thead a {
+.cmp-table thead th a {
   font-size: var(--gap-text-xs);
-  color: var(--gap-accent-text);
+  color: var(--gap-accent-soft-line);
 }
 .cmp-section th {
-  background: var(--gap-surface-2);
-  font-family: var(--w-font-body);
+  background: var(--gap-navy-800);
+  font-family: var(--gap-font-display);
   font-size: var(--gap-text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gap-fg-dim);
+  color: #ffffff;
 }
 .cmp-table tbody th {
   font-weight: 600;
@@ -1240,6 +1358,31 @@ svg {
 .cmp-table tr.differs td {
   background: var(--gap-accent-soft);
   font-weight: 600;
+}
+.cmp-val {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.cmp-best {
+  padding: 2px 8px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-success-soft);
+  color: var(--gap-success);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.cmp-na {
+  color: var(--gap-fg-dim);
+}
+.cmp-table tfoot th {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+.cmp-table tfoot .btn {
+  font-size: var(--gap-text-xs);
 }
 
 /* Below 900px the desktop link row does not fit next to the mark, the language

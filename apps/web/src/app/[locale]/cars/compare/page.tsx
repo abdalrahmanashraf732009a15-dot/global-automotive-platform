@@ -41,26 +41,40 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
     return {
       ...v,
       powerHp: (d?.engine?.powerHp as number | undefined) ?? null,
+      cylinders: (d?.engine?.cylinders as number | undefined) ?? null,
       torqueNm: (d?.engine?.torqueNm as number | undefined) ?? null,
       displacementCc: (d?.engine?.displacementCc as number | undefined) ?? null,
       lengthMm: (d?.dimensions?.lengthMm as number | undefined) ?? null,
       widthMm: (d?.dimensions?.widthMm as number | undefined) ?? null,
       heightMm: (d?.dimensions?.heightMm as number | undefined) ?? null,
+      wheelbaseMm: (d?.dimensions?.wheelbaseMm as number | undefined) ?? null,
     };
   });
 
   return (
     <PageShell>
       <h1>{t('title')}</h1>
+      <p className="page-lede">{t('lede')}</p>
       <CompareBoard
         locale={locale}
         items={rows}
         labels={{
-          pick: t('pick'),
           selected: t('selectedTemplate'),
           highlight: t('highlight'),
           clear: t('clear'),
           empty: t('empty'),
+          add: t('addVehicle'),
+          addHint: t('addHint'),
+          remove: t('remove'),
+          upTo: t('upTo'),
+          share: t('share'),
+          print: t('print'),
+          copied: t('copied'),
+          best: t('best'),
+          price: t('price'),
+          priceUnavailable: ui('priceUnavailable'),
+          garage: t2('addGarage'),
+          actions: t('actions'),
           sections: {
             identity: t('identity'),
             engine: t('engine'),
@@ -69,15 +83,17 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
           view: ui('viewDetails'),
           unavailable: ui('valueUnavailable'),
           fields: [
-            { label: t2('year'), key: 'year' },
-            { label: t2('trim'), key: 'trim' },
-            { label: t2('body'), key: 'bodyStyle' },
             { label: t2('power'), key: 'powerHp' },
             { label: t2('torque'), key: 'torqueNm' },
             { label: t2('displacement'), key: 'displacementCc' },
+            { label: t2('cylinders'), key: 'cylinders' },
             { label: t2('length'), key: 'lengthMm' },
             { label: t2('width'), key: 'widthMm' },
             { label: t2('height'), key: 'heightMm' },
+            { label: t2('wheelbase'), key: 'wheelbaseMm' },
+            { label: t2('year'), key: 'year' },
+            { label: t2('trim'), key: 'trim' },
+            { label: t2('body'), key: 'bodyStyle' },
           ],
         }}
       />

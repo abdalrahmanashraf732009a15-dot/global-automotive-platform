@@ -31,6 +31,19 @@
   font-style: normal;
   font-display: swap;
 }
+/* The English pages carry exactly one Arabic word: the language-switcher label.
+   Without this face the LTR body stack reaches for the 143 KB Noto Kufi file to
+   draw seven letters. This face is the same font cut down to those seven letters
+   and ranged to them, so an LTR page downloads 7 KB instead of 143 KB. Any other
+   Arabic character still falls through to the full face above. */
+@font-face {
+  font-family: 'Noto Kufi Arabic Label';
+  src: url('/fonts/NotoKufiArabic-label.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0627, U+0628, U+0629, U+0631, U+0639, U+0644, U+064A;
+}
 @font-face {
   font-family: 'IBM Plex Mono';
   src: url('/fonts/IBMPlexMono-400.woff2') format('woff2');
@@ -1200,7 +1213,7 @@ th {
   border: 1px solid var(--yc-line-2);
   border-radius: var(--yc-r-pill);
   background: var(--yc-char-2);
-  font-family: var(--w-font-body);
+  font-family: 'Noto Kufi Arabic Label', var(--w-font-body);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;

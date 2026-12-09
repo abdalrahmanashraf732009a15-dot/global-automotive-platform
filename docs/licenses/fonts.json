@@ -71,6 +71,21 @@
       ]
     },
     {
+      "id": "font-noto-kufi-arabic-label",
+      "name": "Noto Kufi Arabic (language-switcher label subset)",
+      "version": "google/fonts @ 2026-12-04 (variable, subsetted to the seven letters of the language-switcher label)",
+      "author": "The Noto Project Authors",
+      "license": "OFL-1.1",
+      "license_url": "https://openfontlicense.org",
+      "license_text": "apps/web/public/fonts/NotoKufiArabic.OFL.txt",
+      "source": "cut from apps/web/public/fonts/NotoKufiArabic.woff2 with pyftsubset --unicodes=U+0627,U+0628,U+0629,U+0631,U+0639,U+0644,U+064A --layout-features=* --flavor=woff2",
+      "retrieved": "2026-12-04",
+      "files": [
+        "apps/web/public/fonts/NotoKufiArabic-label.woff2",
+        "apps/web/public/fonts/NotoKufiArabic.OFL.txt"
+      ]
+    },
+    {
       "id": "font-ibm-plex-mono",
       "name": "IBM Plex Mono",
       "version": "google/fonts @ 2026-12-04 (static Regular + SemiBold, subsetted to Latin)",

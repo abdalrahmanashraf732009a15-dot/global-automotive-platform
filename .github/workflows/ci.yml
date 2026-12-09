@@ -1,7 +1,10 @@
 name: CI
 on:
   push:
-    branches: [main, fix/stage-02-1]
+    # TEMPORARY, this branch only: feature branches do not trigger CI on push, so the
+    # branch name is listed here to get a full run without opening a PR. Remove this
+    # entry (and this comment) before the branch is delivered or merged.
+    branches: [main, fix/stage-02-1, feat/studio-credit-and-combined-test]
   pull_request:
 
 concurrency:

@@ -3144,3 +3144,35 @@ input {
     order: 2;
   }
 }
+
+/* The studio's panels sit on the dark stage, so their text has to be light. A
+   generic rule further up sets body text to the navy ink, and that is what put
+   navy on near-black here: 1.06:1. These rules come last on purpose, and they
+   cover the elements the panel actually renders. */
+.studio-dark .studio-panel,
+.studio-dark .studio-panel p,
+.studio-dark .studio-panel li,
+.studio-dark .studio-panel small,
+.studio-dark .studio-panel span,
+.studio-dark .studio-panel label,
+.studio-dark .studio-panel-note,
+.studio-dark .studio-panel-sub {
+  color: #cfd8e6;
+}
+.studio-dark .studio-panel b,
+.studio-dark .studio-panel strong,
+.studio-dark .studio-panel h2,
+.studio-dark .studio-panel h3 {
+  color: #ffffff;
+}
+/* The placeholder-asset badge sits on the same dark surface and had the same
+   problem: the body ink on near-black. It keeps its badge shape and takes the
+   inverse colours. */
+.studio-dark strong[data-placeholder='true'] {
+  color: #ffffff;
+  background: rgb(255 255 255 / 12%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: var(--gap-radius-pill);
+  padding: 2px 10px;
+  font-weight: 700;
+}

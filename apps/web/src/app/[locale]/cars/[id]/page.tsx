@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
+import { CarTabs } from '@/components/CarTabs';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -44,6 +45,7 @@ export default async function Car({ params }: P) {
   const v = await getVehicle(id);
   if (!v) notFound();
   const t = await getTranslations('car');
+  const ui = await getTranslations('ui');
   const val = (x: unknown) => (x === null || x === undefined ? t('unknown') : String(x));
   const e = v.engine,
     d = v.dimensions ?? {};
@@ -56,6 +58,23 @@ export default async function Car({ params }: P) {
     [t('width'), d.widthMm],
     [t('height'), d.heightMm],
     [t('wheelbase'), d.wheelbaseMm],
+  ];
+  /* Similar vehicles come from the same catalogue the buyer just browsed: same body
+     style, never the car being read, and never a car the API does not have. */
+  let similar: Awaited<ReturnType<typeof listVehicles>>['items'] = [];
+  try {
+    const all = (await listVehicles()).items;
+    similar = all
+      .filter((x) => x.id !== v.id && x.bodyStyle && x.bodyStyle === v.bodyStyle)
+      .slice(0, 3);
+  } catch {
+    similar = [];
+  }
+  const perf: [string, unknown, string][] = [
+    [t('power'), e.powerHp, 'hp'],
+    [t('torque'), e.torqueNm, 'Nm'],
+    [t('displacement'), e.displacementCc, 'cc'],
+    [t('cylinders'), e.cylinders, ''],
   ];
   const ld = {
     '@context': 'https://schema.org',
@@ -79,36 +98,137 @@ export default async function Car({ params }: P) {
       <p>
         <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
       </p>
-      <p>{t('noMedia')}</p>
-      <table>
-        <caption style={{ textAlign: 'start', fontWeight: 600 }}>
-          {t('engine')} / {t('dimensions')}
-        </caption>
-        <tbody>
-          {rows.map(([k, x]) => (
-            <tr key={k}>
-              <th scope="row">{k}</th>
-              <td>
-                <bdi>{val(x)}</bdi>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>{t('sources')}</h2>
-      <ul>
-        {v.sources.map((s) => (
-          <li key={s.url ?? s.name}>
-            <SourceLink
-              name={s.name}
-              url={s.url}
-              retrieved={
-                s.retrievedAt ? `${t('retrieved')} ${s.retrievedAt.slice(0, 10)}` : undefined
-              }
-            />
+      <div className="carlayout">
+        <figure className="cargallery">
+          <div className="cargallery-main cargallery-empty">
+            <span>{t('galleryMissing')}</span>
+            <small>{ui('noImage')}</small>
+          </div>
+        </figure>
+
+        <div className="carside">
+          <p className="carside-badges">
+            <span dir="ltr">{v.year}</span>
+            {v.bodyStyle ? <span>{v.bodyStyle}</span> : null}
+          </p>
+          <h1>
+            <bdi>
+              {v.make} {v.model}
+            </bdi>
+          </h1>
+          <p className="carside-trim">
+            <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
+          </p>
+          <p className="carside-price">
+            <span>{ui('priceLabel') ?? t('noMedia')}</span>
+            <b>{ui('priceUnavailable')}</b>
+          </p>
+          <div className="carside-actions">
+            <Link className="btn primary" href={`/${locale}/garage`}>
+              {t('addGarage')}
+            </Link>
+            <Link className="btn ghost" href={`/${locale}/cars/compare`}>
+              {t('compare')}
+            </Link>
+            <Link className="btn ghost" href={`/${locale}/studio`}>
+              {t('customize')}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <ul className="perfrow">
+        {perf.map(([label, x, unit]) => (
+          <li key={label}>
+            <b dir="ltr">{val(x)}</b>
+            <span>
+              {label}
+              {unit ? ` (${unit})` : ''}
+            </span>
           </li>
         ))}
       </ul>
+
+      <CarTabs
+        labels={{ overview: t('overview'), specs: t('specs'), sources: t('sources') }}
+        overview={
+          <table>
+            <caption style={{ textAlign: 'start', fontWeight: 600 }}>
+              {t('engine')} / {t('dimensions')}
+            </caption>
+            <tbody>
+              {rows.map(([k, x]) => (
+                <tr key={k}>
+                  <th scope="row">{k}</th>
+                  <td>
+                    <bdi>{val(x)}</bdi>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+        specs={
+          <table>
+            <tbody>
+              {rows.map(([k, x]) => (
+                <tr key={k}>
+                  <th scope="row">{k}</th>
+                  <td>
+                    <bdi>{val(x)}</bdi>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        }
+        sources={
+          <ul>
+            {v.sources.map((s) => (
+              <li key={s.url ?? s.name}>
+                <SourceLink
+                  name={s.name}
+                  url={s.url}
+                  retrieved={
+                    s.retrievedAt ? `${t('retrieved')} ${s.retrievedAt.slice(0, 10)}` : undefined
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        }
+      />
+
+      {similar.length ? (
+        <section className="sec" aria-labelledby="similar-title">
+          <h2 id="similar-title">{t('similar')}</h2>
+          <ul className="vehgrid">
+            {similar.map((x) => (
+              <li className="vehcard" key={x.id}>
+                <Link className="vehcard-media" href={`/${locale}/cars/${x.id}`}>
+                  <span className="vehcard-noimg">
+                    <b>{x.make}</b>
+                    <small>{ui('noImage')}</small>
+                  </span>
+                </Link>
+                <div className="vehcard-body">
+                  <h3>
+                    <Link href={`/${locale}/cars/${x.id}`}>
+                      <bdi>
+                        {x.year} {x.make} {x.model}
+                      </bdi>
+                    </Link>
+                  </h3>
+                  <p className="vehcard-price">{ui('priceUnavailable')}</p>
+                  <Link className="btn ghost vehcard-cta" href={`/${locale}/cars/${x.id}`}>
+                    {ui('viewDetails')}
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </PageShell>
   );
 }

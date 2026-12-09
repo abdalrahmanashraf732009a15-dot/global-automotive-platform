@@ -95,6 +95,7 @@ export default async function LocaleLayout({
      client never used. */
   const clientMessages = {
     cars: (messages as Record<string, unknown>).cars,
+    ui: (messages as Record<string, unknown>).ui,
     admin: (messages as Record<string, unknown>).admin,
     states: (messages as Record<string, unknown>).states,
   };

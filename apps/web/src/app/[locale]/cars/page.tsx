@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { listVehicles } from '@/lib/api';
+import { getVehicle, listVehicles } from '@/lib/api';
 import CarsBrowser from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
 import { completenessByModel } from '@/lib/completeness';
@@ -57,6 +57,16 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   } catch {
     unavailable = true;
   }
+  /* The card in the design prints power, torque and displacement. Those live on the car's
+     own record, so they are read here rather than guessed: a car whose record lacks one
+     shows a dash. */
+  const details = await Promise.all(items.map((v) => getVehicle(v.id).catch(() => null)));
+  const catalogue = items.map((v, i) => ({
+    ...v,
+    powerHp: (details[i]?.engine?.powerHp as number | undefined) ?? null,
+    torqueNm: (details[i]?.engine?.torqueNm as number | undefined) ?? null,
+    displacementCc: (details[i]?.engine?.displacementCc as number | undefined) ?? null,
+  }));
   const completeness = completenessByModel();
   const makes = [...new Set(items.map((v) => v.make))];
   return (
@@ -75,7 +85,7 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           }
         />
       ) : (
-        <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+        <CarsBrowser locale={locale} items={catalogue} makes={makes} completeness={completeness} />
       )}
     </PageShell>
   );

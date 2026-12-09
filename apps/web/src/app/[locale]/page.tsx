@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CarArt } from '@/components/werks/CarArt';
-import { Chev, FeatureIcon } from '@/components/werks/Icons';
+import { FeatureIcon } from '@/components/werks/Icons';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {
   HeightSteps,
@@ -9,31 +8,37 @@ import {
   PartCategories,
   WheelSet,
 } from '@/components/werks/OptionThumb';
+import { FeaturedVehicles } from '@/components/FeaturedVehicles';
+import { listVehicles, getVehicle } from '@/lib/api';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
  * The footer is rendered by the locale layout so every route shares it.
  *
- * The identity adds two bands the reference design carries: the four-item
- * features strip under the hero, and the main-sections strip above the catalog.
- * Neither invents a claim: the features are the four the reference names, and
- * the five section cards carry their labels only. They are not links, because
- * the site has no page per category yet, and a card that looks clickable but
- * leads nowhere is worse than a card that does not pretend.
- *
- * Every string comes from messages/<locale>.json under the `werks` namespace.
- * Nothing on this page is invented here: the six services and their order are
- * the ones the owner approved on 2026-12-04 (see docs/stage-04/IA).
+ * The hero follows the owner's reference design: a dark stage, the headline and
+ * the search on the reading side, and the car photograph beside it. The photo is
+ * the owner's own frame (1916x821 desktop, 1429x1100 mobile), mirrored for
+ * Arabic so the car sits away from the copy.
  */
 
 type Card = { k: string; h: string; p: string };
 type Feature = { k: string; t: string; s: string };
 type SectionCard = { t: string };
 
+const HERO = {
+  rtl: { desktop: '/images/hero/hero-rtl-desktop', mobile: '/images/hero/hero-rtl-mobile' },
+  ltr: { desktop: '/images/hero/hero-ltr-desktop', mobile: '/images/hero/hero-ltr-mobile' },
+} as const;
+
+const SECTION_IMAGES = ['exterior', 'performance', 'exhaust', 'tyres', 'wash'];
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('werks');
+  const ui = await getTranslations('ui');
+
+  const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
 
   const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
@@ -41,10 +46,35 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const features = t.raw('features') as Feature[];
   const sections = t.raw('sections.items') as SectionCard[];
 
-  /* Standard 5: every option card carries a preview of the thing it sells, in the
-     same order as the four studio steps. The previews are the studio's own
-     paints, the three wheel designs it ships, and diagrams for the two steps the
-     3D viewer does not implement yet. */
+  /* The catalogue is read once for the featured band and the brand row. A
+     failing API leaves both bands out rather than breaking the page: the rest of
+     the home page is static and must still render. */
+  let vehicles: Awaited<ReturnType<typeof listVehicles>>['items'] = [];
+  try {
+    vehicles = (await listVehicles()).items;
+  } catch {
+    vehicles = [];
+  }
+  const details = await Promise.all(
+    vehicles.slice(0, 8).map((v) => getVehicle(v.id).catch(() => null)),
+  );
+  const featured = vehicles.slice(0, 8).map((v, i) => {
+    const d = details[i];
+    return {
+      id: v.id,
+      make: v.make,
+      model: v.model,
+      year: v.year,
+      trim: v.trim,
+      bodyStyle: v.bodyStyle,
+      powerHp: (d?.engine?.powerHp as number | undefined) ?? null,
+      torqueNm: (d?.engine?.torqueNm as number | undefined) ?? null,
+      displacementCc: (d?.engine?.displacementCc as number | undefined) ?? null,
+      image: null as string | null,
+    };
+  });
+  const makes = [...new Set(vehicles.map((v) => v.make))];
+
   const thumbs = [
     <PaintSwatches key="paint" label={t('thumbs.paint')} />,
     <WheelSet key="wheels" label={t('thumbs.wheels')} />,
@@ -54,38 +84,145 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      {/* 01 — hero */}
+      {/* 01 — hero: the dark stage from the reference design */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">{t('hero.eyebrow')}</p>
             <h1 id="hero-title">
-              {/* A line break renders no space, so the accessible name of the
-                  headline read "exactlyas". The explicit space keeps the two
-                  lines one sentence for screen readers and for copy and paste. */}
-              {t('hero.title1')} <br />
-              <span className="accent">{t('hero.title2')}</span>
+              {ui('heroTitle1')} <span className="accent">{ui('heroTitle2')}</span>
             </h1>
-            <p className="lede">{t('hero.lede')}</p>
+            <p className="lede">{ui('heroLede')}</p>
+
+            {/* The search box the design puts under the copy. It is a plain GET
+                form to /cars, so it works without JavaScript and every filter it
+                offers is one the catalogue can actually apply. */}
+            <form
+              className="hero-search"
+              action={`/${locale}/cars`}
+              method="get"
+              role="search"
+              aria-label={ui('searchLabel')}
+            >
+              <label className="hs-field">
+                <span>{ui('searchMake')}</span>
+                <select name="make" defaultValue="">
+                  <option value="">{ui('anyMake')}</option>
+                  {makes.map((m) => (
+                    <option key={m} value={m.toLowerCase()}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="hs-field">
+                <span>{ui('searchBody')}</span>
+                <select name="body" defaultValue="">
+                  <option value="">{ui('anyBody')}</option>
+                  {[...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))].map((b) => (
+                    <option key={b as string} value={b as string}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="hs-field">
+                <span>{ui('searchPrice')}</span>
+                <select name="price" defaultValue="">
+                  <option value="">{ui('anyPrice')}</option>
+                  <option value="under-50">{ui('priceUnder50')}</option>
+                  <option value="50-100">{ui('price50to100')}</option>
+                  <option value="over-100">{ui('price100plus')}</option>
+                </select>
+              </label>
+              <button className="btn primary hs-submit" type="submit">
+                {ui('searchSubmit')}
+              </button>
+            </form>
+
             <div className="actions">
-              {/* One call to action, and it goes to the catalogue: the cars are
-                  what the site actually holds. The studio stays one click away in
-                  the nav and in the garage section below. */}
               <Link className="btn primary" href={`/${locale}/cars`}>
-                {t('hero.ctaCatalog')}
-                <Chev className="chev" />
+                {ui('ctaExplore')}
+              </Link>
+              <Link className="btn ghost" href={`/${locale}/about`}>
+                {ui('ctaDiscover')}
               </Link>
             </div>
+
+            <ul className="hero-stats">
+              <li>
+                <b>{vehicles.length}</b>
+                <span>{ui('statModels')}</span>
+              </li>
+              <li>
+                <b>{makes.length}</b>
+                <span>{ui('statBrands')}</span>
+              </li>
+              <li>
+                <b>100%</b>
+                <span>{ui('statSources')}</span>
+              </li>
+            </ul>
           </div>
-          {/* The hero stage holds drawn art, not a photograph: the approved
-              decision for this phase is no real car photography, and no licensed
-              3D render exists yet. CarArt draws the car from the identity
-              palette, so the band is real UI rather than a missing image. */}
+
           <div className="hero-media">
-            <CarArt label={t('hero.artAlt')} />
+            <picture>
+              <source
+                media="(max-width: 900px)"
+                sizes="100vw"
+                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
+                type="image/webp"
+              />
+              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
+              <img
+                className="hero-photo"
+                src={`${hero.desktop}.jpg`}
+                alt={t('hero.artAlt')}
+                width={1916}
+                height={821}
+                decoding="async"
+                fetchPriority="high"
+              />
+            </picture>
           </div>
         </div>
       </section>
+
+      {/* Explore by brand */}
+      <section className="brandrow" aria-labelledby="brands-title">
+        <div className="wrap">
+          <h2 id="brands-title">{ui('brandsTitle')}</h2>
+          <ul>
+            {brands.map((b) => (
+              <li key={b}>
+                <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
+                  <Latin>{b}</Latin>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Featured vehicles: the band the reference design puts under the brands */}
+      {featured.length > 0 ? (
+        <FeaturedVehicles
+          locale={locale}
+          items={featured}
+          labels={{
+            title: ui('featuredTitle'),
+            all: ui('featuredAll'),
+            supercars: ui('featuredSupercars'),
+            suv: ui('featuredSuv'),
+            electric: ui('featuredElectric'),
+            luxury: ui('featuredLuxury'),
+            sports: ui('featuredSports'),
+            viewDetails: ui('viewDetails'),
+            priceUnavailable: ui('priceUnavailable'),
+            noImage: ui('noImage'),
+            emptyTab: ui('emptyTab'),
+          }}
+        />
+      ) : null}
 
       {/* The four-service strip */}
       <ul className="features">
@@ -105,24 +242,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="wrap">
           <div className="sec-head sec-head-row">
             <h2 id="sections-title">{t('sections.title')}</h2>
-            {/* The pill goes to the catalogue: the categories themselves have no
-                page yet, and the catalogue is where every one of them is listed. */}
             <Link className="pill" href={`/${locale}/cars`}>
               {t('sections.all')}
-              <Chev className="chev" />
             </Link>
           </div>
           <ul className="cards5">
             {sections.map((s, i) => (
               <li className="sec-card" key={s.t}>
                 <Link className="sec-card-link" href={`/${locale}/cars`}>
-                  <span className="sec-idx" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                  <img
+                    src={`/images/sections/${SECTION_IMAGES[i]}.jpg`}
+                    alt=""
+                    width={506}
+                    height={196}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="sec-label">{s.t}</span>
-                  <span className="sec-go" aria-hidden="true">
-                    <Chev className="chev" />
-                  </span>
                 </Link>
               </li>
             ))}

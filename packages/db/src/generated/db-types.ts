@@ -5,11 +5,20 @@
 
 import type { ColumnType } from 'kysely';
 
+export type AbsenceReason =
+  | 'conflicting_sources'
+  | 'not_applicable'
+  | 'not_published_by_source'
+  | 'not_recorded'
+  | 'source_unavailable';
+
 export type AccountStatus = 'active' | 'deleted' | 'pending' | 'suspended';
 
 export type ArticleType = 'article' | 'guide' | 'news' | 'technical';
 
 export type AssetKind = 'body' | 'environment' | 'interior' | 'part' | 'texture_pack' | 'wheel';
+
+export type ClaimAgreement = 'agrees' | 'disagrees' | 'unclear';
 
 export type CodeSource = 'printed_in_source' | 'public_reference' | 'unknown';
 
@@ -42,10 +51,21 @@ export type PowertrainState = 'complete' | 'partial' | 'unknown';
 
 export type PriceKind = 'dealer' | 'official';
 
+export type PublicationState = 'published' | 'withheld';
+
+export type PublisherKind =
+  | 'accredited_database'
+  | 'government_body'
+  | 'independent_publisher'
+  | 'manufacturer'
+  | 'official_distributor';
+
 export type PublishStatus = 'archived' | 'draft' | 'in_review' | 'published';
 
 export type SpecValueState =
   'not_applicable' | 'not_recorded' | 'unavailable' | 'unknown' | 'value';
+
+export type SpecVerificationState = 'confirmed' | 'conflicting' | 'incomplete' | 'unverified';
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
@@ -342,6 +362,11 @@ export interface DataSources {
   license_id: string | null;
   name: string;
   notes: string | null;
+  /**
+   * The registered publisher of this source. NULL means the publisher is not recorded, and a source with no publisher
+   * cannot contribute a claim: decision 1 cannot count a publisher it does not know.
+   */
+  publisher_id: string | null;
   retrieved_at: Timestamp | null;
   updated_at: Generated<Timestamp>;
   url: string | null;
@@ -681,6 +706,30 @@ export interface ProductSpecifications {
   value_text: string | null;
 }
 
+export interface Publishers {
+  country_code: string | null;
+  created_at: Generated<Timestamp>;
+  /**
+   * The unit of independence. Two publishers with the same group_key count as one publisher under decision 1: a
+   * manufacturer and its official distributor in a market share it, so their two pages cannot confirm each other.
+   */
+  group_key: string;
+  group_name: string | null;
+  id: Generated<string>;
+  kind: PublisherKind;
+  legal_name: string | null;
+  manufacturer_id: string | null;
+  market_id: string | null;
+  name: string;
+  notes: string | null;
+  publisher_key: string;
+  terms_checked_at: Timestamp | null;
+  terms_checked_by: string | null;
+  terms_summary: string | null;
+  terms_url: string | null;
+  updated_at: Generated<Timestamp>;
+}
+
 export interface Roles {
   code: string;
   created_at: Generated<Timestamp>;
@@ -725,6 +774,32 @@ export interface SpecificationDefinitions {
   sort_order: Generated<number | null>;
   unit: string | null;
   updated_at: Generated<Timestamp>;
+}
+
+export interface SpecSourceClaims {
+  agreement: ClaimAgreement;
+  claimed_unit: string | null;
+  claimed_value_number: Numeric | null;
+  claimed_value_text: string | null;
+  data_source_id: string;
+  id: Generated<string>;
+  market_id: string;
+  publisher_group_key: string;
+  publisher_id: string;
+  publisher_key: string;
+  quoted_line: string | null;
+  recorded_at: Generated<Timestamp>;
+  recorded_by: string | null;
+  reference_url: string;
+  retrieved_at: Timestamp;
+  specification_id: string;
+}
+
+export interface SpecVerificationDowngrades {
+  downgraded_at: Generated<Timestamp>;
+  previous_status: VerificationStatus;
+  reason: Generated<string>;
+  specification_id: string;
 }
 
 export interface Translations {
@@ -804,6 +879,20 @@ export interface UserVehicles {
   updated_at: Generated<Timestamp>;
   user_id: string;
   vehicle_configuration_id: string;
+}
+
+export interface VConfigurationCompleteness {
+  absent_not_applicable: number | null;
+  absent_not_recorded: number | null;
+  absent_unavailable: number | null;
+  absent_unknown: number | null;
+  filled: number | null;
+  production_year_id: string | null;
+  single_source: number | null;
+  unrecorded: number | null;
+  vehicle_configuration_id: string | null;
+  verified: number | null;
+  withheld: number | null;
 }
 
 export interface VContentLevelViolations {
@@ -923,6 +1012,11 @@ export interface VehicleSpecifications {
   definition_id: string;
   evidence: string | null;
   id: Generated<string>;
+  /**
+   * Decision 2: withheld values stay in the row and in the review file, and the public read path filters them out.
+   * Withholding requires a reason and the review flag that put it there.
+   */
+  publication_state: Generated<PublicationState>;
   retrieved_at: Timestamp | null;
   source_id: string | null;
   updated_at: Generated<Timestamp>;
@@ -930,7 +1024,68 @@ export interface VehicleSpecifications {
   value_state: Generated<SpecValueState>;
   value_text: string | null;
   vehicle_configuration_id: string;
+  /**
+   * Rule 5: unverified / incomplete / conflicting / confirmed, maintained from the claims by
+   * assert_spec_verified_by_two_publishers(). A value in "incomplete" is stored and shown but is never presented as
+   * confirmed.
+   */
+  verification_state: Generated<SpecVerificationState>;
   verification_status: Generated<VerificationStatus>;
+  /**
+   * Set by the database when the two-publisher rule passes, never by the caller. Cleared when the row stops being
+   * verified.
+   */
+  verified_at: Timestamp | null;
+  withheld_at: Timestamp | null;
+  withheld_reason: AbsenceReason | null;
+  withheld_review_flag: string | null;
+}
+
+export interface VModelCompleteness {
+  configurations: number | null;
+  filled: number | null;
+  model_id: string | null;
+  state: string | null;
+  unrecorded: number | null;
+  withheld: number | null;
+}
+
+export interface VModelVerification {
+  confirmed: number | null;
+  conflicting: number | null;
+  incomplete: number | null;
+  model_id: string | null;
+  unverified: number | null;
+}
+
+export interface VSpecValuesWithoutRecord {
+  field_code: string | null;
+  publication_state: PublicationState | null;
+  specification_id: string | null;
+  vehicle_configuration_id: string | null;
+  verification_state: SpecVerificationState | null;
+}
+
+export interface VSpecVerificationRecord {
+  agreement: ClaimAgreement | null;
+  claim_id: string | null;
+  data_source_id: string | null;
+  date_accessed: Timestamp | null;
+  field_code: string | null;
+  market_code: string | null;
+  publication_state: PublicationState | null;
+  publisher_group_key: string | null;
+  publisher_key: string | null;
+  publisher_kind: PublisherKind | null;
+  quoted_line: string | null;
+  reference_url: string | null;
+  source_name: string | null;
+  specification_id: string | null;
+  value_state: SpecValueState | null;
+  vehicle_configuration_id: string | null;
+  verification_state: SpecVerificationState | null;
+  verification_status: VerificationStatus | null;
+  verified_at: Timestamp | null;
 }
 
 export interface DB {
@@ -985,9 +1140,12 @@ export interface DB {
   product_specifications: ProductSpecifications;
   production_years: ProductionYears;
   products: Products;
+  publishers: Publishers;
   roles: Roles;
   saved_builds: SavedBuilds;
   sellers: Sellers;
+  spec_source_claims: SpecSourceClaims;
+  spec_verification_downgrades: SpecVerificationDowngrades;
   specification_definitions: SpecificationDefinitions;
   translations: Translations;
   transmissions: Transmissions;
@@ -996,7 +1154,12 @@ export interface DB {
   user_roles: UserRoles;
   user_vehicles: UserVehicles;
   users: Users;
+  v_configuration_completeness: VConfigurationCompleteness;
   v_content_level_violations: VContentLevelViolations;
+  v_model_completeness: VModelCompleteness;
+  v_model_verification: VModelVerification;
+  v_spec_values_without_record: VSpecValuesWithoutRecord;
+  v_spec_verification_record: VSpecVerificationRecord;
   vehicle_3d_models: Vehicle3dModels;
   vehicle_configurations: VehicleConfigurations;
   vehicle_customization_slots: VehicleCustomizationSlots;

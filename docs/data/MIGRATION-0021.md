@@ -1,11 +1,11 @@
 # 0021 catalogue absence and verification: what it is, where it sits, how it was proved
 
-| | |
-|---|---|
-| Migration ID | **0021** (`packages/db/migrations/0021_catalogue_absence_verification_two_sources.sql`) |
-| Chain position | after 0001-0016 (catalogue branch), 0017 (#99), 0018/0019 (#124), 0020 (#126). No number is reused and no existing file is edited. |
-| Depends on | 0001 (data_sources, users, markets, specification_definitions, vehicle_specifications, vehicle_configurations, trims, production_years, generations, vehicle_models), 0006 (`spec_value_state`, `trims.trim_kind`, `production_years.model_year` nullable, `ck_vspec_state_matches_value`), 0003 (spec-block uniqueness: reused, not redefined) |
-| Dropped from the draft, on purpose | section 5 `spec_absences` + `assert_value_xor_absence` and its two triggers; section 6 `identity_hash` on four tables, its four triggers and its copy of `assert_spec_block_unique`; section 7 `trims.is_model_level`. Header of the file says so in one place. |
+|                                    |                                                                                                                                                                                                                                                                                                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Migration ID                       | **0021** (`packages/db/migrations/0021_catalogue_absence_verification_two_sources.sql`)                                                                                                                                                                                                                                                         |
+| Chain position                     | after 0001-0016 (catalogue branch), 0017 (#99), 0018/0019 (#124), 0020 (#126). No number is reused and no existing file is edited.                                                                                                                                                                                                              |
+| Depends on                         | 0001 (data_sources, users, markets, specification_definitions, vehicle_specifications, vehicle_configurations, trims, production_years, generations, vehicle_models), 0006 (`spec_value_state`, `trims.trim_kind`, `production_years.model_year` nullable, `ck_vspec_state_matches_value`), 0003 (spec-block uniqueness: reused, not redefined) |
+| Dropped from the draft, on purpose | section 5 `spec_absences` + `assert_value_xor_absence` and its two triggers; section 6 `identity_hash` on four tables, its four triggers and its copy of `assert_spec_block_unique`; section 7 `trims.is_model_level`. Header of the file says so in one place.                                                                                 |
 
 ## What changed in this revision (2026-12-09, the owner's two decisions)
 
@@ -15,27 +15,27 @@ distributor in a market have to count as **one** publisher when they belong to t
 group, and a government body or an accredited database has to be registrable as its own publisher
 **with its terms**. A bare key cannot say any of that. So:
 
-| Was | Is now | Why |
-|---|---|---|
-| `data_sources.publisher_key varchar(120)` | `publishers` table, and `data_sources.publisher_id` | the registry records the organisation, its `group_key` (the unit of independence), its `kind`, its manufacturer, its market and, for a government body or accredited database, the documented terms |
-| the rule counted `DISTINCT publisher_key` | it counts `DISTINCT publisher_group_key` | rule 1: two publishers in one group are one publisher |
-| claims carried source, quoted line, date | claims also carry `market_id` and `reference_url`, both NOT NULL | rule 6 names the market and the reference URL, not only the source and the date |
-| `verification_status` only | plus `verification_state` (`unverified` / `incomplete` / `conflicting` / `confirmed`) | rule 5 names the incomplete state, so it is stored rather than remembered |
-| a caller wrote `verified` | the database confirms a value itself when two independent publishers agree, and refuses a caller that writes `verified` on its own word | rule 4: confirmation is a function of the evidence, not of the caller |
-| two views for completeness, one for verification | plus `v_spec_verification_record` (rule 6's record) and `v_spec_values_without_record` (rule 6's gap) | the record the rule asks for, and a query that shows where it is missing |
+| Was                                              | Is now                                                                                                                                  | Why                                                                                                                                                                                                 |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data_sources.publisher_key varchar(120)`        | `publishers` table, and `data_sources.publisher_id`                                                                                     | the registry records the organisation, its `group_key` (the unit of independence), its `kind`, its manufacturer, its market and, for a government body or accredited database, the documented terms |
+| the rule counted `DISTINCT publisher_key`        | it counts `DISTINCT publisher_group_key`                                                                                                | rule 1: two publishers in one group are one publisher                                                                                                                                               |
+| claims carried source, quoted line, date         | claims also carry `market_id` and `reference_url`, both NOT NULL                                                                        | rule 6 names the market and the reference URL, not only the source and the date                                                                                                                     |
+| `verification_status` only                       | plus `verification_state` (`unverified` / `incomplete` / `conflicting` / `confirmed`)                                                   | rule 5 names the incomplete state, so it is stored rather than remembered                                                                                                                           |
+| a caller wrote `verified`                        | the database confirms a value itself when two independent publishers agree, and refuses a caller that writes `verified` on its own word | rule 4: confirmation is a function of the evidence, not of the caller                                                                                                                               |
+| two views for completeness, one for verification | plus `v_spec_verification_record` (rule 6's record) and `v_spec_values_without_record` (rule 6's gap)                                   | the record the rule asks for, and a query that shows where it is missing                                                                                                                            |
 
 ## Tables and objects
 
-| Object | Change | Rollback |
-|---|---|---|
-| `publishers` (new) | the registry: `publisher_key`, `name`, `legal_name`, `kind`, `group_key`, `manufacturer_id`, `market_id`, `terms_url`, `terms_summary`, `terms_checked_at`, `terms_checked_by`; `ck_publishers_terms_documented`; `ck_publishers_distributor_names_its_manufacturer`; `prepare_publisher()` trigger | `DROP TABLE` |
-| `data_sources` | `+ publisher_id` (FK `publishers`), `ix_data_sources_publisher_id` | index and column dropped |
-| `spec_source_claims` (new) | one row per source per value: `publisher_id`, `publisher_key`, `publisher_group_key` (all three copied by trigger), `market_id`, `reference_url`, `retrieved_at`, claimed value, quoted line, `agreement`; unique (specification_id, data_source_id); three checks | `DROP TABLE` |
-| `vehicle_specifications` | `+ publication_state`, `withheld_reason`, `withheld_review_flag`, `withheld_at`, `verified_at`, `verification_state`; `ck_vspec_withheld_needs_a_reason`; `ck_vspec_published_carries_no_withhold`; `ck_vspec_confirmed_means_verified`; `ck_vspec_confirmed_carries_verified_at`; partial index `ix_vspec_published`; `ix_vspec_verification_state` | constraints, indexes and columns dropped |
-| `spec_verification_downgrades` (new) | audit of every row this migration changed from `verified` to `unverified`, with the status it had | statuses restored from it, then the table dropped |
-| Functions + triggers | `prepare_publisher`, `prepare_spec_source_claim`, `assert_spec_verified_by_two_publishers`, `assert_verified_spec_keeps_evidence` and their three triggers | triggers then functions dropped |
-| Views (new) | `v_configuration_completeness`, `v_model_completeness`, `v_model_verification`, `v_spec_verification_record`, `v_spec_values_without_record`; absence buckets follow 0006's `value_state` | `DROP VIEW` |
-| Types (new) | `absence_reason`, `publication_state`, `claim_agreement`, `publisher_kind`, `spec_verification_state` | `DROP TYPE` |
+| Object                               | Change                                                                                                                                                                                                                                                                                                                                               | Rollback                                          |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `publishers` (new)                   | the registry: `publisher_key`, `name`, `legal_name`, `kind`, `group_key`, `manufacturer_id`, `market_id`, `terms_url`, `terms_summary`, `terms_checked_at`, `terms_checked_by`; `ck_publishers_terms_documented`; `ck_publishers_distributor_names_its_manufacturer`; `prepare_publisher()` trigger                                                  | `DROP TABLE`                                      |
+| `data_sources`                       | `+ publisher_id` (FK `publishers`), `ix_data_sources_publisher_id`                                                                                                                                                                                                                                                                                   | index and column dropped                          |
+| `spec_source_claims` (new)           | one row per source per value: `publisher_id`, `publisher_key`, `publisher_group_key` (all three copied by trigger), `market_id`, `reference_url`, `retrieved_at`, claimed value, quoted line, `agreement`; unique (specification_id, data_source_id); three checks                                                                                   | `DROP TABLE`                                      |
+| `vehicle_specifications`             | `+ publication_state`, `withheld_reason`, `withheld_review_flag`, `withheld_at`, `verified_at`, `verification_state`; `ck_vspec_withheld_needs_a_reason`; `ck_vspec_published_carries_no_withhold`; `ck_vspec_confirmed_means_verified`; `ck_vspec_confirmed_carries_verified_at`; partial index `ix_vspec_published`; `ix_vspec_verification_state` | constraints, indexes and columns dropped          |
+| `spec_verification_downgrades` (new) | audit of every row this migration changed from `verified` to `unverified`, with the status it had                                                                                                                                                                                                                                                    | statuses restored from it, then the table dropped |
+| Functions + triggers                 | `prepare_publisher`, `prepare_spec_source_claim`, `assert_spec_verified_by_two_publishers`, `assert_verified_spec_keeps_evidence` and their three triggers                                                                                                                                                                                           | triggers then functions dropped                   |
+| Views (new)                          | `v_configuration_completeness`, `v_model_completeness`, `v_model_verification`, `v_spec_verification_record`, `v_spec_values_without_record`; absence buckets follow 0006's `value_state`                                                                                                                                                            | `DROP VIEW`                                       |
+| Types (new)                          | `absence_reason`, `publication_state`, `claim_agreement`, `publisher_kind`, `spec_verification_state`                                                                                                                                                                                                                                                | `DROP TYPE`                                       |
 
 Data changes: exactly one, the downgrade of rows that claimed `verified` with no claim behind
 them, recorded first so the down path restores them. The checks and triggers are created after the
@@ -54,52 +54,52 @@ PostgreSQL 16 stays an open item for CI.
 
 **Commands, and their results:**
 
-| Command | Result |
-|---|---|
-| `pnpm --filter @gap/db test:verification` | **53 tests, 53 pass, 0 fail** (33 schema rules, 20 policy) |
-| `pnpm --filter @gap/db test` | **99 tests, 99 pass, 0 fail** (row-plan 35, batch 11, policy 20, schema 33) |
-| `pnpm --filter @gap/db typecheck` | clean |
-| `pnpm typecheck` (whole workspace) | clean |
-| `pnpm check:licenses` | PASS (the new dev dependency, `@electric-sql/pglite`, is Apache-2.0) |
+| Command                                   | Result                                                                      |
+| ----------------------------------------- | --------------------------------------------------------------------------- |
+| `pnpm --filter @gap/db test:verification` | **53 tests, 53 pass, 0 fail** (33 schema rules, 20 policy)                  |
+| `pnpm --filter @gap/db test`              | **99 tests, 99 pass, 0 fail** (row-plan 35, batch 11, policy 20, schema 33) |
+| `pnpm --filter @gap/db typecheck`         | clean                                                                       |
+| `pnpm typecheck` (whole workspace)        | clean                                                                       |
+| `pnpm check:licenses`                     | PASS (the new dev dependency, `@electric-sql/pglite`, is Apache-2.0)        |
 
 **What the 33 schema tests prove, in order** (up, the rules, down, up again):
 
-*Structure.* A row that claimed `verified` before the migration is recorded in the audit table and
+_Structure._ A row that claimed `verified` before the migration is recorded in the audit table and
 becomes `unverified` with `verified_at` cleared; the five views exist; the down path restores the
 status, drops the five tables/columns and the two types, and applying the migration again
 downgrades again.
 
-*Rule 1.* A distributor that shares its manufacturer's group is accepted; a distributor in a group
+_Rule 1._ A distributor that shares its manufacturer's group is accepted; a distributor in a group
 of its own is refused with "count as one publisher, so they share one group"; a distributor that
 names no manufacturer is refused; a manufacturer site and a distributor site with two claims leave
 the value `incomplete`, and `verified` is refused with "1 independent publisher(s) agree"; the
 claim copies the publisher key and group from the source, not from the caller.
 
-*Rule 2.* Two publishers in different groups confirm a value and the database stamps `verified_at`;
+_Rule 2._ Two publishers in different groups confirm a value and the database stamps `verified_at`;
 two sources of one publisher do not; a disagreeing claim leaves the value `conflicting` and
 unconfirmed.
 
-*Rule 3.* A government body without terms is refused by `ck_publishers_terms_documented`; one
+_Rule 3._ A government body without terms is refused by `ck_publishers_terms_documented`; one
 without a documented entity is refused by the trigger; one that shares a manufacturer's group is
 refused as not independent; a documented accredited database is accepted and confirms a value
 together with the manufacturer.
 
-*Rule 4.* `verified` is refused on one claim ("decision 1 requires two independent publishers to
+_Rule 4._ `verified` is refused on one claim ("decision 1 requires two independent publishers to
 agree"), refused with no claim at all ("0 independent publisher(s) agree"), granted automatically
 when the second independent claim lands, refused for a claim marked agreeing that carries a
 different figure, and refused when a confirmed value would lose its second claim.
 
-*Rule 5.* One source is stored `incomplete` / `unverified` with `verified_at` NULL; no source is
+_Rule 5._ One source is stored `incomplete` / `unverified` with `verified_at` NULL; no source is
 `unverified`; an incomplete value counts as `single_source` and not as `verified` in
 `v_configuration_completeness`; a withheld value stays stored with its reason and cannot lose it.
 
-*Rule 6.* A claim with no reference URL, no date accessed or no market is refused (each with its
+_Rule 6._ A claim with no reference URL, no date accessed or no market is refused (each with its
 own message); a claim from a source with no registered publisher is refused with "cannot count
 under decision 1"; the five fields read back in one row of `v_spec_verification_record`; a value
 with no claim appears in `v_spec_values_without_record` and stops appearing once a claim exists;
 the importer's own `CLAIM_UPSERT_SQL` writes a claim the database accepts and reads back correctly.
 
-*The registry.* The importer's `PUBLISHERS` config breaks none of the rules in code, and every row
+_The registry._ The importer's `PUBLISHERS` config breaks none of the rules in code, and every row
 of it is accepted by the database in write order (manufacturers before distributors), with Toyota,
 Lexus and their two Saudi importers landing in one group of four.
 

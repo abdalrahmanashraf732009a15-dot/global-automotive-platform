@@ -9,6 +9,8 @@ export class VehicleSummary {
   @ApiProperty() year!: number;
   @ApiProperty() trim!: string;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
+  @ApiProperty({ example: 'US', description: 'Market the specification is published for' })
+  market!: string;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({
@@ -27,7 +29,6 @@ export class VehicleSource {
 }
 
 export class VehicleDetail extends VehicleSummary {
-  @ApiProperty() market!: string;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
   @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<
@@ -52,4 +53,9 @@ export class VehicleList {
   @ApiProperty() total!: number;
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
+  @ApiProperty({
+    description:
+      'True when a price band was asked for and could not be applied, because no vehicle carries a price yet',
+  })
+  priceFilterIgnored!: boolean;
 }

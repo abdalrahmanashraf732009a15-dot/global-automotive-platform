@@ -151,7 +151,11 @@ svg {
   border: 0;
 }
 
-/* ---- Chrome: header ---- */
+/* ---- Chrome: header ----
+ * The bar the owner's reference draws: the mark and its descriptor on one side,
+ * the seven destinations beside it, and the account pair, search, language and
+ * sign-up on the other. The current page is marked in the accent colour rather
+ * than with a filled pill, which is what the reference shows. */
 .top {
   position: sticky;
   top: 0;
@@ -164,7 +168,7 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gap-space-5);
+  gap: var(--gap-space-4);
 }
 .brand {
   display: inline-flex;
@@ -172,12 +176,30 @@ svg {
   gap: 10px;
   min-height: 44px;
   font-family: var(--gap-font-display);
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--gap-navy-800);
   white-space: nowrap;
+}
+.brand-lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 9px;
+}
+/* The descriptor sits on its own line under the wordmark, as in the reference. */
+.brand-tag {
+  flex-basis: 100%;
+  margin-inline-start: 55px;
+  margin-top: -4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
 }
 .brand svg {
   display: block;
@@ -191,9 +213,10 @@ svg {
 .links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  margin-inline-start: auto;
   font-family: var(--w-font-body);
-  font-size: var(--gap-text-base);
+  font-size: var(--gap-text-sm);
   font-weight: 500;
   color: var(--gap-fg-dim);
 }
@@ -202,55 +225,106 @@ svg {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 14px;
-  border-radius: var(--gap-radius-pill);
+  padding: 0 11px;
+  border-radius: var(--gap-radius-sm);
+  white-space: nowrap;
   color: var(--gap-fg-dim);
-  transition:
-    color var(--gap-dur) var(--gap-ease),
-    background-color var(--gap-dur) var(--gap-ease);
+  transition: color var(--gap-dur) var(--gap-ease);
 }
 .links a:hover {
   color: var(--gap-fg);
-  background: var(--gap-surface-2);
 }
 .links a[aria-current='page'] {
   color: var(--gap-accent-text);
-  background: var(--gap-accent-soft);
+  background: transparent;
   font-weight: 600;
 }
 .top-tools {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+.top-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top-btn {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: var(--gap-text-sm);
+  white-space: nowrap;
+}
+/* Inert until there is an account system behind them; the shape stays because
+   the reference draws both, and neither is a link that leads nowhere. The title
+   says so, and the pair is the first thing the header sheds on a narrow screen. */
+.top .top-tools .top-btn[aria-disabled='true'] {
+  cursor: default;
+  opacity: 1;
+}
+/* Two classes of specificity over `.btn`, which is declared later in this file
+   and would otherwise paint the pair back on a phone. The descriptor under the
+   wordmark and the language code go with it: at 390 the bar has room for the
+   mark, the globe and the menu, and nothing else. */
+@media (max-width: 1180px) {
+  .top .top-tools .top-btn {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .brand-tag {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .top .wrap {
+    padding-inline: 20px;
+  }
+  .lang > span:not(.sr-only) {
+    display: none;
+  }
+}
+.top-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--gap-fg);
+  transition: background-color var(--gap-dur) var(--gap-ease);
+}
+.top-icon:hover {
+  background: var(--gap-surface-2);
 }
 .lang {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius-pill);
-  background: var(--gap-surface);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--gap-radius-sm);
+  background: transparent;
   font-family: var(--w-font-body);
   font-size: var(--gap-text-sm);
   font-weight: 600;
   color: var(--gap-fg);
-  transition:
-    color var(--gap-dur) var(--gap-ease),
-    border-color var(--gap-dur) var(--gap-ease),
-    background-color var(--gap-dur) var(--gap-ease);
+  transition: color var(--gap-dur) var(--gap-ease);
 }
 .lang:hover {
-  border-color: var(--gap-accent-text);
   color: var(--gap-accent-text);
-  background: var(--gap-accent-soft);
 }
 .lang svg {
   width: 16px;
   height: 16px;
-  color: var(--gap-accent-text);
+  color: currentColor;
+}
+
+@media (max-width: 1180px) {
+  .top-account {
+    display: none;
+  }
 }
 
 /* ---- Mobile menu: only below 900px ---- */
@@ -386,59 +460,66 @@ svg {
 }
 
 /* ---- 01 hero ----
- * The dark stage from the owner's reference design: navy field, a two-line
- * headline with the second line in the inverse accent, the lede, the search box,
- * the two calls to action and the statistics row on the reading side, with the
+ * The dark stage from the owner's reference: a small capsule over a three-line
+ * headline, the lede, the search card (one field, then category, price, region
+ * and the button), the two calls to action and three counted figures, with the
  * owner's own photograph filling the other half.
  */
 .hero {
   position: relative;
-  background: var(--gap-navy-900);
+  background: var(--gap-navy-800);
   color: var(--gap-fg-inverse);
-  border-bottom: 0;
   overflow: hidden;
 }
 .hero-inner {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   align-items: center;
   gap: var(--gap-space-6);
-  min-height: 620px;
-  padding-block: var(--gap-space-8);
+  min-height: 580px;
+  padding-block: 44px;
 }
 .hero-copy {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 16px;
   justify-items: start;
-  max-width: 34rem;
+  max-width: 38rem;
 }
 .hero-copy .eyebrow {
   margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgb(127 169 255 / 40%);
+  border-radius: var(--gap-radius-pill);
+  background: rgb(29 107 251 / 14%);
   font-family: var(--w-font-body);
-  font-size: var(--gap-text-sm);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
   text-transform: uppercase;
   color: var(--gap-inverse-accent);
 }
 .hero-copy h1 {
   margin: 0;
+  max-width: 16ch;
   font-family: var(--w-font-display);
-  font-size: clamp(38px, 4.6vw, 62px);
-  font-weight: 700;
-  line-height: 1.06;
-  color: #ffffff; /* 19.4:1 on --gap-navy-900 */
+  font-size: clamp(34px, 4.2vw, 58px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #ffffff; /* 16.4:1 on --gap-navy-800 */
 }
 .hero-copy h1 .accent {
   color: var(--gap-inverse-accent); /* 7.85:1 on the dark stage */
 }
 .hero-copy .lede {
   margin: 0;
-  max-width: 44ch;
+  max-width: 58ch;
   font-size: var(--gap-text-md);
   line-height: var(--gap-leading-loose);
   color: #c3cedf; /* 11.5:1 on the dark stage */
@@ -447,7 +528,7 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 .hero .btn.ghost {
   background: transparent;
@@ -460,68 +541,136 @@ svg {
   background: rgb(255 255 255 / 6%);
 }
 
-/* The search box: a white card on the dark stage, three filters and a button. */
+/* The search card: a glass panel on the dark stage, one typed field over the
+   three filters and the square button, exactly as the reference draws it. */
 .hero-search {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 10px;
   width: 100%;
-  padding: 10px;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 13%);
   border-radius: var(--gap-radius-lg);
-  background: var(--gap-surface);
-  box-shadow: var(--gap-shadow-lg);
+  background: rgb(255 255 255 / 5%);
 }
-.hs-field {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-  padding: 6px 10px;
+.hs-q {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 14%);
   border-radius: var(--gap-radius-sm);
-  background: var(--gap-surface);
+  background: rgb(255 255 255 / 4%);
+  color: #9fb0c8;
 }
-.hs-field > span {
-  font-size: var(--gap-text-xs);
-  font-weight: 600;
-  color: var(--gap-fg-dim); /* 5.98:1 on white */
-}
-.hs-field select {
-  width: 100%;
-  min-height: 32px;
+.hs-q input {
+  flex: 1;
+  min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--gap-fg);
+  color: #ffffff;
+  font: 500 var(--gap-text-sm) var(--w-font-body);
+}
+.hs-q input::placeholder {
+  color: #9fb0c8; /* 6.4:1 on the search card */
+}
+.hs-q input:focus-visible {
+  outline: none;
+}
+.hs-q:focus-within {
+  border-color: var(--gap-inverse-accent);
+}
+.hs-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 48px;
+  gap: 10px;
+}
+.hs-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 12px 26px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: var(--gap-radius-sm);
+  background: rgb(255 255 255 / 4%);
+}
+.hs-field select {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
   font: 600 var(--gap-text-sm) var(--w-font-body);
+  cursor: pointer;
+}
+.hs-field select option {
+  color: var(--gap-fg);
+  background: var(--gap-surface);
+}
+.hs-field::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 13px;
+  width: 6px;
+  height: 6px;
+  border-inline-end: 2px solid #9fb0c8;
+  border-block-end: 2px solid #9fb0c8;
+  transform: rotate(45deg) translateY(-2px);
+  pointer-events: none;
 }
 .hs-submit {
-  align-self: stretch;
-  min-height: 56px;
-  padding: 0 22px;
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: var(--gap-radius-sm);
+  background: rgb(255 255 255 / 6%);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color var(--gap-dur) var(--gap-ease),
+    border-color var(--gap-dur) var(--gap-ease);
+}
+.hs-submit:hover {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
 }
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
-  margin: 6px 0 0;
+  gap: 14px 34px;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
 .hero-stats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-stats svg {
+  color: var(--gap-inverse-accent);
+  flex: none;
+}
+.hero-stats li > span {
   display: grid;
-  gap: 2px;
+  gap: 1px;
 }
 .hero-stats b {
   font-family: var(--w-font-display);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.15;
   color: #ffffff;
 }
-.hero-stats span {
+.hero-stats li > span > span {
   font-size: var(--gap-text-xs);
   color: #a9b6c9; /* 8.89:1 on the dark stage */
 }
 
-/* The hero stage: the approved drawn car (no photograph — owner rule), standing
-   on a soft tinted platform inside a white card. */
+/* The hero stage: the owner's approved frame, faded into the navy on every side
+   so it reads as light on the stage rather than a pasted rectangle. */
 .hero-media {
   position: relative;
   z-index: 1;
@@ -542,17 +691,17 @@ svg {
   pointer-events: none;
   background: linear-gradient(
     to right,
-    var(--gap-navy-900) 0%,
-    rgb(7 20 39 / 80%) 6%,
-    rgb(7 20 39 / 0%) 34%
+    var(--gap-navy-800) 0%,
+    rgb(11 27 51 / 80%) 6%,
+    rgb(11 27 51 / 0%) 34%
   );
 }
 [dir='rtl'] .hero-media::after {
   background: linear-gradient(
     to left,
-    var(--gap-navy-900) 0%,
-    rgb(7 20 39 / 80%) 6%,
-    rgb(7 20 39 / 0%) 34%
+    var(--gap-navy-800) 0%,
+    rgb(11 27 51 / 80%) 6%,
+    rgb(11 27 51 / 0%) 34%
   );
 }
 .hero-media picture {
@@ -560,8 +709,6 @@ svg {
   display: block;
   height: 100%;
 }
-/* The photograph is faded into the stage on all four sides, so it reads as light
-   on the navy rather than as a pasted rectangle. */
 .hero-media picture img.hero-photo {
   display: block;
   width: 100%;
@@ -577,61 +724,101 @@ svg {
   mask-composite: intersect;
 }
 
-/* ---- Explore by brand ---- */
+/* ---- Explore by brand ----
+ * The reference's band: a centred title over a row of marque wordmarks. The
+ * platform holds no logo files and no licence to use the manufacturers' marks,
+ * so each is set as a wordmark in the same grey (owner decision, 2026-12-10).
+ */
 .brandrow {
-  background: var(--gap-surface);
+  background: var(--gap-bg);
   border-bottom: 1px solid var(--gap-line);
-  padding: var(--gap-space-5) 0;
+  padding: 32px 0 28px;
+  text-align: center;
 }
 .brandrow h2 {
-  margin: 0 0 14px;
-  font-family: var(--w-font-body);
-  font-size: var(--gap-text-xs);
+  margin: 0 0 6px;
+  font-family: var(--w-font-display);
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--gap-navy-800);
+}
+.brandrow-lead {
+  margin: 0 0 20px;
+  font-size: var(--gap-text-sm);
   color: var(--gap-fg-dim);
 }
 .brandrow ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 52px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 .brandrow a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 0 22px;
-  border: 1px solid var(--gap-line);
-  border-radius: var(--gap-radius-pill);
-  background: var(--gap-surface-2);
-  font-family: var(--gap-font-display);
-  font-size: var(--gap-text-lg);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--gap-navy-800);
+  padding: 0 6px;
 }
-.brandrow a:hover {
-  border-color: var(--gap-accent-text);
+.brand-wordmark {
+  font-family: var(--gap-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim); /* 5.98:1 on white */
+  transition: color var(--gap-dur) var(--gap-ease);
+}
+.brandrow a:hover .brand-wordmark {
   color: var(--gap-accent-text);
 }
 
 /* ---- Featured vehicles ---- */
+.sec.featured {
+  background: var(--gap-surface);
+  padding-block: var(--gap-space-7);
+}
+.feat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.feat-head h2 {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: 26px;
+  color: var(--gap-navy-800);
+}
+.feat-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+  color: var(--gap-accent-text);
+}
+.feat-all:hover {
+  color: var(--gap-accent-hover);
+}
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  margin-top: 12px;
 }
 .tab {
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 16px;
-  border: 1px solid var(--gap-line-strong);
+  border: 1px solid var(--gap-line);
   border-radius: var(--gap-radius-pill);
   background: var(--gap-surface);
-  color: var(--gap-fg);
+  color: var(--gap-fg-dim);
   font: 600 var(--gap-text-sm) var(--w-font-body);
   cursor: pointer;
   transition:
@@ -652,11 +839,21 @@ svg {
   margin: 20px 0 0;
   color: var(--gap-fg-dim);
 }
+/* A search that asked for a price band and could not apply it says so here. */
+.cat-notice {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface-2);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg);
+}
 .vehgrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -676,14 +873,14 @@ svg {
   border-color: var(--gap-accent-soft-line);
   box-shadow: var(--gap-shadow);
 }
-/* The media slot reserves its 16:9 box and paints a soft surface, never a dark
+/* The media slot reserves its 16:10 box and paints a soft surface, never a dark
    block: an unloaded or failed photograph must read as an empty slot with the
    car's name in it, not as a navy rectangle pretending to be a picture. */
 .vehcard-media {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--gap-surface-2);
 }
@@ -693,9 +890,11 @@ svg {
   object-fit: cover;
 }
 .vehcard-body {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: 10px;
-  padding: 16px 18px 18px;
+  padding: 14px 16px 16px;
 }
 .vehcard-badges {
   display: flex;
@@ -713,7 +912,33 @@ svg {
   margin: 0;
   font-family: var(--w-font-display);
   font-size: var(--gap-text-lg);
+  font-weight: 700;
   color: var(--gap-navy-800);
+}
+/* The reference prints three small capsules under the name: power, the 0-100
+   time and a third fact. Power is the car's own record, the 0-100 time is in no
+   record we hold (so it prints the site's dash), and the third is the body. */
+.vehcard-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vehcard-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+.vehcard-chips .cap {
+  text-transform: capitalize;
 }
 .vehcard-specs {
   display: flex;
@@ -734,17 +959,24 @@ svg {
   color: var(--gap-fg-dim);
 }
 .vehcard-price {
-  margin: 0;
-  font-weight: 600;
-  font-size: var(--gap-text-sm);
-  color: var(--gap-warning); /* 6.47:1 on the page */
+  margin: auto 0 0;
+  padding-top: 2px;
+  font-size: var(--gap-text-md);
+  font-weight: 700;
+  color: var(--gap-fg-dim);
 }
 .vehcard-cta {
-  justify-self: start;
-  min-height: 44px;
-  padding: 0 18px;
+  width: 100%;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 2px;
 }
 
+@media (max-width: 1180px) {
+  .vehgrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1080px) {
   .vehgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -767,26 +999,17 @@ svg {
   [dir='rtl'] .hero-media::after {
     background: linear-gradient(
       to bottom,
-      rgb(7 20 39 / 0%) 0%,
-      rgb(7 20 39 / 0%) 60%,
-      var(--gap-navy-900) 100%
+      rgb(11 27 51 / 0%) 0%,
+      rgb(11 27 51 / 0%) 60%,
+      var(--gap-navy-800) 100%
     );
   }
-  .hero-search {
+  .hs-row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .hs-submit {
     grid-column: 1 / -1;
-  }
-}
-@media (max-width: 560px) {
-  /* The price field's value is a phrase, not a word, so it takes the full row
-     under the two short fields; the button keeps its own row. */
-  .hero-search {
-    gap: 10px;
-  }
-  .hero-search .hs-field:nth-of-type(3) {
-    grid-column: 1 / -1;
+    width: 100%;
   }
 }
 @media (max-width: 760px) {
@@ -797,11 +1020,18 @@ svg {
     font-size: clamp(30px, 8.4vw, 40px);
   }
   .hero-stats {
-    gap: 18px;
+    gap: 12px 22px;
   }
-  .brandrow a {
-    font-size: var(--gap-text-base);
-    padding: 0 16px;
+  .brandrow ul {
+    gap: 10px 28px;
+  }
+  .brand-wordmark {
+    font-size: 17px;
+  }
+}
+@media (max-width: 560px) {
+  .hs-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3524,14 +3754,9 @@ body:has(.studio-dark) .wrap {
     min-height: 44px;
   }
 }
-@media (max-width: 900px) {
-  .hero-search {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .hero-search .hs-field:nth-of-type(3) {
-    grid-column: 1 / -1;
-  }
-}
+/* The search card is one column of its own (the field, then the row of three
+   filters and the button), so the old two-column override is gone: it split the
+   card itself and left the field in a tall cell beside the selects. */
 /* The narrowest phone: the copy carries the same words, one notch tighter. */
 @media (max-width: 360px) {
   .hero-media {

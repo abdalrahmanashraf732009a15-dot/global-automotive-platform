@@ -60,16 +60,23 @@ export async function generateMetadata({
 
 type Messages = {
   brand: string;
+  ui: { accountsClosed: string };
   nav: { label: string; home: string; cars: string; studio: string; language: string };
   werks: {
     skip: string;
     nav: {
       label: string;
       home: string;
-      catalog: string;
-      studio: string;
-      mods: string;
+      explore: string;
+      compare: string;
       garage: string;
+      customization: string;
+      workshops: string;
+      dealers: string;
+      login: string;
+      signup: string;
+      search: string;
+      tagline: string;
       menu: string;
     };
     langShort: string;
@@ -103,11 +110,18 @@ export default async function LocaleLayout({
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
   const otherDir = other === 'ar' ? 'rtl' : 'ltr';
+  /* The bar the owner's reference draws, in its order: the eight places a
+     visitor goes. Community is left out because the platform has no community
+     page, and a link to nothing reads as a broken product (owner decision,
+     2026-12-10). */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
-    { href: `/${locale}/cars`, label: w.nav.catalog },
-    { href: `/${locale}/studio`, label: w.nav.studio },
-    { href: `/${locale}#modifications`, label: w.nav.mods },
+    { href: `/${locale}/cars`, label: w.nav.explore },
+    { href: `/${locale}/cars/compare`, label: w.nav.compare },
+    { href: `/${locale}/garage`, label: w.nav.garage },
+    { href: `/${locale}/studio`, label: w.nav.customization },
+    { href: `/${locale}/workshops`, label: w.nav.workshops },
+    { href: `/${locale}/dealers`, label: w.nav.dealers },
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
@@ -119,11 +133,57 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                <BrandMark />
+                <span className="brand-lock">
+                  <BrandMark />
+                  <span className="brand-tag">{w.nav.tagline}</span>
+                </span>
                 <span className="sr-only"> — {m.brand}</span>
               </Link>
               <NavLinks brandLabel={w.nav.label} items={navItems} />
               <div className="top-tools">
+                {/* Accounts are not open yet: the sign-in that exists is the admin
+                    console's, so sending a visitor there would be the wrong door.
+                    Both controls keep the reference's shape and stay inert until
+                    there is an account system behind them. */}
+                <span className="top-account">
+                  <span
+                    className="btn ghost top-btn"
+                    aria-disabled="true"
+                    title={m.ui.accountsClosed}
+                  >
+                    {w.nav.login}
+                  </span>
+                  <Link
+                    prefetch={false}
+                    className="top-icon"
+                    href={`/${locale}/cars`}
+                    aria-label={w.nav.search}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width={18}
+                      height={18}
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="11"
+                        cy="11"
+                        r="7"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="m16.2 16.2 4.3 4.3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </Link>
+                </span>
                 {/* The accessible name must contain the visible text, or WCAG 2.5.3
                     (label in name) fails and axe reports label-content-name-mismatch. */}
                 <Link
@@ -160,6 +220,13 @@ export default async function LocaleLayout({
                   <span>{w.langShort}</span>
                   <span className="sr-only"> — {w.langLabel}</span>
                 </Link>
+                <span
+                  className="btn primary top-btn"
+                  aria-disabled="true"
+                  title={m.ui.accountsClosed}
+                >
+                  {w.nav.signup}
+                </span>
                 <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={navItems} />
               </div>
             </div>

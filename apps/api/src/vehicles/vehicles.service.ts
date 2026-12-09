@@ -7,6 +7,7 @@ import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 import type {
   Brands,
   DataSources,
+  Markets,
   ProductionYears,
   Selectable,
   Trims,
@@ -44,7 +45,7 @@ JOIN markets mk ON mk.id = py.market_id`;
 
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
-py.model_year AS year, t.name AS trim, vm.body_style,
+py.model_year AS year, t.name AS trim, vm.body_style, mk.code AS market,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status`;
 
 /**
@@ -60,6 +61,7 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
+  market: Markets['code'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
 };
@@ -74,6 +76,7 @@ function toSummary(r: SummaryRow): VehicleSummary {
     year: r.year,
     trim: r.trim,
     bodyStyle: r.body_style,
+    market: r.market,
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
@@ -102,6 +105,22 @@ export class VehiclesService {
       params.push(q.minLevel);
       where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`);
     }
+    /* Free text over the three names a visitor types: the marque, the model and
+       the trim. ILIKE keeps "civic" finding "Civic Type R" without a search index. */
+    if (q.q && q.q.trim()) {
+      params.push(`%${q.q.trim()}%`);
+      where.push(
+        `(b.name ILIKE $${params.length} OR vm.name ILIKE $${params.length} OR t.name ILIKE $${params.length})`,
+      );
+    }
+    if (q.body) {
+      params.push(q.body);
+      where.push(`lower(vm.body_style) = $${params.length}`);
+    }
+    if (q.market) {
+      params.push(q.market);
+      where.push(`mk.code = $${params.length}`);
+    }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const total = await this.db.query<{ n: number }>(
       `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
@@ -112,7 +131,17 @@ export class VehiclesService {
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, q.take, q.skip],
     );
-    return { items: rows.map(toSummary), total: total[0].n, take: q.take, skip: q.skip };
+    /* The price band cannot narrow anything: no car in the catalogue has a price
+       on record (prices live on parts listings, not on a vehicle). The response
+       says so instead of returning an empty list that would read as "nothing
+       matches" when the truth is "no price is recorded yet". */
+    return {
+      items: rows.map(toSummary),
+      total: total[0].n,
+      take: q.take,
+      skip: q.skip,
+      priceFilterIgnored: Boolean(q.price),
+    };
   }
 
   async one(id: string): Promise<VehicleDetail> {

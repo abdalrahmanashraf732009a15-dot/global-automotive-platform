@@ -1,12 +1,13 @@
 /**
- * Phase 1 keeps its deferred routes out of every link.
+ * No link points at a route that has nothing behind it.
  *
- * Compare and Garage are deferred; Accounts and Community are out of Phase 1.
- * The owner's rule is that a link or a button that opens one of them must not
- * exist, because a control that leads nowhere reads as a broken product. This
- * test walks the app's source and fails when any component links to one of those
- * routes. The admin console is allowed to send a signed-out visitor to the admin
- * sign-in, so `/login` is permitted there and nowhere else.
+ * The owner's reference (2026-12-10) puts Compare and My Garage in the header,
+ * and both pages exist and render an honest state, the garage's empty one
+ * included, so both are in the bar again. What stays out is anything with no page
+ * at all: the account area and the community. A control that leads nowhere reads
+ * as a broken product, which is what this test keeps out of the source. The admin
+ * console is allowed to send a signed-out visitor to the admin sign-in, so
+ * `/login` is permitted there and nowhere else.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ function files(dir) {
   return out;
 }
 
-const DEFERRED = ['/garage', '/cars/compare', '/account', '/community'];
+const DEFERRED = ['/account', '/community'];
 
 test('no link points at a deferred or excluded route', () => {
   const offences = [];
@@ -48,7 +49,7 @@ test('no link points at a deferred or excluded route', () => {
   assert.deepEqual(offences, [], `links to deferred routes:\n${offences.join('\n')}`);
 });
 
-test('the header navigation offers the Phase 1 pages only', () => {
+test('the header navigation offers real pages only', () => {
   const layout = readFileSync(path.join(srcRoot, 'app/[locale]/layout.tsx'), 'utf8');
   const navBlock = layout.slice(layout.indexOf('const navItems'), layout.indexOf('return ('));
   const hrefs = [...navBlock.matchAll(/href:\s*`([^`]+)`/g)].map((m) => m[1]);

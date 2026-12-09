@@ -5,11 +5,12 @@ export interface VehicleSummary {
   year: number;
   trim: string;
   bodyStyle: string | null;
+  /** The market the specification is published for, e.g. "US" or "EU". */
+  market: string;
   contentLevel: number;
   verificationStatus: string;
 }
 export interface VehicleDetail extends VehicleSummary {
-  market: string;
   engine: Record<string, number | string | null>;
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
@@ -17,11 +18,30 @@ export interface VehicleDetail extends VehicleSummary {
 }
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
 
-export async function listVehicles(
-  make?: string,
-): Promise<{ items: VehicleSummary[]; total: number }> {
-  const q = make ? `?make=${encodeURIComponent(make)}` : '';
-  const r = await fetch(`${base()}/vehicles${q}`, { next: { revalidate: 60 } });
+export interface VehicleFilters {
+  make?: string;
+  /** Free text over make, model and trim. */
+  q?: string;
+  /** Body style, lowercase: "coupe", "suv", "hatchback". */
+  body?: string;
+  /** Two-letter market code, e.g. "US" or "EU". */
+  market?: string;
+  /** Price band. No vehicle carries a price yet, so the API reports the band as ignored. */
+  price?: string;
+}
+export interface VehicleListResult {
+  items: VehicleSummary[];
+  total: number;
+  /** True when a price band was asked for and could not be applied. */
+  priceFilterIgnored?: boolean;
+}
+export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await fetch(`${base()}/vehicles${qs ? `?${qs}` : ''}`, { next: { revalidate: 60 } });
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
 }

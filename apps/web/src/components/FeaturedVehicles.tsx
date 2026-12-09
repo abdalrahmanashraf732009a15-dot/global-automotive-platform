@@ -54,22 +54,35 @@ export function FeaturedVehicles({
   return (
     <section className="sec featured" id="featured" aria-labelledby="featured-title">
       <div className="wrap">
-        <div className="sec-head sec-head-row">
+        <div className="feat-head">
           <h2 id="featured-title">{labels.title}</h2>
-          <div className="tabs" role="tablist" aria-label={labels.title}>
-            {TAB_KEYS.map((key) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={tab === key}
-                className="tab"
-                onClick={() => setTab(key)}
-              >
-                {labels[key]}
-              </button>
-            ))}
-          </div>
+          <Link prefetch={false} className="feat-all" href={`/${locale}/cars`}>
+            {labels.viewAll}
+            <svg viewBox="0 0 24 24" width={16} height={16} aria-hidden="true" focusable="false">
+              <path
+                d="M4 12h15m-6-6 6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        </div>
+        <div className="tabs" role="tablist" aria-label={labels.title}>
+          {TAB_KEYS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              className="tab"
+              onClick={() => setTab(key)}
+            >
+              {labels[key]}
+            </button>
+          ))}
         </div>
 
         {shown.length === 0 ? (
@@ -88,31 +101,95 @@ export function FeaturedVehicles({
                   />
                 </Link>
                 <div className="vehcard-body">
-                  <p className="vehcard-badges">
-                    <span>{v.year}</span>
-                    {v.bodyStyle ? <span>{v.bodyStyle}</span> : null}
-                  </p>
                   <h3>
-                    <Link href={`/${locale}/cars/${v.id}`}>
+                    <Link prefetch={false} href={`/${locale}/cars/${v.id}`}>
                       {v.make} {v.model}
                     </Link>
                   </h3>
-                  <ul className="vehcard-specs">
+                  {/* The three figures the reference prints on the card. Power is
+                      the car's own record; the 0-100 time is not in any record we
+                      hold, so it prints the dash the rest of the site uses rather
+                      than a number nobody sourced. */}
+                  <ul className="vehcard-chips">
                     <li>
-                      <b>{v.powerHp ?? '—'}</b>
-                      <span>hp</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        width={14}
+                        height={14}
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M4 16a8 8 0 1 1 16 0"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="m12 16 4-5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span dir="ltr">
+                        {v.powerHp === null ? '—' : `${v.powerHp} ${labels.unitHp}`}
+                      </span>
                     </li>
                     <li>
-                      <b>{v.torqueNm ?? '—'}</b>
-                      <span>Nm</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        width={14}
+                        height={14}
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="8"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                        />
+                        <path
+                          d="M12 7.5V12l3 2"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span dir="ltr">{labels.zeroToHundred} —</span>
                     </li>
                     <li>
-                      <b>{v.displacementCc ?? '—'}</b>
-                      <span>cc</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        width={14}
+                        height={14}
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M3 15.5h18M5 15.5 7 9h10l2 6.5M6.5 19h2M15.5 19h2"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span className="cap">{v.bodyStyle ?? labels.notAvailable}</span>
                     </li>
                   </ul>
                   <p className="vehcard-price">{labels.priceUnavailable}</p>
-                  <Link className="btn ghost vehcard-cta" href={`/${locale}/cars/${v.id}`}>
+                  <Link
+                    prefetch={false}
+                    className="btn primary vehcard-cta"
+                    href={`/${locale}/cars/${v.id}`}
+                  >
                     {labels.viewDetails}
                   </Link>
                 </div>

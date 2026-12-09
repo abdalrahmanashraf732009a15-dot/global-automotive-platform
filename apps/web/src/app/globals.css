@@ -3481,6 +3481,47 @@ body:has(.studio-dark) .wrap {
   }
 }
 
+/* ---- Car page on a phone: photograph first ----
+ * Stacked as written, the page opened with a breadcrumb, the name and the trim line
+ * before the reader saw the car at all, and the key numbers sat under a 572px
+ * gallery block. The order a phone reader needs is the photograph, then what the car
+ * is, then the numbers, then where they came from. The layout grid is dissolved for
+ * this page only so its two children can take their own places in that order. */
+@media (max-width: 900px) {
+  .page:has(> .carlayout) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .page:has(> .carlayout) > .carlayout {
+    display: contents;
+  }
+  .page:has(> .carlayout) > p:first-of-type {
+    order: -5;
+  }
+  .page:has(> .carlayout) > .carlayout > .cargallery {
+    order: -4;
+  }
+  .page:has(> .carlayout) > h1 {
+    order: -3;
+  }
+  .page:has(> .carlayout) > h1 + p {
+    order: -2;
+  }
+  .page:has(> .carlayout) > .carlayout > .carside {
+    order: -1;
+  }
+  .page:has(> .carlayout) > .perfrow {
+    order: 0;
+  }
+  .page:has(> .carlayout) > .cartabs {
+    order: 1;
+  }
+  .page:has(> .carlayout) > .sec {
+    order: 2;
+  }
+}
+
 /* ---- Catalogue: the filter panel on a phone ----
  * Below 900px the rail becomes a panel behind a switch. The reader sees the
  * search box and the first cars straight away instead of a column of filters

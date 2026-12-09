@@ -3408,14 +3408,76 @@ body:has(.studio-dark) .wrap {
   }
 }
 
-/* At 320 a two-column search leaves 97px a field, which cuts the label. One
-   field per row from 400 down. */
-@media (max-width: 400px) {
-  .hero-search {
+/* Two fields a row holds the label down to 320 (136px a field); the third field
+   takes the full row and the button keeps its own. */
+
+/* ---- Home hero on a phone: the photograph goes behind the copy ----
+ * Stacked, the hero measured 1077px at 390 and 1133px at 320: the photograph took
+ * 300px of that and the search fields another 308px, so the reader met a screen of
+ * navy before anything they could use. The photograph keeps its place as the
+ * stage the copy sits on, with a navy wash for legibility, and the fields pair up
+ * so the whole hero lands under 700px. */
+@media (max-width: 900px) {
+  .hero-inner {
     grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-block: 20px;
+    gap: 14px;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: 0;
+  }
+  .hero-media picture,
+  .hero-media picture img.hero-photo {
+    height: 100%;
+  }
+  .hero-media::after,
+  [dir='rtl'] .hero-media::after {
+    background: linear-gradient(to bottom, rgb(7 20 39 / 74%), rgb(7 20 39 / 90%));
+  }
+  .hero-copy {
+    max-width: none;
+    gap: 12px;
+  }
+  .hero-copy .lede {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .hero-search {
+    padding: 8px;
+    gap: 8px;
+  }
+  .hero-search .hs-field input,
+  .hero-search .hs-field select {
+    min-height: 44px;
+  }
+}
+@media (max-width: 900px) {
+  .hero-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero-search .hs-field:nth-of-type(3) {
-    grid-column: auto;
+    grid-column: 1 / -1;
+  }
+}
+/* The narrowest phone: the copy carries the same words, one notch tighter. */
+@media (max-width: 360px) {
+  .hero-inner {
+    padding-block: 14px;
+    gap: 10px;
+  }
+  .hero-copy {
+    gap: 10px;
+  }
+  .hero-copy .lede {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .hero-stats {
+    gap: 12px;
   }
 }
 

@@ -3268,3 +3268,77 @@ input {
   border-color: var(--gap-accent);
   color: #ffffff;
 }
+
+/* ---- Account settings card ----
+ * The reference's right-hand card: a header with the section title, a direction
+ * line and the save action, the body, then the cancel and save row at the foot.
+ * The actions are present and disabled, because accounts are not active. */
+.set-card {
+  display: grid;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+  overflow: hidden;
+}
+.set-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--gap-line);
+}
+.set-card-head h2 {
+  margin: 0 0 4px;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-lg);
+  color: var(--gap-navy-800);
+}
+.set-card-head p {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.set-card-body {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 26px 20px;
+}
+.set-state-title {
+  margin: 0;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-base);
+  color: var(--gap-navy-800);
+}
+.set-state-body {
+  max-width: 62ch;
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.set-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--gap-line);
+  background: var(--gap-surface-2);
+}
+.crumbs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+/* A disabled control says so by its look as well as its state, so nobody taps a
+   save button that cannot save anything yet. */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

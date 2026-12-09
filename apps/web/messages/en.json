@@ -802,9 +802,9 @@
     },
     "account": {
       "title": "Account settings",
-      "lead": "Your details, preferences and notifications — once accounts are active.",
+      "lead": "Your details, preferences and notifications, managed here once accounts are active.",
       "railTitle": "Account",
-      "railNote": "These are the settings sections from the design. None of them can be changed before accounts are active.",
+      "railNote": "These are the settings sections the design shows. Nothing here is editable before accounts are active.",
       "groups": [
         {
           "title": "Sections",
@@ -819,8 +819,14 @@
       ],
       "state": {
         "title": "Accounts are not active yet",
-        "body": "Sign-in works as an interface only, and no personal data is stored. Settings turn on with accounts, and no field is shown that would suggest a function that does not exist."
-      }
+        "body": "Sign-in works for the admin dashboard only, and no personal data is stored. Settings open when accounts do, and no field is shown that would suggest a feature that does not exist."
+      },
+      "crumbHome": "Home",
+      "cardTitle": "Profile information",
+      "cardSub": "Update your details and regional preferences.",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "toLogin": "Go to sign in"
     }
   },
   "ui": {

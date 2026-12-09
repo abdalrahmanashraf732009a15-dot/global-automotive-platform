@@ -24,7 +24,7 @@ copy itself. Colours and layout follow the reference exactly; nothing is invente
 | 8 | My Garage | `/[locale]/garage` | Built to the frame: breadcrumb, four counters at a real zero, section tabs, empty state, activity panel. Cards wait on accounts. |
 | 9 | Dealers | `/[locale]/dealers` | Built to the frame: filter row with the map link, count, filter rail with counts, empty state. Cards wait on dealer data. |
 | 10 | Community | none | **Missing.** No route. |
-| 11 | Account settings | `/[locale]/account` | **Differs.** The design is a settings screen with a section rail and form cards; we render an empty state. |
+| 11 | Account settings | `/[locale]/account` | Built to the frame: breadcrumb, title and lead, the settings rail on the reading side, and the profile card with its header, save action, state body and cancel/save foot. The fields are absent rather than blank, because public accounts are not active. |
 | 12 | Login / Sign up | `/[locale]/login` | Built to the frame: the dark brand panel with the design's headline, lede and the catalogue's own counts, and the form card beside it with a show-password control. The reference's social buttons, sign-up tab and password reset are absent because no such route exists. |
 
 ## Differences, page by page
@@ -127,6 +127,14 @@ community; the reference includes them. **blocked** on that decision.
 The design is a settings screen: section rail (Profile, Security, Notifications,
 Billing, Preferences), form cards, a danger zone. **blocked** on auth UI: the site
 has sessions but no public sign-in entry yet.
+
+### 11 — Account settings (`/[locale]/account`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Breadcrumb, title, lead | Home / Account Settings / Personal Profile | Home / Account settings, title and lead | match |
+| Rail | A profile summary card and nine section links | A rail card with the settings sections as plain text and a line saying nothing is editable yet | match in structure; the summary needs a signed-in account |
+| Profile card | Title, direction line, Save, avatar and cover, ten fields, notification toggles | Title, direction line, disabled Save, an honest state and a link to sign in, disabled Cancel and Save at the foot | frame matches; the fields and toggles are absent, not blank |
 
 ### 12 — Login / Sign up (`/[locale]/login`)
 

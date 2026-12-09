@@ -130,6 +130,10 @@ when any cited source host is not in the registry. The test fails without the fi
 URLs, and passes with it. That gap is why the registry and the committed dataset are now checked
 against each other rather than each on its own.
 
+Proved on postgres:16, run #48322070986 (`e183ce1b`), importer job: `valueWithoutRecord` **0** and
+`unregisteredSources` **[]** for all three batches, `rejected` 0, and the second import `inserted`
+0, where the same job on #600 reported 213 + 449 and eight unregistered sources.
+
 **Not tested:** the migration runner itself (`node-pg-migrate`), ordering against 0017-0020, the
 real 0001-0020 chain on PostgreSQL 16, any real catalogue data, the API and web read paths, and
 concurrency on the rules (two transactions recording the second claim at the same moment can both

@@ -24,13 +24,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
   const v = await getVehicle(id);
-  if (!v) return {};
+  // Unknown ids are answered here rather than in the component: a notFound() thrown after
+  // the shell has started streaming leaves the response at 200 with a 404 page inside it.
+  if (!v) notFound();
   const title = v.year === null ? `${v.make} ${v.model}` : `${v.year} ${v.make} ${v.model}`;
   return {
     title,
-    // No page-level description: this generateMetadata awaits the API, so Next
-    // streams it and the meta tag lands in <body>, where Lighthouse (and some
-    // crawlers) do not count it. The layout's description stays in <head>.
+    // No page-level description: metadata resolved from an async generateMetadata is
+    // streamed into <body>, where Lighthouse (and some crawlers) do not count it. The
+    // layout's static description stays in <head>.
     alternates: {
       canonical: `/${locale}/cars/${id}`,
       languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },

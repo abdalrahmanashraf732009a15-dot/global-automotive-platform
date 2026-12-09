@@ -51,7 +51,8 @@
     "yearUnknown": "السنة غير مذكورة",
     "fuelUnknown": "الوقود غير مذكور",
     "details": "التفاصيل",
-    "anyValue": "الكل"
+    "anyValue": "الكل",
+    "description": "كل سيارة في الكتالوج، مفلترة بالشركة والموديل والسوق ونوع الهيكل والوقود والسنة. كل مواصفة منشورة ومعاها مصدرها."
   },
   "car": {
     "back": "كل السيارات",
@@ -394,7 +395,11 @@
       "h2": "ابدأ بالماركة، ثم الجيل، ثم الفئة.",
       "p": "كل جيل لوحده — ⁦E30⁩ و ⁦E36⁩ و ⁦G20⁩ مش صف واحد. وكل فئة بمواصفاتها، وكل رقم جنبه مصدره.",
       "wave": "الدفعة الأولى",
-      "brands": ["BMW", "Mercedes-Benz", "Audi"]
+      "brands": [
+        "BMW",
+        "Mercedes-Benz",
+        "Audi"
+      ]
     },
     "studio": {
       "num": "02",
@@ -429,7 +434,15 @@
       "label": "التعديلات",
       "h2": "قطع من شركات حقيقية.",
       "p": "⁦BBS⁩ و ⁦KW⁩ و ⁦Brembo⁩ و ⁦Akrapovič⁩ و ⁦Brabus⁩ — كل قطعة بسعرها ومصدرها، وأي حاجة مش متأكدين منها بتظهر معلَّمة إنها غير مؤكدة.",
-      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
+      "parts": [
+        "BBS",
+        "KW",
+        "Brembo",
+        "Akrapovič",
+        "Brabus",
+        "AC Schnitzer",
+        "Mansory"
+      ]
     },
     "garage": {
       "num": "04",

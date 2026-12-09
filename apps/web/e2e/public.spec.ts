@@ -98,6 +98,7 @@ test.describe('cars list and detail', () => {
     await expect(page.locator('main form button[type="submit"]')).toContainText('تطبيق');
     await page.goto('/ar/cars?make=honda');
     await expect(page.locator('main a.card')).toHaveCount(2);
+    await page.setViewportSize({ width: 390, height: 844 });
     const box = await page.locator('main').boundingBox();
     expect(box?.width ?? 0).toBeLessThanOrEqual(420);
   });
@@ -108,17 +109,29 @@ test.describe('cars list and detail', () => {
       .locator('main a.card')
       .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string));
     expect(hrefs).toHaveLength(5);
-    let pagesWithUnknown = 0;
+    // what the list claims each car holds is what its page publishes
+    const claimed = await page
+      .locator('main a.card [data-spec-count]')
+      .evaluateAll((els) => els.map((el) => Number(el.getAttribute('data-spec-count'))));
+    let published = 0;
     for (const [i, href] of hrefs.entries()) {
       await page.goto(href);
       await expect(page.locator('h1')).toBeVisible();
       const body = await page.locator('main').innerText();
       expect(body).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
-      if (body.includes('Not published by the manufacturer')) pagesWithUnknown += 1;
+      const rows = page.locator('table.spec-table tbody tr');
+      const n = await rows.count();
+      // every published row states a value and a state, never an empty cell
+      for (let r = 0; r < n; r += 1) {
+        const cells = rows.nth(r).locator('td');
+        expect((await cells.nth(0).innerText()).trim().length).toBeGreaterThan(0);
+        expect((await cells.nth(1).innerText()).trim().length).toBeGreaterThan(0);
+      }
+      published += n;
       if (i === 0) await shot(page, 'car-detail-en-1280');
     }
-    // the seed leaves at least one specification unpublished
-    expect(pagesWithUnknown).toBeGreaterThan(0);
+    expect(published).toBeGreaterThan(0);
+    expect(published).toBe(claimed.reduce((a, b) => a + b, 0));
   });
 
   test('unknown car id shows the not-found page', async ({ page }) => {

@@ -28,12 +28,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'cars' });
-  const home = (await import(`../../../../messages/${locale}.json`)).default as {
-    home: { lead: string };
-  };
   return {
     title: t('title'),
-    description: home.home.lead,
+    // No description here: metadata resolved from an async generateMetadata is streamed
+    // into <body>, where Lighthouse and crawlers do not read it. The layout's static
+    // description stays in <head> for every page, so it is left to the layout.
     alternates: { canonical: `/${locale}/cars`, languages: { ar: '/ar/cars', en: '/en/cars' } },
   };
 }
@@ -93,6 +92,10 @@ export default async function Cars({
 
   return (
     <PageShell>
+      {/* Rendered as a tag rather than returned from generateMetadata: metadata resolved
+          on a dynamic route is streamed into <body>, where it is not a description. React
+          hoists this one into <head>, so the page keeps a description in both locales. */}
+      <meta name="description" content={t('description')} />
       <h1>{t('title')}</h1>
       <CarsBrowser
         locale={locale}

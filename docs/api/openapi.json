@@ -651,7 +651,7 @@
             "name": "bodyStyle",
             "required": false,
             "in": "query",
-            "description": "One member of the closed body-style set (Sedan, SUV, Crossover, Hatchback, MPV, Pickup, Coupe), matched exactly. A row whose source prints no body style cannot match.",
+            "description": "One member of the closed body-style set (Sedan, SUV, Crossover, Hatchback, MPV, Pickup, Coupe, Roadster), in any case: the value is canonicalised before it is matched (body-style.ts), so \"suv\" and \"SUV\" are the same choice and return the same rows. A row whose source prints no body style cannot match.",
             "schema": {
               "type": "string"
             }

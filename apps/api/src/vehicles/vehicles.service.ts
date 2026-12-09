@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
+import { BODY_STYLE_SQL, canonicalBodyStyle } from './body-style';
 import { ListVehiclesDto } from './list-vehicles.dto';
 import {
   VehicleCompleteness,
@@ -207,13 +208,12 @@ export class VehiclesService {
       if (q.make) where.push(`b.slug = ${bind(q.make)}`);
       if (q.year && exclude !== 'year') where.push(`py.model_year = ${bind(q.year)}`);
       if (q.market) where.push(`mk.code = ${bind(q.market.toUpperCase())}`);
-      // Exact, not a substring: the column holds one member of the closed set, and a substring
-      // match on "SUV" would also return every row the vocabulary folded into it from a longer
-      // printed string. A row with no body style stores null and matches nothing here.
-      if (q.bodyStyle && exclude !== 'bodyStyle')
-        where.push(
-          `lower(coalesce(t.body_style, vm.body_style, '')) = lower(${bind(q.bodyStyle)})`,
-        );
+      // Canonical value, not a substring, and not the stored spelling: "suv" and "SUV" are one
+      // shape (body-style.ts), so the filter matches exactly the rows the facet counted. A row
+      // that publishes no body style stores null, canonicalises to null and matches nothing.
+      const bodyStyle = canonicalBodyStyle(q.bodyStyle);
+      if (bodyStyle !== null && exclude !== 'bodyStyle')
+        where.push(`${BODY_STYLE_SQL} = ${bind(bodyStyle)}`);
       if (q.fuel) where.push(`e.fuel_type = ${bind(q.fuel)}`);
       if (q.transmission) where.push(`tr.type = ${bind(q.transmission)}`);
       if (q.drivetrain) where.push(`dt.code = ${bind(q.drivetrain)}`);
@@ -248,8 +248,10 @@ export class VehiclesService {
           );
 
     const body = build('bodyStyle');
+    // Counted on the canonical value, so the two spellings of one shape are one option with the
+    // number of rows the filter actually returns.
     const bodyRows = await this.db.query<{ v: string | null; n: number }>(
-      `SELECT coalesce(t.body_style, vm.body_style) AS v, count(*)::int AS n
+      `SELECT ${BODY_STYLE_SQL} AS v, count(*)::int AS n
          ${BASE_FROM} ${body.clause} GROUP BY 1 ORDER BY 2 DESC, 1`,
       body.params,
     );

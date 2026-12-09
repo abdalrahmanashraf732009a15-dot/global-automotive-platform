@@ -5,8 +5,11 @@ import test from 'node:test';
 import {
   buildVehicleSearchParams,
   currentPage,
+  isPastEnd,
   pageCount,
   parseVehicleQuery,
+  selectedFacetValue,
+  sortOptionsFor,
   vehicleHref,
   vehiclePageHref,
 } from '../src/lib/vehicle-query.ts';
@@ -138,4 +141,58 @@ test('a changed filter keeps the rest of the query', () => {
     vehicleHref('/ar/cars', query, { fuel: 'petrol' }),
     '/ar/cars?q=corolla&make=toyota&fuel=petrol&sort=make&take=12',
   );
+});
+
+// ---------------------------------------------------------------------------------------
+// The sort menu. The recorded decision is one alphabetical order, plus relevance only while a
+// search term is present: with no term the API's relevance order IS the make order (the same
+// ORDER BY), so the list without a query offers that one order.
+
+test('the sort menu with no search term offers the single alphabetical order', () => {
+  const labels = sortOptionsFor(parseVehicleQuery({}));
+  assert.deepEqual([...labels], ['relevance']);
+});
+
+test('the sort menu with a search term offers the approved set, relevance included', () => {
+  const labels = sortOptionsFor(parseVehicleQuery({ q: 'corolla' }));
+  assert.deepEqual([...labels], ['relevance', 'make', 'year_desc', 'year_asc']);
+});
+
+test('a URL that asks for a year sort with no term keeps the option it is actually getting', () => {
+  assert.deepEqual(
+    [...sortOptionsFor(parseVehicleQuery({ sort: 'year_asc' }))],
+    ['relevance', 'year_asc'],
+  );
+  // ...and a URL naming the other name for the same order shows one option, not two.
+  assert.deepEqual([...sortOptionsFor(parseVehicleQuery({ sort: 'make' }))], ['relevance']);
+});
+
+// ---------------------------------------------------------------------------------------
+// A page number past the end. 113 rows over pages of 12 is 10 pages; page 99 used to print the
+// full count, no cards, and "Page 99 of 10" together.
+
+test('a page past the last one is recognised before anything renders', () => {
+  assert.equal(isPastEnd(parseVehicleQuery({ page: '99' }), 113), true);
+  assert.equal(isPastEnd(parseVehicleQuery({ page: '10' }), 113), false);
+  assert.equal(isPastEnd(parseVehicleQuery({}), 113), false);
+});
+
+test('a filter that matches nothing is not a page past the end', () => {
+  // 0 rows is one page, and it is page one: "0 cars" and "no cars match" agree with each other.
+  assert.equal(isPastEnd(parseVehicleQuery({ page: '2' }), 0), true);
+  assert.equal(isPastEnd(parseVehicleQuery({}), 0), false);
+  assert.equal(pageCount(0), 1);
+});
+
+// ---------------------------------------------------------------------------------------
+// The body-style select. The API canonicalises the value it filters on, so a URL written in
+// another case is the same option; the form must show it selected instead of showing nothing.
+
+test('a body style in any case selects the canonical option', () => {
+  const values = ['Sedan', 'SUV', 'Crossover'];
+  assert.equal(selectedFacetValue(values, 'suv'), 'SUV');
+  assert.equal(selectedFacetValue(values, 'SUV'), 'SUV');
+  assert.equal(selectedFacetValue(values, undefined), undefined);
+  // A value the facets no longer offer is still kept, or the form would drop the filter.
+  assert.equal(selectedFacetValue(values, 'Roadster'), 'Roadster');
 });

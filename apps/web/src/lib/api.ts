@@ -44,12 +44,51 @@ export interface VehicleFacets {
   drivetrains: string[];
   years: { from: number | null; to: number | null };
 }
+export interface VehicleSpecValue {
+  code: string;
+  name: string;
+  unit: string | null;
+  valueNumber: number | null;
+  valueText: string | null;
+}
+
+export interface VehicleSpec extends VehicleSpecValue {
+  category: string | null;
+  /** "value" when the row states one, "unknown" when it states that none is recorded. */
+  state: 'value' | 'unknown';
+  verificationStatus: string;
+  sourceName: string | null;
+  sourceUrl: string | null;
+  retrievedAt: string | null;
+  updatedAt: string;
+}
+
+export interface VehicleTrimRow {
+  id: string;
+  trim: string | null;
+  modelYear: number | null;
+  market: string;
+  specCount: number;
+  current: boolean;
+  specs: VehicleSpecValue[];
+}
+
 export interface VehicleDetail extends VehicleSummary {
   market: string;
   engine: Record<string, number | string | null>;
   dimensions: Record<string, number | null> | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];
+  specs: VehicleSpec[];
+  generations: {
+    code: string | null;
+    startYear: number | null;
+    endYear: number | null;
+    modelYear: number | null;
+    market: string;
+  }[];
+  trims: VehicleTrimRow[];
+  updatedAt: string | null;
 }
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
 

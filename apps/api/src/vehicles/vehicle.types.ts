@@ -52,7 +52,71 @@ export class VehicleSource {
   @ApiPropertyOptional({ type: String, nullable: true }) retrievedAt!: string | null;
 }
 
+export class VehicleSpec {
+  @ApiProperty() code!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) unit!: string | null;
+  @ApiProperty({ type: String, nullable: true }) category!: string | null;
+  @ApiProperty({
+    enum: ['value', 'unknown'],
+    description:
+      'Whether the row states a value or states that none is recorded. A row with no value is never reported as zero.',
+  })
+  state!: 'value' | 'unknown';
+  @ApiProperty({ type: Number, nullable: true }) valueNumber!: number | null;
+  @ApiProperty({ type: String, nullable: true }) valueText!: string | null;
+  @ApiProperty() verificationStatus!: string;
+  @ApiProperty({ type: String, nullable: true }) sourceName!: string | null;
+  @ApiProperty({ type: String, nullable: true }) sourceUrl!: string | null;
+  @ApiProperty({ type: String, nullable: true }) retrievedAt!: string | null;
+  @ApiProperty() updatedAt!: string;
+}
+
+export class VehicleGeneration {
+  @ApiProperty({ type: String, nullable: true }) code!: string | null;
+  @ApiProperty({ type: Number, nullable: true }) startYear!: number | null;
+  @ApiProperty({ type: Number, nullable: true }) endYear!: number | null;
+  @ApiProperty({ type: Number, nullable: true }) modelYear!: number | null;
+  @ApiProperty() market!: string;
+}
+
+export class VehicleSpecValue {
+  @ApiProperty() code!: string;
+  @ApiProperty() name!: string;
+  @ApiProperty({ type: String, nullable: true }) unit!: string | null;
+  @ApiProperty({ type: Number, nullable: true }) valueNumber!: number | null;
+  @ApiProperty({ type: String, nullable: true }) valueText!: string | null;
+}
+
+export class VehicleTrimRow {
+  @ApiProperty() id!: string;
+  @ApiProperty({ type: String, nullable: true }) trim!: string | null;
+  @ApiProperty({ type: Number, nullable: true }) modelYear!: number | null;
+  @ApiProperty() market!: string;
+  @ApiProperty() specCount!: number;
+  @ApiProperty({ description: 'True for the configuration this detail was requested for' })
+  current!: boolean;
+  @ApiProperty({
+    type: VehicleSpecValue,
+    isArray: true,
+    description: 'Only the specifications that hold a value; absences are left out',
+  })
+  specs!: VehicleSpecValue[];
+}
+
 export class VehicleDetail extends VehicleSummary {
+  @ApiProperty({ type: VehicleSpec, isArray: true })
+  specs!: VehicleSpec[];
+  @ApiProperty({ type: VehicleGeneration, isArray: true })
+  generations!: VehicleGeneration[];
+  @ApiProperty({
+    type: VehicleTrimRow,
+    isArray: true,
+    description: 'Every configuration of the same model, for comparison inside the model',
+  })
+  trims!: VehicleTrimRow[];
+  @ApiProperty({ type: String, nullable: true, description: 'The newest write across the row' })
+  updatedAt!: string | null;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
   @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<

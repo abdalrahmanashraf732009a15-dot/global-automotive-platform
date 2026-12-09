@@ -2035,3 +2035,87 @@ footer p,
   margin-top: 24px;
   flex-wrap: wrap;
 }
+
+/* ============================================================================
+ * Car page (phase 6, 2026-12-09)
+ *
+ * Identity block, specification tables and the in-model comparison. Every
+ * table sits in a scroll container so a long Arabic label or a wide comparison
+ * never pushes the page sideways at 360px.
+ * ========================================================================== */
+.car-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-end: 24px;
+}
+
+.car-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.car-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.car-facts dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gap-muted, #9aa0a6);
+}
+
+.car-facts dd {
+  margin: 0;
+  font-family: var(--w-font-mono);
+}
+
+.section-note {
+  max-width: 62ch;
+  font-size: 0.85rem;
+  color: var(--gap-muted, #9aa0a6);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* The specification table keeps a readable minimum and scrolls inside its own
+   container, so an Arabic source title never squeezes the value column. */
+.spec-table {
+  min-width: 720px;
+}
+
+.spec-state bdi {
+  white-space: nowrap;
+}
+
+.spec-table caption {
+  text-align: start;
+  font-weight: 600;
+  padding: 12px 12px 6px;
+  font-family: var(--w-font-mono);
+  letter-spacing: 0.03em;
+}
+
+.spec-table td bdi,
+.compare-table td bdi {
+  overflow-wrap: anywhere;
+}
+
+.related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-inline-start: 18px;
+}
+
+.spec-count {
+  font-size: 0.8rem;
+  color: var(--gap-muted, #9aa0a6);
+}

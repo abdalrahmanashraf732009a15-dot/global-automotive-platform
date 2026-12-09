@@ -1900,6 +1900,176 @@
           "years"
         ]
       },
+      "VehicleSpec": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "value",
+              "unknown"
+            ],
+            "description": "Whether the row states a value or states that none is recorded. A row with no value is never reported as zero."
+          },
+          "valueNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "valueText": {
+            "type": "string",
+            "nullable": true
+          },
+          "verificationStatus": {
+            "type": "string"
+          },
+          "sourceName": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "retrievedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "unit",
+          "category",
+          "state",
+          "valueNumber",
+          "valueText",
+          "verificationStatus",
+          "sourceName",
+          "sourceUrl",
+          "retrievedAt",
+          "updatedAt"
+        ]
+      },
+      "VehicleGeneration": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "startYear": {
+            "type": "number",
+            "nullable": true
+          },
+          "endYear": {
+            "type": "number",
+            "nullable": true
+          },
+          "modelYear": {
+            "type": "number",
+            "nullable": true
+          },
+          "market": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "startYear",
+          "endYear",
+          "modelYear",
+          "market"
+        ]
+      },
+      "VehicleSpecValue": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "nullable": true
+          },
+          "valueNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "valueText": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "unit",
+          "valueNumber",
+          "valueText"
+        ]
+      },
+      "VehicleTrimRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "trim": {
+            "type": "string",
+            "nullable": true
+          },
+          "modelYear": {
+            "type": "number",
+            "nullable": true
+          },
+          "market": {
+            "type": "string"
+          },
+          "specCount": {
+            "type": "number"
+          },
+          "current": {
+            "type": "boolean",
+            "description": "True for the configuration this detail was requested for"
+          },
+          "specs": {
+            "description": "Only the specifications that hold a value; absences are left out",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSpecValue"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "trim",
+          "modelYear",
+          "market",
+          "specCount",
+          "current",
+          "specs"
+        ]
+      },
       "VehicleSource": {
         "type": "object",
         "properties": {
@@ -1983,6 +2153,30 @@
             "nullable": true,
             "description": "Fuel as stored on the engine, or null when the record does not state one"
           },
+          "specs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSpec"
+            }
+          },
+          "generations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleGeneration"
+            }
+          },
+          "trims": {
+            "description": "Every configuration of the same model, for comparison inside the model",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleTrimRow"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "nullable": true,
+            "description": "The newest write across the row"
+          },
           "engine": {
             "type": "object"
           },
@@ -2026,6 +2220,10 @@
           "market",
           "marketName",
           "fuel",
+          "specs",
+          "generations",
+          "trims",
+          "updatedAt",
           "engine",
           "drivetrain",
           "sources",

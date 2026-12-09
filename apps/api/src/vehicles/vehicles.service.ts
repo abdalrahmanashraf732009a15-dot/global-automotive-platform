@@ -262,6 +262,7 @@ export class VehiclesService {
   async one(id: string): Promise<VehicleDetail> {
     const rows = await this.db.query<SummaryRow & Record<string, unknown>>(
       `SELECT ${SUMMARY_COLUMNS}, mk.code AS market, py.id AS production_year_id, t.id AS trim_id,
+              vc.updated_at::text AS updated_at,
               e.name AS engine_name, e.layout, e.cylinders, e.displacement_cc, e.aspiration, e.fuel_type,
               ec.power_hp, ec.power_kw, ec.torque_nm, ec.max_rpm, ec.emissions_standard,
               tr.code AS trans_code, tr.type AS trans_type, tr.gears, tr.name AS trans_name,
@@ -294,6 +295,107 @@ export class VehiclesService {
        ORDER BY ds.name`,
       [id],
     );
+    // The specifications this configuration actually holds, each with its own state, its
+    // source and when it was last written. A specification row that carries no value is
+    // reported as an absence, never as a zero.
+    const specs = await this.db.query<{
+      code: string;
+      name: string;
+      unit: string | null;
+      category: string | null;
+      value_number: string | null;
+      value_text: string | null;
+      verification_status: string;
+      source_name: string | null;
+      source_url: string | null;
+      source_retrieved: string | null;
+      updated_at: string;
+    }>(
+      `SELECT sd.code, sd.name, sd.unit, sd.category,
+              vs.value_number::text AS value_number, vs.value_text,
+              vs.verification_status::text AS verification_status,
+              ds.name AS source_name, ds.url AS source_url,
+              ds.retrieved_at::text AS source_retrieved,
+              vs.updated_at::text AS updated_at
+         FROM vehicle_specifications vs
+         JOIN specification_definitions sd ON sd.id = vs.definition_id
+         LEFT JOIN data_sources ds ON ds.id = vs.source_id
+        WHERE vs.vehicle_configuration_id = $1
+        ORDER BY sd.sort_order, sd.code`,
+      [id],
+    );
+
+    // The model this car belongs to: its generations, the years each one is recorded for,
+    // and the other configurations of the same model that a comparison could stand on.
+    const modelId = await this.db.query<{ model_id: string }>(
+      `SELECT g.model_id FROM vehicle_configurations vc
+         JOIN trims t ON t.id = vc.trim_id
+         JOIN production_years py ON py.id = t.production_year_id
+         JOIN generations g ON g.id = py.generation_id
+        WHERE vc.id = $1`,
+      [id],
+    );
+    const generations = modelId[0]
+      ? await this.db.query<{
+          code: string | null;
+          start_year: number | null;
+          end_year: number | null;
+          model_year: number | null;
+          market: string;
+        }>(
+          `SELECT g.code, g.start_year, g.end_year, py.model_year, mk.code AS market
+             FROM generations g
+             JOIN production_years py ON py.generation_id = g.id
+             JOIN markets mk ON mk.id = py.market_id
+            WHERE g.model_id = $1
+            ORDER BY py.model_year DESC NULLS LAST, mk.code`,
+          [modelId[0].model_id],
+        )
+      : [];
+    const siblings = modelId[0]
+      ? await this.db.query<{
+          id: string;
+          trim: string | null;
+          model_year: number | null;
+          market: string;
+          spec_count: number;
+        }>(
+          `SELECT vc.id, t.name AS trim, py.model_year, mk.code AS market,
+                  (SELECT count(*)::int FROM vehicle_specifications sp
+                    WHERE sp.vehicle_configuration_id = vc.id) AS spec_count
+             FROM vehicle_configurations vc
+             JOIN trims t ON t.id = vc.trim_id
+             JOIN production_years py ON py.id = t.production_year_id
+             JOIN generations g ON g.id = py.generation_id
+             JOIN markets mk ON mk.id = py.market_id
+            WHERE g.model_id = $1
+            ORDER BY py.model_year DESC NULLS LAST, t.name`,
+          [modelId[0].model_id],
+        )
+      : [];
+
+    // Values for every sibling configuration, so the page can compare trims only where both
+    // sides actually hold a value. A missing value stays missing in the comparison.
+    const siblingIds = siblings.map((t) => t.id);
+    const siblingSpecs = siblingIds.length
+      ? await this.db.query<{
+          configuration_id: string;
+          code: string;
+          name: string;
+          unit: string | null;
+          value_number: string | null;
+          value_text: string | null;
+        }>(
+          `SELECT vs.vehicle_configuration_id AS configuration_id, sd.code, sd.name, sd.unit,
+                  vs.value_number::text AS value_number, vs.value_text
+             FROM vehicle_specifications vs
+             JOIN specification_definitions sd ON sd.id = vs.definition_id
+            WHERE vs.vehicle_configuration_id = ANY($1::uuid[])
+            ORDER BY sd.sort_order, sd.code`,
+          [siblingIds],
+        )
+      : [];
+
     const images = await this.media.imagesForTrim(
       r.production_year_id as string,
       r.trim_id as string,
@@ -335,6 +437,51 @@ export class VehiclesService {
         : null,
       sources: extraSources.map((s) => ({ name: s.name, url: s.url, retrievedAt: s.retrieved_at })),
       media: images,
+      specs: specs.map((sp) => ({
+        code: sp.code,
+        name: sp.name,
+        unit: sp.unit,
+        category: sp.category,
+        // This branch has no value_state column (it arrives with the catalogue branch), so
+        // the state is read from the row itself: a value, or a stated absence.
+        state: sp.value_number !== null || sp.value_text !== null ? 'value' : 'unknown',
+        valueNumber: num(sp.value_number),
+        valueText: sp.value_text,
+        verificationStatus: sp.verification_status,
+        sourceName: sp.source_name,
+        sourceUrl: sp.source_url,
+        retrievedAt: sp.source_retrieved,
+        updatedAt: sp.updated_at,
+      })),
+      generations: generations.map((g) => ({
+        code: g.code,
+        startYear: g.start_year,
+        endYear: g.end_year,
+        modelYear: g.model_year,
+        market: g.market,
+      })),
+      trims: siblings.map((t) => ({
+        id: t.id,
+        trim: t.trim,
+        modelYear: t.model_year,
+        market: t.market,
+        specCount: t.spec_count,
+        current: t.id === id,
+        specs: siblingSpecs
+          .filter((sp) => sp.configuration_id === t.id)
+          .map((sp) => ({
+            code: sp.code,
+            name: sp.name,
+            unit: sp.unit,
+            valueNumber: num(sp.value_number),
+            valueText: sp.value_text,
+          })),
+      })),
+      updatedAt:
+        [r.updated_at as string | undefined, ...specs.map((sp) => sp.updated_at)]
+          .filter((v): v is string => typeof v === 'string')
+          .sort()
+          .pop() ?? null,
     };
   }
 }

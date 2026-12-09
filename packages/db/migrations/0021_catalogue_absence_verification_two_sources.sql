@@ -388,6 +388,32 @@ COMMENT ON TABLE spec_verification_downgrades IS
   'Rows this migration changed from verified to unverified, and what they were. The down path restores from this
 table, then drops it, so 0021 reverses to the exact prior state.';
 
+-- Decision 1 reaches the row a visitor actually sees. The catalogue card reads
+-- vehicle_configurations.verification_status, not the value rows, so a configuration that
+-- claimed verified would present a one-source car as confirmed even after every value under it
+-- was downgraded above. Until a rule computes a configuration's state from its values (all of
+-- them confirmed? most of them? the owner has not set that rule), the only state a configuration
+-- may hold is 'unverified'; this takes the claim away and records what it was.
+CREATE TABLE configuration_verification_downgrades (
+   configuration_id uuid PRIMARY KEY REFERENCES vehicle_configurations(id) ON DELETE CASCADE,
+   previous_status  verification_status NOT NULL,
+   downgraded_at    timestamptz NOT NULL DEFAULT now(),
+   reason           text NOT NULL DEFAULT 'decision 1: a configuration state computed from nothing'
+);
+
+INSERT INTO configuration_verification_downgrades (configuration_id, previous_status)
+SELECT c.id, c.verification_status
+  FROM vehicle_configurations c
+ WHERE c.verification_status = 'verified';
+
+UPDATE vehicle_configurations
+   SET verification_status = 'unverified'
+ WHERE verification_status = 'verified';
+
+COMMENT ON TABLE configuration_verification_downgrades IS
+  'Configurations this migration changed from verified to unverified, and what they were. The down path restores from
+this table, then drops it.';
+
 -- ---------- 5b. the checks that hold the two states together ----------
 ALTER TABLE vehicle_specifications ADD CONSTRAINT ck_vspec_withheld_needs_a_reason
   CHECK (publication_state <> 'withheld'
@@ -747,8 +773,8 @@ confirmed; the importer must leave this view empty.';
 
 -- Down Migration
 -- Reverses 0021 exactly, in reverse order. The one thing it restores from data
--- is step 6: every row this migration downgraded goes back to the status and
--- state it had. The rules are dropped before that restore, because the rule that
+-- is step 6: every value row and every configuration this migration downgraded goes
+-- back to the status it had. The rules are dropped before that restore, because the rule that
 -- refuses a verified row with no evidence behind it would refuse the restore
 -- itself.
 
@@ -779,6 +805,14 @@ UPDATE vehicle_specifications s
  WHERE d.specification_id = s.id;
 
 DROP TABLE IF EXISTS spec_verification_downgrades;
+
+-- The configurations this migration changed, from their own record.
+UPDATE vehicle_configurations c
+   SET verification_status = d.previous_status
+  FROM configuration_verification_downgrades d
+ WHERE d.configuration_id = c.id;
+
+DROP TABLE IF EXISTS configuration_verification_downgrades;
 
 DROP INDEX IF EXISTS ix_vspec_verification_state;
 DROP INDEX IF EXISTS ix_vspec_published;

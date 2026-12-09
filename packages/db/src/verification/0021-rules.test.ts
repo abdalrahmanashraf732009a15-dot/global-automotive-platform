@@ -201,6 +201,12 @@ describe('0021: decision 1 as schema', () => {
       `UPDATE vehicle_specifications SET verification_status = 'verified' WHERE id = $1`,
       [legacy.specificationId],
     );
+    // The card reads the configuration's status, not the value's, so a configuration that
+    // claims verified is the case that actually reaches a visitor. It is downgraded too.
+    await db.query(
+      `UPDATE vehicle_configurations SET verification_status = 'verified' WHERE id = $1`,
+      [legacy.configurationId],
+    );
     await db.exec(up);
     // The registry the tests use. toyota.com is the manufacturer's own site, the Saudi
     // distributor is the same publisher for the rule's purposes.
@@ -228,6 +234,18 @@ describe('0021: decision 1 as schema', () => {
       `SELECT count(*)::int AS count FROM vehicle_specifications WHERE verification_status = 'verified'`,
     );
     assert.equal(still[0].count, 0, 'no row is verified after the migration');
+  });
+
+  it('downgrades a configuration that claimed verified, because the card reads that column', async () => {
+    const { rows: recorded } = await db.query<{ previous_status: string }>(
+      `SELECT previous_status FROM configuration_verification_downgrades`,
+    );
+    assert.equal(recorded.length, 1);
+    assert.equal(recorded[0].previous_status, 'verified');
+    const { rows: still } = await db.query<{ count: number }>(
+      `SELECT count(*)::int AS count FROM vehicle_configurations WHERE verification_status = 'verified'`,
+    );
+    assert.equal(still[0].count, 0, 'no configuration is verified after the migration');
   });
 
   // ---------- rule 1 ----------
@@ -713,6 +731,9 @@ describe('0021: decision 1 as schema', () => {
       const { rows: before } = await db.query<{ id: string }>(
         `SELECT specification_id AS id FROM spec_verification_downgrades`,
       );
+      const { rows: beforeConfig } = await db.query<{ id: string }>(
+        `SELECT configuration_id AS id FROM configuration_verification_downgrades`,
+      );
       await db.exec(down);
 
       const { rows: restored } = await db.query<{ verification_status: string }>(
@@ -721,9 +742,20 @@ describe('0021: decision 1 as schema', () => {
       );
       assert.equal(restored[0].verification_status, 'verified', 'the downgraded row is back');
 
+      const { rows: restoredConfig } = await db.query<{ verification_status: string }>(
+        `SELECT verification_status FROM vehicle_configurations WHERE id = $1`,
+        [beforeConfig[0].id],
+      );
+      assert.equal(
+        restoredConfig[0].verification_status,
+        'verified',
+        'the downgraded configuration is back',
+      );
+
       const { rows: gone } = await db.query<{ count: number }>(
         `SELECT count(*)::int AS count FROM information_schema.tables
-          WHERE table_name IN ('publishers','spec_source_claims','spec_verification_downgrades')`,
+          WHERE table_name IN ('publishers','spec_source_claims','spec_verification_downgrades',
+                               'configuration_verification_downgrades')`,
       );
       assert.equal(gone[0].count, 0, 'the tables 0021 added are gone');
       const { rows: cols } = await db.query<{ count: number }>(
@@ -742,6 +774,15 @@ describe('0021: decision 1 as schema', () => {
         again[0].verification_status,
         'unverified',
         'applying it again downgrades again',
+      );
+      const { rows: againConfig } = await db.query<{ verification_status: string }>(
+        `SELECT verification_status FROM vehicle_configurations WHERE id = $1`,
+        [beforeConfig[0].id],
+      );
+      assert.equal(
+        againConfig[0].verification_status,
+        'unverified',
+        'applying it again downgrades the configuration again',
       );
     });
   });

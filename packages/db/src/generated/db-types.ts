@@ -278,6 +278,13 @@ export interface Competitions {
   updated_at: Generated<Timestamp>;
 }
 
+export interface ConfigurationVerificationDowngrades {
+  configuration_id: string;
+  downgraded_at: Generated<Timestamp>;
+  previous_status: VerificationStatus;
+  reason: Generated<string>;
+}
+
 export interface ContentLevels {
   code: string;
   created_at: Generated<Timestamp>;
@@ -1105,6 +1112,7 @@ export interface DB {
   compatibility_records: CompatibilityRecords;
   competition_entries: CompetitionEntries;
   competitions: Competitions;
+  configuration_verification_downgrades: ConfigurationVerificationDowngrades;
   content_levels: ContentLevels;
   customization_categories: CustomizationCategories;
   customization_options: CustomizationOptions;

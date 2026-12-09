@@ -140,6 +140,58 @@ describe('import pipeline, against a database', () => {
     assert.equal(second.summary?.rejected, 0);
   });
 
+  it('takes verified away from a configuration and a re-import does not bring it back', async () => {
+    const dir = dataTree({
+      'vehicles/chery/config-status.json': fixture({
+        id: 'config-status',
+        model: 'Fixture Config',
+      }),
+    });
+    const file = join(dir, 'vehicles/chery/config-status.json');
+    const first = runImport(dir, ['--file', file]);
+    assert.equal(first.status, 0, first.stderr);
+
+    const configuration = async (): Promise<string> => {
+      const res = await client.query<{ id: string; verification_status: string }>(
+        `SELECT c.id, c.verification_status
+           FROM vehicle_configurations c
+           JOIN trims t ON t.id = c.trim_id
+           JOIN production_years py ON py.id = t.production_year_id
+           JOIN generations g ON g.id = py.generation_id
+           JOIN vehicle_models vm ON vm.id = g.model_id
+          WHERE vm.name = 'Fixture Config'`,
+      );
+      assert.equal(res.rows.length, 1, 'one configuration for the fixture');
+      return res.rows[0].verification_status;
+    };
+
+    // Written unverified: one source is not a confirmation (rule 5).
+    assert.equal(await configuration(), 'unverified', 'the importer never writes verified');
+
+    // A row from before decision 1. The card reads this column, so the claim has to go.
+    await client.query(
+      `UPDATE vehicle_configurations SET verification_status = 'verified'
+        WHERE id = (SELECT c.id FROM vehicle_configurations c
+                      JOIN trims t ON t.id = c.trim_id
+                      JOIN production_years py ON py.id = t.production_year_id
+                      JOIN generations g ON g.id = py.generation_id
+                      JOIN vehicle_models vm ON vm.id = g.model_id
+                     WHERE vm.name = 'Fixture Config')`,
+    );
+    assert.equal(await configuration(), 'verified');
+
+    const second = runImport(dir, ['--file', file]);
+    assert.equal(second.status, 0, second.stderr);
+    assert.equal(second.summary?.updated, 1, 'the status changed, so the row is an update');
+    assert.equal(await configuration(), 'unverified', 'the re-import takes the claim away');
+
+    const third = runImport(dir, ['--file', file]);
+    assert.equal(third.status, 0, third.stderr);
+    assert.equal(third.summary?.updated, 0, 'nothing left to change');
+    assert.equal(third.summary?.unchanged, 1);
+    assert.equal(await configuration(), 'unverified');
+  });
+
   it('dry run reports what it would write and writes nothing', async () => {
     const dir = dataTree({
       'vehicles/chery/dry.json': fixture({ id: 'dry', model: 'Fixture Dry' }),

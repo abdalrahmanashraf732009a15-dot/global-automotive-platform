@@ -32,20 +32,29 @@ group, and a government body or an accredited database has to be registrable as 
 
 ## Tables and objects
 
-| Object                               | Change                                                                                                                                                                                                                                                                                                                                               | Rollback                                          |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `publishers` (new)                   | the registry: `publisher_key`, `name`, `legal_name`, `kind`, `group_key`, `manufacturer_id`, `market_id`, `terms_url`, `terms_summary`, `terms_checked_at`, `terms_checked_by`; `ck_publishers_terms_documented`; `ck_publishers_distributor_names_its_manufacturer`; `prepare_publisher()` trigger                                                  | `DROP TABLE`                                      |
-| `data_sources`                       | `+ publisher_id` (FK `publishers`), `ix_data_sources_publisher_id`                                                                                                                                                                                                                                                                                   | index and column dropped                          |
-| `spec_source_claims` (new)           | one row per source per value: `publisher_id`, `publisher_key`, `publisher_group_key` (all three copied by trigger), `market_id`, `reference_url`, `retrieved_at`, claimed value, quoted line, `agreement`; unique (specification_id, data_source_id); three checks                                                                                   | `DROP TABLE`                                      |
-| `vehicle_specifications`             | `+ publication_state`, `withheld_reason`, `withheld_review_flag`, `withheld_at`, `verified_at`, `verification_state`; `ck_vspec_withheld_needs_a_reason`; `ck_vspec_published_carries_no_withhold`; `ck_vspec_confirmed_means_verified`; `ck_vspec_confirmed_carries_verified_at`; partial index `ix_vspec_published`; `ix_vspec_verification_state` | constraints, indexes and columns dropped          |
-| `spec_verification_downgrades` (new) | audit of every row this migration changed from `verified` to `unverified`, with the status it had                                                                                                                                                                                                                                                    | statuses restored from it, then the table dropped |
-| Functions + triggers                 | `prepare_publisher`, `prepare_spec_source_claim`, `assert_spec_verified_by_two_publishers`, `assert_verified_spec_keeps_evidence` and their three triggers                                                                                                                                                                                           | triggers then functions dropped                   |
-| Views (new)                          | `v_configuration_completeness`, `v_model_completeness`, `v_model_verification`, `v_spec_verification_record`, `v_spec_values_without_record`; absence buckets follow 0006's `value_state`                                                                                                                                                            | `DROP VIEW`                                       |
-| Types (new)                          | `absence_reason`, `publication_state`, `claim_agreement`, `publisher_kind`, `spec_verification_state`                                                                                                                                                                                                                                                | `DROP TYPE`                                       |
+| Object                                        | Change                                                                                                                                                                                                                                                                                                                                               | Rollback                                          |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `publishers` (new)                            | the registry: `publisher_key`, `name`, `legal_name`, `kind`, `group_key`, `manufacturer_id`, `market_id`, `terms_url`, `terms_summary`, `terms_checked_at`, `terms_checked_by`; `ck_publishers_terms_documented`; `ck_publishers_distributor_names_its_manufacturer`; `prepare_publisher()` trigger                                                  | `DROP TABLE`                                      |
+| `data_sources`                                | `+ publisher_id` (FK `publishers`), `ix_data_sources_publisher_id`                                                                                                                                                                                                                                                                                   | index and column dropped                          |
+| `spec_source_claims` (new)                    | one row per source per value: `publisher_id`, `publisher_key`, `publisher_group_key` (all three copied by trigger), `market_id`, `reference_url`, `retrieved_at`, claimed value, quoted line, `agreement`; unique (specification_id, data_source_id); three checks                                                                                   | `DROP TABLE`                                      |
+| `vehicle_specifications`                      | `+ publication_state`, `withheld_reason`, `withheld_review_flag`, `withheld_at`, `verified_at`, `verification_state`; `ck_vspec_withheld_needs_a_reason`; `ck_vspec_published_carries_no_withhold`; `ck_vspec_confirmed_means_verified`; `ck_vspec_confirmed_carries_verified_at`; partial index `ix_vspec_published`; `ix_vspec_verification_state` | constraints, indexes and columns dropped          |
+| `spec_verification_downgrades` (new)          | audit of every row this migration changed from `verified` to `unverified`, with the status it had                                                                                                                                                                                                                                                    | statuses restored from it, then the table dropped |
+| `configuration_verification_downgrades` (new) | the same record for `vehicle_configurations`, because the catalogue card reads that column and not the value rows                                                                                                                                                                                                                                    | statuses restored from it, then the table dropped |
+| Functions + triggers                          | `prepare_publisher`, `prepare_spec_source_claim`, `assert_spec_verified_by_two_publishers`, `assert_verified_spec_keeps_evidence` and their three triggers                                                                                                                                                                                           | triggers then functions dropped                   |
+| Views (new)                                   | `v_configuration_completeness`, `v_model_completeness`, `v_model_verification`, `v_spec_verification_record`, `v_spec_values_without_record`; absence buckets follow 0006's `value_state`                                                                                                                                                            | `DROP VIEW`                                       |
+| Types (new)                                   | `absence_reason`, `publication_state`, `claim_agreement`, `publisher_kind`, `spec_verification_state`                                                                                                                                                                                                                                                | `DROP TYPE`                                       |
 
-Data changes: exactly one, the downgrade of rows that claimed `verified` with no claim behind
-them, recorded first so the down path restores them. The checks and triggers are created after the
-downgrade, because the rule would refuse the downgrade it is meant to make.
+Data changes: two, both recorded before they are made so the down path restores them. The first is
+the downgrade of value rows that claimed `verified` with no claim behind them; the second is the
+same downgrade on `vehicle_configurations`, because the card a visitor reads shows the
+configuration's status, not the values'. The checks and triggers are created after the downgrade,
+because the rule would refuse the downgrade it is meant to make.
+
+**A configuration's state is computed from nothing for now.** Until the owner sets the rule that
+derives it from the values under it (all of them confirmed? most of them?), the only state a
+configuration may hold is `unverified`: 0021 takes `verified` away from every configuration, and the
+importer writes `unverified` on insert and on update. So no car is presented as confirmed, which is
+rule 5 held on the surface a visitor actually sees, not only on the value rows behind it.
 
 ## What was tested, and where
 
@@ -62,8 +71,8 @@ PostgreSQL 16 stays an open item for CI.
 
 | Command                                   | Result                                                                        |
 | ----------------------------------------- | ----------------------------------------------------------------------------- |
-| `pnpm --filter @gap/db test:verification` | **53 tests, 53 pass, 0 fail** (33 schema rules, 20 policy)                    |
-| `pnpm --filter @gap/db test`              | **100 tests, 100 pass, 0 fail** (row-plan 36, batch 11, policy 20, schema 33) |
+| `pnpm --filter @gap/db test:verification` | **54 tests, 54 pass, 0 fail** (34 schema rules, 20 policy)                    |
+| `pnpm --filter @gap/db test`              | **101 tests, 101 pass, 0 fail** (row-plan 36, batch 11, policy 20, schema 34) |
 | `pnpm --filter @gap/db typecheck`         | clean                                                                         |
 | `pnpm typecheck` (whole workspace)        | clean                                                                         |
 | `pnpm check:licenses`                     | PASS (the new dev dependency, `@electric-sql/pglite`, is Apache-2.0)          |
@@ -71,7 +80,7 @@ PostgreSQL 16 stays an open item for CI.
 **What the 33 schema tests prove, in order** (up, the rules, down, up again):
 
 _Structure._ A row that claimed `verified` before the migration is recorded in the audit table and
-becomes `unverified` with `verified_at` cleared; the five views exist; the down path restores the
+becomes `unverified` with `verified_at` cleared, and so does a configuration that claimed it; the five views exist; the down path restores the
 status, drops the five tables/columns and the two types, and applying the migration again
 downgrades again.
 
@@ -117,7 +126,7 @@ tests, and the committed catalogue imported twice through its manifests with zer
 ## What the importer's own report caught, after the run was already green
 
 The importer job prints `valueWithoutRecord` for every batch: values written with no claim behind
-them. Run #600 (`2862a8c6`) imported the catalogue with zero rejections and `valueWithoutRecord`
+them. Run 48321184512 (`2862a8c6`) imported the catalogue with zero rejections and `valueWithoutRecord`
 **213 + 449 = 662**, plus eight `unregisteredSources` entries, all of them
 `en.nissan-saudiarabia.com`, `en.nissan.com.eg` and `en.nissan-dubai.com`. The registry listed the
 bare domains; the dataset cites the English pages under the language subdomain, and the lookup
@@ -132,7 +141,7 @@ against each other rather than each on its own.
 
 Proved on postgres:16, run #48322070986 (`e183ce1b`), importer job: `valueWithoutRecord` **0** and
 `unregisteredSources` **[]** for all three batches, `rejected` 0, and the second import `inserted`
-0, where the same job on #600 reported 213 + 449 and eight unregistered sources.
+0, where the same job on 48321184512 reported 213 + 449 and eight unregistered sources.
 
 The Lighthouse gate's LCP reading on the home page is unstable, and not on one language: `/ar` read
 `[1440.6, 1436.8, 1436.4, 2639.3, 2639.5]` on #48322070986 (3 of 5, FAIL) and

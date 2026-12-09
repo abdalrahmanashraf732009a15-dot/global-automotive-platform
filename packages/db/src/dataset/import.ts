@@ -568,13 +568,20 @@ async function writePlan(
   if (existingConfig) {
     configurationId = existingConfig.id;
     const updated = await client.query<{ id: string }>(
+      // verification_status is set here as well as on insert, and it takes part in the change
+      // detection below: a configuration written before decision 1 could be claiming verified,
+      // and re-importing it has to take that claim away rather than leave it standing while the
+      // values under it are unverified. Until a rule computes a configuration's state from its
+      // values, the only state the importer may write is 'unverified'.
       `UPDATE vehicle_configurations SET
          trim_id = $2, engine_configuration_id = $3, transmission_id = $4, drivetrain_id = $5,
-         powertrain_state = $6, source_id = $7, dataset_row_id = $8, updated_at = now()
+         powertrain_state = $6, source_id = $7, dataset_row_id = $8,
+         verification_status = 'unverified', updated_at = now()
        WHERE id = $1
-         AND (trim_id, engine_configuration_id, transmission_id, drivetrain_id, powertrain_state,
+         AND ((trim_id, engine_configuration_id, transmission_id, drivetrain_id, powertrain_state,
               dataset_row_id)
              IS DISTINCT FROM ($2::uuid, $3::uuid, $4::uuid, $5::uuid, $6::powertrain_state, $8::text)
+              OR verification_status <> 'unverified')
        RETURNING id`,
       [
         existingConfig.id,

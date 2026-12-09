@@ -208,6 +208,8 @@ describe('API contract vs docs/api/openapi.json', () => {
     const vid = list.body.items[0].id as string;
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
+    const facets = await request(http).get('/vehicles/facets').expect(200);
+    check('GET', '/vehicles/facets', 200, facets.body);
 
     // Stage 04 criterion 3: the studio's named camera views, interior included.
     const presets = await request(http)

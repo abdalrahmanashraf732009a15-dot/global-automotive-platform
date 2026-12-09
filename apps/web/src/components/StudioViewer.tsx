@@ -3,7 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
 import { isWebGLAvailable } from '@/lib/webgl';
 import { loadGlb } from '@/lib/glb-loader';
-import { DEFAULT_CAMERA_PRESETS, resolveCamera, type CameraPresetCode } from '@/lib/camera-presets';
+import {
+  DEFAULT_CAMERA_PRESETS,
+  refitCamera,
+  resolveCamera,
+  type CameraPresetCode,
+} from '@/lib/camera-presets';
 import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
 
 declare global {
@@ -155,6 +160,15 @@ export default function StudioViewer({ labels }: Props) {
   const [progress, setProgress] = useState<number | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [bounds, setBounds] = useState<AssetBounds | null>(null);
+  const boundsRef = useRef<AssetBounds | null>(null);
+  const fittedRef = useRef(false);
+  /* The aspect the current fit was computed for. The canvas is sized by the
+     renderer, so the first fit can land before the stage's final CSS size exists
+     (a phone stage whose height comes from aspect-ratio), and a fit computed for
+     the wrong aspect leaves the car small. The render loop refits when it drifts. */
+  const fitAspectRef = useRef(0);
+  const fitRef = useRef<() => void>(() => {});
+  const presetRef = useRef<CameraPresetCode>('360');
   const [presetCode, setPresetCode] = useState<CameraPresetCode>('360');
   const [copied, setCopied] = useState(false);
   const [measureOn, setMeasureOn] = useState(false);
@@ -406,12 +420,26 @@ export default function StudioViewer({ labels }: Props) {
             geometries: rnd.info.memory.geometries,
             textures: rnd.info.memory.textures,
             ready: R.current.tff > 0 ? 1 : 0,
+
             loads: R.current.loads,
             inFlight: R.current.inFlight,
           };
           setStats(
             `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
+        }
+        /* One fit as soon as both the canvas and the model's bounds exist: the
+           bounds can arrive before the renderer is built, so a single effect on
+           the bounds alone would run too early and never again. */
+        if (R.current.camera && boundsRef.current) {
+          const a = stageAspectRef.current();
+          const drift =
+            Math.abs(a - fitAspectRef.current) > 0.015 * Math.max(a, fitAspectRef.current);
+          if (!fittedRef.current || drift) {
+            fittedRef.current = true;
+            fitAspectRef.current = a;
+            fitRef.current();
+          }
         }
         raf = requestAnimationFrame(tick);
       };
@@ -642,6 +670,9 @@ export default function StudioViewer({ labels }: Props) {
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;
+      /* The model's real box exists only now, so this is the first moment the fit can
+         measure what is actually drawn instead of the declared asset size. */
+      fitRef.current();
       scene.add(car);
       R.current.loads += 1;
       R.current.inFlight = Math.max(0, R.current.inFlight - 1);
@@ -827,19 +858,59 @@ export default function StudioViewer({ labels }: Props) {
         .detail;
       const { camera, controls } = R.current;
       if (!camera || !controls || !detail) return;
-      const [x, y, z] = detail.position;
       const [tx, ty, tz] = detail.target;
-      camera.position.set(x, y, z);
+      const fov = typeof detail.fov === 'number' ? detail.fov : camera.fov;
+      const b = boundsRef.current;
+      /* A stored row fixes the angle; the distance is refitted to this stage so the
+         car fills it instead of sitting small in the middle. */
+      const fitted = b
+        ? refitCamera(
+            { position: detail.position as [number, number, number], target: [tx, ty, tz], fov },
+            b,
+            stageAspect(),
+          )
+        : { position: detail.position as [number, number, number], target: [tx, ty, tz], fov };
+      camera.fov = fitted.fov;
+      camera.updateProjectionMatrix();
+      camera.position.set(fitted.position[0], fitted.position[1], fitted.position[2]);
       controls.target.set(tx, ty, tz);
-      if (typeof detail.fov === 'number') {
-        camera.fov = detail.fov;
-        camera.updateProjectionMatrix();
-      }
       controls.update();
     };
     window.addEventListener('gap:preset', onPreset);
     return () => window.removeEventListener('gap:preset', onPreset);
   }, []);
+
+  /* The stage's own aspect ratio, read from the live canvas. */
+  const stageAspect = useCallback(() => {
+    const el = R.current.renderer?.domElement;
+    if (!el || !el.clientHeight) return 16 / 9;
+    return el.clientWidth / el.clientHeight;
+  }, []);
+  /* The render loop runs inside an effect that closes over refs, not over this
+     callback, so the loop reads the aspect through a ref. */
+  const stageAspectRef = useRef(stageAspect);
+
+  /* Frame the model so it fills a constant share of the stage, whatever the model's
+     size and whatever the stage's shape. Runs when the model's bounds arrive and on
+     every resize; a stored camera row still wins over this when the visitor picks it. */
+  const fitCamera = useCallback(
+    (code: CameraPresetCode = presetRef.current) => {
+      const { camera, controls } = R.current;
+      const b = boundsRef.current;
+      if (!camera || !controls || !b) return false;
+      const preset =
+        DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];
+      const aspect = stageAspect();
+      const cam = refitCamera(resolveCamera(preset, b, undefined, aspect), b, aspect);
+      camera.position.set(cam.position[0], cam.position[1], cam.position[2]);
+      controls.target.set(cam.target[0], cam.target[1], cam.target[2]);
+      camera.fov = cam.fov;
+      camera.updateProjectionMatrix();
+      controls.update();
+      return true;
+    },
+    [stageAspect],
+  );
 
   // Phase A: the manifest gives the model's bounding box, so the six named presets work
   // even for a model that has no camera_presets rows yet. The database rows, when they
@@ -853,6 +924,7 @@ export default function StudioViewer({ labels }: Props) {
         const lvl = effLod === 0 || effLod === 1 ? effLod : 2;
         const lod = lodFor(v, lvl);
         setBounds(lod.bounds);
+        boundsRef.current = lod.bounds;
         setHasInterior(lod.nodes.some((n) => n.role === 'interior'));
       })
       .catch(() => setBounds(null));
@@ -860,6 +932,44 @@ export default function StudioViewer({ labels }: Props) {
       alive = false;
     };
   }, [model, effLod]);
+
+  /* The stage changes size when the window does (and the stage is the whole width
+     of a phone), so the renderer is resized with it and the camera refits. Without
+     this the canvas kept the size it was born with. */
+  useEffect(() => {
+    const el = mount.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      const { renderer } = R.current;
+      if (!renderer) return;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h);
+      const cam = R.current.camera;
+      if (cam) {
+        cam.aspect = w / h;
+        cam.updateProjectionMatrix();
+      }
+      fitCamera();
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fitCamera]);
+
+  /* Fit whenever the bounds change (a different model, a different LOD). */
+  useEffect(() => {
+    if (!bounds) return;
+    boundsRef.current = bounds;
+    /* The canvas may not exist yet when the bounds arrive, so the flag records
+       whether the fit actually happened; the render loop retries until it does. */
+    fittedRef.current = fitCamera();
+  }, [bounds, fitCamera]);
+
+  useEffect(() => {
+    fitRef.current = () => fitCamera();
+    stageAspectRef.current = stageAspect;
+  }, [fitCamera, stageAspect]);
 
   const sel = {
     padding: '4px 8px',
@@ -908,6 +1018,7 @@ export default function StudioViewer({ labels }: Props) {
                   }
                   onClick={() => {
                     setPresetCode(p.code);
+                    presetRef.current = p.code;
                     if (unavailable) return;
                     const cam = resolveCamera(p, bounds);
                     window.dispatchEvent(

@@ -3520,6 +3520,23 @@ body:has(.studio-dark) .wrap {
  * viewport"). The viewer now owns .studio-viewer: the stage takes the full width
  * of the middle column at 560px tall, and its controls sit under it as a compact
  * grid instead of a column that overflowed the stage. */
+/* The page's own .studio-app was still the design's three-column grid, so the
+ * stage sat in the 632px middle column with two empty columns beside it: the car
+ * was filling its box but the box was a third of the page. The stage now spans
+ * the whole content width with the presets and build panels under it, which is
+ * what "the viewer is the main element" means at this page's real width. */
+.studio-app:has(> .studio-launch) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.studio-app:has(> .studio-launch) > .studio-launch {
+  grid-column: 1 / -1;
+  order: -1;
+}
+@media (max-width: 900px) {
+  .studio-app:has(> .studio-launch) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .studio-viewer {
   display: grid;
   gap: 12px;
@@ -3552,7 +3569,11 @@ body:has(.studio-dark) .wrap {
   }
 }
 @media (max-width: 900px) {
+  /* A 294x360 portrait stage left the car with a third of the frame used. The
+     stage keeps a landscape-ish box on phones so the car's own proportions set
+     the padding instead of the box's height. */
   .studio-viewer .studio-stage {
-    height: 360px;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 }

@@ -17,12 +17,12 @@ copy itself. Colours and layout follow the reference exactly; nothing is invente
 | 1 | Home | `/[locale]` | Top of page matches. The bands below the design's last section are ours, not the reference. |
 | 2 | Explore Cars | `/[locale]/cars` | Matches in structure; thumbnails and the card's badge row need a pass. |
 | 3 | Compare | `/[locale]/cars/compare` | Matches in structure; picker cards and the highlights panel need a pass. |
-| 4 | Markets | `/[locale]/markets` | **Differs.** The design is a map + selected-market panel + brand row + vehicle row; we render a heading, an empty state and a text rail. |
+| 4 | Markets | `/[locale]/markets` | Built to the frame: filter row, dark market panel, selected-market card, marque strip, vehicle row, all on the real market records. The map itself is not built (open decision 6). |
 | 5 | Car page | `/[locale]/cars/[id]` | Matches in structure; the gallery is one slot, the design shows a main image + thumbnails. |
-| 6 | Workshops | `/[locale]/workshops` | **Differs.** The design has a search bar row, an icon filter rail and a card grid; we render a heading, an empty state and a text rail. |
+| 6 | Workshops | `/[locale]/workshops` | Built to the frame: search row, count, filter rail with counts, empty state where the grid sits. Controls disabled with a line saying why. Cards wait on workshop data. |
 | 7 | Studio | `/[locale]/studio` | **Differs.** The design is a dark three-panel app screen; we render a light page around one stage. |
-| 8 | My Garage | `/[locale]/garage` | **Differs.** The design has a stats row, tabs, a card grid and an activity list; we render an empty state and a text rail. |
-| 9 | Dealers | `/[locale]/dealers` | **Differs** in the same way as 4 and 6: heading, empty state, text rail. |
+| 8 | My Garage | `/[locale]/garage` | Built to the frame: breadcrumb, four counters at a real zero, section tabs, empty state, activity panel. Cards wait on accounts. |
+| 9 | Dealers | `/[locale]/dealers` | Built to the frame: filter row with the map link, count, filter rail with counts, empty state. Cards wait on dealer data. |
 | 10 | Community | none | **Missing.** No route. |
 | 11 | Account settings | `/[locale]/account` | **Differs.** The design is a settings screen with a section rail and form cards; we render an empty state. |
 | 12 | Login / Sign up | `/[locale]/login` | Matches in structure; field styling is the code kit's, not the design's. |
@@ -141,3 +141,8 @@ styling. **differs** — restyle to the reference.
 5. **Reviews and ratings.** The reference shows star ratings and review counts on
    cards, workshops and dealers. No reviews exist in the data, so every rating is
    absent rather than invented. Keep them absent until reviews are sourced?
+6. **The map.** Pages 4 and 9 put a world or city map beside the list. The
+   reference's map is an illustration whose pins sit on markets that do not exist
+   here, and the project holds no licensed map asset (no external images). Pages 4
+   and 9 therefore show the market and dealer lists in the map's place. Supply a
+   licensed map or approve an inline outline?

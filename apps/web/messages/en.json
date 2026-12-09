@@ -602,26 +602,53 @@
     },
     "dealers": {
       "title": "Dealers & showrooms",
-      "lead": "Documented dealers and showrooms, without unconfirmed prices or offers.",
-      "railTitle": "Filter dealers",
-      "railNote": "The categories the page will filter by. The filters turn on when the dealer directory is published.",
-      "groups": [
+      "lead": "Documented showrooms and dealers, with no unconfirmed prices or offers.",
+      "crumbHome": "Home",
+      "crumb": "Dealers & showrooms",
+      "fields": [
         {
-          "title": "Brand",
+          "label": "Country",
+          "options": ["All countries", "Egypt"]
+        },
+        {
+          "label": "City",
+          "options": ["All cities", "Cairo", "Giza", "Alexandria"]
+        },
+        {
+          "label": "Dealership type",
+          "options": ["All types", "Official dealer", "Independent showroom"]
+        }
+      ],
+      "searchLabel": "Search",
+      "searchPlaceholder": "Showroom or marque name",
+      "search": "Search",
+      "countLabel": "documented dealerships",
+      "viewOnMap": "View on map",
+      "barNote": "The filters sit where the design puts them but they are disabled: no dealership is published yet.",
+      "railTitle": "Filter dealerships",
+      "railNote": "Every count is zero because no dealer or showroom is documented in the data yet.",
+      "rail": [
+        {
+          "title": "Dealership category",
+          "items": [
+            "Official brand showroom",
+            "Luxury and exotic",
+            "Certified pre-owned",
+            "EV specialists"
+          ]
+        },
+        {
+          "title": "Brands carried",
           "items": ["Toyota", "Honda", "Mazda", "Ford"]
         },
         {
-          "title": "Type",
-          "items": ["Official agent", "Independent showroom"]
-        },
-        {
-          "title": "City",
-          "items": ["Cairo", "Giza", "Alexandria"]
+          "title": "Services and features",
+          "items": ["Financing", "Global shipping", "Trade-in", "Extended warranty"]
         }
       ],
       "state": {
-        "title": "No dealer published",
-        "body": "No agent or showroom is documented in the data. A dealer is published only after its licence and data source are verified."
+        "title": "No dealerships are published",
+        "body": "No dealer or showroom is documented in the data. A showroom appears only after its name, address and source are documented."
       }
     },
     "garage": {

@@ -26,6 +26,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ui = await getTranslations('ui');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
+  const cardDemo = (await import(`../../../messages/${locale}.json`)).default as {
+    homeDemo: { make: string; price: string; zeroToHundred: string; range: string }[];
+  };
 
   /* The catalogue is read once for the featured band and the brand row. A
      failing API leaves both bands out rather than breaking the page: the rest of
@@ -159,7 +162,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     ))}
                   </select>
                 </label>
-                <button className="hs-submit" type="submit" aria-label={ui('searchSubmit')}>
+                <button
+                  className="hs-submit"
+                  type="submit"
+                  aria-label={ui('searchSubmit')}
+                  data-label={ui('searchSubmit')}
+                >
                   <svg
                     viewBox="0 0 24 24"
                     width={20}
@@ -333,6 +341,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <FeaturedVehicles
           locale={locale}
           items={featured}
+          demo={cardDemo.homeDemo}
           labels={{
             title: ui('featuredTitle'),
             viewAll: ui('featuredViewAll'),
@@ -346,6 +355,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             exampleTag: ui('exampleTag'),
             exampleNote: ui('exampleNote'),
             ratingLabel: ui('ratingLabel'),
+            unitSeconds: ui('unitSeconds'),
+            unitKm: ui('unitKm'),
             all: ui('featuredAll'),
             supercars: ui('featuredSupercars'),
             suv: ui('featuredSuv'),

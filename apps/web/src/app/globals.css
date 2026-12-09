@@ -893,6 +893,18 @@ svg {
   color: var(--gap-fg-dim);
 }
 
+.vehcard-example {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--gap-surface-2);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+}
+
 /* ---- Featured vehicles ---- */
 .sec.featured {
   background: var(--gap-surface);
@@ -1075,6 +1087,9 @@ svg {
   color: var(--gap-fg-dim);
 }
 .vehcard-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: auto 0 0;
   padding-top: 2px;
   font-size: var(--gap-text-md);
@@ -1148,6 +1163,56 @@ svg {
 @media (max-width: 560px) {
   .hs-row {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- The home on a phone: the six things the first pass got wrong ----
+ * The search keeps a real button with a word on it, the three figures hold one
+ * row, and the marques sit two by two. */
+@media (max-width: 560px) {
+  .hs-q input {
+    font-size: 13px;
+  }
+  /* The field keeps the words; the button already carries a magnifier. */
+  .hs-q > svg {
+    display: none;
+  }
+  .hs-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hs-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+    grid-column: 1 / -1;
+  }
+  .hs-submit::after {
+    content: attr(data-label);
+    font: 600 var(--gap-text-sm) var(--w-font-body);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .hero-stats li {
+    gap: 6px;
+  }
+  .hero-stats b {
+    font-size: var(--gap-text-base);
+  }
+  .hero-stats li > span > span {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .brandrow ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    max-width: 320px;
   }
 }
 

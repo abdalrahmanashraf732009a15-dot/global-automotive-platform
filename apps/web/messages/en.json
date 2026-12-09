@@ -756,7 +756,7 @@
     "sortYearNew": "Newest first",
     "sortYearOld": "Oldest first",
     "sortMake": "Make A–Z",
-    "searchPlaceholder": "Search by make, model or category...",
+    "searchPlaceholder": "Search make, model or category",
     "resultsCount": "{count} results",
     "pagePrev": "Previous",
     "pageNext": "Next",
@@ -811,8 +811,10 @@
     "exampleTag": "Example",
     "exampleRating": "4.9",
     "exampleReviews": "124 reviews",
-    "exampleNote": "Card ratings are example data, not real reviews.",
-    "ratingLabel": "Example rating"
+    "exampleNote": "Prices, 0-100 times, ranges and ratings on these cards are example data, not real figures.",
+    "ratingLabel": "Example rating",
+    "unitSeconds": "s",
+    "unitKm": "km"
   },
   "compare": {
     "title": "Compare cars",
@@ -836,5 +838,195 @@
     "best": "Best",
     "price": "Price",
     "actions": "Actions"
-  }
+  },
+  "studioDemo": {
+    "example": "Example data",
+    "exampleNote": "Parts, prices and the performance figures on this screen are example data, not a real quote.",
+    "newProject": "New Project",
+    "buildLabel": "Build",
+    "buildName": "My Aero-GT Custom",
+    "draft": "Draft saved",
+    "perfTitle": "Performance Impact Dashboard",
+    "metrics": [
+      {
+        "label": "Power",
+        "value": "745 HP",
+        "note": "+231 HP from sport exhaust and tune",
+        "pct": 78
+      },
+      {
+        "label": "0-100 km/h",
+        "value": "2.5 s",
+        "note": "-0.1 s improvement",
+        "pct": 62
+      },
+      {
+        "label": "Top Speed",
+        "value": "298 km/h",
+        "note": "example figure",
+        "pct": 84
+      },
+      {
+        "label": "Weight",
+        "value": "2,125 kg",
+        "note": "-25 kg from the carbon aero kit",
+        "pct": 54
+      },
+      {
+        "label": "Downforce",
+        "value": "+18%",
+        "note": "Aero Pack V2",
+        "pct": 70
+      }
+    ],
+    "modsTitle": "Applied Modifications",
+    "mods": [
+      "Paint: Midnight Electric Blue (Matte)",
+      "Rims: V-Spec 21\" Forged Carbon",
+      "Aero: Carbon Splitter & Active Wing",
+      "Lighting: Neon Cyan Ambient Package",
+      "Interior: Alcantara & Blue Contrast"
+    ],
+    "costTitle": "Cost & Checkout",
+    "costRows": [
+      {
+        "label": "Base Vehicle",
+        "value": "$145,000"
+      },
+      {
+        "label": "Modifications",
+        "value": "$18,400"
+      }
+    ],
+    "costTotal": "Total Build",
+    "costTotalValue": "$163,400 USD",
+    "saveBuild": "Save Build to My Garage",
+    "findWorkshop": "Find Workshop & Order Parts",
+    "customTitle": "Customization Studio",
+    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
+    "paintTitle": "Exterior Paint & Finish",
+    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
+    "colours": [
+      {
+        "name": "Electric Blue",
+        "tone": "blue"
+      },
+      {
+        "name": "Matte Obsidian",
+        "tone": "obsidian"
+      },
+      {
+        "name": "Pearl White",
+        "tone": "white"
+      },
+      {
+        "name": "Titanium Silver",
+        "tone": "silver"
+      },
+      {
+        "name": "Racing Red",
+        "tone": "red"
+      },
+      {
+        "name": "Deep Emerald",
+        "tone": "emerald"
+      }
+    ],
+    "wheelsTitle": "Wheels & Rims",
+    "wheels": [
+      {
+        "name": "V-Spec 21\"",
+        "material": "Forged Carbon",
+        "price": "$4,800",
+        "tone": "obsidian",
+        "on": true
+      },
+      {
+        "name": "Aero Blade 20\"",
+        "material": "Titanium",
+        "price": "$3,500",
+        "tone": "silver",
+        "on": false
+      },
+      {
+        "name": "Track-X 21\"",
+        "material": "Lightweight",
+        "price": "$4,200",
+        "tone": "obsidian",
+        "on": false
+      }
+    ],
+    "aeroTitle": "Aerodynamic Body Kits",
+    "aero": [
+      {
+        "name": "Carbon Fiber Front Splitter",
+        "price": "$2,200",
+        "on": true
+      },
+      {
+        "name": "Active Rear Wing (Carbon)",
+        "price": "$3,800",
+        "on": true
+      },
+      {
+        "name": "Side Skirts & Rear Diffuser",
+        "price": "$2,600",
+        "on": true
+      },
+      {
+        "name": "Ventilated Carbon Hood",
+        "price": "$3,100",
+        "on": false
+      }
+    ],
+    "caliperTitle": "Brake Calipers & Suspension",
+    "calipers": [
+      {
+        "name": "Electric Blue",
+        "tone": "blue"
+      },
+      {
+        "name": "Neon Yellow",
+        "tone": "yellow"
+      },
+      {
+        "name": "Red",
+        "tone": "red"
+      },
+      {
+        "name": "Black",
+        "tone": "obsidian"
+      }
+    ],
+    "configurator": "3D Real-time Configurator",
+    "stageNote": "360° Interactive View",
+    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
+    "modes": ["Studio", "Night", "Track"]
+  },
+  "homeDemo": [
+    {
+      "make": "Toyota",
+      "price": "$28,400",
+      "zeroToHundred": "6.2",
+      "range": "410"
+    },
+    {
+      "make": "Honda",
+      "price": "$44,900",
+      "zeroToHundred": "5.4",
+      "range": "480"
+    },
+    {
+      "make": "Mazda",
+      "price": "$31,200",
+      "zeroToHundred": "5.7",
+      "range": "450"
+    },
+    {
+      "make": "Ford",
+      "price": "$42,700",
+      "zeroToHundred": "4.9",
+      "range": "430"
+    }
+  ]
 }

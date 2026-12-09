@@ -39,17 +39,26 @@ function inTab(item: FeaturedItem, tab: TabKey): boolean {
   return false;
 }
 
+/* Example figures, by marque, for the card's price, 0-100 time and range. The
+ * catalogue holds none of the three, and the owner's decision for this screen is
+ * marked example data, so every figure is tagged on the card and disclosed under
+ * the band. A marque with no entry prints the dash the rest of the site uses. */
+export type CardDemo = { make: string; price: string; zeroToHundred: string; range: string };
+
 export function FeaturedVehicles({
   locale,
   items,
+  demo,
   labels,
 }: {
   locale: string;
   items: FeaturedItem[];
+  demo: CardDemo[];
   labels: Record<string, string>;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
   const shown = items.filter((i) => inTab(i, tab));
+  const demoFor = (make: string) => demo.find((d) => d.make === make) ?? null;
 
   return (
     <section className="sec featured" id="featured" aria-labelledby="featured-title">
@@ -176,7 +185,12 @@ export function FeaturedVehicles({
                           strokeLinecap="round"
                         />
                       </svg>
-                      <span dir="ltr">{labels.zeroToHundred} —</span>
+                      <span dir="ltr">
+                        {labels.zeroToHundred}{' '}
+                        {demoFor(v.make)
+                          ? `${demoFor(v.make)!.zeroToHundred} ${labels.unitSeconds}`
+                          : '—'}
+                      </span>
                     </li>
                     <li>
                       <svg
@@ -195,10 +209,16 @@ export function FeaturedVehicles({
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span dir="ltr">{labels.specRange} —</span>
+                      <span dir="ltr">
+                        {labels.specRange}{' '}
+                        {demoFor(v.make) ? `${demoFor(v.make)!.range} ${labels.unitKm}` : '—'}
+                      </span>
                     </li>
                   </ul>
-                  <p className="vehcard-price">{labels.priceUnavailable}</p>
+                  <p className="vehcard-price">
+                    {demoFor(v.make) ? demoFor(v.make)!.price : labels.priceUnavailable}
+                    <em className="vehcard-example">{labels.exampleTag}</em>
+                  </p>
                   <Link
                     prefetch={false}
                     className="btn primary vehcard-cta"

@@ -756,7 +756,7 @@
     "sortYearNew": "الأحدث أولًا",
     "sortYearOld": "الأقدم أولًا",
     "sortMake": "الماركة أبجديًا",
-    "searchPlaceholder": "ابحث بالماركة أو الطراز أو الفئة...",
+    "searchPlaceholder": "ابحث بالماركة أو الطراز أو الفئة",
     "resultsCount": "⁦{count}⁩ نتيجة",
     "pagePrev": "السابق",
     "pageNext": "التالي",
@@ -811,8 +811,10 @@
     "exampleTag": "مثال",
     "exampleRating": "4.9",
     "exampleReviews": "124 تقييم",
-    "exampleNote": "تقييمات الكروت بيانات مثال، ليست تقييمات حقيقية.",
-    "ratingLabel": "تقييم مثال"
+    "exampleNote": "الأسعار وأزمنة 0-100 والمدى والتقييمات على هذه الكروت بيانات مثال، وليست أرقامًا حقيقية.",
+    "ratingLabel": "تقييم مثال",
+    "unitSeconds": "ث",
+    "unitKm": "كم"
   },
   "compare": {
     "title": "قارن السيارات",
@@ -836,5 +838,195 @@
     "best": "الأفضل",
     "price": "السعر",
     "actions": "إجراءات"
-  }
+  },
+  "studioDemo": {
+    "example": "بيانات مثال",
+    "exampleNote": "القطع والأسعار وأرقام الأداء في هذه الشاشة بيانات مثال، وليست عرض سعر حقيقيًا.",
+    "newProject": "مشروع جديد",
+    "buildLabel": "البناء",
+    "buildName": "Aero-GT المخصص",
+    "draft": "محفوظ كمسودة",
+    "perfTitle": "لوحة أثر الأداء",
+    "metrics": [
+      {
+        "label": "القدرة",
+        "value": "745 HP",
+        "note": "+231 HP من العادم الرياضي والضبط",
+        "pct": 78
+      },
+      {
+        "label": "0-100 كم/س",
+        "value": "2.5 ث",
+        "note": "تحسّن 0.1 ث",
+        "pct": 62
+      },
+      {
+        "label": "السرعة القصوى",
+        "value": "298 كم/س",
+        "note": "رقم مثال",
+        "pct": 84
+      },
+      {
+        "label": "الوزن",
+        "value": "2,125 كجم",
+        "note": "-25 كجم من طقم الأيرو الكربوني",
+        "pct": 54
+      },
+      {
+        "label": "القوة السفلية",
+        "value": "+18%",
+        "note": "Aero Pack V2",
+        "pct": 70
+      }
+    ],
+    "modsTitle": "التعديلات المطبقة",
+    "mods": [
+      "الدهان: أزرق كهربائي مطفي",
+      "الجنوط: V-Spec 21\" كربون مطروق",
+      "الأيرو: سبليتر كربون وجناح متحرك",
+      "الإضاءة: حزمة نيون سماوي",
+      "الداخلية: ألكانتارا وأزرق متباين"
+    ],
+    "costTitle": "التكلفة والدفع",
+    "costRows": [
+      {
+        "label": "العربية الأساسية",
+        "value": "$145,000"
+      },
+      {
+        "label": "التعديلات",
+        "value": "$18,400"
+      }
+    ],
+    "costTotal": "إجمالي البناء",
+    "costTotalValue": "$163,400 USD",
+    "saveBuild": "احفظ البناء في مرآبي",
+    "findWorkshop": "ابحث عن ورشة واطلب القطع",
+    "customTitle": "استوديو التخصيص",
+    "tabs": ["الخارج", "الجنوط", "الأيرو", "الداخلية", "الأداء"],
+    "paintTitle": "دهان وخامة الخارج",
+    "finishes": ["مطفي", "معدني", "لامع", "تغليف كربون"],
+    "colours": [
+      {
+        "name": "أزرق كهربائي",
+        "tone": "blue"
+      },
+      {
+        "name": "أوبسيديان مطفي",
+        "tone": "obsidian"
+      },
+      {
+        "name": "أبيض لؤلؤي",
+        "tone": "white"
+      },
+      {
+        "name": "فضي تيتانيوم",
+        "tone": "silver"
+      },
+      {
+        "name": "أحمر سباق",
+        "tone": "red"
+      },
+      {
+        "name": "أخضر زمردي",
+        "tone": "emerald"
+      }
+    ],
+    "wheelsTitle": "الجنوط والإطارات",
+    "wheels": [
+      {
+        "name": "V-Spec 21\"",
+        "material": "كربون مطروق",
+        "price": "$4,800",
+        "tone": "obsidian",
+        "on": true
+      },
+      {
+        "name": "Aero Blade 20\"",
+        "material": "تيتانيوم",
+        "price": "$3,500",
+        "tone": "silver",
+        "on": false
+      },
+      {
+        "name": "Track-X 21\"",
+        "material": "خفيف",
+        "price": "$4,200",
+        "tone": "obsidian",
+        "on": false
+      }
+    ],
+    "aeroTitle": "أطقم الديناميكا الهوائية",
+    "aero": [
+      {
+        "name": "سبليتر أمامي كربون",
+        "price": "$2,200",
+        "on": true
+      },
+      {
+        "name": "جناح خلفي متحرك (كربون)",
+        "price": "$3,800",
+        "on": true
+      },
+      {
+        "name": "جوانب وناشر خلفي",
+        "price": "$2,600",
+        "on": true
+      },
+      {
+        "name": "كبوت كربون مهوّى",
+        "price": "$3,100",
+        "on": false
+      }
+    ],
+    "caliperTitle": "الكاليبرات والتعليق",
+    "calipers": [
+      {
+        "name": "أزرق كهربائي",
+        "tone": "blue"
+      },
+      {
+        "name": "أصفر نيون",
+        "tone": "yellow"
+      },
+      {
+        "name": "أحمر",
+        "tone": "red"
+      },
+      {
+        "name": "أسود",
+        "tone": "obsidian"
+      }
+    ],
+    "configurator": "مُهيّئ ثلاثي الأبعاد في الوقت الحقيقي",
+    "stageNote": "عرض تفاعلي 360°",
+    "views": ["الأمام", "الزاوية الأمامية", "الجانب", "الخلف", "السقف", "الداخل", "X-Ray"],
+    "modes": ["استوديو", "ليل", "حلبة"]
+  },
+  "homeDemo": [
+    {
+      "make": "Toyota",
+      "price": "$28,400",
+      "zeroToHundred": "6.2",
+      "range": "410"
+    },
+    {
+      "make": "Honda",
+      "price": "$44,900",
+      "zeroToHundred": "5.4",
+      "range": "480"
+    },
+    {
+      "make": "Mazda",
+      "price": "$31,200",
+      "zeroToHundred": "5.7",
+      "range": "450"
+    },
+    {
+      "make": "Ford",
+      "price": "$42,700",
+      "zeroToHundred": "4.9",
+      "range": "430"
+    }
+  ]
 }

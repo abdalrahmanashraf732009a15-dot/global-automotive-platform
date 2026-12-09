@@ -30,9 +30,15 @@ pictures appear.
    mangled marque badge is worse than a plain panel.
 
 4. Inspect the result before using it: door count, body silhouette, grille,
-   wheel count, no duplicated parts, no text anywhere. Regenerate rather than
-   ship a visible defect.
-5. Save it as `apps/web/public/images/vehicles/ai/<make>-<model>-<year>-<first 8 of the vehicle id>.png`.
+   wheel count, no duplicated parts, no text anywhere. Generate two or three
+   candidates from the same prompt and keep the one whose front end reads as the
+   actual model, then delete the rest. Regenerate rather than ship a visible
+   defect.
+5. Deliver it as a 1400x788 JPEG at about 115 KB, saved as
+   `apps/web/public/images/vehicles/ai/<make>-<model>-<year>-<first 8 of the vehicle id>.jpg`.
+   The generator returns a 2 MB PNG; a card should load a photograph, not a 2 MB
+   file, so it is resized once and saved as JPEG quality 82 with no visible loss
+   at the sizes the site draws.
 6. Add its entry to `apps/web/public/images/vehicles/ai/manifest.json` (vehicle
    id, file, prompt, size) and to `PHOTOS` in `apps/web/src/lib/vehicle-photos.ts`
    with a plain `alt` describing the car.

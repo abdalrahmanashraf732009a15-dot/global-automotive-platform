@@ -118,6 +118,9 @@ test.describe('cars list and detail', () => {
     expect(onPageTwo.filter((href) => onPageOne.includes(href))).toHaveLength(0);
     const expectedSecond = new Set(second.items.map((v) => `/en/cars/${v.id}`));
     for (const href of onPageTwo) expect(expectedSecond.has(href)).toBe(true);
+    // A picture of page two, uploaded by CI, so the cards being different is something a
+    // reviewer can see rather than something a count line claims.
+    await shot(page, 'cars-en-page-2');
   });
 
   test('every car page answers, and the values the source does not publish say so', async ({

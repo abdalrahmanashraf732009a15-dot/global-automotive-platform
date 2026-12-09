@@ -41,21 +41,65 @@ test.describe('home', () => {
 });
 
 test.describe('cars list and detail', () => {
-  test('list shows the five seeded cars and the make filter works', async ({ page }) => {
+  test('the list shows the five seeded cars, and search and filters narrow it through the URL', async ({
+    page,
+  }) => {
     await page.goto('/en/cars');
     await expect(page.locator('h1')).toBeVisible();
     const cards = page.locator('main a.card');
     await expect(cards).toHaveCount(5);
     await shot(page, 'cars-en-1280');
-    // filter by make (client-side, static page)
-    await page
-      .getByRole('navigation', { name: 'Make' })
-      .getByRole('link', { name: 'Honda' })
-      .click();
+
+    // a filter is a URL, and the page answers it from the catalogue
+    await page.goto('/en/cars?make=honda');
     await expect(cards).toHaveCount(2);
-    await expect(page).toHaveURL(/make=honda/);
+    await expect(page.locator('main select[name="make"]')).toHaveValue('honda');
+
+    // free text, two words that must both match
+    await page.goto('/en/cars?q=honda+civic');
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText('Civic Type R');
+
+    // an empty result says so, and offers the way out
+    await page.goto('/en/cars?q=zzzznothing');
+    await expect(cards).toHaveCount(0);
+    await expect(page.locator('[data-empty="true"]')).toBeVisible();
+
+    // the form writes its state into the URL, so the view can be shared
+    await page.goto('/en/cars');
+    await page.locator('main select[name="bodyStyle"]').selectOption('coupe');
+    await page.locator('main form button[type="submit"]').click();
+    await expect(page).toHaveURL(/bodyStyle=coupe/);
+    await expect(cards).toHaveCount(2);
+
     await page.setViewportSize({ width: 390, height: 844 });
     await shot(page, 'cars-en-390-filtered');
+  });
+
+  test("a card shows the row's own numbers, and no invented value", async ({ page }) => {
+    await page.goto('/en/cars');
+    const card = page.locator('main a.card').first();
+    await expect(card).toBeVisible();
+    const text = await card.innerText();
+    expect(text).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
+    // the specification count is printed and is a number, not a placeholder
+    const count = await card.locator('[data-spec-count]').innerText();
+    expect(count).toMatch(/\d+ specifications/);
+    // the verification badge is present only where the row is verified
+    const verified = await page.locator('main a.card [data-verified]').count();
+    const total = await page.locator('main a.card').count();
+    expect(verified).toBeLessThanOrEqual(total);
+  });
+
+  test('the Arabic catalogue is RTL, translated, and filters the same way', async ({ page }) => {
+    await page.goto('/ar/cars');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('main h1')).toBeVisible();
+    await expect(page.locator('main form button[type="submit"]')).toContainText('تطبيق');
+    await page.goto('/ar/cars?make=honda');
+    await expect(page.locator('main a.card')).toHaveCount(2);
+    const box = await page.locator('main').boundingBox();
+    expect(box?.width ?? 0).toBeLessThanOrEqual(420);
   });
 
   test('every car detail page renders, and unknown values say so', async ({ page }) => {

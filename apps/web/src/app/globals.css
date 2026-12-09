@@ -1970,3 +1970,68 @@ footer p,
     bottom: 10px;
   }
 }
+
+/* ---- Catalogue filters: a GET form, laid out so it never scrolls sideways ---- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px 16px;
+  margin: 16px 0 8px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--gap-fg-dim);
+  min-width: 0;
+}
+
+.filter-field input,
+.filter-field select {
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  border: 1px solid var(--gap-line-strong);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filter-search {
+  grid-column: 1 / -1;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+
+.filter-actions button {
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.empty {
+  background: var(--gap-surface);
+  border: 1px solid var(--gap-line);
+  padding: 16px;
+}
+
+.pager {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}

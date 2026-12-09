@@ -7,6 +7,12 @@
 | Depends on                         | 0001 (data_sources, users, markets, specification_definitions, vehicle_specifications, vehicle_configurations, trims, production_years, generations, vehicle_models), 0006 (`spec_value_state`, `trims.trim_kind`, `production_years.model_year` nullable, `ck_vspec_state_matches_value`), 0003 (spec-block uniqueness: reused, not redefined) |
 | Dropped from the draft, on purpose | section 5 `spec_absences` + `assert_value_xor_absence` and its two triggers; section 6 `identity_hash` on four tables, its four triggers and its copy of `assert_spec_block_unique`; section 7 `trims.is_model_level`. Header of the file says so in one place.                                                                                 |
 
+> **Delivery note.** This branch carries one commit that adds its own name to
+> `on.push.branches` in `.github/workflows/ci.yml`, so the database and importer jobs run against
+> postgres:16 for this migration (the workflow a push uses is the one in the branch). It is
+> `b88d71cf`, marked TEMPORARY in the file, it changes no code, and it must be removed when the
+> branch is merged.
+
 ## What changed in this revision (2026-12-09, the owner's two decisions)
 
 The first version of this patch had one column, `data_sources.publisher_key`, as the whole
@@ -102,6 +108,11 @@ the importer's own `CLAIM_UPSERT_SQL` writes a claim the database accepts and re
 _The registry._ The importer's `PUBLISHERS` config breaks none of the rules in code, and every row
 of it is accepted by the database in write order (manufacturers before distributors), with Toyota,
 Lexus and their two Saudi importers landing in one group of four.
+
+**Proved in CI, on real PostgreSQL 16** (run #599, `7d6242a8`, database and importer jobs):
+migrations 0001-0021 applied to an empty database, the 112 constraint tests, the rollback test, the
+seed, a pg_dump/pg_restore round trip, the schema-type drift check, the importer's own scratch-database
+tests, and the committed catalogue imported twice through its manifests with zero rejections.
 
 **Not tested:** the migration runner itself (`node-pg-migrate`), ordering against 0017-0020, the
 real 0001-0020 chain on PostgreSQL 16, any real catalogue data, the API and web read paths, and

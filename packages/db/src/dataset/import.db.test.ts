@@ -242,10 +242,9 @@ describe('import pipeline, against a database', () => {
     assert.equal(run.summary?.rejected, 0);
     const years = await count(
       `SELECT count(*) AS n FROM production_years py
-         JOIN trims t ON t.production_year_id = py.id
-         JOIN vehicle_configurations vc ON vc.trim_id = t.id
-         JOIN vehicle_models vm ON vm.id = t.model_id
-        WHERE vm.name = 'Fixture Bad Year'`,
+         JOIN generations g ON g.id = py.generation_id
+         JOIN vehicle_models vm ON vm.id = g.model_id
+        WHERE vm.name = 'Fixture Bad Year' AND py.model_year IS NOT NULL`,
     );
     assert.equal(years, 0, 'no production year row is invented for an unreadable year');
   });

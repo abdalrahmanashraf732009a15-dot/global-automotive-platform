@@ -351,10 +351,9 @@
     "catalog": {
       "num": "01",
       "label": "Catalog",
-      "h2": "Start with the marque, then the generation, then the trim.",
-      "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
-      "wave": "Wave 1",
-      "brands": ["BMW", "Mercedes-Benz", "Audi"]
+      "h2": "Start with the marque, then the model, then the trim.",
+      "p": "Every model stands on its own record. Every trim carries its own specs, and every number carries its source.",
+      "wave": "Wave 1"
     },
     "studio": {
       "num": "02",
@@ -387,9 +386,9 @@
     "mods": {
       "num": "03",
       "label": "Modifications",
-      "h2": "Parts from companies that exist.",
-      "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
-      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
+      "h2": "Every part with its price and its source.",
+      "p": "Parts and modifications appear here only once their price and source are documented.",
+      "empty": "No parts are published yet."
     },
     "garage": {
       "num": "04",

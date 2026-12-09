@@ -40,9 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
 
-  const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
-  const parts = t.raw('mods.parts') as string[];
   const features = t.raw('features') as Feature[];
   const sections = t.raw('sections.items') as SectionCard[];
 
@@ -73,6 +71,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       image: null as string | null,
     };
   });
+  /* The marques the row shows are the ones the catalogue actually holds, in the
+     order the catalogue returns them. Nothing is listed that has no record. */
   const makes = [...new Set(vehicles.map((v) => v.make))];
 
   const thumbs = [
@@ -192,7 +192,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="wrap">
           <h2 id="brands-title">{ui('brandsTitle')}</h2>
           <ul>
-            {brands.map((b) => (
+            {makes.map((b) => (
               <li key={b}>
                 <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
                   <Latin>{b}</Latin>
@@ -280,7 +280,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
           <ul className="brands">
-            {brands.map((b) => (
+            {makes.map((b) => (
               <li className="brand-item" key={b}>
                 <span className="bn">
                   <Latin>{b}</Latin>
@@ -329,15 +329,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Mixed text={t('mods.p')} />
             </p>
           </div>
-          <ul className="partrow">
-            {parts.map((p) => (
-              <li key={p}>
-                <span>
-                  <Latin>{p}</Latin>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <p className="note">{t('mods.empty')}</p>
         </div>
       </section>
 

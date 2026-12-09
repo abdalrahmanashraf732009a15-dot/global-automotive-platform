@@ -273,12 +273,80 @@
         71
       ],
       "vehicle": "Stryker S9"
+    },
+    {
+      "file": "garage-aero-gt-ev.png",
+      "page": 8,
+      "page_name": "My Garage",
+      "used_for": "garage card 1",
+      "box": [
+        336,
+        336,
+        494,
+        421
+      ],
+      "size": [
+        158,
+        85
+      ],
+      "vehicle": "Aero-GT EV 2025"
+    },
+    {
+      "file": "garage-apex-horizon.png",
+      "page": 8,
+      "page_name": "My Garage",
+      "used_for": "garage card 2",
+      "box": [
+        507,
+        336,
+        649,
+        421
+      ],
+      "size": [
+        142,
+        85
+      ],
+      "vehicle": "Apex Horizon AWD"
+    },
+    {
+      "file": "garage-stryker-s9.png",
+      "page": 8,
+      "page_name": "My Garage",
+      "used_for": "garage card 3",
+      "box": [
+        678,
+        336,
+        837,
+        421
+      ],
+      "size": [
+        159,
+        85
+      ],
+      "vehicle": "Stryker S9"
+    },
+    {
+      "file": "garage-zenith-e-series.png",
+      "page": 8,
+      "page_name": "My Garage",
+      "used_for": "garage card 4",
+      "box": [
+        850,
+        336,
+        1000,
+        421
+      ],
+      "size": [
+        150,
+        85
+      ],
+      "vehicle": "Zenith E-Series"
     }
   ],
   "pending": [
     "page 5: gallery thumbnails 2 to 6 (each 67x32 in the PDF; too small to use, and only the Aero-GT EV has them)",
-    "page 8 (My Garage): four car images, grid geometry still needs a second pass",
     "pages 4, 6, 7, 9, 10, 11, 12: no standalone car photograph worth extracting (maps, workshop interiors, studio render, avatars)"
   ],
-  "decision": "Owner 2026-12-09 20:50: these photographs stay in the marketing slots. The catalogue, car page and compare board show only the real cars in the database, and a real car with no photograph shows the branded missing-photo panel."
+  "decision": "Owner 2026-12-09 20:50: these photographs stay in the marketing slots. The catalogue, car page and compare board show only the real cars in the database, and a real car with no photograph shows the branded missing-photo panel.",
+  "extraction_method": "Coordinates were found on the PDF page images with a column/row brightness scan over the card band, not by eye, then each crop was checked visually."
 }

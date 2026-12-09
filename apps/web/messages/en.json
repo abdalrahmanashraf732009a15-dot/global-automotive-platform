@@ -530,6 +530,110 @@
           "p": "Information is provided as it is; for a final check, refer to the published manufacturer document."
         }
       ]
+    },
+    "markets": {
+      "title": "Global automotive markets",
+      "lead": "The markets we source prices and specifications from, one market at a time.",
+      "railTitle": "Filter markets",
+      "railNote": "These lists show the categories the page will filter by. The filters turn on when market data is published.",
+      "groups": [
+        {
+          "title": "Region",
+          "items": ["Egypt", "The Gulf"]
+        },
+        {
+          "title": "Market type",
+          "items": ["New car market", "Used car market"]
+        },
+        {
+          "title": "Currency",
+          "items": ["Egyptian pound", "Riyal", "Dirham"]
+        }
+      ],
+      "state": {
+        "title": "No market published yet",
+        "body": "A market is published only after its official sources are documented. The market scope itself (Egypt alone, or Egypt and the Gulf) is not settled, so no figures are shown that could mislead."
+      }
+    },
+    "workshops": {
+      "title": "Workshops & services",
+      "lead": "Documented maintenance and tuning workshops, with what they actually offer.",
+      "railTitle": "Filter workshops",
+      "railNote": "The categories the page will filter by. The filters turn on when the workshop directory is published.",
+      "groups": [
+        {
+          "title": "Service type",
+          "items": ["Scheduled maintenance", "Mechanics", "Electrical", "Body and paint", "Tuning"]
+        },
+        {
+          "title": "City",
+          "items": ["Cairo", "Giza", "Alexandria", "Menoufia"]
+        },
+        {
+          "title": "Verification",
+          "items": ["Source documented", "Under review"]
+        }
+      ],
+      "state": {
+        "title": "The workshop directory is empty",
+        "body": "No workshop is published and there are no ratings. A workshop is published only after its services and sources are documented, once the table and API land."
+      }
+    },
+    "dealers": {
+      "title": "Dealers & showrooms",
+      "lead": "Documented dealers and showrooms, without unconfirmed prices or offers.",
+      "railTitle": "Filter dealers",
+      "railNote": "The categories the page will filter by. The filters turn on when the dealer directory is published.",
+      "groups": [
+        {
+          "title": "Brand",
+          "items": ["Toyota", "Honda", "Mazda", "Ford"]
+        },
+        {
+          "title": "Type",
+          "items": ["Official agent", "Independent showroom"]
+        },
+        {
+          "title": "City",
+          "items": ["Cairo", "Giza", "Alexandria"]
+        }
+      ],
+      "state": {
+        "title": "No dealer published",
+        "body": "No agent or showroom is documented in the data. A dealer is published only after its licence and data source are verified."
+      }
+    },
+    "garage": {
+      "title": "My Garage",
+      "lead": "Your saved cars, custom builds, maintenance history and track days.",
+      "railTitle": "My Garage",
+      "railNote": "The sections turn on when accounts do.",
+      "groups": [
+        {
+          "title": "Sections",
+          "items": ["All cars", "Custom builds", "Maintenance", "Service appointments"]
+        }
+      ],
+      "state": {
+        "title": "Accounts are not active yet",
+        "body": "My Garage needs a saved account, and accounts are out of scope for this phase. Nothing is saved here, and no placeholder numbers are shown."
+      }
+    },
+    "account": {
+      "title": "Account settings",
+      "lead": "Your details, preferences and notifications — once accounts are active.",
+      "railTitle": "Account",
+      "railNote": "These are the settings sections from the design. None of them can be changed before accounts are active.",
+      "groups": [
+        {
+          "title": "Sections",
+          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
+        }
+      ],
+      "state": {
+        "title": "Accounts are not active yet",
+        "body": "Sign-in works as an interface only, and no personal data is stored. Settings turn on with accounts, and no field is shown that would suggest a function that does not exist."
+      }
     }
   },
   "ui": {

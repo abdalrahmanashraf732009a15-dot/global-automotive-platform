@@ -1359,3 +1359,159 @@ svg {
 .cargallery-main .vphoto-name b {
   font-size: clamp(24px, 3vw, 38px);
 }
+
+/* ---- Section pages that have no data yet ----
+ * The design's structure (numbers row, filter rail, results area) with an honest
+ * empty state inside it. The rail is text, not inputs: nothing here pretends to
+ * filter. */
+.statrow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 20px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.statrow li {
+  display: grid;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-md);
+  background: var(--gap-surface);
+}
+.statrow b {
+  font-family: var(--w-font-display);
+  font-size: 24px;
+  color: var(--gap-navy-800);
+}
+.statrow span {
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.sect {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  margin-top: 22px;
+}
+.sect-rail {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+}
+.sect-rail > h2 {
+  margin: 0;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+}
+.sect-group {
+  display: grid;
+  gap: 6px;
+}
+.sect-group h3 {
+  margin: 0;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+}
+.sect-group ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sect-group li {
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg);
+}
+.sect-note {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--gap-line);
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.sect-main {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .sect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- UI state surface ----
+ * StateBlock is used on the catalogue, the section pages and every error and
+ * not-found boundary, and it had no rules of its own: its icon SVG fell back to
+ * its intrinsic size and drew a huge outline wherever a state appeared. */
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(24px, 5vw, 44px) clamp(18px, 4vw, 36px);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  text-align: center;
+}
+.state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.state-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.state-title {
+  margin: 4px 0 0;
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-lg);
+  color: var(--gap-navy-800);
+}
+.state-body {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--gap-text-base);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.state-hint {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.state[data-tone='warning'] .state-icon {
+  background: #fdf3e3;
+  color: var(--gap-warning);
+}
+.state[data-tone='error'] .state-icon {
+  background: #fdeaea;
+  color: var(--gap-danger);
+}

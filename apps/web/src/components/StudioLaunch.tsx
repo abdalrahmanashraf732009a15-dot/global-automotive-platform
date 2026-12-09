@@ -1,7 +1,7 @@
 'use client';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { isWebGLAvailable } from '@/lib/webgl';
+import { hasWebGLApi, isWebGLAvailable } from '@/lib/webgl';
 import type { StudioViewerLabels } from './StudioViewer';
 
 /**
@@ -48,10 +48,26 @@ export default function StudioLaunch({
   const returnFocus = useRef(false);
 
   /* Probed on the client: the server cannot know, and a wrong server answer would show a
-     launch control that leads nowhere. */
+     launch control that leads nowhere. The check is deliberately the cheap one: asking the
+     device for a context here initialised SwiftShader during first hydration on a machine
+     with no GPU (measured: 895 ms of TBT, 79% of the page's blocking time, for a visitor
+     who had not asked for the 3D). Two property reads cost nothing, and a browser with
+     neither constructor can never give a context. */
   useEffect(() => {
-    setWebgl(isWebGLAvailable());
+    setWebgl(hasWebGLApi());
   }, []);
+
+  /* The real probe runs here, on the visitor's click: this is the first moment the page
+     asks the device for a WebGL context. A refusal falls through to the same honest line a
+     browser without the API gets, so the control is never a dead end. */
+  const start = () => {
+    if (!isWebGLAvailable()) {
+      setWebgl(false);
+      return;
+    }
+    setWebgl(true);
+    setActivated(true);
+  };
 
   useEffect(() => {
     if (activated) {
@@ -76,19 +92,16 @@ export default function StudioLaunch({
         />
         {webgl === false ? (
           /* No WebGL: the still is the whole experience, and the page says so instead of
-             offering a control that would fail. */
+             offering a control that would fail. Reached two ways: the browser exposes no
+             WebGL API at all, or it exposed one and refused the context when the visitor
+             pressed the control. */
           <p role="status" data-testid="studio-launch-webgl-fallback">
             {labels.webglFallback}
           </p>
         ) : (
           <>
             <p style={{ margin: '12px 0 4px' }}>
-              <button
-                ref={launchRef}
-                type="button"
-                className="btn"
-                onClick={() => setActivated(true)}
-              >
+              <button ref={launchRef} type="button" className="btn" onClick={start}>
                 {labels.cta}
               </button>
             </p>

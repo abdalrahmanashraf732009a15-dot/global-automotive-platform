@@ -88,6 +88,12 @@
     "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
     "placeholder": "PLACEHOLDER",
     "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production.",
+    "licence": {
+      "title": "3D model licence",
+      "by": "by",
+      "licenceLabel": "Licence",
+      "sourceLabel": "Source"
+    },
     "launch": {
       "cta": "Start 3D customisation",
       "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",

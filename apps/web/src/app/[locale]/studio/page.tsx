@@ -17,6 +17,16 @@ export async function generateMetadata({
   return { description: t('description') };
 }
 
+/** A licence record's URL, when it is one: a build script or an empty field is printed as text. */
+function asUrl(value: string | undefined): URL | null {
+  if (!value) return null;
+  try {
+    return new URL(value);
+  } catch {
+    return null;
+  }
+}
+
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -25,13 +35,24 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
      not say it is approved for production, which is every asset today. It is not a
      lock anyone can forget to remove - approving the asset in docs/licenses/3d-models.json
      is what turns it off. */
-  const assets = (licenses as { assets: { id: string; type?: string; approvalStatus?: string }[] })
-    .assets;
+  const assets = (
+    licenses as {
+      assets: {
+        id: string;
+        type?: string;
+        approvalStatus?: string;
+        title: string;
+        author: string;
+        license: string;
+        licenseUrl: string;
+        sourceUrl: string;
+      }[];
+    }
+  ).assets;
   /* Only the 3D models decide the badge: the badge says the model is not a catalogue
      vehicle, and the font and environment records in the same file are not vehicles. */
-  const placeholders = assets.filter(
-    (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
-  );
+  const models = assets.filter((a) => a.type === '3d-model');
+  const placeholders = models.filter((a) => !isApprovedForProduction(a.approvalStatus));
   return (
     <PageShell>
       <h1>{t('title')}</h1>
@@ -55,6 +76,54 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           prerenders: a prerendered page keeps its metadata in <head>, while a
           dynamically rendered one streams it into <body> where Lighthouse's
           meta-description audit does not see it. */}
+      {/* Brief section 7: the licence of the 3D model and where it came from, readable
+          inside the studio and in the page's own language, not only in the credits list
+          at the bottom. The values are the licence record's; only the labels are
+          translated, and the URLs keep their own direction inside the Arabic page. */}
+      {models.length > 0 && (
+        <div className="model-licence" data-model-licence={models.map((a) => a.id).join(' ')}>
+          <p className="note">{t('licence.title')}</p>
+          <ul>
+            {models.map((a) => {
+              // A licence record may cite a build script instead of a web page, and a
+              // self-made asset may carry no licence URL at all. A value that is not a URL
+              // is printed as it is: inventing a link, or throwing on one, would both be
+              // wrong on a page that has to stay readable.
+              const source = asUrl(a.sourceUrl);
+              const licenceUrl = asUrl(a.licenseUrl);
+              return (
+                <li key={a.id}>
+                  <span dir="ltr">{a.title}</span> {t('licence.by')}{' '}
+                  <span dir="ltr">{a.author}</span>
+                  {' — '}
+                  {t('licence.licenceLabel')}:{' '}
+                  {licenceUrl ? (
+                    <a
+                      dir="ltr"
+                      href={licenceUrl.href}
+                      rel="license noopener noreferrer"
+                      target="_blank"
+                    >
+                      {a.license}
+                    </a>
+                  ) : (
+                    <span dir="ltr">{a.license}</span>
+                  )}
+                  {' — '}
+                  {t('licence.sourceLabel')}:{' '}
+                  {source ? (
+                    <a dir="ltr" href={source.href} rel="noopener noreferrer" target="_blank">
+                      {source.hostname || source.pathname}
+                    </a>
+                  ) : (
+                    <span dir="ltr">{a.sourceUrl}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       <StudioPresetsFromParams
         labels={{
           title: t('presets.title'),

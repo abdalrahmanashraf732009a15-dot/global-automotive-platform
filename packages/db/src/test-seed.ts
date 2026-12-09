@@ -51,10 +51,12 @@ try {
     `SELECT count(*)::int n FROM vehicle_configurations vc LEFT JOIN data_sources s ON s.id=vc.source_id WHERE s.url IS NULL OR s.url !~ '^https://'`,
   );
   checks.push(['every vehicle has an https source', nosrc[0].n === 0]);
+  // Decision 1: the seed has one source per vehicle, so nothing it writes may be presented
+  // as confirmed. 0021 makes 'verified' unreachable without two independent publishers.
   const unver = await q(
-    `SELECT count(*)::int n FROM vehicle_configurations WHERE verification_status <> 'verified'`,
+    `SELECT count(*)::int n FROM vehicle_configurations WHERE verification_status = 'verified'`,
   );
-  checks.push(['every vehicle is marked verified', unver[0].n === 0]);
+  checks.push(['no seeded vehicle is marked verified on one source', unver[0].n === 0]);
   const lvl = await q(
     'SELECT count(*)::int n FROM vehicle_configurations WHERE content_level <> 1',
   );

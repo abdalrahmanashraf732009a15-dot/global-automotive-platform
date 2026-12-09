@@ -196,7 +196,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const ecId = (
         await one(
           `INSERT INTO engine_configurations (engine_id, name, power_hp, power_kw, torque_nm, max_rpm, emissions_standard, electrification, verification_status, source_id)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified',$9) RETURNING id`,
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'unverified',$9) RETURNING id`,
           [
             engineId,
             `${v.model.name} ${v.modelYear} ${v.market.code}`,
@@ -240,7 +240,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const vcId = (
         await one(
           `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id, row_identity)
-         VALUES ($1,$2,$3,$4,true,1,'verified',$5,
+         VALUES ($1,$2,$3,$4,true,1,'unverified',$5,
                  format('%s|seed|%s|%s|%s', $1::uuid, $2::uuid, $3::uuid, $4::uuid)) RETURNING id`,
           [trimId, ecId, transId, dtId, primarySource],
         )
@@ -255,7 +255,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
             : null);
         await c.query(
           `INSERT INTO dimensions (vehicle_configuration_id, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, cargo_volume_l, fuel_tank_l, verification_status, source_id)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified',$9)`,
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'unverified',$9)`,
           [
             vcId,
             mm('lengthMm', 'lengthIn'),
@@ -269,14 +269,17 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
           ],
         );
       }
+      // Decision 1 (owner, 2026-12-09): a seeded value has one source, so it is written
+      // unverified and stays in rule 5's incomplete state. 0021's trigger refuses
+      // 'verified' here, which is the point: the seeder's word is not a second publisher.
       for (const s of v.specs) {
         await c.query(
-          `INSERT INTO vehicle_specifications (vehicle_configuration_id, definition_id, value_number, verification_status, source_id) VALUES ($1,$2,$3,'verified',$4)`,
+          `INSERT INTO vehicle_specifications (vehicle_configuration_id, definition_id, value_number, verification_status, source_id) VALUES ($1,$2,$3,'unverified',$4)`,
           [vcId, defIds.get(s.code), s.number, primarySource],
         );
       }
       await c.query(
-        `UPDATE vehicle_configurations SET verification_status='verified' WHERE id=$1`,
+        `UPDATE vehicle_configurations SET verification_status='unverified' WHERE id=$1`,
         [vcId],
       );
       await c.query(

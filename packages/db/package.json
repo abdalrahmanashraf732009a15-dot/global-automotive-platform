@@ -18,7 +18,9 @@
     "test:dataset-import": "node --import tsx --test src/dataset/row-plan.test.ts src/dataset/batch.test.ts",
     "test:dataset-import-db": "node --import tsx --test src/dataset/import.db.test.ts",
     "make-batch": "tsx src/dataset/make-batch.ts",
-    "test:row-identity": "tsx src/test-row-identity.ts"
+    "test:row-identity": "tsx src/test-row-identity.ts",
+    "test:verification": "node --import tsx --test src/verification/policy.test.ts src/verification/0021-rules.test.ts",
+    "test": "node --import tsx --test src/dataset/row-plan.test.ts src/dataset/batch.test.ts src/verification/policy.test.ts src/verification/0021-rules.test.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
@@ -26,6 +28,7 @@
     "pg": "^8.13.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.11.10",
     "expect-type": "^1.4.0",

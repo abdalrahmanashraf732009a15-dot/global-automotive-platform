@@ -29,6 +29,15 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from '../env.js';
 import { manifestSha256, verifyBatch, type BatchManifest } from './batch.js';
+import { CLAIM_UPSERT_SQL } from './claims.js';
+import {
+  PUBLISHER_UPSERT_SQL,
+  publisherForUrl,
+  publisherRegistryProblems,
+  publishersInWriteOrder,
+  type PublisherConfig,
+} from './publishers.js';
+import { importedValueVerification } from '../verification/policy.js';
 import {
   FIELD_CATEGORIES,
   FIELD_UNITS,
@@ -123,6 +132,13 @@ function readOrNull(path: string): string | null {
 
 type Counts = { inserted: number; updated: number; unchanged: number; rejected: number };
 
+/** What the run has to say about decision 1 beyond the row counts: values stored with no
+ *  claim behind them, and the hosts nobody has registered as a publisher yet. */
+type VerificationReport = {
+  valueWithoutRecord: number;
+  unregisteredSources: Set<string>;
+};
+
 /** A row's identity: where it lives, not what it says. Two rows with the same identity are the
  *  same car, so a corrected value updates the row it belongs to instead of arriving as a new
  *  one. Kept byte-identical to migration 0013's backfill. */
@@ -143,6 +159,44 @@ export function modelLevelIdentityOf(
 ): string {
   const triple = `${productionYearId}|model_level|${engineConfigurationId ?? ''}|${transmissionId ?? ''}|${drivetrainId ?? ''}`;
   return shared ? `${triple}|#${datasetRowId}` : triple;
+}
+
+/**
+ * Registers the curated publisher registry before anything is written.
+ *
+ * Decision 1 cannot count a publisher it does not know, and it must not invent one from a
+ * URL host, so the registry in publishers.ts is written first, manufacturers before the
+ * distributors that name them. The config is checked against the same rules the database
+ * enforces (verification/policy.ts), and a config that breaks rule 1 or rule 3 stops the run
+ * instead of producing claims that would let one organisation confirm its own figures.
+ *
+ * The market link is filled when the market row exists. A distributor registered before its
+ * market has been imported keeps market_id NULL, which is honest: the registry row does not
+ * claim a market it cannot point at yet, and the next run fills it.
+ */
+async function registerPublishers(client: pg.Client): Promise<void> {
+  const problems = publisherRegistryProblems();
+  if (problems.length > 0) {
+    throw new Error(
+      `the publisher registry breaks decision 1: ${problems
+        .map((p) => `${p.key}: ${p.reason}`)
+        .join(' | ')}`,
+    );
+  }
+  for (const publisher of publishersInWriteOrder()) {
+    await client.query(PUBLISHER_UPSERT_SQL, [
+      publisher.key,
+      publisher.name,
+      publisher.legalName ?? null,
+      publisher.kind,
+      publisher.groupKey,
+      publisher.manufacturerKey ?? null,
+      publisher.marketCode ?? null,
+      publisher.termsUrl ?? null,
+      publisher.termsSummary ?? null,
+      publisher.termsCheckedAt ?? null,
+    ]);
+  }
 }
 
 async function findByIdentity(
@@ -172,8 +226,21 @@ async function writePlan(
   client: pg.Client,
   plan: RowPlan,
   seenIdentities: Set<string> | null = null,
+  report: VerificationReport | null = null,
 ): Promise<'inserted' | 'updated' | 'unchanged'> {
   // ---------- provenance ----------
+  // Who published this page, from the registry. A host that is not registered gets no
+  // publisher, so no claim can be recorded for it: the value is still imported, and the run
+  // says so, instead of the importer guessing a publisher from the hostname.
+  const publisher: PublisherConfig | null = publisherForUrl(plan.sourceUrl);
+  const publisherId = publisher
+    ? ((
+        await client.query<{ id: string }>(`SELECT id FROM publishers WHERE publisher_key = $1`, [
+          publisher.key,
+        ])
+      ).rows[0]?.id ?? null)
+    : null;
+
   const source = await client.query<{ id: string }>(
     `SELECT id FROM data_sources
       WHERE url = $1 AND retrieved_at IS NOT DISTINCT FROM $2::date
@@ -184,10 +251,19 @@ async function writePlan(
     source.rows[0]?.id ??
     (
       await client.query<{ id: string }>(
-        `INSERT INTO data_sources (name, url, retrieved_at) VALUES ($1,$2,$3) RETURNING id`,
-        [plan.sourceName, plan.sourceUrl, plan.retrievedAt],
+        `INSERT INTO data_sources (name, url, retrieved_at, publisher_id)
+         VALUES ($1,$2,$3,$4) RETURNING id`,
+        [plan.sourceName, plan.sourceUrl, plan.retrievedAt, publisherId],
       )
     ).rows[0].id;
+  if (source.rows[0] && publisherId) {
+    // A source created before the registry existed gets its publisher on the next run.
+    await client.query(
+      `UPDATE data_sources SET publisher_id = $2, updated_at = now()
+        WHERE id = $1 AND publisher_id IS NULL`,
+      [sourceId, publisherId],
+    );
+  }
 
   // ---------- brand chain ----------
   const existingBrand = await client.query<{ id: string }>(
@@ -524,7 +600,10 @@ async function writePlan(
         engineConfigurationId,
         transmissionId,
         drivetrainId,
-        plan.needsSecondSource ? 'unverified' : 'verified',
+        // A configuration is written unverified: it has one source, and decision 1 confirms
+        // data only when two independent publishers agree. The value rows below carry the
+        // per-value state; nothing here is presented as confirmed on one source.
+        'unverified',
         sourceId,
         powertrainState,
         plan.datasetRowId,
@@ -574,7 +653,23 @@ async function writePlan(
         FIELD_CATEGORIES[fact.code] ?? null,
       ],
     );
-    await client.query(
+    // Decision 1, in the writer. One source is one claim, so the value is written
+    // unverified and the database derives rule 5's 'incomplete' from the claim. The answer
+    // comes from verification/policy.ts rather than a literal here, so this line cannot
+    // drift from the rule the database enforces.
+    const claim =
+      fact.state === 'value' && publisher
+        ? {
+            publisherKey: publisher.key,
+            publisherGroupKey: publisher.groupKey,
+            agreement: 'agrees' as const,
+          }
+        : null;
+    const verification = claim
+      ? importedValueVerification([claim])
+      : { verificationStatus: 'unverified' as const, state: 'unverified' as const };
+
+    const written = await client.query<{ id: string }>(
       `INSERT INTO vehicle_specifications
          (vehicle_configuration_id, definition_id, value_number, value_text, value_state,
           evidence, retrieved_at, verification_status, source_id)
@@ -583,7 +678,8 @@ async function writePlan(
          value_number = EXCLUDED.value_number, value_text = EXCLUDED.value_text,
          value_state = EXCLUDED.value_state, evidence = EXCLUDED.evidence,
          retrieved_at = EXCLUDED.retrieved_at, source_id = EXCLUDED.source_id,
-         updated_at = now()`,
+         updated_at = now()
+       RETURNING id`,
       [
         configurationId,
         definition.rows[0].id,
@@ -592,10 +688,35 @@ async function writePlan(
         fact.state,
         fact.evidence,
         fact.retrievedAt,
-        fact.state === 'value' ? 'verified' : 'unverified',
+        verification.verificationStatus,
         fact.state === 'value' ? sourceId : null,
       ],
     );
+
+    // Rule 6: the record behind the value. Written for every value the importer stores, with
+    // the source, the reference URL, the market and the date it was accessed. When there is
+    // no registered publisher or no date to record, no claim is written and the run counts
+    // the gap instead of inventing one of the two.
+    if (fact.state === 'value') {
+      const dateAccessed = fact.retrievedAt ?? plan.retrievedAt;
+      if (publisher && dateAccessed) {
+        await client.query(CLAIM_UPSERT_SQL, [
+          written.rows[0].id,
+          sourceId,
+          marketId,
+          fact.sourceUrl ?? plan.sourceUrl,
+          dateAccessed,
+          fact.valueNumber,
+          fact.valueText,
+          null,
+          fact.evidence,
+          'agrees',
+        ]);
+      } else if (report) {
+        report.valueWithoutRecord += 1;
+        if (!publisher) report.unregisteredSources.add(plan.sourceUrl);
+      }
+    }
   }
 
   // ---------- price ----------
@@ -641,6 +762,7 @@ async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const fields = schemaFields();
   const counts: Counts = { inserted: 0, updated: 0, unchanged: 0, rejected: 0 };
+  const report: VerificationReport = { valueWithoutRecord: 0, unregisteredSources: new Set() };
   const manifest = loadManifest(args);
   // A named batch replays its own files and nothing else: a file that belongs to another
   // manifest is not this run's business, which is what lets a batch be replayed after later
@@ -708,6 +830,9 @@ async function main(): Promise<void> {
       // The run row is written before the data transaction so a failure can still be
       // recorded against it; the rows themselves commit or roll back together.
       await client.query('BEGIN');
+      // The publisher registry first: a claim cannot be recorded against a publisher that
+      // does not exist, and decision 1 counts publishers.
+      await registerPublishers(client);
     }
 
     // One set for the whole run: a duplicate inside one batch is refused rather than merged.
@@ -747,7 +872,7 @@ async function main(): Promise<void> {
         }
         await client.query('SAVEPOINT row');
         try {
-          const outcome = await writePlan(client, planned.plan, seenIdentities);
+          const outcome = await writePlan(client, planned.plan, seenIdentities, report);
           await client.query('RELEASE SAVEPOINT row');
           counts[outcome] += 1;
         } catch (error) {
@@ -808,6 +933,12 @@ async function main(): Promise<void> {
     updated: counts.updated,
     unchanged: counts.unchanged,
     rejected: counts.rejected,
+    // Rule 6: values stored with no claim behind them. Not an error in the run, but the
+    // number the reviewer looks at, because a value with no record can never be confirmed.
+    valueWithoutRecord: report.valueWithoutRecord,
+    // Sources the dataset reads that have no registered publisher: their values are
+    // imported unverified until someone registers the publisher deliberately.
+    unregisteredSources: [...report.unregisteredSources].sort(),
     runId,
     rejections,
   };

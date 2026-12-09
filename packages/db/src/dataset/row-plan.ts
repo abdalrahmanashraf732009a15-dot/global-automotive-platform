@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { APPROVED_BRANDS, DEFERRED_BRANDS, brandScope } from './brand-scope.js';
 /**
  * Turning one curated dataset row into one catalogue row, without a database.
  *
@@ -311,21 +312,12 @@ export type RowPlan = {
   } | null;
 };
 
-/** The ten brands the owner approved for this phase (his decision, 2026-12-08). A make
- *  outside this set is refused with `brand_not_approved` instead of being imported and
- *  noticed later. */
-export const APPROVED_BRANDS: ReadonlySet<string> = new Set([
-  'audi',
-  'bmw',
-  'chery',
-  'chevrolet',
-  'lexus',
-  'mercedes-benz',
-  'mg',
-  'mitsubishi',
-  'nissan',
-  'toyota',
-]);
+/** The brand scope lives in its own module, because the deferred list is a decision a
+ *  reader has to be able to find without reading this file: see `./brand-scope.js` for the
+ *  ten approved brands, the seven the owner deferred on 2026-12-09, and the reason a brand
+ *  outside both is refused. Re-exported here so every existing import keeps working. */
+export { APPROVED_BRANDS, DEFERRED_BRANDS, brandScope };
+export type { DeferredBrand } from './brand-scope.js';
 
 /** A price cell's evidence is the line the manufacturer printed. "Starting Price" and
  *  "Starting from" (and the Arabic "يبدأ من") mark a floor for the grade; a figure printed
@@ -587,11 +579,32 @@ export function planRow(
       },
     };
   }
-  // The owner fixed the ten brands for this phase; the list does not grow without his
-  // approval. The importer is the only place that rule can actually be broken, so it is
-  // enforced here, with a reason code, and not only stated in a document.
+  // The owner fixed the ten brands for this phase, and deferred seven more on 2026-12-09.
+  // The importer is the only place that rule can actually be broken, so it is enforced here,
+  // with a reason code and the reason in words, and not only stated in a document. A
+  // deferred brand is refused with its own code so nobody has to guess whether the brand was
+  // never approved or was moved out of the launch scope on purpose.
   const makeKey = make.toLowerCase();
-  if (!APPROVED_BRANDS.has(makeKey)) {
+  const scope = brandScope(makeKey);
+  if (scope.status === 'deferred') {
+    return {
+      ok: false,
+      rejection: {
+        reasonCode: 'brand_deferred',
+        reason:
+          `the brand "${scope.brand.name}" is on the deferred list (owner decision ${scope.brand.deferredAt}): ` +
+          `${scope.brand.reason}. Nothing about it is imported into the launch catalogue, and nothing already ` +
+          `collected about it is deleted or hidden; it stays in the dataset, readable, for the phase that adds it`,
+        details: {
+          make: makeKey,
+          deferred: [...DEFERRED_BRANDS.keys()],
+          deferredAt: scope.brand.deferredAt,
+          collected: scope.brand.collected,
+        },
+      },
+    };
+  }
+  if (scope.status === 'not_approved') {
     return {
       ok: false,
       rejection: {

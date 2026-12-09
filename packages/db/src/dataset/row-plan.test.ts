@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+import { APPROVED_BRANDS, DEFERRED_BRANDS, brandScope } from './brand-scope.js';
 import {
   closedBodyStyle,
   canonicalDrivetrain,
@@ -530,4 +542,163 @@ test('the body-style vocabulary maps the printed shapes onto the closed set, and
   assert.equal(closedBodyStyle(''), null);
   // A shape the set does not carry yet stays visible as printed instead of being dropped.
   assert.equal(closedBodyStyle('Sportback'), 'Sportback');
+});
+
+// ---------------------------------------------------------------------------
+// Decision 2 (owner, 2026-12-09): SEAT, Citroen, Opel, Skoda, JAC, Isuzu and
+// Subaru are out of the Egypt and Gulf launch scope and deferred. The importer
+// refuses them with their own reason code, and nothing already collected about
+// them is deleted, hidden or rewritten.
+// ---------------------------------------------------------------------------
+
+const DEFERRED_SLUGS = ['seat', 'citroen', 'opel', 'skoda', 'jac', 'isuzu', 'subaru'];
+
+test('every deferred brand is refused as deferred, with the reason in words', () => {
+  for (const slug of DEFERRED_SLUGS) {
+    const result = plan({ model: model({ make: slug, model: 'Example' }) });
+    assert.equal(result.ok, false, `${slug} must be refused`);
+    if (result.ok) return;
+    assert.equal(result.rejection.reasonCode, 'brand_deferred', `${slug} has its own reason code`);
+    const brand = DEFERRED_BRANDS.get(slug);
+    assert.ok(brand, `${slug} is on the deferred list`);
+    assert.match(
+      result.rejection.reason,
+      new RegExp(brand!.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+    );
+    assert.match(result.rejection.reason, /deferred list \(owner decision 2026-12-09\)/);
+    assert.match(result.rejection.reason, /stays in the dataset, readable/);
+    assert.equal(result.rejection.details?.deferredAt, '2026-12-09');
+  }
+});
+
+test('a deferred brand is not confused with a brand that was never approved', () => {
+  const deferred = plan({ model: model({ make: 'skoda' }) });
+  assert.equal(deferred.ok, false);
+  if (deferred.ok) return;
+  assert.equal(deferred.rejection.reasonCode, 'brand_deferred');
+
+  const unknown = plan({ model: model({ make: 'ferrari' }) });
+  assert.equal(unknown.ok, false);
+  if (unknown.ok) return;
+  assert.equal(unknown.rejection.reasonCode, 'brand_not_approved');
+});
+
+test('the two brand lists do not overlap and the approved ten are unchanged', () => {
+  assert.equal(APPROVED_BRANDS.size, 10);
+  assert.deepEqual([...APPROVED_BRANDS].sort(), [
+    'audi',
+    'bmw',
+    'chery',
+    'chevrolet',
+    'lexus',
+    'mercedes-benz',
+    'mg',
+    'mitsubishi',
+    'nissan',
+    'toyota',
+  ]);
+  assert.equal(DEFERRED_BRANDS.size, 7);
+  for (const slug of DEFERRED_BRANDS.keys()) {
+    assert.equal(
+      APPROVED_BRANDS.has(slug),
+      false,
+      `${slug} cannot be approved and deferred at once`,
+    );
+  }
+  for (const slug of DEFERRED_SLUGS) {
+    assert.equal(brandScope(slug).status, 'deferred');
+  }
+  assert.equal(brandScope('toyota').status, 'approved');
+  assert.equal(brandScope('ferrari').status, 'not_approved');
+});
+
+test('collected data for a deferred brand stays in the repository, readable, and is not deleted', () => {
+  // The dataset directory, read the way the importer reads it.
+  const vehicles = join(dirname(fileURLToPath(import.meta.url)), '../../../../data/vehicles');
+  const found: string[] = [];
+  for (const slug of DEFERRED_SLUGS) {
+    const dir = join(vehicles, slug);
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const path = join(dir, file);
+      const before = readFileSync(path, 'utf8');
+      const parsed = JSON.parse(before) as DatasetModel;
+      found.push(`${slug}/${file}`);
+      // Readable, and refused for the deferral rather than dropped or rewritten.
+      const result = planRow({
+        filePath: path,
+        model: parsed,
+        variant: parsed.variants?.[0] ?? variant(),
+        schemaFields: SCHEMA_FIELDS,
+      });
+      assert.equal(result.ok, false, `${slug}/${file} is refused, not imported`);
+      if (result.ok) return;
+      assert.equal(result.rejection.reasonCode, 'brand_deferred');
+      // The file the collector wrote is untouched by planning it.
+      assert.equal(readFileSync(path, 'utf8'), before, `${slug}/${file} is unchanged on disk`);
+    }
+  }
+  // What the dataset held when the decision was taken, checked against the decision record
+  // so the two cannot drift apart silently.
+  for (const slug of DEFERRED_SLUGS) {
+    const brand = DEFERRED_BRANDS.get(slug)!;
+    const hasFiles = found.some((f) => f.startsWith(`${slug}/`));
+    assert.equal(
+      brand.collected.startsWith('no dataset files'),
+      !hasFiles,
+      `${slug}: the deferred list says "${brand.collected}", the dataset says ${hasFiles ? 'it has files' : 'it has none'}`,
+    );
+  }
+  assert.deepEqual(
+    found,
+    [],
+    'no deferred brand has collected data yet; if this changes, the deferred list must say so',
+  );
+});
+
+test('a deferred brand file that does exist is read, refused, and left exactly where it was', () => {
+  // The repository holds no collected data for the seven deferred brands yet, so the test
+  // above cannot prove what happens to a file that does exist. This one does: it writes the
+  // file a collector would have written, plans it, and checks that the refusal is the
+  // deferral and that the file is still there, byte for byte.
+  const root = mkdtempSync(join(tmpdir(), 'deferred-brand-'));
+  const dir = join(root, 'seat');
+  mkdirSync(dir);
+  const path = join(dir, 'ibiza.json');
+  const body = JSON.stringify({
+    id: 'seat-ibiza',
+    make: 'seat',
+    model: 'Ibiza',
+    market: 'Egypt',
+    sources: [{ url: 'https://www.seat.com/ibiza', retrieved_at: '2026-12-09' }],
+    variants: [
+      {
+        name: 'Style',
+        fields: {
+          model_year: {
+            value: 2026,
+            source_url: 'https://www.seat.com/ibiza',
+            retrieved_at: '2026-12-09',
+          },
+          seats: { value: 5, source_url: 'https://www.seat.com/ibiza', retrieved_at: '2026-12-09' },
+        },
+      },
+    ],
+  });
+  writeFileSync(path, body);
+
+  const parsed = JSON.parse(readFileSync(path, 'utf8')) as DatasetModel;
+  const result = planRow({
+    filePath: path,
+    model: parsed,
+    variant: parsed.variants![0],
+    schemaFields: SCHEMA_FIELDS,
+  });
+
+  assert.equal(result.ok, false);
+  if (result.ok) return;
+  assert.equal(result.rejection.reasonCode, 'brand_deferred');
+  assert.match(result.rejection.reason, /SEAT/);
+  assert.equal(existsSync(path), true, 'the collected file is still on disk');
+  assert.equal(readFileSync(path, 'utf8'), body, 'and its bytes are untouched');
 });

@@ -32,6 +32,15 @@ Each model file has `variants[]` (the trims or engine versions the source page l
 4. Values are as published for that market. Egypt and Saudi Arabia specs can differ for the same model name; `market` says which one.
 5. Where a page lists grade names separately from the spec blocks (Mitsubishi), names are matched by page order and the variant name says so. Where no name is shown the variant says so.
 6. Pages were fetched politely (one request per page, robots.txt read first). Sites whose robots.txt could not be read or whose terms restrict reuse were left out (Hyundai UAE, Kia UAE).
+7. Two independent publishers, or the value is not confirmed. A manufacturer and its official
+   distributor in a market count as one publisher when they belong to the same entity or group; a
+   government body or an accredited database may be the independent second source once its entity
+   and terms are documented; every value keeps its source, reference URL, market and date accessed.
+   The rule, and where each part of it is enforced, is in
+   [docs/data/VERIFICATION-POLICY.md](../docs/data/VERIFICATION-POLICY.md).
+8. The launch imports ten brands. SEAT, Citroen, Opel, Skoda, JAC, Isuzu and Subaru are deferred
+   for a later phase (owner decision, 2026-12-09), and nothing collected about them is deleted:
+   [docs/data/BRAND-SCOPE.md](../docs/data/BRAND-SCOPE.md).
 
 ## Fields added after the first review (4 Dec 2026)
 

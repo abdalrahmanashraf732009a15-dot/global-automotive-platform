@@ -3445,47 +3445,82 @@ body:has(.studio-dark) .wrap {
 /* Two fields a row holds the label down to 320 (136px a field); the third field
    takes the full row and the button keeps its own. */
 
-/* ---- Home hero on a phone: the photograph goes behind the copy ----
- * Stacked, the hero measured 1077px at 390 and 1133px at 320: the photograph took
- * 300px of that and the search fields another 308px, so the reader met a screen of
- * navy before anything they could use. The photograph keeps its place as the
- * stage the copy sits on, with a navy wash for legibility, and the fields pair up
- * so the whole hero lands under 700px. */
+/* ---- Home hero on a phone: the photograph stays a block of its own ----
+ * Measured stacked as it was, the hero ran 1077px at 390 and 1133px at 320: 300px
+ * of photograph and 308px of search fields before anything usable. The photograph
+ * keeps its own place above the copy, at 240px with a centred cover crop, and the
+ * rest of the hero is tightened so the whole thing fits one screen. */
 @media (max-width: 900px) {
   .hero-inner {
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
-    padding-block: 20px;
-    gap: 14px;
+    padding-block: 12px;
+    gap: 10px;
   }
   .hero-media {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    z-index: 0;
+    position: relative;
+    inset: auto;
+    order: -1;
+    height: 240px;
   }
   .hero-media picture,
   .hero-media picture img.hero-photo {
     height: 100%;
   }
+  .hero-media picture img.hero-photo {
+    object-fit: cover;
+    object-position: center;
+  }
+  /* The side fade belongs to the two-column layout; over a full-width block it eats
+     the car. A short fade into the navy keeps the block from ending in a hard line. */
   .hero-media::after,
   [dir='rtl'] .hero-media::after {
-    background: linear-gradient(to bottom, rgb(7 20 39 / 74%), rgb(7 20 39 / 90%));
+    background: linear-gradient(to bottom, rgb(7 20 39 / 0%) 78%, var(--gap-navy-900) 100%);
   }
   .hero-copy {
     max-width: none;
-    gap: 12px;
+    gap: 8px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(26px, 7vw, 32px);
   }
   .hero-copy .lede {
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.5;
   }
   .hero-search {
     padding: 8px;
-    gap: 8px;
+    gap: 6px;
+  }
+  .hero-search .hs-field {
+    gap: 3px;
   }
   .hero-search .hs-field input,
   .hero-search .hs-field select {
+    min-height: 36px;
+  }
+  .hero-search .hs-field label {
+    font-size: 11px;
+  }
+  .hero-search .hs-submit,
+  .hero-search button {
+    min-height: 44px;
+  }
+  .hero-stats {
+    gap: 12px;
+  }
+  .hero-stats b {
+    font-size: var(--gap-text-md);
+  }
+  .hero-stats span {
+    font-size: 12px;
+  }
+  .hero-copy .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-copy .actions .btn {
     min-height: 44px;
   }
 }
@@ -3499,19 +3534,22 @@ body:has(.studio-dark) .wrap {
 }
 /* The narrowest phone: the copy carries the same words, one notch tighter. */
 @media (max-width: 360px) {
+  .hero-media {
+    height: 220px;
+  }
   .hero-inner {
-    padding-block: 14px;
-    gap: 10px;
+    padding-block: 10px;
+    gap: 8px;
   }
   .hero-copy {
-    gap: 10px;
+    gap: 8px;
   }
   .hero-copy .lede {
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.5;
   }
   .hero-stats {
-    gap: 12px;
+    gap: 10px;
   }
 }
 

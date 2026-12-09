@@ -3189,3 +3189,38 @@ input {
     width: auto;
   }
 }
+
+/* ---- Studio stage platform ----
+ * The reference sets the car on a glowing disc. It is a drawn ellipse, not an
+ * image, and it carries no information. */
+.studio-stagewrap {
+  position: relative;
+  display: block;
+}
+.studio-stagewrap img {
+  position: relative;
+  z-index: 1;
+}
+.studio-platform {
+  position: absolute;
+  inset-inline: 6%;
+  bottom: 3%;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(29 107 251 / 42%), rgb(29 107 251 / 0%) 72%);
+  box-shadow: 0 0 60px rgb(29 107 251 / 30%);
+  pointer-events: none;
+}
+.studio-stage {
+  position: relative;
+}
+.studio-stage::after {
+  content: '';
+  position: absolute;
+  inset-inline: 8%;
+  bottom: 0;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(29 107 251 / 34%), rgb(29 107 251 / 0%) 70%);
+  pointer-events: none;
+}

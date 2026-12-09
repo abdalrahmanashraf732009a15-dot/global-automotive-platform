@@ -67,13 +67,19 @@ export default function StudioLaunch({
   if (!activated) {
     return (
       <section aria-label={labels.cta}>
-        <img
-          src="/models/poster-coupe.webp"
-          alt={labels.posterAlt}
-          width={1032}
-          height={421}
-          style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
-        />
+        <div className="studio-stagewrap">
+          {/* The design puts the car on a glowing circular platform. It is drawn, not
+            photographed, and it carries no information, so it stays out of the
+            accessibility tree. */}
+          <span className="studio-platform" aria-hidden="true" />
+          <img
+            src="/models/poster-coupe.webp"
+            alt={labels.posterAlt}
+            width={1032}
+            height={421}
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
+          />
+        </div>
         {webgl === false ? (
           /* No WebGL: the still is the whole experience, and the page says so instead of
              offering a control that would fail. */

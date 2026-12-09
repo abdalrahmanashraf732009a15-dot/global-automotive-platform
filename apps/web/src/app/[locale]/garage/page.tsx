@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { SectionScaffold } from '@/components/SectionScaffold';
+import PageShell from '@/components/PageShell';
+import { StateBlock } from '@/components/StateBlock';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -16,22 +18,70 @@ export async function generateMetadata({
   return { title: t('title'), description: t('lead') };
 }
 
-/** My Garage (design page 8). Accounts are out of scope for this phase, so the page explains that nothing is saved rather than showing placeholder cars. */
+/**
+ * My Garage (design page 8).
+ *
+ * The design's frame: breadcrumb, title, four counters, the section tabs, the
+ * card grid and the activity panel. Accounts are out of this phase, so every
+ * counter is a real zero and the grid holds one honest empty state instead of
+ * placeholder cars. The tabs are not controls: a tab that cannot show anything
+ * would promise a filter the page cannot keep.
+ */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.garage');
-  const groups = t.raw('groups') as { title: string; items: string[] }[];
+  const stats = t.raw('stats') as { label: string; value: string }[];
+  const tabs = t.raw('tabs') as string[];
   const state = t.raw('state') as { title: string; body: string };
+  const activity = t.raw('activity') as { title: string; empty: string };
 
   return (
-    <SectionScaffold
-      title={t('title')}
-      lead={t('lead')}
-      railTitle={t('railTitle')}
-      railGroups={groups}
-      railNote={t('railNote')}
-      state={{ title: state.title, body: state.body }}
-    />
+    <PageShell>
+      <nav className="crumbs" aria-label={t('crumb')}>
+        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+        <span aria-hidden="true">/</span>
+        <span>{t('crumb')}</span>
+      </nav>
+
+      <div className="sec-head sec-head-row">
+        <div>
+          <h1>{t('title')}</h1>
+          <p className="lead">{t('lead')}</p>
+        </div>
+        <span className="pill" aria-disabled="true">
+          {t('addVehicle')}
+        </span>
+      </div>
+
+      <ul className="statrow">
+        {stats.map((s) => (
+          <li key={s.label}>
+            <span>{s.label}</span>
+            <b dir="ltr">{s.value}</b>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="gtabs">
+        {tabs.map((tab, i) => (
+          <li key={tab}>
+            <span
+              className={i === 0 ? 'on' : undefined}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              {tab}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <StateBlock kind="empty" title={state.title} body={state.body} />
+
+      <section className="gpanel" aria-labelledby="garage-activity-title">
+        <h2 id="garage-activity-title">{activity.title}</h2>
+        <p>{activity.empty}</p>
+      </section>
+    </PageShell>
   );
 }

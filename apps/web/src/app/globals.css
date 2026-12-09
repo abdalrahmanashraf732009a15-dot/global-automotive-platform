@@ -906,7 +906,7 @@ svg {
   min-height: 52px;
   padding: 0 18px;
   border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius-md);
+  border-radius: var(--gap-radius);
   background: var(--gap-surface);
   color: var(--gap-fg);
   font: 400 var(--gap-text-base) var(--w-font-body);
@@ -1089,7 +1089,7 @@ svg {
   gap: 2px;
   padding: 16px 18px;
   border: 1px solid var(--gap-line);
-  border-radius: var(--gap-radius-md);
+  border-radius: var(--gap-radius);
   background: var(--gap-surface);
 }
 .perfrow b {
@@ -1141,7 +1141,7 @@ svg {
   min-height: 56px;
   padding: 10px 16px;
   border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius-md);
+  border-radius: var(--gap-radius);
   background: var(--gap-surface);
   cursor: pointer;
 }
@@ -1373,11 +1373,13 @@ svg {
   list-style: none;
 }
 .statrow li {
-  display: grid;
-  gap: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   padding: 16px 18px;
   border: 1px solid var(--gap-line);
-  border-radius: var(--gap-radius-md);
+  border-radius: var(--gap-radius);
   background: var(--gap-surface);
 }
 .statrow b {
@@ -1513,7 +1515,7 @@ svg {
 }
 .state[data-tone='error'] .state-icon {
   background: #fdeaea;
-  color: var(--gap-danger);
+  color: var(--gap-error);
 }
 
 /* =====================================================================
@@ -2517,4 +2519,107 @@ svg {
 .mappanel-list span {
   font-size: var(--gap-text-xs);
   color: rgb(255 255 255 / 76%);
+}
+
+/* ---- Garage (design page 8) ----
+ * The section tabs are text, not controls: nothing behind them can be filtered
+ * until accounts exist. */
+.gtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0 18px;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--gap-line);
+}
+.gtabs span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-bottom: 2px solid transparent;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.gtabs span.on {
+  border-bottom-color: var(--gap-accent);
+  color: var(--gap-accent-text);
+  font-weight: 600;
+}
+.gpanel {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+}
+.gpanel h2 {
+  margin: 0 0 6px;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+}
+.gpanel p {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg);
+}
+.secbar-note {
+  margin: 8px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.secbar select:disabled,
+.secbar input:disabled,
+.secbar .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+.secbar-search {
+  flex: 1 1 220px;
+}
+.sect-group li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+.sect-group li .c {
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+
+/* A select's intrinsic width comes from its longest option, which can push a
+ * flex row wider than the viewport. Below the design's phone width the search row
+ * stacks into one column and every field takes the column's width. */
+select,
+input {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .secbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .secbar-field {
+    min-width: 0;
+  }
+  .secbar select,
+  .secbar input {
+    width: 100%;
+  }
+  .secbar-count {
+    margin-inline-start: 0;
+    padding-bottom: 0;
+  }
+  .secbar .btn {
+    justify-self: start;
+  }
 }

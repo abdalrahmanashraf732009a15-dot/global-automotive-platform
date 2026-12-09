@@ -557,26 +557,47 @@
     },
     "workshops": {
       "title": "Workshops & services",
-      "lead": "Documented maintenance and tuning workshops, with what they actually offer.",
+      "lead": "Documented maintenance and tuning workshops, with what they actually offer and what they do not.",
+      "crumbHome": "Home",
+      "crumb": "Workshops & services",
+      "fields": [
+        {
+          "label": "Country",
+          "options": ["All countries", "Egypt"]
+        },
+        {
+          "label": "City",
+          "options": ["All cities", "Cairo", "Giza", "Alexandria"]
+        },
+        {
+          "label": "Radius",
+          "options": ["Any radius", "5 km", "15 km", "50 km"]
+        }
+      ],
+      "searchLabel": "Search",
+      "searchPlaceholder": "Workshop or service name",
+      "search": "Search",
+      "countLabel": "documented workshops",
+      "barNote": "The filters sit where the design puts them but they are disabled: no workshop is published yet, so there is nothing to filter.",
       "railTitle": "Filter workshops",
-      "railNote": "The categories the page will filter by. The filters turn on when the workshop directory is published.",
-      "groups": [
+      "railNote": "Every count is zero because no workshop is documented in the database yet.",
+      "rail": [
         {
           "title": "Service type",
-          "items": ["Scheduled maintenance", "Mechanics", "Electrical", "Body and paint", "Tuning"]
+          "items": ["Scheduled maintenance", "Mechanical", "Electrical", "Body and paint", "Tuning"]
+        },
+        {
+          "title": "Verification",
+          "items": ["Source verified", "Under review"]
         },
         {
           "title": "City",
           "items": ["Cairo", "Giza", "Alexandria", "Menoufia"]
-        },
-        {
-          "title": "Verification",
-          "items": ["Source documented", "Under review"]
         }
       ],
       "state": {
         "title": "The workshop directory is empty",
-        "body": "No workshop is published and there are no ratings. A workshop is published only after its services and sources are documented, once the table and API land."
+        "body": "No workshop is published and there are no ratings. A workshop appears only after its services and sources are documented, and once the table and the API exist."
       }
     },
     "dealers": {
@@ -605,18 +626,43 @@
     },
     "garage": {
       "title": "My Garage",
-      "lead": "Your saved cars, custom builds, maintenance history and track days.",
-      "railTitle": "My Garage",
-      "railNote": "The sections turn on when accounts do.",
-      "groups": [
+      "lead": "Your saved cars, your builds, your maintenance history and your track days.",
+      "crumbHome": "Home",
+      "crumb": "My Garage",
+      "addVehicle": "Add a vehicle",
+      "stats": [
         {
-          "title": "Sections",
-          "items": ["All cars", "Custom builds", "Maintenance", "Service appointments"]
+          "label": "Saved vehicles",
+          "value": "0"
+        },
+        {
+          "label": "Custom builds",
+          "value": "0"
+        },
+        {
+          "label": "Maintenance status",
+          "value": "0"
+        },
+        {
+          "label": "Track days and events",
+          "value": "0"
         }
       ],
+      "tabs": [
+        "All vehicles",
+        "Saved cars",
+        "Custom 3D builds",
+        "Favorites",
+        "Maintenance",
+        "Service appointments"
+      ],
       "state": {
-        "title": "Accounts are not active yet",
-        "body": "My Garage needs a saved account, and accounts are out of scope for this phase. Nothing is saved here, and no placeholder numbers are shown."
+        "title": "Accounts are not enabled yet",
+        "body": "My Garage needs a saved account, and accounts are out of this phase. Nothing is saved here, and no numbers are invented to fill the space."
+      },
+      "activity": {
+        "title": "Recent activity and service history",
+        "empty": "No activity recorded yet."
       }
     },
     "account": {

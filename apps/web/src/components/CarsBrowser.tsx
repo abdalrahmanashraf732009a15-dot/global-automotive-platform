@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
 import { StateBlock } from '@/components/StateBlock';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { filterByMake } from '@/lib/car-filter';
 import type { VehicleSummary } from '@/lib/api';
 
@@ -215,6 +216,7 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
             />
           )
         ) : (
+          <>
           <ul className="vehgrid cat-grid">
             {visible.map((v) => {
               const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
@@ -222,6 +224,7 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
                 <li className="vehcard" key={v.id}>
                   <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
                     <VehiclePhoto
+                      photo={vehiclePhoto(v.id)}
                       alt={`${v.year} ${v.make} ${v.model}`}
                       make={v.make}
                       model={v.model}
@@ -278,6 +281,10 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
               );
             })}
           </ul>
+          {visible.some((v) => vehiclePhoto(v.id)) ? (
+            <p className="grid-note">{ui('illustrative')}</p>
+          ) : null}
+          </>
         )}
 
         {pages > 1 ? (

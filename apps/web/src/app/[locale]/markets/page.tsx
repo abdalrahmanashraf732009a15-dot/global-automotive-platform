@@ -5,6 +5,7 @@ import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
 import { getVehicle, listVehicles } from '@/lib/api';
+import { vehiclePhoto } from '@/lib/vehicle-photos';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -190,12 +191,11 @@ export default async function Page({
                 <li key={v.id}>
                   <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                     <VehiclePhoto
+                      photo={vehiclePhoto(v.id)}
                       alt={`${v.year} ${v.make} ${v.model}`}
                       make={v.make}
                       model={v.model}
                       missingLabel={t('missingPhoto')}
-                      width={360}
-                      height={203}
                     />
                     <span className="mrow-body">
                       <b>

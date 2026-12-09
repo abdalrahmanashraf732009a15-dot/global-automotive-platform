@@ -1360,6 +1360,31 @@ svg {
   font-size: clamp(24px, 3vw, 38px);
 }
 
+/* ---- Illustrative-render note ----
+ * Every car picture on the site is a generated render, so the page says so in
+ * small print under the gallery and under the catalogue grid. It is never the
+ * main event: it sits at caption size in the dim colour. */
+.cargallery-note,
+.grid-note {
+  margin: 8px 0 0;
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.grid-note {
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* A photograph in any slot covers its box without stretching, whatever the slot's
+   own aspect ratio is. */
+.vphoto-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---- Section pages that have no data yet ----
  * The design's structure (numbers row, filter rail, results area) with an honest
  * empty state inside it. The rail is text, not inputs: nothing here pretends to

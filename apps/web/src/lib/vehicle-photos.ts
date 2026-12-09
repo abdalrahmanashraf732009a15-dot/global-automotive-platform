@@ -21,40 +21,55 @@ export type VehiclePhotoInfo = {
   alt: string;
   /** Set when the crop needs to favour one side of the frame. */
   objectPosition?: string;
+  /** The file's own pixel size, so the slot reserves the right box before it loads. */
+  width: number;
+  height: number;
 };
 
 const DIR = '/images/vehicles/ai';
+const W = 1400;
+const H = 788;
 
 const PHOTOS: Record<string, VehiclePhotoInfo> = {
-  // Toyota GR86 2022 — red two-door coupe.
+  // Toyota GR86 2022 — blue two-door coupe.
   '060ed78d-b4e8-59e7-a0ab-ec2f7933796d': {
-    src: `${DIR}/toyota-gr86-2022-060ed78d.png`,
-    alt: 'صورة توضيحية لسيارة تويوتا GR86 موديل 2022 حمراء ببابين، بزاوية أمامية جانبية',
-    objectPosition: 'center 60%',
+    src: `${DIR}/toyota-gr86-2022-060ed78d.jpg`,
+    alt: 'صورة توضيحية لسيارة تويوتا GR86 موديل 2022 زرقاء ببابين، بزاوية أمامية جانبية',
+    objectPosition: 'center 58%',
+    width: W,
+    height: H,
   },
   // Honda Civic Type R 2023 — white five-door hatchback.
   '15292564-82b6-50e4-af37-437f66e71e8b': {
-    src: `${DIR}/honda-civic-type-r-2023-15292564.png`,
+    src: `${DIR}/honda-civic-type-r-2023-15292564.jpg`,
     alt: 'صورة توضيحية لسيارة هوندا سيفيك Type R موديل 2023 بيضاء بخمسة أبواب، بزاوية أمامية جانبية',
-    objectPosition: 'center 55%',
+    objectPosition: 'center 56%',
+    width: W,
+    height: H,
   },
   // Mazda MX-5 Miata 2024 — red two-seat roadster with the soft top closed.
   '7d606552-e81b-58d8-a3a6-e6b38815629d': {
-    src: `${DIR}/mazda-mx5-2024-7d606552.png`,
+    src: `${DIR}/mazda-mx5-2024-7d606552.jpg`,
     alt: 'صورة توضيحية لسيارة مازدا MX-5 موديل 2024 حمراء بمقعدين وسقف قماشي مقفول، بزاوية أمامية جانبية',
-    objectPosition: 'center 55%',
+    objectPosition: 'center 56%',
+    width: W,
+    height: H,
   },
-  // Ford Mustang GT 2024 — blue two-door fastback.
+  // Ford Mustang GT 2024 — red two-door fastback.
   '173c0245-b61c-5ba3-aec1-ed3307eb0e65': {
-    src: `${DIR}/ford-mustang-gt-2024-173c0245.png`,
-    alt: 'صورة توضيحية لسيارة فورد موستنج GT موديل 2024 زرقاء ببابين، بزاوية أمامية جانبية',
+    src: `${DIR}/ford-mustang-gt-2024-173c0245.jpg`,
+    alt: 'صورة توضيحية لسيارة فورد موستنج GT موديل 2024 حمراء ببابين، بزاوية أمامية جانبية',
     objectPosition: 'center 58%',
+    width: W,
+    height: H,
   },
   // Honda CR-V 2024 — white compact SUV.
   '764c1267-0549-530d-a774-c29bac0ff996': {
-    src: `${DIR}/honda-crv-2024-764c1267.png`,
+    src: `${DIR}/honda-crv-2024-764c1267.jpg`,
     alt: 'صورة توضيحية لسيارة هوندا CR-V موديل 2024 بيضاء بخمسة أبواب، بزاوية أمامية جانبية',
     objectPosition: 'center 55%',
+    width: W,
+    height: H,
   },
 };
 

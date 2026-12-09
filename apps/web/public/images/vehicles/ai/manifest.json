@@ -4,52 +4,53 @@
   "generated_at": "2026-12-09",
   "model_mode": "smart",
   "requested_size": "2K",
-  "aspect_ratio": "16:9 (the generator has no 16:10; cards crop it with object-fit cover)",
+  "aspect_ratio": "16:9, delivered at 1400x788 JPEG (quality 82) so a card loads a photograph, not a 2 MB file",
   "images": [
     {
       "vehicle_id": "060ed78d-b4e8-59e7-a0ab-ec2f7933796d",
-      "file": "toyota-gr86-2022-060ed78d.png",
+      "file": "toyota-gr86-2022-060ed78d.jpg",
       "vehicle": "2022 Toyota GR86",
-      "source_generation": "car-3.png",
-      "prompt": "2022 Toyota GR86 ZN8 two-door sports coupe in deep metallic red, front three-quarter, studio",
-      "width": 1672,
-      "height": 941
+      "source_generation": "car-3d.png",
+      "prompt": "2022 Toyota GR86 ZN8 two-door sports coupe in bright blue, front three-quarter, studio",
+      "width": 1400,
+      "height": 788
     },
     {
       "vehicle_id": "15292564-82b6-50e4-af37-437f66e71e8b",
-      "file": "honda-civic-type-r-2023-15292564.png",
+      "file": "honda-civic-type-r-2023-15292564.jpg",
       "vehicle": "2023 Honda Civic Type R",
-      "source_generation": "car-2.png",
-      "prompt": "2023 Honda Civic Type R FL5 five-door hatchback in Championship White, front three-quarter, studio",
-      "width": 1672,
-      "height": 941
+      "source_generation": "car-2b.png",
+      "prompt": "2023 Honda Civic Type R FL5 five-door hatchback in Championship White with the black wing and red seats, front three-quarter, studio",
+      "width": 1400,
+      "height": 788
     },
     {
       "vehicle_id": "7d606552-e81b-58d8-a3a6-e6b38815629d",
-      "file": "mazda-mx5-2024-7d606552.png",
+      "file": "mazda-mx5-2024-7d606552.jpg",
       "vehicle": "2024 Mazda MX-5 Miata",
-      "source_generation": "car-1.png",
-      "prompt": "2024 Mazda MX-5 ND roadster, soft top closed, soul red, front three-quarter, studio",
-      "width": 1672,
-      "height": 941
+      "source_generation": "car-1b.png",
+      "prompt": "2024 Mazda MX-5 ND two-seat roadster, soft top closed, soul red, front three-quarter, studio",
+      "width": 1400,
+      "height": 788
     },
     {
       "vehicle_id": "173c0245-b61c-5ba3-aec1-ed3307eb0e65",
-      "file": "ford-mustang-gt-2024-173c0245.png",
+      "file": "ford-mustang-gt-2024-173c0245.jpg",
       "vehicle": "2024 Ford Mustang GT",
-      "source_generation": "car-5.png",
-      "prompt": "2024 Ford Mustang GT S650 fastback coupe in deep metallic blue, front three-quarter, studio",
-      "width": 1672,
-      "height": 941
+      "source_generation": "car-5d.png",
+      "prompt": "2024 Ford Mustang GT S650 fastback coupe in race red, front three-quarter, studio",
+      "width": 1400,
+      "height": 788
     },
     {
       "vehicle_id": "764c1267-0549-530d-a774-c29bac0ff996",
-      "file": "honda-crv-2024-764c1267.png",
+      "file": "honda-crv-2024-764c1267.jpg",
       "vehicle": "2024 Honda CR-V",
-      "source_generation": "car-4.png",
+      "source_generation": "car-4b.png",
       "prompt": "2024 Honda CR-V compact SUV in pearl white, front three-quarter, studio",
-      "width": 1672,
-      "height": 941
+      "width": 1400,
+      "height": 788
     }
-  ]
+  ],
+  "attempts": "Second round: 2-3 candidates per car generated from the same prompt, each checked for the model's own front-end cues (grille shape, light signature, body style) and for defects; the chosen candidate replaced the first-round file."
 }

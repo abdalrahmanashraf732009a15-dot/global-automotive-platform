@@ -7,6 +7,7 @@ import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { vehiclePhoto } from '@/lib/vehicle-photos';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -103,14 +104,14 @@ export default async function Car({ params }: P) {
         <figure className="cargallery">
           <div className="cargallery-main">
             <VehiclePhoto
+              photo={vehiclePhoto(v.id)}
               alt={`${v.year} ${v.make} ${v.model}`}
               make={v.make}
               model={v.model}
               missingLabel={t('galleryMissing')}
-              width={890}
-              height={352}
             />
           </div>
+          {vehiclePhoto(v.id) ? <figcaption className="cargallery-note">{t('illustrative')}</figcaption> : null}
         </figure>
 
         <div className="carside">
@@ -127,7 +128,7 @@ export default async function Car({ params }: P) {
             <bdi>{v.trim}</bdi> · <bdi>{v.market}</bdi>
           </p>
           <p className="carside-price">
-            <span>{ui('priceLabel') ?? t('noMedia')}</span>
+            <span>{t('priceLabel')}</span>
             <b>{ui('priceUnavailable')}</b>
           </p>
           <div className="carside-actions">
@@ -214,6 +215,7 @@ export default async function Car({ params }: P) {
               <li className="vehcard" key={x.id}>
                 <Link className="vehcard-media" href={`/${locale}/cars/${x.id}`}>
                   <VehiclePhoto
+                    photo={vehiclePhoto(x.id)}
                     alt={`${x.year} ${x.make} ${x.model}`}
                     make={x.make}
                     model={x.model}

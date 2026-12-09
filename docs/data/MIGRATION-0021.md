@@ -134,6 +134,16 @@ Proved on postgres:16, run #48322070986 (`e183ce1b`), importer job: `valueWithou
 `unregisteredSources` **[]** for all three batches, `rejected` 0, and the second import `inserted`
 0, where the same job on #600 reported 213 + 449 and eight unregistered sources.
 
+The Lighthouse gate's LCP reading on the home page is unstable, and not on one language: `/ar` read
+`[1440.6, 1436.8, 1436.4, 2639.3, 2639.5]` on #48322070986 (3 of 5, FAIL) and
+`[1440.5, 1440.3, 2646.2, 1444.3, 1438.3]` on #48323912579 (4 of 5, PASS), and `/en` took the same
+single ~1200 ms spike in that second run (`2723.4, 1441.6, 1441.9, 1444.6, 1441.8`). The spike is in
+Lighthouse's simulated figure and not on the page: the readings that spiked came with a **faster**
+observed paint (179 ms observed LCP against 782 ms in the readings that passed), the median never
+moved (1440 ms against a 2500 ms limit), and every job ran on its own runner with the Lighthouse step
+alone in its job. One spike is what the 4-of-5 rule tolerates, two on one URL are not. That is an
+open CI-policy question for the repository owner, not something this branch fixed.
+
 **Not tested:** the migration runner itself (`node-pg-migrate`), ordering against 0017-0020, the
 real 0001-0020 chain on PostgreSQL 16, any real catalogue data, the API and web read paths, and
 concurrency on the rules (two transactions recording the second claim at the same moment can both

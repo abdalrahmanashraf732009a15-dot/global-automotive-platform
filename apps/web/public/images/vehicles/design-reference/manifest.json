@@ -1,0 +1,97 @@
+{
+  "source": "VISION-design-reference.pdf (12 pages, each a 1344x756 image; no text layer)",
+  "note": "Crops are taken from the PDF page images at their native 1344x756 pixels. The PDF holds no larger copy, so this is the maximum quality available.",
+  "images": [
+    {
+      "file": "home-hero-car.png",
+      "page": 1,
+      "page_name": "Home",
+      "used_for": "hero stage, right side",
+      "box": [
+        648,
+        169,
+        1003,
+        327
+      ],
+      "size": [
+        355,
+        158
+      ],
+      "vehicle": "Aero-GT EV (blue supercar, design fiction)"
+    },
+    {
+      "file": "card-aero-gt-ev.png",
+      "page": 1,
+      "page_name": "Home",
+      "used_for": "Featured Vehicles card 1",
+      "box": [
+        378,
+        595,
+        514,
+        674
+      ],
+      "size": [
+        136,
+        79
+      ],
+      "vehicle": "Aero-GT EV"
+    },
+    {
+      "file": "card-apex-horizon.png",
+      "page": 1,
+      "page_name": "Home",
+      "used_for": "Featured Vehicles card 2",
+      "box": [
+        529,
+        595,
+        668,
+        674
+      ],
+      "size": [
+        139,
+        79
+      ],
+      "vehicle": "Apex Horizon (dark SUV)"
+    },
+    {
+      "file": "card-stryker-s9.png",
+      "page": 1,
+      "page_name": "Home",
+      "used_for": "Featured Vehicles card 3",
+      "box": [
+        684,
+        595,
+        814,
+        674
+      ],
+      "size": [
+        130,
+        79
+      ],
+      "vehicle": "Stryker S9 (blue supercar)"
+    },
+    {
+      "file": "card-zenith-e-series.png",
+      "page": 1,
+      "page_name": "Home",
+      "used_for": "Featured Vehicles card 4",
+      "box": [
+        834,
+        595,
+        952,
+        674
+      ],
+      "size": [
+        118,
+        79
+      ],
+      "vehicle": "Zenith E-Series (blue sedan)"
+    }
+  ],
+  "pending": [
+    "page 2 (Explore Cars): 12 grid thumbnails",
+    "page 3 (Compare Vehicles): 3 comparison thumbnails",
+    "page 5 (Car page): 1 large gallery image + 4 thumbnails",
+    "page 8 (My Garage): 4 car images"
+  ]
+}

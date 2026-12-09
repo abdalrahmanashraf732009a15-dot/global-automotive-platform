@@ -84,7 +84,7 @@ describe('catalogue search, filters and facets', () => {
   });
 
   it('every row carries the database count of its specifications and its market', async () => {
-    const res = await get('/vehicles?make=honda&model=civic-type-r').expect(200);
+    const res = await get('/vehicles?make=honda&model=honda-civic-type-r').expect(200);
     const row = res.body.items[0];
     const expected = await db.query<{ n: number }>(
       `SELECT count(*)::int AS n FROM vehicle_specifications sp

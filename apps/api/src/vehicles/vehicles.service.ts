@@ -215,7 +215,7 @@ export class VehiclesService {
         ),
         this.db.query<{ makeSlug: string; slug: string; name: string }>(
           `SELECT DISTINCT b.slug AS "makeSlug", vm.slug AS slug, vm.name AS name ${BASE_FROM}
-           ORDER BY b.name, vm.name`,
+           ORDER BY b.slug, vm.name`,
         ),
         this.db.query<{ value: string }>(
           `SELECT DISTINCT vm.body_style AS value ${BASE_FROM}

@@ -622,28 +622,15 @@
       "fields": [
         {
           "label": "Country",
-          "options": [
-            "All countries",
-            "Egypt"
-          ]
+          "options": ["All countries", "Egypt"]
         },
         {
           "label": "City",
-          "options": [
-            "All cities",
-            "Cairo",
-            "Giza",
-            "Alexandria"
-          ]
+          "options": ["All cities", "Cairo", "Giza", "Alexandria"]
         },
         {
           "label": "Radius",
-          "options": [
-            "Any radius",
-            "5 km",
-            "15 km",
-            "50 km"
-          ]
+          "options": ["Any radius", "5 km", "15 km", "50 km"]
         }
       ],
       "searchLabel": "Search",
@@ -656,29 +643,15 @@
       "rail": [
         {
           "title": "Service type",
-          "items": [
-            "Scheduled maintenance",
-            "Mechanical",
-            "Electrical",
-            "Body and paint",
-            "Tuning"
-          ]
+          "items": ["Scheduled maintenance", "Mechanical", "Electrical", "Body and paint", "Tuning"]
         },
         {
           "title": "Verification",
-          "items": [
-            "Source verified",
-            "Under review"
-          ]
+          "items": ["Source verified", "Under review"]
         },
         {
           "title": "City",
-          "items": [
-            "Cairo",
-            "Giza",
-            "Alexandria",
-            "Menoufia"
-          ]
+          "items": ["Cairo", "Giza", "Alexandria", "Menoufia"]
         }
       ],
       "state": {
@@ -694,27 +667,15 @@
       "fields": [
         {
           "label": "Country",
-          "options": [
-            "All countries",
-            "Egypt"
-          ]
+          "options": ["All countries", "Egypt"]
         },
         {
           "label": "City",
-          "options": [
-            "All cities",
-            "Cairo",
-            "Giza",
-            "Alexandria"
-          ]
+          "options": ["All cities", "Cairo", "Giza", "Alexandria"]
         },
         {
           "label": "Dealership type",
-          "options": [
-            "All types",
-            "Official dealer",
-            "Independent showroom"
-          ]
+          "options": ["All types", "Official dealer", "Independent showroom"]
         }
       ],
       "searchLabel": "Search",
@@ -737,21 +698,11 @@
         },
         {
           "title": "Brands carried",
-          "items": [
-            "Toyota",
-            "Honda",
-            "Mazda",
-            "Ford"
-          ]
+          "items": ["Toyota", "Honda", "Mazda", "Ford"]
         },
         {
           "title": "Services and features",
-          "items": [
-            "Financing",
-            "Global shipping",
-            "Trade-in",
-            "Extended warranty"
-          ]
+          "items": ["Financing", "Global shipping", "Trade-in", "Extended warranty"]
         }
       ],
       "state": {
@@ -808,13 +759,7 @@
       "groups": [
         {
           "title": "Sections",
-          "items": [
-            "Profile",
-            "Security",
-            "Preferences",
-            "Notifications",
-            "Privacy"
-          ]
+          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
         }
       ],
       "state": {

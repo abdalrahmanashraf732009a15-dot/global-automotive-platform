@@ -216,7 +216,15 @@
       "password": "Password",
       "signIn": "Sign in",
       "signingIn": "Signing in…",
-      "failed": "Sign-in failed. Check the email and password."
+      "failed": "Sign-in failed. Check the email and password.",
+      "heroLine1": "THE WORLD OF AUTOMOTIVE,",
+      "heroLine2": "REIMAGINED.",
+      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach verified dealers and workshops.",
+      "statModels": "models in the catalogue",
+      "statMakes": "makes",
+      "lede": "Enter your credentials to open the admin dashboard.",
+      "show": "Show",
+      "hide": "Hide"
     },
     "nav": {
       "label": "Admin sections",

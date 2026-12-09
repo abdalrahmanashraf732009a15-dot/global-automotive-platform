@@ -1385,6 +1385,151 @@ svg {
   font-size: var(--gap-text-xs);
 }
 
+/* ---- Sign-in screen ----
+ * The reference's split: a dark brand panel on the reading side and the form card
+ * beside it. The panel's numbers are the catalogue's own counts. */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+  max-width: 1120px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 36px 32px;
+  border-radius: var(--gap-radius-lg);
+  background:
+    radial-gradient(120% 80% at 80% 0%, rgb(35 74 160 / 45%) 0%, rgb(9 20 44 / 0%) 65%),
+    var(--gap-navy-900);
+  color: #ffffff;
+}
+.auth-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-family: var(--gap-font-display);
+  letter-spacing: 0.14em;
+}
+.auth-mark svg {
+  width: 40px;
+  height: 17px;
+  color: var(--gap-accent);
+}
+.auth-headline {
+  margin: 8px 0 0;
+  font-family: var(--gap-font-display);
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.auth-headline span {
+  display: block;
+}
+.auth-headline em {
+  display: block;
+  font-style: normal;
+  color: var(--gap-accent);
+}
+.auth-lede {
+  max-width: 42ch;
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+  color: #c3cee0;
+}
+.auth-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: auto 0 0;
+  margin-block-start: auto;
+  padding: 18px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 14%);
+  list-style: none;
+}
+.auth-stats li {
+  display: grid;
+  gap: 2px;
+}
+.auth-stats b {
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-lg);
+  color: #ffffff;
+}
+.auth-stats span {
+  font-size: var(--gap-text-xs);
+  color: #a9b6c9;
+}
+.auth-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 32px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow);
+}
+.auth-card h2 {
+  margin: 0;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-xl);
+  color: var(--gap-navy-800);
+}
+.auth-sub {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.auth-card form {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+.auth-card .btn,
+.auth-card button[type='submit'] {
+  width: 100%;
+}
+.auth-show {
+  justify-self: end;
+  margin-top: -6px;
+  border: 0;
+  background: none;
+  color: var(--gap-accent-text);
+  font-size: var(--gap-text-xs);
+  cursor: pointer;
+}
+.auth-foot {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.auth-foot a {
+  color: var(--gap-fg-dim);
+}
+@media (max-width: 860px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 20px auto;
+  }
+  .auth-brand {
+    padding: 26px 22px;
+  }
+  .auth-card {
+    padding: 22px;
+  }
+}
+
 /* Below 900px the desktop link row does not fit next to the mark, the language
    switch and the menu button: it was the one element pushing the page wider than
    the viewport on every phone screenshot. The panel in MobileMenu is the

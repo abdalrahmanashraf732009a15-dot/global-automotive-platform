@@ -22,6 +22,7 @@ export type FeaturedItem = {
   torqueNm: number | null;
   displacementCc: number | null;
   image: string | null;
+  imageAlt?: string | null;
 };
 
 const TAB_KEYS = ['all', 'supercars', 'suv', 'electric', 'luxury', 'sports'] as const;
@@ -78,7 +79,7 @@ export function FeaturedVehicles({
               <li className="vehcard" key={v.id}>
                 <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`}>
                   {v.image ? (
-                    <img src={v.image} alt="" width={640} height={360} loading="lazy" />
+                    <img src={v.image} alt={v.imageAlt ?? ''} width={1400} height={788} loading="lazy" />
                   ) : (
                     <span className="vehcard-noimg">
                       <b>{v.make}</b>

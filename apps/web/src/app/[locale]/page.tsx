@@ -10,6 +10,7 @@ import {
 } from '@/components/werks/OptionThumb';
 import { FeaturedVehicles } from '@/components/FeaturedVehicles';
 import { listVehicles, getVehicle } from '@/lib/api';
+import { vehiclePhoto } from '@/lib/vehicle-photos';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -68,7 +69,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       powerHp: (d?.engine?.powerHp as number | undefined) ?? null,
       torqueNm: (d?.engine?.torqueNm as number | undefined) ?? null,
       displacementCc: (d?.engine?.displacementCc as number | undefined) ?? null,
-      image: null as string | null,
+      /* The car's own illustrative render, and the same plain description the
+         catalogue uses. A car with none keeps the card's missing-photo state. */
+      image: vehiclePhoto(v.id)?.src ?? null,
+      imageAlt: vehiclePhoto(v.id)?.alt ?? '',
     };
   });
   /* The marques the row shows are the ones the catalogue actually holds, in the

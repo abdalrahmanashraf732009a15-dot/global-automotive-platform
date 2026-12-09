@@ -45,6 +45,10 @@ JOIN markets mk ON mk.id = py.market_id`;
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
 py.model_year AS year, t.name AS trim, vm.body_style,
+mk.code AS market_code, mk.name AS market_name,
+(SELECT e.fuel_type FROM engine_configurations ec
+   JOIN engines e ON e.id = ec.engine_id
+  WHERE ec.id = vc.engine_configuration_id) AS fuel,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
 (SELECT count(*)::int FROM vehicle_specifications sp WHERE sp.vehicle_configuration_id = vc.id)
   AS spec_count`;
@@ -62,6 +66,9 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
+  market_code: string;
+  market_name: string;
+  fuel: string | null;
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
   spec_count: number;
@@ -81,6 +88,9 @@ function toSummary(r: SummaryRow): VehicleSummary {
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
     specCount: r.spec_count,
+    market: r.market_code,
+    marketName: r.market_name,
+    fuel: r.fuel,
   };
 }
 

@@ -6,8 +6,19 @@ export class VehicleSummary {
   @ApiProperty() makeSlug!: string;
   @ApiProperty() model!: string;
   @ApiProperty() modelSlug!: string;
-  @ApiProperty() year!: number;
-  @ApiProperty() trim!: string;
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description:
+      'Model year, or null when the record does not print one. A year is never invented to fill this.',
+  })
+  year!: number | null;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Trim name, or null for a model-level record.',
+  })
+  trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
@@ -22,6 +33,16 @@ export class VehicleSummary {
       "How many specifications are stored for this configuration. The count is the database's, never a literal.",
   })
   specCount!: number;
+  @ApiProperty({ example: 'EG', description: 'Market code the record belongs to' })
+  market!: string;
+  @ApiProperty({ example: 'Egypt', description: 'Market name as stored' })
+  marketName!: string;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Fuel as stored on the engine, or null when the record does not state one',
+  })
+  fuel!: string | null;
 }
 
 export class VehicleSource {
@@ -32,7 +53,6 @@ export class VehicleSource {
 }
 
 export class VehicleDetail extends VehicleSummary {
-  @ApiProperty() market!: string;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
   @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<

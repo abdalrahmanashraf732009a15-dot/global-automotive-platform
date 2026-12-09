@@ -1693,10 +1693,14 @@
             "type": "string"
           },
           "year": {
-            "type": "number"
+            "type": "number",
+            "nullable": true,
+            "description": "Model year, or null when the record does not print one. A year is never invented to fill this."
           },
           "trim": {
-            "type": "string"
+            "type": "string",
+            "nullable": true,
+            "description": "Trim name, or null for a model-level record."
           },
           "bodyStyle": {
             "type": "string",
@@ -1717,6 +1721,21 @@
           "specCount": {
             "type": "number",
             "description": "How many specifications are stored for this configuration. The count is the database's, never a literal."
+          },
+          "market": {
+            "type": "string",
+            "example": "EG",
+            "description": "Market code the record belongs to"
+          },
+          "marketName": {
+            "type": "string",
+            "example": "Egypt",
+            "description": "Market name as stored"
+          },
+          "fuel": {
+            "type": "string",
+            "nullable": true,
+            "description": "Fuel as stored on the engine, or null when the record does not state one"
           }
         },
         "required": [
@@ -1730,7 +1749,10 @@
           "storedContentLevel",
           "contentLevel",
           "verificationStatus",
-          "specCount"
+          "specCount",
+          "market",
+          "marketName",
+          "fuel"
         ]
       },
       "VehicleList": {
@@ -1917,10 +1939,14 @@
             "type": "string"
           },
           "year": {
-            "type": "number"
+            "type": "number",
+            "nullable": true,
+            "description": "Model year, or null when the record does not print one. A year is never invented to fill this."
           },
           "trim": {
-            "type": "string"
+            "type": "string",
+            "nullable": true,
+            "description": "Trim name, or null for a model-level record."
           },
           "bodyStyle": {
             "type": "string",
@@ -1943,7 +1969,19 @@
             "description": "How many specifications are stored for this configuration. The count is the database's, never a literal."
           },
           "market": {
-            "type": "string"
+            "type": "string",
+            "example": "EG",
+            "description": "Market code the record belongs to"
+          },
+          "marketName": {
+            "type": "string",
+            "example": "Egypt",
+            "description": "Market name as stored"
+          },
+          "fuel": {
+            "type": "string",
+            "nullable": true,
+            "description": "Fuel as stored on the engine, or null when the record does not state one"
           },
           "engine": {
             "type": "object"
@@ -1986,6 +2024,8 @@
           "verificationStatus",
           "specCount",
           "market",
+          "marketName",
+          "fuel",
           "engine",
           "drivetrain",
           "sources",

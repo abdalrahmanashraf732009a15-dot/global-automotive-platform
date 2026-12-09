@@ -1,0 +1,143 @@
+# VISION page audit — the 12 reference pages, element by element
+
+Source of truth: `VISION-design-reference.pdf` (12 pages, 1344x756 each). Every row
+below was checked against a render of the design page and a screenshot of the
+built page at 1440. Status values: **match**, **differs**, **missing**, **blocked**
+(needs data or an asset that does not exist yet, or a decision only the owner can
+make).
+
+Method: for each page, compare header, footer, section order, column count,
+spacing, type sizes, colours, radii, shadows, image and button placement, and the
+copy itself. Colours and layout follow the reference exactly; nothing is invented.
+
+## Summary
+
+| # | Page | Route | State |
+| --- | --- | --- | --- |
+| 1 | Home | `/[locale]` | Top of page matches. The bands below the design's last section are ours, not the reference. |
+| 2 | Explore Cars | `/[locale]/cars` | Matches in structure; thumbnails and the card's badge row need a pass. |
+| 3 | Compare | `/[locale]/cars/compare` | Matches in structure; picker cards and the highlights panel need a pass. |
+| 4 | Markets | `/[locale]/markets` | **Differs.** The design is a map + selected-market panel + brand row + vehicle row; we render a heading, an empty state and a text rail. |
+| 5 | Car page | `/[locale]/cars/[id]` | Matches in structure; the gallery is one slot, the design shows a main image + thumbnails. |
+| 6 | Workshops | `/[locale]/workshops` | **Differs.** The design has a search bar row, an icon filter rail and a card grid; we render a heading, an empty state and a text rail. |
+| 7 | Studio | `/[locale]/studio` | **Differs.** The design is a dark three-panel app screen; we render a light page around one stage. |
+| 8 | My Garage | `/[locale]/garage` | **Differs.** The design has a stats row, tabs, a card grid and an activity list; we render an empty state and a text rail. |
+| 9 | Dealers | `/[locale]/dealers` | **Differs** in the same way as 4 and 6: heading, empty state, text rail. |
+| 10 | Community | none | **Missing.** No route. |
+| 11 | Account settings | `/[locale]/account` | **Differs.** The design is a settings screen with a section rail and form cards; we render an empty state. |
+| 12 | Login / Sign up | `/[locale]/login` | Matches in structure; field styling is the code kit's, not the design's. |
+
+## Differences, page by page
+
+### 1 — Home (`/[locale]`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Header | Wordmark, six links, log in, search, sign up pill | Wordmark, six links, language pill, menu button, no log in / sign up | **open** — the site has no public account flow yet (auth exists, no UI entry) |
+| Hero | Dark stage, eyebrow chip, three-line headline, lede, search card with three selects and a button, two CTAs, three stats | Same, in Arabic RTL, with the owner's photograph | match |
+| Explore by Brand | Eight marques in a row, name under the mark | Real makes from the catalogue, in pills | differs — the design has marks; we have no licensed marque logos. **open** |
+| Featured Vehicles | Tabs, four cards with photo, badges, rating, spec row, price, CTA | Tabs, five real cars, missing-photo panel, spec row, price unavailable | match in structure; photos pending (images step) |
+| Below Featured | The reference page ends here | Six more bands: features strip, sections, catalog, studio, modifications, garage | **open** — keep or cut, the reference does not show them |
+
+### 2 — Explore Cars (`/[locale]/cars`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Search bar + count + sort | Search field, result count, sort select | present | match |
+| Category tabs | All, Supercars, SUVs, Electric, Luxury, Sports, Hybrids | present, mapped to body styles | match |
+| Filter rail | Brand search, body type, year, fuel, transmission, horsepower slider, price range, Apply | present as text groups | differs — the design's rail has inputs; ours is a static list. Needs interactive filters |
+| Cards | Photo, badge, rating, make/model, spec row, price, CTA | Photo slot, make/model, spec row, price unavailable, CTA | differs — no rating row (no reviews in the data), no badge chip |
+| Pagination | Previous, 1 2 3 4 … 12, Next | present | match |
+
+### 3 — Compare (`/[locale]/cars/compare`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Picker | Three selection cards with a thumbnail, name and price | present | match |
+| Highlight differences toggle | A switch beside the table | present | match |
+| Table | Sectioned rows, differing values highlighted | present | match |
+
+### 4 — Markets (`/[locale]/markets`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Filter bar | Country select, region select, currency select, country search | absent | build |
+| Map panel | Dark world map with pins, region tabs, legend, zoom | absent | build with an inline SVG world outline (no external asset) |
+| Selected market panel | Name, currency, six metrics, trend line, CTA | absent | build from the market record |
+| Leading brands in the market | Six brand cards | absent | build from the market's brands |
+| Featured vehicles in the market | Four cards with price and availability | absent | build from the catalogue, empty state when the market has none |
+
+### 5 — Car page (`/[locale]/cars/[id]`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Gallery | One main image, four thumbnails under it | One slot | build the thumbnail strip |
+| Price block, three actions | present | present | match |
+| Numbers row | four figures | present | match |
+| Tabs | Overview, Specifications, Customization, Reviews, Similar | present without Reviews (no review data) | match |
+
+### 6 — Workshops (`/[locale]/workshops`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Search row | Country, city, radius, search field, count, "View on Map" | absent | build |
+| Filter rail | Service categories with icons and counts, verification, rating, availability, specialties | text rail | build with the design's icons and honest zero counts |
+| Card grid | Six workshop cards with photo, rating, badges, tags, "From" price, two buttons | one empty state | build the card component; the grid shows the empty state until workshops exist |
+| Pagination | present | absent | build |
+
+### 7 — Studio (`/[locale]/studio`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Chrome | Dark header and a full dark app surface | light page shell | build |
+| Left panel | Build name, performance dashboard bars, applied modifications, cost and checkout with two buttons | absent | build |
+| Stage | Car on a glowing circular platform, 360 label | 3D model on a grey floor | build the platform and lighting |
+| Top bar | Model name, view buttons (Front, 3/4, Side, Rear, Top, Interior, X-Ray), Studio/Night/Track | absent | build the view buttons against the existing camera presets |
+| Right panel | Tabs (Exterior, Wheels, Aero Kits, Interior, Performance), paint finishes, wheel cards with prices, aero checkboxes, calipers | absent | build from `customization_options`; prices only where a record has one |
+
+### 8 — My Garage (`/[locale]/garage`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Stats row | Four tiles | absent | build |
+| Tabs | All Vehicles, Saved Cars, Custom 3D Builds, Favorites, Maintenance, Service Appointments | absent | build |
+| Card grid | Four garage cards with photo, badges, spec row, status lines, two buttons | empty state | build the card; the grid shows the empty state until accounts exist |
+| Activity list | Recent activities and service history | absent | build the panel |
+
+### 9 — Dealers (`/[locale]/dealers`)
+
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Search row | Location, brand, type, search | absent | build |
+| Map and list | Dealer cards with address, hours, rating, two buttons | empty state and text rail | build the card and the list; the map is the same inline outline as page 4 |
+
+### 10 — Community (no route)
+
+The design is a feed: composer, post cards with author, image, engagement row and
+comments, plus a members rail. The owner's Phase 1 directive excluded accounts and
+community; the reference includes them. **blocked** on that decision.
+
+### 11 — Account settings (`/[locale]/account`)
+
+The design is a settings screen: section rail (Profile, Security, Notifications,
+Billing, Preferences), form cards, a danger zone. **blocked** on auth UI: the site
+has sessions but no public sign-in entry yet.
+
+### 12 — Login / Sign up (`/[locale]/login`)
+
+The design is a two-column card: form on one side, a dark brand panel with the
+value line on the other. Ours is a single centred card with the code kit's field
+styling. **differs** — restyle to the reference.
+
+## Open decisions for the owner (collected, not asked one by one)
+
+1. **Header account entry.** The reference shows Log in and Sign up in the header;
+   the site has auth but no public account flow. Add the two links?
+2. **Brand marks.** The reference shows eight marque marks in the brand row. We have
+   no licensed marque logos, so the row shows names. Keep names, or drop the row?
+3. **Home bands below Featured Vehicles.** The reference page ends at the featured
+   cards. We render six more bands. Cut them, or keep them as the page's lower half?
+4. **Community page.** Excluded by the Phase 1 directive, included in the reference.
+5. **Reviews and ratings.** The reference shows star ratings and review counts on
+   cards, workshops and dealers. No reviews exist in the data, so every rating is
+   absent rather than invented. Keep them absent until reviews are sourced?

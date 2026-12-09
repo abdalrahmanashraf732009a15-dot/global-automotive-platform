@@ -111,69 +111,72 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
 
           <div className="studio-app">
             {/* Left column: the build, what it did to the car, and what it costs. */}
-            <aside className="studio-col studio-col-left" aria-label={demo('buildLabel')}>
-              <p className="studio-build-name">
-                <b>{demo('buildLabel')}:</b> {demo('buildName')}
-              </p>
-              <p className="studio-build-draft">{demo('draft')}</p>
+            <div className="studio-col-stack">
+              <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
+                <p className="studio-build-name">
+                  <b>{demo('buildLabel')}:</b> {demo('buildName')}
+                </p>
+                <p className="studio-build-draft">{demo('draft')}</p>
+              </aside>
+              <aside className="studio-col studio-col-left">
+                <h2 className="studio-col-title">
+                  {demo('perfTitle')} <em className="studio-example">{demo('example')}</em>
+                </h2>
+                <ul className="studio-metrics">
+                  {(
+                    demo.raw('metrics') as {
+                      label: string;
+                      value: string;
+                      note: string;
+                      pct: number;
+                    }[]
+                  ).map((m) => (
+                    <li key={m.label}>
+                      <p className="studio-metric-head">
+                        <span>{m.label}</span>
+                        <b dir="ltr">{m.value}</b>
+                      </p>
+                      <span className="studio-track" aria-hidden="true">
+                        <span style={{ width: `${m.pct}%` }} />
+                      </span>
+                      <span className="studio-metric-note">{m.note}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <h2 className="studio-col-title">
-                {demo('perfTitle')} <em className="studio-example">{demo('example')}</em>
-              </h2>
-              <ul className="studio-metrics">
-                {(
-                  demo.raw('metrics') as {
-                    label: string;
-                    value: string;
-                    note: string;
-                    pct: number;
-                  }[]
-                ).map((m) => (
-                  <li key={m.label}>
-                    <p className="studio-metric-head">
-                      <span>{m.label}</span>
-                      <b dir="ltr">{m.value}</b>
-                    </p>
-                    <span className="studio-track" aria-hidden="true">
-                      <span style={{ width: `${m.pct}%` }} />
-                    </span>
-                    <span className="studio-metric-note">{m.note}</span>
-                  </li>
-                ))}
-              </ul>
+                <h2 className="studio-col-title">{demo('modsTitle')}</h2>
+                <ul className="studio-mods">
+                  {(demo.raw('mods') as string[]).map((m) => (
+                    <li key={m}>
+                      <span className="studio-mod-dot" aria-hidden="true" />
+                      {m}
+                    </li>
+                  ))}
+                </ul>
 
-              <h2 className="studio-col-title">{demo('modsTitle')}</h2>
-              <ul className="studio-mods">
-                {(demo.raw('mods') as string[]).map((m) => (
-                  <li key={m}>
-                    <span className="studio-mod-dot" aria-hidden="true" />
-                    {m}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="studio-col-title">
-                {demo('costTitle')} <em className="studio-example">{demo('example')}</em>
-              </h2>
-              <dl className="studio-cost">
-                {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
-                  <div key={r.label}>
-                    <dt>{r.label}</dt>
-                    <dd dir="ltr">{r.value}</dd>
+                <h2 className="studio-col-title">
+                  {demo('costTitle')} <em className="studio-example">{demo('example')}</em>
+                </h2>
+                <dl className="studio-cost">
+                  {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd dir="ltr">{r.value}</dd>
+                    </div>
+                  ))}
+                  <div className="studio-cost-total">
+                    <dt>{demo('costTotal')}</dt>
+                    <dd dir="ltr">{demo('costTotalValue')}</dd>
                   </div>
-                ))}
-                <div className="studio-cost-total">
-                  <dt>{demo('costTotal')}</dt>
-                  <dd dir="ltr">{demo('costTotalValue')}</dd>
-                </div>
-              </dl>
-              <span className="studio-btn" aria-disabled="true" title={t('build.save')}>
-                {demo('saveBuild')}
-              </span>
-              <Link className="studio-btn studio-btn-ghost" href={`/${locale}/workshops`}>
-                {demo('findWorkshop')}
-              </Link>
-            </aside>
+                </dl>
+                <span className="studio-btn" aria-disabled="true" title={t('build.save')}>
+                  {demo('saveBuild')}
+                </span>
+                <Link className="studio-btn studio-btn-ghost" href={`/${locale}/workshops`}>
+                  {demo('findWorkshop')}
+                </Link>
+              </aside>
+            </div>
 
             {/* The stage: the chip, the toolbar, the viewer and the view bar. */}
             <div className="studio-stage">
@@ -201,17 +204,15 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 </div>
               </div>
 
-              {/* The stage's own environment: a dark floor, the lit platform and the
-                  car on it. The car is the licensed poster still, treated so it sits in
-                  the room instead of on a white box, and tinted to the build's paint. */}
+              {/* The stage's own room: the licensed test model rendered offline with
+                  the build's matte blue paint on the lit platform, so the car, the
+                  ring and the floor are one image and nothing can drift apart. */}
               <div className="studio-hero">
-                <span className="studio-hero-floor" aria-hidden="true" />
-                <span className="studio-hero-platform" aria-hidden="true" />
                 <img
-                  src="/models/poster-coupe.webp"
+                  src="/models/stage-hero.webp"
                   alt={t('launch.posterAlt')}
-                  width={1032}
-                  height={421}
+                  width={2000}
+                  height={1100}
                 />
               </div>
               <StudioPresetsFromParams

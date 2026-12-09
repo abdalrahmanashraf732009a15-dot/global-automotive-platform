@@ -4244,10 +4244,7 @@ body:has(.studio-app) main {
   grid-template-columns: 300px minmax(0, 1fr) 322px;
   gap: 16px;
   padding: 16px 22px;
-  /* The three columns share one height: the stage card runs down to the bottom of
-     the tallest column instead of ending halfway and leaving a hole in the middle
-     of the screen. */
-  align-items: stretch;
+  align-items: start;
 }
 .studio-col {
   display: grid;
@@ -4560,7 +4557,7 @@ body:has(.studio-app) main {
   background: var(--gap-success);
 }
 .tone-yellow {
-  background: var(--gap-warning);
+  background: var(--gap-swatch-yellow);
 }
 .studio-wheels {
   display: grid;
@@ -4650,6 +4647,24 @@ body:has(.studio-app) main {
   .studio-app {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* On a phone the build's name comes first, the stage right under it, and the
+     panels after: nobody should scroll past a dashboard and a price list before
+     seeing the car. */
+  .studio-col-stack {
+    display: contents;
+  }
+  .studio-col-head {
+    order: 1;
+  }
+  .studio-stage {
+    order: 2;
+  }
+  .studio-col-left {
+    order: 3;
+  }
+  .studio-col-right {
+    order: 4;
+  }
   .studio-bar-nav {
     display: none;
   }
@@ -4702,44 +4717,48 @@ body:has(.studio-app) main {
  * is tinted to the paint the build names. */
 .studio-hero {
   position: relative;
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 320px;
+  /* The stage takes the render's own ratio, so the car is never cropped and the
+     ring the render draws stays where it was drawn. */
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 2000 / 1100;
   border-radius: 12px;
   overflow: hidden;
-  background: radial-gradient(
-    120% 85% at 50% -10%,
-    var(--gap-navy-600) 0%,
-    var(--gap-navy-900) 58%,
-    #05090f 100%
-  );
-}
-.studio-hero-floor {
-  position: absolute;
-  inset: 54% 0 0;
-  background: linear-gradient(180deg, var(--gap-navy-800), #060a11 78%);
-}
-.studio-hero-platform {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  width: min(64%, 520px);
-  aspect-ratio: 3.4 / 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(29 107 251 / 42%), rgb(29 107 251 / 0%) 72%);
-  box-shadow:
-    0 0 0 2px rgb(29 107 251 / 55%),
-    0 0 60px rgb(29 107 251 / 30%);
 }
 .studio-hero img {
-  position: relative;
-  width: min(92%, 940px);
-  height: auto;
-  filter: hue-rotate(198deg) saturate(0.85) brightness(0.72);
-  mask-image: radial-gradient(72% 68% at 50% 52%, #000 42%, transparent 76%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.studio-col-stack {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
 }
 .studio-launch .studio-stagewrap {
   display: none;
+}
+
+/* Phone order on the studio: the build's name, then the stage, then the panels.
+ * The three columns are one stack in the markup, so the stack dissolves into the
+ * page grid here and each panel takes its own place in the reading order. */
+@media (max-width: 1100px) {
+  .studio-col-stack {
+    display: contents;
+  }
+  .studio-app > .studio-col-head {
+    order: 1;
+  }
+  .studio-app > .studio-stage {
+    order: 2;
+  }
+  .studio-app > .studio-col-left {
+    order: 3;
+  }
+  .studio-app > .studio-col-right {
+    order: 4;
+  }
 }

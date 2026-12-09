@@ -246,5 +246,17 @@
       "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
     }
   ],
-  "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL)."
+  "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL).",
+  "renders": [
+    {
+      "id": "stage-hero",
+      "file": "apps/web/public/models/stage-hero.webp",
+      "sourceModel": "coupe.high.glb (id: coupe)",
+      "method": "Offline three.js render of the licensed model: MeshPhysicalMaterial paint #16294a (matte Midnight Electric Blue), three-quarter front camera, dark studio floor, emissive platform ring. No third-party imagery.",
+      "producedAt": "2026-12-10",
+      "size": "2000x1100",
+      "attributionRequired": true,
+      "note": "A render of the licensed test model, not a catalogue vehicle. It carries the same attribution as the model it is made from, and the studio page still labels the assets as placeholders."
+    }
+  ]
 }

@@ -3125,8 +3125,14 @@ input {
   font-size: var(--gap-text-sm);
   font-weight: 600;
 }
+/* A control that does nothing must not look like the primary action: it loses the
+   fill and the accent border, keeps its shape, and says why it is inert. */
 .studio-btn[aria-disabled='true'] {
-  opacity: 0.62;
+  background: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 18%);
+  border-style: dashed;
+  color: rgb(255 255 255 / 62%);
+  opacity: 1;
   cursor: not-allowed;
 }
 .studio-btn-ghost {
@@ -3488,6 +3494,7 @@ body:has(.studio-dark) .wrap {
 }
 .markets-scope b {
   color: var(--gap-navy-800);
+}
 
 /* Stage 1 phase H: the catalogue's filter controls measured 19 px (selects) and 21 px
    (search field) tall on a 390 px phone — below the 24 px WCAG 2.2 SC 2.5.8 minimum and
@@ -3498,6 +3505,7 @@ body:has(.studio-dark) .wrap {
 .filters button {
   min-height: 44px;
   font-size: 16px;
+}
 
 /* The same floor for the controls the catalogue actually renders today. */
 .cat-search input {
@@ -3505,4 +3513,46 @@ body:has(.studio-dark) .wrap {
   font-size: 16px;
 }
 
+/* ---- Studio: the viewer is the main element ----
+ * The viewer used to render its own three-column .studio-app inside the page's
+ * three-column .studio-app, so its stage was squeezed into a 300px column and the
+ * car sat small in it (owner audit, 2026-12-09: "the car is tiny inside a huge
+ * viewport"). The viewer now owns .studio-viewer: the stage takes the full width
+ * of the middle column at 560px tall, and its controls sit under it as a compact
+ * grid instead of a column that overflowed the stage. */
+.studio-viewer {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.studio-viewer .studio-stage {
+  height: 560px;
+  order: -1;
+}
+.studio-viewer .studio-panel {
+  display: grid;
+  gap: 10px;
+}
+.studio-viewer .studio-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.studio-viewer .preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 1080px) {
+  .studio-viewer .studio-stage {
+    height: 460px;
+  }
+}
+@media (max-width: 900px) {
+  .studio-viewer .studio-stage {
+    height: 360px;
+  }
 }

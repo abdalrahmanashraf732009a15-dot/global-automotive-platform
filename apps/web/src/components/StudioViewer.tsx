@@ -879,7 +879,7 @@ export default function StudioViewer({ labels }: Props) {
   const posterSrc = `/models/poster-${model}.webp`;
 
   return (
-    <div className="studio-app">
+    <div className="studio-viewer">
       {!labels.storedPresets && (
         <ul className="preset-list" data-camera-presets="fallback">
           {DEFAULT_CAMERA_PRESETS.map((p) => {

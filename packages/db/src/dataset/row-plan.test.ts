@@ -6,6 +6,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  statSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { APPROVED_BRANDS, DEFERRED_BRANDS, brandScope } from './brand-scope.js';
+import { publisherForUrl, publisherRegistryProblems } from './publishers.js';
 import {
   closedBodyStyle,
   canonicalDrivetrain,
@@ -701,4 +703,39 @@ test('a deferred brand file that does exist is read, refused, and left exactly w
   assert.match(result.rejection.reason, /SEAT/);
   assert.equal(existsSync(path), true, 'the collected file is still on disk');
   assert.equal(readFileSync(path, 'utf8'), body, 'and its bytes are untouched');
+});
+
+// ---------- the registry against the committed dataset ----------
+
+test('every host the committed dataset cites is a registered publisher', () => {
+  // A value whose source host is not in the registry gets no claim at all, so decision 1 can
+  // never confirm it and the only sign is an "unregisteredSources" entry in the importer's
+  // JSON, which nothing asserts on. On 2026-12-09 that covered every Nissan row: the dataset
+  // cites en.nissan-saudiarabia.com, en.nissan.com.eg and en.nissan-dubai.com, the registry
+  // listed the bare domains, and 662 of the 1791 committed values imported with no claim.
+  // Checking the registry against the dataset is what catches that; neither alone does.
+  assert.deepEqual(publisherRegistryProblems(), []);
+  const vehicles = join(dirname(fileURLToPath(import.meta.url)), '../../../../data/vehicles');
+  const unregistered: string[] = [];
+  for (const make of readdirSync(vehicles)) {
+    const dir = join(vehicles, make);
+    if (!statSync(dir).isDirectory()) continue;
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const parsed = JSON.parse(readFileSync(join(dir, file), 'utf8')) as DatasetModel;
+      const urls: (string | undefined)[] = (parsed.sources ?? []).map((s) => s.url);
+      for (const v of parsed.variants ?? []) {
+        for (const field of Object.values(v.fields ?? {})) {
+          urls.push(field?.source_url);
+        }
+      }
+      for (const url of urls) {
+        if (url && !publisherForUrl(url)) unregistered.push(`${make}/${file}: ${url}`);
+      }
+    }
+  }
+  assert.deepEqual(
+    unregistered,
+    [],
+    'a source host the registry does not list gets no claim, so its values can never be confirmed',
+  );
 });

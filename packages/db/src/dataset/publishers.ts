@@ -80,9 +80,20 @@ export const PUBLISHERS: readonly PublisherConfig[] = [
     name: 'Nissan Motor Co., Ltd.',
     kind: 'manufacturer',
     groupKey: 'nissan',
-    hosts: ['nissan-saudiarabia.com', 'nissan.com.eg', 'nissan-dubai.com'],
+    hosts: [
+      'nissan-saudiarabia.com',
+      'nissan.com.eg',
+      'nissan-dubai.com',
+      // The dataset cites the English pages under a language subdomain
+      // (en.nissan-saudiarabia.com, en.nissan.com.eg, en.nissan-dubai.com). Matching is by
+      // exact host, so leaving these out gave every Nissan value no claim at all: 662 of the
+      // 1791 values, and the only sign was an unregisteredSources entry in the import report.
+      'en.nissan-saudiarabia.com',
+      'en.nissan.com.eg',
+      'en.nissan-dubai.com',
+    ],
     evidence:
-      'data/PUBLISHER-OPERATOR.json lists the Saudi and Egyptian Nissan sites as naming no importer; the Dubai site is a Nissan brand domain (operator not audited).',
+      'data/PUBLISHER-OPERATOR.json lists the Saudi and Egyptian Nissan sites as naming no importer; the Dubai site is a Nissan brand domain (operator not audited). The en.* hosts are the same three sites, in English.',
   },
   {
     key: 'chery',

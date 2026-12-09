@@ -60,13 +60,13 @@ PostgreSQL 16 stays an open item for CI.
 
 **Commands, and their results:**
 
-| Command                                   | Result                                                                      |
-| ----------------------------------------- | --------------------------------------------------------------------------- |
-| `pnpm --filter @gap/db test:verification` | **53 tests, 53 pass, 0 fail** (33 schema rules, 20 policy)                  |
-| `pnpm --filter @gap/db test`              | **99 tests, 99 pass, 0 fail** (row-plan 35, batch 11, policy 20, schema 33) |
-| `pnpm --filter @gap/db typecheck`         | clean                                                                       |
-| `pnpm typecheck` (whole workspace)        | clean                                                                       |
-| `pnpm check:licenses`                     | PASS (the new dev dependency, `@electric-sql/pglite`, is Apache-2.0)        |
+| Command                                   | Result                                                                        |
+| ----------------------------------------- | ----------------------------------------------------------------------------- |
+| `pnpm --filter @gap/db test:verification` | **53 tests, 53 pass, 0 fail** (33 schema rules, 20 policy)                    |
+| `pnpm --filter @gap/db test`              | **100 tests, 100 pass, 0 fail** (row-plan 36, batch 11, policy 20, schema 33) |
+| `pnpm --filter @gap/db typecheck`         | clean                                                                         |
+| `pnpm typecheck` (whole workspace)        | clean                                                                         |
+| `pnpm check:licenses`                     | PASS (the new dev dependency, `@electric-sql/pglite`, is Apache-2.0)          |
 
 **What the 33 schema tests prove, in order** (up, the rules, down, up again):
 
@@ -113,6 +113,22 @@ Lexus and their two Saudi importers landing in one group of four.
 migrations 0001-0021 applied to an empty database, the 112 constraint tests, the rollback test, the
 seed, a pg_dump/pg_restore round trip, the schema-type drift check, the importer's own scratch-database
 tests, and the committed catalogue imported twice through its manifests with zero rejections.
+
+## What the importer's own report caught, after the run was already green
+
+The importer job prints `valueWithoutRecord` for every batch: values written with no claim behind
+them. Run #600 (`2862a8c6`) imported the catalogue with zero rejections and `valueWithoutRecord`
+**213 + 449 = 662**, plus eight `unregisteredSources` entries, all of them
+`en.nissan-saudiarabia.com`, `en.nissan.com.eg` and `en.nissan-dubai.com`. The registry listed the
+bare domains; the dataset cites the English pages under the language subdomain, and the lookup
+matches a host exactly. So every Nissan value imported with no claim, which under rule 4 can never
+be confirmed, and the job did not fail: it asserts `rejected == 0`, not `valueWithoutRecord == 0`.
+
+Fixed by registering the three `en.*` hosts under the same `nissan` publisher (same organisation,
+same group, so rule 1 is unchanged), and guarded by a test that walks `data/vehicles/**` and fails
+when any cited source host is not in the registry. The test fails without the fix, on exactly those
+URLs, and passes with it. That gap is why the registry and the committed dataset are now checked
+against each other rather than each on its own.
 
 **Not tested:** the migration runner itself (`node-pg-migrate`), ordering against 0017-0020, the
 real 0001-0020 chain on PostgreSQL 16, any real catalogue data, the API and web read paths, and

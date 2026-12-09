@@ -156,18 +156,20 @@ MFA is not part of any of this; the owner deferred it to phase two.
 ## Evidence (commands run on this branch)
 
 ```
-pnpm --filter @gap/api test         15 suites, 132 passed, 1 skipped, coverage gate 80% met
-pnpm --filter @gap/web build        compiled, 24 routes
-node check-bundle-budget.mjs        24 routes within baseline + 8 kB
-playwright chromium e2e             35 passed (public 9, lod-policy 14, password-reset 5,
-                                    admin 3, studio-fallback 1, studio-launch-gate 3)
-pnpm --filter @gap/api typecheck    clean
-pnpm --filter @gap/web typecheck    clean
-pnpm --filter @gap/db db:types      regenerated (65 tables); committed
-pnpm --filter @gap/api openapi      regenerated docs/api/openapi.json; committed
-node tools/i18n/check-bidi.mjs      ok (2 message files)
+
+pnpm --filter @gap/api test 15 suites, 132 passed, 1 skipped, coverage gate 80% met
+pnpm --filter @gap/web build compiled, 24 routes
+node check-bundle-budget.mjs 24 routes within baseline + 8 kB
+playwright chromium e2e 35 passed (public 9, lod-policy 14, password-reset 5,
+admin 3, studio-fallback 1, studio-launch-gate 3)
+pnpm --filter @gap/api typecheck clean
+pnpm --filter @gap/web typecheck clean
+pnpm --filter @gap/db db:types regenerated (65 tables); committed
+pnpm --filter @gap/api openapi regenerated docs/api/openapi.json; committed
+node tools/i18n/check-bidi.mjs ok (2 message files)
 node --test apps/web/scripts/messages-placeholders.test.mjs \
-            apps/web/scripts/messages-render.test.mjs   7 passed
+apps/web/scripts/messages-render.test.mjs 7 passed
+
 ```
 
 Not run, and why:
@@ -183,3 +185,4 @@ The e2e run earned its place: the first pass showed the new pages rendering raw 
 (`passwordReset.sent`) because `/[locale]/layout.tsx` hands only the `cars` and `admin`
 namespaces to client components. `passwordReset` is now in that list, and the pages show their
 Arabic and English text.
+```

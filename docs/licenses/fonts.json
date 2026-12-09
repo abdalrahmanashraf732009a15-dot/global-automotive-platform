@@ -58,12 +58,12 @@
     {
       "id": "font-noto-kufi-arabic",
       "name": "Noto Kufi Arabic",
-      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic + Latin, weights 400-700)",
+      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic 0600-06FF, 0750-077F, 08A0-08FF + the Latin and punctuation the content uses; legacy presentation forms dropped)",
       "author": "The Noto Project Authors",
       "license": "OFL-1.1",
       "license_url": "https://openfontlicense.org",
       "license_text": "apps/web/public/fonts/NotoKufiArabic.OFL.txt",
-      "source": "google/fonts GitHub repo ofl/notokufiarabic (OFL.txt returned HTTP 200 on 2026-12-04), subsetted with pyftsubset --flavor=woff2",
+      "source": "google/fonts GitHub repo ofl/notokufiarabic (OFL.txt returned HTTP 200 on 2026-12-04), subsetted with pyftsubset --unicodes=U+0600-06FF,U+0750-077F,U+08A0-08FF,U+0020-007D,U+00A9,U+00B7,U+00D7,U+200F,U+2013-2014,U+2019,U+2026,U+FEFF --layout-features=* --flavor=woff2",
       "retrieved": "2026-12-04",
       "files": [
         "apps/web/public/fonts/NotoKufiArabic.woff2",

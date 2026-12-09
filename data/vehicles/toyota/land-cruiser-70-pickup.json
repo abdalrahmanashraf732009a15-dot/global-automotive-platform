@@ -3,6 +3,18 @@
   "make": "toyota",
   "model": "Land Cruiser 70 Pickup",
   "market": "Saudi Arabia",
+  "make_name_ar": {
+    "value": "تويوتا",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/lc70pickup/lc70-pu-specs",
+    "retrieved_at": "2026-12-08",
+    "evidence": "لاند كروزر بيك اب 2026 | تويوتا السعودية"
+  },
+  "model_name_ar": {
+    "value": "لاند كروزر بيك اب",
+    "source_url": "https://www.toyota.com.sa/ar/vehicles/lc70pickup/lc70-pu-specs",
+    "retrieved_at": "2026-12-08",
+    "evidence": "لاند كروزر بيك اب 2026 | تويوتا السعودية"
+  },
   "sources": [
     {
       "url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",

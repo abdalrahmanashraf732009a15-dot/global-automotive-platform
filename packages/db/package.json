@@ -13,7 +13,12 @@
     "test:seed": "tsx src/test-seed.ts",
     "test:backup-restore": "tsx src/test-backup-restore.ts",
     "typecheck": "tsc --noEmit",
-    "db:types": "tsx src/gen-types.ts"
+    "db:types": "tsx src/gen-types.ts",
+    "import-dataset": "tsx src/dataset/import.ts",
+    "test:dataset-import": "node --import tsx --test src/dataset/row-plan.test.ts src/dataset/batch.test.ts",
+    "test:dataset-import-db": "node --import tsx --test src/dataset/import.db.test.ts",
+    "make-batch": "tsx src/dataset/make-batch.ts",
+    "test:row-identity": "tsx src/test-row-identity.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

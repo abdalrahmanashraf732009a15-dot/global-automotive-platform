@@ -3,6 +3,12 @@
   "make": "mg",
   "model": "ZS",
   "market": "Egypt",
+  "make_name_ar": {
+    "value": "إم جي",
+    "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/?lang=ar",
+    "retrieved_at": "2026-12-08",
+    "evidence": "page title: All-New MG ZS | إم جي موتورز مصر - MG"
+  },
   "sources": [
     {
       "url": "https://www.mgmotor.com.eg/model/all-new-zs/",

@@ -56,6 +56,10 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
   const [year, setYear] = useState('all');
   const [sort, setSort] = useState('featured');
   const [page, setPage] = useState(1);
+  /* On a phone the rail is a panel behind this switch, not a block the reader has
+     to scroll past before reaching the first car. It is open on desktop by CSS,
+     where the switch is hidden. */
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const years = useMemo(
     () => [...new Set(items.map((v) => v.year))].sort((a, b) => b - a),
@@ -85,9 +89,22 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
 
   useEffect(() => setPage(1), [query, body, year, sort, activeMake]);
 
+  const activeFilters =
+    (activeMake ? 1 : 0) + (body !== 'all' ? 1 : 0) + (year !== 'all' ? 1 : 0) + (query ? 1 : 0);
+
   return (
-    <div className="cat">
-      <aside className="cat-rail" aria-label={t('title')}>
+    <div className={`cat${filtersOpen ? ' filters-open' : ''}`}>
+      <button
+        type="button"
+        className="cat-filter-toggle"
+        aria-expanded={filtersOpen}
+        aria-controls="cat-filters"
+        onClick={() => setFiltersOpen((v) => !v)}
+      >
+        <span>{ui('filtersTitle')}</span>
+        {activeFilters > 0 ? <b className="cat-filter-count">{activeFilters}</b> : null}
+      </button>
+      <aside className="cat-rail" id="cat-filters" aria-label={t('title')}>
         <div className="cat-rail-head">
           <h2>{ui('filtersTitle')}</h2>
           <Link className="cat-reset" href={`/${locale}/cars`} onClick={() => setBody('all')}>

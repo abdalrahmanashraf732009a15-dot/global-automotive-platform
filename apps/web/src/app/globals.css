@@ -3412,3 +3412,50 @@ body:has(.studio-dark) .wrap {
     grid-column: auto;
   }
 }
+
+/* ---- Catalogue: the filter panel on a phone ----
+ * Below 900px the rail becomes a panel behind a switch. The reader sees the
+ * search box and the first cars straight away instead of a column of filters
+ * that has to be scrolled past (owner audit, 2026-12-09). On desktop the switch
+ * is hidden and the rail is always in the layout. */
+.cat-filter-toggle {
+  display: none;
+}
+@media (max-width: 900px) {
+  .cat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cat-filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--gap-line);
+    border-radius: var(--gap-radius);
+    background: var(--gap-surface);
+    color: var(--gap-navy-800);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cat-filter-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: var(--gap-radius-pill);
+    background: var(--gap-accent);
+    color: #ffffff;
+    font-size: var(--gap-text-xs);
+  }
+  .cat-rail {
+    display: none;
+    position: static;
+  }
+  .cat.filters-open .cat-rail {
+    display: grid;
+  }
+}

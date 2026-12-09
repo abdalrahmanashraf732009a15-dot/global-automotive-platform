@@ -1,7 +1,10 @@
 name: CI
 on:
   push:
-    branches: [main, fix/stage-02-1]
+    # TEMPORARY (2026-12-09): feat/owner-decisions-verification-brand-scope is listed here only
+    # so the database and importer jobs run against postgres:16 for migration 0021. It is a
+    # separate commit on purpose and must be reverted before this branch merges.
+    branches: [main, fix/stage-02-1, feat/owner-decisions-verification-brand-scope]
   pull_request:
 
 concurrency:

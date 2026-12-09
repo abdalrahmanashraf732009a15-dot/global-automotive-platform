@@ -3284,7 +3284,7 @@ input {
 .set-card-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   padding: 18px 20px;
@@ -3341,4 +3341,40 @@ input {
 .btn[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* ---- Dark header over the studio ----
+ * The reference draws the studio screen with its own dark header, not the site's
+ * light one. The header belongs to the layout, so the studio surface asks for it
+ * with :has(): when the dark studio is on the page, the header and the page
+ * ground go dark with it. Colours are the inverse tokens the studio already
+ * uses, so the contrast pairs are the ones the gates already cover. */
+body:has(.studio-dark) .top {
+  background: var(--gap-navy-900);
+  border-bottom-color: rgb(255 255 255 / 12%);
+}
+body:has(.studio-dark) .top .brand,
+body:has(.studio-dark) .top .brand-word,
+body:has(.studio-dark) .links a {
+  color: #ffffff;
+}
+body:has(.studio-dark) .links a[aria-current='page'] {
+  color: var(--gap-accent);
+}
+body:has(.studio-dark) .top .pill,
+body:has(.studio-dark) .top .lang a {
+  border-color: rgb(255 255 255 / 24%);
+  color: #ffffff;
+  background: rgb(255 255 255 / 6%);
+}
+body:has(.studio-dark) .mmenu-toggle {
+  border-color: rgb(255 255 255 / 24%);
+  color: #ffffff;
+}
+body:has(.studio-dark) {
+  background: var(--gap-navy-900);
+}
+body:has(.studio-dark) .page,
+body:has(.studio-dark) .wrap {
+  background: transparent;
 }

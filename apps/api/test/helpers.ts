@@ -29,6 +29,15 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     trustProxyHops: 1,
     buildSha: 'test-sha',
     logLevel: 'info',
+    publicRegistrationEnabled: false,
+    emailTransport: 'outbox',
+    emailFrom: null,
+    emailProviderUrl: null,
+    emailProviderApiKey: null,
+    emailOutboxDir: '/tmp/gap-test-outbox',
+    emailSendTimeoutMs: 5000,
+    passwordResetTtlMinutes: 30,
+    passwordResetUrlBase: null,
     ...over,
   };
 }

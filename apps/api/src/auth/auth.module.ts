@@ -3,6 +3,8 @@ import { JwtModule } from '@nestjs/jwt';
 import { APP_CONFIG, AppConfig } from '../config/env';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { PasswordResetController } from './password-reset.controller';
+import { PasswordResetService } from './password-reset.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { UsersService } from '../users/users.service';
 
@@ -16,8 +18,8 @@ import { UsersService } from '../users/users.service';
       }),
     }),
   ],
-  controllers: [AuthController],
-  providers: [AuthService, JwtAuthGuard, UsersService],
+  controllers: [AuthController, PasswordResetController],
+  providers: [AuthService, PasswordResetService, JwtAuthGuard, UsersService],
   exports: [JwtModule, JwtAuthGuard, AuthService],
 })
 export class AuthModule {}

@@ -11,6 +11,8 @@ export type ArticleType = 'article' | 'guide' | 'news' | 'technical';
 
 export type AssetKind = 'body' | 'environment' | 'interior' | 'part' | 'texture_pack' | 'wheel';
 
+export type CodeSource = 'printed_in_source' | 'public_reference' | 'unknown';
+
 export type Generated<T> =
   T extends ColumnType<infer S, infer I, infer U>
     ? ColumnType<S, I | undefined, U>
@@ -36,9 +38,18 @@ export type Numeric = ColumnType<string, number | string, number | string>;
 
 export type OrderStatus = 'cancelled' | 'delivered' | 'paid' | 'pending' | 'refunded' | 'shipped';
 
+export type PowertrainState = 'complete' | 'partial' | 'unknown';
+
+export type PriceKind = 'dealer' | 'official';
+
 export type PublishStatus = 'archived' | 'draft' | 'in_review' | 'published';
 
+export type SpecValueState =
+  'not_applicable' | 'not_recorded' | 'unavailable' | 'unknown' | 'value';
+
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
+export type TrimKind = 'model_level' | 'named_trim';
 
 export type VerificationStatus =
   'deprecated' | 'in_review' | 'rejected' | 'unverified' | 'verified';
@@ -65,11 +76,15 @@ export interface AssetLicenses {
   commercial_use_allowed: boolean;
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
+  expires_at: Timestamp | null;
   id: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;
   notes: string | null;
+  obtained_at: Timestamp | null;
+  permitted_scope: string | null;
   redistribution_allowed: boolean | null;
+  rights_holder: string | null;
   source_name: string;
   source_url: string;
   updated_at: Generated<Timestamp>;
@@ -125,6 +140,7 @@ export interface Brands {
   logo_asset_id: string | null;
   manufacturer_id: string;
   name: string;
+  name_ar: string | null;
   slug: string;
   updated_at: Generated<Timestamp>;
 }
@@ -279,6 +295,47 @@ export interface CustomizationOptions {
   updated_at: Generated<Timestamp>;
 }
 
+export interface DatasetBatches {
+  created_at: Generated<Timestamp>;
+  description: string;
+  file_count: number;
+  first_retrieved_at: Timestamp | null;
+  id: string;
+  last_retrieved_at: Timestamp | null;
+  manifest_sha256: string;
+  row_count: number;
+}
+
+export interface DatasetImportRejections {
+  created_at: Generated<Timestamp>;
+  details: Json | null;
+  file_path: string;
+  id: Generated<string>;
+  make: string | null;
+  model: string | null;
+  reason: string;
+  reason_code: string;
+  run_id: string;
+  variant: string | null;
+}
+
+export interface DatasetImportRuns {
+  batch_id: string | null;
+  files_seen: Generated<number>;
+  finished_at: Timestamp | null;
+  id: Generated<string>;
+  manifest_sha256: string | null;
+  notes: string | null;
+  rows_inserted: Generated<number>;
+  rows_rejected: Generated<number>;
+  rows_seen: Generated<number>;
+  rows_unchanged: Generated<number>;
+  rows_updated: Generated<number>;
+  source_path: string;
+  started_at: Generated<Timestamp>;
+  status: Generated<string>;
+}
+
 export interface DataSources {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
@@ -308,6 +365,7 @@ export interface Dimensions {
   verification_status: Generated<VerificationStatus>;
   wheelbase_mm: number | null;
   width_mm: number | null;
+  width_with_mirrors_mm: number | null;
 }
 
 export interface Drivetrains {
@@ -326,10 +384,15 @@ export interface EngineConfigurations {
   id: Generated<string>;
   max_rpm: number | null;
   name: string | null;
+  power_basis: string | null;
   power_hp: Numeric | null;
   power_kw: Numeric | null;
+  power_ps: Numeric | null;
   source_id: string | null;
+  torque_basis: string | null;
+  torque_front_nm: Numeric | null;
   torque_nm: Numeric | null;
+  torque_rear_nm: Numeric | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
 }
@@ -339,7 +402,7 @@ export interface Engines {
   created_at: Generated<Timestamp>;
   cylinders: number | null;
   displacement_cc: number | null;
-  engine_code: string;
+  engine_code: string | null;
   fuel_type: string | null;
   id: Generated<string>;
   layout: string | null;
@@ -366,14 +429,15 @@ export interface Follows {
 }
 
 export interface Generations {
-  code: string;
+  code: string | null;
+  code_source: Generated<CodeSource>;
   created_at: Generated<Timestamp>;
   end_year: number | null;
   id: Generated<string>;
   model_id: string;
   name: string | null;
   sort_order: Generated<number | null>;
-  start_year: number;
+  start_year: number | null;
   updated_at: Generated<Timestamp>;
 }
 
@@ -423,11 +487,19 @@ export interface Manufacturers {
   website: string | null;
 }
 
+export interface MarketAliases {
+  alias: string;
+  created_at: Generated<Timestamp>;
+  market_id: string;
+}
+
 export interface Markets {
   code: string;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
+  in_scope: Generated<boolean>;
   name: string;
+  notes: string | null;
   updated_at: Generated<Timestamp>;
 }
 
@@ -507,6 +579,16 @@ export interface Orders {
   user_id: string;
 }
 
+export interface PasswordResetTokens {
+  created_at: Generated<Timestamp>;
+  expires_at: Timestamp;
+  id: Generated<string>;
+  requested_ip: string | null;
+  token_hash: string;
+  used_at: Timestamp | null;
+  user_id: string;
+}
+
 export interface Payments {
   amount: Numeric;
   created_at: Generated<Timestamp>;
@@ -565,7 +647,7 @@ export interface ProductionYears {
   id: Generated<string>;
   is_facelift: Generated<boolean>;
   market_id: string;
-  model_year: number;
+  model_year: number | null;
   notes: string | null;
   production_end: Timestamp | null;
   production_start: Timestamp | null;
@@ -672,18 +754,20 @@ export interface Transmissions {
   gears: number | null;
   id: Generated<string>;
   name: string | null;
-  type: string;
+  type: string | null;
   updated_at: Generated<Timestamp>;
 }
 
 export interface Trims {
+  body_style: string | null;
   code: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
-  name: string;
+  name: string | null;
   production_year_id: string;
   sort_order: Generated<number | null>;
   status: Generated<PublishStatus>;
+  trim_kind: Generated<TrimKind>;
   updated_at: Generated<Timestamp>;
 }
 
@@ -716,6 +800,10 @@ export interface Users {
   last_login_at: Timestamp | null;
   locale_code: string | null;
   password_hash: string | null;
+  /**
+   * Raised by every security-driven session revocation (password change, admin revoke, role change, refresh-token reuse). Access tokens carry the value they were issued under and are refused when it no longer matches.
+   */
+  session_epoch: Generated<number>;
   status: Generated<AccountStatus>;
   updated_at: Generated<Timestamp>;
 }
@@ -756,12 +844,18 @@ export interface Vehicle3dModels {
 export interface VehicleConfigurations {
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
-  drivetrain_id: string;
-  engine_configuration_id: string;
+  dataset_row_id: string | null;
+  drivetrain_id: string | null;
+  engine_configuration_id: string | null;
   id: Generated<string>;
   is_default: Generated<boolean>;
+  powertrain_state: Generated<PowertrainState>;
+  /**
+   * where the row lives: production_year_id|trim_kind|trim name. Identity for imports; dataset_row_id is the fingerprint of the values it was last written from
+   */
+  row_identity: string;
   source_id: string | null;
-  transmission_id: string;
+  transmission_id: string | null;
   trim_id: string;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
@@ -784,9 +878,10 @@ export interface VehicleImages {
   color_name: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
+  is_placeholder: Generated<boolean>;
   is_primary: Generated<boolean>;
   license_id: string | null;
-  media_asset_id: string;
+  media_asset_id: string | null;
   production_year_id: string;
   sort_order: Generated<number | null>;
   status: Generated<PublishStatus>;
@@ -801,10 +896,30 @@ export interface VehicleModels {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   name: string;
+  name_ar: string | null;
   segment: string | null;
   slug: string;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
+}
+
+export interface VehiclePrices {
+  amount_max: Numeric | null;
+  amount_min: Numeric | null;
+  created_at: Generated<Timestamp>;
+  currency: string;
+  id: Generated<string>;
+  /**
+   * true when the source printed a starting price ("Starting Price", "Starting from", يبدأ من) for this grade, so amount_min is a floor and not the price of the grade
+   */
+  is_starting: Generated<boolean>;
+  market_id: string;
+  notes: string | null;
+  price_kind: PriceKind;
+  retrieved_at: Timestamp | null;
+  source_id: string | null;
+  updated_at: Generated<Timestamp>;
+  vehicle_configuration_id: string;
 }
 
 export interface VehicleSlotOptions {
@@ -820,10 +935,13 @@ export interface VehicleSlotOptions {
 export interface VehicleSpecifications {
   created_at: Generated<Timestamp>;
   definition_id: string;
+  evidence: string | null;
   id: Generated<string>;
+  retrieved_at: Timestamp | null;
   source_id: string | null;
   updated_at: Generated<Timestamp>;
   value_number: Numeric | null;
+  value_state: Generated<SpecValueState>;
   value_text: string | null;
   vehicle_configuration_id: string;
   verification_status: Generated<VerificationStatus>;
@@ -850,6 +968,9 @@ export interface DB {
   customization_categories: CustomizationCategories;
   customization_options: CustomizationOptions;
   data_sources: DataSources;
+  dataset_batches: DatasetBatches;
+  dataset_import_rejections: DatasetImportRejections;
+  dataset_import_runs: DatasetImportRuns;
   dimensions: Dimensions;
   drivetrains: Drivetrains;
   engine_configurations: EngineConfigurations;
@@ -861,6 +982,7 @@ export interface DB {
   listings: Listings;
   locales: Locales;
   manufacturers: Manufacturers;
+  market_aliases: MarketAliases;
   markets: Markets;
   materials: Materials;
   media_assets: MediaAssets;
@@ -868,6 +990,7 @@ export interface DB {
   oauth_accounts: OauthAccounts;
   order_items: OrderItems;
   orders: Orders;
+  password_reset_tokens: PasswordResetTokens;
   payments: Payments;
   pgmigrations: Pgmigrations;
   product_brands: ProductBrands;
@@ -894,6 +1017,7 @@ export interface DB {
   vehicle_customization_slots: VehicleCustomizationSlots;
   vehicle_images: VehicleImages;
   vehicle_models: VehicleModels;
+  vehicle_prices: VehiclePrices;
   vehicle_slot_options: VehicleSlotOptions;
   vehicle_specifications: VehicleSpecifications;
 }

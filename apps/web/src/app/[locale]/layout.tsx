@@ -70,6 +70,7 @@ export default async function LocaleLayout({
   const clientMessages = {
     cars: (messages as Record<string, unknown>).cars,
     admin: (messages as Record<string, unknown>).admin,
+    passwordReset: (messages as Record<string, unknown>).passwordReset,
   };
   const m = messages as unknown as WerksMessages;
   const w = m.werks;

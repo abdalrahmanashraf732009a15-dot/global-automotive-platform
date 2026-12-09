@@ -1,12 +1,13 @@
 import { INestApplication } from '@nestjs/common';
 import Ajv from 'ajv';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Pool } from 'pg';
 import request from 'supertest';
 import sharp from 'sharp';
 import { buildOpenApi } from '../src/app.setup';
+import { sha256 } from '../src/auth/auth.service';
 import { cookieValue, createApp, createUser, pool } from './helpers';
 
 /**
@@ -51,7 +52,10 @@ function strict<T>(node: T): T {
 }
 
 /** Documented (operation, status) pairs this suite cannot trigger on purpose. */
-const NOT_EXERCISED = new Set(['GET /health 503']);
+// GET /users/me 404: a suspended or deleted account's token is now stopped by the guard with
+// 401 SESSION_REVOKED (phase 1 decision 12), so 404 is left only for a row removed between the
+// guard and the handler, which a test cannot reach.
+const NOT_EXERCISED = new Set(['GET /health 503', 'GET /users/me 404']);
 
 describe('API contract vs docs/api/openapi.json', () => {
   let app: INestApplication;
@@ -82,6 +86,7 @@ describe('API contract vs docs/api/openapi.json', () => {
     await createUser(db, 'j7-moderator@example.test', PW, { role: 'moderator' });
     userId = await createUser(db, 'j7-user@example.test', PW);
     await createUser(db, 'j7-plain@example.test', PW);
+    await createUser(db, 'j7-reset@example.test', PW);
     const post = await db.query<{ id: string }>(
       `INSERT INTO community_posts (user_id, post_type, title, body, visibility, status)
        VALUES ($1,'build','Synthetic contract post','body','public','published') RETURNING id`,
@@ -205,6 +210,10 @@ describe('API contract vs docs/api/openapi.json', () => {
 
     const list = await request(http).get('/vehicles').expect(200);
     check('GET', '/vehicles', 200, list.body);
+    const markets = await request(http).get('/vehicles/markets').expect(200);
+    check('GET', '/vehicles/markets', 200, markets.body);
+    const brands = await request(http).get('/vehicles/brands').expect(200);
+    check('GET', '/vehicles/brands', 200, brands.body);
     const vid = list.body.items[0].id as string;
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
@@ -272,6 +281,62 @@ describe('API contract vs docs/api/openapi.json', () => {
       .expect(204);
     // 204 has no body schema: recorded in the "no documented schema" list.
     check('POST', '/auth/logout', 204, logout.body);
+
+    // password change on its own account: ends every session and signs the caller in again
+    await createUser(db, 'j7-pw@example.test', PW);
+    const pwTok = (
+      await request(http)
+        .post('/auth/login')
+        .set('X-Forwarded-For', '10.9.8.8')
+        .send({ email: 'j7-pw@example.test', password: PW })
+        .expect(200)
+    ).body.access as string;
+    const pwRes = await request(http)
+      .post('/auth/password')
+      .set(bearer(pwTok))
+      .send({ currentPassword: PW, newPassword: 'a-new-long-password-1' })
+      .expect(200);
+    check('POST', '/auth/password', 200, pwRes.body);
+    // Password reset: the answer never says whether an address has an account, the link is
+    // single use, and spending it signs the account out.
+    const resetAsk = await request(http)
+      .post('/auth/password-reset/request')
+      .set('X-Forwarded-For', '10.9.8.11')
+      .send({ email: 'j7-reset@example.test' })
+      .expect(202);
+    check('POST', '/auth/password-reset/request', 202, resetAsk.body);
+    const resetUnknown = await request(http)
+      .post('/auth/password-reset/request')
+      .set('X-Forwarded-For', '10.9.8.12')
+      .send({ email: 'j7-nobody@example.test' })
+      .expect(202);
+    check('POST', '/auth/password-reset/request', 202, resetUnknown.body);
+    expect(resetUnknown.body).toEqual(resetAsk.body);
+    const resetBad = await request(http)
+      .post('/auth/password-reset/request')
+      .set('X-Forwarded-For', '10.9.8.13')
+      .send({ email: 'not-an-email' })
+      .expect(400);
+    check('POST', '/auth/password-reset/request', 400, resetBad.body);
+
+    const resetToken = randomBytes(24).toString('base64url');
+    await db.query(
+      `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
+       SELECT id, $2, now() + interval '30 minutes' FROM users WHERE email = $1`,
+      ['j7-reset@example.test', sha256(resetToken)],
+    );
+    const resetDone = await request(http)
+      .post('/auth/password-reset/confirm')
+      .set('X-Forwarded-For', '10.9.8.14')
+      .send({ token: resetToken, password: 'contract-reset-password-1' })
+      .expect(204);
+    check('POST', '/auth/password-reset/confirm', 204, resetDone.body);
+    const resetReused = await request(http)
+      .post('/auth/password-reset/confirm')
+      .set('X-Forwarded-For', '10.9.8.15')
+      .send({ token: resetToken, password: 'contract-reset-password-2' })
+      .expect(400);
+    check('POST', '/auth/password-reset/confirm', 400, resetReused.body);
 
     const me = await request(http).get('/users/me').set(bearer(userTok)).expect(200);
     check('GET', '/users/me', 200, me.body);
@@ -384,6 +449,34 @@ describe('API contract vs docs/api/openapi.json', () => {
     fail('POST', '/auth/login', 429, last as request.Response);
     fail('POST', '/auth/refresh', 401, await request(http).post('/auth/refresh'));
 
+    // POST /auth/password: 400 (too short), 401 (no token), 429 (one client address)
+    fail(
+      'POST',
+      '/auth/password',
+      400,
+      await request(http)
+        .post('/auth/password')
+        .set(bearer(userTok))
+        .send({ currentPassword: PW, newPassword: 'short' }),
+    );
+    fail(
+      'POST',
+      '/auth/password',
+      401,
+      await request(http)
+        .post('/auth/password')
+        .send({ currentPassword: PW, newPassword: 'a-new-long-password-1' }),
+    );
+    let lastPw: request.Response | undefined;
+    for (let i = 0; i < 14; i++) {
+      lastPw = await request(http)
+        .post('/auth/password')
+        .set('X-Forwarded-For', '10.7.0.9')
+        .send({ currentPassword: 'x' });
+      if (lastPw.status === 429) break;
+    }
+    fail('POST', '/auth/password', 429, lastPw as request.Response);
+
     // GET /users/me
     fail('GET', '/users/me', 401, await request(http).get('/users/me'));
     // A valid token for an account that is no longer active gets USER_NOT_FOUND.
@@ -396,7 +489,7 @@ describe('API contract vs docs/api/openapi.json', () => {
         .expect(200)
     ).body.access as string;
     await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
-    fail('GET', '/users/me', 404, await request(http).get('/users/me').set(bearer(goneTok)));
+    fail('GET', '/users/me', 401, await request(http).get('/users/me').set(bearer(goneTok)));
 
     // vehicles
     fail('GET', '/vehicles', 400, await request(http).get('/vehicles?take=-5'));
@@ -534,6 +627,17 @@ describe('API contract vs docs/api/openapi.json', () => {
       await request(http).post('/media').set(bearer(adminTok)).field('viewType', 'exterior'),
     );
     fail('POST', '/media', 401, await request(http).post('/media'));
+    // one byte over MEDIA_MAX_BYTES (10485760): refused by the server with 413
+    fail(
+      'POST',
+      '/media',
+      413,
+      await request(http)
+        .post('/media')
+        .set(bearer(adminTok))
+        .field('viewType', 'exterior')
+        .attach('file', Buffer.alloc(10485761, 1), 'big.png'),
+    );
     fail('POST', '/media', 403, await request(http).post('/media').set(bearer(plainTok)));
     fail(
       'POST',

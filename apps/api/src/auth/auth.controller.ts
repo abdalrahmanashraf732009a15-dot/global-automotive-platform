@@ -1,11 +1,18 @@
-import { Body, Controller, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
-import { ApiCookieAuth, ApiNoContentResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, HttpCode, Inject, Post, Req, Res, UseGuards } from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiCookieAuth,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { ApiErrors } from '../common/error-response';
 import { Throttle } from '@nestjs/throttler';
 import { AUTH_THROTTLE } from '../config/auth-throttle';
 import type { CookieOptions, Request, Response } from 'express';
 import { APP_CONFIG, AppConfig } from '../config/env';
-import { AccessTokenResponse, LoginDto } from './auth.dto';
+import { AccessTokenResponse, ChangePasswordDto, LoginDto } from './auth.dto';
+import { AuthedRequest, JwtAuthGuard } from './jwt-auth.guard';
 import { AuthService } from './auth.service';
 
 export const REFRESH_COOKIE = 'gap_rt';
@@ -74,5 +81,31 @@ export class AuthController {
     const { maxAge: _maxAge, ...clear } = this.cookieOptions();
     void _maxAge;
     res.clearCookie(REFRESH_COOKIE, clear);
+  }
+
+  @Post('password')
+  @HttpCode(200)
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Throttle({ default: AUTH_THROTTLE })
+  @ApiErrors(400, 401, 429)
+  @ApiOkResponse({
+    type: AccessTokenResponse,
+    description:
+      'Changes the password. Every session of the user, access tokens included, ends at once; this response signs the caller in again with a new session and sets a new gap_rt cookie',
+  })
+  async changePassword(
+    @Body() dto: ChangePasswordDto,
+    @Req() req: AuthedRequest,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<AccessTokenResponse> {
+    const t = await this.auth.changePassword(
+      req.user.sub,
+      dto.currentPassword,
+      dto.newPassword,
+      req.headers['user-agent'],
+    );
+    res.cookie(REFRESH_COOKIE, t.refresh, this.cookieOptions());
+    return { access: t.access, expiresIn: t.expiresIn };
   }
 }

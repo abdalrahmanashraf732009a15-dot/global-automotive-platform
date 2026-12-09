@@ -39,15 +39,135 @@ describe('vehicles', () => {
     expect(page.total).toBe(5);
   });
 
+  it('searches by make, by model and by part of a name, whatever the case', async () => {
+    expect((await get('/vehicles?q=honda').expect(200)).body.total).toBe(2);
+    const civic = (await get('/vehicles?q=CIVIC').expect(200)).body;
+    expect(civic.total).toBe(1);
+    expect(civic.items[0].model).toBe('Civic Type R');
+    expect((await get('/vehicles?q=civic').expect(200)).body.total).toBe(1);
+    expect((await get('/vehicles?q=musta').expect(200)).body.total).toBe(1);
+  });
+
+  it('a search never returns a row from a market other than the selected one', async () => {
+    // Honda is a US-market make in the seed, so the same search under EU must find nothing
+    // rather than fall back to the unfiltered catalogue.
+    expect((await get('/vehicles?q=honda&market=US').expect(200)).body.total).toBe(2);
+    expect((await get('/vehicles?q=honda&market=EU').expect(200)).body.total).toBe(0);
+    expect((await get('/vehicles?q=honda&market=AE').expect(200)).body.total).toBe(0);
+  });
+
+  it('returns an empty page, not an error, when nothing matches', async () => {
+    const res = await get('/vehicles?q=zzzznotacar').expect(200);
+    expect(res.body).toMatchObject({ total: 0, items: [], take: 20, skip: 0 });
+  });
+
+  it('keeps the search inside the pagination: a filtered page reports the filtered total', async () => {
+    const res = (await get('/vehicles?q=honda&take=1&skip=0').expect(200)).body;
+    expect(res.total).toBe(2);
+    expect(res.items).toHaveLength(1);
+  });
+
+  it('lists the markets it serves and says which of them hold real data', async () => {
+    const res = (await get('/vehicles/markets').expect(200)).body;
+    const byCode = Object.fromEntries(
+      (res.markets as { code: string }[]).map((m) => [m.code, m as Record<string, unknown>]),
+    );
+    // First launch (owner, 2026-12-08, migration 0019): Egypt, the Emirates and Saudi Arabia are
+    // served; Kuwait, Qatar, Bahrain and Oman stay in the table and out of the launch.
+    for (const code of ['EG', 'SA', 'AE']) {
+      expect(byCode[code]).toBeDefined();
+      expect(byCode[code].inScope).toBe(true);
+    }
+    for (const code of ['KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code]).toBeDefined();
+      expect(byCode[code].inScope).toBe(false);
+    }
+    // The seed holds US and EU rows, so those two have data; the GCC markets with no rows are
+    // listed and empty, and the API says so rather than implying coverage.
+    expect(byCode.US.hasData).toBe(true);
+    for (const code of ['AE', 'KW', 'QA', 'BH', 'OM']) {
+      expect(byCode[code].hasData).toBe(false);
+      expect(byCode[code].trims).toBe(0);
+    }
+  });
+
+  it('the market decides visibility: a car in a market outside the scope stays in the database but is not listed', async () => {
+    const before = (await get('/vehicles').expect(200)).body;
+    const eu = (await get('/vehicles?market=EU').expect(200)).body;
+    expect(eu.total).toBe(1);
+    const hiddenId = eu.items[0].id as string;
+    const makeSlug = eu.items[0].makeSlug as string;
+    await db.query(`UPDATE markets SET in_scope = false WHERE code = 'EU'`);
+    try {
+      const after = (await get('/vehicles').expect(200)).body;
+      expect(after.total).toBe(before.total - 1);
+      expect((after.items as { id: string }[]).map((v) => v.id)).not.toContain(hiddenId);
+      // asking for the market explicitly narrows inside the scope; it cannot widen it
+      expect((await get('/vehicles?market=EU').expect(200)).body.total).toBe(0);
+      // search, brand filter, facets and the brand list all honour the same scope
+      expect((await get('/vehicles?q=mustang').expect(200)).body.total).toBe(0);
+      expect((await get(`/vehicles?make=${makeSlug}`).expect(200)).body.total).toBe(0);
+      const brands = (await get('/vehicles/brands').expect(200)).body.brands as { slug: string }[];
+      expect(brands.map((b) => b.slug)).not.toContain(makeSlug);
+      const facetYears = (after.facets.year as { value: number; count: number }[]).reduce(
+        (n, y) => n + y.count,
+        0,
+      );
+      expect(facetYears + after.facets.yearMissing).toBe(after.total);
+      // the record is not deleted: the row is still there and its page still answers
+      const rows = await db.query(
+        `SELECT count(*)::int n FROM vehicle_configurations WHERE id = $1`,
+        [hiddenId],
+      );
+      expect(rows.rows[0].n).toBe(1);
+      await get(`/vehicles/${hiddenId}`).expect(200);
+    } finally {
+      await db.query(`UPDATE markets SET in_scope = true WHERE code = 'EU'`);
+    }
+    // Back in scope, it is listed again: the market is the only thing that changed.
+    expect((await get('/vehicles').expect(200)).body.total).toBe(before.total);
+  });
+
+  it('a market outside the launch asked for by name answers unavailable, with no cars from another market', async () => {
+    const all = (await get('/vehicles').expect(200)).body;
+    expect(all.total).toBeGreaterThan(0);
+    for (const code of ['DE', 'ME', 'KW', 'zz']) {
+      const res = await get(`/vehicles?market=${code}`).expect(200);
+      expect(res.body.marketStatus).toBe('unavailable');
+      expect(res.body.total).toBe(0);
+      expect(res.body.items).toEqual([]);
+      expect(res.body.facets.year).toEqual([]);
+    }
+    // a launch market with no rows says no_data, and is not "unavailable"
+    expect((await get('/vehicles?market=AE').expect(200)).body.marketStatus).toBe('no_data');
+    // no market filter: no status field at all
+    expect(all.marketStatus).toBeUndefined();
+  });
+
+  it('a market filter returns that market only, and an empty market returns nothing', async () => {
+    const all = (await get('/vehicles').expect(200)).body;
+    const us = (await get('/vehicles?market=US').expect(200)).body;
+    const eu = (await get('/vehicles?market=EU').expect(200)).body;
+    expect(us.total).toBeGreaterThan(0);
+    expect(us.total + eu.total).toBe(all.total);
+    for (const item of us.items) {
+      const detail = (await get(`/vehicles/${item.id}`).expect(200)).body;
+      expect(detail.market).toBe('US');
+    }
+    expect((await get('/vehicles?market=AE').expect(200)).body.total).toBe(0);
+  });
+
+  it('take=0 returns the counts and no rows', async () => {
+    const page = (await get('/vehicles').expect(200)).body;
+    const res = (await get('/vehicles?take=0').expect(200)).body;
+    expect(res.take).toBe(0);
+    expect(res.items).toEqual([]);
+    expect(res.total).toBe(page.total);
+    expect(res.facets).toEqual(page.facets);
+  });
+
   it('rejects bad query values with VALIDATION_FAILED', async () => {
-    for (const q of [
-      'take=0',
-      'take=101',
-      'year=1800',
-      'minLevel=9',
-      'make=Honda%20Motor',
-      'bogus=1',
-    ]) {
+    for (const q of ['take=101', 'year=1800', 'minLevel=9', 'make=Honda%20Motor', 'bogus=1']) {
       const res = await get(`/vehicles?${q}`).expect(400);
       expect(res.body.code).toBe('VALIDATION_FAILED');
       expect(Array.isArray(res.body.details)).toBe(true);
@@ -296,8 +416,8 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
 
     // The second record stores 2, which is what its own evidence allows.
     await db.query(
-      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status)
-       VALUES ($1,$2,$3,$4,$5,true,2,'verified')`,
+      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, row_identity)
+       VALUES ($1,$2,$3,$4,$5,true,2,'verified',format('%s|seed|%s|%s|%s',$2::uuid,$3::uuid,$4::uuid,$5::uuid))`,
       [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain],
     );
 

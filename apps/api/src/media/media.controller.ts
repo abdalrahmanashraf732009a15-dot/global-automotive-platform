@@ -28,8 +28,8 @@ import { Transform } from 'class-transformer';
 import { JwtAuthGuard, AuthedRequest } from '../auth/jwt-auth.guard';
 import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
-import { MEDIA_MAX_BYTES_DEFAULT } from '../config/env';
 import { MediaUploadService } from './media-upload.service';
+import { UploadTooLargeInterceptor } from './upload-too-large.interceptor';
 
 /** Minimal shape of a multer memory-storage file (avoids the global Express.Multer namespace). */
 interface UploadedFile {
@@ -76,21 +76,19 @@ export class MediaController {
   constructor(private readonly uploads: MediaUploadService) {}
 
   @ApiCreatedResponse({ type: MediaUploadResponse })
-  @ApiErrors(400, 401, 403, 404)
+  @ApiErrors(400, 401, 403, 404, 413)
   @Post()
   @ApiConsumes('multipart/form-data')
   @ApiBody({ description: 'image + evidence files plus licence fields' })
   @UseInterceptors(
-    FileFieldsInterceptor(
-      [
-        { name: 'file', maxCount: 1 },
-        { name: 'evidence', maxCount: 1 },
-      ],
-      // Reject an oversized part while it is being read, instead of buffering the
-      // whole file and only then failing in the service. MEDIA_MAX_BYTES can raise
-      // the service cap; the parser keeps the documented default as its ceiling.
-      { limits: { fileSize: MEDIA_MAX_BYTES_DEFAULT } },
-    ),
+    UploadTooLargeInterceptor,
+    // The byte cap is not set here. MediaModule registers the multipart parser with
+    // limits.fileSize = MEDIA_MAX_BYTES (config/env.ts), so the parser refuses an oversized part
+    // while it is being read, in the server, with the same number the service checks again.
+    FileFieldsInterceptor([
+      { name: 'file', maxCount: 1 },
+      { name: 'evidence', maxCount: 1 },
+    ]),
   )
   async upload(
     @UploadedFiles() files: { file?: UploadedFile[]; evidence?: UploadedFile[] },

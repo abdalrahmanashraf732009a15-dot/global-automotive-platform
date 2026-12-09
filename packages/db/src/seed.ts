@@ -142,11 +142,13 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const marketId = await once(
         `market:${v.market.code}`,
         async () =>
+          // The demo seed's own markets are in scope so the demo cars list. A launch database
+          // is not seeded; it is imported, and its markets are set by migration 0019.
           (
-            await one(`INSERT INTO markets (code, name) VALUES ($1,$2) RETURNING id`, [
-              v.market.code,
-              v.market.name,
-            ])
+            await one(
+              `INSERT INTO markets (code, name, in_scope) VALUES ($1,$2,true) RETURNING id`,
+              [v.market.code, v.market.name],
+            )
           ).id,
       );
       const pyId = (
@@ -239,8 +241,9 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       );
       const vcId = (
         await one(
-          `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id)
-         VALUES ($1,$2,$3,$4,true,1,'verified',$5) RETURNING id`,
+          `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id, row_identity)
+         VALUES ($1,$2,$3,$4,true,1,'verified',$5,
+                 format('%s|seed|%s|%s|%s', $1::uuid, $2::uuid, $3::uuid, $4::uuid)) RETURNING id`,
           [trimId, ecId, transId, dtId, primarySource],
         )
       ).id;

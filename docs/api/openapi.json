@@ -1804,6 +1804,21 @@
           "name"
         ]
       },
+      "SlugPair": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name"
+        ]
+      },
       "ModelFacet": {
         "type": "object",
         "properties": {
@@ -1852,7 +1867,7 @@
           "brands": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/FacetPair"
+              "$ref": "#/components/schemas/SlugPair"
             }
           },
           "models": {

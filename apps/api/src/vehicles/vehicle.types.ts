@@ -162,9 +162,14 @@ class YearRange {
 
 /** The values the filter controls can offer. Every list comes from the catalogue, so a
  *  control never offers a value that no car has, and never hides one that a car has. */
+export class SlugPair {
+  @ApiProperty() slug!: string;
+  @ApiProperty() name!: string;
+}
+
 export class VehicleFacets {
   @ApiProperty({ type: FacetPair, isArray: true }) markets!: { code: string; name: string }[];
-  @ApiProperty({ type: FacetPair, isArray: true }) brands!: { slug: string; name: string }[];
+  @ApiProperty({ type: SlugPair, isArray: true }) brands!: { slug: string; name: string }[];
   @ApiProperty({ type: ModelFacet, isArray: true }) models!: ModelFacet[];
   @ApiProperty({ type: String, isArray: true }) bodyStyles!: string[];
   @ApiProperty({ type: String, isArray: true }) fuels!: string[];

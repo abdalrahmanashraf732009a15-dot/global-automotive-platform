@@ -608,12 +608,80 @@
         "operationId": "VehiclesController_list",
         "parameters": [
           {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Free text: brand, model, or several words. Each word must match the brand or the model name or slug. Arabic is matched as printed; the dataset holds no Arabic names yet, so an Arabic word finds only a record whose stored text contains it.",
+            "schema": {
+              "maxLength": 80,
+              "type": "string"
+            }
+          },
+          {
             "name": "make",
             "required": false,
             "in": "query",
             "description": "Brand slug, for example \"honda\"",
             "schema": {
               "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "required": false,
+            "in": "query",
+            "description": "Model slug, for example \"civic\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "description": "Market code, for example \"EG\"",
+            "schema": {
+              "maxLength": 8,
+              "type": "string"
+            }
+          },
+          {
+            "name": "bodyStyle",
+            "required": false,
+            "in": "query",
+            "description": "Body style as stored, for example \"SUV\"",
+            "schema": {
+              "maxLength": 40,
+              "type": "string"
+            }
+          },
+          {
+            "name": "fuel",
+            "required": false,
+            "in": "query",
+            "description": "Fuel as stored, for example \"Petrol\"",
+            "schema": {
+              "maxLength": 30,
+              "type": "string"
+            }
+          },
+          {
+            "name": "transmission",
+            "required": false,
+            "in": "query",
+            "description": "Transmission type as stored, for example \"automatic\"",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "drivetrain",
+            "required": false,
+            "in": "query",
+            "description": "Drivetrain name as stored, for example \"All-wheel drive\"",
+            "schema": {
               "type": "string"
             }
           },
@@ -625,6 +693,41 @@
               "minimum": 1900,
               "maximum": 2100,
               "type": "number"
+            }
+          },
+          {
+            "name": "yearFrom",
+            "required": false,
+            "in": "query",
+            "description": "Earliest model year, inclusive",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "yearTo",
+            "required": false,
+            "in": "query",
+            "description": "Latest model year, inclusive",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Alphabetical by default. Relevance is only meaningful with a query, and is ignored without one.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "alphabetical",
+                "relevance"
+              ]
             }
           },
           {
@@ -677,6 +780,27 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/vehicles/facets": {
+      "get": {
+        "operationId": "VehiclesController_facets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleFacets"
                 }
               }
             }
@@ -1589,6 +1713,10 @@
           "verificationStatus": {
             "type": "string",
             "example": "verified"
+          },
+          "specCount": {
+            "type": "number",
+            "description": "How many specifications are stored for this configuration. The count is the database's, never a literal."
           }
         },
         "required": [
@@ -1601,7 +1729,8 @@
           "trim",
           "storedContentLevel",
           "contentLevel",
-          "verificationStatus"
+          "verificationStatus",
+          "specCount"
         ]
       },
       "VehicleList": {
@@ -1621,13 +1750,132 @@
           },
           "skip": {
             "type": "number"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "alphabetical",
+              "relevance"
+            ]
           }
         },
         "required": [
           "items",
           "total",
           "take",
-          "skip"
+          "skip",
+          "sort"
+        ]
+      },
+      "FacetPair": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ]
+      },
+      "ModelFacet": {
+        "type": "object",
+        "properties": {
+          "makeSlug": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "makeSlug",
+          "slug",
+          "name"
+        ]
+      },
+      "YearRange": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "number",
+            "nullable": true
+          },
+          "to": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "VehicleFacets": {
+        "type": "object",
+        "properties": {
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetPair"
+            }
+          },
+          "brands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetPair"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModelFacet"
+            }
+          },
+          "bodyStyles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fuels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transmissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "drivetrains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "years": {
+            "$ref": "#/components/schemas/YearRange"
+          }
+        },
+        "required": [
+          "markets",
+          "brands",
+          "models",
+          "bodyStyles",
+          "fuels",
+          "transmissions",
+          "drivetrains",
+          "years"
         ]
       },
       "VehicleSource": {
@@ -1690,6 +1938,10 @@
             "type": "string",
             "example": "verified"
           },
+          "specCount": {
+            "type": "number",
+            "description": "How many specifications are stored for this configuration. The count is the database's, never a literal."
+          },
           "market": {
             "type": "string"
           },
@@ -1732,6 +1984,7 @@
           "storedContentLevel",
           "contentLevel",
           "verificationStatus",
+          "specCount",
           "market",
           "engine",
           "drivetrain",

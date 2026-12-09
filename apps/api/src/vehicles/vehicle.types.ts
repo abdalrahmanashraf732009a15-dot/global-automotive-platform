@@ -17,6 +17,11 @@ export class VehicleSummary {
   })
   contentLevel!: number;
   @ApiProperty({ example: 'verified' }) verificationStatus!: string;
+  @ApiProperty({
+    description:
+      "How many specifications are stored for this configuration. The count is the database's, never a literal.",
+  })
+  specCount!: number;
 }
 
 export class VehicleSource {
@@ -52,4 +57,34 @@ export class VehicleList {
   @ApiProperty() total!: number;
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
+  @ApiProperty({ enum: ['alphabetical', 'relevance'] }) sort!: 'alphabetical' | 'relevance';
+}
+
+class FacetPair {
+  @ApiProperty() code!: string;
+  @ApiProperty() name!: string;
+}
+
+class ModelFacet {
+  @ApiProperty() makeSlug!: string;
+  @ApiProperty() slug!: string;
+  @ApiProperty() name!: string;
+}
+
+class YearRange {
+  @ApiProperty({ type: Number, nullable: true }) from!: number | null;
+  @ApiProperty({ type: Number, nullable: true }) to!: number | null;
+}
+
+/** The values the filter controls can offer. Every list comes from the catalogue, so a
+ *  control never offers a value that no car has, and never hides one that a car has. */
+export class VehicleFacets {
+  @ApiProperty({ type: FacetPair, isArray: true }) markets!: { code: string; name: string }[];
+  @ApiProperty({ type: FacetPair, isArray: true }) brands!: { slug: string; name: string }[];
+  @ApiProperty({ type: ModelFacet, isArray: true }) models!: ModelFacet[];
+  @ApiProperty({ type: String, isArray: true }) bodyStyles!: string[];
+  @ApiProperty({ type: String, isArray: true }) fuels!: string[];
+  @ApiProperty({ type: String, isArray: true }) transmissions!: string[];
+  @ApiProperty({ type: String, isArray: true }) drivetrains!: string[];
+  @ApiProperty({ type: YearRange }) years!: { from: number | null; to: number | null };
 }

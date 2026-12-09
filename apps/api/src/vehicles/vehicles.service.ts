@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
 import { ListVehiclesDto } from './list-vehicles.dto';
-import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
+import { VehicleDetail, VehicleFacets, VehicleList, VehicleSummary } from './vehicle.types';
 
 import type {
   Brands,
@@ -45,7 +45,9 @@ JOIN markets mk ON mk.id = py.market_id`;
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
 py.model_year AS year, t.name AS trim, vm.body_style,
-vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status`;
+vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
+(SELECT count(*)::int FROM vehicle_specifications sp WHERE sp.vehicle_configuration_id = vc.id)
+  AS spec_count`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -62,6 +64,7 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   body_style: VehicleModels['body_style'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
+  spec_count: number;
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -77,6 +80,7 @@ function toSummary(r: SummaryRow): VehicleSummary {
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
+    specCount: r.spec_count,
   };
 }
 
@@ -90,29 +94,159 @@ export class VehiclesService {
   async list(q: ListVehiclesDto): Promise<VehicleList> {
     const where: string[] = [];
     const params: unknown[] = [];
+
+    // Each filter adds its own WHERE clause only when the visitor set it. A car whose
+    // record carries no value for a field is therefore never hidden by the filter existing,
+    // only by the visitor asking for a value it does not have.
     if (q.make) {
       params.push(q.make);
       where.push(`b.slug = $${params.length}`);
+    }
+    if (q.model) {
+      params.push(q.model);
+      where.push(`vm.slug = $${params.length}`);
+    }
+    if (q.market) {
+      params.push(q.market.toUpperCase());
+      where.push(`mk.code = $${params.length}`);
+    }
+    if (q.bodyStyle) {
+      params.push(q.bodyStyle);
+      where.push(`vm.body_style = $${params.length}`);
+    }
+    if (q.fuel) {
+      params.push(q.fuel);
+      where.push(`EXISTS (SELECT 1 FROM engine_configurations ec
+          JOIN engines e ON e.id = ec.engine_id
+         WHERE ec.id = vc.engine_configuration_id AND e.fuel_type = $${params.length})`);
+    }
+    if (q.transmission) {
+      params.push(q.transmission);
+      where.push(`EXISTS (SELECT 1 FROM transmissions tx
+         WHERE tx.id = vc.transmission_id AND tx.type = $${params.length})`);
+    }
+    if (q.drivetrain) {
+      params.push(q.drivetrain);
+      where.push(`EXISTS (SELECT 1 FROM drivetrains dv
+         WHERE dv.id = vc.drivetrain_id AND dv.name = $${params.length})`);
     }
     if (q.year) {
       params.push(q.year);
       where.push(`py.model_year = $${params.length}`);
     }
+    if (q.yearFrom) {
+      params.push(q.yearFrom);
+      where.push(`py.model_year >= $${params.length}`);
+    }
+    if (q.yearTo) {
+      params.push(q.yearTo);
+      where.push(`py.model_year <= $${params.length}`);
+    }
     if (q.minLevel) {
       params.push(q.minLevel);
       where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`);
     }
+
+    // Every word must match the brand or the model, so "toyota corolla" narrows rather than
+    // widens. The words are bound as parameters; nothing from the query reaches the SQL text.
+    const words = (q.q ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 5);
+    for (const word of words) {
+      params.push(`%${word}%`);
+      where.push(`(b.name ILIKE $${params.length} OR b.slug ILIKE $${params.length}
+        OR vm.name ILIKE $${params.length} OR vm.slug ILIKE $${params.length})`);
+    }
+
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
     const total = await this.db.query<{ n: number }>(
       `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
       params,
     );
+
+    // Relevance is only a re-ordering of the same rows, and only when there is a query:
+    // without one every row is equally relevant, and alphabetical is the honest order.
+    const relevance = q.sort === 'relevance' && words.length > 0;
+    let order = 'ORDER BY b.name, vm.name, py.model_year DESC NULLS LAST, t.name';
+    if (relevance) {
+      params.push((q.q ?? '').trim().toLowerCase());
+      const term = params.length;
+      order = `ORDER BY
+        CASE
+          WHEN lower(b.name) = $${term} OR lower(vm.name) = $${term} THEN 0
+          WHEN lower(b.name) LIKE $${term} || '%' OR lower(vm.name) LIKE $${term} || '%' THEN 1
+          ELSE 2
+        END,
+        b.name, vm.name, py.model_year DESC NULLS LAST, t.name`;
+    }
+
     const rows = await this.db.query<SummaryRow>(
-      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ORDER BY b.name, vm.name, py.model_year DESC, t.name
+      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ${order}
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, q.take, q.skip],
     );
-    return { items: rows.map(toSummary), total: total[0].n, take: q.take, skip: q.skip };
+    return {
+      items: rows.map(toSummary),
+      total: total[0].n,
+      take: q.take,
+      skip: q.skip,
+      sort: relevance ? 'relevance' : 'alphabetical',
+    };
+  }
+
+  /** The values the filters can offer, read from the catalogue itself: a filter the data
+   *  cannot answer is not offered, and a value that no car has is not invented. */
+  async facets(): Promise<VehicleFacets> {
+    const [markets, brands, models, bodyStyles, fuels, transmissions, drivetrains, years] =
+      await Promise.all([
+        this.db.query<{ code: string; name: string }>(
+          `SELECT DISTINCT mk.code AS code, mk.name AS name ${BASE_FROM} ORDER BY mk.name`,
+        ),
+        this.db.query<{ slug: string; name: string }>(
+          `SELECT DISTINCT b.slug AS slug, b.name AS name ${BASE_FROM} ORDER BY b.name`,
+        ),
+        this.db.query<{ makeSlug: string; slug: string; name: string }>(
+          `SELECT DISTINCT b.slug AS "makeSlug", vm.slug AS slug, vm.name AS name ${BASE_FROM}
+           ORDER BY b.name, vm.name`,
+        ),
+        this.db.query<{ value: string }>(
+          `SELECT DISTINCT vm.body_style AS value ${BASE_FROM}
+            WHERE vm.body_style IS NOT NULL ORDER BY 1`,
+        ),
+        this.db.query<{ value: string }>(
+          `SELECT DISTINCT e.fuel_type AS value
+             FROM vehicle_configurations vc
+             JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+             JOIN engines e ON e.id = ec.engine_id
+            WHERE e.fuel_type IS NOT NULL ORDER BY 1`,
+        ),
+        this.db.query<{ value: string }>(
+          `SELECT DISTINCT tx.type AS value
+             FROM vehicle_configurations vc
+             JOIN transmissions tx ON tx.id = vc.transmission_id
+            ORDER BY 1`,
+        ),
+        this.db.query<{ value: string }>(
+          `SELECT DISTINCT dv.name AS value
+             FROM vehicle_configurations vc
+             JOIN drivetrains dv ON dv.id = vc.drivetrain_id
+            ORDER BY 1`,
+        ),
+        this.db.query<{ from: number | null; to: number | null }>(
+          `SELECT min(py.model_year)::int AS "from", max(py.model_year)::int AS "to"
+             FROM production_years py
+             JOIN trims t ON t.production_year_id = py.id
+             JOIN vehicle_configurations vc ON vc.trim_id = t.id`,
+        ),
+      ]);
+    return {
+      markets,
+      brands,
+      models,
+      bodyStyles: bodyStyles.map((r) => r.value),
+      fuels: fuels.map((r) => r.value),
+      transmissions: transmissions.map((r) => r.value),
+      drivetrains: drivetrains.map((r) => r.value),
+      years: years[0] ?? { from: null, to: null },
+    };
   }
 
   async one(id: string): Promise<VehicleDetail> {

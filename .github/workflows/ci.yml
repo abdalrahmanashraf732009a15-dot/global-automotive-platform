@@ -145,6 +145,12 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
+      # The pipeline's promises are all about what it does to a database: a second run updates
+      # instead of duplicating, one bad row does not drop the file it came in, a refusal is
+      # recorded with its reason, and a failure part-way leaves nothing behind. These tests run
+      # the real CLI against a scratch database on this container.
+      - name: The import pipeline repeats, refuses and rolls back (its own tests, scratch database)
+        run: pnpm test:dataset-import-db
       # The importer is the only writer of the catalogue and nothing in CI has ever run it.
       # Each batch is imported through the manifest it is committed with, so a file edited
       # without regenerating its manifest fails here.

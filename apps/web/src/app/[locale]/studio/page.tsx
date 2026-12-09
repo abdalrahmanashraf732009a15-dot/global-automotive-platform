@@ -93,31 +93,39 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
               const licenceUrl = asUrl(a.licenseUrl);
               return (
                 <li key={a.id}>
-                  <span dir="ltr">{a.title}</span> {t('licence.by')}{' '}
-                  <span dir="ltr">{a.author}</span>
-                  {' — '}
-                  {t('licence.licenceLabel')}:{' '}
-                  {licenceUrl ? (
-                    <a
-                      dir="ltr"
-                      href={licenceUrl.href}
-                      rel="license noopener noreferrer"
-                      target="_blank"
-                    >
-                      {a.license}
-                    </a>
-                  ) : (
-                    <span dir="ltr">{a.license}</span>
-                  )}
-                  {' — '}
-                  {t('licence.sourceLabel')}:{' '}
-                  {source ? (
-                    <a dir="ltr" href={source.href} rel="noopener noreferrer" target="_blank">
-                      {source.hostname || source.pathname}
-                    </a>
-                  ) : (
-                    <span dir="ltr">{a.sourceUrl}</span>
-                  )}
+                  {/* One field per line, every value isolated in its own <bdi>: in the
+                      Arabic page an LTR model name beside an Arabic label reordered the
+                      bullet, so the model name and the author swapped places. */}
+                  <div className="licence-field">
+                    {t('licence.modelLabel')}: <bdi dir="ltr">{a.title}</bdi>
+                  </div>
+                  <div className="licence-field">
+                    {t('licence.by')}: <bdi dir="ltr">{a.author}</bdi>
+                  </div>
+                  <div className="licence-field">
+                    {t('licence.licenceLabel')}:{' '}
+                    <bdi dir="ltr">
+                      {licenceUrl ? (
+                        <a href={licenceUrl.href} rel="license noopener noreferrer" target="_blank">
+                          {a.license}
+                        </a>
+                      ) : (
+                        a.license
+                      )}
+                    </bdi>
+                  </div>
+                  <div className="licence-field">
+                    {t('licence.sourceLabel')}:{' '}
+                    <bdi dir="ltr">
+                      {source ? (
+                        <a href={source.href} rel="noopener noreferrer" target="_blank">
+                          {source.hostname || source.pathname}
+                        </a>
+                      ) : (
+                        a.sourceUrl
+                      )}
+                    </bdi>
+                  </div>
                 </li>
               );
             })}

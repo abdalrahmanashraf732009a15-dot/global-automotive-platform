@@ -90,6 +90,7 @@
     "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production.",
     "licence": {
       "title": "3D model licence",
+      "modelLabel": "Model",
       "by": "by",
       "licenceLabel": "Licence",
       "sourceLabel": "Source"

@@ -98,6 +98,65 @@
       "files": [],
       "source": "Machine-generated candidates, produced while the owner's own file was missing. Superseded by his own pair.",
       "ownershipConfirmation": "None. The owner rejected these and supplied his own images instead."
+    },
+    {
+      "id": "img-design-reference-crops",
+      "title": "Vehicle pictures cropped out of the owner's VISION reference PDF, kept as the design source of record",
+      "author": "Project owner (the reference design PDF he supplied; crops made in this repo)",
+      "sourceUrl": null,
+      "license": "UNKNOWN: owner-supplied reference design; no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-09",
+      "changes": "Each page of VISION-design-reference.pdf was rendered at 1344x756 and the vehicle pictures were cropped out at their own size. They are the reference's own cars, not catalogue cars, and no page uses them: the catalogue shows only the cars the database holds. They are kept so a later comparison can be made against the design.",
+      "logoCheck": "NOT CHECKED: the crops show cars; brand marks on them have not been reviewed.",
+      "approvalStatus": "OWNER-SUPPLIED REFERENCE; NOT LEGALLY VERIFIED; NOT FOR PRODUCTION USE",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/vehicles/design-reference/car-gallery-main.png",
+        "apps/web/public/images/vehicles/design-reference/car-gallery-thumb-1.png",
+        "apps/web/public/images/vehicles/design-reference/card-aero-gt-ev.png",
+        "apps/web/public/images/vehicles/design-reference/card-apex-horizon.png",
+        "apps/web/public/images/vehicles/design-reference/card-stryker-s9.png",
+        "apps/web/public/images/vehicles/design-reference/card-zenith-e-series.png",
+        "apps/web/public/images/vehicles/design-reference/cars-aero-gt-ev.png",
+        "apps/web/public/images/vehicles/design-reference/cars-apex-horizon.png",
+        "apps/web/public/images/vehicles/design-reference/cars-stryker-s9.png",
+        "apps/web/public/images/vehicles/design-reference/cars-titan-x-suv.png",
+        "apps/web/public/images/vehicles/design-reference/cars-veloce-r8.png",
+        "apps/web/public/images/vehicles/design-reference/cars-zenith-e-series.png",
+        "apps/web/public/images/vehicles/design-reference/compare-aero-gt-ev.png",
+        "apps/web/public/images/vehicles/design-reference/compare-apex-horizon.png",
+        "apps/web/public/images/vehicles/design-reference/compare-stryker-s9.png",
+        "apps/web/public/images/vehicles/design-reference/garage-aero-gt-ev.png",
+        "apps/web/public/images/vehicles/design-reference/garage-apex-horizon.png",
+        "apps/web/public/images/vehicles/design-reference/garage-stryker-s9.png",
+        "apps/web/public/images/vehicles/design-reference/garage-zenith-e-series.png",
+        "apps/web/public/images/vehicles/design-reference/home-hero-car.png"
+      ],
+      "source": "Crops of the owner's reference design PDF, /downloads/VISION-design-reference-87f54cab.pdf."
+    },
+    {
+      "id": "img-vehicle-ai-renders",
+      "title": "Illustrative studio renders standing in for the five catalogue cars",
+      "author": "Machine-generated in this project with the image tool; prompt per file recorded in apps/web/public/images/vehicles/ai/manifest.json",
+      "sourceUrl": null,
+      "license": "UNKNOWN: generated output, no licence text exists",
+      "commercialUseAllowed": "UNKNOWN",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-09",
+      "changes": "Generated at 16:9 and delivered at 1400x788 JPEG (quality 82). Labelled as illustrative on every page that shows them, because they are not manufacturer photography and the project holds none.",
+      "logoCheck": "NOT CHECKED: the renders leave the badge area smooth so no emblem is invented, but no legal review has taken place.",
+      "approvalStatus": "GENERATED IN-PROJECT; NOT LEGALLY VERIFIED; LABELLED AS ILLUSTRATIVE",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/vehicles/ai/ford-mustang-gt-2024-173c0245.jpg",
+        "apps/web/public/images/vehicles/ai/honda-civic-type-r-2023-15292564.jpg",
+        "apps/web/public/images/vehicles/ai/honda-crv-2024-764c1267.jpg",
+        "apps/web/public/images/vehicles/ai/mazda-mx5-2024-7d606552.jpg",
+        "apps/web/public/images/vehicles/ai/toyota-gr86-2022-060ed78d.jpg"
+      ],
+      "source": "Owner decision 2026-12-09: generate one consistent studio render per catalogue car instead of borrowing photographs."
     }
   ]
 }

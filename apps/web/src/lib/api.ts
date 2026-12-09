@@ -1,12 +1,48 @@
 export interface VehicleSummary {
   id: string;
   make: string;
+  makeSlug: string;
   model: string;
-  year: number;
-  trim: string;
+  modelSlug: string;
+  /** Null when the record does not print a model year: a year is never invented. */
+  year: number | null;
+  trim: string | null;
   bodyStyle: string | null;
   contentLevel: number;
   verificationStatus: string;
+  /** How many specifications the database holds for this configuration. */
+  specCount: number;
+  market: string;
+  marketName: string;
+  fuel: string | null;
+}
+
+export interface VehicleQuery {
+  q?: string;
+  make?: string;
+  model?: string;
+  market?: string;
+  bodyStyle?: string;
+  fuel?: string;
+  transmission?: string;
+  drivetrain?: string;
+  year?: number;
+  yearFrom?: number;
+  yearTo?: number;
+  sort?: 'alphabetical' | 'relevance';
+  take?: number;
+  skip?: number;
+}
+
+export interface VehicleFacets {
+  markets: { code: string; name: string }[];
+  brands: { slug: string; name: string }[];
+  models: { makeSlug: string; slug: string; name: string }[];
+  bodyStyles: string[];
+  fuels: string[];
+  transmissions: string[];
+  drivetrains: string[];
+  years: { from: number | null; to: number | null };
 }
 export interface VehicleDetail extends VehicleSummary {
   market: string;
@@ -17,12 +53,26 @@ export interface VehicleDetail extends VehicleSummary {
 }
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
 
+/** The catalogue query. Every filter is sent only when it has a value, which is what keeps
+ *  a car with no value in a field in the list until someone filters on that field. */
 export async function listVehicles(
-  make?: string,
-): Promise<{ items: VehicleSummary[]; total: number }> {
-  const q = make ? `?make=${encodeURIComponent(make)}` : '';
-  const r = await fetch(`${base()}/vehicles${q}`, { next: { revalidate: 60 } });
+  query: VehicleQuery = {},
+): Promise<{ items: VehicleSummary[]; total: number; take: number; skip: number; sort: string }> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await fetch(`${base()}/vehicles${qs ? `?${qs}` : ''}`, { next: { revalidate: 60 } });
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
+  return r.json();
+}
+
+/** The values the filter controls may offer, read from the catalogue, never hard-coded. */
+export async function getVehicleFacets(): Promise<VehicleFacets> {
+  const r = await fetch(`${base()}/vehicles/facets`, { next: { revalidate: 300 } });
+  if (!r.ok) throw new Error(`API /vehicles/facets ${r.status}`);
   return r.json();
 }
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {

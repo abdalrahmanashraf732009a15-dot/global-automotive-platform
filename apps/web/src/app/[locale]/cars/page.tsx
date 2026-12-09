@@ -1,15 +1,25 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { listVehicles } from '@/lib/api';
-import CarsBrowser from '@/components/CarsBrowser';
+import { getVehicleFacets, listVehicles } from '@/lib/api';
+import { CarsBrowser, type CarsFilters } from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
-import { completenessByModel } from '@/lib/completeness';
 
-export function generateStaticParams() {
-  return [{ locale: 'ar' }, { locale: 'en' }];
+/**
+ * The catalogue. Every filter lives in the URL, so a view can be shared, bookmarked and
+ * reached with the back button; the page is rendered from the database on the server, and
+ * the numbers on it are the row's own.
+ *
+ * Phase 5: search, filters, order and paging are the API's, not a second implementation
+ * here. The empty, loading and error states are the three files beside this one.
+ */
+const PAGE_SIZE = 12;
+
+type Search = Record<string, string | string[] | undefined>;
+
+function readParam(sp: Search, key: string): string {
+  const value = sp[key];
+  return typeof value === 'string' ? value.trim() : '';
 }
-
-export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -28,29 +38,71 @@ export async function generateMetadata({
   };
 }
 
-// Static page (like the car detail page): async server pages get their
-// metadata streamed into <body>, which Lighthouse (and HTML-limited bots)
-// never see. The ?make= filter runs client-side in CarsBrowser, which also
-// makes it work on the static Netlify export where no server exists.
-//
-// No Suspense boundary here on purpose. useSearchParams suspends during
-// prerender, so wrapping the list in a boundary shipped the fallback as the
-// HTML and made React replace that whole subtree at hydration; the replacement
-// was charged to the largest-contentful paint of the first card heading
-// (observed 221 ms, simulated 3321 ms, docs/reports/PERFORMANCE-AUDIT.md).
-// CarsBrowser reads ?make= after mount instead, so the prerendered HTML is the
-// final DOM.
-export default async function Cars({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Cars({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Search>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const sp = await searchParams;
+
+  const filters: CarsFilters = {
+    q: readParam(sp, 'q'),
+    make: readParam(sp, 'make'),
+    model: readParam(sp, 'model'),
+    market: readParam(sp, 'market'),
+    bodyStyle: readParam(sp, 'bodyStyle'),
+    fuel: readParam(sp, 'fuel'),
+    transmission: readParam(sp, 'transmission'),
+    drivetrain: readParam(sp, 'drivetrain'),
+    yearFrom: readParam(sp, 'yearFrom'),
+    yearTo: readParam(sp, 'yearTo'),
+    sort: readParam(sp, 'sort'),
+  };
+  const page = Math.max(1, Number.parseInt(readParam(sp, 'page') || '1', 10) || 1);
+
+  const [list, facets] = await Promise.all([
+    listVehicles({
+      q: filters.q || undefined,
+      make: filters.make || undefined,
+      model: filters.model || undefined,
+      market: filters.market || undefined,
+      bodyStyle: filters.bodyStyle || undefined,
+      fuel: filters.fuel || undefined,
+      transmission: filters.transmission || undefined,
+      drivetrain: filters.drivetrain || undefined,
+      yearFrom: filters.yearFrom ? Number(filters.yearFrom) : undefined,
+      yearTo: filters.yearTo ? Number(filters.yearTo) : undefined,
+      sort:
+        filters.sort === 'relevance'
+          ? 'relevance'
+          : filters.sort === 'alphabetical'
+            ? 'alphabetical'
+            : undefined,
+      take: PAGE_SIZE,
+      skip: (page - 1) * PAGE_SIZE,
+    }),
+    getVehicleFacets(),
+  ]);
+
   const t = await getTranslations('cars');
-  const { items } = await listVehicles();
-  const completeness = completenessByModel();
-  const makes = [...new Set(items.map((v) => v.make))];
+  const pages = Math.max(1, Math.ceil(list.total / PAGE_SIZE));
+
   return (
     <PageShell>
       <h1>{t('title')}</h1>
-      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      <CarsBrowser
+        locale={locale}
+        items={list.items}
+        facets={facets}
+        filters={filters}
+        total={list.total}
+        page={page}
+        pages={pages}
+      />
     </PageShell>
   );
 }

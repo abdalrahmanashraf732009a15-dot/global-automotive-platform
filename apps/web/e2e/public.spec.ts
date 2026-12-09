@@ -1,10 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
+import { allCars, catalogue, importedCatalogue } from './catalogue';
+import { PAGE_SIZE } from '../src/lib/vehicle-query';
 
 /**
- * Stage 03 (J7): public site e2e — home, cars list, all five car detail pages,
- * language switch, RTL, keyboard navigation, 404, and the API-down state on
- * the login form. Runs against the real API (CI starts both).
+ * Stage 03 (J7): public site e2e — home, cars list, car detail pages, language switch, RTL,
+ * keyboard navigation, 404, and the API-down state on the login form. Runs against the real
+ * API and the catalogue the dataset importer wrote (CI imports every batch before this suite).
+ *
+ * Every expectation about the catalogue comes from the API the pages read (see catalogue.ts),
+ * not from a number that was true of a hand-written fixture. The absolute facts that only the
+ * imported dataset can satisfy — ten brands, a printed Arabic model name, more cars than one
+ * page holds — are asserted as themselves, so a suite that went back to the five-car seed fails
+ * instead of agreeing with itself.
  */
 
 const SHOTS = '../../docs/screenshots/s03/e2e';
@@ -16,6 +24,13 @@ const ADMIN_PASSWORD = process.env.SEED_TEST_PASSWORD ?? '';
 async function shot(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
 }
+
+const cardHrefs = (page: Page): Promise<string[]> =>
+  page
+    .locator('main a.card')
+    .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string));
+
+const idOf = (href: string): string => href.split('/').filter(Boolean).pop() as string;
 
 test.describe('home', () => {
   test('AR home is RTL Arabic', async ({ page }) => {
@@ -41,53 +56,124 @@ test.describe('home', () => {
 });
 
 test.describe('cars list and detail', () => {
-  test('list shows the five seeded cars, and the make filter is a query the server answers', async ({
+  test('the list is the imported catalogue, and the make filter is a query the server answers', async ({
     page,
+    request,
   }) => {
+    const all = await importedCatalogue(request);
     await page.goto('/en/cars');
     await expect(page.locator('h1')).toBeVisible();
     const cards = page.locator('main a.card');
-    await expect(cards).toHaveCount(5);
+    // One page of cards, and the count line is the API's total for the query, not the number of
+    // cards: the catalogue is larger than a page, which the five-car fixture could not show.
+    await expect(cards).toHaveCount(Math.min(all.total, PAGE_SIZE));
+    await expect(page.locator('main')).toContainText(`${all.total} cars`);
     await shot(page, 'cars-en-1280');
-    // The filter is a GET form: the make is a select, Apply submits it, and the list that comes
-    // back is the API's answer to the query. Nothing filters a list the browser already holds,
-    // which is why this asserts on the cards the server returned rather than on a re-render.
+
+    // The make filter is a GET form the server answers: the list that comes back is the API's
+    // answer to make=toyota, not a client-side pass over the page the browser already holds.
+    const toyota = await catalogue(request, { make: 'toyota' });
+    expect(
+      toyota.total,
+      'the catalogue holds no Toyota, so it is not the imported dataset',
+    ).toBeGreaterThan(0);
+    expect(toyota.total).toBeLessThan(all.total);
     const form = page.locator('form.filters');
-    await form.locator('#make').selectOption('honda');
+    await form.locator('#make').selectOption('toyota');
     await form.getByRole('button', { name: 'Apply' }).click();
-    await expect(page).toHaveURL(/make=honda/);
-    await expect(cards).toHaveCount(2);
+    await expect(page).toHaveURL(/make=toyota/);
+    await expect(cards).toHaveCount(Math.min(toyota.total, PAGE_SIZE));
+    await expect(page.locator('main')).toContainText(`${toyota.total} cars`);
     for (const card of await cards.all()) {
-      expect((await card.innerText()).toLowerCase()).toContain('honda');
+      expect((await card.innerText()).toLowerCase()).toContain('toyota');
     }
-    // The count line is the API's total for the query, not the number of cards on this page.
-    await expect(page.locator('main')).toContainText('2 cars');
     await page.setViewportSize({ width: 390, height: 844 });
     await shot(page, 'cars-en-390-filtered');
   });
 
-  test('every car detail page renders, and unknown values say so', async ({ page }) => {
+  test('the pager reaches the cars page one does not hold', async ({ page, request }) => {
+    // With the real catalogue the list runs to several pages, so the pager is the only way to
+    // the cars past the first one. The five-car fixture never had a second page to test.
+    const first = await catalogue(request);
+    const second = await catalogue(request, { skip: PAGE_SIZE });
+    expect(second.items.length, 'the catalogue has no second page').toBeGreaterThan(0);
+    const firstPageIds = new Set(first.items.map((v) => v.id));
+    expect(second.items.filter((v) => firstPageIds.has(v.id))).toHaveLength(0);
+
     await page.goto('/en/cars');
-    // The list streams: the page paints a loading state first and the cards arrive with the
-    // server's answer, so wait for the first card rather than reading the DOM the moment the
-    // document loads.
     const cards = page.locator('main a.card');
     await expect(cards.first()).toBeVisible();
-    const hrefs = await cards.evaluateAll((as) =>
-      as.map((a) => (a as HTMLAnchorElement).getAttribute('href') as string),
-    );
-    expect(hrefs).toHaveLength(5);
+    const onPageOne = await cardHrefs(page);
+    expect(onPageOne).toHaveLength(Math.min(first.total, PAGE_SIZE));
+
+    const pager = page.getByRole('navigation', { name: 'Pages' });
+    await expect(pager).toContainText('Page 1 of');
+    await pager.getByRole('link', { name: 'Next' }).click();
+    await expect(pager).toContainText('Page 2 of');
+    await expect(cards.first()).toBeVisible();
+    const onPageTwo = await cardHrefs(page);
+    expect(onPageTwo.length).toBeGreaterThan(0);
+    // A pager that links to the page it is already on would pass a count check and leave every
+    // car past page one unreachable. The cars themselves have to change.
+    expect(onPageTwo.filter((href) => onPageOne.includes(href))).toHaveLength(0);
+    const expectedSecond = new Set(second.items.map((v) => `/en/cars/${v.id}`));
+    for (const href of onPageTwo) expect(expectedSecond.has(href)).toBe(true);
+  });
+
+  test('every car page answers, and the values the source does not publish say so', async ({
+    page,
+    request,
+  }) => {
+    const all = await allCars(request);
+    // Every row in the catalogue answers on the route a shopper follows, over HTTP. This is the
+    // whole catalogue, not the first page: 108 cars on the imported dataset.
+    for (const car of all) {
+      const res = await request.get(`/en/cars/${car.id}`);
+      expect(res.status(), `/en/cars/${car.id} (${car.make} ${car.model})`).toBe(200);
+    }
+
+    // And a page of them is rendered in a browser, because a status is not a page: the heading
+    // has to name the car the API says that id is, and no value may arrive as null/undefined/NaN.
+    await page.goto('/en/cars');
+    const cards = page.locator('main a.card');
+    await expect(cards.first()).toBeVisible();
+    const hrefs = await cardHrefs(page);
+    expect(hrefs).toHaveLength(Math.min(all.length, PAGE_SIZE));
+    const byId = new Map(all.map((v) => [v.id, v]));
     let pagesWithUnknown = 0;
     for (const [i, href] of hrefs.entries()) {
-      await page.goto(href);
+      const car = byId.get(idOf(href));
+      expect(car, `${href} is not a car the API lists`).toBeTruthy();
+      const res = await page.goto(href);
+      expect(res?.status(), `${href} did not answer 200`).toBe(200);
       await expect(page.locator('h1')).toBeVisible();
+      // The heading is uppercased by the stylesheet, so the name is compared as the DOM holds it.
+      const heading = (await page.locator('h1').innerText()).toLowerCase();
+      expect(heading).toContain(`${car!.make} ${car!.model}`.toLowerCase());
       const body = await page.locator('main').innerText();
       expect(body).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
       if (body.includes('Not published by the manufacturer')) pagesWithUnknown += 1;
       if (i === 0) await shot(page, 'car-detail-en-1280');
     }
-    // the seed leaves at least one specification unpublished
+    // The imported rows are honestly partial: the manufacturers' pages leave values out, and the
+    // page says so rather than printing an empty cell.
     expect(pagesWithUnknown).toBeGreaterThan(0);
+  });
+
+  test('an Arabic name the manufacturer prints finds its cars', async ({ page, request }) => {
+    // كورولا is the name Toyota's Saudi page prints. The five-car seed held no Corolla and no
+    // Arabic name at all, so this only passes on the imported catalogue.
+    const arabic = await catalogue(request, { q: 'كورولا' });
+    expect(arabic.total).toBeGreaterThan(0);
+    const models = [...new Set(arabic.items.map((v) => v.model))];
+    expect(models).toContain('Corolla');
+    expect(models.every((m) => m === 'Corolla' || m === 'Corolla Cross')).toBe(true);
+
+    await page.goto(`/ar/cars?q=${encodeURIComponent('كورولا')}`);
+    const cards = page.locator('main a.card');
+    await expect(cards.first()).toBeVisible();
+    await expect(cards).toHaveCount(Math.min(arabic.total, PAGE_SIZE));
+    for (const text of await cards.allInnerTexts()) expect(text).toContain('كورولا');
   });
 
   test('unknown car id is a not-found from the route', async ({ page }) => {

@@ -84,7 +84,10 @@ export function StateBlock({
     <div className="state" data-tone={resolvedTone} data-state={kind} role="status">
       <span className="state-icon" aria-hidden="true">
         <svg
+          className="icon"
           viewBox="0 0 24 24"
+          width={24}
+          height={24}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.7"

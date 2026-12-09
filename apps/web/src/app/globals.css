@@ -1515,3 +1515,746 @@ svg {
   background: #fdeaea;
   color: var(--gap-danger);
 }
+
+/* =====================================================================
+ * Restored bands, chrome and page shell
+ *
+ * The design-match commit (06abe17) rewrote this stylesheet and, with it, lost
+ * the rules for classes the pages still render: the feature strip, the five
+ * home sections under it, the footer, the page shell, the prose pages, the
+ * loading skeletons and the offline band. Without a size an inline <svg> that
+ * has a viewBox paints at the width of its container, which is why the four
+ * feature icons came out at page width. The rules below are the Phase A
+ * identity styling those classes had, on the same tokens, plus the one sizing
+ * rule every icon in src/ now carries.
+ * ===================================================================== */
+
+/* ---- Icons ----
+ * Every inline icon carries a class and its own width and height attributes;
+ * scripts/icon-sizing.test.mjs fails the build if a new <svg> arrives without
+ * both. .icon is the 24px line-icon default, the .icon-* classes are the few
+ * larger sizes, and .icon-word keeps the 132x36 proportions of the option
+ * diagrams. */
+.icon {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  max-width: 100%;
+}
+.icon-18 {
+  width: 18px;
+  height: 18px;
+}
+.icon-20 {
+  width: 20px;
+  height: 20px;
+}
+.icon-28 {
+  width: 28px;
+  height: 28px;
+}
+.icon-32 {
+  width: 32px;
+  height: 32px;
+}
+.icon-word {
+  display: block;
+  flex: none;
+  width: 132px;
+  height: 36px;
+  max-width: 100%;
+}
+
+/* ---- The four-feature strip ----
+ * Four cards on the same surface as the rest of the site: a small tinted tile
+ * holding the line icon, the title and one line of description. */
+.features {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: var(--w-maxw);
+  margin: 0 auto;
+  padding: var(--gap-space-6) var(--w-gutter);
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.feature-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--gap-radius);
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.feature-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.features .f-t {
+  display: block;
+  font-size: var(--gap-text-base);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gap-fg);
+}
+.features .f-s {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--gap-text-xs);
+  line-height: 1.5;
+  color: var(--gap-fg-dim);
+}
+
+/* ---- The home section bands ---- */
+.sec {
+  padding: var(--gap-space-9) 0;
+  border-top: 1px solid var(--gap-line);
+}
+.sec:first-of-type {
+  border-top: 0;
+}
+.sec-head {
+  max-width: 680px;
+}
+.sec-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: none;
+}
+.sec-head .num {
+  font-family: var(--w-font-mono);
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.16em;
+  color: var(--gap-accent-text);
+}
+.sec-head .label {
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+  margin-inline-start: 12px;
+}
+.sec-head h2 {
+  position: relative;
+  display: inline-block;
+  margin: 16px 0 0;
+  padding-bottom: 14px;
+  font-family: var(--w-font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.12;
+  color: var(--gap-navy-800);
+}
+.sec-head h2::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-accent);
+}
+.sec-head p {
+  margin: 14px 0 0;
+  font-size: var(--gap-text-base);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+  max-width: 56ch;
+}
+.sec-head > p:first-child {
+  margin: 0;
+}
+
+/* The pill link beside a section heading. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  padding: 0 20px;
+  background: var(--gap-surface);
+  color: var(--gap-accent-text);
+  font-weight: 600;
+  font-size: var(--gap-text-sm);
+  transition:
+    border-color var(--gap-dur) var(--gap-ease),
+    background-color var(--gap-dur) var(--gap-ease);
+}
+.pill:hover {
+  border-color: var(--gap-accent-text);
+  background: var(--gap-accent-soft);
+}
+.pill .chev {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- The five section tiles ---- */
+.cards5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.sec-card {
+  min-width: 0;
+}
+.sec-card-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  aspect-ratio: 2.2 / 1;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background:
+    radial-gradient(90% 80% at 15% 0%, rgb(29 107 251 / 16%), rgb(29 107 251 / 0%) 60%),
+    linear-gradient(160deg, var(--gap-surface), var(--gap-surface-2));
+  box-shadow: var(--gap-shadow-sm);
+  text-decoration: none;
+  transition:
+    box-shadow var(--gap-dur) var(--gap-ease),
+    border-color var(--gap-dur) var(--gap-ease),
+    transform var(--gap-dur) var(--gap-ease);
+}
+.sec-card-link:hover {
+  border-color: var(--gap-accent-soft-line);
+  box-shadow: var(--gap-shadow);
+  transform: translateY(-2px);
+}
+/* The tile's own photograph sits behind the label, so the label always reads. */
+.sec-card-link img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+.sec-label {
+  position: relative;
+  font-weight: 700;
+  font-size: var(--gap-text-base);
+  line-height: 1.3;
+  color: var(--gap-navy-800);
+}
+
+/* ---- Catalog: the brands the catalogue actually holds ---- */
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.brand-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 22px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.bn {
+  font-family: var(--gap-font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--gap-navy-800);
+}
+.brand-item em {
+  font-style: normal;
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gap-accent-text);
+}
+
+/* ---- Studio cards ---- */
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.grid4 article {
+  padding: 22px 20px 26px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.grid4 .k {
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gap-accent-text);
+}
+.grid4 h3 {
+  margin: 12px 0 0;
+  font-family: var(--w-font-display);
+  font-weight: 600;
+  font-size: var(--gap-text-lg);
+  line-height: 1.25;
+  color: var(--gap-navy-800);
+}
+.grid4 p {
+  margin: 10px 0 0;
+  font-size: var(--gap-text-sm);
+  line-height: 1.7;
+  color: var(--gap-fg-dim);
+}
+
+/* Option previews: every option card shows the thing it sells. */
+.thumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  margin-bottom: 18px;
+  color: var(--gap-fg-dim);
+}
+.thumb svg {
+  display: block;
+}
+
+/* ---- Modifications: the part categories ---- */
+.partrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+}
+.partrow li {
+  display: inline-flex;
+}
+.partrow span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-md);
+  letter-spacing: 0.04em;
+  color: var(--gap-navy-800);
+}
+
+/* ---- Garage band ---- */
+.garage-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gap-space-7);
+  flex-wrap: wrap;
+}
+
+/* ---- The page shell the information pages sit in ---- */
+.page {
+  padding-top: var(--gap-space-7);
+  padding-bottom: var(--gap-space-8);
+}
+.page h1 {
+  font-family: var(--w-font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.12;
+  color: var(--gap-navy-800);
+  margin: 0 0 16px;
+}
+.page h2 {
+  font-size: var(--gap-text-xl);
+  margin: 32px 0 12px;
+  color: var(--gap-navy-800);
+}
+.page h3 {
+  font-size: var(--gap-text-md);
+  margin: 24px 0 8px;
+  color: var(--gap-navy-800);
+}
+.page p {
+  max-width: 72ch;
+  color: var(--gap-fg);
+}
+.lead {
+  margin: 0 0 var(--gap-space-5);
+  font-size: var(--gap-text-md);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+  max-width: 68ch;
+}
+.prose section {
+  padding-top: var(--gap-space-5);
+  border-top: 1px solid var(--gap-line);
+  margin-top: var(--gap-space-5);
+}
+.prose section:first-of-type {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.prose h2 {
+  margin: 0 0 10px;
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-lg);
+  color: var(--gap-navy-800);
+}
+.prose p {
+  margin: 0;
+  font-size: var(--gap-text-base);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg);
+  max-width: 72ch;
+}
+.prose .btn {
+  margin-top: var(--gap-space-5);
+}
+.card {
+  display: block;
+  background: var(--gap-surface);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  padding: 18px;
+  box-shadow: var(--gap-shadow-sm);
+  color: inherit;
+  transition:
+    border-color var(--gap-dur) var(--gap-ease),
+    box-shadow var(--gap-dur) var(--gap-ease);
+}
+.card:hover {
+  border-color: var(--gap-accent-soft-line);
+  box-shadow: var(--gap-shadow);
+}
+.credits li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+/* An honest notice: the same warm tint the identity uses for "not measured". */
+.note {
+  display: inline-block;
+  background: var(--gap-warning-soft);
+  border: 1px solid #f0d9a8;
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-warning); /* 6.61:1 on its own tint */
+  padding: 6px 12px;
+  font-size: var(--gap-text-sm);
+}
+/* Paint finishes, drawn from the swatch the option card carries. */
+.sw {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--gap-line-strong);
+}
+.sw-gloss {
+  background-image: linear-gradient(
+    150deg,
+    rgb(255 255 255 / 55%),
+    rgb(255 255 255 / 0%) 46%,
+    rgb(255 255 255 / 10%) 100%
+  );
+}
+.sw-metallic {
+  background-image:
+    linear-gradient(150deg, rgb(255 255 255 / 60%), rgb(255 255 255 / 0%) 50%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 16%) 0 1px, rgb(0 0 0 / 12%) 1px 2px);
+}
+.sw-matte {
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%);
+}
+.admin-login {
+  max-width: 420px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+/* ---- Footer ---- */
+.site-foot {
+  margin-top: var(--gap-space-9);
+  border-top: 1px solid var(--gap-line);
+  background: var(--gap-surface);
+}
+.site-foot-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: var(--gap-space-6);
+  padding: var(--gap-space-8) 0 var(--gap-space-6);
+}
+.site-foot-note {
+  margin: 14px 0 0;
+  max-width: 42ch;
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.site-foot-col h2 {
+  margin: 0 0 12px;
+  font-size: var(--gap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+}
+.site-foot-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.site-foot-col a,
+.site-foot-col button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-base);
+  color: var(--gap-fg);
+  cursor: pointer;
+  text-align: start;
+}
+.site-foot-col a:hover {
+  color: var(--gap-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-foot-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--gap-line);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.site-foot-langs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-foot-langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+  color: var(--gap-fg);
+}
+.site-foot-langs a[aria-current='true'] {
+  border-color: var(--gap-accent);
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.site-foot-langs a:hover {
+  border-color: var(--gap-accent-text);
+  color: var(--gap-accent-text);
+}
+[dir='rtl'] .site-foot-langs a {
+  font-family: var(--w-font-body);
+}
+
+/* ---- Loading skeletons ---- */
+.skeleton {
+  border-radius: var(--gap-radius-lg);
+  background: linear-gradient(
+    90deg,
+    var(--gap-surface-2),
+    var(--gap-surface-3),
+    var(--gap-surface-2)
+  );
+  background-size: 200% 100%;
+  animation: vshimmer 1.4s linear infinite;
+}
+.skeleton-line {
+  height: 14px;
+  border-radius: var(--gap-radius-pill);
+  margin-block: 10px;
+}
+.skeleton-card {
+  height: 220px;
+}
+.skeleton-hero {
+  height: 320px;
+  margin-block-end: var(--gap-space-6);
+}
+@keyframes vshimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---- Offline notice: a fixed, dismissible band, never a page-blocking overlay ---- */
+.offline-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--gap-navy-800);
+  color: var(--gap-fg-inverse);
+  font-size: var(--gap-text-sm);
+  box-shadow: var(--gap-shadow-lg);
+}
+.offline-bar[hidden] {
+  display: none;
+}
+.offline-bar svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gap-inverse-accent);
+}
+
+@media (max-width: 1080px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .site-foot-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .sec-card:first-child {
+    grid-column: 1 / -1;
+  }
+  .sec-card:first-child .sec-card-link {
+    aspect-ratio: 16 / 7;
+  }
+  .sec {
+    padding: var(--gap-space-7) 0;
+  }
+}
+@media (max-width: 760px) {
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .grid4,
+  .brands {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cards5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec-card:first-child .sec-card-link {
+    aspect-ratio: 2.2 / 1;
+  }
+  .garage-row {
+    align-items: flex-start;
+  }
+  .site-foot-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap-space-5);
+    padding-top: var(--gap-space-6);
+  }
+  .site-foot-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---- RTL: the restored bands in Arabic ----
+ * Arabic keeps its own metrics: no letter-spacing and no uppercase on these
+ * labels, and a looser line height on the section headings. */
+[dir='rtl'] .label,
+[dir='rtl'] .num,
+[dir='rtl'] .brand-item em,
+[dir='rtl'] .grid4 .k,
+[dir='rtl'] .site-foot-brand,
+[dir='rtl'] .site-foot-col h2,
+[dir='rtl'] .partrow span,
+[dir='rtl'] .bn {
+  letter-spacing: 0;
+  text-transform: none;
+}
+[dir='rtl'] .sec-head h2 {
+  line-height: 1.3;
+}
+[dir='rtl'] .sec-head p {
+  line-height: 1.9;
+}
+
+/* The header has to fit a 320px viewport as well as the design's 390: the mark
+ * steps down and the two pills tighten, so nothing pushes the document sideways.
+ * The language pill keeps its visible word (WCAG 2.5.3, label in name). */
+@media (max-width: 760px) {
+  .brand {
+    font-size: 22px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 36px;
+    height: 15px;
+  }
+  .top .inner {
+    gap: 8px;
+  }
+  .lang,
+  .mmenu summary {
+    padding: 0 12px;
+  }
+}

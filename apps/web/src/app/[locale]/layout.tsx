@@ -135,7 +135,14 @@ export default async function LocaleLayout({
                   lang={other}
                   dir={otherDir}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <svg
+                    className="icon"
+                    viewBox="0 0 24 24"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    focusable="false"
+                  >
                     <circle
                       cx="12"
                       cy="12"

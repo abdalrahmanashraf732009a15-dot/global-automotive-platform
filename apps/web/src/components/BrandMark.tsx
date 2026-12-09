@@ -10,7 +10,7 @@
 export function BrandMark() {
   return (
     <>
-      <svg viewBox="0 0 46 19" aria-hidden="true" focusable="false">
+      <svg className="brand-mark" viewBox="0 0 46 19" width={46} height={19} aria-hidden="true" focusable="false">
         <path
           d="M2.4 15.2c0-1.6 1.2-2.3 3.2-2.6l5-.7c2.8-3.7 6.4-5.6 10.4-5.6 4.2 0 7.6 1.8 10 4.8l7.4 1.3c3.2.5 5.2 1.2 5.2 3"
           fill="none"

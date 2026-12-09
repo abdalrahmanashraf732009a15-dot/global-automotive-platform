@@ -30,7 +30,10 @@ export function OfflineNotice({ message }: { message: string }) {
   return (
     <div className="offline-bar" role="status" aria-live="polite" hidden={!offline}>
       <svg
+        className="icon icon-18"
         viewBox="0 0 24 24"
+        width={18}
+        height={18}
         fill="none"
         stroke="currentColor"
         strokeWidth="1.7"

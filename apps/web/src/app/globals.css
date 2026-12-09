@@ -779,6 +779,16 @@ svg {
     grid-column: 1 / -1;
   }
 }
+@media (max-width: 560px) {
+  /* The price field's value is a phrase, not a word, so it takes the full row
+     under the two short fields; the button keeps its own row. */
+  .hero-search {
+    gap: 10px;
+  }
+  .hero-search .hs-field:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 760px) {
   .vehgrid {
     grid-template-columns: minmax(0, 1fr);
@@ -3362,4 +3372,43 @@ body:has(.studio-dark) {
 body:has(.studio-dark) .page,
 body:has(.studio-dark) .wrap {
   background: transparent;
+}
+
+/* ---- Home: the five service tiles on a phone ----
+ * One tile per row made a long run of tall, near-empty cards with only a title
+ * (owner audit, 2026-12-09). Two up keeps the band a band, and the photograph is
+ * strong enough to read as a picture rather than a tint. Declared at the end of
+ * the sheet so it wins over the base .cards5 rule, which is later in the file
+ * than the other phone blocks. */
+@media (max-width: 760px) {
+  .cards5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .sec-card-link {
+    aspect-ratio: 1.45 / 1;
+    padding: 12px;
+  }
+  .sec-card-link img {
+    opacity: 0.55;
+  }
+  .sec-label {
+    font-size: var(--gap-text-sm);
+  }
+  .hero-inner {
+    padding-block: var(--gap-space-6);
+    gap: var(--gap-space-5);
+  }
+}
+
+/* At 320 a two-column search leaves 97px a field, which cuts the label. One
+   field per row from 400 down. */
+@media (max-width: 400px) {
+  .hero-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-search .hs-field:nth-of-type(3) {
+    grid-column: auto;
+  }
 }

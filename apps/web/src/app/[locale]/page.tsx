@@ -77,6 +77,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   /* The marques the row shows are the ones the catalogue actually holds, in the
      order the catalogue returns them. Nothing is listed that has no record. */
   const makes = [...new Set(vehicles.map((v) => v.make))];
+  /* The third number is counted, not claimed: it is how many distinct data
+     sources the records behind these cars actually cite. A printed "100%" was a
+     coverage claim with no definition behind it (owner audit, 2026-12-09). */
+  const sourceCount = new Set(
+    details.flatMap((d) => (d?.sources ?? []).map((src) => src.name).filter(Boolean)),
+  ).size;
 
   const thumbs = [
     <PaintSwatches key="paint" label={t('thumbs.paint')} />,
@@ -160,10 +166,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <b>{makes.length}</b>
                 <span>{ui('statBrands')}</span>
               </li>
-              <li>
-                <b>100%</b>
-                <span>{ui('statSources')}</span>
-              </li>
+              {sourceCount > 0 ? (
+                <li>
+                  <b>{sourceCount}</b>
+                  <span>{ui('statSources')}</span>
+                </li>
+              ) : null}
             </ul>
           </div>
 

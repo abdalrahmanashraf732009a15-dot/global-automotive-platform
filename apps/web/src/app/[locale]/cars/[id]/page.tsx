@@ -104,14 +104,16 @@ export default async function Car({ params }: P) {
         <figure className="cargallery">
           <div className="cargallery-main">
             <VehiclePhoto
-              photo={vehiclePhoto(v.id)}
+              photo={vehiclePhoto(v)}
               alt={`${v.year} ${v.make} ${v.model}`}
               make={v.make}
               model={v.model}
               missingLabel={t('galleryMissing')}
             />
           </div>
-          {vehiclePhoto(v.id) ? <figcaption className="cargallery-note">{t('illustrative')}</figcaption> : null}
+          {vehiclePhoto(v) ? (
+            <figcaption className="cargallery-note">{t('illustrative')}</figcaption>
+          ) : null}
         </figure>
 
         <div className="carside">
@@ -131,14 +133,11 @@ export default async function Car({ params }: P) {
             <span>{t('priceLabel')}</span>
             <b>{ui('priceUnavailable')}</b>
           </p>
+          {/* Garage and compare are deferred from Phase 1, so this page offers the
+              one action that works today: take the car into the studio. A button
+              that opens a deferred page is worse than no button. */}
           <div className="carside-actions">
-            <Link className="btn primary" href={`/${locale}/garage`}>
-              {t('addGarage')}
-            </Link>
-            <Link className="btn ghost" href={`/${locale}/cars/compare`}>
-              {t('compare')}
-            </Link>
-            <Link className="btn ghost" href={`/${locale}/studio`}>
+            <Link className="btn primary" href={`/${locale}/studio`}>
               {t('customize')}
             </Link>
           </div>
@@ -215,7 +214,7 @@ export default async function Car({ params }: P) {
               <li className="vehcard" key={x.id}>
                 <Link className="vehcard-media" href={`/${locale}/cars/${x.id}`}>
                   <VehiclePhoto
-                    photo={vehiclePhoto(x.id)}
+                    photo={vehiclePhoto(x)}
                     alt={`${x.year} ${x.make} ${x.model}`}
                     make={x.make}
                     model={x.model}

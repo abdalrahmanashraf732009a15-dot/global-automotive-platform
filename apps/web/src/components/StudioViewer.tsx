@@ -860,68 +860,74 @@ export default function StudioViewer({ labels }: Props) {
       )}
       <aside className="studio-panel" aria-label={labels.paint}>
         <div className="studio-fields">
-        <label>
-          {labels.model}{' '}
-          <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
-            <option value="coupe">{labels.coupe}</option>
-            <option value="suv">{labels.suv}</option>
-            <option value="test_sport_001">{labels.testSport}</option>
-            <option value="test_suv_001">{labels.testSuv}</option>
-          </select>
-        </label>
-        <label>
-          {labels.paint}{' '}
-          <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
-            {PAINTS.map((p, i) => (
-              <option key={p.key} value={i}>
-                {labels.paints[p.key] ?? p.key}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {labels.wheels}{' '}
-          <select style={sel} value={wheels} onChange={(e) => setWheels(e.target.value as Wheels)}>
-            <option value="original">{labels.wheelOriginal}</option>
-            <option value="aero">{labels.wheelAero}</option>
-            <option value="spoke">{labels.wheelSpoke}</option>
-          </select>
-        </label>
-        <label>
-          {labels.env}{' '}
-          <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
-            <option value="studio">{labels.envStudio}</option>
-            <option value="outdoor">{labels.envOutdoor}</option>
-          </select>
-        </label>
-        <label>
-          {labels.quality}{' '}
-          <select
-            style={sel}
-            value={quality}
-            onChange={(e) => setQuality(e.target.value as Quality)}
-          >
-            <option value="auto">{labels.qAuto}</option>
-            <option value="low">{labels.qLow}</option>
-            <option value="medium">{labels.qMedium}</option>
-            <option value="high">{labels.qHigh}</option>
-          </select>
-        </label>
-        <label>
-          {labels.lod}{' '}
-          <select
-            style={sel}
-            value={String(lodSel)}
-            onChange={(e) => setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))}
-          >
-            <option value="auto">{labels.lodAuto}</option>
-            {([0, 1, 2] as const).map((n) => (
-              <option key={n} value={n}>
-                {[labels.qHigh, labels.qMedium, labels.qLow][n]}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label>
+            {labels.model}{' '}
+            <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
+              <option value="coupe">{labels.coupe}</option>
+              <option value="suv">{labels.suv}</option>
+              <option value="test_sport_001">{labels.testSport}</option>
+              <option value="test_suv_001">{labels.testSuv}</option>
+            </select>
+          </label>
+          <label>
+            {labels.paint}{' '}
+            <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+              {PAINTS.map((p, i) => (
+                <option key={p.key} value={i}>
+                  {labels.paints[p.key] ?? p.key}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {labels.wheels}{' '}
+            <select
+              style={sel}
+              value={wheels}
+              onChange={(e) => setWheels(e.target.value as Wheels)}
+            >
+              <option value="original">{labels.wheelOriginal}</option>
+              <option value="aero">{labels.wheelAero}</option>
+              <option value="spoke">{labels.wheelSpoke}</option>
+            </select>
+          </label>
+          <label>
+            {labels.env}{' '}
+            <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
+              <option value="studio">{labels.envStudio}</option>
+              <option value="outdoor">{labels.envOutdoor}</option>
+            </select>
+          </label>
+          <label>
+            {labels.quality}{' '}
+            <select
+              style={sel}
+              value={quality}
+              onChange={(e) => setQuality(e.target.value as Quality)}
+            >
+              <option value="auto">{labels.qAuto}</option>
+              <option value="low">{labels.qLow}</option>
+              <option value="medium">{labels.qMedium}</option>
+              <option value="high">{labels.qHigh}</option>
+            </select>
+          </label>
+          <label>
+            {labels.lod}{' '}
+            <select
+              style={sel}
+              value={String(lodSel)}
+              onChange={(e) =>
+                setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))
+              }
+            >
+              <option value="auto">{labels.lodAuto}</option>
+              {([0, 1, 2] as const).map((n) => (
+                <option key={n} value={n}>
+                  {[labels.qHigh, labels.qMedium, labels.qLow][n]}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </aside>
       {glState === null ? (

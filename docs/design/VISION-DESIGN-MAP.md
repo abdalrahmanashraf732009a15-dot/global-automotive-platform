@@ -3,20 +3,20 @@
 Source: `VISION-design-reference.pdf`, 12 pages, each one a 1344x756 image with no text
 layer. Page order confirmed by reading every page.
 
-| # | Design page | Route in this repo | State today |
-| --- | --- | --- | --- |
-| 1 | Home — "THE WORLD OF AUTOMOTIVE, REIMAGINED." | `/[locale]` | Exists. Dark hero, search box, stats, brand row, featured tabs and cards are in place (commit `06abe17`). Needs the design's car photographs and a pixel pass. |
-| 2 | Explore Cars | `/[locale]/cars` | Exists. Search, category tabs, filter rail, grid, sorting, pagination. Needs the design's thumbnails and a pixel pass. |
-| 3 | Compare Vehicles | `/[locale]/cars/compare` | Exists (new). Selection cards, highlight-differences, sectioned table. Needs thumbnails and a pixel pass. |
-| 4 | Explore Global Automotive Markets | none | **No route.** The markets data exists in the database (2 markets) but there is no page. |
-| 5 | Car page — Aero GT EV 2025 | `/[locale]/cars/[id]` | Exists. Gallery slot, price block, three actions, numbers row, tabs, similar vehicles. Needs the design's gallery images. |
-| 6 | Workshops & Services | none | **No route.** There is a generic `/services` page; it is not the workshops marketplace in the design, and there is no workshops table yet (Phase B item 1). |
-| 7 | Customization Studio (dark) | `/[locale]/studio` | Exists. The studio is its own dark surface; the rest of the site stays light. |
-| 8 | My Garage | none | **No route.** "My Garage" is only a band on the home page. |
-| 9 | Dealers & Showrooms | none | **No route.** No sellers or dealers data yet (0 sellers in the database). |
-| 10 | Community | none | **No route.** The earlier directive excluded accounts and community from Phase 1; the new design includes the page. |
-| 11 | Account Settings | none | **No route.** Auth exists (login, sessions) but there is no settings page. |
-| 12 | Login / Sign up | `/[locale]/login` | Exists. |
+| #   | Design page                                   | Route in this repo       | State today                                                                                                                                                    |
+| --- | --------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Home — "THE WORLD OF AUTOMOTIVE, REIMAGINED." | `/[locale]`              | Exists. Dark hero, search box, stats, brand row, featured tabs and cards are in place (commit `06abe17`). Needs the design's car photographs and a pixel pass. |
+| 2   | Explore Cars                                  | `/[locale]/cars`         | Exists. Search, category tabs, filter rail, grid, sorting, pagination. Needs the design's thumbnails and a pixel pass.                                         |
+| 3   | Compare Vehicles                              | `/[locale]/cars/compare` | Exists (new). Selection cards, highlight-differences, sectioned table. Needs thumbnails and a pixel pass.                                                      |
+| 4   | Explore Global Automotive Markets             | none                     | **No route.** The markets data exists in the database (2 markets) but there is no page.                                                                        |
+| 5   | Car page — Aero GT EV 2025                    | `/[locale]/cars/[id]`    | Exists. Gallery slot, price block, three actions, numbers row, tabs, similar vehicles. Needs the design's gallery images.                                      |
+| 6   | Workshops & Services                          | none                     | **No route.** There is a generic `/services` page; it is not the workshops marketplace in the design, and there is no workshops table yet (Phase B item 1).    |
+| 7   | Customization Studio (dark)                   | `/[locale]/studio`       | Exists. The studio is its own dark surface; the rest of the site stays light.                                                                                  |
+| 8   | My Garage                                     | none                     | **No route.** "My Garage" is only a band on the home page.                                                                                                     |
+| 9   | Dealers & Showrooms                           | none                     | **No route.** No sellers or dealers data yet (0 sellers in the database).                                                                                      |
+| 10  | Community                                     | none                     | **No route.** The earlier directive excluded accounts and community from Phase 1; the new design includes the page.                                            |
+| 11  | Account Settings                              | none                     | **No route.** Auth exists (login, sessions) but there is no settings page.                                                                                     |
+| 12  | Login / Sign up                               | `/[locale]/login`        | Exists.                                                                                                                                                        |
 
 ## Conflicts that need the owner's word
 

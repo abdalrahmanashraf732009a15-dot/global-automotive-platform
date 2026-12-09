@@ -22,7 +22,7 @@ pictures appear.
    > side, camera at headlight height, whole car in frame. Soft large-softbox
    > studio lighting, dark charcoal-to-black gradient background, dark polished
    > floor with a faint reflection. Accurate details: `<doors, grille, wing,
-   > wheels>`. No text, no lettering, no number plate, no watermark, no people, no
+wheels>`. No text, no lettering, no number plate, no watermark, no people, no
    > exaggerated shadows. The badge area is a plain smooth surface with no legible
    > emblem.
 
@@ -43,7 +43,7 @@ pictures appear.
    id, file, prompt, size) and to `PHOTOS` in `apps/web/src/lib/vehicle-photos.ts`
    with a plain `alt` describing the car.
 7. Crop check: cards render at 16:10 and the images are 16:9, so `object-fit:
-   cover` trims about 5% from each side. If that cuts the nose, a wheel or a rear
+cover` trims about 5% from each side. If that cuts the nose, a wheel or a rear
    wing, set `objectPosition` for that image.
 8. Run `pnpm typecheck`, `pnpm lint`, the production build and
    `node apps/web/scripts/axe.mjs`.

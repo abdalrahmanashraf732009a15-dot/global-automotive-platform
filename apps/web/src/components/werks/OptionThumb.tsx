@@ -37,7 +37,14 @@ export function PaintSwatches({ label }: { label: string }) {
 
 function Wheel({ kind }: { kind: 'original' | 'aero' | 'spoke' }) {
   return (
-    <svg className="icon icon-32" viewBox="0 0 28 28" width="32" height="32" aria-hidden="true" focusable="false">
+    <svg
+      className="icon icon-32"
+      viewBox="0 0 28 28"
+      width="32"
+      height="32"
+      aria-hidden="true"
+      focusable="false"
+    >
       <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" strokeWidth="1.4" />
       {kind === 'original' &&
         Array.from({ length: 10 }, (_, i) => {
@@ -105,7 +112,14 @@ export function WheelSet({ label }: { label: string }) {
 export function HeightSteps({ label }: { label: string }) {
   return (
     <div className="thumb" role="img" aria-label={label}>
-      <svg className="icon-word" viewBox="0 0 132 36" width="132" height="36" aria-hidden="true" focusable="false">
+      <svg
+        className="icon-word"
+        viewBox="0 0 132 36"
+        width="132"
+        height="36"
+        aria-hidden="true"
+        focusable="false"
+      >
         <line x1="0" y1="33" x2="132" y2="33" stroke="currentColor" strokeWidth="1" opacity="0.5" />
         {[0, 1, 2].map((i) => {
           const x = 3 + i * 44;
@@ -145,7 +159,14 @@ export function HeightSteps({ label }: { label: string }) {
 
 function PartGlyph({ kind }: { kind: 'wheel' | 'suspension' | 'brake' | 'exhaust' }) {
   return (
-    <svg className="icon icon-28" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+    <svg
+      className="icon icon-28"
+      viewBox="0 0 24 24"
+      width="28"
+      height="28"
+      aria-hidden="true"
+      focusable="false"
+    >
       {kind === 'wheel' && (
         <>
           <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.3" />

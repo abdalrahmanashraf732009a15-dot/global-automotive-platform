@@ -191,7 +191,7 @@ export default async function Page({
                 <li key={v.id}>
                   <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                     <VehiclePhoto
-                      photo={vehiclePhoto(v.id)}
+                      photo={vehiclePhoto(v)}
                       alt={`${v.year} ${v.make} ${v.model}`}
                       make={v.make}
                       model={v.model}

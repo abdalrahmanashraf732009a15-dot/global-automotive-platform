@@ -115,8 +115,7 @@ export function CompareBoard({
     const values = cars.map((c) => c[f.key] ?? null);
     const differs = new Set(values.map((v) => String(v ?? ''))).size > 1;
     const numbers = values.filter((v): v is number => typeof v === 'number');
-    const best =
-      HIGHER_IS_BETTER.has(f.key) && numbers.length >= 2 ? Math.max(...numbers) : null;
+    const best = HIGHER_IS_BETTER.has(f.key) && numbers.length >= 2 ? Math.max(...numbers) : null;
     return { ...f, values, differs, best };
   });
 
@@ -161,7 +160,7 @@ export function CompareBoard({
           <li className="cmp-card" key={c.id}>
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
-                photo={vehiclePhoto(c.id)}
+                photo={vehiclePhoto(c)}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}
                 model={c.model}

@@ -220,73 +220,73 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
           )
         ) : (
           <>
-          <ul className="vehgrid cat-grid">
-            {visible.map((v) => {
-              const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
-              return (
-                <li className="vehcard" key={v.id}>
-                  <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
-                    <VehiclePhoto
-                      photo={vehiclePhoto(v.id)}
-                      alt={`${v.year} ${v.make} ${v.model}`}
-                      make={v.make}
-                      model={v.model}
-                      missingLabel={ui('noImage')}
-                    />
-                  </Link>
-                  <div className="vehcard-body">
-                    <p className="vehcard-badges">
-                      <span dir="ltr">{v.year}</span>
-                      {v.bodyStyle ? <span>{v.bodyStyle}</span> : null}
-                    </p>
-                    <h2>
-                      <Link href={`/${locale}/cars/${v.id}`}>
-                        <bdi>
-                          {v.make} {v.model}
-                        </bdi>
-                      </Link>
-                    </h2>
-                    <p className="vehcard-trim">
-                      <bdi>{v.trim}</bdi>
-                    </p>
-                    <ul className="vehcard-specs">
-                      <li>
-                        <b dir="ltr">{v.powerHp ?? '—'}</b>
-                        <span>hp</span>
-                      </li>
-                      <li>
-                        <b dir="ltr">{v.torqueNm ?? '—'}</b>
-                        <span>Nm</span>
-                      </li>
-                      <li>
-                        <b dir="ltr">{v.displacementCc ?? '—'}</b>
-                        <span>cc</span>
-                      </li>
-                    </ul>
-                    <p className="vehcard-price">{ui('priceUnavailable')}</p>
-                    <div className="vehcard-foot">
-                      <LevelBadge
-                        level={v.contentLevel}
-                        label={t('level', { level: v.contentLevel })}
+            <ul className="vehgrid cat-grid">
+              {visible.map((v) => {
+                const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
+                return (
+                  <li className="vehcard" key={v.id}>
+                    <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
+                      <VehiclePhoto
+                        photo={vehiclePhoto(v)}
+                        alt={`${v.year} ${v.make} ${v.model}`}
+                        make={v.make}
+                        model={v.model}
+                        missingLabel={ui('noImage')}
                       />
-                      <Badge tone="verified">{t('verified')}</Badge>
-                      {c ? (
-                        <span className="spec-count" dir="ltr">
-                          {c.filled}/{c.total} {t('specsComplete')}
-                        </span>
-                      ) : null}
-                    </div>
-                    <Link className="btn ghost vehcard-cta" href={`/${locale}/cars/${v.id}`}>
-                      {ui('viewDetails')}
                     </Link>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          {visible.some((v) => vehiclePhoto(v.id)) ? (
-            <p className="grid-note">{ui('illustrative')}</p>
-          ) : null}
+                    <div className="vehcard-body">
+                      <p className="vehcard-badges">
+                        <span dir="ltr">{v.year}</span>
+                        {v.bodyStyle ? <span>{v.bodyStyle}</span> : null}
+                      </p>
+                      <h2>
+                        <Link href={`/${locale}/cars/${v.id}`}>
+                          <bdi>
+                            {v.make} {v.model}
+                          </bdi>
+                        </Link>
+                      </h2>
+                      <p className="vehcard-trim">
+                        <bdi>{v.trim}</bdi>
+                      </p>
+                      <ul className="vehcard-specs">
+                        <li>
+                          <b dir="ltr">{v.powerHp ?? '—'}</b>
+                          <span>hp</span>
+                        </li>
+                        <li>
+                          <b dir="ltr">{v.torqueNm ?? '—'}</b>
+                          <span>Nm</span>
+                        </li>
+                        <li>
+                          <b dir="ltr">{v.displacementCc ?? '—'}</b>
+                          <span>cc</span>
+                        </li>
+                      </ul>
+                      <p className="vehcard-price">{ui('priceUnavailable')}</p>
+                      <div className="vehcard-foot">
+                        <LevelBadge
+                          level={v.contentLevel}
+                          label={t('level', { level: v.contentLevel })}
+                        />
+                        <Badge tone="verified">{t('verified')}</Badge>
+                        {c ? (
+                          <span className="spec-count" dir="ltr">
+                            {c.filled}/{c.total} {t('specsComplete')}
+                          </span>
+                        ) : null}
+                      </div>
+                      <Link className="btn ghost vehcard-cta" href={`/${locale}/cars/${v.id}`}>
+                        {ui('viewDetails')}
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {visible.some((v) => vehiclePhoto(v)) ? (
+              <p className="grid-note">{ui('illustrative')}</p>
+            ) : null}
           </>
         )}
 

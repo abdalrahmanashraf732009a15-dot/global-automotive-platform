@@ -7,16 +7,8 @@
       "page": 1,
       "page_name": "Home",
       "used_for": "hero stage, right side",
-      "box": [
-        648,
-        169,
-        1003,
-        327
-      ],
-      "size": [
-        355,
-        158
-      ],
+      "box": [648, 169, 1003, 327],
+      "size": [355, 158],
       "vehicle": "Aero-GT EV (blue supercar, design fiction)"
     },
     {
@@ -24,16 +16,8 @@
       "page": 1,
       "page_name": "Home",
       "used_for": "Featured Vehicles card 1",
-      "box": [
-        378,
-        595,
-        514,
-        674
-      ],
-      "size": [
-        136,
-        79
-      ],
+      "box": [378, 595, 514, 674],
+      "size": [136, 79],
       "vehicle": "Aero-GT EV"
     },
     {
@@ -41,16 +25,8 @@
       "page": 1,
       "page_name": "Home",
       "used_for": "Featured Vehicles card 2",
-      "box": [
-        529,
-        595,
-        668,
-        674
-      ],
-      "size": [
-        139,
-        79
-      ],
+      "box": [529, 595, 668, 674],
+      "size": [139, 79],
       "vehicle": "Apex Horizon (dark SUV)"
     },
     {
@@ -58,16 +34,8 @@
       "page": 1,
       "page_name": "Home",
       "used_for": "Featured Vehicles card 3",
-      "box": [
-        684,
-        595,
-        814,
-        674
-      ],
-      "size": [
-        130,
-        79
-      ],
+      "box": [684, 595, 814, 674],
+      "size": [130, 79],
       "vehicle": "Stryker S9 (blue supercar)"
     },
     {
@@ -75,16 +43,8 @@
       "page": 1,
       "page_name": "Home",
       "used_for": "Featured Vehicles card 4",
-      "box": [
-        834,
-        595,
-        952,
-        674
-      ],
-      "size": [
-        118,
-        79
-      ],
+      "box": [834, 595, 952, 674],
+      "size": [118, 79],
       "vehicle": "Zenith E-Series (blue sedan)"
     },
     {
@@ -92,16 +52,8 @@
       "page": 2,
       "page_name": "Explore Cars",
       "used_for": "explore grid card 1 in the design",
-      "box": [
-        505,
-        250,
-        668,
-        356
-      ],
-      "size": [
-        163,
-        106
-      ],
+      "box": [505, 250, 668, 356],
+      "size": [163, 106],
       "vehicle": "Aero-GT EV"
     },
     {
@@ -109,16 +61,8 @@
       "page": 2,
       "page_name": "Explore Cars",
       "used_for": "explore grid card 2",
-      "box": [
-        678,
-        250,
-        840,
-        356
-      ],
-      "size": [
-        162,
-        106
-      ],
+      "box": [678, 250, 840, 356],
+      "size": [162, 106],
       "vehicle": "Apex Horizon"
     },
     {
@@ -126,16 +70,8 @@
       "page": 2,
       "page_name": "Explore Cars",
       "used_for": "explore grid card 3",
-      "box": [
-        853,
-        264,
-        1012,
-        356
-      ],
-      "size": [
-        159,
-        92
-      ],
+      "box": [853, 264, 1012, 356],
+      "size": [159, 92],
       "vehicle": "Stryker S9"
     },
     {
@@ -143,16 +79,8 @@
       "page": 2,
       "page_name": "Explore Cars",
       "used_for": "explore grid card 4",
-      "box": [
-        505,
-        478,
-        668,
-        585
-      ],
-      "size": [
-        163,
-        107
-      ],
+      "box": [505, 478, 668, 585],
+      "size": [163, 107],
       "vehicle": "Zenith E-Series"
     },
     {
@@ -160,16 +88,8 @@
       "page": 2,
       "page_name": "Explore Cars",
       "used_for": "explore grid card 5",
-      "box": [
-        678,
-        478,
-        840,
-        585
-      ],
-      "size": [
-        162,
-        107
-      ],
+      "box": [678, 478, 840, 585],
+      "size": [162, 107],
       "vehicle": "Veloce R8"
     },
     {
@@ -177,16 +97,8 @@
       "page": 2,
       "page_name": "Explore Cars",
       "used_for": "explore grid card 6",
-      "box": [
-        853,
-        478,
-        1012,
-        585
-      ],
-      "size": [
-        159,
-        107
-      ],
+      "box": [853, 478, 1012, 585],
+      "size": [159, 107],
       "vehicle": "Titan X-SUV"
     },
     {
@@ -194,16 +106,8 @@
       "page": 5,
       "page_name": "Car page",
       "used_for": "main gallery frame",
-      "box": [
-        333,
-        180,
-        778,
-        356
-      ],
-      "size": [
-        445,
-        176
-      ],
+      "box": [333, 180, 778, 356],
+      "size": [445, 176],
       "vehicle": "Aero-GT EV 2025"
     },
     {
@@ -211,16 +115,8 @@
       "page": 5,
       "page_name": "Car page",
       "used_for": "gallery thumbnail 1 of 6",
-      "box": [
-        333,
-        358,
-        400,
-        390
-      ],
-      "size": [
-        67,
-        32
-      ],
+      "box": [333, 358, 400, 390],
+      "size": [67, 32],
       "vehicle": "Aero-GT EV 2025"
     },
     {
@@ -228,16 +124,8 @@
       "page": 3,
       "page_name": "Compare Vehicles",
       "used_for": "compare column 1",
-      "box": [
-        319,
-        210,
-        461,
-        281
-      ],
-      "size": [
-        142,
-        71
-      ],
+      "box": [319, 210, 461, 281],
+      "size": [142, 71],
       "vehicle": "Aero-GT EV"
     },
     {
@@ -245,16 +133,8 @@
       "page": 3,
       "page_name": "Compare Vehicles",
       "used_for": "compare column 2",
-      "box": [
-        468,
-        210,
-        610,
-        281
-      ],
-      "size": [
-        142,
-        71
-      ],
+      "box": [468, 210, 610, 281],
+      "size": [142, 71],
       "vehicle": "Apex Horizon AWD"
     },
     {
@@ -262,16 +142,8 @@
       "page": 3,
       "page_name": "Compare Vehicles",
       "used_for": "compare column 3",
-      "box": [
-        617,
-        210,
-        759,
-        281
-      ],
-      "size": [
-        142,
-        71
-      ],
+      "box": [617, 210, 759, 281],
+      "size": [142, 71],
       "vehicle": "Stryker S9"
     },
     {
@@ -279,16 +151,8 @@
       "page": 8,
       "page_name": "My Garage",
       "used_for": "garage card 1",
-      "box": [
-        336,
-        336,
-        494,
-        421
-      ],
-      "size": [
-        158,
-        85
-      ],
+      "box": [336, 336, 494, 421],
+      "size": [158, 85],
       "vehicle": "Aero-GT EV 2025"
     },
     {
@@ -296,16 +160,8 @@
       "page": 8,
       "page_name": "My Garage",
       "used_for": "garage card 2",
-      "box": [
-        507,
-        336,
-        649,
-        421
-      ],
-      "size": [
-        142,
-        85
-      ],
+      "box": [507, 336, 649, 421],
+      "size": [142, 85],
       "vehicle": "Apex Horizon AWD"
     },
     {
@@ -313,16 +169,8 @@
       "page": 8,
       "page_name": "My Garage",
       "used_for": "garage card 3",
-      "box": [
-        678,
-        336,
-        837,
-        421
-      ],
-      "size": [
-        159,
-        85
-      ],
+      "box": [678, 336, 837, 421],
+      "size": [159, 85],
       "vehicle": "Stryker S9"
     },
     {
@@ -330,16 +178,8 @@
       "page": 8,
       "page_name": "My Garage",
       "used_for": "garage card 4",
-      "box": [
-        850,
-        336,
-        1000,
-        421
-      ],
-      "size": [
-        150,
-        85
-      ],
+      "box": [850, 336, 1000, 421],
+      "size": [150, 85],
       "vehicle": "Zenith E-Series"
     }
   ],

@@ -71,8 +71,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       displacementCc: (d?.engine?.displacementCc as number | undefined) ?? null,
       /* The car's own illustrative render, and the same plain description the
          catalogue uses. A car with none keeps the card's missing-photo state. */
-      image: vehiclePhoto(v.id)?.src ?? null,
-      imageAlt: vehiclePhoto(v.id)?.alt ?? '',
+      photo: vehiclePhoto(v),
     };
   });
   /* The marques the row shows are the ones the catalogue actually holds, in the

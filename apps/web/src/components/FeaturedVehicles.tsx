@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
+import { VehiclePhoto } from './VehiclePhoto';
 
 /**
  * Featured vehicles: the band the reference design puts under the brand row.
@@ -21,8 +23,7 @@ export type FeaturedItem = {
   powerHp: number | null;
   torqueNm: number | null;
   displacementCc: number | null;
-  image: string | null;
-  imageAlt?: string | null;
+  photo: VehiclePhotoInfo | null;
 };
 
 const TAB_KEYS = ['all', 'supercars', 'suv', 'electric', 'luxury', 'sports'] as const;
@@ -78,14 +79,13 @@ export function FeaturedVehicles({
             {shown.map((v) => (
               <li className="vehcard" key={v.id}>
                 <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`}>
-                  {v.image ? (
-                    <img src={v.image} alt={v.imageAlt ?? ''} width={1400} height={788} loading="lazy" />
-                  ) : (
-                    <span className="vehcard-noimg">
-                      <b>{v.make}</b>
-                      <small>{labels.noImage}</small>
-                    </span>
-                  )}
+                  <VehiclePhoto
+                    photo={v.photo}
+                    alt={`${v.year} ${v.make} ${v.model}`}
+                    make={v.make}
+                    model={v.model}
+                    missingLabel={labels.noImage}
+                  />
                 </Link>
                 <div className="vehcard-body">
                   <p className="vehcard-badges">

@@ -108,7 +108,6 @@ export default async function LocaleLayout({
     { href: `/${locale}/cars`, label: w.nav.catalog },
     { href: `/${locale}/studio`, label: w.nav.studio },
     { href: `/${locale}#modifications`, label: w.nav.mods },
-    { href: `/${locale}#garage`, label: w.nav.garage },
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>

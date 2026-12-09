@@ -63,25 +63,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <h2 id="set-profile">{t('cardTitle')}</h2>
                 <p>{t('cardSub')}</p>
               </div>
-              <button type="button" className="btn primary" disabled>
-                {t('save')}
-              </button>
             </header>
+            {/* No save, cancel or sign-in control sits here: accounts are out of
+                Phase 1, and a button that cannot do anything reads as a broken
+                product. The one action is a link to a page that exists. */}
             <div className="set-card-body">
               <p className="set-state-title">{state.title}</p>
               <p className="set-state-body">{state.body}</p>
-              <Link className="btn ghost" href={`/${locale}/login`}>
-                {t('toLogin')}
+              <Link className="btn ghost" href={`/${locale}/cars`}>
+                {t('toCatalogue')}
               </Link>
             </div>
-            <footer className="set-card-foot">
-              <span className="btn ghost" aria-disabled="true">
-                {t('cancel')}
-              </span>
-              <button type="button" className="btn primary" disabled>
-                {t('save')}
-              </button>
-            </footer>
           </section>
         </div>
       </div>

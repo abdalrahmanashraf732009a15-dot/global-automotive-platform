@@ -2623,3 +2623,211 @@ input {
     justify-self: start;
   }
 }
+
+/* ---- Studio (design page 7) ----
+ * A dark app screen: the stage in the middle and the controls in a panel beside
+ * it. The dark surface is the identity's inverse surface, and every control keeps
+ * the same components and tokens as the light pages. */
+.studio-dark {
+  margin-inline: calc(50% - 50vw);
+  padding: 28px max(var(--w-gutter), calc(50vw - var(--w-maxw) / 2 + var(--w-gutter)));
+  background: var(--gap-surface-inverse);
+  color: var(--gap-fg-inverse);
+}
+.studio-dark h1,
+.studio-dark h2 {
+  color: var(--gap-fg-inverse);
+}
+.studio-dark h1 {
+  font-family: var(--w-font-display);
+  font-size: clamp(26px, 3vw, 38px);
+  margin: 0 0 6px;
+}
+.studio-dark h2 {
+  margin: 26px 0 10px;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 70%);
+}
+.studio-dark .note {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 22%);
+  color: var(--gap-fg-inverse);
+}
+.studio-dark .credits li {
+  font-size: var(--gap-text-xs);
+  color: rgb(255 255 255 / 62%);
+}
+.studio-app {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 300px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+}
+.studio-stage {
+  width: 100%;
+  height: 460px;
+  border-radius: var(--gap-radius-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(29 107 251 / 22%), rgb(29 107 251 / 0%) 62%),
+    var(--gap-surface-inverse-2);
+}
+.studio-panel {
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: var(--gap-radius-lg);
+  background: rgb(255 255 255 / 5%);
+}
+.studio-fields {
+  display: grid;
+  gap: 10px;
+}
+.studio-fields label {
+  display: grid;
+  gap: 6px;
+  font-size: var(--gap-text-xs);
+  color: rgb(255 255 255 / 74%);
+}
+.studio-fields select {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface-inverse-2);
+  color: var(--gap-fg-inverse);
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+}
+.studio-dark .preset-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.studio-dark [aria-live] {
+  color: rgb(255 255 255 / 72%);
+  font-size: var(--gap-text-xs);
+}
+@media (max-width: 1080px) {
+  .studio-app {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .studio-app .studio-panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 900px) {
+  .studio-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-stage {
+    height: 340px;
+  }
+}
+.studio-launch {
+  min-width: 0;
+}
+.studio-panel-title {
+  margin: 0 0 10px !important;
+  font-family: var(--w-font-display) !important;
+  font-size: var(--gap-text-md) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--gap-fg-inverse) !important;
+}
+.studio-cats {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.studio-cats li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: var(--gap-radius);
+  background: rgb(255 255 255 / 4%);
+  font-size: var(--gap-text-sm);
+}
+.studio-cats b {
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+  color: rgb(255 255 255 / 62%);
+}
+.studio-panel-note {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading-loose);
+  color: rgb(255 255 255 / 66%);
+}
+.studio-panel-build {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.studio-panel-sub {
+  margin: 6px 0 0;
+  font-size: var(--gap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 62%);
+}
+.studio-build {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.studio-build div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--gap-text-sm);
+}
+.studio-build dt {
+  color: rgb(255 255 255 / 66%);
+}
+.studio-build dd {
+  margin: 0;
+  color: var(--gap-fg-inverse);
+}
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--gap-accent);
+  border-radius: var(--gap-radius);
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+}
+.studio-btn[aria-disabled='true'] {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.studio-btn-ghost {
+  background: transparent;
+  border-color: rgb(255 255 255 / 26%);
+  color: var(--gap-fg-inverse);
+}
+@media (max-width: 900px) {
+  .studio-panel-build {
+    order: 2;
+  }
+}

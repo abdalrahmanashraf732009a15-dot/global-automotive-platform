@@ -156,7 +156,57 @@
     },
     "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
     "testSport": "TEST SPORT 001",
-    "testSuv": "TEST SUV 001"
+    "testSuv": "TEST SUV 001",
+    "panel": {
+      "title": "Customization studio",
+      "unavailable": "Not available",
+      "note": "The options activate inside the 3D viewer. No part prices are published, so every row says not available instead of an invented number.",
+      "categories": [
+        "Paint and finish",
+        "Wheels and tyres",
+        "Ride height and suspension",
+        "Parts and modifications",
+        "Brakes and calipers"
+      ]
+    },
+    "build": {
+      "title": "Current build",
+      "rows": [
+        {
+          "label": "Name",
+          "value": "New build"
+        },
+        {
+          "label": "Base",
+          "value": "Illustrative model"
+        },
+        {
+          "label": "Paint",
+          "value": "Not available"
+        },
+        {
+          "label": "Wheels",
+          "value": "Not available"
+        }
+      ],
+      "costTitle": "Cost and checkout",
+      "cost": [
+        {
+          "label": "Base price",
+          "value": "Not available"
+        },
+        {
+          "label": "Modifications",
+          "value": "Not available"
+        },
+        {
+          "label": "Total",
+          "value": "Not available"
+        }
+      ],
+      "save": "Save to My Garage",
+      "workshop": "Find a workshop and parts"
+    }
   },
   "admin": {
     "login": {

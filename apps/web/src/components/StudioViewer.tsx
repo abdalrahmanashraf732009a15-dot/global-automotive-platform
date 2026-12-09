@@ -812,7 +812,7 @@ export default function StudioViewer({ labels }: Props) {
   const posterSrc = `/models/poster-${model}.webp`;
 
   return (
-    <div>
+    <div className="studio-app">
       {!labels.storedPresets && (
         <ul className="preset-list" data-camera-presets="fallback">
           {DEFAULT_CAMERA_PRESETS.map((p) => (
@@ -858,7 +858,8 @@ export default function StudioViewer({ labels }: Props) {
           {loadError}
         </p>
       )}
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
+      <aside className="studio-panel" aria-label={labels.paint}>
+        <div className="studio-fields">
         <label>
           {labels.model}{' '}
           <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
@@ -921,16 +922,17 @@ export default function StudioViewer({ labels }: Props) {
             ))}
           </select>
         </label>
-      </div>
+        </div>
+      </aside>
       {glState === null ? (
         <>
           <div
+            className="studio-stage"
             ref={mount}
             role="img"
             aria-label={labels.viewerLabel}
             tabIndex={0}
             onKeyDown={onCanvasKey}
-            style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}
           />
           <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
           <p aria-live="polite" dir="ltr">

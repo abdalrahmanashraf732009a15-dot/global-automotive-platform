@@ -157,6 +157,30 @@
         "apps/web/public/images/vehicles/ai/toyota-gr86-2022-060ed78d.jpg"
       ],
       "source": "Owner decision 2026-12-09: generate one consistent studio render per catalogue car instead of borrowing photographs."
+    },
+    {
+      "id": "studio-stage-hero",
+      "files": ["apps/web/public/models/stage-hero.webp"],
+      "kind": "generated-image",
+      "producedAt": "2026-12-10",
+      "note": "Illustrative studio image generated for the Customization Studio stage. Not a photograph, not a catalogue vehicle, not third-party stock. The reference page was used only for lighting and camera angle.",
+      "prompt": "Photorealistic automotive studio photograph of a modern mid-engine electric supercar, deep metallic midnight-blue matte paint, three-quarter front view from the left, on a circular illuminated platform with a thin neon-blue ring on a dark glossy reflective floor, very dark navy studio background with a soft blue rim light, car filling about 75 percent of the frame width, no text, no badges, no logos, no people."
+    },
+    {
+      "id": "cars-pass-images",
+      "files": [
+        "apps/web/public/cars/car-audi-a3-sedan-2025.jpg",
+        "apps/web/public/cars/car-bmw-3-series-2025.jpg",
+        "apps/web/public/cars/car-bmw-330i-2025.jpg",
+        "apps/web/public/cars/car-lexus-es-250-2025.jpg",
+        "apps/web/public/cars/car-mercedes-benz-c-class-2026.jpg",
+        "apps/web/public/cars/car-mercedes-benz-e-200-2027.jpg",
+        "apps/web/public/cars/car-mercedes-benz-gla-200-2026.jpg",
+        "apps/web/public/cars/car-mercedes-benz-glc-200-2027.jpg"
+      ],
+      "kind": "generated-image",
+      "producedAt": "2026-12-10",
+      "note": "Illustrative images supplied with the catalogue pass (cars-pass.json) for the eight vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
     }
   ]
 }

@@ -53,6 +53,13 @@ export function parseVehicleQuery(raw: Raw, fixed: VehicleQuery = {}): VehicleQu
   const pageText = one(raw.page);
   const page = pageText !== undefined && /^\d+$/.test(pageText) ? Number(pageText) : 1;
   const take = fixed.take ?? PAGE_SIZE;
+  // The pager writes the page boundary as `skip`, the parameter the API takes, so a link this
+  // page produced has to come back as the page it names. Without this the Next link pointed at
+  // ?skip=12 and the route read page 1 again, which left every car past the first page
+  // unreachable by clicking. `?page=N` is still read, for a hand-written link.
+  const skipText = one(raw.skip);
+  const skipFromUrl = skipText !== undefined && /^\d+$/.test(skipText) ? Number(skipText) : null;
+  const skip = skipFromUrl ?? (Math.max(1, page) - 1) * take;
   return {
     q: one(raw.q),
     make: (one(raw.make) ?? fixed.make)?.toLowerCase(),
@@ -63,7 +70,7 @@ export function parseVehicleQuery(raw: Raw, fixed: VehicleQuery = {}): VehicleQu
     year: year !== undefined && year >= 1900 && year <= 2100 ? year : fixed.year,
     sort: pick(one(raw.sort), SORTS) ?? fixed.sort ?? 'relevance',
     take,
-    skip: (Math.max(1, page) - 1) * take || undefined,
+    skip: skip || undefined,
   };
 }
 

@@ -4573,6 +4573,8 @@ body:has(.studio-app) main {
   color: var(--gap-fg-inverse-dim);
 }
 .studio-wheels li {
+  min-width: 0;
+  overflow: hidden;
   display: grid;
   gap: 3px;
   justify-items: center;
@@ -4591,9 +4593,16 @@ body:has(.studio-app) main {
 .studio-wheel {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 3px solid var(--gap-line-2);
-  background: radial-gradient(circle, var(--gap-surface-3) 30%, var(--gap-navy-900) 32%);
+  color: var(--gap-line-2);
+}
+.studio-wheels li.on .studio-wheel {
+  color: var(--gap-accent);
+}
+.studio-btn-solid {
+  border: 1px solid var(--gap-accent);
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  font-weight: 600;
 }
 .studio-checks {
   display: grid;
@@ -4685,4 +4694,52 @@ body:has(.studio-app) main {
   .studio-placeholder {
     margin-inline: 14px;
   }
+}
+
+/* The stage's environment. The poster still is a lit studio render on a light
+ * background; on the dark stage its box read as a grey rectangle. It now sits on a
+ * drawn floor with the lit platform under it, its edges fade into the room, and it
+ * is tinted to the paint the build names. */
+.studio-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(
+    120% 85% at 50% -10%,
+    var(--gap-navy-600) 0%,
+    var(--gap-navy-900) 58%,
+    #05090f 100%
+  );
+}
+.studio-hero-floor {
+  position: absolute;
+  inset: 54% 0 0;
+  background: linear-gradient(180deg, var(--gap-navy-800), #060a11 78%);
+}
+.studio-hero-platform {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(64%, 520px);
+  aspect-ratio: 3.4 / 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(29 107 251 / 42%), rgb(29 107 251 / 0%) 72%);
+  box-shadow:
+    0 0 0 2px rgb(29 107 251 / 55%),
+    0 0 60px rgb(29 107 251 / 30%);
+}
+.studio-hero img {
+  position: relative;
+  width: min(92%, 940px);
+  height: auto;
+  filter: hue-rotate(198deg) saturate(0.85) brightness(0.72);
+  mask-image: radial-gradient(72% 68% at 50% 52%, #000 42%, transparent 76%);
+}
+.studio-launch .studio-stagewrap {
+  display: none;
 }

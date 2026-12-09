@@ -103,13 +103,9 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 </svg>
               </a>
               <span className="studio-bar-lang">{t('appbar.lang')}</span>
-              <span
-                className="studio-btn studio-btn-ghost"
-                aria-disabled="true"
-                title={t('appbar.example')}
-              >
+              <Link className="studio-btn studio-btn-solid" href={`/${locale}/studio`}>
                 {t('appbar.newProject')}
-              </span>
+              </Link>
             </div>
           </div>
 
@@ -183,7 +179,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
             <div className="studio-stage">
               <div className="studio-stage-top">
                 <span className="studio-chip">
-                  {t('model')} · {demo('configurator')}
+                  {demo('buildName')} · {demo('configurator')}
                 </span>
                 <div className="studio-tools">
                   <span className="studio-tool" aria-hidden="true">
@@ -205,6 +201,19 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 </div>
               </div>
 
+              {/* The stage's own environment: a dark floor, the lit platform and the
+                  car on it. The car is the licensed poster still, treated so it sits in
+                  the room instead of on a white box, and tinted to the build's paint. */}
+              <div className="studio-hero">
+                <span className="studio-hero-floor" aria-hidden="true" />
+                <span className="studio-hero-platform" aria-hidden="true" />
+                <img
+                  src="/models/poster-coupe.webp"
+                  alt={t('launch.posterAlt')}
+                  width={1032}
+                  height={421}
+                />
+              </div>
               <StudioPresetsFromParams
                 labels={{
                   title: t('presets.title'),
@@ -215,6 +224,13 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   codes: t.raw('presets.codes') as Record<string, string>,
                 }}
               />
+              <ul className="studio-viewbar">
+                {(demo.raw('views') as string[]).map((v, i) => (
+                  <li key={v} className={i === 1 ? 'on' : ''}>
+                    {v}
+                  </li>
+                ))}
+              </ul>
               <div className="studio-launch">
                 {/* Option A: at rest this is a poster still and one control. */}
                 <StudioLaunch
@@ -276,13 +292,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 />
               </div>
 
-              <ul className="studio-viewbar">
-                {(demo.raw('views') as string[]).map((v, i) => (
-                  <li key={v} className={i === 1 ? 'on' : ''}>
-                    {v}
-                  </li>
-                ))}
-              </ul>
               <p className="studio-stage-note">{demo('stageNote')}</p>
             </div>
 
@@ -326,9 +335,52 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     tone: string;
                     on: boolean;
                   }[]
-                ).map((w) => (
+                ).map((w, wi) => (
                   <li key={w.name} className={w.on ? 'on' : ''}>
-                    <span className={`studio-wheel tone-${w.tone}`} aria-hidden="true" />
+                    {/* Each card draws its own wheel: the spoke count is what tells
+                        the three designs apart, so the card is not an empty circle. */}
+                    <svg
+                      className="studio-wheel"
+                      viewBox="0 0 48 48"
+                      width={44}
+                      height={44}
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r="21"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                      />
+                      <circle
+                        cx="24"
+                        cy="24"
+                        r="15"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                        opacity="0.55"
+                      />
+                      {Array.from({ length: [5, 10, 7][wi] ?? 6 }).map((_, i, arr) => {
+                        const a = (i / arr.length) * Math.PI * 2;
+                        return (
+                          <line
+                            key={i}
+                            x1={24 + Math.cos(a) * 4.5}
+                            y1={24 + Math.sin(a) * 4.5}
+                            x2={24 + Math.cos(a) * 15}
+                            y2={24 + Math.sin(a) * 15}
+                            stroke="currentColor"
+                            strokeWidth={wi === 1 ? 1.1 : 2}
+                            strokeLinecap="round"
+                          />
+                        );
+                      })}
+                      <circle cx="24" cy="24" r="4" fill="currentColor" />
+                    </svg>
                     <b>{w.name}</b>
                     <span>{w.material}</span>
                     <span dir="ltr">{w.price}</span>

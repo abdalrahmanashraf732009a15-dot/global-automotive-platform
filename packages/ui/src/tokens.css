@@ -135,6 +135,9 @@
   --gap-blue-100: var(--gap-accent-soft);
   --gap-blue-900: var(--gap-navy-800);
   --gap-yellow: var(--gap-warning);
+  /* The bright yellow the design uses on a caliper swatch. It is a decorative
+     fill, never text, so it does not carry a contrast pairing. */
+  --gap-swatch-yellow: #f2c200;
   --gap-green: var(--gap-success);
 }
 

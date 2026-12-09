@@ -43,3 +43,8 @@ psql "postgresql://gap@127.0.0.1:5432/gap_restore" -c "select count(*) from vehi
 Expected: same counts as the source, and the newest migration name matches. If the
 API is pointed at the restored database it starts without running migrations
 (`pnpm --filter @gap/api dev` and `curl localhost:4000/health`).
+
+`tools/ops/restore-verify.sh` does this for the whole database instead of the three tables above:
+it restores the dump into a scratch database, compares the set of base tables and every table's
+row count against the source, compares the newest migration, and fails on any difference or when
+the source has no rows at all. Since 2026-12-09 that is every table, not four named ones.

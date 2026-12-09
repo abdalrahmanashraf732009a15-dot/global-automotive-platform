@@ -6,6 +6,7 @@ import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { CarTabs } from '@/components/CarTabs';
+import { VehiclePhoto } from '@/components/VehiclePhoto';
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -100,9 +101,15 @@ export default async function Car({ params }: P) {
       </p>
       <div className="carlayout">
         <figure className="cargallery">
-          <div className="cargallery-main cargallery-empty">
-            <span>{t('galleryMissing')}</span>
-            <small>{ui('noImage')}</small>
+          <div className="cargallery-main">
+            <VehiclePhoto
+              alt={`${v.year} ${v.make} ${v.model}`}
+              make={v.make}
+              model={v.model}
+              missingLabel={t('galleryMissing')}
+              width={890}
+              height={352}
+            />
           </div>
         </figure>
 
@@ -206,10 +213,12 @@ export default async function Car({ params }: P) {
             {similar.map((x) => (
               <li className="vehcard" key={x.id}>
                 <Link className="vehcard-media" href={`/${locale}/cars/${x.id}`}>
-                  <span className="vehcard-noimg">
-                    <b>{x.make}</b>
-                    <small>{ui('noImage')}</small>
-                  </span>
+                  <VehiclePhoto
+                    alt={`${x.year} ${x.make} ${x.model}`}
+                    make={x.make}
+                    model={x.model}
+                    missingLabel={ui('noImage')}
+                  />
                 </Link>
                 <div className="vehcard-body">
                   <h3>

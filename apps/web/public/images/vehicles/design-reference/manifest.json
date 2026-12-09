@@ -86,12 +86,199 @@
         79
       ],
       "vehicle": "Zenith E-Series (blue sedan)"
+    },
+    {
+      "file": "cars-aero-gt-ev.png",
+      "page": 2,
+      "page_name": "Explore Cars",
+      "used_for": "explore grid card 1 in the design",
+      "box": [
+        505,
+        250,
+        668,
+        356
+      ],
+      "size": [
+        163,
+        106
+      ],
+      "vehicle": "Aero-GT EV"
+    },
+    {
+      "file": "cars-apex-horizon.png",
+      "page": 2,
+      "page_name": "Explore Cars",
+      "used_for": "explore grid card 2",
+      "box": [
+        678,
+        250,
+        840,
+        356
+      ],
+      "size": [
+        162,
+        106
+      ],
+      "vehicle": "Apex Horizon"
+    },
+    {
+      "file": "cars-stryker-s9.png",
+      "page": 2,
+      "page_name": "Explore Cars",
+      "used_for": "explore grid card 3",
+      "box": [
+        853,
+        264,
+        1012,
+        356
+      ],
+      "size": [
+        159,
+        92
+      ],
+      "vehicle": "Stryker S9"
+    },
+    {
+      "file": "cars-zenith-e-series.png",
+      "page": 2,
+      "page_name": "Explore Cars",
+      "used_for": "explore grid card 4",
+      "box": [
+        505,
+        478,
+        668,
+        585
+      ],
+      "size": [
+        163,
+        107
+      ],
+      "vehicle": "Zenith E-Series"
+    },
+    {
+      "file": "cars-veloce-r8.png",
+      "page": 2,
+      "page_name": "Explore Cars",
+      "used_for": "explore grid card 5",
+      "box": [
+        678,
+        478,
+        840,
+        585
+      ],
+      "size": [
+        162,
+        107
+      ],
+      "vehicle": "Veloce R8"
+    },
+    {
+      "file": "cars-titan-x-suv.png",
+      "page": 2,
+      "page_name": "Explore Cars",
+      "used_for": "explore grid card 6",
+      "box": [
+        853,
+        478,
+        1012,
+        585
+      ],
+      "size": [
+        159,
+        107
+      ],
+      "vehicle": "Titan X-SUV"
+    },
+    {
+      "file": "car-gallery-main.png",
+      "page": 5,
+      "page_name": "Car page",
+      "used_for": "main gallery frame",
+      "box": [
+        333,
+        180,
+        778,
+        356
+      ],
+      "size": [
+        445,
+        176
+      ],
+      "vehicle": "Aero-GT EV 2025"
+    },
+    {
+      "file": "car-gallery-thumb-1.png",
+      "page": 5,
+      "page_name": "Car page",
+      "used_for": "gallery thumbnail 1 of 6",
+      "box": [
+        333,
+        358,
+        400,
+        390
+      ],
+      "size": [
+        67,
+        32
+      ],
+      "vehicle": "Aero-GT EV 2025"
+    },
+    {
+      "file": "compare-aero-gt-ev.png",
+      "page": 3,
+      "page_name": "Compare Vehicles",
+      "used_for": "compare column 1",
+      "box": [
+        319,
+        210,
+        461,
+        281
+      ],
+      "size": [
+        142,
+        71
+      ],
+      "vehicle": "Aero-GT EV"
+    },
+    {
+      "file": "compare-apex-horizon.png",
+      "page": 3,
+      "page_name": "Compare Vehicles",
+      "used_for": "compare column 2",
+      "box": [
+        468,
+        210,
+        610,
+        281
+      ],
+      "size": [
+        142,
+        71
+      ],
+      "vehicle": "Apex Horizon AWD"
+    },
+    {
+      "file": "compare-stryker-s9.png",
+      "page": 3,
+      "page_name": "Compare Vehicles",
+      "used_for": "compare column 3",
+      "box": [
+        617,
+        210,
+        759,
+        281
+      ],
+      "size": [
+        142,
+        71
+      ],
+      "vehicle": "Stryker S9"
     }
   ],
   "pending": [
-    "page 2 (Explore Cars): 12 grid thumbnails",
-    "page 3 (Compare Vehicles): 3 comparison thumbnails",
-    "page 5 (Car page): 1 large gallery image + 4 thumbnails",
-    "page 8 (My Garage): 4 car images"
-  ]
+    "page 5: gallery thumbnails 2 to 6 (each 67x32 in the PDF; too small to use, and only the Aero-GT EV has them)",
+    "page 8 (My Garage): four car images, grid geometry still needs a second pass",
+    "pages 4, 6, 7, 9, 10, 11, 12: no standalone car photograph worth extracting (maps, workshop interiors, studio render, avatars)"
+  ],
+  "decision": "Owner 2026-12-09 20:50: these photographs stay in the marketing slots. The catalogue, car page and compare board show only the real cars in the database, and a real car with no photograph shows the branded missing-photo panel."
 }

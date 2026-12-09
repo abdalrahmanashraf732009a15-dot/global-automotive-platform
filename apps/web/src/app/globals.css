@@ -1254,3 +1254,108 @@ svg {
     display: block;
   }
 }
+
+/* The footer repeats the header's mark, and it had no size rule of its own: the
+   SVG fell back to its intrinsic viewBox and filled the footer column, which is
+   the huge navy outline that was sitting above the footer on every page. */
+.site-foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gap-navy-800);
+  font-family: var(--gap-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.site-foot-brand svg {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 17px;
+  color: var(--gap-accent);
+}
+
+/* A gallery photograph fills its frame without stretching: the crops come from
+   the design pages at their native size, so they are covered, never scaled to
+   fit a different aspect ratio. */
+.cargallery-main img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--gap-radius-lg);
+}
+.cargallery-main {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  background: var(--gap-surface-2);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+}
+
+/* ---- Missing-photograph panel ----
+ * A catalogue car without a photograph of its own gets a finished panel in the
+ * site's own identity: the mark, the car's name, and one line saying the picture
+ * is still missing. Never an empty navy box, never another car's photograph. */
+.vphoto-missing {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--gap-accent-soft) 0%, rgb(232 240 255 / 0%) 70%),
+    var(--gap-surface-2);
+  text-align: center;
+}
+.vphoto-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gap-navy-800);
+  font-family: var(--gap-font-display);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.vphoto-mark svg {
+  width: 26px;
+  height: 11px;
+  color: var(--gap-accent);
+}
+.vphoto-name {
+  display: grid;
+  gap: 2px;
+}
+.vphoto-name b {
+  font-family: var(--gap-font-display);
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gap-navy-800);
+}
+.vphoto-name i {
+  font-style: normal;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.vphoto-note {
+  max-width: 30ch;
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.cargallery-main .vphoto-missing {
+  padding: 32px;
+}
+.cargallery-main .vphoto-name b {
+  font-size: clamp(24px, 3vw, 38px);
+}

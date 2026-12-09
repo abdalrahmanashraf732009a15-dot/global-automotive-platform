@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
 import { StateBlock } from '@/components/StateBlock';
+import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { filterByMake } from '@/lib/car-filter';
 import type { VehicleSummary } from '@/lib/api';
 
@@ -220,10 +221,12 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
               return (
                 <li className="vehcard" key={v.id}>
                   <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
-                    <span className="vehcard-noimg">
-                      <b>{v.make}</b>
-                      <small>{ui('noImage')}</small>
-                    </span>
+                    <VehiclePhoto
+                      alt={`${v.year} ${v.make} ${v.model}`}
+                      make={v.make}
+                      model={v.model}
+                      missingLabel={ui('noImage')}
+                    />
                   </Link>
                   <div className="vehcard-body">
                     <p className="vehcard-badges">

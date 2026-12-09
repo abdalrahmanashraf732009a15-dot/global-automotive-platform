@@ -794,13 +794,17 @@ export default function StudioViewer({ labels }: Props) {
     };
   }, [model, effLod]);
 
-  const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
+  const sel = {
+    padding: '4px 8px',
+    borderRadius: 'var(--gap-radius-sm)',
+    border: '1px solid var(--gap-line-strong)',
+  } as const;
   /* The fallback presets sit on the light page beside the selects, so they take the
      same control styling as those selects rather than the dark panel's button look. */
   const presetBtn = {
     ...sel,
-    background: '#fff',
-    color: '#0f172a',
+    background: 'var(--gap-surface)',
+    color: 'var(--gap-fg)',
     font: 'inherit',
     fontSize: '0.85rem',
     cursor: 'pointer',
@@ -817,7 +821,10 @@ export default function StudioViewer({ labels }: Props) {
                 type="button"
                 style={{
                   ...presetBtn,
-                  borderColor: presetCode === p.code ? '#e23a0b' : '#94a3b8',
+                  /* Identity tokens, not literals: the selected preset used to be
+                     painted with the previous red. */
+                  borderColor:
+                    presetCode === p.code ? 'var(--gap-accent-text)' : 'var(--gap-line-strong)',
                   opacity: bounds ? 1 : 0.5,
                 }}
                 data-preset={p.code}

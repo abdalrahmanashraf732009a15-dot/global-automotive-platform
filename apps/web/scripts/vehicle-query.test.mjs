@@ -85,6 +85,19 @@ test('page one writes no skip, and the pager counts from the total', () => {
   assert.equal(pageCount(0, 12), 1);
 });
 
+test('a page link the pager wrote comes back as the page it names', () => {
+  // The pager writes skip (the API's parameter); the route reads the URL. Round-tripping the
+  // link it produces is the only way that pair is checked: asserting the href alone passed
+  // while ?skip=12 re-rendered page one, which left every car past the first page unreachable.
+  const query = parseVehicleQuery({ q: 'patrol' });
+  const href = vehicleHref('/en/cars', withPage(query, 2));
+  const read = parseVehicleQuery(Object.fromEntries(new URL(`http://x${href}`).searchParams));
+  assert.equal(read.skip, 12);
+  assert.equal(currentPage(read), 2);
+  // A hand-written ?page=N still reads.
+  assert.equal(parseVehicleQuery({ page: '3' }).skip, 24);
+});
+
 test('a changed filter keeps the rest of the query', () => {
   const query = parseVehicleQuery({ q: 'corolla', make: 'toyota', sort: 'make' });
   assert.equal(

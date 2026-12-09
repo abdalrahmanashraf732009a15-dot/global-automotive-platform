@@ -59,21 +59,21 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           prerenders: a prerendered page keeps its metadata in <head>, while a
           dynamically rendered one streams it into <body> where Lighthouse's
           meta-description audit does not see it. */}
-        <StudioPresetsFromParams
-          labels={{
-            title: t('presets.title'),
-            interior: t('presets.interior'),
-            exterior: t('presets.exterior'),
-            none: t('presets.none'),
-            loading: t('presets.loading'),
-            codes: t.raw('presets.codes') as Record<string, string>,
-          }}
-        />
         {/* The design's two-column studio: the stage on one side, the customization
           panel on the other. At rest the stage is the poster still and the panel
           lists the categories the viewer offers; the three.js chunk is fetched only
           when the visitor asks for it. */}
         <div className="studio-app">
+          <StudioPresetsFromParams
+            labels={{
+              title: t('presets.title'),
+              interior: t('presets.interior'),
+              exterior: t('presets.exterior'),
+              none: t('presets.none'),
+              loading: t('presets.loading'),
+              codes: t.raw('presets.codes') as Record<string, string>,
+            }}
+          />
           <aside className="studio-panel studio-panel-build" aria-label={t('build.title')}>
             <h2 className="studio-panel-title">{t('build.title')}</h2>
             <dl className="studio-build">

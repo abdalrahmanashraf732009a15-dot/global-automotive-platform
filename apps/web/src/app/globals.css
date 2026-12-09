@@ -3224,3 +3224,47 @@ input {
   background: radial-gradient(closest-side, rgb(29 107 251 / 34%), rgb(29 107 251 / 0%) 70%);
   pointer-events: none;
 }
+
+/* ---- Studio top bar ----
+ * The reference puts a bar over the stage with the model and its view buttons. The
+ * buttons are the camera presets that already drive the viewer, so the bar does
+ * what it says; with no model chosen the bar is simply absent. */
+.studio-dark .presets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: var(--gap-radius-lg);
+  background: rgb(255 255 255 / 5%);
+}
+.studio-dark .presets h2 {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfd8e6;
+}
+.studio-dark .presets .note {
+  margin: 0;
+  color: #cfd8e6;
+}
+.studio-dark .presets .preset-list {
+  margin: 0;
+}
+.studio-dark .preset-btn {
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: var(--gap-radius-pill);
+  background: rgb(255 255 255 / 6%);
+  color: #e7ecf5;
+  font-size: var(--gap-text-xs);
+  cursor: pointer;
+}
+.studio-dark .preset-btn:hover {
+  border-color: var(--gap-accent);
+  color: #ffffff;
+}

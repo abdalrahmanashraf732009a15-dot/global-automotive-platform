@@ -210,6 +210,20 @@
       ],
       "save": "Save to My Garage",
       "workshop": "Find a workshop and parts"
+    },
+    "appbar": {
+      "nav": "Studio navigation",
+      "home": "Home",
+      "explore": "Explore Cars",
+      "compare": "Compare",
+      "garage": "My Garage",
+      "customization": "Customization",
+      "workshops": "Workshops",
+      "dealers": "Dealers",
+      "search": "Search",
+      "lang": "EN",
+      "newProject": "New Project",
+      "example": "Example data"
     }
   },
   "admin": {
@@ -1008,25 +1022,29 @@
       "make": "Toyota",
       "price": "$28,400",
       "zeroToHundred": "6.2",
-      "range": "410"
+      "range": "410",
+      "hp": "203"
     },
     {
       "make": "Honda",
       "price": "$44,900",
       "zeroToHundred": "5.4",
-      "range": "480"
+      "range": "480",
+      "hp": "315"
     },
     {
       "make": "Mazda",
       "price": "$31,200",
       "zeroToHundred": "5.7",
-      "range": "450"
+      "range": "450",
+      "hp": "256"
     },
     {
       "make": "Ford",
       "price": "$42,700",
       "zeroToHundred": "4.9",
-      "range": "430"
+      "range": "430",
+      "hp": "480"
     }
   ]
 }

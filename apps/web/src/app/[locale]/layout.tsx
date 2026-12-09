@@ -160,6 +160,7 @@ export default async function LocaleLayout({
                     aria-label={w.nav.search}
                   >
                     <svg
+                      className="ico"
                       viewBox="0 0 24 24"
                       width={18}
                       height={18}

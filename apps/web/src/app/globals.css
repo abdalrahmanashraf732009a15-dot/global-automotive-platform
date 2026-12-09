@@ -4158,3 +4158,531 @@ body:has(.studio-dark) .wrap {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* ============ Studio: the application shell (reference page 7) ============
+ * The studio is a screen of its own, not a page of the shop front: its own bar,
+ * three columns and the stage between them. The site header and footer are
+ * hidden on this route so nothing of the shop front shows through.
+ */
+body:has(.studio-app) header.top,
+body:has(.studio-app) .site-foot {
+  display: none;
+}
+body:has(.studio-app) main {
+  max-width: none;
+  padding: 0;
+}
+.studio-dark:has(.studio-shell) {
+  margin-inline: 0;
+  padding: 0;
+}
+.studio-shell {
+  background: var(--gap-surface-inverse);
+  color: var(--gap-fg-inverse);
+  min-height: 100vh;
+  padding-bottom: 22px;
+}
+.studio-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 62px;
+  padding: 0 22px;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  background: var(--gap-surface-inverse);
+}
+.studio-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gap-fg-inverse);
+  font-family: var(--gap-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.studio-bar-brand svg {
+  color: var(--gap-inverse-accent);
+}
+.studio-bar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-bar-nav a[aria-current='page'] {
+  color: var(--gap-inverse-accent);
+  font-weight: 600;
+}
+.studio-bar-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+.studio-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gap-navy-600);
+  border: 1px solid rgb(255 255 255 / 25%);
+}
+.studio-bar-icon {
+  display: grid;
+  place-items: center;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-bar-lang {
+  font-size: var(--gap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-app {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 322px;
+  gap: 16px;
+  padding: 16px 22px;
+  /* The three columns share one height: the stage card runs down to the bottom of
+     the tallest column instead of ending halfway and leaving a hole in the middle
+     of the screen. */
+  align-items: stretch;
+}
+.studio-col {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 14px;
+  background: var(--gap-surface-inverse-2);
+}
+.studio-col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+  font-weight: 700;
+  color: var(--gap-fg-inverse);
+}
+.studio-example {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 14%);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gap-fg-inverse);
+}
+.studio-build-name {
+  margin: 0;
+  font-size: var(--gap-text-md);
+  color: var(--gap-fg-inverse);
+}
+.studio-build-draft {
+  margin: -6px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-metrics {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.studio-metric-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: var(--gap-text-sm);
+}
+.studio-metric-head b {
+  color: var(--gap-inverse-accent);
+}
+.studio-track {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 12%);
+  overflow: hidden;
+}
+.studio-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--gap-accent);
+}
+.studio-metric-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-mods {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-inverse);
+}
+.studio-mods li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studio-mod-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gap-accent);
+  flex: none;
+}
+.studio-cost {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--gap-text-sm);
+}
+.studio-cost > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.studio-cost dt {
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-cost dd {
+  margin: 0;
+  color: var(--gap-fg-inverse);
+}
+.studio-cost-total {
+  padding-top: 6px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  font-weight: 700;
+}
+.studio-cost-total dt,
+.studio-cost-total dd {
+  color: var(--gap-fg-inverse);
+}
+.studio-stage {
+  /* The same class the old single-column studio used for its 460px viewer box.
+     Here the stage is the middle column's own stack, so the fixed height, the
+     crop and the tint are reset. It is a flex column rather than a grid so the
+     viewer can take the space the column has left over: the chip stays at the
+     top, the view bar and the 360 note at the bottom, and the car sits in the
+     middle of the stage the way the design has it. */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: auto;
+  overflow: visible;
+  padding: 12px;
+  /* The stage is a panel like the two control columns, so the space the viewer
+     does not use reads as part of the stage instead of a hole in the page. */
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 14px;
+  background: var(--gap-surface-inverse-2);
+}
+.studio-stage > .studio-launch {
+  margin-block: auto;
+  min-height: 0;
+}
+.studio-viewbar {
+  flex: none;
+}
+.studio-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.studio-chip {
+  padding: 6px 12px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-tool {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 8px;
+}
+.studio-modes {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 8px;
+}
+.studio-modes > span {
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.studio-modes > .on {
+  background: rgb(255 255 255 / 14%);
+  color: var(--gap-fg-inverse);
+}
+.studio-viewbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  background: var(--gap-surface-inverse-2);
+  list-style: none;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-viewbar li {
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.studio-viewbar li.on {
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  font-weight: 600;
+}
+.studio-stage-note {
+  margin: 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-tabs li {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 10%);
+}
+.studio-tabs li.on {
+  background: rgb(255 255 255 / 12%);
+  color: var(--gap-fg-inverse);
+  font-weight: 600;
+}
+.studio-sub {
+  margin: 4px 0 0;
+  font-family: var(--w-font-body);
+  font-size: var(--gap-text-sm);
+  font-weight: 700;
+  color: var(--gap-fg-inverse);
+}
+.studio-finishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-finishes li {
+  padding: 4px 10px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 8px;
+}
+.studio-finishes li.on {
+  border-color: var(--gap-inverse-accent);
+  color: var(--gap-fg-inverse);
+}
+.studio-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10.5px;
+  text-align: center;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-swatches-inline {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.studio-swatch {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 22%);
+}
+.tone-blue {
+  background: var(--gap-accent);
+}
+.tone-obsidian {
+  background: var(--gap-navy-900);
+}
+.tone-white {
+  background: var(--gap-surface);
+}
+.tone-silver {
+  background: var(--gap-line-2);
+}
+.tone-red {
+  background: var(--gap-error);
+}
+.tone-emerald {
+  background: var(--gap-success);
+}
+.tone-yellow {
+  background: var(--gap-warning);
+}
+.studio-wheels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10.5px;
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-wheels li {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  padding: 8px 6px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 10px;
+  text-align: center;
+}
+.studio-wheels li.on {
+  border-color: var(--gap-accent);
+}
+.studio-wheels b {
+  font-size: 11px;
+  color: var(--gap-fg-inverse);
+}
+.studio-wheel {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--gap-line-2);
+  background: radial-gradient(circle, var(--gap-surface-3) 30%, var(--gap-navy-900) 32%);
+}
+.studio-checks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--gap-fg-inverse);
+}
+.studio-checks li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.studio-check {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 4px;
+  font-size: 10px;
+  color: var(--gap-accent-ink);
+}
+.studio-check.on {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+}
+.studio-example-note {
+  margin: 0 22px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 10px;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-inverse-dim);
+}
+.studio-placeholder {
+  margin: 10px 22px 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-inverse-dim);
+}
+@media (max-width: 1100px) {
+  .studio-app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-bar-nav {
+    display: none;
+  }
+}
+
+/* The studio is a desktop screen in the design; on a phone the three columns
+ * stack and the bar keeps only what it needs. Without this the bar's controls and
+ * the stage toolbar pushed the page 26px wider than a 390px viewport. */
+@media (max-width: 620px) {
+  .studio-bar {
+    gap: 10px;
+    padding: 0 14px;
+  }
+  .studio-bar-tools {
+    gap: 8px;
+  }
+  .studio-avatar,
+  .studio-bar-icon[aria-hidden='true'] {
+    display: none;
+  }
+  .studio-app {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .studio-col,
+  .studio-stage {
+    min-width: 0;
+  }
+  .studio-stage-top {
+    flex-wrap: wrap;
+  }
+  .studio-tools {
+    flex-wrap: wrap;
+  }
+  .studio-viewbar {
+    justify-content: flex-start;
+  }
+  .studio-viewbar li {
+    padding: 5px 9px;
+  }
+  .studio-example-note,
+  .studio-placeholder {
+    margin-inline: 14px;
+  }
+}

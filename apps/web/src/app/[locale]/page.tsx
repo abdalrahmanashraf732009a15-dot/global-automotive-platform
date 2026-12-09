@@ -27,7 +27,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
   const cardDemo = (await import(`../../../messages/${locale}.json`)).default as {
-    homeDemo: { make: string; price: string; zeroToHundred: string; range: string }[];
+    homeDemo: { make: string; price: string; hp: string; zeroToHundred: string; range: string }[];
   };
 
   /* The catalogue is read once for the featured band and the brand row. A
@@ -106,6 +106,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <label className="hs-q">
                 <span className="sr-only">{ui('searchPlaceholder')}</span>
                 <svg
+                  className="ico"
                   viewBox="0 0 24 24"
                   width={18}
                   height={18}
@@ -169,6 +170,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   data-label={ui('searchSubmit')}
                 >
                   <svg
+                    className="ico"
                     viewBox="0 0 24 24"
                     width={20}
                     height={20}
@@ -227,6 +229,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <ul className="hero-stats">
               <li>
                 <svg
+                  className="ico"
                   viewBox="0 0 24 24"
                   width={22}
                   height={22}
@@ -249,6 +252,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </li>
               <li>
                 <svg
+                  className="ico"
                   viewBox="0 0 24 24"
                   width={22}
                   height={22}
@@ -271,6 +275,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {sourceCount > 0 ? (
                 <li>
                   <svg
+                    className="ico"
                     viewBox="0 0 24 24"
                     width={22}
                     height={22}

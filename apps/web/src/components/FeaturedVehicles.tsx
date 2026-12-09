@@ -43,7 +43,13 @@ function inTab(item: FeaturedItem, tab: TabKey): boolean {
  * catalogue holds none of the three, and the owner's decision for this screen is
  * marked example data, so every figure is tagged on the card and disclosed under
  * the band. A marque with no entry prints the dash the rest of the site uses. */
-export type CardDemo = { make: string; price: string; zeroToHundred: string; range: string };
+export type CardDemo = {
+  make: string;
+  price: string;
+  hp: string;
+  zeroToHundred: string;
+  range: string;
+};
 
 export function FeaturedVehicles({
   locale,
@@ -67,7 +73,14 @@ export function FeaturedVehicles({
           <h2 id="featured-title">{labels.title}</h2>
           <Link prefetch={false} className="feat-all" href={`/${locale}/cars`}>
             {labels.viewAll}
-            <svg viewBox="0 0 24 24" width={16} height={16} aria-hidden="true" focusable="false">
+            <svg
+              className="ico"
+              viewBox="0 0 24 24"
+              width={16}
+              height={16}
+              aria-hidden="true"
+              focusable="false"
+            >
               <path
                 d="M4 12h15m-6-6 6 6-6 6"
                 fill="none"
@@ -130,12 +143,15 @@ export function FeaturedVehicles({
                     {labels.cardBy} {v.make}, {v.year}
                   </p>
                   {/* The three figures the reference prints on the card. Power is
-                      the car's own record; the 0-100 time is not in any record we
-                      hold, so it prints the dash the rest of the site uses rather
-                      than a number nobody sourced. */}
+                      the car's own record where the catalogue holds one; where it
+                      does not, the card prints the example figure its marque is
+                      given so the row of cards stays even, and the EXAMPLE tag on
+                      the price covers it. A marque with no example entry keeps the
+                      dash rather than a number nobody sourced. */}
                   <ul className="vehcard-chips">
                     <li>
                       <svg
+                        className="ico"
                         viewBox="0 0 24 24"
                         width={14}
                         height={14}
@@ -158,11 +174,16 @@ export function FeaturedVehicles({
                         />
                       </svg>
                       <span dir="ltr">
-                        {v.powerHp === null ? '—' : `${v.powerHp} ${labels.unitHp}`}
+                        {v.powerHp !== null
+                          ? `${v.powerHp} ${labels.unitHp}`
+                          : demoFor(v.make)
+                            ? `${demoFor(v.make)!.hp} ${labels.unitHp}`
+                            : '—'}
                       </span>
                     </li>
                     <li>
                       <svg
+                        className="ico"
                         viewBox="0 0 24 24"
                         width={14}
                         height={14}
@@ -194,6 +215,7 @@ export function FeaturedVehicles({
                     </li>
                     <li>
                       <svg
+                        className="ico"
                         viewBox="0 0 24 24"
                         width={14}
                         height={14}

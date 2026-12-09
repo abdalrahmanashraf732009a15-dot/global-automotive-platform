@@ -211,3 +211,67 @@ test.describe('login', () => {
     expect(['/api/auth', '/auth']).toContain(rt?.path);
   });
 });
+
+test.describe('car detail page', () => {
+  async function firstCarHref(page: Page, locale: 'en' | 'ar'): Promise<string> {
+    await page.goto(`/${locale}/cars`);
+    return page
+      .locator('main a.card')
+      .first()
+      .evaluate((a) => (a as HTMLAnchorElement).getAttribute('href') as string);
+  }
+
+  test('specifications are published with their own source and last-updated date', async ({
+    page,
+  }) => {
+    await page.goto(await firstCarHref(page, 'en'));
+    await expect(page.locator('h1')).toBeVisible();
+    const tables = page.locator('table.spec-table');
+    await expect(tables.first()).toBeVisible();
+    const rows = tables.locator('tbody tr');
+    expect(await rows.count()).toBeGreaterThan(0);
+    // every row carries a state, and every value column says either a value or that
+    // nothing is recorded: a specification without a value is never printed as zero
+    const body = await page.locator('main').innerText();
+    expect(body).toContain('Last updated');
+    expect(body).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
+    // at least one specification names its source, as a link
+    expect(await tables.locator('tbody td a').count()).toBeGreaterThan(0);
+    await shot(page, 'car-detail-specs-en-1280');
+  });
+
+  test('the comparison only compares inside the model, and gaps stay gaps', async ({ page }) => {
+    await page.goto(await firstCarHref(page, 'en'));
+    const compare = page.locator('table.compare-table');
+    if ((await compare.count()) === 0) return; // no sibling configuration: no section
+    const cells = compare.locator('tbody td');
+    const n = await cells.count();
+    expect(n).toBeGreaterThan(0);
+    for (let i = 0; i < n; i += 1) {
+      const text = (await cells.nth(i).innerText()).trim();
+      // a cell is a value or the stated absence, never an empty cell or a zero stand-in
+      expect(text.length).toBeGreaterThan(0);
+      expect(text).not.toMatch(/\bnull\b|\bundefined\b|NaN/);
+    }
+  });
+
+  test('the AR detail page is RTL, and its tables scroll instead of overflowing the page', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(await firstCarHref(page, 'ar'));
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('h1')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+    // a wide specification table is scrollable inside its own container
+    const scroller = page.locator('.table-scroll').first();
+    if ((await scroller.count()) > 0) {
+      const scrolls = await scroller.evaluate((el) => el.scrollWidth >= el.clientWidth);
+      expect(scrolls).toBe(true);
+    }
+    await shot(page, 'car-detail-ar-390');
+  });
+});

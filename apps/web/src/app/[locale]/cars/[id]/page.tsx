@@ -230,7 +230,13 @@ export default async function Car({ params }: P) {
           <>
             <p className="section-note">{t('specsNote')}</p>
             {[...byCategory.entries()].map(([category, list]) => (
-              <div className="table-scroll" key={category}>
+              <div
+                className="table-scroll"
+                key={category}
+                role="region"
+                aria-label={category === 'other' ? t('otherCategory') : category}
+                tabIndex={0}
+              >
                 <table className="spec-table">
                   <caption>{category === 'other' ? t('otherCategory') : category}</caption>
                   <thead>
@@ -288,7 +294,7 @@ export default async function Car({ params }: P) {
         <section>
           <h2>{t('comparison')}</h2>
           <p className="section-note">{t('comparisonRule')}</p>
-          <div className="table-scroll">
+          <div className="table-scroll" role="region" aria-label={t('comparison')} tabIndex={0}>
             <table className="compare-table">
               <thead>
                 <tr>

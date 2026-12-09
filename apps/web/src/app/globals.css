@@ -2085,6 +2085,12 @@ footer p,
   overflow-x: auto;
 }
 
+/* A scroll container that can be reached by keyboard must show where the focus is. */
+.table-scroll:focus-visible {
+  outline: 2px solid var(--gap-accent, #ffd98a);
+  outline-offset: 2px;
+}
+
 /* The specification table keeps a readable minimum and scrolls inside its own
    container, so an Arabic source title never squeezes the value column. */
 .spec-table {

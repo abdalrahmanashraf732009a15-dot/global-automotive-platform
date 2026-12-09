@@ -724,6 +724,70 @@ svg {
   mask-composite: intersect;
 }
 
+/* The reference's hero on a wide screen: the photograph owns the far half, runs
+ * to the page's own right edge, and fades into the navy on every side it meets,
+ * so it reads as light on the stage rather than a pasted rectangle. The copy is
+ * a fixed measure on the reading side, which is what sets the band's height. */
+@media (min-width: 901px) {
+  .hero {
+    position: relative;
+  }
+  .hero-inner {
+    display: block;
+    min-height: 566px;
+    padding-block: 36px;
+  }
+  .hero-copy {
+    max-width: 600px;
+    gap: 14px;
+  }
+  .hero-copy .lede {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(32px, 3.6vw, 52px);
+  }
+  .hero-media {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(50% - 50vw);
+    width: 54%;
+    height: auto;
+  }
+  .hero-media picture,
+  .hero-media picture img.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-media::after {
+    background:
+      linear-gradient(to right, var(--gap-navy-800) 0%, rgb(11 27 51 / 0%) 34%),
+      linear-gradient(
+        to bottom,
+        rgb(11 27 51 / 45%) 0%,
+        rgb(11 27 51 / 0%) 16%,
+        rgb(11 27 51 / 0%) 84%,
+        rgb(11 27 51 / 45%) 100%
+      );
+  }
+  [dir='rtl'] .hero-media::after {
+    background:
+      linear-gradient(to left, var(--gap-navy-800) 0%, rgb(11 27 51 / 0%) 34%),
+      linear-gradient(
+        to bottom,
+        rgb(11 27 51 / 45%) 0%,
+        rgb(11 27 51 / 0%) 16%,
+        rgb(11 27 51 / 0%) 84%,
+        rgb(11 27 51 / 45%) 100%
+      );
+  }
+}
+
 /* ---- Explore by brand ----
  * The reference's band: a centred title over a row of marque wordmarks. The
  * platform holds no logo files and no licence to use the manufacturers' marks,
@@ -775,6 +839,58 @@ svg {
 }
 .brandrow a:hover .brand-wordmark {
   color: var(--gap-accent-text);
+}
+
+/* The class over the photograph, the rating opposite it, and the by-line under
+   the name: the four lines the reference's card carries. The rating is example
+   data, tagged on the card and disclosed under the band. */
+.vehcard-cat {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  padding: 4px 10px;
+  border-radius: var(--gap-radius-pill);
+  background: rgb(255 255 255 / 92%);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--gap-navy-800);
+}
+.vehcard-rating {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--gap-radius-pill);
+  background: rgb(11 27 51 / 74%);
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.vehcard-rating span[aria-hidden='true'] {
+  color: #ffc94d;
+}
+.vehcard-rating em {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 24%);
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.vehcard-by {
+  margin: -4px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.feat-note {
+  margin: 14px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
 }
 
 /* ---- Featured vehicles ---- */

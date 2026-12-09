@@ -1,13 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { FeatureIcon } from '@/components/werks/Icons';
-import { Latin, Mixed } from '@/components/werks/Mixed';
-import {
-  HeightSteps,
-  PaintSwatches,
-  PartCategories,
-  WheelSet,
-} from '@/components/werks/OptionThumb';
 import { FeaturedVehicles } from '@/components/FeaturedVehicles';
 import { listVehicles, getVehicle } from '@/lib/api';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
@@ -22,16 +14,10 @@ import { vehiclePhoto } from '@/lib/vehicle-photos';
  * Arabic so the car sits away from the copy.
  */
 
-type Card = { k: string; h: string; p: string };
-type Feature = { k: string; t: string; s: string };
-type SectionCard = { t: string };
-
 const HERO = {
   rtl: { desktop: '/images/hero/hero-rtl-desktop', mobile: '/images/hero/hero-rtl-mobile' },
   ltr: { desktop: '/images/hero/hero-ltr-desktop', mobile: '/images/hero/hero-ltr-mobile' },
 } as const;
-
-const SECTION_IMAGES = ['exterior', 'performance', 'exhaust', 'tyres', 'wash'];
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -40,10 +26,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ui = await getTranslations('ui');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
-
-  const cards = t.raw('studio.cards') as Card[];
-  const features = t.raw('features') as Feature[];
-  const sections = t.raw('sections.items') as SectionCard[];
 
   /* The catalogue is read once for the featured band and the brand row. A
      failing API leaves both bands out rather than breaking the page: the rest of
@@ -54,10 +36,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   } catch {
     vehicles = [];
   }
+  /* Every car's record is read, not only the four on show: the third figure
+     counts the data sources behind the whole catalogue, and reading four would
+     quietly shrink it. */
   const details = await Promise.all(
     vehicles.slice(0, 8).map((v) => getVehicle(v.id).catch(() => null)),
   );
-  const featured = vehicles.slice(0, 8).map((v, i) => {
+  /* The reference's band is one row of four cards; the rest of the catalogue
+     sits behind View All. */
+  const featured = vehicles.slice(0, 4).map((v, i) => {
     const d = details[i];
     return {
       id: v.id,
@@ -90,13 +77,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const sourceCount = new Set(
     details.flatMap((d) => (d?.sources ?? []).map((src) => src.name).filter(Boolean)),
   ).size;
-
-  const thumbs = [
-    <PaintSwatches key="paint" label={t('thumbs.paint')} />,
-    <WheelSet key="wheels" label={t('thumbs.wheels')} />,
-    <HeightSteps key="height" label={t('thumbs.height')} />,
-    <PartCategories key="parts" label={t('thumbs.parts')} />,
-  ];
 
   return (
     <>
@@ -359,6 +339,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             notAvailable: ui('notAvailable'),
             unitHp: ui('unitHp'),
             zeroToHundred: ui('specZeroToHundred'),
+            specRange: ui('specRange'),
+            cardBy: ui('cardBy'),
+            exampleRating: ui('exampleRating'),
+            exampleReviews: ui('exampleReviews'),
+            exampleTag: ui('exampleTag'),
+            exampleNote: ui('exampleNote'),
+            ratingLabel: ui('ratingLabel'),
             all: ui('featuredAll'),
             supercars: ui('featuredSupercars'),
             suv: ui('featuredSuv'),
@@ -372,134 +359,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           }}
         />
       ) : null}
-
-      {/* The four-service strip */}
-      <ul className="features">
-        {features.map((f) => (
-          <li key={f.k}>
-            <FeatureIcon name={f.k} />
-            <span>
-              <b className="f-t">{f.t}</b>
-              <span className="f-s">{f.s}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* The main sections */}
-      <section className="sec" id="sections" aria-labelledby="sections-title">
-        <div className="wrap">
-          <div className="sec-head sec-head-row">
-            <h2 id="sections-title">{t('sections.title')}</h2>
-            <Link className="pill" href={`/${locale}/cars`}>
-              {t('sections.all')}
-            </Link>
-          </div>
-          <ul className="cards5">
-            {sections.map((s, i) => (
-              <li className="sec-card" key={s.t}>
-                <Link className="sec-card-link" href={`/${locale}/cars`}>
-                  <img
-                    src={`/images/sections/${SECTION_IMAGES[i]}.jpg`}
-                    alt=""
-                    width={506}
-                    height={196}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="sec-label">{s.t}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 02 — catalog */}
-      <section className="sec" id="catalog" aria-labelledby="catalog-title">
-        <div className="wrap">
-          <div className="sec-head">
-            <p>
-              <span className="num">{t('catalog.num')}</span>
-              <span className="label">{t('catalog.label')}</span>
-            </p>
-            <h2 id="catalog-title">{t('catalog.h2')}</h2>
-            <p>
-              <Mixed text={t('catalog.p')} />
-            </p>
-          </div>
-          <ul className="brands">
-            {makes.map((b) => (
-              <li className="brand-item" key={b}>
-                <span className="bn">
-                  <Latin>{b}</Latin>
-                </span>
-                <em>{t('catalog.wave')}</em>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 03 — studio */}
-      <section className="sec" id="studio" aria-labelledby="studio-title">
-        <div className="wrap">
-          <div className="sec-head">
-            <p>
-              <span className="num">{t('studio.num')}</span>
-              <span className="label">{t('studio.label')}</span>
-            </p>
-            <h2 id="studio-title">{t('studio.h2')}</h2>
-            <p>{t('studio.p')}</p>
-          </div>
-          <div className="grid4">
-            {cards.map((c, i) => (
-              <article key={c.k}>
-                {thumbs[i]}
-                <span className="k">{c.k}</span>
-                <h3>{c.h}</h3>
-                <p>{c.p}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 04 — modifications */}
-      <section className="sec" id="modifications" aria-labelledby="mods-title">
-        <div className="wrap">
-          <div className="sec-head">
-            <p>
-              <span className="num">{t('mods.num')}</span>
-              <span className="label">{t('mods.label')}</span>
-            </p>
-            <h2 id="mods-title">{t('mods.h2')}</h2>
-            <p>
-              <Mixed text={t('mods.p')} />
-            </p>
-          </div>
-          <p className="note">{t('mods.empty')}</p>
-        </div>
-      </section>
-
-      {/* 05 — garage */}
-      <section className="sec" id="garage" aria-labelledby="garage-title">
-        <div className="wrap garage-row">
-          <div className="sec-head">
-            <p>
-              <span className="num">{t('garage.num')}</span>
-              <span className="label">{t('garage.label')}</span>
-            </p>
-            <h2 id="garage-title">{t('garage.h2')}</h2>
-            <p>{t('garage.p')}</p>
-          </div>
-          <p style={{ margin: 0 }}>
-            <Link className="btn primary" href={`/${locale}/studio`}>
-              {t('garage.cta')}
-            </Link>
-          </p>
-        </div>
-      </section>
     </>
   );
 }

@@ -805,7 +805,14 @@
     "regionEU": "Europe",
     "unitHp": "hp",
     "specZeroToHundred": "0-100",
-    "accountsClosed": "Accounts are not open yet"
+    "accountsClosed": "Accounts are not open yet",
+    "cardBy": "By",
+    "specRange": "Range",
+    "exampleTag": "Example",
+    "exampleRating": "4.9",
+    "exampleReviews": "124 reviews",
+    "exampleNote": "Card ratings are example data, not real reviews.",
+    "ratingLabel": "Example rating"
   },
   "compare": {
     "title": "Compare cars",

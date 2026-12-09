@@ -805,7 +805,14 @@
     "regionEU": "أوروبا",
     "unitHp": "حصان",
     "specZeroToHundred": "0-100",
-    "accountsClosed": "الحسابات غير متاحة بعد"
+    "accountsClosed": "الحسابات غير متاحة بعد",
+    "cardBy": "من",
+    "specRange": "المدى",
+    "exampleTag": "مثال",
+    "exampleRating": "4.9",
+    "exampleReviews": "124 تقييم",
+    "exampleNote": "تقييمات الكروت بيانات مثال، ليست تقييمات حقيقية.",
+    "ratingLabel": "تقييم مثال"
   },
   "compare": {
     "title": "قارن السيارات",

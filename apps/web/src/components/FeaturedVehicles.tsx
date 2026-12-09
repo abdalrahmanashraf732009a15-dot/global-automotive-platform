@@ -99,6 +99,17 @@ export function FeaturedVehicles({
                     model={v.model}
                     missingLabel={labels.noImage}
                   />
+                  {/* The reference puts the car's class over the photograph and its
+                      rating opposite it. The class is the car's own body style; the
+                      rating is example data and says so, on the card and under the
+                      band. */}
+                  <span className="vehcard-cat">{v.bodyStyle ?? labels.notAvailable}</span>
+                  <span className="vehcard-rating" aria-label={labels.ratingLabel}>
+                    <b dir="ltr">{labels.exampleRating}</b>
+                    <span aria-hidden="true">★</span>
+                    <span>{labels.exampleReviews}</span>
+                    <em>{labels.exampleTag}</em>
+                  </span>
                 </Link>
                 <div className="vehcard-body">
                   <h3>
@@ -106,6 +117,9 @@ export function FeaturedVehicles({
                       {v.make} {v.model}
                     </Link>
                   </h3>
+                  <p className="vehcard-by">
+                    {labels.cardBy} {v.make}, {v.year}
+                  </p>
                   {/* The three figures the reference prints on the card. Power is
                       the car's own record; the 0-100 time is not in any record we
                       hold, so it prints the dash the rest of the site uses rather
@@ -173,15 +187,15 @@ export function FeaturedVehicles({
                         focusable="false"
                       >
                         <path
-                          d="M3 15.5h18M5 15.5 7 9h10l2 6.5M6.5 19h2M15.5 19h2"
+                          d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="1.6"
+                          strokeWidth="1.7"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span className="cap">{v.bodyStyle ?? labels.notAvailable}</span>
+                      <span dir="ltr">{labels.specRange} —</span>
                     </li>
                   </ul>
                   <p className="vehcard-price">{labels.priceUnavailable}</p>
@@ -197,6 +211,7 @@ export function FeaturedVehicles({
             ))}
           </ul>
         )}
+        {shown.length > 0 ? <p className="feat-note">{labels.exampleNote}</p> : null}
       </div>
     </section>
   );

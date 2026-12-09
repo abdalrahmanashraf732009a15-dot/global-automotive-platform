@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
 import { listVehicles } from '@/lib/api';
 import CarsBrowser from '@/components/CarsBrowser';
 import PageShell from '@/components/PageShell';
 import { completenessByModel } from '@/lib/completeness';
+import { StateBlock } from '@/components/StateBlock';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -44,13 +46,37 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('cars');
-  const { items } = await listVehicles();
+  const states = await getTranslations('states');
+  /* A failing catalogue API must not become an exception that unmounts the
+     route. It becomes the data-unavailable state: no numbers are shown, the
+     reader is told why, and there is a way to retry. */
+  let items: Awaited<ReturnType<typeof listVehicles>>['items'] = [];
+  let unavailable = false;
+  try {
+    items = (await listVehicles()).items;
+  } catch {
+    unavailable = true;
+  }
   const completeness = completenessByModel();
   const makes = [...new Set(items.map((v) => v.make))];
   return (
     <PageShell>
       <h1>{t('title')}</h1>
-      <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      {unavailable ? (
+        <StateBlock
+          kind="unavailable"
+          title={states('unavailableTitle')}
+          body={states('unavailableBody')}
+          hint={states('unavailableHint')}
+          actions={
+            <Link className="btn primary" href={`/${locale}/cars`}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      ) : (
+        <CarsBrowser locale={locale} items={items} makes={makes} completeness={completeness} />
+      )}
     </PageShell>
   );
 }

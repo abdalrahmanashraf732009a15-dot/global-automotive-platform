@@ -110,6 +110,20 @@ if (storybook) {
     '/en/cars',
     '/ar/studio',
     '/en/studio',
+    /* The static information pages and the 404: they are public routes, so the
+       audit covers them too rather than only the pages that existed first. */
+    '/ar/about',
+    '/en/about',
+    '/ar/services',
+    '/en/services',
+    '/ar/contact',
+    '/en/contact',
+    '/ar/privacy',
+    '/en/privacy',
+    '/ar/terms',
+    '/en/terms',
+    '/ar/does-not-exist',
+    '/en/does-not-exist',
     ...(ids ? [`/ar/cars/${ids}`, `/en/cars/${ids}`] : []),
     ...(modelId ? [`/ar/studio?model=${modelId}`, `/en/studio?model=${modelId}`] : []),
     ...(cmpA && cmpB

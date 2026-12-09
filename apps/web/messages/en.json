@@ -1,5 +1,5 @@
 {
-  "brand": "YOUR CAR",
+  "brand": "VISION",
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -42,7 +42,19 @@
     "notFound": "Car not found"
   },
   "footer": {
-    "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
+    "note": "VISION is a car platform: a catalogue with cited sources and a visual modification studio. Every number on the site carries a source, and anything not measured is labelled as not measured.",
+    "explore": "Explore",
+    "exploreCars": "Cars",
+    "studio": "Studio",
+    "services": "Automotive Services",
+    "company": "Platform",
+    "about": "About VISION",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms",
+    "language": "Language",
+    "rights": "© 2026 VISION. All rights reserved."
   },
   "studio": {
     "title": "Studio (3D spike)",
@@ -261,7 +273,7 @@
   },
   "werks": {
     "brand": "CAR STUDIO",
-    "brandName": "YOUR CAR",
+    "brandName": "VISION",
     "skip": "Skip to content",
     "nav": {
       "catalog": "Catalog",
@@ -279,7 +291,7 @@
       "title1": "Build it exactly",
       "title2": "as you would have it.",
       "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
-      "artAlt": "A dark grey sports car in a garage lit with red and white lights.",
+      "artAlt": "A drawn sports car in dark blue on a display platform, rendered in the identity palette rather than photographed.",
       "ctaCatalog": "Browse the catalog"
     },
     "features": [
@@ -394,5 +406,119 @@
     "body": "That link is not on the site. Go back home or browse the catalog.",
     "home": "Home",
     "catalog": "Catalog"
+  },
+  "meta": {
+    "description": "VISION — an automotive platform: a catalogue with cited sources, a visual modification studio, and an honest account of its data coverage."
+  },
+  "states": {
+    "offline": "No internet connection. Pages already loaded keep working; a new page needs a connection.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page did not finish loading. Retrying is safe and loses nothing.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "loading": "Loading…",
+    "loadingPage": "Loading the page…",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Nothing has been published in this section yet.",
+    "noResultsTitle": "No matching results",
+    "noResultsBody": "No car matches this filter. Try another make, or show every car.",
+    "clearFilters": "Show every car",
+    "unavailableTitle": "Data unavailable right now",
+    "unavailableBody": "The data source could not be reached, so no possibly stale numbers were shown. Try again in a moment.",
+    "emptyCarsTitle": "No cars published yet",
+    "emptyCarsBody": "A car is published only after its specifications are documented from their source. None has met that bar yet.",
+    "errorHint": "If it keeps failing, reload the page or return to the home page.",
+    "unavailableHint": "Nothing saved has been lost. This page only reads from the server."
+  },
+  "pages": {
+    "about": {
+      "title": "About VISION",
+      "lead": "VISION is an automotive platform: a catalogue with cited sources and a visual modification studio, built to become the reference for car modification.",
+      "sections": [
+        {
+          "h": "What exists today",
+          "p": "The catalogue lists cars documented from manufacturer documents, and every number carries its source and fetch date. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
+        },
+        {
+          "h": "What does not exist yet",
+          "p": "There are no user accounts, no community, and no payment or checkout anywhere on the site. Those sections are excluded from Phase 1 by the project owner and will not appear as finished features before they are finished."
+        },
+        {
+          "h": "Data policy",
+          "p": "Every value on the site carries a source and a fetch date. Anything not measured or not published is shown as unavailable instead of a guess that looks certain."
+        }
+      ]
+    },
+    "services": {
+      "title": "Automotive Services",
+      "lead": "The workshop directory is under construction. There is no verified workshop data yet, and no invented workshops will be shown to fill the page.",
+      "categoriesTitle": "Approved categories",
+      "state": {
+        "title": "No workshop data yet",
+        "body": "The workshop data structure and its sources come first: name, city, address, services, contact details, opening hours and verification status. Only verified workshops will appear here, one at a time."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "lead": "The official channel available today is the project issue tracker. No support mailbox is published yet, and an invented one will not be.",
+      "sections": [
+        {
+          "h": "Report a problem or a suggestion",
+          "p": "Open an issue in the project tracker and name the page, the language and what you expected to see."
+        },
+        {
+          "h": "Report a security vulnerability",
+          "p": "Do not open a public issue for a vulnerability. Report it privately to the repository owner so it can be fixed before it is public."
+        },
+        {
+          "h": "Correct a data point",
+          "p": "If a catalogue value disagrees with the manufacturer document, send the document link and the page. The number is corrected from its source, never guessed."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "lead": "This page describes what the site actually collects today, not what it may collect later.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "There are no user accounts, no sign-up, no analytics, no trackers and no advertising. No email address, name or phone number is requested from a visitor."
+        },
+        {
+          "h": "Cookies",
+          "p": "One cookie is used, and only for the admin sign-in session. It is HttpOnly, path-scoped and never used to track visitors."
+        },
+        {
+          "h": "Third-party resources",
+          "p": "Fonts, images and icons are served from this site, so opening a page does not send your browser to a third party."
+        },
+        {
+          "h": "Changes",
+          "p": "If accounts or analytics are added later, this page is updated before they run, not after."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "lead": "By using the site you accept the terms below, which describe the service as it is today.",
+      "sections": [
+        {
+          "h": "What the service is",
+          "p": "The site is an information and visualisation platform: a car catalogue and a modification studio. It does not sell cars or parts and contains no payment or checkout."
+        },
+        {
+          "h": "Data and sources",
+          "p": "Published specifications and prices come from manufacturer documents with their source cited. Company and brand names belong to their owners and are named for identification only."
+        },
+        {
+          "h": "3D models",
+          "p": "The models shown today are placeholders and are labelled as such; they are not licensed production models. They stay labelled until a licensed replacement is in place."
+        },
+        {
+          "h": "Limits of liability",
+          "p": "Information is provided as it is; for a final check, refer to the published manufacturer document."
+        }
+      ]
+    }
   }
 }

@@ -1,106 +1,194 @@
-/* Design tokens — WERKS direction (Stage 04, owner decision 2026-12-04).
+/* VISION design system — single source of truth (owner directive 2026-12-09, Phase A).
  *
- * Every colour below carries its measured WCAG 2.1 relative-luminance contrast
- * ratio in a comment. Ratios were computed with the WCAG formula
- * (L = 0.2126R + 0.7152G + 0.0722B on linearised sRGB, ratio = (Lhi+.05)/(Llo+.05))
- * on 2026-12-04 and are reproducible from the hex values alone.
+ * Every colour, radius, shadow, space and type step the site uses is declared
+ * here. No page declares a colour of its own; apps/web/src/app/globals.css and
+ * every component read these variables, so the identity changes in one file.
  *
- * Accent decision: the mandated token #E23A0B measured 4.52:1 on the #0B0C0D
- * background and 4.33:1 on the #101214 card surface — the card pairing failed
- * AA for normal text. It was lifted one step, same hue, to #E5430F:
- *   4.79:1 on #0B0C0D · 4.60:1 on #101214 · 4.79:1 for #0B0C0D text on the accent fill.
- * White text on the accent measures 4.08:1 and is therefore never used: the
- * label on an accent fill is --gap-ink.
+ * Contrast: every text pairing below carries its measured WCAG 2.1 ratio
+ * (L = 0.2126R + 0.7152G + 0.0722B on linearised sRGB, ratio = (Lhi+.05)/(Llo+.05)).
+ * The ratios are reproducible from the hex values alone and are re-measured on
+ * every build by apps/web/scripts/check-contrast.mjs, which fails the build if a
+ * documented pair drops under its threshold (4.5:1 for normal text, 3:1 for
+ * large text and for the boundaries of interactive controls).
+ *
+ * Owner identity: background #F0F3F8, primary blue #1D6BFB, white #FFFFFF,
+ * rounded corners, soft shadows.
+ *   - #1D6BFB is the brand blue. As a fill it carries white text at 4.62:1, so
+ *     the primary button keeps the exact owner value.
+ *   - As text on #F0F3F8 it measures 4.15:1 and fails AA, so every blue string
+ *     uses --gap-accent-text (#1A5FD8, 5.14:1 on the page, 5.72:1 on white):
+ *     the same hue two steps deeper, not a different colour.
+ *   - The secondary text the reference design used (#8C9299) measures 3.14:1 on
+ *     white and 2.82:1 on the page. --gap-fg-dim (#5B6472) is the same cool
+ *     grey two steps deeper: 5.98:1 on white, 5.38:1 on the page.
  */
 
 :root {
-  /* ---- WERKS palette (dark, mechanical) ---- */
-  --gap-bg: #0b0c0d; /* page background */
-  --gap-surface: #101214; /* card / raised surface */
-  --gap-fg: #f3f3f1; /* 17.62:1 on --gap-bg, 16.90:1 on --gap-surface */
-  --gap-fg-dim: #8c9299; /* 6.23:1 on --gap-bg, 5.98:1 on --gap-surface */
-  --gap-accent: #e5430f; /* 4.79:1 on --gap-bg, 4.60:1 on --gap-surface */
-  --gap-accent-ink: #0b0c0d; /* 4.79:1 on --gap-accent (label on an accent fill) */
-  --gap-ink: #0b0c0d;
-  --gap-line: rgb(255 255 255 / 10%);
-  --gap-line-strong: rgb(255 255 255 / 20%); /* 1.80:1 on --gap-bg: decorative only, never text */
-  --gap-focus: #f3f3f1; /* focus ring: 17.62:1 on --gap-bg */
+  /* ---- Surfaces (light identity) ---- */
+  --gap-bg: #f0f3f8; /* page background — owner value */
+  --gap-surface: #ffffff; /* cards, header, footer — owner value */
+  --gap-surface-2: #e8eef7; /* inset / quiet surface on the page */
+  --gap-surface-3: #dfe7f2; /* pressed or selected surface */
 
-  /* ---- legacy token names kept so existing components and stories compile ---- */
+  /* The studio's display area is the one deliberate dark surface (owner: the
+     studio may keep a dark stage, but it must use the same components and
+     tokens as the rest of the site). It is a surface, not a second theme. */
+  --gap-surface-inverse: #0b1526;
+  --gap-surface-inverse-2: #0f1d33;
+
+  /* ---- Text ---- */
+  --gap-fg: #0b1b33; /* 15.49:1 on --gap-bg · 17.23:1 on --gap-surface */
+  --gap-fg-dim: #5b6472; /* 5.38:1 on --gap-bg · 5.98:1 on --gap-surface */
+  --gap-fg-inverse: #eaf0fa; /* 15.96:1 on --gap-surface-inverse */
+  --gap-fg-inverse-dim: #a9b6c9; /* 8.89:1 on --gap-surface-inverse */
+
+  /* ---- Brand blue ---- */
+  --gap-accent: #1d6bfb; /* brand fill — owner value; white on it 4.62:1 */
+  --gap-accent-ink: #ffffff; /* 4.62:1 on --gap-accent */
+  --gap-accent-text: #1a5fd8; /* 5.14:1 on --gap-bg · 5.72:1 on --gap-surface */
+  --gap-accent-hover: #1557ce; /* fill hover; white on it 6.39:1 */
+  --gap-accent-active: #1552c4; /* fill active; white on it 6.92:1 */
+  --gap-accent-soft: #e4ecfc; /* tint surface; --gap-accent-text on it 4.82:1 */
+  --gap-accent-soft-line: #c7d8fa; /* decorative edge of a tinted surface */
+
+  /* ---- Dark blue scale (headings, footer, studio) ---- */
+  --gap-navy-900: #071427;
+  --gap-navy-800: #0b1b33; /* 17.23:1 against white text */
+  --gap-navy-700: #12305c; /* 13.10:1 against white text */
+  --gap-navy-600: #1b4b8f; /* 8.57:1 against white text */
+  --gap-navy-500: #2a6bd4; /* 5.06:1 against white text */
+  --gap-inverse-accent: #7fa9ff; /* 7.85:1 on --gap-surface-inverse */
+
+  /* ---- Lines ---- */
+  --gap-line: #d7dee9; /* hairline between surfaces: decorative */
+  --gap-line-2: #c3cddc; /* stronger hairline: decorative */
+  --gap-line-strong: #7e8ca3; /* 3.06:1 on --gap-bg · 3.41:1 on white — control borders */
+
+  /* ---- Focus and status ---- */
+  --gap-focus: #1552c4; /* ring: 6.22:1 on --gap-bg, well over the 3:1 floor */
+  --gap-success: #0e6e4a; /* 5.64:1 on --gap-bg · white on it 6.27:1 */
+  --gap-success-soft: #e7f6ef;
+  --gap-warning: #7a4e00; /* 6.47:1 on --gap-bg · white on it 7.20:1 */
+  --gap-warning-soft: #fff4e0;
+  --gap-error: #b3261e; /* 5.88:1 on --gap-bg · white on it 6.54:1 */
+  --gap-error-soft: #fdecea;
+  --gap-error-ink: #8c1d18; /* 7.97:1 on --gap-error-soft */
+
+  /* ---- Geometry: rounded corners, soft shadows ---- */
+  --gap-radius-sm: 8px;
+  --gap-radius: 12px; /* the default corner */
+  --gap-radius-lg: 16px;
+  --gap-radius-xl: 24px;
+  --gap-radius-pill: 999px;
+
+  --gap-shadow-sm: 0 1px 2px rgb(11 27 51 / 6%), 0 1px 3px rgb(11 27 51 / 8%);
+  --gap-shadow: 0 2px 6px rgb(11 27 51 / 6%), 0 12px 32px rgb(11 27 51 / 8%);
+  --gap-shadow-lg: 0 8px 24px rgb(11 27 51 / 10%), 0 24px 64px rgb(11 27 51 / 12%);
+
+  /* ---- Spacing (4px base) ---- */
+  --gap-space-1: 4px;
+  --gap-space-2: 8px;
+  --gap-space-3: 12px;
+  --gap-space-4: 16px;
+  --gap-space-5: 24px;
+  --gap-space-6: 32px;
+  --gap-space-7: 48px;
+  --gap-space-8: 64px;
+  --gap-space-9: 96px;
+
+  /* ---- Type ---- */
+  --gap-font-ui: 'Inter', system-ui, sans-serif;
+  --gap-font-display: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
+  --gap-font-ar: 'Noto Kufi Arabic', 'Inter', sans-serif;
+  --gap-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --gap-text-xs: 12px;
+  --gap-text-sm: 13px;
+  --gap-text-base: 15px;
+  --gap-text-md: 17px;
+  --gap-text-lg: 20px;
+  --gap-text-xl: 24px;
+  --gap-text-2xl: 30px;
+  --gap-text-3xl: 38px;
+  --gap-leading-tight: 1.2;
+  --gap-leading: 1.6;
+  --gap-leading-loose: 1.85;
+
+  /* ---- Motion ---- */
+  --gap-dur: 160ms;
+  --gap-dur-slow: 240ms;
+  --gap-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---- Legacy token names ----
+     Components, stories and older rules still read these. They resolve to the
+     VISION values, so nothing can render an old palette through a stale name. */
   --gap-asphalt: var(--gap-bg);
-  --gap-graphite: #1a1d24;
-  --gap-steel: #2b303a;
-  --gap-white: var(--gap-fg);
+  --gap-graphite: var(--gap-surface-2);
+  --gap-steel: var(--gap-surface-3);
+  --gap-white: var(--gap-surface);
   --gap-mist: var(--gap-bg);
   --gap-slate: var(--gap-fg-dim);
   --gap-ash: var(--gap-fg-dim);
-  --gap-fog: var(--gap-line-strong);
+  --gap-fog: var(--gap-line-2);
   --gap-blue: var(--gap-accent);
-  --gap-blue-hover: #f0521e;
-  --gap-blue-100: #1a1d24;
-  --gap-blue-900: var(--gap-ink);
-  --gap-yellow: #ffc400; /* 12.26:1 on --gap-bg, used for focus/notice only */
-  --gap-green: #22c55e; /* 8.59:1 on --gap-bg */
-  --gap-error: #ef4444; /* 5.20:1 on --gap-bg */
-
-  /* ---- geometry: 8px base, sharp corners, no soft shadows ---- */
-  --gap-radius: 0px;
-  --gap-space-1: 4px;
-  --gap-space-2: 8px;
-  --gap-space-3: 16px;
-  --gap-space-4: 24px;
-  --gap-space-5: 40px;
-  --gap-space-6: 64px;
-  --gap-space-7: 88px;
-  --gap-space-8: 120px;
-
-  /* ---- type ---- */
-  --gap-font-ui: 'Inter', system-ui, sans-serif;
-  --gap-font-display: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
-  --gap-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --gap-font-ar: 'Noto Kufi Arabic', 'Inter', sans-serif;
-
-  /* ---- motion: crisp and mechanical, 180ms ---- */
-  --gap-dur: 180ms;
-  --gap-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gap-blue-hover: var(--gap-accent-hover);
+  --gap-blue-100: var(--gap-accent-soft);
+  --gap-blue-900: var(--gap-navy-800);
+  --gap-yellow: var(--gap-warning);
+  --gap-green: var(--gap-success);
 }
 
 /* ------------------------------------------------------------------ *
- * Component classes. Kept (same names) because packages/ui and the
- * Storybook stories use them; restyled for the WERKS surface.
+ * Component classes. Same class names as before, so no page or story
+ * had to change to inherit the identity.
  * ------------------------------------------------------------------ */
 
 .gap-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px; /* WCAG 2.2 target size */
-  font: 600 1rem var(--gap-font-ui);
+  gap: var(--gap-space-2);
+  min-height: 48px;
+  padding: 0 var(--gap-space-6);
+  font: 600 var(--gap-text-base) var(--gap-font-ui);
   border: 1px solid transparent;
-  border-radius: var(--gap-radius);
-  padding: 10px 20px;
+  border-radius: var(--gap-radius-pill);
   cursor: pointer;
   background: var(--gap-accent);
-  color: var(--gap-accent-ink); /* 4.79:1 */
+  color: var(--gap-accent-ink); /* 4.62:1 */
   transition:
     background-color var(--gap-dur) var(--gap-ease),
     color var(--gap-dur) var(--gap-ease),
-    border-color var(--gap-dur) var(--gap-ease);
+    border-color var(--gap-dur) var(--gap-ease),
+    box-shadow var(--gap-dur) var(--gap-ease);
 }
 .gap-btn:hover {
-  background: var(--gap-fg);
-  color: var(--gap-ink);
+  background: var(--gap-accent-hover);
+  color: var(--gap-accent-ink);
+}
+.gap-btn:active {
+  background: var(--gap-accent-active);
 }
 .gap-btn[data-variant='secondary'] {
-  background: transparent;
-  color: var(--gap-fg);
+  background: var(--gap-surface);
+  color: var(--gap-accent-text);
   border-color: var(--gap-line-strong);
 }
 .gap-btn[data-variant='secondary']:hover {
-  background: var(--gap-surface);
+  background: var(--gap-accent-soft);
+  border-color: var(--gap-accent-text);
 }
-.gap-btn:disabled {
-  opacity: 0.5;
+.gap-btn[data-variant='ghost'] {
+  background: transparent;
+  color: var(--gap-fg);
+  border-color: transparent;
+}
+.gap-btn[data-variant='ghost']:hover {
+  background: var(--gap-surface-2);
+}
+.gap-btn:disabled,
+.gap-btn[aria-disabled='true'] {
+  opacity: 0.55;
   cursor: not-allowed;
 }
 .gap-btn:focus-visible,
@@ -113,201 +201,100 @@
 .gap-card {
   background: var(--gap-surface);
   border: 1px solid var(--gap-line);
-  border-radius: var(--gap-radius);
-  padding: var(--gap-space-3);
+  border-radius: var(--gap-radius-lg);
+  padding: var(--gap-space-5);
+  box-shadow: var(--gap-shadow-sm);
   color: var(--gap-fg);
 }
 .gap-badge {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 0.8rem;
-  background: var(--gap-surface);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: var(--gap-radius-pill);
+  border: 1px solid var(--gap-line-2);
+  background: var(--gap-surface-2);
   color: var(--gap-fg);
-  border: 1px solid var(--gap-line-strong);
+  font: 600 var(--gap-text-xs) var(--gap-font-ui);
 }
 .gap-badge[data-tone='verified'] {
-  background: #0f2a1b;
-  color: #b9f6ce; /* 12.53:1 on #0f2a1b */
+  background: var(--gap-success-soft);
+  border-color: #bfe3d3;
+  color: var(--gap-success); /* 5.62:1 on its own tint */
 }
 .gap-badge[data-tone='warning'] {
-  background: #3a2c05;
-  color: #ffd98a; /* 10.08:1 on #3a2c05 */
+  background: var(--gap-warning-soft);
+  border-color: #f0d9a8;
+  color: var(--gap-warning); /* 6.61:1 on its own tint */
 }
 .gap-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: grid;
+  gap: 6px;
+  margin-block-end: var(--gap-space-4);
+}
+.gap-field label {
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+  color: var(--gap-fg);
 }
 .gap-input {
+  min-height: 48px;
+  padding: 0 var(--gap-space-4);
   border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius);
-  padding: 8px 12px;
-  font: 1rem var(--gap-font-ui);
+  border-radius: var(--gap-radius-sm);
   background: var(--gap-surface);
   color: var(--gap-fg);
+  font: 400 var(--gap-text-base) var(--gap-font-ui);
+}
+.gap-input::placeholder {
+  color: var(--gap-fg-dim);
 }
 .gap-error {
-  color: #ff9d9d; /* 9.85:1 on --gap-bg */
-  font-size: 0.9rem;
-}
-.gap-tabs {
-  display: flex;
-  gap: 8px;
-  border-bottom: 1px solid var(--gap-line);
-}
-.gap-tab {
-  background: none;
-  border: 0;
-  padding: 8px 14px;
-  cursor: pointer;
-  font: 600 1rem var(--gap-font-ui);
-  color: var(--gap-fg-dim);
-}
-.gap-tab[aria-selected='true'] {
-  color: var(--gap-fg);
-  border-bottom: 3px solid var(--gap-accent);
+  color: var(--gap-error);
+  font: 500 var(--gap-text-sm) var(--gap-font-ui);
 }
 .gap-alert {
-  border-inline-start: 4px solid var(--gap-accent);
-  background: var(--gap-surface);
-  padding: var(--gap-space-3);
+  display: block;
+  padding: var(--gap-space-4);
   border-radius: var(--gap-radius);
+  border: 1px solid var(--gap-line-2);
+  background: var(--gap-surface-2);
   color: var(--gap-fg);
+  font: 400 var(--gap-text-base) var(--gap-font-ui);
 }
 .gap-alert[data-tone='error'] {
-  border-color: var(--gap-error);
-  background: #2a1111;
-  color: #ffd7d7; /* 13.44:1 on #2a1111 */
+  background: var(--gap-error-soft);
+  border-color: #f3c9c4;
+  color: var(--gap-error-ink);
 }
-.gap-spec {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 16px;
+.gap-alert[data-tone='warning'] {
+  background: var(--gap-warning-soft);
+  border-color: #f0d9a8;
+  color: var(--gap-warning);
 }
-.gap-spec dt {
-  color: var(--gap-fg-dim);
-}
-.gap-spec dd {
-  margin: 0;
-  font-weight: 600;
-  font-family: var(--gap-font-mono);
-}
-.gap-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgb(0 0 0 / 70%);
-  display: grid;
-  place-items: center;
-}
-.gap-modal {
-  background: var(--gap-surface);
-  color: var(--gap-fg);
-  border: 1px solid var(--gap-line-strong);
-  border-radius: var(--gap-radius);
-  padding: calc(var(--gap-space-3) * 2);
-  max-width: 32rem;
-}
-.gap-navbar ul {
-  display: flex;
-  gap: 16px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.gap-footer {
-  padding: calc(var(--gap-space-3) * 2);
-  color: var(--gap-fg-dim);
-}
-.gap-toast {
-  border-radius: var(--gap-radius);
-  padding: var(--gap-space-3) var(--gap-space-4);
-  background: var(--gap-surface);
-  color: var(--gap-fg);
-  border: 1px solid var(--gap-line-strong);
-  margin: 4px 0;
-}
-.gap-toast[data-tone='warning'] {
-  background: #3a2c05;
-  color: #ffd98a;
-}
-.gap-skeleton-line {
-  display: block;
-  height: 14px;
-  border-radius: 0;
-  background: #1a1d24;
-  margin: 8px 0;
+.gap-alert[data-tone='success'] {
+  background: var(--gap-success-soft);
+  border-color: #bfe3d3;
+  color: var(--gap-success);
 }
 .gap-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--gap-fg);
+  color: var(--gap-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
-  font: inherit;
 }
-
-/* Motion is a preference, not a decoration: kill it when asked. */
-@media (prefers-reduced-motion: reduce) {
-  .gap-btn,
-  .gap-input,
-  .gap-tab {
-    transition: none;
-  }
+.gap-link:hover {
+  color: var(--gap-accent-hover);
 }
-
-/* ---- Stage 05 identity: automotive premium (2026-12-06) ----
- *
- * The reference image the owner approved: near-black page, charcoal panels, one
- * strong red, white and grey type, pill buttons, soft card radii. The values
- * below were sampled from that image (red clusters at #D80018, header #0F1014,
- * page #060608) and then contrast-checked, so every pairing used for text is
- * recorded here with its ratio.
- *
- * --yc-red is the fill red: 3.79:1 against --yc-black, so it passes the 3:1
- * non-text requirement for buttons, borders and the active underline, and white
- * on it measures 5.34:1. It is NOT used for small text on the dark background.
- * --yc-red-text is the same hue lifted until it clears 4.5:1 on both dark
- * surfaces: 5.29:1 on --yc-black, 4.98:1 on --yc-char-1. Red text uses that one.
- */
-:root {
-  --yc-black: #060608; /* page */
-  --yc-char-1: #0f1014; /* header, card */
-  --yc-char-2: #14161a; /* raised card */
-  --yc-char-3: #1b1e24; /* hover surface */
-  --yc-red: #d80018; /* 3.79:1 on --yc-black; white on it 5.34:1 */
-  --yc-red-hi: #ef0f24; /* hover fill */
-  --yc-red-text: #ff1f2e; /* 5.29:1 on --yc-black, 4.98:1 on --yc-char-1 */
-  --yc-white: #f5f6f7; /* 18.71:1 on --yc-black */
-  --yc-grey: #a7acb4; /* 8.87:1 on --yc-black, 8.33:1 on --yc-char-1 */
-  --yc-grey-2: #7c828b; /* 4.9:1 on --yc-black: secondary only, never small copy */
-  --yc-line: rgb(255 255 255 / 8%);
-  --yc-line-2: rgb(255 255 255 / 14%);
-  --yc-r-pill: 999px;
-  --yc-r-card: 14px;
-  --yc-r-sm: 8px;
-  --yc-glow: 0 12px 34px rgb(216 0 24 / 30%);
-  --yc-shadow: 0 20px 44px rgb(0 0 0 / 55%);
-  /* The wordmark is Latin in both locales, so it is the one piece of type that
-     must not follow the direction. Everything else uses the app's dir-aware
-     --w-font-body / --w-font-display pair, which already resolve to Noto Kufi
-     Arabic under [dir='rtl']; the identity adds no font of its own. */
-  --yc-font-brand: 'Barlow Condensed', system-ui, sans-serif;
-  --yc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-  /* Remap the stage-04 names onto the identity so every existing page and
-     component inherits it without touching its own stylesheet. */
-  --gap-bg: var(--yc-black);
-  --gap-surface: var(--yc-char-1);
-  --gap-fg: var(--yc-white);
-  --gap-fg-dim: var(--yc-grey);
-  --gap-accent: var(--yc-red);
-  --gap-accent-ink: #ffffff; /* 5.34:1 on --yc-red */
-  --gap-ink: var(--yc-black);
-  --gap-line: var(--yc-line);
-  --gap-line-strong: var(--yc-line-2);
-  --gap-focus: var(--yc-white);
-  --gap-radius: var(--yc-r-sm);
+.gap-tab {
+  min-height: 44px;
+  padding: 0 var(--gap-space-4);
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+}
+.gap-tab[aria-selected='true'] {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  color: var(--gap-accent-ink);
 }

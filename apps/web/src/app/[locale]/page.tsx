@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { CarArt } from '@/components/werks/CarArt';
 import { Chev, FeatureIcon } from '@/components/werks/Icons';
 import { Latin, Mixed } from '@/components/werks/Mixed';
 import {
@@ -29,41 +30,16 @@ type Card = { k: string; h: string; p: string };
 type Feature = { k: string; t: string; s: string };
 type SectionCard = { t: string };
 
-/* The hero photographs, in one place. The owner supplied two frames on
-   2026-12-06: a wide desktop frame (1916x821) and a tall mobile frame
-   (1429x1100) composed with empty space below the car for the copy. Each is
-   encoded into six files per direction and nothing else has to change:
-   hero-<dir>-desktop.{avif,webp,jpg} at the frame's own size, and
-   hero-<dir>-mobile-{780,1000}.{avif,webp,jpg} downscaled from the mobile
-   frame. Arabic uses the mirrored frame in both cases. */
-const HERO = {
-  rtl: { desktop: '/images/hero/hero-rtl-desktop', mobile: '/images/hero/hero-rtl-mobile' },
-  ltr: { desktop: '/images/hero/hero-ltr-desktop', mobile: '/images/hero/hero-ltr-mobile' },
-} as const;
-
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('werks');
-
-  /* The hero photograph is picked by the page's writing direction, not flipped
-     in CSS. The car stands on the side away from the copy: Arabic is RTL with
-     the copy on the right, so the car is on the left; English is LTR with the
-     copy on the left, so the car is on the right. The Arabic frame is a
-     horizontal mirror of the owner's image, saved as its own file. */
-  const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
 
   const brands = t.raw('catalog.brands') as string[];
   const cards = t.raw('studio.cards') as Card[];
   const parts = t.raw('mods.parts') as string[];
   const features = t.raw('features') as Feature[];
   const sections = t.raw('sections.items') as SectionCard[];
-
-  /* The five card pictures are cut from the owner's own reference mockup
-     (/downloads/image-e52f028a.jpg), in the order the sections are listed:
-     exterior, performance, exhaust, tyres, wash. They are his asset, not a
-     stock licence, and they live beside the page under public/images/sections. */
-  const sectionImages = ['exterior', 'performance', 'exhaust', 'tyres', 'wash'];
 
   /* Standard 5: every option card carries a preview of the thing it sells, in the
      same order as the four studio steps. The previews are the studio's own
@@ -101,50 +77,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
           </div>
-          {/* The hero photographs are the owner's own pair, supplied in chat
-              on 2026-12-06: desktop 1916x821, mobile 1429x1100. The Arabic
-              locale uses a horizontal mirror of each, saved as its own file,
-              so the car sits on the left away from the RTL copy. Rights status
-              is OWNER STATEMENT, NEEDS VERIFICATION; see
-              docs/licenses/images.json and docs/licenses/IMAGE-LOG.md. */}
+          {/* The hero stage holds drawn art, not a photograph: the approved
+              decision for this phase is no real car photography, and no licensed
+              3D render exists yet. CarArt draws the car from the identity
+              palette, so the band is real UI rather than a missing image. */}
           <div className="hero-media">
-            <picture>
-              {/* The owner's own tall mobile frame per direction, so the band
-                  at 390 holds the whole car and the copy sits below it on the
-                  near-black space he left for it. Never the wide file
-                  squashed. */}
-              <source
-                media="(max-width: 1100px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.avif 780w, ${hero.mobile}-1000.avif 1000w`}
-                type="image/avif"
-              />
-              <source
-                media="(max-width: 1100px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
-                type="image/webp"
-              />
-              {/* A browser with neither AVIF nor WebP gets the mobile JPEG at
-                  the mobile width, not the wide file squeezed into the band. */}
-              <source
-                media="(max-width: 1100px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.jpg 780w, ${hero.mobile}-1000.jpg 1000w`}
-                type="image/jpeg"
-              />
-              <source srcSet={`${hero.desktop}.avif`} type="image/avif" />
-              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
-              <img
-                className="hero-photo"
-                src={`${hero.desktop}.jpg`}
-                alt={t('hero.artAlt')}
-                width={1916}
-                height={821}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
+            <CarArt label={t('hero.artAlt')} />
           </div>
         </div>
       </section>
@@ -178,14 +116,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {sections.map((s, i) => (
               <li className="sec-card" key={s.t}>
                 <Link className="sec-card-link" href={`/${locale}/cars`}>
-                  <img
-                    src={`/images/sections/${sectionImages[i]}.jpg`}
-                    alt=""
-                    width={506}
-                    height={196}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <span className="sec-idx" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className="sec-label">{s.t}</span>
                   <span className="sec-go" aria-hidden="true">
                     <Chev className="chev" />

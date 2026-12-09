@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Badge, LevelBadge } from '@gap/ui';
+import { StateBlock } from '@/components/StateBlock';
 import { filterByMake } from '@/lib/car-filter';
 import type { VehicleSummary } from '@/lib/api';
 
@@ -21,6 +22,7 @@ type Props = {
  *  ?make= filter is read on the client. */
 export function CarsListView({ locale, items, makes, activeMake, completeness }: Props) {
   const t = useTranslations('cars');
+  const states = useTranslations('states');
   const filtered = filterByMake(items, activeMake);
   return (
     <>
@@ -40,7 +42,24 @@ export function CarsListView({ locale, items, makes, activeMake, completeness }:
         ))}
       </nav>
       {filtered.length === 0 ? (
-        <p>{t('empty')}</p>
+        items.length === 0 ? (
+          <StateBlock
+            kind="empty"
+            title={states('emptyCarsTitle')}
+            body={states('emptyCarsBody')}
+          />
+        ) : (
+          <StateBlock
+            kind="search"
+            title={states('noResultsTitle')}
+            body={states('noResultsBody')}
+            actions={
+              <Link className="btn ghost" href={`/${locale}/cars`}>
+                {states('clearFilters')}
+              </Link>
+            }
+          />
+        )
       ) : (
         <ul className="grid">
           {filtered.map((v) => (

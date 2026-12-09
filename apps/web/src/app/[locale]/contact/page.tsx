@@ -1,0 +1,38 @@
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ContentPage } from '@/components/ContentPage';
+
+/* The one real, public contact route the project has today. It is read from the
+ * environment so a future support channel can replace it without editing copy. */
+const ISSUES_URL =
+  process.env.NEXT_PUBLIC_ISSUES_URL ??
+  'https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/issues';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pages.contact' as never });
+  return { title: t('title' as never), description: t('lead' as never) };
+}
+
+export default async function Contact({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'pages.contact' as never });
+  return (
+    <ContentPage
+      title={t('title' as never)}
+      lead={t('lead' as never)}
+      sections={t.raw('sections' as never) as { h: string; p: string }[]}
+    >
+      <p>
+        <a className="btn primary" href={ISSUES_URL} rel="noreferrer noopener" target="_blank">
+          GitHub Issues
+        </a>
+      </p>
+    </ContentPage>
+  );
+}

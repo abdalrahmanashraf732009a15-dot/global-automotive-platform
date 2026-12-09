@@ -147,17 +147,10 @@ jobs:
       - run: pnpm db:migrate:deploy
       # The importer is the only writer of the catalogue and nothing in CI has ever run it.
       # Each batch is imported through the manifest it is committed with, so a file edited
-      # without regenerating its manifest fails here.
+      # without regenerating its manifest fails here. The script imports every manifest in
+      # data/batches, so a new batch cannot be left out of CI by not being added to a list.
       - name: Import the catalogue (every batch, through its manifest)
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/import
-          for b in batch-2026-12-07 batch-2026-12-08-nissan-uae batch-2026-12-08-toyota-egypt; do
-            packages/db/node_modules/.bin/tsx packages/db/src/dataset/import.ts --batch "$b" > "/tmp/import/$b.json"
-            cat "/tmp/import/$b.json"
-            jq -e '.rejected == 0 and .inserted > 0' "/tmp/import/$b.json" > /dev/null || {
-              echo "::error::$b did not import cleanly"; exit 1; }
-          done
+        run: tools/ci/import-catalogue.sh new
       - run: pnpm test:dataset-import
       - run: pnpm --filter @gap/db test:row-identity
       - run: pnpm --filter @gap/api build
@@ -178,12 +171,7 @@ jobs:
         run: |
           set -euo pipefail
           before=$(curl -sf 'http://localhost:4000/vehicles?take=1' | jq -r '.total')
-          for b in batch-2026-12-07 batch-2026-12-08-nissan-uae batch-2026-12-08-toyota-egypt; do
-            packages/db/node_modules/.bin/tsx packages/db/src/dataset/import.ts --batch "$b" > "/tmp/import/again-$b.json"
-            cat "/tmp/import/again-$b.json"
-            jq -e '.inserted == 0 and .updated == 0 and .rejected == 0 and .unchanged > 0' "/tmp/import/again-$b.json" > /dev/null || {
-              echo "::error::the second import of $b was not a no-op"; exit 1; }
-          done
+          tools/ci/import-catalogue.sh noop
           after=$(curl -sf 'http://localhost:4000/vehicles?take=1' | jq -r '.total')
           test "$before" = "$after" || { echo "::error::catalogue total moved: $before -> $after"; exit 1; }
           echo "catalogue total stayed at $after across a second import"
@@ -242,7 +230,10 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
-      - run: pnpm db:seed
+      # The catalogue is filled by the importer, the same path production uses. Seeding the five
+      # hand-written cars here would build and measure a catalogue the product does not have.
+      - name: Import the catalogue (every batch, through its manifest)
+        run: tools/ci/import-catalogue.sh new
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |
@@ -295,7 +286,10 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
-      - run: pnpm db:seed
+      # The catalogue is filled by the importer, the same path production uses. Seeding the five
+      # hand-written cars here would build and measure a catalogue the product does not have.
+      - name: Import the catalogue (every batch, through its manifest)
+        run: tools/ci/import-catalogue.sh new
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |
@@ -350,7 +344,7 @@ jobs:
           retention-days: 30
 
   admin-e2e:
-    name: Admin console e2e (Playwright) with axe and screenshots
+    name: Playwright e2e (public site, admin console, studio) on the imported catalogue
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -369,6 +363,12 @@ jobs:
       TRUST_PROXY_HOPS: '0'
       WEB_BASE: http://localhost:3000
       SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
+      # The specs walk the whole imported catalogue: 108 detail pages, each asking the API once
+      # for the row. At the product's 60 reads a minute the thirty-first page comes back 429 and
+      # the suite fails on its own traffic. 600 is the read limit the catalogue fix sets (see
+      # the RATE_LIMIT_READS_PER_MINUTE work); until that lands this job raises the same
+      # ceiling for itself so the coverage stays whole.
+      RATE_LIMIT_PER_MINUTE: '600'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -376,7 +376,12 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
-      - run: pnpm db:seed
+      # The catalogue is filled by the importer, the same path production uses, so these specs
+      # exercise the pages and the API with the real dataset instead of the five hand-written
+      # cars in packages/db/seed/vehicles.json. The users and the synthetic post are not
+      # catalogue data and stay on their own script.
+      - name: Import the catalogue (every batch, through its manifest)
+        run: tools/ci/import-catalogue.sh new
       - run: node apps/api/scripts/seed-test-users.mjs
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
@@ -397,7 +402,7 @@ jobs:
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
-      - name: e2e Chromium (admin console + studio fallback/leak/LOD policy, axe AR+EN)
+      - name: e2e Chromium (public site + admin console + studio, on the imported catalogue)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
@@ -417,6 +422,14 @@ jobs:
         with:
           name: admin-screenshots
           path: docs/screenshots/s03/admin
+          retention-days: 30
+      # The pager proof is a picture of page two, so a reviewer can see the cards changed
+      # without re-running the suite.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: docs/screenshots/s03/e2e
           retention-days: 30
 
   compose:

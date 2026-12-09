@@ -4,7 +4,7 @@
  * The API specs run on the five seeded vehicles, which is the right fixture for them and no
  * evidence at all about the importer's output. This script is the other half: it assumes
  * DATABASE_URL points at a database the importer filled from data/vehicles, calls the running
- * API over HTTP, and checks the four things the catalogue must do with real data in it.
+ * API over HTTP, and checks the things the catalogue must do with real data in it.
  *
  *   node tools/ci/check-imported-catalogue.mjs http://localhost:4000
  *
@@ -88,6 +88,21 @@ check(
     [...aeIds].every((id) => allIds.has(id)) &&
     allIds.size > aeIds.size,
   `AE ${aePatrol.total} of ${allPatrol.total}`,
+);
+
+// 5. The fuzzy path, which is the only route left for a name a shopper misspells.
+// The needle below is not a substring of any stored name: the printed model is إكس-تريل and
+// this query doubles a long vowel in it, so the LIKE half of the search cannot be what finds
+// the car and only pg_trgm's `%` can. That operator asks the database's ctype what a word
+// character is, so this check also fails on a C-locale database, where no Arabic letter is
+// alphanumeric and no trigram is extracted at all. It is a tripwire for the path existing, not
+// a quality bar: it says nothing about how many cars a fuzzy query should return.
+const misspelled = await get(`/vehicles?q=${encodeURIComponent('إكس ترييل')}&take=100`);
+const misspelledModels = [...new Set(misspelled.items.map((v) => v.model))];
+check(
+  'a misspelled Arabic name still finds the car, through the trigram path alone',
+  misspelledModels.includes('X-Trail'),
+  `total ${misspelled.total}, models ${misspelledModels.join(',')}`,
 );
 
 if (failures.length) {

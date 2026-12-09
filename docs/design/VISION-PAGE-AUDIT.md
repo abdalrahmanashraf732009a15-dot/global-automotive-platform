@@ -16,16 +16,16 @@ copy itself. Colours and layout follow the reference exactly; nothing is invente
 | --- | --- | --- | --- |
 | 1 | Home | `/[locale]` | Top of page matches. The bands below the design's last section are ours, not the reference. |
 | 2 | Explore Cars | `/[locale]/cars` | Matches in structure; thumbnails and the card's badge row need a pass. |
-| 3 | Compare | `/[locale]/cars/compare` | Matches in structure; picker cards and the highlights panel need a pass. |
+| 3 | Compare | `/[locale]/cars/compare` | Built to the frame: a card per chosen car with its picture and an add slot, the toolbar over it, the table with the inverse-navy header and section bars, best marks on numbers. Card price and rating stay absent (no price or review data), and the reference's financial-offers row has no offers behind it. |
 | 4 | Markets | `/[locale]/markets` | Built to the frame: filter row, dark market panel, selected-market card, marque strip, vehicle row, all on the real market records. The map itself is not built (open decision 6). |
-| 5 | Car page | `/[locale]/cars/[id]` | Matches in structure; the gallery is one slot, the design shows a main image + thumbnails. |
+| 5 | Car page | `/[locale]/cars/[id]` | Matches in structure and the gallery now shows the car's own illustrative render with the small print under it. The reference's thumbnail strip needs more than one photograph per car; each car has one render, so no strip is shown rather than four copies of the same picture. |
 | 6 | Workshops | `/[locale]/workshops` | Built to the frame: search row, count, filter rail with counts, empty state where the grid sits. Controls disabled with a line saying why. Cards wait on workshop data. |
-| 7 | Studio | `/[locale]/studio` | **Differs.** The design is a dark three-panel app screen; we render a light page around one stage. |
+| 7 | Studio | `/[locale]/studio` | The dark three-panel screen is built: build panel, stage, customization panel on the inverse tokens. Still open: the glowing platform under the car and the top bar's view buttons. |
 | 8 | My Garage | `/[locale]/garage` | Built to the frame: breadcrumb, four counters at a real zero, section tabs, empty state, activity panel. Cards wait on accounts. |
 | 9 | Dealers | `/[locale]/dealers` | Built to the frame: filter row with the map link, count, filter rail with counts, empty state. Cards wait on dealer data. |
 | 10 | Community | none | **Missing.** No route. |
 | 11 | Account settings | `/[locale]/account` | **Differs.** The design is a settings screen with a section rail and form cards; we render an empty state. |
-| 12 | Login / Sign up | `/[locale]/login` | Matches in structure; field styling is the code kit's, not the design's. |
+| 12 | Login / Sign up | `/[locale]/login` | Built to the frame: the dark brand panel with the design's headline, lede and the catalogue's own counts, and the form card beside it with a show-password control. The reference's social buttons, sign-up tab and password reset are absent because no such route exists. |
 
 ## Differences, page by page
 
@@ -53,9 +53,14 @@ copy itself. Colours and layout follow the reference exactly; nothing is invente
 
 | Element | Reference | Current | Action |
 | --- | --- | --- | --- |
-| Picker | Three selection cards with a thumbnail, name and price | present | match |
-| Highlight differences toggle | A switch beside the table | present | match |
-| Table | Sectioned rows, differing values highlighted | present | match |
+| Vehicle cards | A card per car: picture, name, trim, rating, price, remove, best-value badge | picture, year, body, name, trim, price line, remove | match but for rating and price (no data), and no best-value badge (no prices to rank) |
+| Add slot | A dashed card, "+ Add vehicle", search to add | dashed card with a select of the cars not yet chosen | match |
+| Toolbar | Highlight differences, "compare up to 4", export, share | highlight toggle, count, share (copies the link), export (prints to PDF), clear | match |
+| Table header | Dark navy row with each car's name and a details link | same | match |
+| Section bars | Dark navy bars: Performance, Dimensions, Efficiency, Technology | dark bars: engine and performance, dimensions and weight, model data | match; efficiency and technology rows are absent because the catalogue carries no such fields |
+| Best marks | "Best" pill on the winning value | pill on the highest power, torque, displacement and wheelbase | match |
+| Bottom row | Add to Garage, Compare Financial Offers | one link per car to its page, where Add to Garage lives | partial: no financial offers exist |
+| Highlight differences | Differences tinted | differences tinted | match |
 
 ### 4 — Markets (`/[locale]/markets`)
 
@@ -71,7 +76,7 @@ copy itself. Colours and layout follow the reference exactly; nothing is invente
 
 | Element | Reference | Current | Action |
 | --- | --- | --- | --- |
-| Gallery | One main image, four thumbnails under it | One slot | build the thumbnail strip |
+| Gallery | One main image, four thumbnails under it | The car's illustrative render, with the small print under it | the strip needs more than one photo per car; one render each, so no strip rather than four copies |
 | Price block, three actions | present | present | match |
 | Numbers row | four figures | present | match |
 | Tabs | Overview, Specifications, Customization, Reviews, Similar | present without Reviews (no review data) | match |
@@ -125,9 +130,12 @@ has sessions but no public sign-in entry yet.
 
 ### 12 — Login / Sign up (`/[locale]/login`)
 
-The design is a two-column card: form on one side, a dark brand panel with the
-value line on the other. Ours is a single centred card with the code kit's field
-styling. **differs** — restyle to the reference.
+| Element | Reference | Current | Action |
+| --- | --- | --- | --- |
+| Split | Dark brand panel beside a white form card | same, mirrored for RTL | match |
+| Panel | Brand, headline in two lines, lede, three marketing stats | brand, headline, lede, the catalogue's real counts (models, makes) | match, with real numbers in place of the marketing ones |
+| Card | Welcome line, Log in / Sign up tabs, email, password with a show control, remember me, forgot password, primary button, social buttons, terms row | title, one line of direction, email, password with a show control, primary button, terms and privacy links | match but for the tabs, remember-me, reset and social buttons: no sign-up route, no reset flow, no OAuth provider |
+| Field styling | The design's own inputs | the design's inputs | match |
 
 ## Open decisions for the owner (collected, not asked one by one)
 

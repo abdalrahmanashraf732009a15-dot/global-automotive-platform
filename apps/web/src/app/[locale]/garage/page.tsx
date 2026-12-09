@@ -45,14 +45,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <span>{t('crumb')}</span>
       </nav>
 
-      <div className="sec-head sec-head-row">
-        <div>
-          <h1>{t('title')}</h1>
-          <p className="lead">{t('lead')}</p>
-        </div>
-        <span className="pill" aria-disabled="true">
-          {t('addVehicle')}
-        </span>
+      {/* No "add a vehicle" control: the audit is explicit that the button must not
+        appear until there is an approved, working account system behind it, and there
+        is none yet. The page is deferred, so the control is gone rather than disabled. */}
+      <div className="sec-head">
+        <h1>{t('title')}</h1>
+        <p className="lead">{t('lead')}</p>
       </div>
 
       <ul className="statrow">

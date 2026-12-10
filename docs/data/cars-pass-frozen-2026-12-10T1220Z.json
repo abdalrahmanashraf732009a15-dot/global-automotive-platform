@@ -4200,14 +4200,14 @@
       "torque_nm": 250,
       "torque_note": "250 Nm كما نشرتها رينو مصر",
       "transmission": "7-speed automatic",
-      "drivetrain": null,
+      "drivetrain": "Front wheel drive",
       "acceleration_0_100_s": null,
       "top_speed_kmh": null,
       "weight_kg": null,
       "weight_type": null,
       "seats": 5,
       "doors": 5,
-      "fuel_type": null,
+      "fuel_type": "Petrol (Gasoline)",
       "price": 1195000,
       "price_currency": "EGP",
       "price_market": "EG",
@@ -4233,7 +4233,10 @@
         "seats": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
         "engine.cylinders": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
         "engine.layout": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
-        "engine.displacement_cc": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150"
+        "engine.displacement_cc": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
+        "drivetrain": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
+        "fuel_consumption_l_100km": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
+        "fuel_type": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150"
       },
       "evidence": {
         "engine.name": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000",
@@ -4247,34 +4250,36 @@
         "seats": "Seats 5",
         "engine.cylinders": "Number of cylinders 4",
         "engine.layout": "Number of cylinders 4 ; Engine configuration Inline",
-        "engine.displacement_cc": "Engine displacement 1332 cm3"
+        "engine.displacement_cc": "Engine displacement 1332 cm3",
+        "drivetrain": {
+          "source": "www.auto-data.net",
+          "url": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
+          "quote": "Drive wheel Front wheel drive Number"
+        },
+        "fuel_consumption_l_100km": {
+          "source": "www.auto-data.net",
+          "url": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
+          "quote": "Combined fuel consumption (WLTP) 6.5-6.9"
+        },
+        "fuel_type": {
+          "source": "www.auto-data.net",
+          "url": "https://www.auto-data.net/en/renault-duster-iii-1.3-tce-150hp-edc-55150",
+          "quote": "Petrol (Gasoline)"
+        }
       },
-      "missing": [
-        "trim",
-        "drivetrain",
-        "acceleration_0_100_s",
-        "top_speed_kmh",
-        "weight_kg",
-        "fuel_type",
-        "fuel_consumption_l_100km"
-      ],
-      "completeness": "15/22",
+      "missing": ["trim", "acceleration_0_100_s", "top_speed_kmh", "weight_kg"],
+      "completeness": "18/22",
       "missing_required": [],
       "data_status": "pass",
       "year_note": "Renault Egypt publishes no model year for this model: neither the Egyptian model page nor the Egyptian brochure prints one, so the field stays empty rather than being inferred from the price list.",
       "complete": false,
-      "fields_filled": 15,
-      "unpublished_fields": [
-        "trim",
-        "drivetrain",
-        "acceleration_0_100_s",
-        "top_speed_kmh",
-        "weight_kg",
-        "fuel_type",
-        "fuel_consumption_l_100km"
-      ],
-      "catalogue_tier": "draft",
-      "catalogue_eligible": false
+      "fields_filled": 18,
+      "unpublished_fields": ["trim", "acceleration_0_100_s", "top_speed_kmh", "weight_kg"],
+      "catalogue_tier": "catalogue",
+      "catalogue_eligible": true,
+      "fuel_consumption_l_100km": 6.9,
+      "cross_source": "Fields the Egyptian dealer brochure does not print were taken from the same engine and gearbox variant on auto-data; the price stays from the dealer site.",
+      "cross_source_variant": "Renault Duster III 1.3 TCe (150 Hp, 2025 – ) EDC | Technical Specs, Fuel consumption, Dimensions"
     },
     {
       "id": "renault-kardian-eg",
@@ -4683,14 +4688,13 @@
       "torque_nm": 140,
       "torque_note": "140 Nm كما نشرتها رينو مصر",
       "transmission": "CVT",
-      "drivetrain": null,
-      "acceleration_0_100_s": null,
-      "top_speed_kmh": null,
+      "drivetrain": "Front wheel drive",
+      "acceleration_0_100_s": 11.7,
+      "top_speed_kmh": 181,
       "weight_kg": null,
       "weight_type": null,
       "seats": 5,
       "doors": 4,
-      "fuel_type": null,
       "price": 755000,
       "price_currency": "EGP",
       "price_market": "EG",
@@ -4710,7 +4714,10 @@
         "seats": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
         "engine.cylinders": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
         "engine.layout": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
-        "engine.displacement_cc": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697"
+        "engine.displacement_cc": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
+        "drivetrain": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
+        "acceleration_0_100_s": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
+        "top_speed_kmh": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697"
       },
       "evidence": {
         "engine.name": "Engine Capacity 1.0 L Turbocharged | Max. Power (HP / RPM) 100/4500 | Max. Torque (Nm / RPM) 140/1750 | Transmission CVT ; starting from EGP 755,000",
@@ -4723,36 +4730,37 @@
         "seats": "Seats 5",
         "engine.cylinders": "Number of cylinders 3",
         "engine.layout": "Number of cylinders 3 ; Engine configuration Inline",
-        "engine.displacement_cc": "Engine displacement 999 cm3"
+        "engine.displacement_cc": "Engine displacement 999 cm3",
+        "drivetrain": {
+          "source": "www.auto-data.net",
+          "url": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
+          "quote": "Drive wheel Front wheel drive Number"
+        },
+        "acceleration_0_100_s": {
+          "source": "www.auto-data.net",
+          "url": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
+          "quote": "Acceleration 0 - 100 km/h 11.7"
+        },
+        "top_speed_kmh": {
+          "source": "www.auto-data.net",
+          "url": "https://www.auto-data.net/en/renault-taliant-1.0-tce-eco-100hp-43697",
+          "quote": "Maximum speed 181"
+        }
       },
-      "missing": [
-        "trim",
-        "drivetrain",
-        "acceleration_0_100_s",
-        "top_speed_kmh",
-        "weight_kg",
-        "fuel_type",
-        "fuel_consumption_l_100km"
-      ],
-      "completeness": "15/22",
+      "missing": ["trim", "weight_kg", "fuel_type", "fuel_consumption_l_100km"],
+      "completeness": "18/22",
       "missing_required": [],
       "data_status": "pass",
       "year_note": "Renault Egypt publishes no model year for this model: neither the Egyptian model page nor the Egyptian brochure prints one, so the field stays empty rather than being inferred from the price list.",
       "complete": false,
       "fuel_consumption_l_100km": null,
       "notes": " Reverted: the auto-data variant matched for this model is the manual/LPG (Taliant) and 1.5 dCi diesel (Megane) version, not the Egyptian CVT/1.6 petrol car, so those figures were removed rather than left wrong.",
-      "fields_filled": 15,
-      "unpublished_fields": [
-        "trim",
-        "drivetrain",
-        "acceleration_0_100_s",
-        "top_speed_kmh",
-        "weight_kg",
-        "fuel_type",
-        "fuel_consumption_l_100km"
-      ],
-      "catalogue_tier": "draft",
-      "catalogue_eligible": false
+      "fields_filled": 18,
+      "unpublished_fields": ["trim", "weight_kg", "fuel_type", "fuel_consumption_l_100km"],
+      "catalogue_tier": "catalogue",
+      "catalogue_eligible": true,
+      "cross_source": "Fields the Egyptian dealer brochure does not print were taken from the same engine and gearbox variant on auto-data; the price stays from the dealer site.",
+      "cross_source_variant": "Renault Taliant 1.0 tce eco (100 Hp, 2021 – ) | Technical Specs, Fuel consumption, Dimensions"
     },
     {
       "id": "renault-megane-1-6-eg",
@@ -15418,7 +15426,7 @@
     }
   ],
   "complete_count": 101,
-  "catalogue_count": 109,
-  "draft_count": 43,
+  "catalogue_count": 111,
+  "draft_count": 41,
   "priced_count": 28
 }

@@ -516,7 +516,14 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                       </Link>
                       {v.bodyStyle ? (
                         <p className="vc-strip">
-                          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                          <svg
+                            className="vc-strip-icon"
+                            viewBox="0 0 16 16"
+                            width="16"
+                            height="16"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
                             <path
                               d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
                               fill="none"

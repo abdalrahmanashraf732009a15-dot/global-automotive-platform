@@ -151,7 +151,14 @@ export function CompareBoard({
             onChange={(e) => setOnlyDiff(e.target.checked)}
           />
           <span>{labels.highlight}</span>
-          <svg className="cmp-help" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <svg
+            className="cmp-help"
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            focusable="false"
+          >
             <title>{labels.highlightHint}</title>
             <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" strokeWidth="1.2" />
             <path
@@ -190,7 +197,14 @@ export function CompareBoard({
             </Link>
             {c.bodyStyle ? (
               <p className="vc-strip">
-                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <svg
+                  className="vc-strip-icon"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <path
                     d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
                     fill="none"
@@ -308,7 +322,14 @@ export function CompareBoard({
                 <tbody key={section}>
                   <tr className="cmp-section">
                     <td colSpan={cars.length + 1}>
-                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <svg
+                        className="cmp-section-icon"
+                        viewBox="0 0 16 16"
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
                         {section === 'engine' ? (
                           <path
                             d="M8.8 1.5 3.4 9h3.3l-.9 5.5L11.6 7H8.3z"

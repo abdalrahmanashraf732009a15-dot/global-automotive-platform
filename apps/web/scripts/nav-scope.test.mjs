@@ -3,8 +3,10 @@
  *
  * The owner's reference (2026-12-10) puts Compare and My Garage in the header,
  * and both pages exist and render an honest state, the garage's empty one
- * included, so both are in the bar again. What stays out is anything with no page
- * at all: the account area and the community. A control that leads nowhere reads
+ * included, so both are in the bar again. Community joined them when its page
+ * landed: the route answers with an honest "not open yet" state rather than a 404,
+ * so it is a real page and the bar may link it. What stays out is anything with no
+ * page at all, which today is the account area. A control that leads nowhere reads
  * as a broken product, which is what this test keeps out of the source. The admin
  * console is allowed to send a signed-out visitor to the admin sign-in, so
  * `/login` is permitted there and nowhere else.
@@ -27,7 +29,7 @@ function files(dir) {
   return out;
 }
 
-const DEFERRED = ['/account', '/community'];
+const DEFERRED = ['/account'];
 
 test('no link points at a deferred or excluded route', () => {
   const offences = [];

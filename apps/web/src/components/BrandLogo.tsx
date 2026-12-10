@@ -22,14 +22,24 @@ export function BrandLogo({ make }: { make: string }) {
   /* A mark that carries its own optical height gets it on the element; the
      stylesheet's 100% width then lets the art take the width its own proportions
      give it, so the ink height is the number set in brand-marks.ts. */
-  const size = art.height ? ` style="height:${art.height}px"` : '';
+  const box = String(art.viewBox)
+    .trim()
+    .split(/[\s,]+/)
+    .map(Number);
+  const w = box.length === 4 && Number.isFinite(box[2]) ? box[2] : 24;
+  const h = box.length === 4 && Number.isFinite(box[3]) ? box[3] : 24;
   return (
-    <span
-      className={`brand-mark is-${art.kind}`}
-      aria-hidden="true"
-      dangerouslySetInnerHTML={{
-        __html: `<svg viewBox="${art.viewBox}" preserveAspectRatio="xMidYMid meet" focusable="false"${size}>${art.body}</svg>`,
-      }}
-    />
+    <span className={`brand-mark is-${art.kind}`} aria-hidden="true">
+      <svg
+        className="brand-mark-svg"
+        viewBox={art.viewBox}
+        width={w}
+        height={h}
+        preserveAspectRatio="xMidYMid meet"
+        focusable="false"
+        style={art.height ? { height: `${art.height}px` } : undefined}
+        dangerouslySetInnerHTML={{ __html: art.body }}
+      />
+    </span>
   );
 }

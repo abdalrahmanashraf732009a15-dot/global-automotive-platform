@@ -21,6 +21,34 @@ import type {
 } from '@gap/db/src/db-types';
 
 /**
+ * Picture policy, by the reviewer's decision of 2026-12-10 (WhatsApp, 3:56 PM):
+ * a picture generated inside this project may not stand in for a real
+ * manufacturer's model, whatever its licence record allows. The licence record
+ * proves where the file came from; it does not prove that the car design shown
+ * in it is ours to publish, and the "illustrative" label does not fix that.
+ * A generated picture is therefore servable only for an original fictional car,
+ * which is why a brand id may be listed here. The catalogue holds no fictional
+ * car yet, so this list is empty and no generated picture is served at all.
+ * The media rows, the licence rows and the image files stay in the database for
+ * the reviewer: this policy withholds them from the catalogue, it deletes
+ * nothing.
+ */
+const FICTIONAL_BRAND_IDS: readonly string[] = [];
+
+/**
+ * The SQL predicate a picture has to satisfy to be served, given its licence
+ * alias and the brands alias in scope. A generated picture needs its brand in
+ * FICTIONAL_BRAND_IDS; every other licence type is served as before.
+ */
+function servablePictureSql(licenseAlias: string): string {
+  if (FICTIONAL_BRAND_IDS.length === 0) {
+    return `${licenseAlias}.license_type IS DISTINCT FROM 'project_generated'`;
+  }
+  const ids = FICTIONAL_BRAND_IDS.map((id) => `'${id}'::uuid`).join(', ');
+  return `(${licenseAlias}.license_type IS DISTINCT FROM 'project_generated' OR b.id IN (${ids}))`;
+}
+
+/**
  * Content level rule (C6), enforced here as well as in the database trigger:
  *   no approved licensed image            -> level 1 at most
  *   image but no approved licensed model  -> level 2 at most
@@ -31,8 +59,10 @@ const EFFECTIVE_LEVEL_SQL = `
 LEAST(vc.content_level,
   CASE
     WHEN NOT EXISTS (SELECT 1 FROM vehicle_images i
+                     JOIN asset_licenses li ON li.id = i.license_id
                      WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
-                       AND i.status = 'published' AND license_is_approved(i.license_id)) THEN 1
+                       AND i.status = 'published' AND license_is_approved(i.license_id)
+                       AND ${servablePictureSql('li')}) THEN 1
     WHEN NOT EXISTS (SELECT 1 FROM vehicle_3d_models m
                      WHERE m.generation_id = py.generation_id AND (m.trim_id IS NULL OR m.trim_id = vc.trim_id)
                        AND m.status = 'published' AND license_is_approved(m.license_id)) THEN 2
@@ -79,6 +109,7 @@ LEFT JOIN LATERAL (
   LEFT JOIN asset_licenses l ON l.id = i.license_id
   WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
     AND i.status = 'published' AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
+    AND ${servablePictureSql('l')}
   ORDER BY i.is_primary DESC, i.sort_order, i.created_at
   LIMIT 1
 ) img ON true`;

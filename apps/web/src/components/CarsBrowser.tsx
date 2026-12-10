@@ -553,18 +553,38 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                           <bdi>{t('byMaker', { make: v.make })}</bdi>
                           <span dir="ltr">{v.year}</span>
                         </p>
+                        {/* Numbers carrying Latin units are isolated runs: inside
+                            the Arabic page the surrounding direction used to reorder
+                            them, so "150 HP" read "HP 150" and "8.4 s 0-100" came
+                            out as "s 0-100 8.4". A <bdi dir="ltr"> keeps each chip in
+                            one left-to-right run and leaves the chip order to the
+                            page's own direction. */}
                         <ul className="vc-chips">
-                          <li>{v.powerHp == null ? '—' : `${v.powerHp} HP`}</li>
-                          <li>{v.zeroToHundred == null ? '—' : `${v.zeroToHundred} s`} 0-100</li>
-                          <li>{v.displacementCc == null ? '—' : `${v.displacementCc} cc`}</li>
+                          <li>
+                            <bdi dir="ltr">{v.powerHp == null ? '—' : `${v.powerHp} HP`}</bdi>
+                          </li>
+                          <li>
+                            <bdi dir="ltr">
+                              {v.zeroToHundred == null ? '—' : `${v.zeroToHundred} s 0-100`}
+                            </bdi>
+                          </li>
+                          <li>
+                            <bdi dir="ltr">
+                              {v.displacementCc == null ? '—' : `${v.displacementCc} cc`}
+                            </bdi>
+                          </li>
                         </ul>
                         <div className="vc-buy">
                           <p className={v.price?.muted ? 'vc-price is-muted' : 'vc-price'}>
-                            {v.price == null
-                              ? ui('priceUnavailable')
-                              : v.price.muted
-                                ? ui('priceOnRequest')
-                                : v.price.text}
+                            {v.price == null ? (
+                              ui('priceUnavailable')
+                            ) : v.price.muted ? (
+                              ui('priceOnRequest')
+                            ) : (
+                              /* An amount with its own currency code: one LTR run,
+                                 so Arabic does not print "EUR 32,650". */
+                              <bdi dir="ltr">{v.price.text}</bdi>
+                            )}
                           </p>
                           <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
                             {ui('viewDetails')}

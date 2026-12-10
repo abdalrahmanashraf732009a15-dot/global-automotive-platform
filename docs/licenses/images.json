@@ -281,13 +281,19 @@
         "apps/web/public/cars/car-mercedes-benz-e-200-2027.jpg",
         "apps/web/public/cars/car-mercedes-benz-gla-200-2026.jpg",
         "apps/web/public/cars/car-mercedes-benz-glc-200-2027.jpg",
+        "apps/web/public/cars/car-mg-cyberster.jpg",
         "apps/web/public/cars/car-mg-g50-plus.jpg",
         "apps/web/public/cars/car-mg-gt.jpg",
         "apps/web/public/cars/car-mg-hs.jpg",
         "apps/web/public/cars/car-mg-one.jpg",
         "apps/web/public/cars/car-mg-rx5-plus.jpg",
+        "apps/web/public/cars/car-mg-rx9.jpg",
         "apps/web/public/cars/car-mitsubishi-xpander-2026.jpg",
         "apps/web/public/cars/car-nissan-qashqai-2025.jpg",
+        "apps/web/public/cars/car-renault-austral.jpg",
+        "apps/web/public/cars/car-renault-boreal.jpg",
+        "apps/web/public/cars/car-renault-duster.jpg",
+        "apps/web/public/cars/car-renault-kardian.jpg",
         "apps/web/public/cars/car-toyota-4runner-2025.jpg",
         "apps/web/public/cars/car-toyota-camry-2025.jpg",
         "apps/web/public/cars/car-toyota-corolla-2025-ca.jpg",
@@ -299,7 +305,7 @@
       ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
-      "note": "Illustrative images supplied with the catalogue pass (src/data/cars-pass.json) for the 38 vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
+      "note": "Illustrative images supplied with the catalogue pass (src/data/cars-pass.json) for the 44 vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
     },
     {
       "id": "studio-wheel-images",

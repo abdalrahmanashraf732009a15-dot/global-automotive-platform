@@ -82,7 +82,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "audi-a5-sedan-2026-de",
@@ -163,7 +165,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "audi-a6-sedan-2026-de",
@@ -244,7 +248,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "audi-q3-35-tfsi-2025-de",
@@ -325,7 +331,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "audi-q5-2026-de",
@@ -405,7 +413,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "audi-q7-2026-de",
@@ -485,7 +495,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "audi-q8-2026-de",
@@ -566,7 +578,9 @@
    "price_market": "DE",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "bmw-3-series-320i-2025-eg",
@@ -647,7 +661,9 @@
    "price_market": "EG",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "bmw-3-series-330i-2025-eg",
@@ -728,7 +744,9 @@
    "price_market": "EG",
    "price_type": "not_published",
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
-   "price_source_date": null
+   "price_source_date": null,
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "chery-tiggo-4-urban-2027-au",
@@ -815,7 +833,9 @@
    "price_source_date": null,
    "power_hp_display": 145,
    "model_year_source": "official_document",
-   "model_year_evidence": "Tiggo 4 - Specification Sheet. Model Year 2027 (cover and every page footer)"
+   "model_year_evidence": "Tiggo 4 - Specification Sheet. Model Year 2027 (cover and every page footer)",
+   "body_type": "suv",
+   "segment": "economy"
   },
   {
    "id": "chery-tiggo-7-pro-special-edition-2025-au",
@@ -902,7 +922,9 @@
    "price_source_date": null,
    "power_hp_display": 184,
    "model_year_source": "official_document",
-   "model_year_evidence": "Tiggo 7 Pro Special Edition - Specification Sheet. Model Year 2025 (cover and every page footer)"
+   "model_year_evidence": "Tiggo 7 Pro Special Edition - Specification Sheet. Model Year 2025 (cover and every page footer)",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "chery-tiggo-7-pro-max-2025-eg",
@@ -979,7 +1001,9 @@
    "price_market": "EG",
    "price_type": "starting_price",
    "price_note": "Chery Egypt model page: 'Starting Price 1,125,000 EGP' (read live 2026-12-10)",
-   "price_source_date": "2026-12-10"
+   "price_source_date": "2026-12-10",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "chery-tiggo-8-pro-max-ultimate-awd-2024-au",
@@ -1066,7 +1090,9 @@
    "price_source_date": null,
    "power_hp_display": 241,
    "model_year_source": "official_document",
-   "model_year_evidence": "Model Year 2024 (sheet header and every page footer: Tiggo 8 Pro Max - Specification Sheet. Model Year 2024.)"
+   "model_year_evidence": "Model Year 2024 (sheet header and every page footer: Tiggo 8 Pro Max - Specification Sheet. Model Year 2024.)",
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "chery-tiggo-8-pro-max-luxury-2025-eg",
@@ -1146,7 +1172,9 @@
    "price_market": "EG",
    "price_type": "starting_price",
    "price_note": "Official Chery Egypt model page: 'Starting Price 1,640,000 EGP' (read live 2026-12-10)",
-   "price_source_date": "2026-12-10"
+   "price_source_date": "2026-12-10",
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "hyundai-tucson-1-6-t-gdi-awd-2025-au",
@@ -1234,7 +1262,9 @@
    "price_source_date": null,
    "power_hp_display": 177,
    "model_year_source": "official_document",
-   "model_year_evidence": "Brochure note: 'All information provided in this brochure applies to the 2025 TUCSON'"
+   "model_year_evidence": "Brochure note: 'All information provided in this brochure applies to the 2025 TUCSON'",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "kia-carnival-diesel-2027-au",
@@ -1322,7 +1352,9 @@
    "price_source_date": null,
    "power_hp_display": 198,
    "model_year_source": "official_document",
-   "model_year_evidence": "Carnival - Model Year 2027 (cover: 'Model Year 2027'; section: 'MY27 - Mechanical & Feature List')"
+   "model_year_evidence": "Carnival - Model Year 2027 (cover: 'Model Year 2027'; section: 'MY27 - Mechanical & Feature List')",
+   "body_type": "mpv",
+   "segment": "mid"
   },
   {
    "id": "kia-k4-1-6-turbo-2026-au",
@@ -1410,7 +1442,9 @@
    "price_source_date": null,
    "power_hp_display": 190,
    "model_year_source": "official_document",
-   "model_year_evidence": "K4 Hatch & Sedan - Model Year 2026 (cover: 'Model Year 2026'; section: 'K4 Hatch & Sedan MY26 - Mechanical & Feature List')"
+   "model_year_evidence": "K4 Hatch & Sedan - Model Year 2026 (cover: 'Model Year 2026'; section: 'K4 Hatch & Sedan MY26 - Mechanical & Feature List')",
+   "body_type": "sedan",
+   "segment": "mid"
   },
   {
    "id": "kia-seltos-hev-fwd-2027-au",
@@ -1498,7 +1532,9 @@
    "price_source_date": null,
    "power_hp_display": 150,
    "model_year_source": "official_document",
-   "model_year_evidence": "Seltos - Model Year 2027 (cover) and 'Specifications apply to 2027 Model Year Seltos'"
+   "model_year_evidence": "Seltos - Model Year 2027 (cover) and 'Specifications apply to 2027 Model Year Seltos'",
+   "body_type": "suv",
+   "segment": "economy"
   },
   {
    "id": "kia-sportage-diesel-awd-2027-au",
@@ -1587,7 +1623,9 @@
    "price_source_date": null,
    "power_hp_display": 184,
    "model_year_source": "official_document",
-   "model_year_evidence": "Sportage - Model Year 2027 (cover: 'Sportage / Model Year 2027'; body: 'MY27 - Mechanical & Feature List')"
+   "model_year_evidence": "Sportage - Model Year 2027 (cover: 'Sportage / Model Year 2027'; body: 'MY27 - Mechanical & Feature List')",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "lexus-es-250-awd-2025-ca",
@@ -1665,7 +1703,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 Lexus ES Product Information sheet (model year 2025)"
+   "model_year_evidence": "2025 Lexus ES Product Information sheet (model year 2025)",
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "mg-mg7-luxury-2025-eg",
@@ -1744,7 +1784,9 @@
    "price_market": "EG",
    "price_type": "starting_price",
    "price_note": "MG Egypt buying guide: 'MG7 Starts From 1,775,000 EGP' (read live 2026-12-10)",
-   "price_source_date": "2026-12-10"
+   "price_source_date": "2026-12-10",
+   "body_type": "sedan",
+   "segment": "sports"
   },
   {
    "id": "mercedes-benz-c-class-c-180-2026-eg",
@@ -1833,7 +1875,9 @@
    "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
    "price_source_date": "2026-12-10",
    "model_year_source": "official_document",
-   "model_year_evidence": "C 180 - MY26"
+   "model_year_evidence": "C 180 - MY26",
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "mercedes-benz-e-class-e-200-2027-eg",
@@ -1920,7 +1964,9 @@
    "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
    "price_source_date": "2026-12-10",
    "model_year_source": "official_document",
-   "model_year_evidence": "E 200 - MY27"
+   "model_year_evidence": "E 200 - MY27",
+   "body_type": "sedan",
+   "segment": "luxury"
   },
   {
    "id": "mercedes-benz-gla-200-2026-eg",
@@ -2007,7 +2053,9 @@
    "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
    "price_source_date": "2026-12-10",
    "model_year_source": "official_document",
-   "model_year_evidence": "GLA 200 - MY26"
+   "model_year_evidence": "GLA 200 - MY26",
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "mercedes-benz-glc-200-4matic-2027-eg",
@@ -2096,7 +2144,9 @@
    "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
    "price_source_date": "2026-12-10",
    "model_year_source": "official_document",
-   "model_year_evidence": "GLC 200 4M - MY27"
+   "model_year_evidence": "GLC 200 4M - MY27",
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "mitsubishi-xpander-hl-2026-sa",
@@ -2172,7 +2222,9 @@
    "price_note": "Al-Essai Motors published starting price; includes tax, fuel-efficiency and plate fees, excludes insurance (read live 2026-12-10)",
    "price_source_date": "2026-12-10",
    "model_year_source": "official_document",
-   "model_year_evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026"
+   "model_year_evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026",
+   "body_type": "mpv",
+   "segment": "economy"
   },
   {
    "id": "nissan-qashqai-2025-au",
@@ -2248,7 +2300,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "Nissan Qashqai MY25 specification sheet (model year 2025)"
+   "model_year_evidence": "Nissan Qashqai MY25 specification sheet (model year 2025)",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "nissan-sunny-mid-2025-eg",
@@ -2333,7 +2387,9 @@
    "price_note": "Nissan Egypt Sunny page: 'إبتداءً من 820,000 جنيه' (starting from 820,000 EGP) - read live 2026-12-10",
    "price_source_date": "2026-12-10",
    "model_year_source": "official_model_page",
-   "model_year_evidence": "Nissan Egypt Sunny page title: 'اشترِ نيسان صني 2025 للبيع'"
+   "model_year_evidence": "Nissan Egypt Sunny page title: 'اشترِ نيسان صني 2025 للبيع'",
+   "body_type": "sedan",
+   "segment": "economy"
   },
   {
    "id": "nissan-x-trail-2-5-fwd-2025-au",
@@ -2415,7 +2471,9 @@
    "price_source_date": null,
    "power_hp_display": 181,
    "model_year_source": "official_document",
-   "model_year_evidence": "Sheet title: 'MY25 X-TRAIL'"
+   "model_year_evidence": "Sheet title: 'MY25 X-TRAIL'",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "toyota-4runner-sr5-2025-ca",
@@ -2498,7 +2556,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 4Runner Product Information (title page)"
+   "model_year_evidence": "2025 4Runner Product Information (title page)",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "toyota-camry-se-2025-ca",
@@ -2581,7 +2641,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "Camry hybride 2025 - Information sur le produit (title page)"
+   "model_year_evidence": "Camry hybride 2025 - Information sur le produit (title page)",
+   "body_type": "sedan",
+   "segment": "mid"
   },
   {
    "id": "toyota-corolla-1-5-xli-2025-sa",
@@ -2653,7 +2715,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_model_page",
-   "model_year_evidence": "Toyota Saudi Arabia page title: 'Corolla 2025'"
+   "model_year_evidence": "Toyota Saudi Arabia page title: 'Corolla 2025'",
+   "body_type": "sedan",
+   "segment": "economy"
   },
   {
    "id": "toyota-corolla-2-0-2025-ca",
@@ -2737,7 +2801,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 Corolla Product Information sheet (model year 2025)"
+   "model_year_evidence": "2025 Corolla Product Information sheet (model year 2025)",
+   "body_type": "sedan",
+   "segment": "economy"
   },
   {
    "id": "toyota-corolla-cross-le-2025-ca",
@@ -2818,7 +2884,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 Corolla Cross Product Information sheet"
+   "model_year_evidence": "2025 Corolla Cross Product Information sheet",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "toyota-crown-limited-2025-ca",
@@ -2900,7 +2968,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 Crown Product Information (title page)"
+   "model_year_evidence": "2025 Crown Product Information (title page)",
+   "body_type": "sedan",
+   "segment": "mid"
   },
   {
    "id": "toyota-rav4-le-awd-2025-ca",
@@ -2981,7 +3051,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 RAV4 Product Information sheet"
+   "model_year_evidence": "2025 RAV4 Product Information sheet",
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "toyota-sequoia-limited-2025-ca",
@@ -3063,7 +3135,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 Sequoia Product Information (title page)"
+   "model_year_evidence": "2025 Sequoia Product Information (title page)",
+   "body_type": "suv",
+   "segment": "luxury"
   },
   {
    "id": "toyota-sienna-le-2025-ca",
@@ -3146,7 +3220,9 @@
    "price_note": "No manufacturer or official national-distributor price found for this market yet",
    "price_source_date": null,
    "model_year_source": "official_document",
-   "model_year_evidence": "2025 Sienna Product Information (title page)"
+   "model_year_evidence": "2025 Sienna Product Information (title page)",
+   "body_type": "mpv",
+   "segment": "mid"
   },
   {
    "id": "mg-rx5-plus-eg",
@@ -3201,7 +3277,9 @@
     "price": "RX5 Plus 1.5L Turbo 171 @ 5600 Starts From: 1,500,000 EGP",
     "engine.displacement": "Engine: 1.5L Turbo",
     "engine.displacement_l": "Engine: 1.5L Turbo"
-   }
+   },
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "mg-one-eg",
@@ -3260,7 +3338,9 @@
     "transmission": "Max Torque (N.m) 285 @ 1500-4000 ; Transmission CVT",
     "engine.displacement": "Engine: 1.5L Turbo",
     "engine.displacement_l": "Engine: 1.5L Turbo"
-   }
+   },
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "mg-hs-eg",
@@ -3315,7 +3395,9 @@
     "price": "HS 1.5L Turbo 170 Starts From: 1,675,000 EGP",
     "engine.displacement": "Engine: 1.5L Turbo",
     "engine.displacement_l": "Engine: 1.5L Turbo"
-   }
+   },
+   "body_type": "suv",
+   "segment": "mid"
   },
   {
    "id": "mg-gt-eg",
@@ -3374,7 +3456,9 @@
     "transmission": "Max Torque (N.m) 275 ; Transmission 7WDCT",
     "engine.displacement": "Engine: 1.5L Turbo",
     "engine.displacement_l": "Engine: 1.5L Turbo"
-   }
+   },
+   "body_type": "sedan",
+   "segment": "sports"
   },
   {
    "id": "mg-g50-plus-eg",
@@ -3433,6 +3517,356 @@
     "transmission": "the 1.5T engine produces 170 HP and 285 NM of torque ; Paired with a best-in-class 7-speed WDCT transmission",
     "engine.displacement": "Engine: 1.5L Turbo",
     "engine.displacement_l": "Engine: 1.5L Turbo"
+   },
+   "body_type": "mpv",
+   "segment": "economy"
+  },
+  {
+   "id": "renault-boreal-eg",
+   "make": "Renault",
+   "model": "Boreal",
+   "trim": null,
+   "year": null,
+   "body": "SUV",
+   "body_type": "suv",
+   "segment": "mid",
+   "market": "EG",
+   "engine": {
+    "name": "TCe 150 turbocharged petrol",
+    "displacement_cc": null,
+    "displacement_l": null,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Petrol",
+    "hybrid": false
+   },
+   "power_kw": null,
+   "power_unit": "hp",
+   "power_hp": 150,
+   "power_note": "150 hp كما نشرتها رينو مصر",
+   "torque_nm": 250,
+   "torque_note": "250 Nm كما نشرتها رينو مصر",
+   "transmission": "6-speed automatic, dual clutch",
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": 1470000,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "starting_price",
+   "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-renault-boreal.jpg",
+   "sources": {
+    "engine.name": "https://www.renault.com.eg/cars/boreal/overview.html",
+    "power_hp": "https://www.renault.com.eg/cars/boreal/overview.html",
+    "price": "https://www.renault.com.eg/",
+    "engine.displacement": "https://www.renault.com.eg/cars/boreal/overview.html",
+    "torque_nm": "https://www.renault.com.eg/cars/boreal/overview.html",
+    "transmission": "https://www.renault.com.eg/cars/boreal/overview.html"
+   },
+   "evidence": {
+    "engine.name": "maximum power 150 hp torque 250 Nm gearbox 6-speed automatic, dual clutch ; starting from EGP 1,470,000",
+    "power_hp": "maximum power 150 hp torque 250 Nm gearbox 6-speed automatic, dual clutch ; starting from EGP 1,470,000",
+    "price": "maximum power 150 hp torque 250 Nm gearbox 6-speed automatic, dual clutch ; starting from EGP 1,470,000",
+    "engine.displacement": "maximum power 150 hp torque 250 Nm gearbox 6-speed automatic, dual clutch ; starting from EGP 1,470,000",
+    "torque_nm": "maximum power 150 hp torque 250 Nm gearbox 6-speed automatic, dual clutch ; starting from EGP 1,470,000",
+    "transmission": "maximum power 150 hp torque 250 Nm gearbox 6-speed automatic, dual clutch ; starting from EGP 1,470,000"
+   }
+  },
+  {
+   "id": "renault-duster-eg",
+   "make": "Renault",
+   "model": "Duster",
+   "trim": null,
+   "year": null,
+   "body": "SUV",
+   "body_type": "suv",
+   "segment": "mid",
+   "market": "EG",
+   "engine": {
+    "name": "1.3 turbo 4-cylinder petrol",
+    "displacement_cc": null,
+    "displacement_l": 1.3,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Petrol",
+    "hybrid": false
+   },
+   "power_kw": null,
+   "power_unit": "hp",
+   "power_hp": 150,
+   "power_note": "150 hp كما نشرتها رينو مصر",
+   "torque_nm": 250,
+   "torque_note": "250 Nm كما نشرتها رينو مصر",
+   "transmission": "7-speed automatic",
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": 1195000,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "starting_price",
+   "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-renault-duster.jpg",
+   "sources": {
+    "engine.name": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
+    "power_hp": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
+    "price": "https://www.renault.com.eg/",
+    "engine.displacement": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
+    "torque_nm": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
+    "transmission": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html"
+   },
+   "evidence": {
+    "engine.name": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000",
+    "power_hp": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000",
+    "price": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000",
+    "engine.displacement": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000",
+    "torque_nm": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000",
+    "transmission": "Renault Duster offers 150 hp with its 4-cylinder 1.3 turbo engine. It produces powerful acceleration with 250 Nm of torque. The 7-speed transmission ; starting from EGP 1,195,000"
+   }
+  },
+  {
+   "id": "renault-kardian-eg",
+   "make": "Renault",
+   "model": "Kardian",
+   "trim": null,
+   "year": null,
+   "body": "SUV",
+   "body_type": "suv",
+   "segment": "economy",
+   "market": "EG",
+   "engine": {
+    "name": "100 hp turbocharged petrol",
+    "displacement_cc": null,
+    "displacement_l": null,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Petrol",
+    "hybrid": false
+   },
+   "power_kw": null,
+   "power_unit": "hp",
+   "power_hp": 100,
+   "power_note": "100 hp كما نشرتها رينو مصر",
+   "torque_nm": null,
+   "torque_note": null,
+   "transmission": "X-Tronic CVT",
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": 875000,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "starting_price",
+   "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-renault-kardian.jpg",
+   "sources": {
+    "engine.name": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html",
+    "power_hp": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html",
+    "price": "https://www.renault.com.eg/",
+    "engine.displacement": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html",
+    "transmission": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html"
+   },
+   "evidence": {
+    "engine.name": "100 hp turbocharged petrol engine ; Paired with an X-Tronic CVT gearbox ; starting from: 875,000 EGP",
+    "power_hp": "100 hp turbocharged petrol engine ; Paired with an X-Tronic CVT gearbox ; starting from: 875,000 EGP",
+    "price": "100 hp turbocharged petrol engine ; Paired with an X-Tronic CVT gearbox ; starting from: 875,000 EGP",
+    "engine.displacement": "100 hp turbocharged petrol engine ; Paired with an X-Tronic CVT gearbox ; starting from: 875,000 EGP",
+    "transmission": "100 hp turbocharged petrol engine ; Paired with an X-Tronic CVT gearbox ; starting from: 875,000 EGP"
+   }
+  },
+  {
+   "id": "renault-austral-eg",
+   "make": "Renault",
+   "model": "Austral",
+   "trim": null,
+   "year": null,
+   "body": "SUV",
+   "body_type": "suv",
+   "segment": "mid",
+   "market": "EG",
+   "engine": {
+    "name": "TCe turbocharged petrol",
+    "displacement_cc": null,
+    "displacement_l": null,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Petrol",
+    "hybrid": false
+   },
+   "power_kw": null,
+   "power_unit": "hp",
+   "power_hp": 150,
+   "power_note": "150 hp كما نشرتها رينو مصر",
+   "torque_nm": null,
+   "torque_note": null,
+   "transmission": "CVT-X",
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": 1550000,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "starting_price",
+   "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-renault-austral.jpg",
+   "sources": {
+    "engine.name": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html",
+    "power_hp": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html",
+    "price": "https://www.renault.com.eg/",
+    "engine.displacement": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html",
+    "transmission": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html"
+   },
+   "evidence": {
+    "engine.name": "150 hp turbocharged powertrain ; TCe engine, and all new CVT-X gearbox ; starting from EGP 1,550,000",
+    "power_hp": "150 hp turbocharged powertrain ; TCe engine, and all new CVT-X gearbox ; starting from EGP 1,550,000",
+    "price": "150 hp turbocharged powertrain ; TCe engine, and all new CVT-X gearbox ; starting from EGP 1,550,000",
+    "engine.displacement": "150 hp turbocharged powertrain ; TCe engine, and all new CVT-X gearbox ; starting from EGP 1,550,000",
+    "transmission": "150 hp turbocharged powertrain ; TCe engine, and all new CVT-X gearbox ; starting from EGP 1,550,000"
+   }
+  },
+  {
+   "id": "mg-rx9-eg",
+   "make": "MG",
+   "model": "RX9",
+   "trim": "1.5T PHEV",
+   "year": null,
+   "body": "SUV",
+   "body_type": "suv",
+   "segment": "luxury",
+   "market": "EG",
+   "engine": {
+    "name": "1.5T turbocharged petrol + 24.7 kWh plug-in hybrid",
+    "displacement_cc": null,
+    "displacement_l": 1.5,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Petrol PHEV",
+    "hybrid": true
+   },
+   "power_kw": null,
+   "power_unit": "hp",
+   "power_hp": 295,
+   "power_note": "295 hp كما نشرتها MG مصر (صفحة الموديل: «Max Power (hp) 295»؛ دليل الشراء: 295)",
+   "torque_nm": null,
+   "torque_note": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": 1989990,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "starting_price",
+   "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-mg-rx9.jpg",
+   "sources": {
+    "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
+    "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
+    "price": "https://www.mgmotor.com.eg/buying-guide/",
+    "engine.displacement": "https://www.mgmotor.com.eg/buying-guide/"
+   },
+   "evidence": {
+    "engine.name": "MG RX9 1.5T + 24.7 Kwh 295 Starts From: 1,989,990 EGP",
+    "power_hp": "MG RX9 1.5T + 24.7 Kwh 295 Starts From: 1,989,990 EGP",
+    "price": "MG RX9 1.5T + 24.7 Kwh 295 Starts From: 1,989,990 EGP",
+    "engine.displacement": "MG RX9 1.5T + 24.7 Kwh 295 Starts From: 1,989,990 EGP"
+   }
+  },
+  {
+   "id": "mg-cyberster-eg",
+   "make": "MG",
+   "model": "Cyberster",
+   "trim": null,
+   "year": null,
+   "body": "Coupe",
+   "body_type": "coupe",
+   "segment": "electric",
+   "market": "EG",
+   "engine": {
+    "name": "Electric motor, 77 kWh battery",
+    "displacement_cc": null,
+    "displacement_l": null,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Electric",
+    "hybrid": false
+   },
+   "power_kw": null,
+   "power_unit": "hp",
+   "power_hp": 340,
+   "power_note": "340 hp كما نشرتها MG مصر (صفحة الموديل: «Max Power (hp) 340»)",
+   "torque_nm": 475,
+   "torque_note": "475 Nm كما نشرتها MG مصر (صفحة الموديل)",
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": 5.2,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": 2,
+   "doors": 2,
+   "fuel_type": null,
+   "price": 2850000,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "starting_price",
+   "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-mg-cyberster.jpg",
+   "sources": {
+    "engine.name": "https://www.mgmotor.com.eg/model/mg-cyberster/",
+    "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
+    "price": "https://www.mgmotor.com.eg/buying-guide/",
+    "torque_nm": "https://www.mgmotor.com.eg/model/mg-cyberster/",
+    "acceleration_0_100_s": "https://www.mgmotor.com.eg/model/mg-cyberster/",
+    "seats": "https://www.mgmotor.com.eg/buying-guide/",
+    "doors": "https://www.mgmotor.com.eg/buying-guide/"
+   },
+   "evidence": {
+    "engine.name": "Powered by a 77 kWh battery, it produces an impressive 340 horsepower and 475 Nm of torque",
+    "power_hp": "MG Cyberster 340 Starts From: 2,850,000 EGP",
+    "price": "MG Cyberster 340 Starts From: 2,850,000 EGP",
+    "torque_nm": "340 horsepower and 475 Nm of torque",
+    "acceleration_0_100_s": "accelerating from 0 to 100 km/h in just 5.2 seconds",
+    "seats": "MG Cyberster 340 Starts From: 2,850,000 EGP",
+    "doors": "MG Cyberster 340 Starts From: 2,850,000 EGP"
    }
   }
  ]

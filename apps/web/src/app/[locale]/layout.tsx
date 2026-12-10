@@ -155,13 +155,14 @@ export default async function LocaleLayout({
                     Both controls keep the reference's shape and stay inert until
                     there is an account system behind them. */}
                 <span className="top-account">
-                  <span
+                  <Link
+                    prefetch={false}
                     className="btn ghost top-btn"
-                    aria-disabled="true"
+                    href={`/${locale}/sign-in`}
                     title={m.ui.accountsClosed}
                   >
                     {w.nav.login}
-                  </span>
+                  </Link>
                   <Link
                     prefetch={false}
                     className="top-icon"

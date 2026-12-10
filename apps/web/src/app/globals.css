@@ -7162,3 +7162,302 @@ body:has(.car-provenance) .site-foot {
   padding: 0 4px;
   color: var(--gap-fg-dim);
 }
+
+/* ---- Public sign-in (design page 12) -------------------------------------
+   The reference's card carries two tabs, two fields, a remember line and a
+   primary action. Accounts are not open, so every control here is inert: the
+   fields are disabled rather than merely empty, and the note under them says
+   why. The tab strip, the field stack and the remember line keep the
+   reference's order and spacing. */
+.auth-crumbs {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: #a9b6c9;
+}
+.auth-crumbs a {
+  color: inherit;
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--gap-surface-sunken, rgb(15 23 42 / 6%));
+}
+.auth-tab {
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--gap-fg-dim);
+  font: inherit;
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-tab.is-on {
+  background: var(--gap-surface);
+  color: var(--gap-navy-800);
+  box-shadow: var(--gap-shadow);
+}
+.auth-panel {
+  display: grid;
+  gap: 12px;
+}
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+.auth-lab {
+  display: grid;
+  gap: 6px;
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+.auth-lab input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-md);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: inherit;
+  font-size: var(--gap-text-sm);
+}
+.auth-lab input:disabled {
+  background: var(--gap-surface-sunken, rgb(15 23 42 / 4%));
+  cursor: not-allowed;
+}
+.auth-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.auth-remember input {
+  cursor: not-allowed;
+}
+.auth-form .btn {
+  width: 100%;
+}
+.auth-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--gap-accent);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface-sunken, rgb(15 23 42 / 4%));
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.auth-closed {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0 4px;
+}
+.auth-closed h3 {
+  margin: 0;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-md);
+  color: var(--gap-navy-800);
+}
+.auth-closed p {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.auth-legal {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.auth-legal a {
+  color: var(--gap-fg-dim);
+}
+@media (max-width: 860px) {
+  .auth {
+    padding: 0 16px;
+  }
+  .auth-brand,
+  .auth-card {
+    padding: 22px 18px;
+    min-width: 0;
+  }
+  .auth-lab input,
+  .auth-lab,
+  .auth-form,
+  .auth-panel,
+  .auth-tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .auth-remember {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .auth-tab {
+    padding: 8px 4px;
+    font-size: var(--gap-text-xs);
+  }
+  .auth-form .btn {
+    height: auto;
+    padding: 12px 10px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .auth-stats {
+    gap: 16px;
+  }
+}
+
+/* ---- Dealer side, planned (design page 9, phase two) ---------------------
+   Four screens drawn as a plan: the reference's card language with the fields
+   shown as labels over empty boxes. Nothing here accepts input, and the badge
+   and the closing note both say it is a plan. */
+.df {
+  margin-top: var(--gap-space-7, 56px);
+  padding-top: var(--gap-space-6, 32px);
+  border-top: 1px solid var(--gap-line);
+}
+.df-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.df-head h2 {
+  margin: 0;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-lg);
+  color: var(--gap-navy-800);
+}
+.df-sub {
+  max-width: 68ch;
+  margin: 6px 0 0;
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.df-badge {
+  padding: 6px 12px;
+  border: 1px solid var(--gap-accent);
+  border-radius: 999px;
+  font-size: var(--gap-text-xs);
+  font-weight: 700;
+  color: var(--gap-accent-text);
+  white-space: nowrap;
+}
+.df-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.df-screen {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  overflow: hidden;
+}
+.df-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gap-line);
+  background: var(--gap-surface-sunken, rgb(15 23 42 / 4%));
+}
+.df-step {
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gap-accent-text);
+}
+.df-bar h3 {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+  color: var(--gap-navy-800);
+}
+.df-body {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+.df-copy {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading-loose);
+  color: var(--gap-fg-dim);
+}
+.df-fields {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.df-fields li {
+  display: grid;
+  gap: 4px;
+}
+.df-label {
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+.df-box {
+  display: block;
+  height: 30px;
+  border: 1px dashed var(--gap-line);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface-sunken, rgb(15 23 42 / 3%));
+}
+.df-foot {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--gap-line);
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.df-note {
+  margin: 16px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+@media (max-width: 420px) {
+  .cm-tabs {
+    gap: 4px;
+  }
+  .cm-tab {
+    padding: 8px 10px;
+  }
+  .cm-search {
+    flex-basis: 100%;
+  }
+  .auth-tabs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .auth-tab {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

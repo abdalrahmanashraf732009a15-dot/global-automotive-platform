@@ -831,7 +831,39 @@
         "test_drive": "Test drive",
         "finance": "Finance"
       },
-      "kindLabel": "Dealership type"
+      "kindLabel": "Dealership type",
+      "plan": {
+        "title": "The dealer side, planned",
+        "lead": "How a dealer will reach VISION, get an account and list what they sell. Drawn here so the flow can be judged before it is built; phase one does not transact with dealers.",
+        "badge": "Plan · phase two",
+        "note": "These four screens are a plan, not a working system. No dealer account exists, no form accepts input, and no listing, price or figure is shown.",
+        "steps": [
+          {
+            "title": "Dealer signs in",
+            "body": "A dealer arrives from the directory page or a direct link and signs in with the account VISION issued after checking the business.",
+            "fields": ["Dealer email", "Password"],
+            "foot": "No self-serve sign-up: accounts are issued after verification."
+          },
+          {
+            "title": "Dealer profile",
+            "body": "The dealer completes the record the public directory will show, so a visitor sees one row that matches what the dealer entered.",
+            "fields": ["Dealership name", "Brands carried", "Cities served", "Phone", "Address"],
+            "foot": "Edits appear in the directory after review."
+          },
+          {
+            "title": "List a product",
+            "body": "The dealer lists a car against the catalogue's own models, with the price and availability a buyer needs to act on.",
+            "fields": ["Model", "Trim and year", "Price", "Availability", "Photos"],
+            "foot": "A listing goes live once it is approved and the model matches."
+          },
+          {
+            "title": "What the dealer sees",
+            "body": "The dealer's own view: what is live, what is waiting for review, and the enquiries a buyer has sent.",
+            "fields": ["Live listings", "Waiting for review", "Enquiries"],
+            "foot": "Only the dealer's own listings and enquiries, nothing else."
+          }
+        ]
+      }
     },
     "garage": {
       "title": "My Garage",
@@ -897,10 +929,52 @@
     "community": {
       "title": "Community",
       "lead": "A place for owners, builders and workshops to share what they drive and what they build.",
+      "crumbHome": "Home",
+      "tabsLabel": "Feed",
+      "tabs": [
+        "All Posts",
+        "Custom Builds",
+        "Track & Performance",
+        "Reviews",
+        "Photography",
+        "Events"
+      ],
+      "toolbarLabel": "Filter posts",
+      "search": "Search posts",
+      "sort": "Newest first",
+      "filter": "Filter",
+      "feedTitle": "Posts",
+      "railTrending": "Trending builds",
+      "railCreators": "Top creators",
+      "railTags": "Popular tags",
+      "railEmpty": "Nothing to rank yet.",
       "state": {
         "title": "The community has not opened yet",
-        "body": "There are no member accounts yet, so there is nothing to sign in to and no posts to show. This page will carry the real thing when it exists; until then it shows nothing it cannot show."
-      }
+        "body": "There are no member accounts yet, so there are no posts, builds or creators to show. The frame above is the design; it fills with real posts when accounts open, and shows nothing it cannot show until then."
+      },
+      "closedNote": "Tabs, search and filters stay inactive until there are posts to sort."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "lead": "One account for the catalogue, your garage, the studio and the workshops you book.",
+      "crumbHome": "Home",
+      "panelLine1": "Your garage,",
+      "panelLine2": "in one account",
+      "panelLede": "Saved builds, booked workshop visits and the cars you are comparing, kept in one place once accounts open.",
+      "statWorkshops": "workshops listed",
+      "statDealers": "dealers listed",
+      "cardTitle": "Log in to VISION",
+      "cardSub": "Accounts are not open yet. The screen below is the design, and it stays inert until there is an account system behind it.",
+      "tabLogin": "Log In",
+      "tabSignup": "Sign Up",
+      "email": "Email address",
+      "password": "Password",
+      "remember": "Remember me",
+      "submit": "Log In to Your Account",
+      "signupTitle": "Sign-up opens with accounts",
+      "signupBody": "There is no sign-up form yet, because there is nothing to sign up to: no profile, no garage and no bookings are stored. It will open with the account system, not before.",
+      "note": "Sign-in is not active. No account can be created or used on this site today, and nothing you type here is sent anywhere.",
+      "back": "Back to the catalogue"
     }
   },
   "ui": {

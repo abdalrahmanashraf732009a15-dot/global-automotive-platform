@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { DealersBrowser } from '@/components/DealersBrowser';
+import { DealerFlow } from '@/components/DealerFlow';
 import { DEALERS } from '@/lib/dealers';
 
 export function generateStaticParams() {
@@ -52,6 +53,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <p className="lead">{t('lead')}</p>
 
       <DealersBrowser dealers={DEALERS} />
+
+      <DealerFlow />
     </PageShell>
   );
 }

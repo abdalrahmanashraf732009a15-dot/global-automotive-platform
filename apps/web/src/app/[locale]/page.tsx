@@ -178,26 +178,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* 01 — hero: the dark stage from the frame, with the car on the far side */}
       <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-media">
-            <picture>
-              <source
-                media="(max-width: 900px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
-                type="image/webp"
-              />
-              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
-              <img
-                className="hero-photo"
-                src={`${hero.desktop}.jpg`}
-                alt={t('hero.artAlt')}
-                width={1916}
-                height={766}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-          </div>
+        <div className="hero-media">
+          <picture>
+            <source
+              media="(max-width: 900px)"
+              sizes="100vw"
+              srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
+              type="image/webp"
+            />
+            <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
+            <img
+              className="hero-photo"
+              src={`${hero.desktop}.jpg`}
+              alt={t('hero.artAlt')}
+              width={1916}
+              height={766}
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
+        </div>
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{ui('heroEyebrow')}</p>
@@ -419,7 +419,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </li>
             </ul>
           </div>
-
         </div>
       </section>
 

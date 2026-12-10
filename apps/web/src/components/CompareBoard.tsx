@@ -123,13 +123,15 @@ export function CompareBoard({
     }
   };
 
-  const rows = labels.fields.filter((f) => cars.some((c) => c[f.key] != null)).map((f) => {
-    const values = cars.map((c) => c[f.key] ?? null);
-    const differs = new Set(values.map((v) => String(v ?? ''))).size > 1;
-    const numbers = values.filter((v): v is number => typeof v === 'number');
-    const best = HIGHER_IS_BETTER.has(f.key) && numbers.length >= 2 ? Math.max(...numbers) : null;
-    return { ...f, values, differs, best };
-  });
+  const rows = labels.fields
+    .filter((f) => cars.some((c) => c[f.key] != null))
+    .map((f) => {
+      const values = cars.map((c) => c[f.key] ?? null);
+      const differs = new Set(values.map((v) => String(v ?? ''))).size > 1;
+      const numbers = values.filter((v): v is number => typeof v === 'number');
+      const best = HIGHER_IS_BETTER.has(f.key) && numbers.length >= 2 ? Math.max(...numbers) : null;
+      return { ...f, values, differs, best };
+    });
 
   /* A year and a cylinder count are identifiers, not quantities: they never take a
      thousands separator. */
@@ -149,12 +151,7 @@ export function CompareBoard({
             onChange={(e) => setOnlyDiff(e.target.checked)}
           />
           <span>{labels.highlight}</span>
-          <svg
-            className="cmp-help"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-            focusable="false"
-          >
+          <svg className="cmp-help" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <title>{labels.highlightHint}</title>
             <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" strokeWidth="1.2" />
             <path

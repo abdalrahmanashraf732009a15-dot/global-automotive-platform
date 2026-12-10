@@ -3217,6 +3217,70 @@ svg {
   font-size: var(--gap-text-sm);
   color: var(--gap-warning);
 }
+
+/* ---- Markets: the reference's filter row and region tabs ----
+   Country, region, currency, category and search, all of them acting on the
+   featured row out of the catalogue. A control that could not act would be
+   shown inert rather than silently doing nothing; these all narrow the row. */
+.catfilter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.3fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+.catfilter .secbar-field {
+  min-width: 0;
+}
+.catfilter .secbar-search input {
+  width: 100%;
+}
+.catfilter .btn {
+  height: 44px;
+}
+.zonetabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+.zonetabs a {
+  padding: 7px 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: 999px;
+  background: var(--gap-surface);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+  text-decoration: none;
+}
+.zonetabs a:hover {
+  color: var(--gap-fg);
+  border-color: var(--gap-line-strong);
+}
+.zonetabs a.on {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  font-weight: 600;
+}
+.mrow-cta {
+  margin-top: 4px;
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+  color: var(--gap-accent-text);
+}
+@media (max-width: 1080px) {
+  .catfilter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .catfilter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catfilter .btn {
+    width: 100%;
+  }
+}
 @media (max-width: 1080px) {
   .marketgrid {
     grid-template-columns: minmax(0, 1fr);
@@ -3438,16 +3502,129 @@ input {
   font-size: var(--gap-text-xs);
   color: rgb(255 255 255 / 62%);
 }
+/* The stage is the page. The build panel and the customisation studio are
+   overlays parked off it (see StudioShell): the reference draws no permanent
+   column, and fixed columns were covering the car the owner came to look at. */
 .studio-app {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 300px;
-  gap: 16px;
-  align-items: start;
+  position: relative;
+  display: block;
   margin-top: 14px;
+  /* the parked drawers sit outside the stage; clip them so the page never grows
+     a horizontal scrollbar while they are closed */
+  overflow-x: clip;
+}
+
+/* ---- Panel switches ----
+   One toggle per panel, centred over the stage's top edge so the chip stays where
+   the reference puts it and the tool cluster keeps its corner. */
+.studio-panel-switches {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.studio-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 9px;
+  background: rgb(15 27 43 / 74%);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gap-fg-inverse-dim);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.studio-switch svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.studio-switch:hover {
+  color: var(--gap-fg-inverse);
+  border-color: var(--gap-studio-value);
+}
+.studio-switch:focus-visible {
+  outline: 2px solid var(--gap-studio-value);
+  outline-offset: 2px;
+}
+.studio-switch[aria-expanded='true'] {
+  background: var(--gap-studio-primary);
+  border-color: transparent;
+  color: var(--gap-accent-ink);
+}
+
+/* ---- The panels as overlays ----
+   Absolutely positioned inside .studio-app so the stage underneath keeps its
+   width and height: opening a panel covers part of the car, it never resizes it. */
+.studio-app > .studio-col-stack,
+.studio-app > .studio-col-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 9;
+  width: min(368px, calc(100% - 64px));
+  max-height: none;
+  padding: 16px 14px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--gap-studio-line);
+  border-radius: var(--gap-radius-lg);
+  background: linear-gradient(180deg, rgb(8 14 24 / 97%), rgb(8 14 24 / 94%));
+  box-shadow: 0 30px 70px rgb(0 0 0 / 55%);
+  backdrop-filter: blur(20px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 300ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 220ms ease,
+    visibility 300ms;
+}
+.studio-app > .studio-col-stack {
+  inset-inline-start: 0;
+  transform: translateX(-102%);
+}
+.studio-app > .studio-col-right {
+  inset-inline-end: 0;
+  transform: translateX(102%);
+}
+[dir='rtl'] .studio-app > .studio-col-stack {
+  transform: translateX(102%);
+}
+[dir='rtl'] .studio-app > .studio-col-right {
+  transform: translateX(-102%);
+}
+.studio-app[data-panel='build'] > .studio-col-stack,
+.studio-app[data-panel='customize'] > .studio-col-right {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-app > .studio-col-stack,
+  .studio-app > .studio-col-right {
+    transition: none;
+  }
 }
 .studio-stage {
   width: 100%;
-  height: 460px;
+  /* The stage is the full width now, so it takes the height the reference gives
+     it: a room the car stands in, not a 460px letterbox. */
+  height: clamp(460px, 66vh, 800px);
   border-radius: var(--gap-radius-lg);
   overflow: hidden;
   background:
@@ -3492,20 +3669,25 @@ input {
   color: rgb(255 255 255 / 72%);
   font-size: var(--gap-text-xs);
 }
-@media (max-width: 1080px) {
-  .studio-app {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-  .studio-app .studio-panel:last-child {
-    grid-column: 1 / -1;
-  }
-}
 @media (max-width: 900px) {
-  .studio-app {
-    grid-template-columns: minmax(0, 1fr);
+  /* On a phone the overlay is the whole stage: a 340px drawer over a 390px
+     stage leaves no car to look at. */
+  .studio-app > .studio-col-stack,
+  .studio-app > .studio-col-right {
+    width: 100%;
+    padding: 12px 12px 20px;
   }
-  .studio-stage {
-    height: 340px;
+  /* Centred over a wrapped top bar the toggles landed on the model chip, so on a
+     phone they take their own row above the stage instead. */
+  .studio-panel-switches {
+    position: static;
+    gap: 6px;
+    margin: 0 14px 10px;
+    transform: none;
+  }
+  .studio-switch {
+    padding: 7px 11px;
+    font-size: 11px;
   }
 }
 .studio-launch {
@@ -4361,13 +4543,15 @@ body:has(.studio-app) {
 }
 
 /* ---- The three columns ---- */
+/* Page 07 is the stage: no columns, no side padding, the room runs to the window
+   the way the reference draws it. The two panels are overlays parked off the
+   stage (see StudioShell and the drawer rules above). */
 .studio-app {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr) 360px;
-  gap: 18px;
-  align-items: start;
+  position: relative;
+  display: block;
   margin-top: 0;
-  padding: 34px 35px 0;
+  padding: 0;
+  overflow-x: clip;
 }
 .studio-col {
   display: grid;
@@ -4586,13 +4770,15 @@ body:has(.studio-app) {
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: auto;
-  height: calc(100vh - 128px);
-  min-height: 560px;
+  width: 100%;
+  /* The room the car stands in, sized off the viewport the way the reference has
+     it: tall enough to hold the turntable and the view bar, never a letterbox. */
+  height: clamp(480px, calc(100vh - 190px), 860px);
+  min-height: 480px;
   padding: 0;
   border: 0;
   border-radius: 0;
-  overflow: visible;
+  overflow: hidden;
   background: var(--gap-studio-bg);
 }
 /* The old single-column viewer drew a glow under its stage; this stage is the
@@ -4618,8 +4804,10 @@ body:has(.studio-app) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
-  transform: scale(1) translateX(-4%);
+  /* the stage is wider than the render, so the crop window moves down: the car
+     keeps its whole body and the turntable's front rim stays in frame */
+  object-position: 50% 72%;
+  transform: scale(1.02) translateX(0);
   transform-origin: 50% 48%;
 }
 .studio-stage-top {
@@ -4629,7 +4817,7 @@ body:has(.studio-app) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 2px;
+  padding: 16px 22px 0;
 }
 .studio-chip {
   padding: 7px 13px;
@@ -4710,7 +4898,7 @@ body:has(.studio-app) {
 .studio-stage-note {
   position: absolute;
   inset-inline: 0;
-  top: 67.5%;
+  top: 64%;
   z-index: 2;
   margin: 0;
   text-align: center;
@@ -4758,8 +4946,9 @@ body:has(.studio-app) {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 24px;
-  max-height: calc(100vh - 206px);
-  padding: 13px 0 0;
+  /* the drawer owns the height now (top: 0 / bottom: 0 on the stage) */
+  max-height: none;
+  padding: 4px 0 0;
   overflow: hidden;
 }
 .studio-tabs {
@@ -4767,10 +4956,10 @@ body:has(.studio-app) {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 4px;
   border-bottom: 1px solid var(--gap-studio-line);
   list-style: none;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--gap-fg-inverse-dim);
 }
 .studio-tabs li {
@@ -5002,10 +5191,6 @@ body:has(.studio-app) {
 
 /* ---- Two columns: the stage keeps the width, the panels stack ---- */
 @media (max-width: 1400px) {
-  .studio-app {
-    grid-template-columns: 290px minmax(0, 1fr) 320px;
-    padding-inline: 24px;
-  }
   .studio-bar {
     padding-inline: 24px;
   }
@@ -5016,46 +5201,21 @@ body:has(.studio-app) {
 }
 
 @media (max-width: 1100px) {
-  .studio-app {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 16px 16px 0;
-  }
-  /* On a phone the build's name comes first, the stage right under it, and the
-     panels after: nobody should scroll past a dashboard and a price list before
-     seeing the car. */
-  .studio-col-stack {
-    display: contents;
-  }
-  .studio-app > .studio-col-head {
-    order: 1;
-    border-bottom: 1px solid var(--gap-studio-line);
-    border-radius: 16px;
-  }
+  /* Nobody scrolls past a dashboard and a price list before seeing the car: the
+     stage is the first thing on the page and the panels open over it. */
   .studio-app > .studio-stage {
-    order: 2;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
+    height: clamp(380px, calc(100vh - 170px), 620px);
+    min-height: 380px;
   }
-  .studio-app > .studio-col-left {
-    order: 3;
-    border-radius: 16px;
-  }
-  .studio-app > .studio-col-right {
-    order: 4;
-    max-height: none;
+  .studio-stage-note {
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
   }
   .studio-scroll {
     overflow: visible;
   }
   .studio-bar-nav {
     display: none;
-  }
-  .studio-stage-note {
-    position: static;
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
   }
   .studio-viewbar {
     max-width: calc(100% - 4px);
@@ -5083,8 +5243,28 @@ body:has(.studio-app) {
   .studio-bar-lang {
     display: none;
   }
-  .studio-app {
-    padding: 12px 14px 0;
+  /* A cover crop of a 4:3 render in a tall phone stage cut the nose and the tail
+     off the car, so at this width the render gets its own ratio: the stage is the
+     render's height plus a strip under it for the view bar, and the whole car and
+     its turntable stay in frame with the bar on the dark floor below them. */
+  .studio-app > .studio-stage {
+    height: calc(75vw + 78px);
+    aspect-ratio: auto;
+    min-height: 0;
+    padding-bottom: 78px;
+  }
+  .studio-hero {
+    bottom: 78px;
+  }
+  .studio-stage-note {
+    top: 54%;
+  }
+  /* the bar sits in the strip under the render, not on top of the turntable */
+  .studio-stage-foot {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 6px;
+    padding-bottom: 0;
   }
   .studio-stage-top {
     flex-wrap: wrap;
@@ -5099,8 +5279,13 @@ body:has(.studio-app) {
   .studio-placeholder {
     margin-inline: 14px;
   }
+  /* Seven view chips do not fit 390: wrap them instead of scrolling the last one
+     off the edge. */
   .studio-viewbar {
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: calc(100% - 20px);
+    overflow-x: visible;
   }
   .studio-viewbar li {
     padding: 6px 9px;

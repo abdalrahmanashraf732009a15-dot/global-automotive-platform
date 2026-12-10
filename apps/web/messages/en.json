@@ -676,7 +676,23 @@
       "emptyBody": "No markets are published yet.",
       "availableNow": "Markets available today",
       "expansionNote": "Market coverage grows in steps: new markets are added once their data is prepared and verified.",
-      "priceOnRequest": "Price on request"
+      "priceOnRequest": "Price on request",
+      "countryLabel": "Country",
+      "zoneLabel": "Region",
+      "zone_europe": "Europe",
+      "zone_africa": "Africa",
+      "zone_asiaPacific": "Asia Pacific",
+      "zone_northAmerica": "North America",
+      "zone_middleEast": "Middle East",
+      "allZones": "All regions",
+      "currencyLabel": "Currency",
+      "categoryLabel": "Category",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Make or model",
+      "allCurrencies": "All currencies",
+      "allCategories": "All categories",
+      "localOffer": "Local offer",
+      "noMatches": "No vehicle in this market matches these filters."
     },
     "workshops": {
       "title": "Workshops and services",
@@ -753,13 +769,7 @@
       "groups": [
         {
           "title": "Sections",
-          "items": [
-            "Profile",
-            "Security",
-            "Preferences",
-            "Notifications",
-            "Privacy"
-          ]
+          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
         }
       ],
       "state": {
@@ -987,20 +997,9 @@
     "saveBuild": "Save Build to My Garage",
     "findWorkshop": "Find Workshop & Order Parts",
     "customTitle": "Customization Studio",
-    "tabs": [
-      "Exterior",
-      "Wheels",
-      "Aero Kit",
-      "Interior",
-      "Performance"
-    ],
+    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
     "paintTitle": "Exterior Paint & Finish",
-    "finishes": [
-      "Matte",
-      "Metallic",
-      "Gloss",
-      "Carbon Wrap"
-    ],
+    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
     "colours": [
       {
         "name": "Electric Blue",
@@ -1095,20 +1094,12 @@
     ],
     "configurator": "3D Real-time Configurator",
     "stageNote": "360° Interactive View",
-    "views": [
-      "Front",
-      "3/4 View",
-      "Side",
-      "Rear",
-      "Top",
-      "Interior",
-      "X-Ray"
-    ],
-    "modes": [
-      "Studio",
-      "Night",
-      "Track"
-    ],
-    "modelName": "Aero-GT EV"
+    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
+    "modes": ["Studio", "Night", "Track"],
+    "modelName": "Aero-GT EV",
+    "panelsGroup": "Stage panels",
+    "panelBuild": "Build",
+    "panelCustomize": "Customize",
+    "panelClose": "Close panel"
   }
 }

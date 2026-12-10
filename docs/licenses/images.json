@@ -242,9 +242,7 @@
     },
     {
       "id": "studio-stage-hero",
-      "files": [
-        "apps/web/public/models/stage-hero.webp"
-      ],
+      "files": ["apps/web/public/models/stage-hero.webp"],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
       "note": "Illustrative studio image generated for the Customization Studio stage. Not a photograph, not a catalogue vehicle, not third-party stock. The reference page was used only for lighting and camera angle.",
@@ -451,9 +449,7 @@
         "height": 500
       },
       "producedAt": "2026-12-10",
-      "files": [
-        "apps/web/public/images/maps/world-ne-110m.svg"
-      ]
+      "files": ["apps/web/public/images/maps/world-ne-110m.svg"]
     }
   ]
 }

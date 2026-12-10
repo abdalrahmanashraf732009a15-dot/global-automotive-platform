@@ -144,7 +144,23 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
       sorted.sort((a, b) => b.year - a.year);
     }
     return sorted;
-  }, [items, activeMake, query, bodies, year, sort, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
+  }, [
+    items,
+    activeMake,
+    query,
+    bodies,
+    year,
+    sort,
+    market,
+    cat,
+    fuel,
+    gear,
+    minPower,
+    yearFrom,
+    yearTo,
+    priceMin,
+    priceMax,
+  ]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
@@ -163,7 +179,25 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (urlFilters.market) setMarket(urlFilters.market);
   }, [urlFilters]);
 
-  useEffect(() => setPage(1), [query, bodies, year, sort, activeMake, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
+  useEffect(
+    () => setPage(1),
+    [
+      query,
+      bodies,
+      year,
+      sort,
+      activeMake,
+      market,
+      cat,
+      fuel,
+      gear,
+      minPower,
+      yearFrom,
+      yearTo,
+      priceMin,
+      priceMax,
+    ],
+  );
 
   const activeFilters =
     (activeMake ? 1 : 0) +
@@ -246,16 +280,16 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
               {(makesOpen ? makes : makes.slice(0, 6))
                 .filter((m) => m.toLowerCase().includes(brandQ.trim().toLowerCase()))
                 .map((m) => (
-                <li key={m}>
-                  <Link
-                    className={activeMake === m.toLowerCase() ? 'on' : ''}
-                    href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
-                  >
-                    <span className="cat-box" aria-hidden="true" />
-                    {m}
-                  </Link>
-                </li>
-              ))}
+                  <li key={m}>
+                    <Link
+                      className={activeMake === m.toLowerCase() ? 'on' : ''}
+                      href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
+                    >
+                      <span className="cat-box" aria-hidden="true" />
+                      {m}
+                    </Link>
+                  </li>
+                ))}
             </ul>
             {makes.length > 6 ? (
               <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>

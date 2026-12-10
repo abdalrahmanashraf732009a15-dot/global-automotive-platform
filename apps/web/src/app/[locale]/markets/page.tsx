@@ -15,9 +15,11 @@ type CarRow = {
   model: string;
   year: number | null;
   market: string;
+  segment: string | null;
+  price_currency: string | null;
+  power_hp: number | null;
   image: string | null;
   price: number | null;
-  price_currency: string | null;
   price_type: string | null;
 };
 
@@ -63,10 +65,16 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ region?: string }>;
+  searchParams: Promise<{
+    region?: string;
+    zone?: string;
+    currency?: string;
+    category?: string;
+    q?: string;
+  }>;
 }) {
   const { locale } = await params;
-  const { region } = await searchParams;
+  const { region, zone, currency, category, q } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
 
@@ -77,6 +85,9 @@ export default async function Page({
     model: c.model,
     year: c.year,
     market: c.market,
+    segment: c.segment,
+    currency: c.price_currency,
+    powerHp: c.power_hp,
     image: c.image,
     photo: carPhoto(c.image),
     /* The market's own figure with its own currency, or the words the record
@@ -98,9 +109,32 @@ export default async function Page({
   const priced = (m: string) =>
     cars.filter((v) => v.market === m && v.priceText !== t('priceUnavailable')).length;
   const lead = [...markets].sort((a, b) => priced(b) - priced(a))[0];
-  const active = region && markets.includes(region) ? region : lead;
+
+  /* A country's zone is geography, not a figure: it is the one mapping this page
+     adds on top of the catalogue, and it exists so the reference's region tabs and
+     region select have something true to act on. */
+  const ZONE_OF: Record<string, string> = {
+    DE: 'europe',
+    EG: 'africa',
+    AU: 'asiaPacific',
+    CA: 'northAmerica',
+    SA: 'middleEast',
+  };
+  const zones = [...new Set(markets.map((m) => ZONE_OF[m]).filter(Boolean))];
+  const zoneMarkets = zone ? markets.filter((m) => ZONE_OF[m] === zone) : markets;
+  /* A region tab narrows the countries, so it also picks the market the page
+     shows: opening on a market from another region would contradict the tab. */
+  const active =
+    region && zoneMarkets.includes(region) ? region : zone ? (zoneMarkets[0] ?? lead) : lead;
   const inMarket = active ? cars.filter((v) => v.market === active) : [];
   const makes = [...new Set(inMarket.map((v) => v.make))];
+  const currencies = [...new Set(cars.map((v) => v.currency).filter(Boolean) as string[])];
+  const categories = [...new Set(cars.map((v) => v.segment).filter(Boolean) as string[])];
+  const matches = (v: (typeof cars)[number]) =>
+    (!currency || v.currency === currency) &&
+    (!category || v.segment === category) &&
+    (!q || `${v.make} ${v.model}`.toLowerCase().includes(q.toLowerCase()));
+  const featured = [...inMarket].filter(matches);
 
   return (
     <PageShell>
@@ -124,24 +158,80 @@ export default async function Page({
 
       {markets.length > 0 ? (
         <>
-          <form className="secbar" method="get">
+          <form className="secbar catfilter" method="get">
             <label className="secbar-field">
-              <span>{t('regionLabel')}</span>
+              <span>{t('countryLabel')}</span>
               <select name="region" defaultValue={active}>
-                {markets.map((m) => (
+                {zoneMarkets.map((m) => (
                   <option key={m} value={m}>
                     {m}
                   </option>
                 ))}
               </select>
             </label>
-            <span className="secbar-count">
-              {t('count')} <b dir="ltr">{markets.length}</b>
-            </span>
+            <label className="secbar-field">
+              <span>{t('zoneLabel')}</span>
+              <select name="zone" defaultValue={zone ?? ''}>
+                <option value="">{t('allZones')}</option>
+                {zones.map((z) => (
+                  <option key={z} value={z}>
+                    {t(`zone_${z}` as 'zone_europe')}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="secbar-field">
+              <span>{t('currencyLabel')}</span>
+              <select name="currency" defaultValue={currency ?? ''}>
+                <option value="">{t('allCurrencies')}</option>
+                {currencies.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="secbar-field">
+              <span>{t('categoryLabel')}</span>
+              <select name="category" defaultValue={category ?? ''}>
+                <option value="">{t('allCategories')}</option>
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="secbar-field secbar-search">
+              <span>{t('searchLabel')}</span>
+              <input
+                type="search"
+                name="q"
+                defaultValue={q ?? ''}
+                placeholder={t('searchPlaceholder')}
+              />
+            </label>
             <button className="btn primary" type="submit">
               {t('apply')}
             </button>
           </form>
+          <nav className="zonetabs" aria-label={t('zoneLabel')}>
+            <Link
+              className={!zone ? 'on' : undefined}
+              href={`/${locale}/markets?region=${encodeURIComponent(active)}`}
+            >
+              {t('allZones')}
+            </Link>
+            {zones.map((z) => (
+              <Link
+                key={z}
+                className={zone === z ? 'on' : undefined}
+                href={`/${locale}/markets?zone=${z}`}
+              >
+                {t(`zone_${z}` as 'zone_europe')}
+              </Link>
+            ))}
+          </nav>
 
           <p className="markets-note">{t('expansionNote')}</p>
 
@@ -257,7 +347,7 @@ export default async function Page({
               </Link>
             </div>
             <ul className="mrow">
-              {[...inMarket]
+              {[...featured]
                 .sort(
                   (a, b) =>
                     Number(a.priceText === t('priceUnavailable')) -
@@ -265,26 +355,31 @@ export default async function Page({
                 )
                 .slice(0, 4)
                 .map((v) => (
-                <li key={v.id}>
-                  <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
-                    <VehiclePhoto
-                      photo={v.photo}
-                      alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
-                      make={v.make}
-                      model={v.model}
-                      missingLabel={t('missingPhoto')}
-                    />
-                    <span className="mrow-body">
-                      <b>
-                        {v.make} {v.model}
-                      </b>
-                      {v.year ? <small dir="ltr">{v.year}</small> : null}
-                      <em dir="ltr">{v.priceText}</em>
-                    </span>
-                  </Link>
-                </li>
+                  <li key={v.id}>
+                    <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
+                      <VehiclePhoto
+                        photo={v.photo}
+                        alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
+                        make={v.make}
+                        model={v.model}
+                        missingLabel={t('missingPhoto')}
+                      />
+                      <span className="mrow-body">
+                        <b>
+                          {v.make} {v.model}
+                        </b>
+                        {v.year ? <small dir="ltr">{v.year}</small> : null}
+                        {v.powerHp != null ? <small dir="ltr">{v.powerHp} HP</small> : null}
+                        <em dir="ltr">{v.priceText}</em>
+                        {v.priceText !== t('priceUnavailable') ? (
+                          <span className="mrow-cta">{t('localOffer')}</span>
+                        ) : null}
+                      </span>
+                    </Link>
+                  </li>
                 ))}
             </ul>
+            {featured.length === 0 ? <p className="note">{t('noMatches')}</p> : null}
           </section>
         </>
       ) : (

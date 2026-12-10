@@ -5,6 +5,7 @@ import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
+import StudioShell from '@/components/StudioShell';
 import Link from 'next/link';
 import { BrandMark } from '@/components/BrandMark';
 
@@ -241,7 +242,16 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
             </div>
           </div>
 
-          <div className="studio-app">
+          {/* The stage is the page; the build panel and the customisation studio
+              park off it and open over it (see StudioShell). */}
+          <StudioShell
+            labels={{
+              group: demo('panelsGroup'),
+              build: demo('panelBuild'),
+              customize: demo('panelCustomize'),
+              close: demo('panelClose'),
+            }}
+          >
             {/* Left column: the build, what it did to the car, and what it costs. */}
             <div className="studio-col-stack">
               <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
@@ -480,7 +490,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 </ul>
               </div>
             </aside>
-          </div>
+          </StudioShell>
 
           <div className="studio-foot">
             <p className="studio-example-note">{demo('exampleNote')}</p>

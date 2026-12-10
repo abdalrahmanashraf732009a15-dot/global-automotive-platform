@@ -919,7 +919,8 @@
     "financed": "Compare Financed Offers",
     "actionNote": "Available once accounts open",
     "highlightHint": "Mark the rows where the selected vehicles differ",
-    "byMaker": "By {make},"
+    "byMaker": "By {make},",
+    "crumbHome": "Home"
   },
   "studioDemo": {
     "example": "Example data",

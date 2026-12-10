@@ -919,7 +919,8 @@
     "financed": "قارن عروض التمويل",
     "actionNote": "متاح بعد تفعيل الحسابات",
     "highlightHint": "حدّد الصفوف التي تختلف فيها السيارات المختارة",
-    "byMaker": "من {make}،"
+    "byMaker": "من {make}،",
+    "crumbHome": "الرئيسية"
   },
   "studioDemo": {
     "example": "بيانات مثال",

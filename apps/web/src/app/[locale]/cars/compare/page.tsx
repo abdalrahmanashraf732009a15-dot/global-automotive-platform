@@ -1,8 +1,39 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getVehicle, listVehicles } from '@/lib/api';
+import Link from 'next/link';
+import catalogue from '../../../../data/cars-pass.json';
 import { CompareBoard } from '@/components/CompareBoard';
+import { carPhoto } from '@/lib/car-photos';
 import PageShell from '@/components/PageShell';
+
+/* The same catalogue record the grid and the car pages read, so a car carries the
+   same figures and the same price here as it does on Explore Cars. */
+type CarRow = {
+  id: string;
+  make: string;
+  model: string;
+  trim: string;
+  year: number;
+  body_type: string | null;
+  segment: string | null;
+  market: string;
+  fuel_type: string | null;
+  transmission: string | null;
+  image: string | null;
+  power_hp: number | null;
+  torque_nm: number | null;
+  acceleration_0_100_s: number | null;
+  price: number | null;
+  price_currency: string | null;
+  price_type: string | null;
+  engine: { displacement_cc?: number | null; cylinders?: number | null } | null;
+  dimensions_mm: {
+    length?: number | null;
+    width?: number | null;
+    height?: number | null;
+    wheelbase?: number | null;
+  } | null;
+};
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -32,35 +63,55 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
   const t2 = await getTranslations('car');
   const ui = await getTranslations('ui');
 
-  let items: Awaited<ReturnType<typeof listVehicles>>['items'] = [];
-  try {
-    items = (await listVehicles()).items;
-  } catch {
-    items = [];
-  }
-  const details = await Promise.all(items.map((v) => getVehicle(v.id).catch(() => null)));
-  const rows = items.map((v, i) => {
-    const d = details[i];
-    return {
-      ...v,
-      powerHp: (d?.engine?.powerHp as number | undefined) ?? null,
-      cylinders: (d?.engine?.cylinders as number | undefined) ?? null,
-      torqueNm: (d?.engine?.torqueNm as number | undefined) ?? null,
-      displacementCc: (d?.engine?.displacementCc as number | undefined) ?? null,
-      lengthMm: (d?.dimensions?.lengthMm as number | undefined) ?? null,
-      widthMm: (d?.dimensions?.widthMm as number | undefined) ?? null,
-      heightMm: (d?.dimensions?.heightMm as number | undefined) ?? null,
-      wheelbaseMm: (d?.dimensions?.wheelbaseMm as number | undefined) ?? null,
-    };
-  });
+  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
+  const items = rows.map((c) => ({
+    id: c.id,
+    make: c.make,
+    model: c.model,
+    trim: c.trim,
+    year: c.year,
+    bodyStyle: c.body_type,
+    market: c.market,
+    segment: c.segment,
+    fuelType: c.fuel_type,
+    transmission: c.transmission,
+    priceValue: c.price,
+    image: c.image,
+    photo: carPhoto(c.image),
+    powerHp: c.power_hp,
+    torqueNm: c.torque_nm,
+    displacementCc: c.engine?.displacement_cc ?? null,
+    cylinders: c.engine?.cylinders ?? null,
+    lengthMm: c.dimensions_mm?.length ?? null,
+    widthMm: c.dimensions_mm?.width ?? null,
+    heightMm: c.dimensions_mm?.height ?? null,
+    wheelbaseMm: c.dimensions_mm?.wheelbase ?? null,
+    zeroToHundred: c.acceleration_0_100_s,
+    price:
+      c.price_type === 'price_on_request'
+        ? { text: 'price_on_request', muted: true }
+        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
+            c.price != null &&
+            c.price_currency
+          ? {
+              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`,
+              muted: false,
+            }
+          : null,
+  }));
 
   return (
     <PageShell>
+      <nav className="crumb" aria-label={t('title')}>
+        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+        <span aria-hidden="true">/</span>
+        <span>{t('title')}</span>
+      </nav>
       <h1>{t('title')}</h1>
       <p className="page-lede">{t('lede')}</p>
       <CompareBoard
         locale={locale}
-        items={rows}
+        items={items}
         labels={{
           selected: t('selectedTemplate'),
           highlight: t('highlight'),

@@ -90,7 +90,14 @@ export function CompareBoard({
   items: CatalogueItem[];
   labels: Labels;
 }) {
-  const [picked, setPicked] = useState<string[]>(items.slice(0, 3).map((i) => i.id));
+  /* Open on the cars that carry a published price: the catalogue's own order
+     starts with rows that have none, and three "price unavailable" columns make
+     the page look empty before a visitor has done anything. */
+  const [picked, setPicked] = useState<string[]>(() => {
+    const priced = items.filter((i) => i.price && !i.price.muted);
+    const pool = priced.length >= 3 ? priced : items;
+    return pool.slice(0, 3).map((i) => i.id);
+  });
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -177,7 +184,7 @@ export function CompareBoard({
           <li className="cmp-card" key={c.id}>
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
-                photo={vehiclePhoto(c)}
+                photo={c.photo ?? vehiclePhoto(c)}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}
                 model={c.model}
@@ -301,7 +308,7 @@ export function CompareBoard({
               return (
                 <tbody key={section}>
                   <tr className="cmp-section">
-                    <th scope="rowgroup" colSpan={cars.length + 1}>
+                    <td colSpan={cars.length + 1}>
                       <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                         {section === 'engine' ? (
                           <path
@@ -322,7 +329,7 @@ export function CompareBoard({
                         )}
                       </svg>
                       {labels.sections[section]}
-                    </th>
+                    </td>
                   </tr>
                   {shown.map((r) => (
                     <tr key={r.key} className={r.differs ? 'differs' : undefined}>

@@ -7739,3 +7739,236 @@ body:has(.car-provenance) .site-foot {
 [dir='rtl'] .studio-app > .studio-col-right {
   transform: none;
 }
+
+/* ---- Catalogue 57: the research preview route (2026-12-11) ----
+   A second dataset with its own page. Cards carry the source line under the car
+   and open into the documented facts, so nothing here reuses the catalogue pages'
+   cards or their price logic. */
+.cat57-note {
+  max-width: 78ch;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--gap-accent-soft-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+  font-size: var(--gap-text-sm);
+  line-height: var(--gap-leading-loose);
+}
+.cat57-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.cat57-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 96px;
+  padding: 10px 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+}
+.cat57-stats b {
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-xl);
+  color: var(--gap-navy-800);
+}
+.cat57-stats span {
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.cat57-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 26px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.cat57-jump a {
+  padding: 3px 10px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  color: var(--gap-accent-text);
+}
+.cat57-jump a:hover {
+  border-color: var(--gap-accent-soft-line);
+  background: var(--gap-accent-soft);
+}
+.cat57-brand {
+  margin: 0 0 34px;
+  scroll-margin-top: 90px;
+}
+.cat57-brand h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-xl);
+  color: var(--gap-navy-800);
+}
+.cat57-count {
+  padding: 1px 9px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface-2);
+  font-family: var(--gap-font-ui);
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+.cat57-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cat57-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.cat57-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--gap-surface-2);
+}
+.cat57-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cat57-flag {
+  position: absolute;
+  inset-inline-start: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface-inverse);
+  color: var(--gap-fg-inverse);
+  font-size: 11px;
+  font-weight: 600;
+}
+.cat57-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.cat57-body h3 {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: var(--gap-text-md);
+  color: var(--gap-navy-800);
+}
+.cat57-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cat57-chips li {
+  padding: 2px 8px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+.cat57-src {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading);
+  color: var(--gap-fg-dim);
+  overflow-wrap: anywhere;
+}
+.cat57-src a {
+  color: var(--gap-accent-text);
+}
+.cat57-record-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface-2);
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading);
+  color: var(--gap-fg-dim);
+}
+.cat57-variant {
+  padding-top: 8px;
+  border-top: 1px solid var(--gap-line);
+}
+.cat57-variant summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+  color: var(--gap-navy-700);
+}
+.cat57-variant summary span {
+  font-weight: 500;
+  color: var(--gap-fg-dim);
+}
+.cat57-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+.cat57-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: 8px;
+  font-size: var(--gap-text-xs);
+  line-height: var(--gap-leading);
+}
+.cat57-spec dt {
+  color: var(--gap-fg-dim);
+}
+.cat57-spec dd {
+  margin: 0;
+  color: var(--gap-fg);
+}
+@media (max-width: 1100px) {
+  .cat57-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  /* Five counts in a wrapping flex row left a ragged stair of boxes at 390px;
+     two columns read as a table of counts instead. */
+  .cat57-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cat57-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cat57-spec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+/* A checked date is one token: a bdi may still break at its hyphens, which put
+   "2026-" on one line and "12-10" on the next. */
+.cat57-date {
+  white-space: nowrap;
+}

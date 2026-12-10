@@ -976,6 +976,23 @@
       "signupBody": "There is no sign-up form yet, because there is nothing to sign up to: no profile, no garage and no bookings are stored. It will open with the account system, not before.",
       "note": "Sign-in is not active. No account can be created or used on this site today, and nothing you type here is sent anywhere.",
       "back": "Back to the catalogue"
+    },
+    "catalogue": {
+      "title": "The 57-model research catalogue",
+      "lead": "Every model the research pass documented, with the document each fact came from printed under the car. 57 models, 147 trims and 1,538 documented facts across 10 brands and 4 markets: no price, no rating and no figure the source did not print.",
+      "crumbHome": "Home",
+      "crumb": "Catalogue",
+      "imageNote": "The pictures on this page are drawn illustrations, not photographs, and they are not the site's licensed photography. They are shown here so the records can be read together; the licence position for each picture is a separate decision.",
+      "enNote": "The facts below are recorded in the source documents' own Arabic wording, so the values stay in Arabic on this page. Only the field names are translated.",
+      "illustrative": "Generated illustration",
+      "statsModels": "Models",
+      "statsTrims": "Trims",
+      "statsFacts": "Documented facts",
+      "statsBrands": "Brands",
+      "statsMarkets": "Markets",
+      "jump": "Jump to a brand",
+      "facts": "facts",
+      "checked": "Verified"
     }
   },
   "ui": {

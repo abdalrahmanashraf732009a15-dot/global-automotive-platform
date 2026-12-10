@@ -160,15 +160,22 @@ svg {
   position: sticky;
   top: 0;
   z-index: 30;
-  border-bottom: 1px solid var(--gap-line);
-  background: var(--gap-surface);
+  /* The bar floats: the page's soft light gradient shows above, beside and below
+     it, and the white pill sits inset on it instead of the chrome being a band
+     welded to the top edge (owner, 2026-12-10). 8 + 60 + 8 keeps the chrome at
+     --w-navh, so no route below it moves. */
+  padding: 8px 0;
+  background: linear-gradient(180deg, var(--gap-surface-2) 0%, var(--gap-bg) 100%);
 }
 .top .inner {
-  height: var(--w-navh);
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gap-space-4);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow);
 }
 .brand {
   display: inline-flex;
@@ -5294,15 +5301,18 @@ body:has(.studio-app) {
 /* Three equal columns, so a chip holding a dash is exactly as wide as one
    holding a figure and the row lines up across all four cards. A long value
    clips with an ellipsis instead of pushing the row wider. */
+/* Chips size to what they hold: the third one carries the price and its currency,
+   which is longer than the two specs, and an ellipsis there reads as a broken
+   figure rather than a tight one. */
 .vehcard-chips {
-  display: grid;
-  grid-template-columns: 0.86fr 1.06fr 0.8fr;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
 }
 .vehcard-chips li {
   gap: 3px;
-  padding: 2px 6px;
-  font-size: 9.5px;
+  padding: 2px 5px;
+  font-size: 9px;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -5389,10 +5399,10 @@ body:has(.studio-app) {
 .top-account .top-btn,
 .top .top-tools .top-btn[aria-disabled='true'] {
   min-height: 34px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+  padding: 0 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface);
   box-shadow: none;
   color: var(--gap-fg);
   font-size: 13px;
@@ -5411,7 +5421,7 @@ body:has(.studio-app) {
   font-weight: 600;
 }
 .top .top-tools .top-btn[aria-disabled='true']:hover {
-  background: transparent;
+  background: var(--gap-surface);
   color: var(--gap-accent-text);
 }
 
@@ -5422,7 +5432,7 @@ body:has(.hero) .wrap {
   max-width: 1216px;
 }
 body:has(.hero) .top .inner {
-  height: 62px;
+  height: 60px;
 }
 
 /* A card with no price keeps the price's weight and baseline so the slot still
@@ -5618,8 +5628,8 @@ body:has(.hero) .top .inner {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 26px;
+  width: 72px;
+  height: 28px;
   border: 0;
   border-radius: 0;
   color: #3d4a5c;
@@ -5633,7 +5643,7 @@ body:has(.hero) .top .inner {
   stroke: currentColor;
 }
 .brand-mark.is-wordmark {
-  width: 64px;
+  width: 88px;
 }
 .brand-mark.is-text {
   width: auto;

@@ -73,6 +73,7 @@ type Messages = {
       customization: string;
       workshops: string;
       dealers: string;
+      community: string;
       login: string;
       signup: string;
       search: string;
@@ -111,9 +112,9 @@ export default async function LocaleLayout({
   const other = locale === 'ar' ? 'en' : 'ar';
   const otherDir = other === 'ar' ? 'rtl' : 'ltr';
   /* The bar the owner's reference draws, in its order: the eight places a
-     visitor goes. Community is left out because the platform has no community
-     page, and a link to nothing reads as a broken product (owner decision,
-     2026-12-10). */
+     visitor goes, Community included (owner decision, 2026-12-10, superseding
+     the earlier note that left it out). The route exists, so the link leads
+     somewhere: it states plainly that the community has not opened yet. */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
@@ -122,6 +123,7 @@ export default async function LocaleLayout({
     { href: `/${locale}/studio`, label: w.nav.customization },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
     { href: `/${locale}/dealers`, label: w.nav.dealers },
+    { href: `/${locale}/community`, label: w.nav.community },
   ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>

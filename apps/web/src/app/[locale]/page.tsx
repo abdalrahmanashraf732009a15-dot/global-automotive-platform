@@ -137,7 +137,7 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
   while (chosen.length < slots && take(() => true, true, true));
   /* Then a repeated marque, then a repeated shape, only if the catalogue is too
      narrow to do better. */
-  while (chosen.length < slots && take(() => true, false, true));
+  while (chosen.length < slots && take(() => true, true, false));
   while (chosen.length < slots && take(() => true, false, false));
   return chosen.slice(0, slots);
 }

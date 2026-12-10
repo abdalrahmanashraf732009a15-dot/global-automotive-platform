@@ -386,9 +386,10 @@
       "workshops": "Workshops",
       "dealers": "Dealers",
       "login": "Log In",
-      "signup": "Sign In",
+      "signup": "Sign Up",
       "search": "Search",
-      "tagline": "Global Automotive Platform"
+      "tagline": "Global Automotive Platform",
+      "community": "Community"
     },
     "langShort": "EN",
     "langLabel": "Switch to Arabic",
@@ -727,13 +728,7 @@
       "groups": [
         {
           "title": "Sections",
-          "items": [
-            "Profile",
-            "Security",
-            "Preferences",
-            "Notifications",
-            "Privacy"
-          ]
+          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
         }
       ],
       "state": {
@@ -744,6 +739,14 @@
       "cardTitle": "Profile information",
       "cardSub": "Your profile will appear here when accounts are switched on. Nothing on this page is editable yet.",
       "toCatalogue": "Browse the catalogue"
+    },
+    "community": {
+      "title": "Community",
+      "lead": "A place for owners, builders and workshops to share what they drive and what they build.",
+      "state": {
+        "title": "The community has not opened yet",
+        "body": "There are no member accounts yet, so there is nothing to sign in to and no posts to show. This page will carry the real thing when it exists; until then it shows nothing it cannot show."
+      }
     }
   },
   "ui": {
@@ -943,20 +946,9 @@
     "saveBuild": "Save Build to My Garage",
     "findWorkshop": "Find Workshop & Order Parts",
     "customTitle": "Customization Studio",
-    "tabs": [
-      "Exterior",
-      "Wheels",
-      "Aero Kit",
-      "Interior",
-      "Performance"
-    ],
+    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
     "paintTitle": "Exterior Paint & Finish",
-    "finishes": [
-      "Matte",
-      "Metallic",
-      "Gloss",
-      "Carbon Wrap"
-    ],
+    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
     "colours": [
       {
         "name": "Electric Blue",
@@ -1051,20 +1043,8 @@
     ],
     "configurator": "3D Real-time Configurator",
     "stageNote": "360° Interactive View",
-    "views": [
-      "Front",
-      "3/4 View",
-      "Side",
-      "Rear",
-      "Top",
-      "Interior",
-      "X-Ray"
-    ],
-    "modes": [
-      "Studio",
-      "Night",
-      "Track"
-    ],
+    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
+    "modes": ["Studio", "Night", "Track"],
     "modelName": "Aero-GT EV"
   }
 }

@@ -19,12 +19,16 @@ export function BrandLogo({ make }: { make: string }) {
       </span>
     );
   }
+  /* A mark that carries its own optical height gets it on the element; the
+     stylesheet's 100% width then lets the art take the width its own proportions
+     give it, so the ink height is the number set in brand-marks.ts. */
+  const size = art.height ? ` style="height:${art.height}px"` : '';
   return (
     <span
       className={`brand-mark is-${art.kind}`}
       aria-hidden="true"
       dangerouslySetInnerHTML={{
-        __html: `<svg viewBox="${art.viewBox}" preserveAspectRatio="xMidYMid meet" focusable="false">${art.body}</svg>`,
+        __html: `<svg viewBox="${art.viewBox}" preserveAspectRatio="xMidYMid meet" focusable="false"${size}>${art.body}</svg>`,
       }}
     />
   );

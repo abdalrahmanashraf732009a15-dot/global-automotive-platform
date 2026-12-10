@@ -40,6 +40,51 @@ type TabKey = (typeof TAB_KEYS)[number];
 
 const DASH = '—';
 
+/** The figure a chip shows for a price: never the on-request marker, which is a
+ *  sentence and belongs to the slot under the card where it fits. */
+function priceChip(item: FeaturedItem): string | null {
+  if (!item.price) return null;
+  if (item.price.text === 'price_on_request') return null;
+  return item.price.text;
+}
+
+/** The second chip: 0-100 when the record holds it, else the drive, the engine or
+ *  the fuel, in that order, so it is never a bare dash while something is known. */
+function specChip(item: FeaturedItem, labels: Record<string, string>): string {
+  if (item.zeroToHundred !== null) {
+    return `${item.zeroToHundred} ${labels.unitSeconds} ${labels.zeroToHundred}`;
+  }
+  return item.drive ?? item.engine ?? item.fuel ?? DASH;
+}
+
+/** A chip holds a figure, not a sentence: a full engine description ("1.6L HEV
+ *  (Smartstream G1.6 GDI Hybrid)") belongs in the car page's spec table, so the
+ *  chip skips anything longer than this and takes the next usable field. */
+const CHIP_MAX = 16;
+
+function chipFit(value: string | null | undefined, shown: string): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === shown || trimmed.length > CHIP_MAX) return null;
+  return trimmed;
+}
+
+/** The third chip: the price, or the next spec the row has not already shown. */
+function thirdChip(item: FeaturedItem, labels: Record<string, string>): string {
+  const price = priceChip(item);
+  if (price) return price;
+  const shown = specChip(item, labels);
+  /* Shortest first, so the three chips stay on one line: a long spec would wrap
+     the row, drop the price slot under it and break the four cards' shared
+     baseline. The chip still carries a real field from the record, never a
+     shortened or invented one. */
+  const fits = [item.engine, item.fuel, item.drive]
+    .map((v) => chipFit(v, shown))
+    .filter((v): v is string => Boolean(v))
+    .sort((a, b) => a.length - b.length);
+  return fits[0] ?? DASH;
+}
+
 function inTab(item: FeaturedItem, tab: TabKey): boolean {
   if (tab === 'all') return true;
   const b = (item.body ?? '').toLowerCase();
@@ -161,11 +206,7 @@ export function FeaturedVehicles({
                           strokeLinecap="round"
                         />
                       </svg>
-                      <span dir="ltr">
-                        {v.zeroToHundred !== null
-                          ? `${v.zeroToHundred} ${labels.unitSeconds} ${labels.zeroToHundred}`
-                          : (v.drive ?? v.engine ?? v.fuel ?? DASH)}
-                      </span>
+                      <span dir="ltr">{specChip(v, labels)}</span>
                     </li>
                     <li>
                       <svg
@@ -185,7 +226,7 @@ export function FeaturedVehicles({
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span dir="ltr">{v.price ? v.price.text : labels.priceOnRequest}</span>
+                      <span dir="ltr">{thirdChip(v, labels)}</span>
                     </li>
                   </ul>
                   <div className="vehcard-slot">

@@ -1,22 +1,18 @@
+import raw from '@/data/workshops.json';
+
 /**
- * The workshop directory's records and the taxonomy its rail filters by.
+ * The workshop directory's records, mapped from the collected official locator
+ * rows.
  *
- * There are no workshop records yet: `WORKSHOPS` is empty on purpose, and the
- * page renders the reference's frame with an honest empty panel inside it
- * rather than a directory of invented names, ratings or distances. The shape
- * below is the one the records land in, so the page fills itself the day they
- * exist with no redesign: every field except the identity and the source is
- * optional, and a missing field is not drawn at all rather than printed as a
+ * Every row comes from a brand's own locator and carries the page it came from,
+ * so a claim on the card can always be traced. Three things the collection does
+ * not have, and the page therefore never draws: a rating, a review count, a
+ * distance and a photograph. A workshop with no opening hours draws no hours
+ * line, and one with no service function draws no tags rather than a
  * placeholder.
- *
- * `sourceUrl` and `sourceName` are required on every row: a workshop the site
- * cannot attribute is a workshop the site does not show.
  */
 
-export type Certification =
-  'vision_certified_elite' | 'authorized_independent' | 'dealer_affiliated' | 'verified';
-
-export type ServiceCategory =
+export type ServiceKey =
   | 'mechanical_maintenance'
   | 'electrical_diagnostic'
   | 'performance_tuning'
@@ -25,46 +21,80 @@ export type ServiceCategory =
   | 'protection_wraps_detailing'
   | 'ac_cooling';
 
-export type Specialty = 'supercars' | 'suvs' | 'ev' | 'classics' | 'all_makes';
-
-export type OpeningHours = Record<string, { open: string; close: string } | null>;
-
 export type Workshop = {
   id: string;
-  slug: string;
   name: string;
-  certification: Certification;
-  services: ServiceCategory[];
-  specialties: Specialty[];
+  nameAr: string | null;
+  brand: string;
+  operator: string | null;
   countryCode: string;
   country: string;
-  city: string;
-  district?: string | null;
-  street?: string | null;
-  postalCode?: string | null;
-  lat?: number | null;
-  lng?: number | null;
-  phone?: string | null;
-  website?: string | null;
-  bookableOnline: boolean;
-  bookingUrl?: string | null;
-  mobileService: boolean;
-  hours?: OpeningHours | null;
-  /** Null when the source does not carry them: the card then shows no rating row. */
-  rating?: number | null;
-  reviewCount?: number | null;
-  distanceKm?: number | null;
-  nextSlot?: string | null;
-  photoPath?: string | null;
+  city: string | null;
+  district: string | null;
+  street: string | null;
+  phone: string | null;
+  website: string | null;
+  services: ServiceKey[];
+  servicesStated: string[];
+  hours: string | null;
   sourceUrl: string;
   sourceName: string;
-  verifiedAt?: string | null;
+  verifiedAt: string | null;
 };
 
-/** The records. Empty until the official locators are collected. */
-export const WORKSHOPS: Workshop[] = [];
+type RawRow = {
+  name_en: string | null;
+  name_ar: string | null;
+  brand: string | null;
+  operator: string | null;
+  country_code: string | null;
+  city: string | null;
+  district: string | null;
+  street: string | null;
+  phone: string | null;
+  website: string | null;
+  services: Record<string, boolean> | null;
+  services_stated: string[] | null;
+  hours: { summary?: string } | null;
+  source_url: string;
+  source_name: string;
+  verified_at: string | null;
+  extra?: { slug?: string } | null;
+};
 
-export const SERVICE_CATEGORIES: ServiceCategory[] = [
+const COUNTRY_NAMES: Record<string, string> = { EG: 'Egypt' };
+
+function toWorkshop(row: RawRow, i: number): Workshop {
+  const services = Object.entries(row.services ?? {})
+    .filter(([, on]) => on)
+    .map(([k]) => k as ServiceKey);
+  return {
+    id: row.extra?.slug ?? `ws-${i}`,
+    name: row.name_en ?? row.name_ar ?? '',
+    nameAr: row.name_ar,
+    brand: row.brand ?? '',
+    operator: row.operator,
+    countryCode: row.country_code ?? '',
+    country: COUNTRY_NAMES[row.country_code ?? ''] ?? row.country_code ?? '',
+    city: row.city,
+    district: row.district,
+    street: row.street,
+    phone: row.phone,
+    website: row.website,
+    services,
+    servicesStated: row.services_stated ?? [],
+    hours: row.hours?.summary ?? null,
+    sourceUrl: row.source_url,
+    sourceName: row.source_name,
+    verifiedAt: row.verified_at,
+  };
+}
+
+export const WORKSHOPS: Workshop[] = (raw as RawRow[])
+  .map(toWorkshop)
+  .filter((w) => w.name && w.sourceUrl);
+
+export const SERVICE_CATEGORIES: ServiceKey[] = [
   'mechanical_maintenance',
   'electrical_diagnostic',
   'performance_tuning',
@@ -74,23 +104,19 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   'ac_cooling',
 ];
 
-export const SPECIALTIES: Specialty[] = ['supercars', 'suvs', 'ev', 'classics', 'all_makes'];
+/** Only the categories some row actually carries are offered as filters. */
+export const PRESENT_SERVICES: ServiceKey[] = SERVICE_CATEGORIES.filter((s) =>
+  WORKSHOPS.some((w) => w.services.includes(s)),
+);
 
-export const CERTIFICATIONS: Certification[] = [
-  'vision_certified_elite',
-  'authorized_independent',
-  'dealer_affiliated',
-];
-
-export const RADII_KM = [5, 15, 25, 50] as const;
-
-export const PAGE_SIZE = 6;
+export const BRANDS: string[] = [...new Set(WORKSHOPS.map((w) => w.brand))].sort();
 
 export function countriesOf(rows: Workshop[]): string[] {
   return [...new Set(rows.map((w) => w.country))].sort();
 }
 
-export function citiesOf(rows: Workshop[], country: string): string[] {
-  const scope = country ? rows.filter((w) => w.country === country) : rows;
-  return [...new Set(scope.map((w) => w.city))].sort();
+export function citiesOf(rows: Workshop[]): string[] {
+  return [...new Set(rows.map((w) => w.city).filter((c): c is string => Boolean(c)))].sort();
 }
+
+export const PAGE_SIZE = 6;

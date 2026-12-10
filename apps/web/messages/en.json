@@ -778,7 +778,12 @@
         "ev": "Electro/EV",
         "classics": "Classics",
         "all_makes": "All makes"
-      }
+      },
+      "brand": "Brand",
+      "anyBrand": "Any brand",
+      "hours": "Open {hours}",
+      "viewSource": "Official page",
+      "railNote": "Only the service functions a workshop's own page states are shown here."
     },
     "dealers": {
       "title": "Dealers and showrooms",

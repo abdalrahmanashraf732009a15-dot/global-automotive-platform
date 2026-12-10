@@ -7129,3 +7129,35 @@ body:has(.car-provenance) .site-foot {
     white-space: normal;
   }
 }
+
+/* The counters' label with its mark, as the reference draws it. */
+.statrow .stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.statrow .stat-icon {
+  flex: none;
+  color: var(--gap-fg-dim);
+}
+
+/* Long real-world names, streets and phone numbers, and a pager that can hold
+   every page the data produces, must not widen the document. */
+.ws-grid > li,
+.ws-card,
+.ws-card-body,
+.ws-results {
+  min-width: 0;
+}
+.ws-card-body h3,
+.ws-card-place {
+  overflow-wrap: anywhere;
+}
+.ws-pager ol {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ws-gap {
+  padding: 0 4px;
+  color: var(--gap-fg-dim);
+}

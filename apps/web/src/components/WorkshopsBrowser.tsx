@@ -4,95 +4,78 @@ import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import {
-  CERTIFICATIONS,
+  BRANDS,
   PAGE_SIZE,
-  RADII_KM,
-  SERVICE_CATEGORIES,
-  SPECIALTIES,
+  PRESENT_SERVICES,
   citiesOf,
   countriesOf,
-  type Certification,
-  type ServiceCategory,
-  type Specialty,
+  type ServiceKey,
   type Workshop,
 } from '@/lib/workshops';
 
 /**
- * The workshops directory: the reference's frame around whatever records exist.
+ * The workshops directory: the reference's frame around the collected rows.
  *
- * Every control here filters the real list, so with no records it honestly
- * returns nothing and the results area says so. Nothing is disabled, nothing
- * counts a workshop that is not there, and the pagination only appears once
- * there is more than one page of them.
+ * Every control filters the real list and the count is the number of rows that
+ * pass, so nothing on the page can claim a workshop that is not in the data.
+ * The collection carries no rating, no review count, no distance and no
+ * photograph, so the card draws none of them and the rail offers only the
+ * service categories some row actually carries.
  */
+/** The pages worth a button: the ends, and a window around the current one. */
+function pageWindow(current: number, pages: number): number[] {
+  const wanted = new Set([1, pages, current - 1, current, current + 1]);
+  return [...wanted].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+}
+
 export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const t = useTranslations('pages.workshops');
   const [country, setCountry] = useState('');
   const [city, setCity] = useState('');
-  const [radius, setRadius] = useState<string>('');
+  const [brand, setBrand] = useState('');
   const [query, setQuery] = useState('');
-  const [services, setServices] = useState<ServiceCategory[]>([]);
-  const [certification, setCertification] = useState<Certification | 'all'>('all');
-  const [minRating, setMinRating] = useState(0);
-  const [availability, setAvailability] = useState<string[]>([]);
-  const [specialties, setSpecialties] = useState<Specialty[]>([]);
+  const [services, setServices] = useState<ServiceKey[]>([]);
   const [page, setPage] = useState(1);
   const [mapNote, setMapNote] = useState(false);
 
   const countries = useMemo(() => countriesOf(workshops), [workshops]);
-  const cities = useMemo(() => citiesOf(workshops, country), [workshops, country]);
+  const cities = useMemo(() => citiesOf(workshops), [workshops]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return workshops.filter((w) => {
       if (country && w.country !== country) return false;
       if (city && w.city !== city) return false;
-      if (radius && w.distanceKm != null && w.distanceKm > Number(radius)) return false;
+      if (brand && w.brand !== brand) return false;
       if (services.length && !services.every((s) => w.services.includes(s))) return false;
-      if (certification !== 'all' && w.certification !== certification) return false;
-      if (minRating && (w.rating == null || w.rating < minRating)) return false;
-      if (availability.includes('bookable') && !w.bookableOnline) return false;
-      if (availability.includes('mobile') && !w.mobileService) return false;
-      if (specialties.length && !specialties.every((s) => w.specialties.includes(s))) return false;
       if (q) {
-        const hay = [w.name, w.city, w.district ?? '', w.street ?? '', ...w.services]
+        const hay = [
+          w.name,
+          w.nameAr ?? '',
+          w.brand,
+          w.city ?? '',
+          w.district ?? '',
+          w.street ?? '',
+          ...w.servicesStated,
+        ]
           .join(' ')
           .toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [
-    workshops,
-    country,
-    city,
-    radius,
-    query,
-    services,
-    certification,
-    minRating,
-    availability,
-    specialties,
-  ]);
+  }, [workshops, country, city, brand, query, services]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = results.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
-  const toggle = <T,>(list: T[], value: T, set: (next: T[]) => void) => {
-    set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
-  };
-
   const reset = () => {
     setCountry('');
     setCity('');
-    setRadius('');
+    setBrand('');
     setQuery('');
     setServices([]);
-    setCertification('all');
-    setMinRating(0);
-    setAvailability([]);
-    setSpecialties([]);
     setPage(1);
   };
 
@@ -111,7 +94,7 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
             value={country}
             onChange={(e) => {
               setCountry(e.target.value);
-              setCity('');
+              setPage(1);
             }}
           >
             <option value="">{t('anyCountry')}</option>
@@ -124,7 +107,13 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
         </label>
         <label className="ws-field">
           <span>{t('city')}</span>
-          <select value={city} onChange={(e) => setCity(e.target.value)}>
+          <select
+            value={city}
+            onChange={(e) => {
+              setCity(e.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">{t('anyCity')}</option>
             {cities.map((c) => (
               <option key={c} value={c}>
@@ -134,12 +123,18 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
           </select>
         </label>
         <label className="ws-field ws-field-sm">
-          <span>{t('radius')}</span>
-          <select value={radius} onChange={(e) => setRadius(e.target.value)}>
-            <option value="">{t('anyRadius')}</option>
-            {RADII_KM.map((r) => (
-              <option key={r} value={r}>
-                {t('radiusKm', { km: r })}
+          <span>{t('brand')}</span>
+          <select
+            value={brand}
+            onChange={(e) => {
+              setBrand(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">{t('anyBrand')}</option>
+            {BRANDS.map((b) => (
+              <option key={b} value={b}>
+                {b}
               </option>
             ))}
           </select>
@@ -149,7 +144,10 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder={t('searchPlaceholder')}
           />
         </label>
@@ -178,93 +176,25 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
               {t('reset')}
             </button>
           </div>
-
-          <div className="ws-group" role="group" aria-labelledby="wsg-groupservices">
-            <h3 id="wsg-groupservices">{t('groupServices')}</h3>
-            {SERVICE_CATEGORIES.map((s) => (
+          <div className="ws-group" role="group" aria-labelledby="wsg-services">
+            <h3 id="wsg-services">{t('groupServices')}</h3>
+            {PRESENT_SERVICES.map((s) => (
               <label key={s} className="ws-check">
                 <input
                   type="checkbox"
                   checked={services.includes(s)}
-                  onChange={() => toggle(services, s, setServices)}
+                  onChange={() => {
+                    setServices((list) =>
+                      list.includes(s) ? list.filter((v) => v !== s) : [...list, s],
+                    );
+                    setPage(1);
+                  }}
                 />
                 <span>{t(`service.${s}`)}</span>
               </label>
             ))}
           </div>
-
-          <div className="ws-group" role="group" aria-labelledby="wsg-groupcertification">
-            <h3 id="wsg-groupcertification">{t('groupCertification')}</h3>
-            <label className="ws-check">
-              <input
-                type="radio"
-                name="cert"
-                checked={certification === 'all'}
-                onChange={() => setCertification('all')}
-              />
-              <span>{t('certAll')}</span>
-            </label>
-            {CERTIFICATIONS.map((c) => (
-              <label key={c} className="ws-check">
-                <input
-                  type="radio"
-                  name="cert"
-                  checked={certification === c}
-                  onChange={() => setCertification(c)}
-                />
-                <span>{t(`cert.${c}`)}</span>
-              </label>
-            ))}
-          </div>
-
-          <div className="ws-group" role="group" aria-labelledby="wsg-groupratings">
-            <h3 id="wsg-groupratings">{t('groupRatings')}</h3>
-            {[4.5, 4, 3.5].map((r) => (
-              <label key={r} className="ws-check">
-                <input
-                  type="radio"
-                  name="rating"
-                  checked={minRating === r}
-                  onChange={() => setMinRating(minRating === r ? 0 : r)}
-                />
-                <span dir="ltr">{r}+</span>
-              </label>
-            ))}
-          </div>
-
-          <div className="ws-group" role="group" aria-labelledby="wsg-groupavailability">
-            <h3 id="wsg-groupavailability">{t('groupAvailability')}</h3>
-            <label className="ws-check">
-              <input
-                type="checkbox"
-                checked={availability.includes('bookable')}
-                onChange={() => toggle(availability, 'bookable', setAvailability)}
-              />
-              <span>{t('bookableOnline')}</span>
-            </label>
-            <label className="ws-check">
-              <input
-                type="checkbox"
-                checked={availability.includes('mobile')}
-                onChange={() => toggle(availability, 'mobile', setAvailability)}
-              />
-              <span>{t('mobileService')}</span>
-            </label>
-          </div>
-
-          <div className="ws-group" role="group" aria-labelledby="wsg-groupspecialties">
-            <h3 id="wsg-groupspecialties">{t('groupSpecialties')}</h3>
-            {SPECIALTIES.map((s) => (
-              <label key={s} className="ws-check">
-                <input
-                  type="checkbox"
-                  checked={specialties.includes(s)}
-                  onChange={() => toggle(specialties, s, setSpecialties)}
-                />
-                <span>{t(`specialty.${s}`)}</span>
-              </label>
-            ))}
-          </div>
+          <p className="ws-note">{t('railNote')}</p>
         </aside>
 
         <div className="ws-results">
@@ -273,45 +203,45 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
               {visible.map((w) => (
                 <li key={w.id}>
                   <article className="ws-card">
-                    <div className="ws-card-media">
-                      {w.photoPath ? (
-                        <img src={w.photoPath} alt="" width={640} height={400} loading="lazy" />
-                      ) : (
-                        <span className="ws-card-media-none" aria-hidden="true" />
-                      )}
-                    </div>
                     <div className="ws-card-body">
                       <p className="ws-card-badge">
-                        <span>{t(`cert.${w.certification}`)}</span>
-                        {w.rating != null ? (
-                          <span className="ws-card-rating" dir="ltr">
-                            {w.rating.toFixed(1)}
-                            {w.reviewCount != null ? ` (${w.reviewCount})` : ''}
-                          </span>
-                        ) : null}
+                        <span>{w.brand}</span>
                       </p>
-                      <h3>{w.name}</h3>
-                      <p className="ws-card-place">
+                      <h3 dir="auto">{w.name}</h3>
+                      <p className="ws-card-place" dir="auto">
                         {[w.district, w.city, w.country].filter(Boolean).join(', ')}
-                        {w.distanceKm != null ? ` · ${t('kmAway', { km: w.distanceKm })}` : ''}
                       </p>
-                      <p className="ws-card-tags">
-                        {w.services.slice(0, 3).map((s) => (
-                          <span key={s}>{t(`service.${s}`)}</span>
-                        ))}
-                      </p>
-                      {w.nextSlot ? (
-                        <p className="ws-card-slot">{t('nextSlot', { slot: w.nextSlot })}</p>
+                      {w.street ? (
+                        <p className="ws-card-place" dir="auto">
+                          {w.street}
+                        </p>
+                      ) : null}
+                      {w.services.length ? (
+                        <p className="ws-card-tags">
+                          {w.services.map((s) => (
+                            <span key={s}>{t(`service.${s}`)}</span>
+                          ))}
+                        </p>
+                      ) : null}
+                      {w.hours ? (
+                        <p className="ws-card-slot">{t('hours', { hours: w.hours })}</p>
+                      ) : null}
+                      {w.phone ? (
+                        <p className="ws-card-slot">
+                          <a href={`tel:${w.phone}`} dir="ltr">
+                            {w.phone}
+                          </a>
+                        </p>
                       ) : null}
                       <div className="ws-card-actions">
-                        <a className="btn ghost" href={`/${w.slug}`}>
-                          {t('viewProfile')}
+                        <a
+                          className="btn ghost"
+                          href={w.sourceUrl}
+                          target="_blank"
+                          rel="nofollow noopener noreferrer"
+                        >
+                          {t('viewSource')}
                         </a>
-                        {w.bookableOnline && w.bookingUrl ? (
-                          <a className="btn primary" href={w.bookingUrl} rel="nofollow noopener">
-                            {t('bookAppointment')}
-                          </a>
-                        ) : null}
                       </div>
                     </div>
                   </article>
@@ -336,8 +266,9 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
                 {t('previous')}
               </button>
               <ol>
-                {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+                {pageWindow(current, pages).map((n, i, all) => (
                   <li key={n}>
+                    {i > 0 && n - all[i - 1] > 1 ? <span className="ws-gap">…</span> : null}
                     <button
                       type="button"
                       className={n === current ? 'ws-page ws-page-on' : 'ws-page'}

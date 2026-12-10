@@ -1,0 +1,5816 @@
+[
+  {
+    "name_en": "Toyota Egypt - El Alamein",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "North Coast - El Alamein City, Chill Out Gas Station",
+    "postal_code": null,
+    "lat": 30.883579,
+    "lng": 28.86919,
+    "phone": "+201203004904",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Accessories", "Spare Parts", "Service", "Oil"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "15:00-23:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - El Alamein",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Madinaty",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Chill Out Gas Station - Suez Road - Madinaty Entrance",
+    "postal_code": null,
+    "lat": 30.101446,
+    "lng": 31.57423,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts", "Show Room", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-18:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Madinaty",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - El-Abaseya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "10 greek hospital st, as sarayat, al waili, cairo governorate, egypt",
+    "postal_code": null,
+    "lat": 30.063367,
+    "lng": 31.281823,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Spare Parts", "Show Room", "Service", "Body & Paint"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - El-Abaseya",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Cairo Festival City",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Cairo Festival City, Ring Road",
+    "postal_code": null,
+    "lat": 30.029825,
+    "lng": 31.404866,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts", "Show Room", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-19:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Cairo Festival City",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Sheikh Zayed",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "محطه بنزين (chill out) امام مدخل الشيخ زايد 2 , محور 26 يوليو",
+    "postal_code": null,
+    "lat": 30.015615,
+    "lng": 31.00338,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [
+      "Accessories",
+      "Spare Parts",
+      "Show Room",
+      "Used Cars",
+      "Service",
+      "Oil",
+      "Oil Sales"
+    ],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Sheikh Zayed",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Abu Rawash",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "28, Ring Road, Al Kom Al Akhdar, Abou Rawash,",
+    "postal_code": null,
+    "lat": 30.078549,
+    "lng": 31.049675,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": [
+      "Accessories",
+      "Spare Parts",
+      "Show Room",
+      "Used Cars",
+      "Service",
+      "Oil Sales",
+      "Body & Paint"
+    ],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Abu Rawash",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Lexus Branch",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Cairo Festival City - The Ring Road, next to the Police Academy.",
+    "postal_code": null,
+    "lat": 30.029615,
+    "lng": 31.404366,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service", "Show Room", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-19:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Lexus Branch",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "United Atomotive Co for Trading Car",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Tanta",
+    "district": null,
+    "street": "Kilometer 122 - Cairo-Alexandria Agricultural Road, under Kafr El-Sheikh Bridge",
+    "postal_code": null,
+    "lat": 30.812961,
+    "lng": 30.750276,
+    "phone": "+201273024777",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Service", "Show Room", "Body & Paint", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "United Atomotive Co for Trading Car",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Moharam Beik",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "El Manshia El Gedida Industrial Zone -Moharem Bek",
+    "postal_code": null,
+    "lat": 31.17501,
+    "lng": 29.904271,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": [
+      "Accessories",
+      "Spare Parts",
+      "Show Room",
+      "Used Cars",
+      "Service",
+      "Oil Sales",
+      "Body & Paint"
+    ],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-15:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Moharam Beik",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Sharm El Sheikh",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "South Sinai",
+    "district": null,
+    "street": "qesm sharm ash sheikh, south sinai governorate",
+    "postal_code": null,
+    "lat": 27.892928,
+    "lng": 34.301293,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts", "Show Room", "Service", "Oil Sales"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "10:00-18:30"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Sharm El Sheikh",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Ismailia",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Ismailia",
+    "district": null,
+    "street": "Ismailia - el-zakazik rd, al ismailia, ismailia ",
+    "postal_code": null,
+    "lat": 30.572596,
+    "lng": 32.240485,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": [
+      "Accessories",
+      "Spare Parts",
+      "Show Room",
+      "Service",
+      "Oil Sales",
+      "Body & Paint"
+    ],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Ismailia",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Sadat",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Menoufia",
+    "district": null,
+    "street": "el sadat city desert, el beheira governorate, egypt",
+    "postal_code": null,
+    "lat": 30.450349,
+    "lng": 30.629594,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts", "Service", "Oil Sales"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Sadat",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Mansoura",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Gharbia",
+    "district": null,
+    "street": "Wataneya Station - Mohamed Shahin st., Mansoura",
+    "postal_code": null,
+    "lat": 31.035014,
+    "lng": 31.381004,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [
+      "Accessories",
+      "Used Cars",
+      "Service",
+      "Spare Parts",
+      "Show Room",
+      "Oil Sales"
+    ],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Mansoura",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Abo Samra For Cars",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "North Sinai",
+    "district": null,
+    "street": "First of 20th Street - Al-Zikhri - Al-Arish - North Sinai",
+    "postal_code": null,
+    "lat": 31.131199,
+    "lng": 33.755042,
+    "phone": "+201099470016",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Show Room", "Spare Parts", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "11:00-22:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "Abo Samra For Cars",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "UNITED AUTOMOTIVE CO.FOR CAR",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Gharbia",
+    "district": null,
+    "street": "112 Kilo Agriculture Alexandria Cairo Road - Kafr El Sheikh Entrance - Tanta",
+    "postal_code": null,
+    "lat": 30.810628,
+    "lng": 31.011256,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Show Room", "Spare Parts", "Oil", "Service", "Body & Paint"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "UNITED AUTOMOTIVE CO.FOR CAR",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Professional Auto",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Suez",
+    "district": null,
+    "street": "Old Industrial Zone, Ismalia-Suez Road",
+    "postal_code": null,
+    "lat": 29.990764,
+    "lng": 32.539362,
+    "phone": "+201001616340",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "Professional Auto",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "AMG Motors",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Marwaha(Mohamed Zaki) Sq. Katamyia",
+    "postal_code": null,
+    "lat": 29.984699,
+    "lng": 31.357418,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Show Room", "Spare Parts", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "AMG Motors",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Al-Rezk Trading",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "Kilometer 24 - Alexandria/Cairo Desert Road",
+    "postal_code": null,
+    "lat": 31.067501,
+    "lng": 29.821978,
+    "phone": "+201000004807",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Show Room", "Spare Parts", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "Al-Rezk Trading",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Abou Heta for I&E. & T. Cars",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Red Sea",
+    "district": null,
+    "street": "Juhaina Sq., Ring Road, Hurgada",
+    "postal_code": null,
+    "lat": 27.228597,
+    "lng": 33.779905,
+    "phone": "+201122228177",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Show Room", "Spare Parts", "Service", "Body & Paint"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:30-18:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "Abou Heta for I&E. & T. Cars",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Abou Heta for I&E. & T. Cars",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Beni Sueif",
+    "district": null,
+    "street": "Cairo-Aswan Agricultural Road - Beba Center.",
+    "postal_code": null,
+    "lat": 28.955113,
+    "lng": 30.993245,
+    "phone": "+201062201414",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Show Room", "Spare Parts", "Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-18:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "Abou Heta for I&E. & T. Cars",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GAM",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Katameya - Ain Sukhna Road - in front of Petrojet Company",
+    "postal_code": null,
+    "lat": 29.974924,
+    "lng": 31.378838,
+    "phone": "+201222115066",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Spare Parts", "Service", "Body & Paint"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": null,
+    "dealer_ref": "GAM",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "parts": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - El Dokki",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Chillout station – Dokki St. – Dokki – Giza",
+    "postal_code": null,
+    "lat": 30.043406,
+    "lng": 31.211321,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [
+      "Accessories",
+      "Used Cars",
+      "Service",
+      "Oil",
+      "Spare Parts",
+      "Oil Sales",
+      "Show Room"
+    ],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - El Dokki",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Maadi",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Chillout station – El Nasr Road – Maadi Autostrad – Cairo",
+    "postal_code": null,
+    "lat": 29.992668,
+    "lng": 31.284664,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service", "Spare Parts", "Show Room"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00-18:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Maadi",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Toyota Egypt - Joseph Tito",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Chillout Fuel Station, Jozef Tito street, Heliopolis, Cairo.",
+    "postal_code": null,
+    "lat": 30.135823,
+    "lng": 31.373294,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service", "Spare Parts", "Show Room"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "08:00-17:00"
+    },
+    "brand": "Toyota",
+    "operator": "Toyota Egypt",
+    "dealer_ref": "Toyota Egypt - Joseph Tito",
+    "source_url": "https://toyota.com.eg/en/locations",
+    "source_name": "Toyota Egypt - official locations page (api/v1/locations)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Gendy",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Tanta El Mahalla Road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Gendy",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Rayes - Sano Cars",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Port Said Industrial Zone, in front of the El-Resala Customs Gates.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Rayes - Sano Cars",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Abu Shady",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Tanta - Cairo-Alexandria Agricultural Road - Mahalla El-Kubra Road, Tanta, next to High Life Hall",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Abu Shady",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Al Qahira Auto",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Kilometer 4.5, Cairo-Suez Road - under the Army Bridge",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Al Qahira Auto",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - El Mokatam",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - El Mokatam",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT- El Tagamoaa",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Mobil El Hamd - El Hamd Sq . Tagmoaa",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT- El Tagamoaa",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Adawy Service",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Mit Assas Village - Mahalla-Mansoura Road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Adawy Service",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Rawas Agoza 2",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "5 Nile Street - Agouza",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Rawas Agoza 2",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Sabaa Autoservice",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Plot 250 - Industrial Zone - Zahraa El Maadi",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Sabaa Autoservice",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Emix Ragheb-Sharm",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Industrial Zone - Al Rawisat",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Emix Ragheb-Sharm",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Adawy Domiatte",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Gamasa, Dakahlia Governorate, on the International Coastal Road toward New Mansoura, about 700 meters after the Gamasa entrance on the left, before Al-Naquir Village",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Adawy Domiatte",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El Omda Auto",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Qena - Behind Al-Bayadiya checkpoint",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "El Omda Auto",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Esaa Cars",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Mohamed Daoud Street, branching off Abdel Salam Aref Street",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Esaa Cars",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Gis-M. Gawish Abour",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Obour City - Industrial Zone - next to Alaa El-Din Mall",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Gis-M. Gawish Abour",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Glow",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "1 Manial Museum Street",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Glow",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Korean Center",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Banha - Cairo / alex agricultural road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Korean Center",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Malek Anas Aswan",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Aswan, New Industrial Zone, Anas Car Center",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Malek Anas Aswan",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "New Car",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "El-Balagat Road, in front of Middle East Village",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "New Car",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "SMG",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Ard El-Liwa - Mohandessin",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "SMG",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Sheraton Heliopolis",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Sheraton Heliopolis",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Sheraton Heliopolis",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Quick Service North Coast",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Mobil Station ( Marina 2 )  North Coast",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Quick Service North Coast",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Abu Hetta Hurgada - Service Centre",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Hurghada - El Nasr Street - next to the Go Bus Station",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "Abu Hetta Hurgada - Service Centre",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Roxy",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "3 Roxy Square",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Roxy",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - CFC",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "CFC Center / Chillout",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - CFC",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Smouha",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "\"Mahmoudiya Axis, next to Antonios Compound Martyrs' Square\"",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Smouha",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Amreya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "K 24 Alexandria Cairo Desert Road nEXT to Pepsi Factory",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Amreya",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - El Sheikh Zayed",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "26th of July Axis - Sheikh Zayed Central Axis - Khumayel Checkout - In front of Royal City",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - El Sheikh Zayed",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Kattamya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "5 Kattamya St.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Kattamya",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Assiut",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Shell Out Gas Station - Walidiya - Asyut",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Assiut",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EIT - Madinaty",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Madinty District",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Showrooms", "Service Centers", "Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Kia",
+    "operator": null,
+    "dealer_ref": "EIT - Madinaty",
+    "source_url": "https://kia.com.eg/dealers",
+    "source_name": "Kia Egypt - Find a dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Mansour – Amreya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "28 Kilo Alex-Cairo Desert Road.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Mansour – Amreya",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Mansour – Assuit (Bani Ghaleb)",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Assuit",
+    "district": null,
+    "street": "Assiut Airport Rd., Service Area - Bani Ghaleb.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Mansour – Assuit (Bani Ghaleb)",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Matic Auto",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "4 Teraat ElGabal – Hadayek ElKobba",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Matic Auto",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Mansour – Mansoura",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Daqahliya",
+    "district": null,
+    "street": "Abdel Salam Aref St., Behind Al Taawun Gas Station - Mansoura.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Mansour – Mansoura",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Kuwait & Arab States (AAA)",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "58 Tahrir Street, Dokki - Giza.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201111029091",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Kuwait & Arab States (AAA)",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Abaza",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Red Sea",
+    "district": null,
+    "street": "El Nasr Road in front of Hurghada Airport.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Abaza",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "City Europe",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "South Sinai",
+    "district": null,
+    "street": "Plot 23, Ruwaisat Industrial Zone - Sharm El Sheikh, South Sinai.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201033477712",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "City Europe",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Al Shal",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Tanta",
+    "district": null,
+    "street": "Tanta Cairo Alexandria Agricultural Road in front of the Saberbay entrance.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201000410510",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Centers"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Al Shal",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Service Centers tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Mansour – Gesr El Suez",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "18 Gesr El Suez St., in front of Canal International Market, Industrial Zone.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Body & Paint"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Mansour – Gesr El Suez",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Body & Paint tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Mansour – Abo Rawash",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "Kilo 28 in front of Toyota Abu Rawash.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true,
+      "exterior_styling": true
+    },
+    "services_stated": ["Body & Paint"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "MG",
+    "operator": "Mansour Automotive",
+    "dealer_ref": "Mansour – Abo Rawash",
+    "source_url": "https://www.mgmotor.com.eg/locations-showrooms/",
+    "source_name": "MG Motors Egypt - Locations & Showrooms (Body & Paint tab)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Diamond Motors Abo Rawash",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "Km 28 Cairo - Alexandria Desert Rd, Al Giza Desert,",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "8:30 AM 9:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": "Diamond Motors",
+    "dealer_ref": "Diamond Motors Abo Rawash",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Diamond Motors Mall Point Avenue, New Cairo - Fuji",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Point Avenue Mall, Elsokhna Rd, New Cairo",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Service Spare Part"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Mitsubishi",
+    "operator": "Diamond Motors",
+    "dealer_ref": "Diamond Motors Mall Point Avenue, New Cairo - Fuji",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Diamond Motors Maadi",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "El-Nasr Rd, Mansheya El-Masry, Tura",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Service Spare Part"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "8:30 AM 5:30 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": "Diamond Motors",
+    "dealer_ref": "Diamond Motors Maadi",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "COMMERCIAL INDUSTRIAL GROUP CIG",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Km.21 Cairo - Ismailia Road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:00 AM 5:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "COMMERCIAL INDUSTRIAL GROUP CIG",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Petro Group for trading",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "Kabary Road, Moharam Bek",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201224991998",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:00 AM 5:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Petro Group for trading",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "AL MAMOUN",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "Hebokrat st",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201201222022",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:00 AM 5:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "AL MAMOUN",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "EL Masreia for car Trading",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Red Sea - Hurghada",
+    "district": null,
+    "street": "Plot 197 and 198 , South District Najda – Division of Craftsmen - Hurghada",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "09:00 AM 05:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "EL Masreia for car Trading",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Petro Group",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "South Sainai",
+    "district": null,
+    "street": "Watnya Gas Station 1, El Nour District , El Salam Road, Sharm El-Shiekh",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201224991998",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "10:00 AM 10:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Petro Group",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "New car",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Ismailia",
+    "district": null,
+    "street": "Ismailia",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201024603000",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:00 AM 5:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "New car",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Alshal",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Tanta",
+    "district": null,
+    "street": "83km Cairo – Alex agriculture road Tanta direction – Defra",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Service Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "10:00 AM 06:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Alshal",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Karnak Company",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Luxor",
+    "district": null,
+    "street": "Luxor",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201155440666",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "8:30 AM 11:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Karnak Company",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Karnak Company",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Qena",
+    "district": null,
+    "street": "As Saleheyah, Qena",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201288767649",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Service Spare Parts"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "10:00 AM 10:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Karnak Company",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "Burqan International",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Mansoura",
+    "district": null,
+    "street": "Mansoura",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201029456586",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Sales Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:00 AM 5:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Burqan International",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Abo Heta",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Beni Suef",
+    "district": null,
+    "street": "Cairo-Aswan Agriculture Road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201000050600",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:30 AM 05:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "Abo Heta",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "El adawy",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Damietta",
+    "district": null,
+    "street": "Damietta",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+201060206048",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["Spare Parts Service"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "9:00AM 9:00 PM"
+    },
+    "brand": "Mitsubishi",
+    "operator": null,
+    "dealer_ref": "El adawy",
+    "source_url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+    "source_name": "Mitsubishi Motors Egypt (Diamond Motors) - Dealer Locator",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true,
+        "parts": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Kattameya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Area 10A, Ring Rd, Maadi, Egypt",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Kattameya",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Motor City",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Ring Road, Motor City, Kattameya",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Motor City",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Glory Square",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "No. 25, Glory Square, Kattameya",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Glory Square",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Showroom N90",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "I-City Commercial Building (Mall), North 90 St., 5th Settlement, Cairo",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Showroom N90",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Almaza",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "258 Al-Moltaqa Al-Arabi District, Al-Nasr Road, Almaza",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Almaza",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Showroom Desert Road",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "KM 28 Cairo - Alex Desert Road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Showroom Desert Road",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Abo Rawash",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Area 31, Industrial Zone, Abo Rawash",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Abo Rawash",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Alexandria",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Al-Qabari, Al-Basal Port",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Alexandria",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center Obour",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "First Industrial Zone, Block 13004 Obour City",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center Obour",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "BMW Center North Coast",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Sidi AbdelRahman, KM 140 North Coast Road",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": [],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "BMW",
+    "operator": "Bavarian Auto Group",
+    "dealer_ref": "BMW Center North Coast",
+    "source_url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+    "source_name": "BMW Egypt - Locate your BMW dealer (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "KUWAIT AND ARAB STATES",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "TAHRIR ST. ALDOKKI NO. 58",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "KUWAIT AND ARAB STATES",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "YASSIN - UNITED CO. (EL-NOZHA)",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "29 - END OF JOSEPH TITO ST ELNOZHA EL-GADIDA",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "YASSIN - UNITED CO. (EL-NOZHA)",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "MAGAR BROTHERS",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "1 TAHRIR ST. INTERSECT SUDAN ST. AL-DOKKI",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "MAGAR BROTHERS",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "EL DEEB - MOBILE STATION - MAADI",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "MOBIL STATION - ALGERIA ST. INTERSECT PALESTINE ST. NEW MAADI",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "EL DEEB - MOBILE STATION - MAADI",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "MANSOUR HEGAZ",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "243 EL HEGAZ ST AL MATAR, EL NOZHA",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "MANSOUR HEGAZ",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "AUTO GROUP",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "10 ISMAILIA CANAL ST. ABOUD TRAFFIC BUILDING - SHOUBRA",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "AUTO GROUP",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "AT AUTO",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "BLOCK 9 - S 2 INDUSTRIAL ZONE AIN SOKHNA ROAD",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "AT AUTO",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Al Mansour - Haram 6.5K",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "CAIRO-ALEXANDRIA DESERT RD, AT 6.5",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "Al Mansour - Haram 6.5K",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "AL MANSOUR - NEW CAIRO",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "BUILDING NO. 1 - INDUSTRIAL AREA - RING ROAD-3RD SETTLEMENT-NEW CAIRO",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "AL MANSOUR - NEW CAIRO",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "MANTRA - ABOU RAWASH BP - IPC",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "KILO NO.28 IN FRONT OF TOYOTA ABU-RAWASH",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": "+2020235393061",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "MANTRA - ABOU RAWASH BP - IPC",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "MEKKAWY AUTO IPC",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Qalyubia",
+    "district": null,
+    "street": "CAIRO AGRICULTURE ROAD QALAMA",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "MEKKAWY AUTO IPC",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "AL MANSOUR SEMOUHA",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "VECTOR SAMUEL SQ. MOBIL STATION SOMOUHA",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["SALES", "SERVICES"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Chevrolet",
+    "operator": "Al Mansour Automotive",
+    "dealer_ref": "AL MANSOUR SEMOUHA",
+    "source_url": "https://www.chevroletarabia.com/eg-en/find-a-dealer",
+    "source_name": "Chevrolet Egypt - Find A Dealer (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Heliopolis",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "15 Mohamed Farid Street Beside El Fath Mosque Heliopolis",
+    "postal_code": "11341",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Heliopolis",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Mohandseen",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "19, 26th of July St., Zamalek Club Trading Wall, Mohandsein, Giza, Egypt",
+    "postal_code": "12656",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Mohandseen",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Mokatam",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Autostrad Road, Mokattam, Cairo, Egypt",
+    "postal_code": "11571",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Mokatam",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Obour",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Street 200, 1st Industrial Zone, Obour, Cairo, Egypt",
+    "postal_code": "18111",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Obour",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Dokki",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "48 Abd El-Rahim Sabry St., Dokki, Giza, Egypt",
+    "postal_code": "12611",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Dokki",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Kattamia",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Plot 8 Kattamia Road Beside Mobil Gas Station,Ring Road Exit, Kattamia, Cairo, Egypt",
+    "postal_code": "12311",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Kattamia",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Abu Rawash",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "Land No. 77, Industrial Zone, Smart Village Entrance, Abu Rawash, Giza, Egypt",
+    "postal_code": "12677",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Abu Rawash",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault San Stefano",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "153 Abd El-Slam Aref St., San Stefano, Alexandria, Egypt",
+    "postal_code": "21532",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault San Stefano",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Amerya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "Kilo 24th, Alexandria Cairo Desert Road, Amreya, Alexandria, Egypt",
+    "postal_code": "23511",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Amerya",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Semoha",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Alexandria",
+    "district": null,
+    "street": "Mehwar El Mahmodia - Beside Antoniadis Compound, Smoha, Alexandria, Egypt",
+    "postal_code": "21648",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Semoha",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Menia",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Minya",
+    "district": null,
+    "street": "El-Asdekaa Tower In front of The College of Arts - Shalaby Area, Menia, Egypt",
+    "postal_code": "12311",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Menia",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Asyut",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Asyut",
+    "district": null,
+    "street": "55 El-Helaly St., Asyut, Egypt",
+    "postal_code": "71511",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Asyut",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Sohag",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Sohag",
+    "district": null,
+    "street": "El-Gomhoreya St., In front of Beit El-Rahma, Sohag, Egypt",
+    "postal_code": "12411",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Sohag",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Luxor",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Luxor",
+    "district": null,
+    "street": "Karnak Temple St., In front of Mubarak Library, Luxor, Egypt",
+    "postal_code": "85951",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Luxor",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Aswan",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Aswen",
+    "district": null,
+    "street": "Sadat St., El-Khazan Road, In front of The Hotel School Aswan, Egypt",
+    "postal_code": "81516",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Aswan",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Hurghada",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Red Sea",
+    "district": null,
+    "street": "El-Nasr Road, Beside Red Sea Hospital, Hurghada, Red Sea, Egypt",
+    "postal_code": "84511",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Hurghada",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Mansoura",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Dakahlia",
+    "district": null,
+    "street": "El-Gamaa Tower - Gihan St. Extension, Mansoura University District, Dakahlia, Egypt",
+    "postal_code": "35516",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Mansoura",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Sharm El Sheikh",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "South Sinai",
+    "district": null,
+    "street": "Industrial Zone Entrance, Rewaysat, South Sinai, Egypt",
+    "postal_code": "46628",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Sharm El Sheikh",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Minute El Sheikh Zayed",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "Chillout Gas Station- 26 of July Corridor - Elkhamayel- Elsheikh Zayed",
+    "postal_code": "12588",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Minute El Sheikh Zayed",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Arab Mechanics",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "128 Joseph Tito St., El-Nozha, Cairo, Egypt",
+    "postal_code": "11843",
+    "lat": null,
+    "lng": null,
+    "phone": "+2022623470001111080888",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Arab Mechanics",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault French Motors",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "25 Small Industrial Zone, El-Shorouk 2, Cairo, Egypt",
+    "postal_code": "11837",
+    "lat": null,
+    "lng": null,
+    "phone": "+201016005115",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault French Motors",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault French Motors",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "No. 200, Old Market, El-Rehab City, Cairo, Egypt",
+    "postal_code": "11841",
+    "lat": null,
+    "lng": null,
+    "phone": "+201016005115",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault French Motors",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault French Motors",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "1st Industrial Zone, Service Corridor 2, Land 30, 6th of October",
+    "postal_code": "12581",
+    "lat": null,
+    "lng": null,
+    "phone": "+201016005115",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault French Motors",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Othman Motors",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Giza",
+    "district": null,
+    "street": "222, El-Malik Feisal St., El-Haram, Giza, Egypt",
+    "postal_code": "43518",
+    "lat": null,
+    "lng": null,
+    "phone": "+20233838204",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Othman Motors",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Egi Auto \"gaweesh And Eissa\"",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "695 Port Said St., Ghamra, Cairo, Egypt",
+    "postal_code": "11674",
+    "lat": null,
+    "lng": null,
+    "phone": "+201000389197",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Egi Auto \"gaweesh And Eissa\"",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault El-adawy",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Gharbia",
+    "district": null,
+    "street": "Beside Farouk Bridge, Meit Hebash, Cairo - Tanta Road, Tanta, Gharbia, Egypt",
+    "postal_code": "31752",
+    "lat": null,
+    "lng": null,
+    "phone": "+201211438866",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault El-adawy",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault El-adawy",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Dakahlia",
+    "district": null,
+    "street": "Tanta - El-Mansoura Road, Tanta, Dakahlia, Egypt",
+    "postal_code": "35511",
+    "lat": null,
+    "lng": null,
+    "phone": "+20402883341",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault El-adawy",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault El-adawy",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Damietta",
+    "district": null,
+    "street": "The International Coastal Road - Kilo 1 after The Entrance of Gamasa, Damietta, Egypt",
+    "postal_code": "11571",
+    "lat": null,
+    "lng": null,
+    "phone": "+201225475888",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault El-adawy",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Gtz Motors",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Monufia",
+    "district": null,
+    "street": "Kilo 6th , El-Bagour - Shebien El-Koum Road, Menoufia, Egypt",
+    "postal_code": "32821",
+    "lat": null,
+    "lng": null,
+    "phone": "+201011857003",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Gtz Motors",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault El-dawlia Auto",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Qene",
+    "district": null,
+    "street": "Third Term, El-Salhia, Industrial City, Qena, Egypt",
+    "postal_code": "18111",
+    "lat": null,
+    "lng": null,
+    "phone": "+201095510550",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault El-dawlia Auto",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Sun Gear",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Luxor",
+    "district": null,
+    "street": "Luxor Airport Road, Luxor, Egypt",
+    "postal_code": "85955",
+    "lat": null,
+    "lng": null,
+    "phone": "+20952324095",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Sun Gear",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Malik Anas Center",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Aswen",
+    "district": null,
+    "street": "New Industrial City Aswan, Egypt",
+    "postal_code": "81536",
+    "lat": null,
+    "lng": null,
+    "phone": "+201003422839",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Malik Anas Center",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Ifg Service Center",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Suez",
+    "district": null,
+    "street": "Cairo Suez Desert Road, Between El-Nour & El-Tawfekia Cities, Ataka, Suez, Egypt",
+    "postal_code": "43713",
+    "lat": null,
+    "lng": null,
+    "phone": "+201060666178",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Ifg Service Center",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault I Max Ragheb",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "South Sinai",
+    "district": null,
+    "street": "Industrial Zone, plot 100 ,Rewaysat, Sharm El-Sheikh, South Sinai, Egypt",
+    "postal_code": "46615",
+    "lat": null,
+    "lng": null,
+    "phone": "+201002552996",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault I Max Ragheb",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Jet Service",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Red Sea",
+    "district": null,
+    "street": "Taksim Seif Heikal Zone, Beside The Red Sea Traffic Center, Hurghada, Red Sea, Egypt",
+    "postal_code": "84511",
+    "lat": null,
+    "lng": null,
+    "phone": "+201277744470",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["AFTER SALES DEALER"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Jet Service",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Madinaty",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": "Chillout Gaz station - Nearby 1st Gate Madinaty - Suez desert road.",
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Madinaty",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Royal Park",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "Royal Park Mall, First Al Sheikh Zayed, Giza Governorate",
+    "postal_code": "12588",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Royal Park",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "Renault Cfc",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": "Cairo",
+    "district": null,
+    "street": "New Cairo, Ring road Chillout Gas station, in front of CFC.",
+    "postal_code": "11835",
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["dealer listed in the EIM network & dealers locator"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Renault",
+    "operator": "Egyptian International Motors (EIM)",
+    "dealer_ref": "Renault Cfc",
+    "source_url": "https://renault.com.eg/RenaultNetwork.html",
+    "source_name": "Renault Egypt - EIM Network And Dealers (official)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Hyundai-AboRawsh",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "Working Hours From 8:30 AM to 5:00PM Friday off"
+    },
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Hyundai-AboRawsh",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Quliob K7",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Quliob K7",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB- Merghem",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB- Merghem",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Hurghada",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Hurghada",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Suez",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Suez",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Katamya",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Katamya",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Sharm",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Sharm",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Assiut",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Assiut",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Sohag",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Sohag",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-El Menia",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-El Menia",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB-Tanta",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB-Tanta",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": "GB- Cairo Ismailia- obour",
+    "name_ar": null,
+    "country_code": "EG",
+    "city": null,
+    "district": null,
+    "street": null,
+    "postal_code": null,
+    "lat": null,
+    "lng": null,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["After sales - Gb service center"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": null,
+    "brand": "Hyundai",
+    "operator": "GB Ghabbour Auto",
+    "dealer_ref": "GB- Cairo Ismailia- obour",
+    "source_url": "https://hyundai-egypt.net/find-us/",
+    "source_name": "Hyundai Egypt - Find Us (official), Service Centers tab",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "الكرنك",
+    "country_code": "EG",
+    "city": "قنا",
+    "district": null,
+    "street": "المنطقة الصناعية،قنا",
+    "postal_code": null,
+    "lat": 26.155634,
+    "lng": 32.760827,
+    "phone": "+201101995498",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:00-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:00-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "السبع أوتوموتيف",
+    "country_code": "EG",
+    "city": "القاهرة",
+    "district": null,
+    "street": "250 المنطقة الصنعية زهراء المعادي",
+    "postal_code": null,
+    "lat": 29.959968,
+    "lng": 31.321782,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:00-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:00-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "السبع أوتوموتيف",
+    "country_code": "EG",
+    "city": "داخلية",
+    "district": null,
+    "street": "كيلو 5، ميت الكرما- طريق المحلة- المنصورة- طلخا- على الطريق السريع",
+    "postal_code": null,
+    "lat": 31.040372,
+    "lng": 31.322708,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:00-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:00-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "IFG",
+    "country_code": "EG",
+    "city": "السويس",
+    "district": null,
+    "street": "طريق القاهرة السويس الصحراوي مدينة النور",
+    "postal_code": null,
+    "lat": 29.9873,
+    "lng": 32.493579,
+    "phone": "+201060666178",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:00-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:00-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "أوتو إيجيبت",
+    "country_code": "EG",
+    "city": "القاهرة",
+    "district": null,
+    "street": "الكيلو ٢٨ طريق قاهرة الصحراوي أبورواش",
+    "postal_code": null,
+    "lat": 30.06167,
+    "lng": 31.056166,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:00-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:00-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "المصرية للسيارات",
+    "country_code": "EG",
+    "city": "الغردقة",
+    "district": null,
+    "street": "طريق الناصر الغردقة",
+    "postal_code": null,
+    "lat": 27.222264,
+    "lng": 33.783001,
+    "phone": null,
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:00-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:00-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  },
+  {
+    "name_en": null,
+    "name_ar": "يونايتد جروب",
+    "country_code": "EG",
+    "city": "القاهرة",
+    "district": null,
+    "street": "١ شارع مطبعة الحلبي الدراسة  عباسية",
+    "postal_code": null,
+    "lat": 30.056228,
+    "lng": 31.270844,
+    "phone": "+201065555145",
+    "website": null,
+    "services": {
+      "mechanical_maintenance": true
+    },
+    "services_stated": ["معرض سيارات", "مركز خدمة"],
+    "specialties": null,
+    "bookable_online": null,
+    "booking_url": null,
+    "mobile_service": null,
+    "hours": {
+      "summary": "الاثنين-الخميس: 09:30-12:00, 12:00-17:00\r\nالجمعة: -\r\nالسبت-الأحد: 09:30-12:00, 12:00-17:00"
+    },
+    "brand": "Nissan",
+    "operator": null,
+    "dealer_ref": null,
+    "source_url": "https://ar.nissan.com.eg/find-a-showroom.html",
+    "source_name": "Nissan Egypt - Find a Nissan dealer / centre (official locator)",
+    "verified_at": "2026-12-10",
+    "photo_path": null,
+    "extra": {
+      "derived_from": "brand dealer/service-centre locator row",
+      "dealer_services": {
+        "new_cars": true,
+        "servicing": true
+      }
+    }
+  }
+]

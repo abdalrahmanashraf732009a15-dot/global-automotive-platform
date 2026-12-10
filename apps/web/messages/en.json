@@ -95,13 +95,6 @@
     "garageNote": "My Garage opens in a later phase.",
     "compareNote": "Adding to the compare board opens in a later phase.",
     "dealersCta": "Find dealers and workshops",
-    "leadBody": "{make} {model} is a {body}.",
-    "leadDrive": "Power reaches the road through {drivetrain}.",
-    "leadGearbox": "The gearbox is {transmission}.",
-    "leadPower": "The engine makes {power} hp.",
-    "leadTorque": "It makes {torque} Nm of torque.",
-    "leadPerf": "It reaches 100 km/h in {accel} s.",
-    "leadTop": "Top speed is {top} km/h.",
     "dataSources": "Data sources",
     "noFacts": "This record holds no figures for this tab."
   },

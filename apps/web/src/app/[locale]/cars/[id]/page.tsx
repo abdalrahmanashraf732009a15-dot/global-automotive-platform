@@ -308,21 +308,6 @@ export default async function Car({ params }: P) {
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
-  /* The opening paragraph is assembled from the record's own fields and nothing
-     else. A clause whose field is missing is dropped, and a record with no fields
-     at all gets no paragraph rather than a sentence with holes in it. */
-  const lead = [
-    car.body && t('leadBody', { make: car.make, model: car.model, body: car.body }),
-    car.drivetrain && t('leadDrive', { drivetrain: car.drivetrain }),
-    car.transmission && t('leadGearbox', { transmission: car.transmission }),
-    car.powerHp != null && t('leadPower', { power: car.powerHp }),
-    car.torqueNm != null && t('leadTorque', { torque: car.torqueNm }),
-    car.zeroTo100 != null && t('leadPerf', { accel: car.zeroTo100 }),
-    car.topSpeed != null && t('leadTop', { top: car.topSpeed }),
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
      style, never the car being read. */
   const similar = PASS_ROWS.filter(
@@ -453,7 +438,6 @@ export default async function Car({ params }: P) {
         }}
         overview={
           <>
-            {lead ? <p className="car-lead">{lead}</p> : null}
             {facts.length
               ? factGrid(
                   facts.map(([, l, v]) => [l, v as string]),

@@ -4130,7 +4130,7 @@ body:has(.studio-dark) .wrap {
     font-size: var(--gap-text-md);
   }
   .hero-stats span {
-    font-size: 12px;
+    font-size: 11px;
   }
   .hero-copy .actions {
     display: flex;
@@ -6528,9 +6528,14 @@ body:has(.marketgrid) .sec {
   margin: 0;
 }
 .car-gallery-main {
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: block;
   overflow: hidden;
+  /* The render sits inside the banner, not cropped by it: the frame keeps the
+     reference's 2.72:1 and the whole car, wheels and floor shadow included,
+     stays inside with margin on all four sides. The slot is inset rather than
+     padded, because a grid item's height:100% resolved against the picture's
+     own ratio and pushed the render past the frame. */
   /* the reference's banner: wide, with the render letterboxed on its own room
      rather than cropped to fit */
   aspect-ratio: 2.72 / 1;
@@ -6539,9 +6544,18 @@ body:has(.marketgrid) .sec {
 }
 .car-gallery-main img,
 .car-gallery-main .vphoto-missing {
+  position: absolute;
+  inset: 16px 20px;
   display: block;
-  width: 100%;
-  height: 100%;
+  /* A replaced element with auto width and height keeps its intrinsic size even
+     with all four insets set, so the box is spelled out here. */
+  width: calc(100% - 40px);
+  height: calc(100% - 32px);
+  object-fit: contain;
+  object-position: center;
+}
+/* The photo slot sets object-fit: cover for cards; the banner never crops. */
+.car-gallery-main img.vphoto-img {
   object-fit: contain;
 }
 .car-gallery-note {
@@ -6815,7 +6829,7 @@ body:has(.car-provenance) .site-foot {
   /* One row that scrolls: wrapped, the last tab dropped to a second line under
      the active tab's underline, which read as a rule across the panel. */
   .cartabs .tabs {
-    gap: 18px;
+    gap: 12px;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -6823,6 +6837,9 @@ body:has(.car-provenance) .site-foot {
   .cartabs .tab {
     flex: none;
     white-space: nowrap;
+    /* Three short labels fit a phone row at this size; the row still scrolls if
+       a longer locale ever needs it, and no label is ever cut in half. */
+    font-size: 11px;
   }
   .cartabs .tabs::-webkit-scrollbar {
     display: none;

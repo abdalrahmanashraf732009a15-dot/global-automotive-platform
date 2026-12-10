@@ -6105,3 +6105,29 @@ body:has(.cat) .cat-rail {
   width: 0;
   flex: 1 1 0;
 }
+
+/* At phone width the search row and the tab row have to stack: side by side the
+   Search button lands on top of the field and the count runs into it. */
+@media (max-width: 760px) {
+  .cat-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 14px 0 12px;
+  }
+  .cat-searchbar {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+  .cat-top-right {
+    margin-inline-start: 0;
+    justify-content: space-between;
+  }
+  .cat-tabs {
+    height: auto;
+    overflow: visible;
+  }
+  .cat-tabs .tab {
+    flex: 0 0 auto;
+  }
+}

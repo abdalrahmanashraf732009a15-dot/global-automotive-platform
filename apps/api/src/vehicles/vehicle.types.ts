@@ -60,6 +60,12 @@ export class VehicleSummary {
   })
   imageKey?: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) imageAlt?: string | null;
+  @ApiPropertyOptional({
+    type: Boolean,
+    description:
+      'True when the picture is an illustration made for this project rather than a photograph of the car',
+  })
+  imageIllustrative?: boolean;
 }
 
 export class VehicleSource {

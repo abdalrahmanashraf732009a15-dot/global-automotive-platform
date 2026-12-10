@@ -56,7 +56,7 @@ e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
 tr.type AS trans_type, tr.gears, dt.name AS drive_name,
 vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s,
-img.storage_key AS image_key, img.alt_text AS image_alt`;
+img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
 /* The joins the summary columns read. They hang off vehicle_configurations, whose
    three references are NOT NULL, so they narrow nothing: a configuration always
@@ -73,8 +73,10 @@ JOIN drivetrains dt ON dt.id = vc.drivetrain_id
    approved licence yields a null pair: the card draws its placeholder and no
    unlicensed picture is ever served. */
 LEFT JOIN LATERAL (
-  SELECT m.storage_key, m.alt_text
-  FROM vehicle_images i JOIN media_assets m ON m.id = i.media_asset_id
+  SELECT m.storage_key, m.alt_text, l.license_type
+  FROM vehicle_images i
+  JOIN media_assets m ON m.id = i.media_asset_id
+  LEFT JOIN asset_licenses l ON l.id = i.license_id
   WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
     AND i.status = 'published' AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
   ORDER BY i.is_primary DESC, i.sort_order, i.created_at
@@ -119,6 +121,9 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   /* The one licensed picture, as the storage key the media table holds, or null. */
   image_key: MediaAssets['storage_key'] | null;
   image_alt: MediaAssets['alt_text'] | null;
+  /* 'project_generated' means an illustration made for this project, which the
+     card has to say out loud; a photograph carries its own licence type. */
+  image_license_type: string | null;
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -150,6 +155,7 @@ function toSummary(r: SummaryRow): VehicleSummary {
     acceleration0To100: num(r.acceleration_0_100_s),
     imageKey: r.image_key,
     imageAlt: r.image_alt,
+    imageIllustrative: r.image_license_type === 'project_generated',
   };
 }
 

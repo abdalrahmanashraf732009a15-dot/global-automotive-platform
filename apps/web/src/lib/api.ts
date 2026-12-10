@@ -28,6 +28,8 @@ export interface VehicleSummary {
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
   imageAlt?: string | null;
+  /** True when the picture is an illustration made for this project, not a photograph. */
+  imageIllustrative?: boolean;
 }
 export interface VehicleDetail extends VehicleSummary {
   engine: Record<string, number | string | null>;

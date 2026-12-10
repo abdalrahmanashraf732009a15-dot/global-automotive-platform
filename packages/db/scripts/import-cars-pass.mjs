@@ -16,7 +16,8 @@
  * engine is reused, and a configuration that already exists is left alone.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import pg from 'pg';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
@@ -209,6 +210,155 @@ async function configuration(tr, ec, tx, dt, r) {
   return { id: row.rows[0].id, created: true };
 }
 
+/* ------------------------------------------------------------------------- */
+/* Pictures and their licences                                                */
+/*                                                                           */
+/* A picture is served only when the database can point at a licence that     */
+/* `license_is_approved()` accepts. The catalogue pass shipped 54 generated    */
+/* illustrations with the data file; `docs/licenses/images.json` records them  */
+/* under one asset (`cars-pass-images`, kind `generated-image`) whose own note */
+/* says they are illustrations of the named model, not photographs of the      */
+/* physical car, and that the page must not present them as photographs.       */
+/*                                                                           */
+/* So: a file with that record is linked, approved, and marked illustrative    */
+/* (license_type = 'project_generated'); a file with no record keeps the       */
+/* placeholder; anything else unclear keeps the placeholder and is listed.     */
+/* Nothing is approved without a verifier: the licence row names the person    */
+/* whose statement the record rests on, and LICENCE_VERIFIER_EMAIL must resolve */
+/* to an existing account. Without it the pictures stay unlinked and the run   */
+/* says so.                                                                   */
+/* ------------------------------------------------------------------------- */
+const WEB_PUBLIC = join(process.cwd(), 'apps/web/public');
+const CAR_DIR = join(WEB_PUBLIC, 'cars');
+
+function licenceIndex() {
+  const map = new Map();
+  const dir = join(process.cwd(), 'docs/licenses');
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    let table;
+    try {
+      table = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    } catch {
+      continue;
+    }
+    for (const a of table.assets ?? []) {
+      for (const p of a.files ?? []) {
+        map.set(p, { id: a.id, kind: a.kind ?? null, note: a.note ?? null, table: f });
+      }
+    }
+  }
+  return map;
+}
+
+function carFileIndex() {
+  const map = new Map();
+  let files = [];
+  try {
+    files = readdirSync(CAR_DIR);
+  } catch {
+    return map;
+  }
+  for (const f of files) {
+    const stem = f.replace(/-[0-9a-f]{8}(\.[a-z0-9]+)$/i, '$1').replace(/\.[a-z0-9]+$/i, '');
+    map.set(stem, f);
+  }
+  return map;
+}
+
+const LICENCES = licenceIndex();
+const CAR_FILES = carFileIndex();
+const imageLinked = [];
+const imagePlaceholder = [];
+const imageUnclear = [];
+
+function resolveCarFile(image) {
+  if (typeof image !== 'string' || !image) return null;
+  const base = image.split('/').pop() ?? '';
+  const stem = base.replace(/\.[a-z0-9]+$/i, '');
+  const file = CAR_FILES.get(stem) ?? null;
+  return file ? { file, rel: `apps/web/public/cars/${file}` } : null;
+}
+
+let verifierId = null;
+async function resolveVerifier() {
+  const email = process.env.LICENCE_VERIFIER_EMAIL;
+  if (!email) return null;
+  const r = await client.query('SELECT id FROM users WHERE lower(email) = lower($1) LIMIT 1', [
+    email,
+  ]);
+  return r.rows[0]?.id ?? null;
+}
+
+async function mediaAsset(rel) {
+  const key = rel.replace('apps/web/public', '');
+  const existing = await client.query(
+    'SELECT id FROM media_assets WHERE storage_key = $1 LIMIT 1',
+    [key],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  const abs = join(process.cwd(), rel);
+  const bytes = readFileSync(abs);
+  const sha = createHash('sha256').update(bytes).digest('hex');
+  const mime = rel.endsWith('.png')
+    ? 'image/png'
+    : rel.endsWith('.webp')
+      ? 'image/webp'
+      : 'image/jpeg';
+  return id(
+    `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status)
+     VALUES ($1, $2, $3, $4, 'draft') RETURNING id`,
+    [key, mime, statSync(abs).size, sha],
+  );
+}
+
+/* A media row cannot be published before its licence is approved, and the licence
+   points back at the asset as its evidence. So the asset is created as a draft,
+   the licence is approved against it, and only then is the asset published. */
+async function publishAsset(mediaId, licenceId) {
+  await client.query(
+    `UPDATE media_assets SET license_id = $2, status = 'published', updated_at = now()
+     WHERE id = $1`,
+    [mediaId, licenceId],
+  );
+}
+
+async function projectLicence(mediaId, record) {
+  const sourceName = `catalogue:${record.id}`;
+  const existing = await client.query(
+    `SELECT id FROM asset_licenses WHERE source_name = $1 AND license_type = 'project_generated' LIMIT 1`,
+    [sourceName],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    `INSERT INTO asset_licenses
+       (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+        attribution_required, verification_status, verified_by, verified_at,
+        evidence_media_asset_id, notes)
+     VALUES ('project_generated', 'repo:docs/licenses/images.json', $1, true, true, false,
+             'verified', $2, now(), $3, $4) RETURNING id`,
+    [
+      sourceName,
+      verifierId,
+      mediaId,
+      `Illustrative image, not a photograph of the physical car. Evidence: docs/licenses/${record.table} asset ${record.id}${record.kind ? ` (kind ${record.kind})` : ''}. Supplied for this project; no third-party rights. The page must label it illustrative.`,
+    ],
+  );
+}
+
+async function vehicleImage(productionYearId, trimId, mediaId, licenceId) {
+  const existing = await client.query(
+    'SELECT id FROM vehicle_images WHERE production_year_id = $1 AND media_asset_id = $2 LIMIT 1',
+    [productionYearId, mediaId],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    `INSERT INTO vehicle_images
+       (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status)
+     VALUES ($1, $2, $3, 'exterior', true, $4, 'published') RETURNING id`,
+    [productionYearId, trimId, mediaId, licenceId],
+  );
+}
+
 const imported = [];
 const priceDropped = [];
 let created = 0;
@@ -229,6 +379,12 @@ function priceOf(r) {
 /* A record the database refuses is listed with the database's own words, never
    dropped quietly: the review report shows what did not land and why. */
 const refused = [];
+verifierId = await resolveVerifier();
+if (!verifierId) {
+  console.log(
+    'no LICENCE_VERIFIER_EMAIL resolved: pictures are left unlinked and the run lists why',
+  );
+}
 for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
@@ -248,6 +404,43 @@ for (const r of rows) {
     const dt = await drivetrain(r);
     const cfg = await configuration(tr, ec, tx, dt, r);
     if (cfg.created) created += 1;
+    /* The picture, if there is one and its licence record is clear. */
+    const file = resolveCarFile(r.image);
+    if (!file) {
+      imagePlaceholder.push({
+        id: r.id,
+        image: r.image ?? null,
+        reason: 'no file under apps/web/public/cars',
+      });
+    } else {
+      const record = LICENCES.get(file.rel);
+      if (!record) {
+        imagePlaceholder.push({ id: r.id, file: file.rel, reason: 'no licence record' });
+      } else if (record.kind !== 'generated-image') {
+        imageUnclear.push({
+          id: r.id,
+          file: file.rel,
+          reason: `licence record kind ${record.kind}`,
+        });
+      } else if (!verifierId) {
+        imageUnclear.push({
+          id: r.id,
+          file: file.rel,
+          reason: 'LICENCE_VERIFIER_EMAIL did not resolve to an account, so nothing was approved',
+        });
+      } else {
+        try {
+          const mediaId = await mediaAsset(file.rel);
+          const licenceId = await projectLicence(mediaId, record);
+          await publishAsset(mediaId, licenceId);
+          await vehicleImage(py, tr, mediaId, licenceId);
+          imageLinked.push(r.id);
+        } catch (e) {
+          /* A picture that cannot be licensed never costs the car its row. */
+          imageUnclear.push({ id: r.id, file: file.rel, reason: e.message.split('\n')[0] });
+        }
+      }
+    }
     imported.push(r.id);
   } catch (e) {
     refused.push({ id: r.id, reason: e.message.split('\n')[0] });
@@ -275,6 +468,10 @@ const report = {
      model year. */
   imported_without_model_year: withoutYear.length,
   price_not_stored: priceDropped,
+  images_linked: imageLinked.length,
+  images_placeholder: imagePlaceholder.length,
+  images_unclear: imageUnclear,
+  licence_verifier_email: process.env.LICENCE_VERIFIER_EMAIL ?? null,
   refused,
   database: totals.rows[0],
 };

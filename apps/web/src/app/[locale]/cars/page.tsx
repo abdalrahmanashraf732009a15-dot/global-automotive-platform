@@ -26,6 +26,7 @@ function toItem(v: VehicleSummary) {
     /* Resolved here, on the server: the resolver reads the file headers, which a
        client component cannot do. */
     photo: carPhoto(v.imageKey ?? null),
+    illustrative: v.imageIllustrative === true,
     powerHp: v.powerHp ?? null,
     torqueNm: v.torqueNm ?? null,
     displacementCc: v.displacementCc ?? null,

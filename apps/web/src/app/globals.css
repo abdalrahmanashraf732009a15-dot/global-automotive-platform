@@ -6261,6 +6261,17 @@ body:has(.cat) .cat-rail {
   flex: none;
 }
 
+/* A generated illustration is labelled as one, on the card: the catalogue pass
+   shipped renders of the model, not photographs of the physical car, and the
+   licence record for them says the page must not present them as photographs. */
+.vc-illustrative {
+  margin: 0;
+  padding: 6px 12px 0;
+  color: var(--gap-fg-dim);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
 /* Narrow viewports: the tab row wraps instead of pushing the page sideways, the
    rail stacks under the results, and the grid drops to two then one column. */
 .cat-tabs {

@@ -25,6 +25,8 @@ export type CatalogueItem = {
   priceValue?: number | null;
   image?: string | null;
   photo?: CarPhotoInfo | null;
+  /** True when the picture is an illustration made for this project, not a photograph. */
+  illustrative?: boolean;
   powerHp: number | null;
   torqueNm: number | null;
   displacementCc: number | null;
@@ -514,6 +516,9 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                           missingLabel={ui('noImage')}
                         />
                       </Link>
+                      {v.illustrative ? (
+                        <p className="vc-illustrative">{ui('illustrative')}</p>
+                      ) : null}
                       {v.bodyStyle ? (
                         <p className="vc-strip">
                           <svg

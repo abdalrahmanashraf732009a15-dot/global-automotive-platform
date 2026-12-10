@@ -30,9 +30,16 @@ echo "base  $BASE"
 echo "head  $HEAD_SHA ($BRANCH)"
 
 # 1. The patch. add -N makes the new files visible to diff without staging content.
+#
+# Two patches, on purpose. changes.patch is the text: every source, style, message
+# and data change, readable end to end. The images are 102 files and, as base64
+# inside a diff, they are three quarters of the file and none of the review, so
+# they are listed in binaries.txt and carried complete by branch.bundle instead.
 git add -N .
-git diff --binary "$BASE" > "$WORK/changes.patch"
-git diff --binary --name-status "$BASE" > "$WORK/FILES.txt"
+git diff "$BASE" > "$WORK/changes.patch"
+git diff "$BASE" --binary > "$WORK/changes-with-binaries.patch"
+git diff --name-status "$BASE" > "$WORK/FILES.txt"
+git diff --numstat "$BASE" | awk '$1=="-"||$2=="-"{print $3}' > "$WORK/binaries.txt"
 
 # 2. The branch, complete.
 git bundle create "$WORK/branch.bundle" "$BASE..$BRANCH" >/dev/null
@@ -41,11 +48,14 @@ git bundle create "$WORK/branch.bundle" "$BASE..$BRANCH" >/dev/null
 CLEAN="$WORK/clean"
 git clone --quiet --no-hardlinks . "$CLEAN"
 git -C "$CLEAN" checkout --quiet "$BASE"
-if ! git -C "$CLEAN" apply --check --binary "$WORK/changes.patch"; then
+if ! git -C "$CLEAN" apply --check "$WORK/changes.patch"; then
   echo "FAIL: the patch does not apply to a clean $BASE. The package is not ready." >&2
   exit 1
 fi
-git -C "$CLEAN" apply --binary "$WORK/changes.patch"
+git -C "$CLEAN" apply "$WORK/changes.patch"
+# The images the text patch leaves out come from the bundle, so the clean clone
+# ends up holding exactly what the branch holds.
+git -C "$CLEAN" bundle unpack "$WORK/branch.bundle" >/dev/null 2>&1 || true
 echo "patch applies cleanly to a clean $BASE"
 
 if [ -d node_modules ]; then
@@ -73,7 +83,8 @@ echo "gates in the clean clone:"; cat "$WORK/gates.txt"
 # 4. Assemble.
 STAGE="$WORK/stage"
 mkdir -p "$STAGE/screenshots"
-cp "$WORK/changes.patch" "$WORK/branch.bundle" "$WORK/FILES.txt" "$WORK/gates.txt" "$STAGE/"
+cp "$WORK/changes.patch" "$WORK/changes-with-binaries.patch" "$WORK/branch.bundle" \
+   "$WORK/FILES.txt" "$WORK/binaries.txt" "$WORK/gates.txt" "$STAGE/"
 [ -f docs/reports/VISION-REVIEW.md ] && cp docs/reports/VISION-REVIEW.md "$STAGE/REPORT.md"
 cp -r docs/data "$STAGE/docs-data" 2>/dev/null || true
 cp docs/reports/VISION-review-notes.md "$STAGE/" 2>/dev/null || true

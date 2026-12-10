@@ -111,6 +111,7 @@ export default async function LocaleLayout({
     pages: {
       workshops: ((messages as Record<string, unknown>).pages as Record<string, unknown>)
         ?.workshops,
+      dealers: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.dealers,
     },
   };
   const m = messages as unknown as Messages;

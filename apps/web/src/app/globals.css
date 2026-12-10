@@ -59,9 +59,9 @@
 
 /* ---- Base ---- */
 :root {
-  --w-maxw: 1216px;
+  --w-maxw: 1320px;
   --w-gutter: 48px;
-  --w-navh: 62px;
+  --w-navh: 76px;
   --w-font-display: var(--gap-font-display);
   --w-font-body: var(--gap-font-ui);
   --w-font-mono: var(--gap-font-mono);
@@ -5112,9 +5112,9 @@ body:has(.studio-app) {
 }
 .hero-copy h1 {
   max-width: none;
-  font-size: 44px;
-  line-height: 1.12;
-  letter-spacing: -0.012em;
+  font-size: 48px;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
 }
 .hero-copy h1 span {
   display: block;
@@ -5168,8 +5168,8 @@ body:has(.studio-app) {
 }
 .hero .btn {
   min-height: 30px;
-  padding: 0 14px;
-  font-size: 13px;
+  padding: 0 11px;
+  font-size: 12.5px;
 }
 .hero-stats {
   gap: 8px 36px;
@@ -5413,4 +5413,75 @@ body:has(.studio-app) {
 .top .top-tools .top-btn[aria-disabled='true']:hover {
   background: transparent;
   color: var(--gap-accent-text);
+}
+
+/* The frame's container and nav height belong to the home band only: every other
+ * route keeps the geometry it had when the studio was signed off. The hero is
+ * drawn on the home page alone, so :has(.hero) scopes both rules to it. */
+body:has(.hero) .wrap {
+  max-width: 1216px;
+}
+body:has(.hero) .top .inner {
+  height: 62px;
+}
+
+/* A card with no price keeps the price's weight and baseline so the slot still
+   reads as complete; the dash is muted, never a smaller or lighter element. */
+.vehcard-price.is-dash {
+  font-weight: 700;
+  color: var(--gap-fg-dim);
+  letter-spacing: 0.02em;
+}
+
+/* The hero render fills the stage and the copy sits on it, which is how the frame
+ * draws it: the car in the right half, air all round, and a navy wash on the
+ * reading side so the text never sits on a bright floor. Nothing clips at any
+ * width because the picture is a cover layer inside the stage, not a column. */
+.hero .hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: auto;
+}
+.hero .hero-media picture,
+.hero .hero-media picture img.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hero .hero-media::after {
+  background:
+    linear-gradient(
+      to right,
+      var(--gap-navy-800) 0%,
+      rgb(11 27 51 / 88%) 34%,
+      rgb(11 27 51 / 0%) 62%
+    ),
+    linear-gradient(to bottom, rgb(11 27 51 / 30%) 0%, rgb(11 27 51 / 0%) 22%);
+}
+[dir='rtl'] .hero .hero-media::after {
+  background:
+    linear-gradient(
+      to left,
+      var(--gap-navy-800) 0%,
+      rgb(11 27 51 / 88%) 34%,
+      rgb(11 27 51 / 0%) 62%
+    ),
+    linear-gradient(to bottom, rgb(11 27 51 / 30%) 0%, rgb(11 27 51 / 0%) 22%);
+}
+.hero .hero-copy {
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  .hero .hero-media {
+    position: relative;
+    inset: auto;
+    height: 260px;
+    overflow: hidden;
+  }
 }

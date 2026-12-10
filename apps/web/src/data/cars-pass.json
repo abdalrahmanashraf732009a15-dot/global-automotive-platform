@@ -1,7 +1,7 @@
 {
-  "gate": "owner card gate (final, 2026-12-10 02:28): publishable when the model year is written inside an official manufacturer document, a manufacturer source exists, a power figure (any unit) exists and the engine identity (displacement or type) is known. seats/drivetrain/transmission/weight/dimensions/doors/price/0-100/top speed may be null and render as '-'. kW power is stored as power_kw/power_unit and mirrored in power_hp_display (see pipeline/power.py).",
-  "generated_from": "cars-batch-1..11.json",
-  "count": 37,
+  "gate": "owner card gate (final, 2026-12-10 02:28): model year written inside an official manufacturer document + manufacturer source + a power figure (any unit) + engine identity. seats/drivetrain/transmission/weight/dimensions/doors/0-100/top speed may be null and render as '-'. kW power stored as power_kw/power_unit, hp mirrored in power_hp_display (pipeline/power.py). Prices: price/price_currency/price_market/price_type/price_source_date + sources.price, no currency conversion.",
+  "generated_from": "cars-batch-1..12.json",
+  "count": 38,
   "cars": [
     {
       "id": "audi-a3-sedan-35-tfsi-2025-de",
@@ -77,7 +77,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "audi-a5-sedan-2026-de",
@@ -153,7 +158,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "audi-a6-sedan-2026-de",
@@ -229,7 +239,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "audi-q3-35-tfsi-2025-de",
@@ -305,7 +320,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "audi-q5-2026-de",
@@ -380,7 +400,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "audi-q7-2026-de",
@@ -455,7 +480,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "audi-q8-2026-de",
@@ -531,7 +561,12 @@
       "missing": ["price"],
       "completeness": "20/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "DE",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "bmw-3-series-320i-2025-eg",
@@ -606,7 +641,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official BMW Egypt technical-data page, cross-checked against the BMW Egypt 3 Series brochure (same 170 hp / 1,597 cc / 8.1 s / 1,515 kg figures). Seats and doors are not stated on either page, so they stay null. No price published.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "EG",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "bmw-3-series-330i-2025-eg",
@@ -681,7 +721,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official BMW Egypt technical-data page; 258 hp / 400 Nm / 5.9 s / 1,525 kg cross-checked against the Egypt 3 Series brochure. Seats and doors not published. No price published.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "EG",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "chery-tiggo-4-urban-2027-au",
@@ -761,6 +806,11 @@
       "missing_required": [],
       "completeness": "15/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 145
     },
     {
@@ -841,6 +891,11 @@
       "missing_required": [],
       "completeness": "15/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 184
     },
     {
@@ -879,13 +934,7 @@
         "height": 1696,
         "wheelbase": 2670
       },
-      "price": {
-        "amount": 1125000,
-        "currency": "EGP",
-        "market": "EG",
-        "type": "starting_price",
-        "note": "Chery Egypt model page: 'Starting Price 1,125,000 EGP'"
-      },
+      "price": 1125000,
       "image": "/downloads/car-chery-tiggo-7-pro-max-2025.jpg",
       "sources": {
         "power_hp": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
@@ -921,7 +970,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official Chery Egypt brochure and model page. Brochure publishes no 0-100, top speed, seats, doors, drivetrain or fuel type. Price is the published starting price.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "starting_price",
+      "price_note": "Chery Egypt model page: 'Starting Price 1,125,000 EGP' (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "chery-tiggo-8-pro-max-ultimate-awd-2024-au",
@@ -1001,6 +1055,11 @@
       "missing_required": [],
       "completeness": "15/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 241
     },
     {
@@ -1033,13 +1092,7 @@
       "seats": 7,
       "doors": null,
       "fuel_type": "Petrol",
-      "price": {
-        "amount": 1640000,
-        "currency": "EGP",
-        "market": "EG",
-        "type": "starting_price",
-        "note": "Official Chery Egypt model page: 'Starting Price 1,640,000 EGP'"
-      },
+      "price": 1640000,
       "dimensions_mm": {
         "length": 4720,
         "width": 1860,
@@ -1084,7 +1137,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official Chery Egypt (GB Auto) brochure and model page. The brochure gives engine size only in litres (1.6L Turbo) and never names the fuel, cylinder count, drivetrain, seats, doors, 0-100 or top speed, so all of those stay null. Price is the published starting price for the model, not trim-specific.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "starting_price",
+      "price_note": "Official Chery Egypt model page: 'Starting Price 1,640,000 EGP' (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "hyundai-tucson-1-6-t-gdi-awd-2025-au",
@@ -1159,6 +1217,11 @@
       "missing_required": [],
       "completeness": "16/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 177
     },
     {
@@ -1234,6 +1297,11 @@
       "missing_required": [],
       "completeness": "16/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 198
     },
     {
@@ -1309,6 +1377,11 @@
       "missing_required": [],
       "completeness": "16/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 190
     },
     {
@@ -1390,6 +1463,11 @@
       "missing_required": [],
       "completeness": "16/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 150
     },
     {
@@ -1467,6 +1545,11 @@
       "missing_required": [],
       "completeness": "17/21",
       "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
       "power_hp_display": 184
     },
     {
@@ -1535,7 +1618,12 @@
       "missing": ["doors", "price"],
       "completeness": "19/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "mg-mg7-luxury-2025-eg",
@@ -1573,13 +1661,7 @@
         "height": 1447,
         "wheelbase": 2778
       },
-      "price": {
-        "amount": 1775000,
-        "currency": "EGP",
-        "market": "EG",
-        "type": "starting_price",
-        "note": "MG Egypt buying guide: 'MG7 Starts From 1,775,000 EGP'"
-      },
+      "price": 1775000,
       "image": "/downloads/car-mg7-2025.jpg",
       "sources": {
         "power_hp": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/MG7-Brochure-Jul-25-Amended.pdf",
@@ -1617,7 +1699,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official MG Egypt brochure (Jul-25) and buying guide. Brochure gives no 0-100, top speed, seats, doors, drivetrain or fuel type. Price is the MG7 range starting price, not trim-specific.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "starting_price",
+      "price_note": "MG Egypt buying guide: 'MG7 Starts From 1,775,000 EGP' (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "mercedes-benz-c-class-c-180-2026-eg",
@@ -1648,13 +1735,7 @@
       "seats": 5,
       "doors": 4,
       "fuel_type": "Petrol (Premium)",
-      "price": {
-        "amount": null,
-        "currency": null,
-        "market": "EG",
-        "type": "price_on_request",
-        "note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published"
-      },
+      "price": null,
       "dimensions_mm": {
         "length": 4751,
         "width": 1820,
@@ -1697,12 +1778,17 @@
         "dimensions_mm": "Length 4,751 mm; Width (without mirrors) 1,820 mm; Height 1,438 mm",
         "price": "Price upon enquiry"
       },
-      "missing": ["engine.layout"],
-      "completeness": "20/21",
+      "missing": ["engine.layout", "price"],
+      "completeness": "19/21",
       "fetched_at": "2026-12-10",
       "notes": "Official Mercedes-Benz Egypt page. Source labels acceleration as 0-62 mph, which is the same interval as 0-100 km/h. No price published: page shows 'Price upon enquiry'.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "price_on_request",
+      "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "mercedes-benz-e-class-e-200-2027-eg",
@@ -1738,13 +1824,7 @@
         "width": 1904,
         "height": 1468
       },
-      "price": {
-        "amount": null,
-        "currency": null,
-        "market": "EG",
-        "type": "price_on_request",
-        "note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published"
-      },
+      "price": null,
       "image": "/downloads/car-mercedes-benz-e-200-2027.jpg",
       "sources": {
         "power_hp": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
@@ -1780,12 +1860,17 @@
         "price": "Price upon enquiry",
         "engine.cylinders": "Cylinder | 4"
       },
-      "missing": ["engine.layout"],
-      "completeness": "20/21",
+      "missing": ["engine.layout", "price"],
+      "completeness": "19/21",
       "fetched_at": "2026-12-10",
       "notes": "Official Mercedes-Benz Egypt E-Class page. 0-62 mph in the source = 0-100 km/h. No price published.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "price_on_request",
+      "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "mercedes-benz-gla-200-2026-eg",
@@ -1821,13 +1906,7 @@
         "width": 1834,
         "height": 1616
       },
-      "price": {
-        "amount": null,
-        "currency": null,
-        "market": "EG",
-        "type": "price_on_request",
-        "note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published"
-      },
+      "price": null,
       "image": "/downloads/car-mercedes-benz-gla-200-2026.jpg",
       "sources": {
         "power_hp": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
@@ -1863,12 +1942,17 @@
         "price": "Price upon enquiry",
         "engine.cylinders": "Cylinder | 4"
       },
-      "missing": ["engine.layout"],
-      "completeness": "20/21",
+      "missing": ["engine.layout", "price"],
+      "completeness": "19/21",
       "fetched_at": "2026-12-10",
       "notes": "Official Mercedes-Benz Egypt GLA page. 0-62 mph = 0-100 km/h. No price published.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "price_on_request",
+      "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "mercedes-benz-glc-200-4matic-2027-eg",
@@ -1899,13 +1983,7 @@
       "seats": 5,
       "doors": 5,
       "fuel_type": "Petrol (Premium)",
-      "price": {
-        "amount": null,
-        "currency": null,
-        "market": "EG",
-        "type": "price_on_request",
-        "note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published"
-      },
+      "price": null,
       "dimensions_mm": {
         "length": 4716,
         "width": 1890,
@@ -1948,12 +2026,17 @@
         "dimensions_mm": "Length 4,716 mm; Width (without mirrors) 1,890 mm; Height 1,640 mm",
         "price": "Price upon enquiry"
       },
-      "missing": ["engine.layout"],
-      "completeness": "20/21",
+      "missing": ["engine.layout", "price"],
+      "completeness": "19/21",
       "fetched_at": "2026-12-10",
       "notes": "Official Mercedes-Benz Egypt page. Source labels acceleration as 0-62 mph (= 0-100 km/h). No price published.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "price_on_request",
+      "price_note": "Official Mercedes-Benz Egypt page shows 'Price upon enquiry' - no list price published (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "mitsubishi-xpander-hl-2026-sa",
@@ -1985,13 +2068,7 @@
       "doors": null,
       "fuel_type": "Petrol",
       "dimensions_mm": null,
-      "price": {
-        "amount": 88456,
-        "currency": "SAR",
-        "market": "SA",
-        "type": "starting_price",
-        "note": "Al-Essai Motors published starting price; includes tax, fuel-efficiency and plate fees, excludes insurance"
-      },
+      "price": 88456,
       "image": "/downloads/car-mitsubishi-xpander-2026.jpg",
       "sources": {
         "power_hp": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
@@ -2022,7 +2099,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official Mitsubishi Saudi Arabia page. GCC-spec car, not Egyptian-market spec. Published price 88,456 SAR is a starting price including tax and fees, not an MSRP.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "SAR",
+      "price_market": "SA",
+      "price_type": "starting_price",
+      "price_note": "Al-Essai Motors published starting price; includes tax, fuel-efficiency and plate fees, excludes insurance (read live 2026-12-10)",
+      "price_source_date": "2026-12-10"
     },
     {
       "id": "nissan-qashqai-2025-au",
@@ -2086,7 +2168,12 @@
       "missing": ["acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "17/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "nissan-sunny-mid-2025-eg",
@@ -2118,7 +2205,7 @@
       "seats": null,
       "doors": null,
       "fuel_type": "Petrol",
-      "price": null,
+      "price": 820000,
       "dimensions_mm": {
         "length": 4425,
         "width": 1695,
@@ -2137,7 +2224,8 @@
         "drivetrain": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
         "weight_kg": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
         "fuel_type": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-        "dimensions_mm": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html"
+        "dimensions_mm": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+        "price": "https://ar.nissan.com.eg/vehicles/new/sunny.html"
       },
       "evidence": {
         "year": "Nissan Egypt Sunny page title: 'اشترِ نيسان صني 2025 للبيع'",
@@ -2150,14 +2238,95 @@
         "drivetrain": "Wheels Driven | Front-Wheel Drive (FWD)",
         "weight_kg": "Kerb Weight (kg) | 1029",
         "fuel_type": "Fuel Type | Petrol",
-        "dimensions_mm": "Overall length 4425 mm; width 1695 mm; height 1500 mm; wheelbase 2600 mm"
+        "dimensions_mm": "Overall length 4425 mm; width 1695 mm; height 1500 mm; wheelbase 2600 mm",
+        "price": "إبتداءً من 820,000 جنيه (starting from 820,000 EGP)"
       },
-      "missing": ["acceleration_0_100_s", "top_speed_kmh", "seats", "doors", "price"],
-      "completeness": "16/21",
+      "missing": ["acceleration_0_100_s", "top_speed_kmh", "seats", "doors"],
+      "completeness": "17/21",
       "fetched_at": "2026-12-10",
       "notes": "Official Nissan Egypt versions-and-specs page for the Mid trim. Nissan Egypt shows 'Starting from' prices only through JavaScript that renders empty in the fetched page, so price is null. Seats, doors, 0-100 and top speed are not published on the page.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": "EGP",
+      "price_market": "EG",
+      "price_type": "starting_price",
+      "price_note": "Nissan Egypt Sunny page: 'إبتداءً من 820,000 جنيه' (starting from 820,000 EGP) - read live 2026-12-10",
+      "price_source_date": "2026-12-10"
+    },
+    {
+      "id": "nissan-x-trail-2-5-fwd-2025-au",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "trim": "ST 2.5 FWD",
+      "year": 2025,
+      "body": "SUV",
+      "market": "AU",
+      "engine": {
+        "name": "2.5L DOHC 16-valve direct injection 4-cylinder petrol",
+        "displacement_cc": null,
+        "displacement_l": 2.5,
+        "cylinders": 4,
+        "layout": "I4",
+        "fuel_type": "Petrol",
+        "hybrid": false
+      },
+      "power_kw": 135,
+      "power_unit": "kW",
+      "power_hp": null,
+      "power_note": "135 kW كما نشرتها الشركة (181 hp محوّلة) — 135 kW @ 6,000 rpm; maker publishes kW only",
+      "torque_nm": 244,
+      "torque_note": "244 Nm @ 3,600 rpm (published in Nm)",
+      "transmission": "CVT",
+      "drivetrain": "FWD",
+      "acceleration_0_100_s": null,
+      "top_speed_kmh": null,
+      "weight_kg": 1540,
+      "weight_type": "Kerb mass (FWD, ST)",
+      "seats": 5,
+      "doors": null,
+      "fuel_type": "Petrol",
+      "price": null,
+      "dimensions_mm": null,
+      "image": "/downloads/car-nissan-x-trail-2025.jpg",
+      "sources": {
+        "year": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "engine.name": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "engine.cylinders": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "power_kw": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "torque_nm": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "transmission": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "drivetrain": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "seats": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "weight_kg": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "fuel_type": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "engine.displacement_l": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
+        "engine.layout": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf"
+      },
+      "evidence": {
+        "year": "Sheet title: 'MY25 X-TRAIL'",
+        "engine.name": "2.5 Litre DOHC 16-valve direct injection 4 cylinder petrol engine",
+        "engine.cylinders": "2.5 Litre DOHC 16-valve direct injection 4 cylinder petrol engine",
+        "power_kw": "Power (kW @ rpm) 135 @ 6,000",
+        "torque_nm": "Torque (Nm @ rpm) 244 @ 3,600",
+        "transmission": "CVT (Continuously Variable Transmission) with paddle shifters",
+        "drivetrain": "Front wheel drive (FWD) / Intelligent 4x4 (both offered; FWD figures quoted)",
+        "seats": "Seating: 5-seat configuration (2:3); 7-seat variants listed separately",
+        "weight_kg": "Kerb mass (kg) 1,540 (FWD, ST)",
+        "fuel_type": "2.5 Litre DOHC 16-valve direct injection 4 cylinder petrol engine",
+        "engine.displacement_l": "2.5 Litre (engine description: '2.5 Litre DOHC 16-valve direct injection 4 cylinder petrol engine')",
+        "engine.layout": "4 cylinder (inline) petrol engine"
+      },
+      "notes": "Official Nissan Australia MY25 X-Trail specification sheet. The sheet gives engine size in litres ('2.5 Litre') rather than cc, so displacement_cc stays null; the engine identity is the published engine description. Power is published in kW only, so the record keeps 135 kW and hp is derived for display (owner rule 2026-12-10). Dimensions, 0-100, top speed and price are not stated.",
+      "missing": ["acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
+      "missing_required": [],
+      "completeness": "17/21",
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "AU",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null,
+      "power_hp_display": 181
     },
     {
       "id": "toyota-4runner-sr5-2025-ca",
@@ -2227,7 +2396,12 @@
       "missing": ["torque_nm", "acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "16/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-camry-se-2025-ca",
@@ -2297,7 +2471,12 @@
       "missing": ["torque_nm", "acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "16/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-corolla-1-5-xli-2025-sa",
@@ -2362,7 +2541,12 @@
       "fetched_at": "2026-12-10",
       "notes": "Official Toyota Saudi Arabia full-specs page for the 1.5L XLI grade. GCC-spec car, not Egyptian-market spec. Page publishes no weight, seats, doors, 0-100, top speed, drivetrain or price.",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "SA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-corolla-2-0-2025-ca",
@@ -2434,7 +2618,12 @@
       "missing": ["acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "17/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-corolla-cross-le-2025-ca",
@@ -2503,7 +2692,12 @@
       "missing": ["acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "17/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-crown-limited-2025-ca",
@@ -2578,7 +2772,12 @@
       ],
       "completeness": "15/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-rav4-le-awd-2025-ca",
@@ -2647,7 +2846,12 @@
       "missing": ["acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "17/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-sequoia-limited-2025-ca",
@@ -2722,7 +2926,12 @@
       ],
       "completeness": "15/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     },
     {
       "id": "toyota-sienna-le-2025-ca",
@@ -2792,7 +3001,12 @@
       "missing": ["torque_nm", "acceleration_0_100_s", "top_speed_kmh", "doors", "price"],
       "completeness": "16/21",
       "missing_required": [],
-      "data_status": "pass"
+      "data_status": "pass",
+      "price_currency": null,
+      "price_market": "CA",
+      "price_type": "not_published",
+      "price_note": "No manufacturer or official national-distributor price found for this market yet",
+      "price_source_date": null
     }
   ]
 }

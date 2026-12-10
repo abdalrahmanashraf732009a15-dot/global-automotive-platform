@@ -28,7 +28,9 @@ type CarRow = {
   acceleration_0_100_s: number | null;
   drivetrain: string | null;
   fuel_type: string | null;
-  price: { amount: number; currency: string } | null;
+  price: number | null;
+  price_currency: string | null;
+  price_type: string | null;
   image: string | null;
 };
 
@@ -61,13 +63,55 @@ function photoOf(car: CarRow) {
   };
 }
 
-function priceOf(car: CarRow): string | null {
-  if (!car.price) return null;
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: car.price.currency,
-    maximumFractionDigits: 0,
-  }).format(car.price.amount);
+/* The price is the market's own figure with its own currency beside it, exactly
+ * as the record publishes it: never converted, never stripped of its currency,
+ * never a bare number. A car that asks for a quote says so; a car with no price
+ * published keeps the dash. */
+function priceOf(car: CarRow): { text: string; muted: boolean } | null {
+  if (car.price_type === 'price_on_request') return { text: 'price_on_request', muted: true };
+  if (car.price_type !== 'starting_price' || car.price == null || !car.price_currency) return null;
+  return {
+    text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.price_currency}`,
+    muted: false,
+  };
+}
+
+/* The four cards the frame draws are deliberately varied: a low sports body, a
+ * big SUV, something tall, then a sedan, and no two of them from the same
+ * marque while the catalogue can manage it. The row is chosen by body shape and
+ * fuel from the records themselves, not by row order, so it keeps its variety as
+ * rows arrive. A shape the catalogue does not hold yet falls through to the next
+ * car that is not already on the row. */
+const SHAPES: { name: string; test: (c: CarRow) => boolean }[] = [
+  { name: 'electrified', test: (c) => /electric|hybrid/i.test(c.fuel_type ?? '') },
+  { name: 'suv', test: (c) => /suv|crossover/i.test(c.body ?? '') },
+  { name: 'mpv', test: (c) => /mpv|van|minivan/i.test(c.body ?? '') },
+  { name: 'sedan', test: (c) => /sedan/i.test(c.body ?? '') },
+];
+
+function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
+  const chosen: CarRow[] = [];
+  const marques = new Set<string>();
+  const take = (test: (c: CarRow) => boolean, uniqueMarque: boolean) => {
+    if (chosen.length >= slots) return;
+    const pool = cars.filter(
+      (c) => !chosen.includes(c) && test(c) && (!uniqueMarque || !marques.has(c.make)),
+    );
+    /* Within a shape the row prefers the market the other cards are priced in,
+       but never at the cost of the variety: a shape only another market holds
+       is still taken, and shows its own currency. */
+    const hit = pool.find((c) => c.price_currency === 'EGP') ?? pool[0];
+    if (hit) {
+      chosen.push(hit);
+      marques.add(hit.make);
+    }
+  };
+  for (const shape of SHAPES) take(shape.test, true);
+  /* Fill any slot a shape could not fill, still avoiding a repeated marque. */
+  while (chosen.length < slots) take(() => true, true);
+  /* Only if the catalogue is too narrow on marques does a marque repeat. */
+  while (chosen.length < slots) take(() => true, false);
+  return chosen.slice(0, slots);
 }
 
 const HERO = {
@@ -87,9 +131,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];
   const markets = [...new Set(CARS.map((c) => c.market).filter(Boolean))];
 
-  /* The frame's band is one row of four cards; the rest of the catalogue sits
-     behind View All. */
-  const featured: FeaturedItem[] = CARS.slice(0, 4).map((car) => ({
+  /* The frame's band is one row of four cards, chosen for variety; the rest of
+     the catalogue sits behind View All. */
+  const featured: FeaturedItem[] = pickFeatured(CARS, 4).map((car) => ({
     id: car.id,
     name: `${car.make} ${car.model}`,
     body: car.body ?? null,
@@ -339,8 +383,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 className="hero-photo"
                 src={`${hero.desktop}.jpg`}
                 alt={t('hero.artAlt')}
-                width={1916}
-                height={821}
+                width={1672}
+                height={941}
                 decoding="async"
                 fetchPriority="high"
               />
@@ -392,6 +436,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             zeroToHundred: ui('specZeroToHundred'),
             unitSeconds: ui('unitSeconds'),
             dash: ui('notAvailable'),
+            priceOnRequest: ui('priceOnRequest'),
           }}
         />
       ) : null}

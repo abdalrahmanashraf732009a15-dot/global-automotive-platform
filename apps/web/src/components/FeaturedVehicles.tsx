@@ -26,7 +26,7 @@ export type FeaturedItem = {
   powerHp: number | null;
   zeroToHundred: number | null;
   drive: string | null;
-  price: string | null;
+  price: { text: string; muted: boolean } | null;
 };
 
 const TAB_KEYS = ['all', 'supercars', 'suv', 'electric', 'luxury', 'sports'] as const;
@@ -63,23 +63,6 @@ export function FeaturedVehicles({
           <h2 id="featured-title">{labels.title}</h2>
           <Link prefetch={false} className="feat-all" href={`/${locale}/cars`}>
             {labels.viewAll}
-            <svg
-              className="ico"
-              viewBox="0 0 24 24"
-              width={14}
-              height={14}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M4 12h15m-6-6 6 6-6 6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
           </Link>
         </div>
         <div className="tabs" role="tablist" aria-label={labels.title}>
@@ -200,8 +183,15 @@ export function FeaturedVehicles({
                     </li>
                   </ul>
                   <div className="vehcard-slot">
-                    <p className="vehcard-price" dir="ltr">
-                      {v.price ?? DASH}
+                    <p
+                      className={`vehcard-price${v.price && !v.price.muted ? '' : ' is-dash'}`}
+                      dir="ltr"
+                    >
+                      {!v.price
+                        ? DASH
+                        : v.price.text === 'price_on_request'
+                          ? labels.priceOnRequest
+                          : v.price.text}
                     </p>
                     <Link prefetch={false} className="vehcard-cta" href={`/${locale}/cars/${v.id}`}>
                       {labels.viewDetails}

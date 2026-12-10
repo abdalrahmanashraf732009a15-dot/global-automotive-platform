@@ -4,8 +4,22 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
-import { getVehicle, listVehicles } from '@/lib/api';
-import { vehiclePhoto } from '@/lib/vehicle-photos';
+import catalogue from '../../../data/cars-pass.json';
+import { carPhoto } from '@/lib/car-photos';
+
+/* The same 54-record catalogue the grid, the compare board and the car pages read,
+   so a market here holds the same cars a visitor sees on Explore Cars. */
+type CarRow = {
+  id: string;
+  make: string;
+  model: string;
+  year: number | null;
+  market: string;
+  image: string | null;
+  price: number | null;
+  price_currency: string | null;
+  price_type: string | null;
+};
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -46,20 +60,35 @@ export default async function Page({
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
 
-  /* The market lives on the vehicle's detail record, not on the list row, so the
-     page reads one detail per car. The catalogue is five cars today; a larger one
-     wants a market field on the list response rather than this loop. */
-  let vehicles: Awaited<ReturnType<typeof getVehicle>>[] = [];
-  try {
-    const items = (await listVehicles()).items;
-    vehicles = await Promise.all(items.map((v) => getVehicle(v.id).catch(() => null)));
-  } catch {
-    vehicles = [];
-  }
-  const cars = vehicles.filter((v): v is NonNullable<typeof v> => v !== null);
+  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
+  const cars = rows.map((c) => ({
+    id: c.id,
+    make: c.make,
+    model: c.model,
+    year: c.year,
+    market: c.market,
+    image: c.image,
+    photo: carPhoto(c.image),
+    /* The market's own figure with its own currency, or the words the record
+       carries. Never converted, never a bare number. */
+    priceText:
+      c.price_type === 'price_on_request'
+        ? t('priceOnRequest')
+        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
+            c.price != null &&
+            c.price_currency
+          ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`
+          : t('priceUnavailable'),
+  }));
 
   const markets = [...new Set(cars.map((v) => v.market))];
-  const active = region && markets.includes(region) ? region : markets[0];
+  /* Open on the market that actually carries priced records: the catalogue's first
+     market in file order is the one with none, and a market page that opens on four
+     "price unavailable" cards shows a visitor nothing. */
+  const priced = (m: string) =>
+    cars.filter((v) => v.market === m && v.priceText !== t('priceUnavailable')).length;
+  const lead = [...markets].sort((a, b) => priced(b) - priced(a))[0];
+  const active = region && markets.includes(region) ? region : lead;
   const inMarket = active ? cars.filter((v) => v.market === active) : [];
   const makes = [...new Set(inMarket.map((v) => v.make))];
 
@@ -198,12 +227,19 @@ export default async function Page({
               </Link>
             </div>
             <ul className="mrow">
-              {inMarket.slice(0, 4).map((v) => (
+              {[...inMarket]
+                .sort(
+                  (a, b) =>
+                    Number(a.priceText === t('priceUnavailable')) -
+                    Number(b.priceText === t('priceUnavailable')),
+                )
+                .slice(0, 4)
+                .map((v) => (
                 <li key={v.id}>
                   <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                     <VehiclePhoto
-                      photo={vehiclePhoto(v)}
-                      alt={`${v.year} ${v.make} ${v.model}`}
+                      photo={v.photo}
+                      alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
                       make={v.make}
                       model={v.model}
                       missingLabel={t('missingPhoto')}
@@ -212,12 +248,12 @@ export default async function Page({
                       <b>
                         {v.make} {v.model}
                       </b>
-                      <small dir="ltr">{v.year}</small>
-                      <em>{t('priceUnavailable')}</em>
+                      {v.year ? <small dir="ltr">{v.year}</small> : null}
+                      <em dir="ltr">{v.priceText}</em>
                     </span>
                   </Link>
                 </li>
-              ))}
+                ))}
             </ul>
           </section>
         </>

@@ -1,38 +1,41 @@
 /**
- * The VISION brand mark: a drawn car outline over the wordmark.
+ * The VISION brand mark: two open chevrons, the frame's own drawing.
  *
- * One component for the header and the footer, so the identity is spelled the
- * same way everywhere. The wrapper link supplies the layout class (.brand or
- * .site-foot-brand); this renders only the mark and the word. The SVG is
- * decorative (aria-hidden): the wordmark beside it carries the name, and a
- * screen reader that read both would say it twice.
+ * Traced from the owner's reference (ref-01) rather than drawn by hand: two
+ * nested V strokes with straight edges, a sharp mitered apex and flat tops, the
+ * back one lighter and the front one in the ink, offset right and down. No
+ * curve anywhere, because the reference has none. Decorative (aria-hidden): the
+ * wordmark beside it carries the name, so a screen reader never hears it twice.
  */
 export function BrandMark() {
   return (
     <>
       <svg
         className="brand-mark"
-        viewBox="0 0 46 19"
-        width={46}
-        height={19}
+        viewBox="0 0 33 30"
+        width={33}
+        height={30}
         aria-hidden="true"
         focusable="false"
       >
         <path
-          d="M2.4 15.2c0-1.6 1.2-2.3 3.2-2.6l5-.7c2.8-3.7 6.4-5.6 10.4-5.6 4.2 0 7.6 1.8 10 4.8l7.4 1.3c3.2.5 5.2 1.2 5.2 3"
+          className="chev chev-back"
+          d="M2.2 1.4 13.6 23.2 25 1.4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeWidth="3.6"
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
+          opacity="0.55"
         />
         <path
-          d="M13.2 11.6c2.4-3 5.2-4.2 8-4.2 3 0 5.6 1.2 7.8 3.8"
+          className="chev chev-front"
+          d="M7.4 3.4 18.8 25.2 30.2 3.4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-          opacity="0.6"
+          strokeWidth="3.6"
+          strokeLinecap="butt"
+          strokeLinejoin="miter"
         />
       </svg>
       <span className="brand-word">VISION</span>

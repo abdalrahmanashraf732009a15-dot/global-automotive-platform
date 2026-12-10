@@ -6211,3 +6211,74 @@ body:has(.cat) .cat-rail {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* Page 04: the map fills the panel instead of leaving it half empty, and the
+   bands under it sit at the reference's tighter rhythm. */
+.mapwrap {
+  position: relative;
+  display: block;
+  min-height: 190px;
+  border-radius: var(--gap-radius);
+  background: rgb(255 255 255 / 3%);
+  overflow: hidden;
+}
+.mapimg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: rgb(120 160 220 / 30%);
+}
+.mappin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 72%);
+}
+.mappin i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gap-accent);
+  box-shadow: 0 0 0 4px rgb(38 106 233 / 22%);
+}
+.mappin.on {
+  color: #fff;
+}
+.mappin.on i {
+  box-shadow: 0 0 0 7px rgb(38 106 233 / 32%);
+}
+body:has(.marketgrid) .sec {
+  padding-block: 40px;
+}
+.mappanel {
+  grid-template-rows: auto auto auto;
+}
+
+/* Both cards size to their content: the grid row was stretching the market panel
+   to the selected-market card's height and leaving it half empty. */
+.marketgrid {
+  align-items: start;
+}
+.mappanel {
+  align-content: start;
+}
+.mcard {
+  align-self: start;
+}
+
+/* The map carries the panel, the way it does in the reference: taller, and the
+   list sits under it as the market selector. */
+.mapwrap {
+  min-height: 430px;
+}
+@media (max-width: 760px) {
+  .mapwrap {
+    min-height: 220px;
+  }
+}

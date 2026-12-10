@@ -21,6 +21,16 @@ type CarRow = {
   price_type: string | null;
 };
 
+/* Equirectangular percentages for the markets in the catalogue: longitude maps to
+   left, latitude to top, over a full -180..180 / -90..90 extent. */
+const PINS: Record<string, [number, number]> = {
+  DE: [52.89, 21.56],
+  EG: [58.56, 35.12],
+  AU: [87.17, 64.06],
+  CA: [20.47, 18.84],
+  SA: [62.53, 36.72],
+};
+
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
@@ -151,6 +161,26 @@ export default async function Page({
                     </li>
                   ))}
                 </ul>
+              </div>
+              {/* The outline is Natural Earth 110m (public domain), projected
+                  equirectangular, so a pin is just its market's latitude and
+                  longitude. Only the markets this catalogue documents get one. */}
+              <div className="mapwrap" aria-hidden="true">
+                <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                {markets.map((m) => {
+                  const pin = PINS[m];
+                  if (!pin) return null;
+                  return (
+                    <span
+                      key={m}
+                      className={m === active ? 'mappin on' : 'mappin'}
+                      style={{ left: `${pin[0]}%`, top: `${pin[1]}%` }}
+                    >
+                      <i />
+                      <b>{m}</b>
+                    </span>
+                  );
+                })}
               </div>
               <ul className="mappanel-list">
                 {markets.map((m) => {

@@ -437,6 +437,23 @@
         "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
         "apps/web/public/images/hero/hero-rtl-mobile-780.webp"
       ]
+    },
+    {
+      "id": "map-world-ne-110m",
+      "kind": "map",
+      "status": "current",
+      "title": "World outline, Natural Earth 1:110m countries, equirectangular",
+      "source": "Natural Earth, ne_110m_admin_0_countries (geojson), retrieved 2026-12-10",
+      "licence": "Public domain. Natural Earth data is free to use with no permission, no attribution and no fee required.",
+      "note": "Converted to a single SVG path in an equirectangular projection over a 1000x500 viewBox, so a market pin is simply its longitude and latitude as percentages. The page draws pins only for the markets the catalogue documents.",
+      "dimensions": {
+        "width": 1000,
+        "height": 500
+      },
+      "producedAt": "2026-12-10",
+      "files": [
+        "apps/web/public/images/maps/world-ne-110m.svg"
+      ]
     }
   ]
 }

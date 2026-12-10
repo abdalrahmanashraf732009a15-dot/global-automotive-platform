@@ -216,7 +216,9 @@ export function CompareBoard({
               </h2>
               <p className="cmp-card-trim">
                 <bdi>
-                  {labels.byMaker.replace('{make}', c.make)} {c.year}
+                  {c.year
+                    ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
+                    : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
                 </bdi>
               </p>
               <p className="cmp-card-price">

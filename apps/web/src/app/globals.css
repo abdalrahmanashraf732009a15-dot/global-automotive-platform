@@ -6200,3 +6200,14 @@ body:has(.cat) .cat-rail {
   text-transform: uppercase;
   text-align: start;
 }
+
+/* At phone width the board is a swipeable scroller: the table keeps a minimum
+   width so every column is reachable, and the page itself never scrolls. */
+@media (max-width: 760px) {
+  .cmp-table {
+    min-width: 660px;
+  }
+  .cmp-tablewrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}

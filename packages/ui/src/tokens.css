@@ -49,7 +49,7 @@
   --gap-studio-line-2: rgb(255 255 255 / 16%); /* edge of a control */
   --gap-studio-cyan: #28c8e5; /* the parts-and-workshop action; ink 11.6:1 on it */
   --gap-studio-cyan-ink: #04222b; /* 11.6:1 on --gap-studio-cyan */
-  --gap-studio-primary: #266ae9; /* the studio's primary action, top of the reference button */
+  --gap-studio-primary: var(--gap-accent); /* the studio's primary action is the brand fill */
   --gap-studio-primary-deep: #1f6cf9; /* the bottom of the same button: it is a soft vertical gradient */
   --gap-studio-primary-fill: linear-gradient(180deg, #266ae9, #1f6cf9);
   --gap-studio-value: #4f9dff; /* the accent on a studio card: 5.9:1 on #16233A */
@@ -66,8 +66,8 @@
   --gap-fg-inverse-dim: #a9b6c9; /* 8.89:1 on --gap-surface-inverse */
 
   /* ---- Brand blue ---- */
-  --gap-accent: #1d6bfb; /* brand fill — owner value; white on it 4.62:1 */
-  --gap-accent-ink: #ffffff; /* 4.62:1 on --gap-accent */
+  --gap-accent: #266ae9; /* brand fill — sampled from the reference button; white on it 4.86:1 */
+  --gap-accent-ink: #ffffff; /* 4.86:1 on --gap-accent */
   --gap-accent-text: #1a5fd8; /* 5.14:1 on --gap-bg · 5.72:1 on --gap-surface */
   --gap-accent-hover: #1557ce; /* fill hover; white on it 6.39:1 */
   --gap-accent-active: #1552c4; /* fill active; white on it 6.92:1 */

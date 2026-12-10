@@ -4595,7 +4595,7 @@ body:has(.studio-app) {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: scale(1.03) translateX(-2.5%);
+  transform: scale(1) translateX(-4%);
   transform-origin: 50% 48%;
 }
 .studio-stage-top {

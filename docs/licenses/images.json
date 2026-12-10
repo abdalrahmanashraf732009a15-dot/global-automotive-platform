@@ -271,6 +271,7 @@
         "apps/web/public/cars/car-chery-tiggo-7-pro-2025.jpg",
         "apps/web/public/cars/car-chery-tiggo-8-pro-max-2024.jpg",
         "apps/web/public/cars/car-chery-tiggo-8-pro-max-2025.jpg",
+        "apps/web/public/cars/car-exeed-vx.jpg",
         "apps/web/public/cars/car-hyundai-tucson-2025.jpg",
         "apps/web/public/cars/car-kia-carnival-2027.jpg",
         "apps/web/public/cars/car-kia-k4-2026.jpg",
@@ -294,6 +295,8 @@
         "apps/web/public/cars/car-renault-boreal.jpg",
         "apps/web/public/cars/car-renault-duster.jpg",
         "apps/web/public/cars/car-renault-kardian.jpg",
+        "apps/web/public/cars/car-renault-megane.jpg",
+        "apps/web/public/cars/car-renault-taliant.jpg",
         "apps/web/public/cars/car-toyota-4runner-2025.jpg",
         "apps/web/public/cars/car-toyota-camry-2025.jpg",
         "apps/web/public/cars/car-toyota-corolla-2025-ca.jpg",
@@ -305,7 +308,7 @@
       ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
-      "note": "Illustrative images supplied with the catalogue pass (src/data/cars-pass.json) for the 44 vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
+      "note": "Illustrative images supplied with the catalogue pass (src/data/cars-pass.json) for the 47 vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
     },
     {
       "id": "studio-wheel-images",

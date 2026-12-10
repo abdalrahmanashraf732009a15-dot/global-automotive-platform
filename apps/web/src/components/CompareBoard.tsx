@@ -59,6 +59,11 @@ type Labels = {
   price: string;
   priceUnavailable: string;
   garage: string;
+  financed: string;
+  actionNote: string;
+  highlightHint: string;
+  byMaker: string;
+  priceOnRequest: string;
   actions: string;
   sections: { identity: string; engine: string; dimensions: string };
   /* Field definitions travel as data, not as functions: this component runs in the
@@ -85,7 +90,7 @@ export function CompareBoard({
   items: CatalogueItem[];
   labels: Labels;
 }) {
-  const [picked, setPicked] = useState<string[]>(items.slice(0, 2).map((i) => i.id));
+  const [picked, setPicked] = useState<string[]>(items.slice(0, 3).map((i) => i.id));
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -111,7 +116,7 @@ export function CompareBoard({
     }
   };
 
-  const rows = labels.fields.map((f) => {
+  const rows = labels.fields.filter((f) => cars.some((c) => c[f.key] != null)).map((f) => {
     const values = cars.map((c) => c[f.key] ?? null);
     const differs = new Set(values.map((v) => String(v ?? ''))).size > 1;
     const numbers = values.filter((v): v is number => typeof v === 'number');
@@ -137,6 +142,23 @@ export function CompareBoard({
             onChange={(e) => setOnlyDiff(e.target.checked)}
           />
           <span>{labels.highlight}</span>
+          <svg
+            className="cmp-help"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <title>{labels.highlightHint}</title>
+            <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            <path
+              d="M6.3 6.1a1.8 1.8 0 1 1 2.2 1.75c-.35.1-.5.35-.5.7v.35"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <circle cx="8" cy="11.3" r="0.7" fill="currentColor" />
+          </svg>
         </label>
         <p className="cmp-count">{labels.selected.replace('{count}', String(cars.length))}</p>
         <div className="cmp-actions">
@@ -147,11 +169,6 @@ export function CompareBoard({
           <button type="button" className="btn ghost" onClick={() => window.print()}>
             {labels.print}
           </button>
-          {cars.length ? (
-            <button type="button" className="btn ghost" onClick={() => setPicked([])}>
-              {labels.clear}
-            </button>
-          ) : null}
         </div>
       </div>
 
@@ -167,11 +184,22 @@ export function CompareBoard({
                 missingLabel={labels.unavailable}
               />
             </Link>
-            <div className="cmp-card-body">
-              <p className="cmp-card-badges">
-                <span dir="ltr">{c.year}</span>
-                {c.bodyStyle ? <span>{c.bodyStyle}</span> : null}
+            {c.bodyStyle ? (
+              <p className="vc-strip">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path
+                    d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{c.bodyStyle}</span>
               </p>
+            ) : null}
+            <div className="cmp-card-body">
               <h2>
                 <Link href={`/${locale}/cars/${c.id}`}>
                   <bdi>
@@ -180,21 +208,31 @@ export function CompareBoard({
                 </Link>
               </h2>
               <p className="cmp-card-trim">
-                <bdi>{c.trim}</bdi>
+                <bdi>
+                  {labels.byMaker.replace('{make}', c.make)} {c.year}
+                </bdi>
               </p>
               <p className="cmp-card-price">
-                <small>{labels.price}</small>
-                <b>{labels.priceUnavailable}</b>
+                <b>
+                  {c.price == null
+                    ? labels.priceUnavailable
+                    : c.price.muted
+                      ? labels.priceOnRequest
+                      : c.price.text}
+                </b>
               </p>
+              <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
+                {labels.view}
+              </Link>
+              <button
+                type="button"
+                className="cmp-card-remove"
+                onClick={() => remove(c.id)}
+                aria-label={`${labels.remove} ${c.make} ${c.model}`}
+              >
+                {labels.remove}
+              </button>
             </div>
-            <button
-              type="button"
-              className="cmp-card-remove"
-              onClick={() => remove(c.id)}
-              aria-label={`${labels.remove} ${c.make} ${c.model}`}
-            >
-              <span aria-hidden="true">×</span>
-            </button>
           </li>
         ))}
 
@@ -256,7 +294,7 @@ export function CompareBoard({
                 ))}
               </tr>
             </thead>
-            {(['engine', 'dimensions', 'identity'] as const).map((section) => {
+            {(['engine', 'dimensions'] as const).map((section) => {
               const sectionRows = rows.filter((r) => SECTION_OF[r.key] === section);
               const shown = onlyDiff ? sectionRows.filter((r) => r.differs) : sectionRows;
               if (shown.length === 0) return null;
@@ -264,6 +302,25 @@ export function CompareBoard({
                 <tbody key={section}>
                   <tr className="cmp-section">
                     <th scope="rowgroup" colSpan={cars.length + 1}>
+                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        {section === 'engine' ? (
+                          <path
+                            d="M8.8 1.5 3.4 9h3.3l-.9 5.5L11.6 7H8.3z"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            strokeLinejoin="round"
+                          />
+                        ) : (
+                          <path
+                            d="M2 5.2h12v2.1H2zM2 10.4h12v2.1H2zM5.2 2v2.6M10.8 2v2.6M5.2 12.6V15M10.8 12.6V15"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                          />
+                        )}
+                      </svg>
                       {labels.sections[section]}
                     </th>
                   </tr>
@@ -297,9 +354,12 @@ export function CompareBoard({
                 <th scope="row">{labels.actions}</th>
                 {cars.map((c) => (
                   <td key={c.id}>
-                    <Link className="btn ghost" href={`/${locale}/cars/${c.id}`}>
+                    <button type="button" className="btn ghost" disabled title={labels.actionNote}>
                       {labels.garage}
-                    </Link>
+                    </button>
+                    <button type="button" className="btn ghost" disabled title={labels.actionNote}>
+                      {labels.financed}
+                    </button>
                   </td>
                 ))}
               </tr>

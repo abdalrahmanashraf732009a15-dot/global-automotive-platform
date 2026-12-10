@@ -6131,3 +6131,60 @@ body:has(.cat) .cat-rail {
     flex: 0 0 auto;
   }
 }
+
+/* Page 03: the inline icons are sized here, and Remove sits under the card's
+   button as a text link instead of a floating circle over the photo. */
+.cmp-help {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--gap-fg-dim);
+}
+.cmp-toggle {
+  gap: 6px;
+}
+.cmp-toggle span {
+  white-space: nowrap;
+}
+/* A table cell has to stay a table cell: display:flex collapsed the section
+   header to zero height and the label vanished. */
+.cmp-section svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-inline-end: 6px;
+}
+.cmp-card {
+  position: relative;
+}
+.cmp-card-cta {
+  width: 100%;
+  justify-content: center;
+}
+.cmp-card-remove {
+  position: static;
+  inset: auto;
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gap-fg-dim);
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cmp-table tfoot .btn {
+  margin: 0 4px 4px 0;
+}
+
+/* The section header sits in a tbody, so the body-cell colour rule was painting
+   navy text on the navy band and the label disappeared. */
+.cmp-table tbody tr.cmp-section th {
+  color: #ffffff;
+  padding: 9px 12px;
+  text-align: start;
+}

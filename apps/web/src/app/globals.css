@@ -160,22 +160,19 @@ svg {
   position: sticky;
   top: 0;
   z-index: 30;
-  /* The bar floats: the page's soft light gradient shows above, beside and below
-     it, and the white pill sits inset on it instead of the chrome being a band
-     welded to the top edge (owner, 2026-12-10). 8 + 60 + 8 keeps the chrome at
-     --w-navh, so no route below it moves. */
-  padding: 8px 0;
-  background: linear-gradient(180deg, var(--gap-surface-2) 0%, var(--gap-bg) 100%);
+  /* The frame's bar: white, full bleed, hairline under it, no radius, no shadow,
+     no side margin, and the hero starts at its bottom edge. Cropped to the real
+     page box the reference is exactly this, 62px tall (owner correction,
+     2026-12-10, superseding the floating-bar reading). */
+  border-bottom: 1px solid var(--gap-line);
+  background: var(--gap-surface);
 }
 .top .inner {
-  height: 60px;
+  height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gap-space-4);
-  border-radius: var(--gap-radius-lg);
-  background: var(--gap-surface);
-  box-shadow: var(--gap-shadow);
 }
 .brand {
   display: inline-flex;
@@ -5432,7 +5429,7 @@ body:has(.hero) .wrap {
   max-width: 1216px;
 }
 body:has(.hero) .top .inner {
-  height: 60px;
+  height: 62px;
 }
 
 /* A card with no price keeps the price's weight and baseline so the slot still

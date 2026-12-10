@@ -46,20 +46,52 @@ type PassRow = {
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
+/* One 16px glyph per fact row, drawn on the same 24 grid as the studio's marks so
+   the grid reads as one set. */
+const FACT_ICONS: Record<string, React.ReactNode> = {
+  body: <path d="M3 14h18M5 14l2-5h10l2 5M7 14v3M17 14v3" />,
+  seats: <path d="M7 4v9m0 0h7a3 3 0 0 1 3 3v4M7 13H5a2 2 0 0 0-2 2v2" />,
+  doors: <path d="M4 5h11l5 4v10H4zM15 5v14" />,
+  fuel: <path d="M6 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M4 21h13M9 8h3" />,
+  drive: <path d="M12 4v6m0 0-4 3m4-3 4 3M6 17h12" />,
+  gearbox: <path d="M7 5v14M12 5v14M17 5v14M7 9h10M7 15h10" />,
+  year: <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />,
+  trim: <path d="M4 7h16M4 12h10M4 17h13" />,
+};
+
+function FactIcon({ name }: { name: keyof typeof FACT_ICONS | string }) {
+  return (
+    <svg
+      className="car-fact-icon"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {FACT_ICONS[name] ?? FACT_ICONS.trim}
+    </svg>
+  );
+}
+
 // Static generation with 60s revalidation: metadata must be in the initial
 // <head> (a slow async generateMetadata gets streamed into <body>, which
 // Lighthouse and crawlers do not count). CI builds the web app with the API
 // already running; unknown ids still render on demand (dynamicParams default).
 export const revalidate = 60;
 export async function generateStaticParams() {
-  const fromCatalogue = PASS_ROWS.map((r) => r.id);
   let fromApi: string[] = [];
   try {
     fromApi = (await listVehicles()).items.map((v) => v.id);
   } catch {
     fromApi = [];
   }
-  const ids = [...new Set([...fromCatalogue, ...fromApi])];
+  const ids = [...new Set([...PASS_ROWS.map((r) => r.id), ...fromApi])];
   return ids.flatMap((id) => [
     { locale: 'ar', id },
     { locale: 'en', id },
@@ -117,7 +149,6 @@ type View = {
   price: number | null;
   currency: string | null;
   priceType: string | null;
-  segment: string | null;
   photo: ReturnType<typeof carPhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
@@ -154,14 +185,11 @@ function fromRow(row: PassRow): View {
     price: row.price,
     currency: row.price_currency,
     priceType: row.price_type,
-    segment: row.segment,
     photo: carPhoto(row.image),
     alt: `${row.make} ${row.model}`.trim(),
-    /* The catalogue cites a source per field; the page lists the distinct pages
-       once, in the sources tab, instead of repeating the same URL per row. */
+    /* The catalogue cites a page per field, so the same page repeats. Listing the
+       distinct pages by host keeps the list readable and the URL stays the link. */
     sources: [...new Set(Object.values(row.sources ?? {}).filter(Boolean))].map((url) => ({
-      /* The catalogue cites a page per field, so the same page repeats. Listing the
-         distinct pages by host keeps the list readable and the URL stays the link. */
       name: hostOf(url),
       url,
       retrievedAt: null,
@@ -204,7 +232,6 @@ export default async function Car({ params }: P) {
       price: null,
       currency: null,
       priceType: null,
-      segment: null,
       photo: vehiclePhoto(v),
       alt: `${v.year} ${v.make} ${v.model}`,
       sources: v.sources,
@@ -213,7 +240,6 @@ export default async function Car({ params }: P) {
   }
   const car = view;
 
-  const unknown = ui('notAvailable');
   /* A price prints with its own currency and is never converted; a record that
      carries no price says what it is rather than showing a number nobody stands
      behind. */
@@ -224,67 +250,78 @@ export default async function Car({ params }: P) {
         ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.currency}`
         : ui('priceUnavailable');
 
-  const tiles: { value: string; label: string; unit?: string }[] = [
-    {
-      value: car.powerHp == null ? unknown : String(car.powerHp),
-      label: t('power'),
-      unit: ui('unitHp'),
-    },
-    {
-      value: car.torqueNm == null ? unknown : String(car.torqueNm),
-      label: t('torque'),
-      unit: 'Nm',
-    },
-    {
-      value: car.zeroTo100 == null ? unknown : String(car.zeroTo100),
-      label: ui('specZeroToHundred'),
+  /* A figure the record does not hold is not drawn at all: an empty tile or a
+     "Not available" row reads as a broken page, and the same rule already keeps
+     empty sections off the other pages. */
+  const tiles = [
+    car.powerHp != null && { value: String(car.powerHp), unit: ui('unitHp'), label: t('power') },
+    car.torqueNm != null && { value: String(car.torqueNm), unit: 'Nm', label: t('torque') },
+    car.zeroTo100 != null && {
+      value: String(car.zeroTo100),
       unit: ui('unitSeconds'),
+      label: ui('specZeroToHundred'),
     },
-    {
-      value: car.topSpeed == null ? unknown : String(car.topSpeed),
-      label: t('topSpeed'),
+    car.topSpeed != null && {
+      value: String(car.topSpeed),
       unit: ui('unitKm'),
+      label: t('topSpeed'),
     },
-    {
-      value: car.weightKg == null ? unknown : String(car.weightKg),
-      label: t('weight'),
-      unit: 'kg',
-    },
-  ];
+    car.weightKg != null && { value: String(car.weightKg), unit: 'kg', label: t('weight') },
+  ].filter(Boolean) as { value: string; unit: string; label: string }[];
 
-  const facts: [string, string | null][] = [
-    [t('make'), car.make],
-    [t('model'), car.model],
-    [t('year'), car.year == null ? null : String(car.year)],
-    [t('trim'), car.trim],
-    [t('body'), car.body],
-    [t('fuel'), car.fuel],
-    [t('drivetrain'), car.drivetrain],
-    [t('transmission'), car.transmission],
-    [t('seats'), car.seats == null ? null : String(car.seats)],
-    [t('doors'), car.doors == null ? null : String(car.doors)],
-  ];
-
-  const perf: [string, string][] = [
-    [t('power'), car.powerHp == null ? unknown : `${car.powerHp} ${ui('unitHp')}`],
-    [t('torque'), car.torqueNm == null ? unknown : `${car.torqueNm} Nm`],
+  const facts = (
     [
-      ui('specZeroToHundred'),
-      car.zeroTo100 == null ? unknown : `${car.zeroTo100} ${ui('unitSeconds')}`,
-    ],
-    [t('topSpeed'), car.topSpeed == null ? unknown : `${car.topSpeed} ${ui('unitKm')}`],
-    [t('displacement'), car.dims.displacement == null ? unknown : String(car.dims.displacement)],
-    [t('engine'), car.fuel ?? unknown],
-  ];
+      ['body', t('body'), car.body],
+      ['seats', t('seats'), car.seats == null ? null : String(car.seats)],
+      ['doors', t('doors'), car.doors == null ? null : String(car.doors)],
+      ['fuel', t('fuel'), car.fuel],
+      ['drive', t('drivetrain'), car.drivetrain],
+      ['gearbox', t('transmission'), car.transmission],
+      ['year', t('year'), car.year == null ? null : String(car.year)],
+      ['trim', t('trim'), car.trim],
+    ] as [string, string, string | null][]
+  ).filter(([, , value]) => value);
 
-  const dims: [string, string][] = [
-    [t('length'), car.dims.length == null ? unknown : `${car.dims.length} mm`],
-    [t('width'), car.dims.width == null ? unknown : `${car.dims.width} mm`],
-    [t('height'), car.dims.height == null ? unknown : `${car.dims.height} mm`],
-    [t('wheelbase'), car.dims.wheelbase == null ? unknown : `${car.dims.wheelbase} mm`],
-    [t('weight'), car.weightKg == null ? unknown : `${car.weightKg} kg`],
-    [t('seats'), car.seats == null ? unknown : String(car.seats)],
-  ];
+  const perf = (
+    [
+      [t('power'), car.powerHp == null ? null : `${car.powerHp} ${ui('unitHp')}`],
+      [t('torque'), car.torqueNm == null ? null : `${car.torqueNm} Nm`],
+      [
+        ui('specZeroToHundred'),
+        car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
+      ],
+      [t('topSpeed'), car.topSpeed == null ? null : `${car.topSpeed} ${ui('unitKm')}`],
+      [t('fuel'), car.fuel],
+      [t('drivetrain'), car.drivetrain],
+      [t('transmission'), car.transmission],
+    ] as [string, string | null][]
+  ).filter(([, value]) => value) as [string, string][];
+
+  const dims = (
+    [
+      [t('length'), car.dims.length == null ? null : `${car.dims.length} mm`],
+      [t('width'), car.dims.width == null ? null : `${car.dims.width} mm`],
+      [t('height'), car.dims.height == null ? null : `${car.dims.height} mm`],
+      [t('wheelbase'), car.dims.wheelbase == null ? null : `${car.dims.wheelbase} mm`],
+      [t('weight'), car.weightKg == null ? null : `${car.weightKg} kg`],
+      [t('seats'), car.seats == null ? null : String(car.seats)],
+    ] as [string, string | null][]
+  ).filter(([, value]) => value) as [string, string][];
+
+  /* The opening paragraph is assembled from the record's own fields and nothing
+     else. A clause whose field is missing is dropped, and a record with no fields
+     at all gets no paragraph rather than a sentence with holes in it. */
+  const lead = [
+    car.body && t('leadBody', { make: car.make, model: car.model, body: car.body }),
+    car.drivetrain && t('leadDrive', { drivetrain: car.drivetrain }),
+    car.transmission && t('leadGearbox', { transmission: car.transmission }),
+    car.powerHp != null && t('leadPower', { power: car.powerHp }),
+    car.torqueNm != null && t('leadTorque', { torque: car.torqueNm }),
+    car.zeroTo100 != null && t('leadPerf', { accel: car.zeroTo100 }),
+    car.topSpeed != null && t('leadTop', { top: car.topSpeed }),
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
      style, never the car being read. */
@@ -302,6 +339,20 @@ export default async function Car({ params }: P) {
   };
 
   const bodyPill = car.bodyKey ? (ui(`body_${car.bodyKey}` as 'body_sedan') as string) : car.body;
+
+  const factGrid = (rows: [string, string][], withIcons: boolean) => (
+    <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          {withIcons ? <FactIcon name={label} /> : null}
+          <dt>{label}</dt>
+          <dd>
+            <bdi>{value}</bdi>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
 
   return (
     <PageShell>
@@ -380,17 +431,19 @@ export default async function Car({ params }: P) {
         </aside>
       </div>
 
-      <ul className="car-tiles">
-        {tiles.map((tile) => (
-          <li key={tile.label}>
-            <b dir="ltr">
-              {tile.value}
-              {tile.unit && tile.value !== unknown ? <small>{tile.unit}</small> : null}
-            </b>
-            <span>{tile.label}</span>
-          </li>
-        ))}
-      </ul>
+      {tiles.length ? (
+        <ul className="car-tiles" data-count={tiles.length}>
+          {tiles.map((tile) => (
+            <li key={tile.label}>
+              <b dir="ltr">
+                {tile.value}
+                <small>{tile.unit}</small>
+              </b>
+              <span>{tile.label}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <CarTabs
         labels={{
@@ -399,44 +452,66 @@ export default async function Car({ params }: P) {
           sources: t('dimensions'),
         }}
         overview={
-          <dl className="car-facts">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value ?? unknown}</dd>
-              </div>
-            ))}
-          </dl>
+          <>
+            {lead ? <p className="car-lead">{lead}</p> : null}
+            {facts.length
+              ? factGrid(
+                  facts.map(([, l, v]) => [l, v as string]),
+                  true,
+                )
+              : null}
+          </>
         }
-        specs={
-          <dl className="car-facts">
-            {perf.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <bdi>{value}</bdi>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        }
-        sources={
-          <dl className="car-facts">
-            {dims.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <bdi>{value}</bdi>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        }
+        specs={perf.length ? factGrid(perf, false) : <p className="car-none">{t('noFacts')}</p>}
+        sources={dims.length ? factGrid(dims, false) : <p className="car-none">{t('noFacts')}</p>}
       />
 
+      {similar.length ? (
+        <section className="car-similar" aria-labelledby="similar-title">
+          <h2 id="similar-title">{t('similar')}</h2>
+          <ul className="car-sim">
+            {similar.map((x) => (
+              <li key={x.id}>
+                <Link className="car-sim-row" href={`/${locale}/cars/${x.id}`}>
+                  <span className="car-sim-thumb">
+                    <VehiclePhoto
+                      photo={carPhoto(x.image)}
+                      alt={`${x.make} ${x.model}`}
+                      make={x.make}
+                      model={x.model}
+                      missingLabel={ui('noImage')}
+                    />
+                  </span>
+                  <span className="car-sim-body">
+                    <b>
+                      <bdi>
+                        {x.make} {x.model}
+                      </bdi>
+                    </b>
+                    <span className="car-sim-meta">
+                      {[
+                        x.price != null && x.price_currency
+                          ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(x.price)} ${x.price_currency}`
+                          : ui('priceUnavailable'),
+                        x.power_hp != null ? `${x.power_hp} ${ui('unitHp')}` : null,
+                        x.body_type ? (ui(`body_${x.body_type}` as 'body_sedan') as string) : null,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {/* Provenance lives at the foot of the page, not in the body: the reference
+          has no sources section, but every figure here has to be checkable. */}
       {car.sources.length ? (
-        <section className="car-sources" aria-labelledby="car-sources-title">
-          <h2 id="car-sources-title">{t('sources')}</h2>
+        <details className="car-provenance">
+          <summary>{t('dataSources')}</summary>
           <ul>
             {car.sources.map((s) => (
               <li key={s.url ?? s.name}>
@@ -450,45 +525,7 @@ export default async function Car({ params }: P) {
               </li>
             ))}
           </ul>
-        </section>
-      ) : null}
-
-      {similar.length ? (
-        <section className="sec" aria-labelledby="similar-title">
-          <h2 id="similar-title">{t('similar')}</h2>
-          <ul className="vehgrid">
-            {similar.map((x) => (
-              <li className="vehcard" key={x.id}>
-                <Link className="vehcard-media" href={`/${locale}/cars/${x.id}`}>
-                  <VehiclePhoto
-                    photo={carPhoto(x.image)}
-                    alt={`${x.make} ${x.model}`}
-                    make={x.make}
-                    model={x.model}
-                    missingLabel={ui('noImage')}
-                  />
-                </Link>
-                <div className="vehcard-body">
-                  <h3>
-                    <Link href={`/${locale}/cars/${x.id}`}>
-                      <bdi>
-                        {x.make} {x.model}
-                      </bdi>
-                    </Link>
-                  </h3>
-                  <p className="vehcard-price">
-                    {x.price != null && x.price_currency
-                      ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(x.price)} ${x.price_currency}`
-                      : ui('priceUnavailable')}
-                  </p>
-                  <Link className="btn ghost vehcard-cta" href={`/${locale}/cars/${x.id}`}>
-                    {ui('viewDetails')}
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+        </details>
       ) : null}
     </PageShell>
   );

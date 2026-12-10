@@ -3966,7 +3966,7 @@
    "price_currency": "EGP",
    "price_market": "EG",
    "price_type": "starting_price",
-   "price_note": "سعر «starting from» للميجان في مصر؛ الفئة الابتدائية بمحرك 1.6L (115 hp). نفس البروشور فيه نسخة 1.3L تيربو 150 hp بسعر أعلى غير منشور على الصفحة.",
+   "price_note": "سعر بداية لمجموعة Mégane — البروشور بيذكر 1.6L CVT و1.3L تيربو 7DCT ومش رابط السعر بفئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
    "image": "/downloads/car-renault-megane.jpg",
@@ -3976,7 +3976,8 @@
     "torque_nm": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf",
     "transmission": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf",
     "price": "https://www.renault.com.eg/",
-    "engine.displacement": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf"
+    "engine.displacement": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf",
+    "engine_note": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf"
    },
    "evidence": {
     "engine.name": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000",
@@ -3984,8 +3985,10 @@
     "torque_nm": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000",
     "transmission": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000",
     "price": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000",
-    "engine.displacement": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000"
-   }
+    "engine.displacement": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000",
+    "engine_note": "Engine Capacity 1.6L | Max. Power (HP/ RPM) 115/5000 | Max. Torque (Nm/ RPM) 156/4000 | Transmission AT (CVT) ; starting from EGP 1,220,000"
+   },
+   "engine_note": "الموتور المسجل هو الظاهر في بروشور رينو مصر (1.6L / 115 hp / CVT)، ومش مؤكد إنه هو اللي عليه سعر البداية."
   },
   {
    "id": "exeed-vx-comfort-eg",
@@ -4103,6 +4106,70 @@
     "transmission": "Aisin 8-speed automatic transmission (8AT)",
     "price": "VX Comfort 2,000,000 EGP VX Luxury 3,190,000 EGP",
     "engine.displacement": "2.0T+8AT Golden Power Combo ... a maximum power of 192kW, a peak torque of 400N.m"
+   }
+  },
+  {
+   "id": "kia-ev5-air-eg",
+   "make": "Kia",
+   "model": "EV5",
+   "trim": "Air",
+   "year": null,
+   "body": "SUV",
+   "body_type": "suv",
+   "segment": "electric",
+   "market": "EG",
+   "engine": {
+    "name": "Single electric motor, 81.4 kWh Li-ion polymer battery",
+    "displacement_cc": null,
+    "displacement_l": null,
+    "cylinders": null,
+    "layout": null,
+    "fuel_type": "Electric",
+    "hybrid": false
+   },
+   "power_kw": 160,
+   "power_unit": "kW",
+   "power_hp": null,
+   "power_note": "160 kW كما نشرتها Kia لوثيقة EV5 الرسمية (214 bhp) — نسخة 2WD ببطارية 81.4 kWh. موقع Kia مصر مش منشور فيه القوة لكل فئة؛ الفئة المصرية Air مسجلة على أساس نسخة 2WD طويلة المدى.",
+   "torque_nm": 295,
+   "torque_note": "295 Nm كما نشرتها Kia (وثيقة EV5 الرسمية)",
+   "transmission": null,
+   "drivetrain": "RWD (2WD)",
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "weight_type": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": 2100000,
+   "price_currency": "EGP",
+   "price_market": "EG",
+   "price_type": "list_price",
+   "price_note": "سعر فئة Air كما نشره كيا مصر على موقعه الرسمي (kia.com.eg).",
+   "price_source_date": "2026-12-10",
+   "dimensions_mm": null,
+   "image": "/downloads/car-kia-ev5.jpg",
+   "sources": {
+    "engine.name": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/en_brochure/en_catalog_ev5.pdf",
+    "power_kw": "https://www.kia.com/uk/new-cars/ev5/specification/",
+    "torque_nm": "https://www.kia.com/uk/new-cars/ev5/specification/",
+    "drivetrain": "https://www.kia.com/uk/new-cars/ev5/specification/",
+    "price": "https://kia.com.eg/kia-ev5"
+   },
+   "source_dates": {
+    "engine.name": "2026-12-10",
+    "power_kw": "2026-12-10",
+    "torque_nm": "2026-12-10",
+    "drivetrain": "2026-12-10",
+    "price": "2026-12-10"
+   },
+   "evidence": {
+    "engine.name": "81.4 kWh Li-ion Polymer Battery ; Max. power, kW at rpm 160",
+    "power_kw": "Max. power, kW at rpm | 160, 5200 - 10200",
+    "torque_nm": "Max. torque, Nm at rpm | 295, 5000",
+    "drivetrain": "Max. power (kW) 115 (2WD) 160 (2WD) / 195 (4WD)",
+    "price": "Air (2,100,000 EGP) Earth (2,350,000 EGP) GT-line (2,600,000 EGP)"
    }
   }
  ]

@@ -6679,13 +6679,6 @@ body:has(.marketgrid) .sec {
   border: 0;
   background: none;
 }
-.car-lead {
-  max-width: 78ch;
-  margin: 0 0 16px;
-  font-size: var(--gap-text-sm);
-  line-height: 1.65;
-  color: var(--gap-fg);
-}
 .car-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6698,6 +6691,11 @@ body:has(.marketgrid) .sec {
   gap: 10px;
   padding: 9px 0;
   border-bottom: 1px solid var(--gap-line);
+}
+/* An odd row count ends on a full-width row rather than a value with an empty
+   cell beside it. */
+.car-facts-icons > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .car-facts dt {
   color: var(--gap-fg-dim);

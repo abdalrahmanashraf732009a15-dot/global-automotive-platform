@@ -5927,3 +5927,73 @@ body:has(.cat) .wrap.page {
   color: var(--gap-accent-text);
   cursor: pointer;
 }
+
+.cat-check2 label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--gap-fg-dim);
+  cursor: pointer;
+}
+.cat-check2 input[type='checkbox'] {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  accent-color: var(--gap-accent);
+}
+.cat-range {
+  width: 100%;
+  accent-color: var(--gap-accent);
+}
+.cat-range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  color: var(--gap-fg-dim);
+}
+.cat-tabs .tab[aria-selected='true'] {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  color: var(--gap-accent-ink);
+}
+
+.cat-brandsearch input {
+  width: 100%;
+  min-height: 28px;
+  margin-bottom: 8px;
+  padding: 0 9px;
+  border: 1px solid var(--gap-line);
+  border-radius: 6px;
+  background: var(--gap-surface);
+  font: inherit;
+  font-size: 11px;
+}
+.cat-years {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-years select,
+.cat-years input {
+  min-width: 0;
+  flex: 1;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--gap-line);
+  border-radius: 6px;
+  background: var(--gap-surface);
+  font: inherit;
+  font-size: 11px;
+}
+.cat-years span {
+  font-size: 10.5px;
+  color: var(--gap-fg-dim);
+}
+.cat-apply {
+  width: 100%;
+  min-height: 34px;
+  border-radius: var(--gap-radius-sm);
+  font-size: 11.5px;
+}

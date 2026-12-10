@@ -21,6 +21,8 @@ export type CatalogueItem = {
   market: string;
   segment?: string | null;
   fuelType?: string | null;
+  transmission?: string | null;
+  priceValue?: number | null;
   image?: string | null;
   photo?: CarPhotoInfo | null;
   powerHp: number | null;
@@ -76,6 +78,15 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
      where the switch is hidden. */
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [makesOpen, setMakesOpen] = useState(false);
+  const [cat, setCat] = useState('all');
+  const [fuel, setFuel] = useState<string[]>([]);
+  const [gear, setGear] = useState<string[]>([]);
+  const [minPower, setMinPower] = useState(0);
+  const [brandQ, setBrandQ] = useState('');
+  const [yearFrom, setYearFrom] = useState('');
+  const [yearTo, setYearTo] = useState('');
+  const [priceMin, setPriceMin] = useState('');
+  const [priceMax, setPriceMax] = useState('');
 
   const years = useMemo(
     () => [...new Set(items.map((v) => v.year))].sort((a, b) => b - a),
@@ -89,6 +100,20 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
       rows = rows.filter((v) => `${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(q));
     }
     if (body !== 'all') rows = rows.filter((v) => bodyOf(v).includes(body));
+    if (cat === 'suv') rows = rows.filter((v) => bodyOf(v).includes('suv'));
+    if (cat === 'sports') rows = rows.filter((v) => (v.segment ?? '') === 'sports');
+    if (cat === 'luxury') rows = rows.filter((v) => (v.segment ?? '') === 'luxury');
+    if (cat === 'electric') rows = rows.filter((v) => /electric/i.test(v.fuelType ?? ''));
+    if (cat === 'sporty') rows = rows.filter((v) => /sport/i.test(v.segment ?? ''));
+    if (cat === 'hybrid') rows = rows.filter((v) => /hybrid/i.test(v.fuelType ?? ''));
+    if (fuel.length) rows = rows.filter((v) => fuel.includes(v.fuelType ?? ''));
+    if (gear.length) rows = rows.filter((v) => gear.includes(v.transmission ?? ''));
+    if (minPower > 0) rows = rows.filter((v) => (v.powerHp ?? 0) >= minPower);
+    if (yearFrom) rows = rows.filter((v) => v.year >= Number(yearFrom));
+    if (yearTo) rows = rows.filter((v) => v.year <= Number(yearTo));
+    if (priceMin) rows = rows.filter((v) => (v.priceValue ?? 0) >= Number(priceMin));
+    if (priceMax)
+      rows = rows.filter((v) => v.priceValue != null && v.priceValue <= Number(priceMax));
     if (market !== 'all') rows = rows.filter((v) => v.market === market);
     if (year !== 'all') rows = rows.filter((v) => String(v.year) === year);
     const sorted = [...rows];
@@ -98,7 +123,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
       sorted.sort((a, b) => b.year - a.year);
     }
     return sorted;
-  }, [items, activeMake, query, body, year, sort, market]);
+  }, [items, activeMake, query, body, year, sort, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
@@ -117,7 +142,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (urlFilters.market) setMarket(urlFilters.market);
   }, [urlFilters]);
 
-  useEffect(() => setPage(1), [query, body, year, sort, activeMake, market]);
+  useEffect(() => setPage(1), [query, body, year, sort, activeMake, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
 
   const activeFilters =
     (activeMake ? 1 : 0) +
@@ -187,8 +212,19 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
 
           <nav className="cat-group" aria-label={t('make')}>
             <h3>{t('make')}</h3>
+            <label className="cat-brandsearch">
+              <input
+                type="search"
+                value={brandQ}
+                onChange={(e) => setBrandQ(e.target.value)}
+                placeholder={t('brandSearch')}
+                aria-label={t('brandSearch')}
+              />
+            </label>
             <ul className="cat-check2">
-              {(makesOpen ? makes : makes.slice(0, 6)).map((m) => (
+              {(makesOpen ? makes : makes.slice(0, 6))
+                .filter((m) => m.toLowerCase().includes(brandQ.trim().toLowerCase()))
+                .map((m) => (
                 <li key={m}>
                   <Link
                     className={activeMake === m.toLowerCase() ? 'on' : ''}
@@ -223,46 +259,149 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
           </div>
 
           <div className="cat-group">
-            <h3>{ui('filterYear')}</h3>
-            <label className="cat-radio">
-              <input
-                type="radio"
-                name="year"
-                checked={year === 'all'}
-                onChange={() => setYear('all')}
-              />
-              <span>{t('all')}</span>
-            </label>
-            {years.map((y) => (
-              <label key={y} className="cat-radio">
-                <input
-                  type="radio"
-                  name="year"
-                  checked={year === String(y)}
-                  onChange={() => setYear(String(y))}
-                />
-                <span dir="ltr">{y}</span>
-              </label>
-            ))}
+            <h3>{t('yearTitle')}</h3>
+            <div className="cat-years">
+              <select
+                value={yearFrom}
+                onChange={(e) => setYearFrom(e.target.value)}
+                aria-label={t('yearFrom')}
+              >
+                <option value="">{t('yearFrom')}</option>
+                {years.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+              <span>{t('yearTo')}</span>
+              <select
+                value={yearTo}
+                onChange={(e) => setYearTo(e.target.value)}
+                aria-label={t('yearTo')}
+              >
+                <option value="">{t('yearTo')}</option>
+                {years.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
+          <div className="cat-group">
+            <h3>{t('fuelTitle')}</h3>
+            <ul className="cat-check2">
+              {[...new Set(items.map((v) => v.fuelType).filter(Boolean) as string[])].map((f) => (
+                <li key={f}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={fuel.includes(f)}
+                      onChange={() =>
+                        setFuel((cur) =>
+                          cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f],
+                        )
+                      }
+                    />
+                    <span>{f}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('transTitle')}</h3>
+            <ul className="cat-check2">
+              {[...new Set(items.map((v) => v.transmission).filter(Boolean) as string[])]
+                .slice(0, 4)
+                .map((g) => (
+                  <li key={g}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={gear.includes(g)}
+                        onChange={() =>
+                          setGear((cur) =>
+                            cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
+                          )
+                        }
+                      />
+                      <span dir="ltr">{g}</span>
+                    </label>
+                  </li>
+                ))}
+            </ul>
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('powerTitle')}</h3>
+            <input
+              className="cat-range"
+              type="range"
+              min={0}
+              max={700}
+              step={10}
+              value={minPower}
+              onChange={(e) => setMinPower(Number(e.target.value))}
+              aria-label={t('powerTitle')}
+            />
+            <p className="cat-range-ends" dir="ltr">
+              <span>{minPower === 0 ? '0 HP' : `${minPower}+ HP`}</span>
+              <span>700 HP</span>
+            </p>
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('priceTitle')}</h3>
+            <div className="cat-years">
+              <input
+                type="number"
+                inputMode="numeric"
+                value={priceMin}
+                onChange={(e) => setPriceMin(e.target.value)}
+                placeholder={t('priceMin')}
+                aria-label={t('priceMin')}
+              />
+              <span>{t('yearTo')}</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                value={priceMax}
+                onChange={(e) => setPriceMax(e.target.value)}
+                placeholder={t('priceMax')}
+                aria-label={t('priceMax')}
+              />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className="btn primary cat-apply"
+            onClick={() => setFiltersOpen(false)}
+          >
+            {t('apply')}
+          </button>
 
           <p className="cat-note">{ui('coverageNote', { models: items.length })}</p>
         </aside>
 
         <div className="cat-main">
-          <div className="tabs cat-tabs" role="tablist" aria-label={ui('filterBody')}>
-            {['all', 'coupe', 'suv', 'sedan', 'hatchback'].map((key) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={body === key}
-                className="tab"
-                onClick={() => setBody(key)}
-              >
-                {key === 'all' ? t('all') : ui(`body_${key}` as 'body_coupe')}
-              </button>
-            ))}
+          <div className="tabs cat-tabs" role="tablist" aria-label={t('title')}>
+            {(['all', 'sports', 'suv', 'electric', 'luxury', 'sporty', 'hybrid'] as const).map(
+              (key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={cat === key}
+                  className="tab"
+                  onClick={() => setCat(key)}
+                >
+                  {t(`cats.${key}` as 'cats.all')}
+                </button>
+              ),
+            )}
           </div>
 
           {/* A price band can be asked for and cannot be applied: no vehicle in the

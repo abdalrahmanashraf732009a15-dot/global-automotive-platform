@@ -353,7 +353,7 @@
     {
       "id": "img-home-hero-render-v5",
       "kind": "generated-render",
-      "status": "current",
+      "status": "superseded",
       "title": "Home hero render, lit stage (1916x766, 5:2)",
       "files": [
         "apps/web/public/images/hero/hero-ltr-desktop.jpg",
@@ -372,6 +372,34 @@
       "source": "Supplied by the owner on 2026-12-10 10:42 as hero-car-lit-v2.png",
       "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
       "note": "Illustrative render of the hero car on a lit studio stage: a blue light pool behind the car, an overhead key, a rim light on the shoulder and roof line, a soft floor reflection and a faint turntable ring, with the left side near-black so the copy and the stat labels sit on it. Placed as one full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no mask, no wash. The RTL files are the same picture mirrored for the Arabic locale; the mobile files are the same picture scaled, not cropped.",
+      "dimensions": {
+        "width": 1916,
+        "height": 766
+      },
+      "producedAt": "2026-12-10"
+    },
+    {
+      "id": "img-home-hero-render-v6",
+      "kind": "generated-render",
+      "status": "current",
+      "title": "Home hero render, lit stage, softer key (1916x766, 5:2)",
+      "files": [
+        "apps/web/public/images/hero/hero-ltr-desktop.jpg",
+        "apps/web/public/images/hero/hero-ltr-desktop.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.webp",
+        "apps/web/public/images/hero/hero-rtl-desktop.jpg",
+        "apps/web/public/images/hero/hero-rtl-desktop.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.webp"
+      ],
+      "source": "Supplied by the owner on 2026-12-10 10:52 as hero-car-lit-v3.png",
+      "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
+      "note": "Same framing as v5 with the lighting brought down: the pool behind the car at 76 mean instead of 88 and the floor reflection at 35 instead of 75, the car left at 113 so it stays the brightest thing in the frame, and the left side unchanged at 1 so the copy and stat labels sit on near-black. One full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no mask, no wash. RTL mirrored, mobile scaled.",
       "dimensions": {
         "width": 1916,
         "height": 766

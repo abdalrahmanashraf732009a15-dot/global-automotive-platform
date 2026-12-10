@@ -18,6 +18,7 @@ type CarRow = {
   segment: string | null;
   market: string;
   fuel_type: string | null;
+  transmission: string | null;
   image: string | null;
   power_hp: number | null;
   torque_nm: number | null;
@@ -82,6 +83,8 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
     market: c.market,
     segment: c.segment,
     fuelType: c.fuel_type,
+    transmission: c.transmission,
+    priceValue: c.price,
     image: c.image,
     /* Resolved here, on the server: the resolver reads the file headers, which a
        client component cannot do. */

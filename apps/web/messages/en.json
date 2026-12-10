@@ -24,7 +24,26 @@
     "specsComplete": "specs complete",
     "crumbHome": "Home",
     "lead": "Browse, filter, and compare the cars in the catalogue, on the figures their makers publish.",
-    "byMaker": "By {make}"
+    "byMaker": "By {make}",
+    "cats": {
+      "all": "All",
+      "sports": "Supercars",
+      "suv": "SUVs",
+      "electric": "Electric",
+      "luxury": "Luxury",
+      "sporty": "Sports",
+      "hybrid": "Hybrids"
+    },
+    "fuelTitle": "Fuel Type",
+    "transTitle": "Transmission",
+    "powerTitle": "Horsepower (HP)",
+    "apply": "Apply Filters",
+    "brandSearch": "Search brand",
+    "yearFrom": "From",
+    "yearTo": "to",
+    "priceMin": "Min price",
+    "priceMax": "Max price",
+    "yearTitle": "Year"
   },
   "car": {
     "back": "All cars",
@@ -731,7 +750,13 @@
       "groups": [
         {
           "title": "Sections",
-          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
+          "items": [
+            "Profile",
+            "Security",
+            "Preferences",
+            "Notifications",
+            "Privacy"
+          ]
         }
       ],
       "state": {
@@ -862,7 +887,8 @@
     "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs.",
     "priceOnRequest": "Price on request",
     "showMore": "+ Show More",
-    "showLess": "- Show Less"
+    "showLess": "- Show Less",
+    "search": "Search"
   },
   "compare": {
     "title": "Compare cars",
@@ -951,9 +977,20 @@
     "saveBuild": "Save Build to My Garage",
     "findWorkshop": "Find Workshop & Order Parts",
     "customTitle": "Customization Studio",
-    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
+    "tabs": [
+      "Exterior",
+      "Wheels",
+      "Aero Kit",
+      "Interior",
+      "Performance"
+    ],
     "paintTitle": "Exterior Paint & Finish",
-    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
+    "finishes": [
+      "Matte",
+      "Metallic",
+      "Gloss",
+      "Carbon Wrap"
+    ],
     "colours": [
       {
         "name": "Electric Blue",
@@ -1048,8 +1085,20 @@
     ],
     "configurator": "3D Real-time Configurator",
     "stageNote": "360° Interactive View",
-    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
-    "modes": ["Studio", "Night", "Track"],
+    "views": [
+      "Front",
+      "3/4 View",
+      "Side",
+      "Rear",
+      "Top",
+      "Interior",
+      "X-Ray"
+    ],
+    "modes": [
+      "Studio",
+      "Night",
+      "Track"
+    ],
     "modelName": "Aero-GT EV"
   }
 }

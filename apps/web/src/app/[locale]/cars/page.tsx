@@ -1,33 +1,50 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import CarsBrowser from '@/components/CarsBrowser';
+import { listAllVehicles, type VehicleSummary } from '@/lib/api';
 import { carPhoto } from '@/lib/car-photos';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
-/* The catalogue record as this page reads it. Only the fields the grid prints
-   are named, so a rename upstream fails the build here instead of at runtime. */
-type CarRow = {
-  id: string;
-  make: string;
-  model: string;
-  trim: string;
-  year: number;
-  body_type: string | null;
-  segment: string | null;
-  market: string;
-  fuel_type: string | null;
-  transmission: string | null;
-  image: string | null;
-  power_hp: number | null;
-  torque_nm: number | null;
-  acceleration_0_100_s: number | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
-  engine: { displacement_cc?: number | null } | null;
-};
+/* One card, built from one row of GET /vehicles. The page reads the API, not the
+   data file: the file is the importer's input, and the database is what the site
+   serves. A field the row does not carry stays null and the card prints a dash. */
+function toItem(v: VehicleSummary) {
+  return {
+    id: v.id,
+    make: v.make,
+    model: v.model,
+    trim: v.trim,
+    year: v.year,
+    bodyStyle: v.bodyStyle,
+    market: v.market,
+    segment: null as string | null,
+    fuelType: v.fuelType ?? null,
+    transmission: v.transmissionType ?? null,
+    priceValue: v.priceAmount ?? null,
+    image: v.imageKey ?? null,
+    /* Resolved here, on the server: the resolver reads the file headers, which a
+       client component cannot do. */
+    photo: carPhoto(v.imageKey ?? null),
+    powerHp: v.powerHp ?? null,
+    torqueNm: v.torqueNm ?? null,
+    displacementCc: v.displacementCc ?? null,
+    zeroToHundred: v.acceleration0To100 ?? null,
+    /* The market's own figure with its own currency, or the words the record
+       actually carries. Never converted, never a bare number. */
+    price:
+      v.priceType === 'price_on_request'
+        ? { text: 'price_on_request', muted: true }
+        : (v.priceType === 'starting_price' || v.priceType === 'list_price') &&
+            v.priceAmount != null &&
+            v.priceCurrency
+          ? {
+              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(v.priceAmount)} ${v.priceCurrency}`,
+              muted: false,
+            }
+          : null,
+  };
+}
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -69,46 +86,18 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('cars');
   const states = await getTranslations('states');
-  /* The list is the catalogue the home band and the car pages already read, so a
-     visitor sees the same 54 records everywhere. Every figure on a card is that
-     record's own; a field the record does not carry prints a dash. */
-  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
-  const items = rows.map((c) => ({
-    id: c.id,
-    make: c.make,
-    model: c.model,
-    trim: c.trim,
-    year: c.year,
-    bodyStyle: c.body_type,
-    market: c.market,
-    segment: c.segment,
-    fuelType: c.fuel_type,
-    transmission: c.transmission,
-    priceValue: c.price,
-    image: c.image,
-    /* Resolved here, on the server: the resolver reads the file headers, which a
-       client component cannot do. */
-    photo: carPhoto(c.image),
-    powerHp: c.power_hp,
-    torqueNm: c.torque_nm,
-    displacementCc: c.engine?.displacement_cc ?? null,
-    zeroToHundred: c.acceleration_0_100_s,
-    /* The market's own figure with its own currency, or the words the record
-       actually carries. Never converted, never a bare number. */
-    price:
-      c.price_type === 'price_on_request'
-        ? { text: 'price_on_request', muted: true }
-        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
-            c.price != null &&
-            c.price_currency
-          ? {
-              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`,
-              muted: false,
-            }
-          : null,
-  }));
+  /* The API is the source of truth. When it cannot answer, the page says so; it
+     does not fall back to the shipped data file, because a page that quietly
+     reads a file while claiming to read the catalogue would hide an outage. */
+  let items: ReturnType<typeof toItem>[] = [];
+  let unavailable = false;
+  try {
+    const list = await listAllVehicles();
+    items = list.items.map(toItem);
+  } catch {
+    unavailable = true;
+  }
   const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
-  const unavailable = false;
   return (
     <PageShell>
       <nav className="crumb" aria-label={t('title')}>

@@ -50,6 +50,16 @@ export class VehicleSummary {
     description: 'Seconds, 0-100 km/h, as the source record states it',
   })
   acceleration0To100?: number | null;
+  /* The primary published image whose licence is approved, as the media table's
+     storage key. Null when the car has no such image: the card then draws its
+     placeholder, and no unlicensed picture is served. */
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'Storage key of the primary licensed image, or null when there is none',
+  })
+  imageKey?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) imageAlt?: string | null;
 }
 
 export class VehicleSource {

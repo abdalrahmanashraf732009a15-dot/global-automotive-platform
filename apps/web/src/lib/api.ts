@@ -25,6 +25,9 @@ export interface VehicleSummary {
   priceCurrency?: string | null;
   priceType?: string | null;
   acceleration0To100?: number | null;
+  /** The primary licensed image's storage key, or null when the car has none. */
+  imageKey?: string | null;
+  imageAlt?: string | null;
 }
 export interface VehicleDetail extends VehicleSummary {
   engine: Record<string, number | string | null>;
@@ -42,8 +45,11 @@ export interface VehicleFilters {
   body?: string;
   /** Two-letter market code, e.g. "US" or "EU". */
   market?: string;
-  /** Price band. No vehicle carries a price yet, so the API reports the band as ignored. */
+  /** Price band. Amounts are per market in their own currency, so the API reports the band as ignored. */
   price?: string;
+  /** Page size, 1-100. */
+  take?: number;
+  skip?: number;
 }
 export interface VehicleListResult {
   items: VehicleSummary[];
@@ -51,6 +57,22 @@ export interface VehicleListResult {
   /** True when a price band was asked for and could not be applied. */
   priceFilterIgnored?: boolean;
 }
+/** Every vehicle the API lists, paged at the endpoint's own limit of 100. The
+ *  catalogue page prints all of them, so it asks for all of them instead of
+ *  silently showing the first page. */
+export async function listAllVehicles(): Promise<VehicleListResult> {
+  const first = await listVehicles({ take: 100, skip: 0 });
+  const items = [...first.items];
+  let total = first.total;
+  while (items.length < total && items.length < 1000) {
+    const next = await listVehicles({ take: 100, skip: items.length });
+    if (!next.items.length) break;
+    items.push(...next.items);
+    total = next.total;
+  }
+  return { items, total, priceFilterIgnored: first.priceFilterIgnored };
+}
+
 export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {

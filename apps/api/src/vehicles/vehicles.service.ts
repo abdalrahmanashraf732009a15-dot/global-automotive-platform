@@ -11,6 +11,7 @@ import type {
   EngineConfigurations,
   Engines,
   Markets,
+  MediaAssets,
   ProductionYears,
   Selectable,
   Transmissions,
@@ -54,7 +55,8 @@ vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.
 e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
 tr.type AS trans_type, tr.gears, dt.name AS drive_name,
-vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s`;
+vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s,
+img.storage_key AS image_key, img.alt_text AS image_alt`;
 
 /* The joins the summary columns read. They hang off vehicle_configurations, whose
    three references are NOT NULL, so they narrow nothing: a configuration always
@@ -63,7 +65,21 @@ const SUMMARY_JOINS = `
 JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 JOIN engines e ON e.id = ec.engine_id
 JOIN transmissions tr ON tr.id = vc.transmission_id
-JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+/* One image, or none: the primary published image for the production year (a
+   trim-specific row wins over a generation-wide one) whose licence is approved
+   by the same function the content-level rule uses. The join is LATERAL and
+   LIMIT 1, so a car with several pictures yields one row and a car with no
+   approved licence yields a null pair: the card draws its placeholder and no
+   unlicensed picture is ever served. */
+LEFT JOIN LATERAL (
+  SELECT m.storage_key, m.alt_text
+  FROM vehicle_images i JOIN media_assets m ON m.id = i.media_asset_id
+  WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
+    AND i.status = 'published' AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
+  ORDER BY i.is_primary DESC, i.sort_order, i.created_at
+  LIMIT 1
+) img ON true`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -100,6 +116,9 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   price_currency: Selectable<VehicleConfigurations>['price_currency'];
   price_type: Selectable<VehicleConfigurations>['price_type'];
   acceleration_0_100_s: Selectable<VehicleConfigurations>['acceleration_0_100_s'];
+  /* The one licensed picture, as the storage key the media table holds, or null. */
+  image_key: MediaAssets['storage_key'] | null;
+  image_alt: MediaAssets['alt_text'] | null;
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -129,6 +148,8 @@ function toSummary(r: SummaryRow): VehicleSummary {
     priceCurrency: r.price_currency,
     priceType: r.price_type,
     acceleration0To100: num(r.acceleration_0_100_s),
+    imageKey: r.image_key,
+    imageAlt: r.image_alt,
   };
 }
 
@@ -180,10 +201,10 @@ export class VehiclesService {
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, q.take, q.skip],
     );
-    /* The price band cannot narrow anything: no car in the catalogue has a price
-       on record (prices live on parts listings, not on a vehicle). The response
-       says so instead of returning an empty list that would read as "nothing
-       matches" when the truth is "no price is recorded yet". */
+    /* The price band cannot narrow anything: a configuration carries an amount in
+       its own market's currency, and a band would have to add EGP to EUR to mean
+       anything. The response says the band was not applied instead of returning an
+       empty list that would read as "nothing matches". */
     return {
       items: rows.map(toSummary),
       total: total[0].n,

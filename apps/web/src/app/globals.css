@@ -6021,3 +6021,85 @@ body:has(.cat) .cat-rail {
 .cat-grid .vehcard-media img {
   object-fit: cover;
 }
+
+/* The rail's own column must not be sized by its widest child: at 292 every
+   group overflowed the box and clipped the transmission labels. */
+.cat-rail {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.cat-rail > * {
+  min-width: 0;
+}
+.cat-check2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.cat-check2 label,
+.cat-check2 a {
+  min-width: 0;
+}
+.cat-check2 label span,
+.cat-check2 a {
+  overflow-wrap: anywhere;
+}
+.cat-tabs {
+  margin-bottom: 4px;
+}
+/* The card's badge strip: the reference's coloured band under the photo, with
+   the body type only. There is no rating source, so the strip carries no stars. */
+.vc-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 12px;
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.vc-strip svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* Narrow viewports: the tab row wraps instead of pushing the page sideways, the
+   rail stacks under the results, and the grid drops to two then one column. */
+.cat-tabs {
+  flex-wrap: wrap;
+}
+@media (max-width: 1024px) {
+  .cat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cat-rail {
+    order: 2;
+  }
+  .cat-main {
+    order: 1;
+  }
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A number input keeps its default character width as its min-content, which
+   pushed the price row 125px past the rail. */
+.cat-group > * {
+  min-width: 0;
+}
+.cat-years {
+  min-width: 0;
+}
+.cat-years input[type='number'] {
+  width: 0;
+  flex: 1 1 0;
+}

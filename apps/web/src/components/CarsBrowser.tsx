@@ -83,7 +83,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
   const ui = useTranslations('ui');
   const states = useTranslations('states');
   const [query, setQuery] = useState('');
-  const [body, setBody] = useState('all');
+  const [bodies, setBodies] = useState<string[]>([]);
   const [year, setYear] = useState('all');
   const [sort, setSort] = useState('featured');
   const [page, setPage] = useState(1);
@@ -114,7 +114,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (q) {
       rows = rows.filter((v) => `${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(q));
     }
-    if (body !== 'all') rows = rows.filter((v) => bodyOf(v).includes(body));
+    if (bodies.length) rows = rows.filter((v) => bodies.some((b) => bodyOf(v).includes(b)));
     if (cat === 'suv') rows = rows.filter((v) => bodyOf(v).includes('suv'));
     if (cat === 'sports') rows = rows.filter((v) => (v.segment ?? '') === 'sports');
     if (cat === 'luxury') rows = rows.filter((v) => (v.segment ?? '') === 'luxury');
@@ -144,7 +144,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
       sorted.sort((a, b) => b.year - a.year);
     }
     return sorted;
-  }, [items, activeMake, query, body, year, sort, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
+  }, [items, activeMake, query, bodies, year, sort, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
@@ -159,15 +159,15 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (key === appliedUrl.current) return;
     appliedUrl.current = key;
     if (urlFilters.q) setQuery(urlFilters.q);
-    if (urlFilters.body) setBody(urlFilters.body);
+    if (urlFilters.body) setBodies([urlFilters.body]);
     if (urlFilters.market) setMarket(urlFilters.market);
   }, [urlFilters]);
 
-  useEffect(() => setPage(1), [query, body, year, sort, activeMake, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
+  useEffect(() => setPage(1), [query, bodies, year, sort, activeMake, market, cat, fuel, gear, minPower, yearFrom, yearTo, priceMin, priceMax]);
 
   const activeFilters =
     (activeMake ? 1 : 0) +
-    (body !== 'all' ? 1 : 0) +
+    (bodies.length ? 1 : 0) +
     (year !== 'all' ? 1 : 0) +
     (market !== 'all' ? 1 : 0) +
     (query ? 1 : 0);
@@ -221,7 +221,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
               className="cat-reset"
               href={`/${locale}/cars`}
               onClick={() => {
-                setBody('all');
+                setBodies([]);
                 setMarket('all');
                 setQuery('');
                 setYear('all');
@@ -266,17 +266,24 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
 
           <div className="cat-group">
             <h3>{ui('filterBody')}</h3>
-            {['all', 'coupe', 'suv', 'sedan', 'hatchback'].map((key) => (
-              <label key={key} className="cat-radio">
-                <input
-                  type="radio"
-                  name="body"
-                  checked={body === key}
-                  onChange={() => setBody(key)}
-                />
-                <span>{key === 'all' ? t('all') : ui(`body_${key}` as 'body_coupe')}</span>
-              </label>
-            ))}
+            <ul className="cat-check2">
+              {(['coupe', 'suv', 'sedan', 'hatchback'] as const).map((key) => (
+                <li key={key}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={bodies.includes(key)}
+                      onChange={() =>
+                        setBodies((cur) =>
+                          cur.includes(key) ? cur.filter((x) => x !== key) : [...cur, key],
+                        )
+                      }
+                    />
+                    <span>{ui(`body_${key}` as 'body_coupe')}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="cat-group">
@@ -449,7 +456,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                     href={`/${locale}/cars`}
                     onClick={() => {
                       setQuery('');
-                      setBody('all');
+                      setBodies([]);
                       setYear('all');
                     }}
                   >
@@ -473,8 +480,22 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                           missingLabel={ui('noImage')}
                         />
                       </Link>
+                      {v.bodyStyle ? (
+                        <p className="vc-strip">
+                          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path
+                              d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span>{v.bodyStyle}</span>
+                        </p>
+                      ) : null}
                       <div className="vehcard-body">
-                        {v.bodyStyle ? <p className="vc-badge">{v.bodyStyle}</p> : null}
                         <h2>
                           <Link href={`/${locale}/cars/${v.id}`}>
                             <bdi>

@@ -197,7 +197,7 @@
       ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
-      "note": "Illustrative images supplied with the catalogue pass (cars-pass.json) for the twenty-five vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs. Five of them (Toyota Camry, Sienna, Crown, Sequoia, 4Runner) carry a VISION watermark in the lower right corner that the owner is replacing; they must not be used on the home band until the clean files arrive."
+      "note": "Illustrative images supplied with the catalogue pass (cars-pass.json) for the twenty-five vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
     },
     {
       "id": "studio-wheel-images",

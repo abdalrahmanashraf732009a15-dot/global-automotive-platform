@@ -37,7 +37,7 @@
    "dimensions_mm": {
     "length": 4504
    },
-   "image": "/downloads/car-audi-a3-sedan-2025.jpg",
+   "image": "/downloads/car-audi-a3-sedan-35-tfsi-2025-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/1023/file_en/a22048f880937d71ab725f0335eec0dfd9a2381d/eTD-Audi-A3-Sedan-35-TFSI-110kW_250108.pdf?1736433199=&disposition=attachment",
     "engine.cylinders": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/1023/file_en/a22048f880937d71ab725f0335eec0dfd9a2381d/eTD-Audi-A3-Sedan-35-TFSI-110kW_250108.pdf?1736433199=&disposition=attachment",
@@ -121,7 +121,7 @@
     "length_min": 4829,
     "length_max": 4835
    },
-   "image": "/downloads/car-audi-a5-sedan-2026.jpg",
+   "image": "/downloads/car-audi-a5-sedan-2026-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi.com/system/production/car_motorizations/1405/file_en/948f5a9c619c0d53f4eb49277d150599407259a2/eTD-Audi-A5-Sedan-TFSI-150kW-S-tronic_260709.pdf",
     "engine.cylinders": "https://uploads.audi.com/system/production/car_motorizations/1405/file_en/948f5a9c619c0d53f4eb49277d150599407259a2/eTD-Audi-A5-Sedan-TFSI-150kW-S-tronic_260709.pdf",
@@ -204,7 +204,7 @@
     "length_min": 4999,
     "length_max": 5003
    },
-   "image": "/downloads/car-audi-a6-sedan-2026.jpg",
+   "image": "/downloads/car-audi-a6-sedan-2026-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi.com/system/production/car_motorizations/1506/file_en/00853c82fbd0323527ed48b54143bd69e99cd169/eTD-Audi-A6-Sedan-TFSI-150kW-S-tronic_260709.pdf",
     "engine.cylinders": "https://uploads.audi.com/system/production/car_motorizations/1506/file_en/00853c82fbd0323527ed48b54143bd69e99cd169/eTD-Audi-A6-Sedan-TFSI-150kW-S-tronic_260709.pdf",
@@ -287,7 +287,7 @@
     "length_min": 4485,
     "length_max": 4495
    },
-   "image": "/downloads/car-audi-q3-2025.jpg",
+   "image": "/downloads/car-audi-q3-35-tfsi-2025-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/13/file_en/503ea49630b63e45ee7457c82882dbe3e8d70c4e/eTD-Audi-Q3-35-TFSI-S_tronic-110kW_250605.pdf",
     "engine.cylinders": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/13/file_en/503ea49630b63e45ee7457c82882dbe3e8d70c4e/eTD-Audi-Q3-35-TFSI-S_tronic-110kW_250605.pdf",
@@ -369,7 +369,7 @@
    "dimensions_mm": {
     "length": 4717
    },
-   "image": "/downloads/car-audi-q5-2026.jpg",
+   "image": "/downloads/car-audi-q5-2026-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/1027/file_en/2cbcea158f0fd003e5a1519697c726fc3e844d8b/eTD-Audi-Q5-SUV-TFSI-quattro-S-tronic-150kW_260204.pdf",
     "engine.cylinders": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/1027/file_en/2cbcea158f0fd003e5a1519697c726fc3e844d8b/eTD-Audi-Q5-SUV-TFSI-quattro-S-tronic-150kW_260204.pdf",
@@ -451,7 +451,7 @@
    "dimensions_mm": {
     "length": 5072
    },
-   "image": "/downloads/car-audi-q7-2026.jpg",
+   "image": "/downloads/car-audi-q7-2026-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/937/file_en/ff4216fd5423de021f91ef537d491cb8eff57610/eTD-Audi-Q7-SUV-TFSI-quattro-tiptronic-250kW-MHEV-7-seats_260204.pdf",
     "engine.cylinders": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/937/file_en/ff4216fd5423de021f91ef537d491cb8eff57610/eTD-Audi-Q7-SUV-TFSI-quattro-tiptronic-250kW-MHEV-7-seats_260204.pdf",
@@ -534,7 +534,7 @@
     "length_min": 4992,
     "length_max": 5004
    },
-   "image": "/downloads/car-audi-q8-2026.jpg",
+   "image": "/downloads/car-audi-q8-2026-de.jpg",
    "sources": {
     "engine.displacement_cc": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/839/file_en/b5352391c2acb8ab92835f8662f8287ebdd45084/eTD-Audi-Q8-SUV-TFSI-quattro-tiptronic-250kW-MHEV_260204.pdf",
     "engine.cylinders": "https://uploads.audi-mediacenter.com/system/production/car_motorizations/839/file_en/b5352391c2acb8ab92835f8662f8287ebdd45084/eTD-Audi-Q8-SUV-TFSI-quattro-tiptronic-250kW-MHEV_260204.pdf",
@@ -617,7 +617,7 @@
     "width": 1827,
     "height": 1440
    },
-   "image": "/downloads/car-bmw-3-series-2025.jpg",
+   "image": "/downloads/car-bmw-3-series-320i-2025-eg.jpg",
    "sources": {
     "engine.displacement_cc": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
     "engine.cylinders": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
@@ -700,7 +700,7 @@
     "height": 1440
    },
    "price": null,
-   "image": "/downloads/car-bmw-330i-2025.jpg",
+   "image": "/downloads/car-bmw-3-series-330i-2025-eg.jpg",
    "sources": {
     "power_hp": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
     "torque_nm": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
@@ -787,7 +787,7 @@
     "height": 1662,
     "wheelbase": 2610
    },
-   "image": "/downloads/car-chery-tiggo-4-2027.jpg",
+   "image": "/downloads/car-chery-tiggo-4-urban-2027-au.jpg",
    "sources": {
     "year": "https://cherymotor.com.au/sites/default/files/2026-12/207_25_Tiggo_4_AU_Spec_Sheet_MY2027_v100.pdf",
     "engine.name": "https://cherymotor.com.au/sites/default/files/2026-12/207_25_Tiggo_4_AU_Spec_Sheet_MY2027_v100.pdf",
@@ -876,7 +876,7 @@
     "height": 1696,
     "wheelbase": 2670
    },
-   "image": "/downloads/car-chery-tiggo-7-pro-2025.jpg",
+   "image": "/downloads/car-chery-tiggo-7-pro-special-edition-2025-au.jpg",
    "sources": {
     "year": "https://cherymotor.com.au/sites/default/files/2025-05/139_24_Tiggo_7_SE_Spec_Sheet_ver_04.pdf",
     "engine.name": "https://cherymotor.com.au/sites/default/files/2025-05/139_24_Tiggo_7_SE_Spec_Sheet_ver_04.pdf",
@@ -963,7 +963,7 @@
     "wheelbase": 2670
    },
    "price": 1125000,
-   "image": "/downloads/car-chery-tiggo-7-pro-max-2025.jpg",
+   "image": "/downloads/car-chery-tiggo-7-pro-max-2025-eg.jpg",
    "sources": {
     "power_hp": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
     "torque_nm": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
@@ -1044,7 +1044,7 @@
     "height": 1705,
     "wheelbase": 2710
    },
-   "image": "/downloads/car-chery-tiggo-8-pro-max-2024.jpg",
+   "image": "/downloads/car-chery-tiggo-8-pro-max-ultimate-awd-2024-au.jpg",
    "sources": {
     "year": "https://cherymotor.com.au/sites/default/files/2025-05/012_24_Tiggo_8_Spec_Sheet_v07.pdf",
     "engine.displacement_cc": "https://cherymotor.com.au/sites/default/files/2025-05/012_24_Tiggo_8_Spec_Sheet_v07.pdf",
@@ -1131,7 +1131,7 @@
     "height": 1705,
     "wheelbase": 2710
    },
-   "image": "/downloads/car-chery-tiggo-8-pro-max-2025.jpg",
+   "image": "/downloads/car-chery-tiggo-8-pro-max-luxury-2025-eg.jpg",
    "sources": {
     "engine.displacement_l": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
     "power_hp": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
@@ -1215,7 +1215,7 @@
     "height": 1665,
     "wheelbase": 2755
    },
-   "image": "/downloads/car-hyundai-tucson-2025.jpg",
+   "image": "/downloads/car-hyundai-tucson-1-6-t-gdi-awd-2025-au.jpg",
    "sources": {
     "year": "https://www.hyundai.com/content/dam/hyundai/au/en/models/tucson-2024/petrol/docs/MY25-TUCSON-Brochure.pdf",
     "engine.name": "https://www.hyundai.com/content/dam/hyundai/au/en/models/tucson-2024/petrol/docs/MY25-TUCSON-Brochure.pdf",
@@ -1305,7 +1305,7 @@
     "height": 1775,
     "wheelbase": 3090
    },
-   "image": "/downloads/car-kia-carnival-2027.jpg",
+   "image": "/downloads/car-kia-carnival-diesel-2027-au.jpg",
    "sources": {
     "year": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/carnival/kia-carnival-brochure.pdf",
     "engine.name": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/carnival/kia-carnival-brochure.pdf",
@@ -1395,7 +1395,7 @@
     "height": 1425,
     "wheelbase": 2720
    },
-   "image": "/downloads/car-kia-k4-2026.jpg",
+   "image": "/downloads/car-kia-k4-1-6-turbo-2026-au.jpg",
    "sources": {
     "year": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/k4/kia-k4-brochure.pdf",
     "engine.name": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/k4/kia-k4-brochure.pdf",
@@ -1485,7 +1485,7 @@
     "height": 1605,
     "wheelbase": 2690
    },
-   "image": "/downloads/car-kia-seltos-2027.jpg",
+   "image": "/downloads/car-kia-seltos-hev-fwd-2027-au.jpg",
    "sources": {
     "year": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/seltos/kia-seltos-hybrid-brochure.pdf",
     "engine.name": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/seltos/kia-seltos-hybrid-brochure.pdf",
@@ -1575,7 +1575,7 @@
     "height": 1665,
     "wheelbase": 2755
    },
-   "image": "/downloads/car-kia-sportage-2027.jpg",
+   "image": "/downloads/car-kia-sportage-diesel-awd-2027-au.jpg",
    "sources": {
     "year": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/sportage/kia-sportage-brochure.pdf",
     "engine.name": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/sportage/kia-sportage-brochure.pdf",
@@ -1658,7 +1658,7 @@
    "doors": null,
    "fuel_type": "Petrol",
    "price": null,
-   "image": "/downloads/car-lexus-es-250-2025.jpg",
+   "image": "/downloads/car-lexus-es-250-awd-2025-ca.jpg",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Lexus%20ES%20specifications%20TCI%20ENpdf?%24%3Fcdh=attachment&bfc=off",
     "engine.displacement_cc": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Lexus%20ES%20specifications%20TCI%20ENpdf?%24%3Fcdh=attachment&bfc=off",
@@ -1744,7 +1744,7 @@
     "wheelbase": 2778
    },
    "price": 1775000,
-   "image": "/downloads/car-mg7-2025.jpg",
+   "image": "/downloads/car-mg-mg7-luxury-2025-eg.jpg",
    "sources": {
     "power_hp": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/MG7-Brochure-Jul-25-Amended.pdf",
     "torque_nm": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/MG7-Brochure-Jul-25-Amended.pdf",
@@ -1823,7 +1823,7 @@
     "width": 1820,
     "height": 1438
    },
-   "image": "/downloads/car-mercedes-benz-c-class-2026.jpg",
+   "image": "/downloads/car-mercedes-benz-c-class-c-180-2026-eg.jpg",
    "sources": {
     "year": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
     "engine.displacement_cc": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
@@ -1914,7 +1914,7 @@
     "height": 1468
    },
    "price": null,
-   "image": "/downloads/car-mercedes-benz-e-200-2027.jpg",
+   "image": "/downloads/car-mercedes-benz-e-class-e-200-2027-eg.jpg",
    "sources": {
     "power_hp": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
     "torque_nm": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
@@ -2003,7 +2003,7 @@
     "height": 1616
    },
    "price": null,
-   "image": "/downloads/car-mercedes-benz-gla-200-2026.jpg",
+   "image": "/downloads/car-mercedes-benz-gla-200-2026-eg.jpg",
    "sources": {
     "power_hp": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
     "torque_nm": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
@@ -2092,7 +2092,7 @@
     "width": 1890,
     "height": 1640
    },
-   "image": "/downloads/car-mercedes-benz-glc-200-2027.jpg",
+   "image": "/downloads/car-mercedes-benz-glc-200-4matic-2027-eg.jpg",
    "sources": {
     "year": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc/overview.html",
     "engine.displacement_cc": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc/overview.html",
@@ -2179,7 +2179,7 @@
    "fuel_type": "Petrol",
    "dimensions_mm": null,
    "price": 88456,
-   "image": "/downloads/car-mitsubishi-xpander-2026.jpg",
+   "image": "/downloads/car-mitsubishi-xpander-hl-2026-sa.jpg",
    "sources": {
     "power_hp": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
     "torque_nm": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
@@ -2257,7 +2257,7 @@
    "doors": null,
    "fuel_type": "Petrol",
    "price": null,
-   "image": "/downloads/car-nissan-qashqai-2025.jpg",
+   "image": "/downloads/car-nissan-qashqai-2025-au.jpg",
    "sources": {
     "year": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/Final%20MY25%20QASHQAI%20Spec%20Sheet%20.pdf",
     "engine.displacement_cc": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/Final%20MY25%20QASHQAI%20Spec%20Sheet%20.pdf",
@@ -2341,7 +2341,7 @@
     "height": 1500,
     "wheelbase": 2600
    },
-   "image": "/downloads/car-nissan-sunny-2025.jpg",
+   "image": "/downloads/car-nissan-sunny-mid-2025-eg.jpg",
    "sources": {
     "year": "https://ar.nissan.com.eg/vehicles/new/sunny.html",
     "engine.displacement_cc": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
@@ -2425,7 +2425,7 @@
    "fuel_type": "Petrol",
    "price": null,
    "dimensions_mm": null,
-   "image": "/downloads/car-nissan-x-trail-2025.jpg",
+   "image": "/downloads/car-nissan-x-trail-2-5-fwd-2025-au.jpg",
    "sources": {
     "year": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
     "engine.name": "https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/X-TRAIL_Spec_Sheet_Update_WEB_June_2025.pdf",
@@ -2512,7 +2512,7 @@
     "height": 1845,
     "wheelbase": 2850
    },
-   "image": "/downloads/car-toyota-4runner-2025.jpg",
+   "image": "/downloads/car-toyota-4runner-sr5-2025-ca.jpg",
    "notes": "Official Toyota Canada 2025 4Runner product information sheet (Canadian market). SR5 seats 7 and uses the 2.4L turbo with part-time 4WD; the i-FORCE MAX hybrid (326 hp) and full-time 4WD grades are separate. 0-100, top speed, doors and price are not published.",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%204Runner%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -2597,7 +2597,7 @@
     "height": 1445,
     "wheelbase": 2825
    },
-   "image": "/downloads/car-toyota-camry-2025.jpg",
+   "image": "/downloads/car-toyota-camry-se-2025-ca.jpg",
    "notes": "Official Toyota Canada 2025 Camry Hybrid product information sheet (French edition, Canadian market). FWD is the layout quoted with the 225 hp figure; AWD is also offered at 232 hp. 0-100, top speed, doors and price are not published on the sheet.",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Camry%20Hybrid%20Product%20Information%20D1_FR_MLpdf?%24%3Fcdh=attachment&bfc=off",
@@ -2675,7 +2675,7 @@
    "fuel_type": "Petrol",
    "dimensions_mm": null,
    "price": null,
-   "image": "/downloads/car-toyota-corolla-2025.jpg",
+   "image": "/downloads/car-toyota-corolla-1-5-xli-2025-sa.jpg",
    "sources": {
     "power_hp": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
     "torque_nm": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
@@ -2756,7 +2756,7 @@
     "height": 1435,
     "wheelbase": 2700
    },
-   "image": "/downloads/car-toyota-corolla-2025-ca.jpg",
+   "image": "/downloads/car-toyota-corolla-2-0-2025-ca.jpg",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Corolla%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
     "engine.displacement_cc": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Corolla%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -2839,7 +2839,7 @@
    "dimensions_mm": {
     "length": 4474
    },
-   "image": "/downloads/car-toyota-corolla-cross-2025.jpg",
+   "image": "/downloads/car-toyota-corolla-cross-le-2025-ca.jpg",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Corolla%20Cross%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
     "engine.displacement_cc": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Corolla%20Cross%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -2925,7 +2925,7 @@
     "height": 1540,
     "wheelbase": 2850
    },
-   "image": "/downloads/car-toyota-crown-2025.jpg",
+   "image": "/downloads/car-toyota-crown-limited-2025-ca.jpg",
    "notes": "Official Toyota Canada 2025 Crown product information sheet (Canadian market), Hybrid (Limited) column: 2.5L hybrid, eCVT, Electronic On-Demand AWD. Weight is published in lb only, so weight_kg stays null rather than converted. 0-100, top speed, doors and price are not published.",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Crown%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -3006,7 +3006,7 @@
    "dimensions_mm": {
     "length": 4596
    },
-   "image": "/downloads/car-toyota-rav4-2025.jpg",
+   "image": "/downloads/car-toyota-rav4-le-awd-2025-ca.jpg",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20RAV4%20Gas%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
     "engine.displacement_cc": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20RAV4%20Gas%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -3092,7 +3092,7 @@
     "height": 1895,
     "wheelbase": 3100
    },
-   "image": "/downloads/car-toyota-sequoia-2025.jpg",
+   "image": "/downloads/car-toyota-sequoia-limited-2025-ca.jpg",
    "notes": "Official Toyota Canada 2025 Sequoia product information sheet (Canadian market). Seating is 8 on TRD Off-Road and Limited, 7 on TRD Pro/Platinum/Capstone; the 8-seat Limited figures are used (height 1,895 mm). Weight stays null because the sheet does not tie its per-grade weights to grades. 0-100, top speed, doors and price are not published.",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Sequoia%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -3176,7 +3176,7 @@
     "height": 1776,
     "wheelbase": 3061
    },
-   "image": "/downloads/car-toyota-sienna-2025.jpg",
+   "image": "/downloads/car-toyota-sienna-le-2025-ca.jpg",
    "notes": "Official Toyota Canada 2025 Sienna product information sheet (Canadian market). The sheet lists the layout as FWD and Electronic On-Demand AWD; the FWD LE 8-passenger figures are quoted here. 0-100, top speed, doors and price are not published.",
    "sources": {
     "year": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Sienna%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off",
@@ -3263,7 +3263,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-rx5-plus.jpg",
+   "image": "/downloads/car-mg-rx5-plus-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3320,7 +3320,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-one.jpg",
+   "image": "/downloads/car-mg-one-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3381,7 +3381,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-hs.jpg",
+   "image": "/downloads/car-mg-hs-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3438,7 +3438,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-gt.jpg",
+   "image": "/downloads/car-mg-gt-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3499,7 +3499,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-g50-plus.jpg",
+   "image": "/downloads/car-mg-g50-plus-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3562,7 +3562,7 @@
    "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-renault-boreal.jpg",
+   "image": "/downloads/car-renault-boreal-eg.jpg",
    "sources": {
     "engine.name": "https://www.renault.com.eg/cars/boreal/overview.html",
     "power_hp": "https://www.renault.com.eg/cars/boreal/overview.html",
@@ -3621,7 +3621,7 @@
    "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-renault-duster.jpg",
+   "image": "/downloads/car-renault-duster-eg.jpg",
    "sources": {
     "engine.name": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
     "power_hp": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html",
@@ -3680,7 +3680,7 @@
    "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-renault-kardian.jpg",
+   "image": "/downloads/car-renault-kardian-eg.jpg",
    "sources": {
     "engine.name": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html",
     "power_hp": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html",
@@ -3737,7 +3737,7 @@
    "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-renault-austral.jpg",
+   "image": "/downloads/car-renault-austral-eg.jpg",
    "sources": {
     "engine.name": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html",
     "power_hp": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html",
@@ -3794,7 +3794,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-rx9.jpg",
+   "image": "/downloads/car-mg-rx9-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/buying-guide/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3849,7 +3849,7 @@
    "price_note": "سعر «Starts From» كما نشرته MG مصر — سعر بداية، مش سعر فئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-mg-cyberster.jpg",
+   "image": "/downloads/car-mg-cyberster-eg.jpg",
    "sources": {
     "engine.name": "https://www.mgmotor.com.eg/model/mg-cyberster/",
     "power_hp": "https://www.mgmotor.com.eg/buying-guide/",
@@ -3910,7 +3910,7 @@
    "price_note": "سعر «starting from» كما نشرته رينو مصر — سعر بداية للموديل.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-renault-taliant.jpg",
+   "image": "/downloads/car-renault-taliant-eg.jpg",
    "sources": {
     "engine.name": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Taliant-Brochure.pdf",
     "power_hp": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Taliant-Brochure.pdf",
@@ -3969,7 +3969,7 @@
    "price_note": "سعر بداية لمجموعة Mégane — البروشور بيذكر 1.6L CVT و1.3L تيربو 7DCT ومش رابط السعر بفئة محددة.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-renault-megane.jpg",
+   "image": "/downloads/car-renault-megane-1-6-eg.jpg",
    "sources": {
     "engine.name": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf",
     "power_hp": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf",
@@ -4031,7 +4031,7 @@
    "price_note": "سعر الفئة كما نشره الوكيل الرسمي في مصر (exeedegypt.com) — سعر فئة محددة مش سعر بداية.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-exeed-vx.jpg",
+   "image": "/downloads/car-exeed-vx-comfort-eg.jpg",
    "sources": {
     "engine.name": "https://www.exeedinternational.com/global/vx/",
     "power_kw": "https://www.exeedinternational.com/global/vx/",
@@ -4090,7 +4090,7 @@
    "price_note": "سعر الفئة كما نشره الوكيل الرسمي في مصر (exeedegypt.com) — سعر فئة محددة مش سعر بداية.",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-exeed-vx.jpg",
+   "image": "/downloads/car-exeed-vx-luxury-eg.jpg",
    "sources": {
     "engine.name": "https://www.exeedinternational.com/global/vx/",
     "power_kw": "https://www.exeedinternational.com/global/vx/",
@@ -4119,22 +4119,22 @@
    "segment": "electric",
    "market": "EG",
    "engine": {
-    "name": "Single electric motor, 81.4 kWh Li-ion polymer battery",
+    "name": "Single electric motor",
     "displacement_cc": null,
     "displacement_l": null,
     "cylinders": null,
     "layout": null,
-    "fuel_type": "Electric",
+    "fuel_type": null,
     "hybrid": false
    },
    "power_kw": 160,
    "power_unit": "kW",
    "power_hp": null,
-   "power_note": "160 kW كما نشرتها Kia لوثيقة EV5 الرسمية (214 bhp) — نسخة 2WD ببطارية 81.4 kWh. موقع Kia مصر مش منشور فيه القوة لكل فئة؛ الفئة المصرية Air مسجلة على أساس نسخة 2WD طويلة المدى.",
+   "power_note": "160 kW كما نشرتها Kia لوثيقة EV5 الرسمية لفئة Air (214 bhp). موقع كيا مصر مش منشور فيه القوة لكل فئة، فالقوة مأخوذة من صفحة مواصفات Kia الرسمية للفئة Air. سعة البطارية ونوع الدفع مش منشورين لفئة Air المصرية، فمسجلين فاضي.",
    "torque_nm": 295,
-   "torque_note": "295 Nm كما نشرتها Kia (وثيقة EV5 الرسمية)",
+   "torque_note": "295 Nm كما نشرتها Kia في نفس جدول المواصفات لفئة Air",
    "transmission": null,
-   "drivetrain": "RWD (2WD)",
+   "drivetrain": null,
    "acceleration_0_100_s": null,
    "top_speed_kmh": null,
    "weight_kg": null,
@@ -4149,26 +4149,23 @@
    "price_note": "سعر فئة Air كما نشره كيا مصر على موقعه الرسمي (kia.com.eg).",
    "price_source_date": "2026-12-10",
    "dimensions_mm": null,
-   "image": "/downloads/car-kia-ev5.jpg",
+   "image": "/downloads/car-kia-ev5-air-eg.jpg",
    "sources": {
-    "engine.name": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/en_brochure/en_catalog_ev5.pdf",
+    "engine.name": "https://www.kia.com/uk/new-cars/ev5/specification/",
     "power_kw": "https://www.kia.com/uk/new-cars/ev5/specification/",
     "torque_nm": "https://www.kia.com/uk/new-cars/ev5/specification/",
-    "drivetrain": "https://www.kia.com/uk/new-cars/ev5/specification/",
     "price": "https://kia.com.eg/kia-ev5"
    },
    "source_dates": {
     "engine.name": "2026-12-10",
     "power_kw": "2026-12-10",
     "torque_nm": "2026-12-10",
-    "drivetrain": "2026-12-10",
     "price": "2026-12-10"
    },
    "evidence": {
-    "engine.name": "81.4 kWh Li-ion Polymer Battery ; Max. power, kW at rpm 160",
+    "engine.name": "Max. power, kW at rpm | 160, 5200 - 10200 (trim 'Air')",
     "power_kw": "Max. power, kW at rpm | 160, 5200 - 10200",
     "torque_nm": "Max. torque, Nm at rpm | 295, 5000",
-    "drivetrain": "Max. power (kW) 115 (2WD) 160 (2WD) / 195 (4WD)",
     "price": "Air (2,100,000 EGP) Earth (2,350,000 EGP) GT-line (2,600,000 EGP)"
    }
   }

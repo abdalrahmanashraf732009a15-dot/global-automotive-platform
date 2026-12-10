@@ -1,9 +1,9 @@
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import catalogue from '../../data/cars-pass.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
+import { carPhoto } from '@/lib/car-photos';
+import { BrandLogo } from '@/components/BrandLogo';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -54,30 +54,12 @@ function topMarques(cars: CarRow[], slots: number): string[] {
 /* The picture the catalogue holds for a car. The record's own file name, served
  * from /cars. A row with no picture keeps the card's missing-photo state rather
  * than borrowing another car's frame. */
-/* The files that are actually in public/cars, read at build time. A catalogue
- * row can name a picture the pipeline has not delivered yet, and a card that
- * takes such a path at face value renders a broken image; the list makes that
- * row fall back to the missing-photo panel instead. The same guard belongs on
- * the car page. */
-const CAR_FILES = new Set(
-  (() => {
-    try {
-      return readdirSync(join(process.cwd(), 'public', 'cars'));
-    } catch {
-      return [] as string[];
-    }
-  })(),
-);
-
+/* The picture comes from the one resolver: it tries the row's key as written,
+ * then the same stem with the pipeline's hash suffix, and returns nothing when
+ * the file is not there. A miss is the card's neutral placeholder, never a
+ * broken image, and never another car's frame. */
 function photoOf(car: CarRow) {
-  const file = car.image?.split('/').pop();
-  if (!file || !CAR_FILES.has(file)) return null;
-  return {
-    src: `/cars/${file}`,
-    alt: `${car.year} ${car.make} ${car.model}`,
-    width: 1440,
-    height: 810,
-  };
+  return carPhoto(car.image);
 }
 
 /* The price is the market's own figure with its own currency beside it, exactly
@@ -86,7 +68,8 @@ function photoOf(car: CarRow) {
  * published keeps the dash. */
 function priceOf(car: CarRow): { text: string; muted: boolean } | null {
   if (car.price_type === 'price_on_request') return { text: 'price_on_request', muted: true };
-  if (car.price_type !== 'starting_price' || car.price == null || !car.price_currency) return null;
+  const priced = car.price_type === 'starting_price' || car.price_type === 'list_price';
+  if (!priced || car.price == null || !car.price_currency) return null;
   return {
     text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.price_currency}`,
     muted: false,
@@ -165,6 +148,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* 01 — hero: the dark stage from the frame, with the car on the far side */}
       <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-media">
+            <picture>
+              <source
+                media="(max-width: 900px)"
+                sizes="100vw"
+                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
+                type="image/webp"
+              />
+              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
+              <img
+                className="hero-photo"
+                src={`${hero.desktop}.jpg`}
+                alt={t('hero.artAlt')}
+                width={1916}
+                height={821}
+                decoding="async"
+                fetchPriority="high"
+              />
+            </picture>
+          </div>
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{ui('heroEyebrow')}</p>
@@ -387,32 +390,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </ul>
           </div>
 
-          <div className="hero-media">
-            <picture>
-              <source
-                media="(max-width: 900px)"
-                sizes="100vw"
-                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
-                type="image/webp"
-              />
-              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
-              <img
-                className="hero-photo"
-                src={`${hero.desktop}.jpg`}
-                alt={t('hero.artAlt')}
-                width={1916}
-                height={821}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-          </div>
         </div>
       </section>
 
-      {/* Explore by brand: the frame's eight slots. The platform holds no logo
-          files and no licence to use the manufacturers' marks, so each slot is a
-          drawn monogram over the marque's name (owner decision, 2026-12-10). */}
+      {/* Explore by brand: the frame's eight slots. Each slot is the marque's own
+          vector mark from Wikimedia Commons, drawn in one ink; a marque with no
+          clean vector falls back to its name set as a wordmark. The licence table
+          records every file (owner decision, 2026-12-10). */}
       <section className="brandrow" aria-labelledby="brands-title">
         <div className="wrap">
           <h2 id="brands-title">{ui('brandsTitle')}</h2>
@@ -421,9 +405,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {brands.map((b) => (
               <li key={b}>
                 <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
-                  <span className="brand-glyph" aria-hidden="true">
-                    {b.slice(0, 1)}
-                  </span>
+                  <BrandLogo make={b} />
                   <span className="brand-name">{b}</span>
                 </Link>
               </li>

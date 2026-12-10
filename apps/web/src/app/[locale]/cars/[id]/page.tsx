@@ -7,7 +7,19 @@ import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import catalogue from '../../../../data/cars-pass.json';
+
+/* A car page can be reached from the catalogue band, whose rows carry their own
+ * picture key, and from the API catalogue, whose cars carry a make/model/year.
+ * Both go through one resolver: the catalogue key first, then the API entry, and
+ * nothing at all when neither holds a file, which draws the placeholder tile. */
+const PASS_ROWS = (catalogue as { cars: { id: string; image?: string | null }[] }).cars;
+function photoFor(v: { id: string } & Parameters<typeof vehiclePhoto>[0]) {
+  const row = PASS_ROWS.find((r) => r.id === v.id);
+  return (row ? carPhoto(row.image) : null) ?? vehiclePhoto(v);
+}
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -104,14 +116,14 @@ export default async function Car({ params }: P) {
         <figure className="cargallery">
           <div className="cargallery-main">
             <VehiclePhoto
-              photo={vehiclePhoto(v)}
+              photo={photoFor(v)}
               alt={`${v.year} ${v.make} ${v.model}`}
               make={v.make}
               model={v.model}
               missingLabel={t('galleryMissing')}
             />
           </div>
-          {vehiclePhoto(v) ? (
+          {photoFor(v) ? (
             <figcaption className="cargallery-note">{t('illustrative')}</figcaption>
           ) : null}
         </figure>
@@ -214,7 +226,7 @@ export default async function Car({ params }: P) {
               <li className="vehcard" key={x.id}>
                 <Link className="vehcard-media" href={`/${locale}/cars/${x.id}`}>
                   <VehiclePhoto
-                    photo={vehiclePhoto(x)}
+                    photo={photoFor(x)}
                     alt={`${x.year} ${x.make} ${x.model}`}
                     make={x.make}
                     model={x.model}

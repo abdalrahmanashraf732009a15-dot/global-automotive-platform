@@ -5485,3 +5485,152 @@ body:has(.hero) .top .inner {
     overflow: hidden;
   }
 }
+
+/* ---- ref-01 hero, the owner's own render (2026-12-10) ----
+ * The band is the render: 1916x821, placed full-bleed at its own aspect, so the
+ * picture runs edge to edge with no crop and no second copy behind it. The wash,
+ * the side fade and the bottom mask from the first pass are gone: they were the
+ * seam at x≈1327 and the reason the car read as pasted on. One image, one layer.
+ *
+ * The copy is measured off the frame rather than eyeballed: container left edge
+ * 160 at 1440 (a 1120 measure), headline box 356 wide with its top 114px under
+ * the band's top edge, 60px on a 0.73 line box, so three lines make 131px.
+ */
+@media (min-width: 901px) {
+  .hero {
+    position: relative;
+    display: block;
+    aspect-ratio: 1916 / 821;
+    min-height: 0;
+    padding: 0;
+    background: var(--gap-navy-800);
+    overflow: hidden;
+  }
+  body:has(.hero) .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: block;
+    max-width: 1120px;
+    min-height: 0;
+    height: 100%;
+    padding-block: 0;
+  }
+  /* Full bleed: the picture starts at the viewport's own left edge, not at the
+     container's, so the band is one photograph across the whole width. */
+  .hero-media {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    height: 100%;
+    z-index: 0;
+    margin: 0;
+    padding: 0;
+    align-self: auto;
+  }
+  .hero-media::after,
+  [dir='rtl'] .hero-media::after {
+    content: none;
+    display: none;
+    background: none;
+  }
+  .hero-media picture {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  .hero-media picture img.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    -webkit-mask-image: none;
+    mask-image: none;
+    -webkit-mask-composite: add;
+    mask-composite: add;
+  }
+  body:has(.hero) .hero-copy {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 460px;
+    max-width: 460px;
+    padding-top: 64px;
+    gap: 0;
+  }
+  .hero-copy .eyebrow {
+    display: inline-block;
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-copy h1 {
+    width: 400px;
+    margin: 19px 0 0;
+    font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
+    font-size: 48.5px;
+    line-height: 1.01;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .hero-copy h1 span {
+    display: block;
+  }
+  .hero-copy .lede {
+    width: 470px;
+    max-width: 470px;
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .hero-search {
+    width: 454px;
+    max-width: 454px;
+    margin: 24px 0 0;
+  }
+  .hero-copy .actions {
+    margin: 35px 0 0;
+  }
+  .hero-stats {
+    margin: 41px 0 0;
+  }
+}
+
+/* The brand band: eight marques, each its own mark in one ink, no ring around it.
+   The mark box is the frame's 34px tall slot; a wordmark takes a wider box than a
+   badge so the eight still sit on one line. */
+.brand-glyph,
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border: 0;
+  border-radius: 0;
+  color: #3d4a5c;
+  transition: color var(--gap-dur) var(--gap-ease);
+}
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  stroke: currentColor;
+}
+.brand-mark.is-wordmark {
+  width: 74px;
+}
+.brand-mark.is-text {
+  width: auto;
+  font-family: var(--gap-font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.brandrow a:hover .brand-mark {
+  color: var(--gap-accent);
+}

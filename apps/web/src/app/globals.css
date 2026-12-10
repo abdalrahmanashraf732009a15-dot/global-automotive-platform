@@ -4242,8 +4242,8 @@ body:has(.studio-app) {
   display: flex;
   align-items: center;
   gap: 30px;
-  margin-inline-start: clamp(24px, 9vw, 160px);
-  font-size: 14px;
+  margin-inline-start: clamp(24px, 11.7vw, 210px);
+  font-size: 15px;
   color: var(--gap-fg-inverse-dim);
 }
 .studio-bar-nav a {
@@ -4274,6 +4274,9 @@ body:has(.studio-app) {
   align-items: center;
   gap: 14px;
   margin-inline-start: auto;
+  /* The reference sets the account controls a few pixels above the bar's centre
+     line, the same way it sets the nav's underline under the word. */
+  transform: translateY(-6px);
 }
 .studio-avatar {
   position: relative;
@@ -4325,7 +4328,7 @@ body:has(.studio-app) {
   height: 34px;
   padding: 0 14px;
   border-radius: 8px;
-  background: var(--gap-accent);
+  background: var(--gap-studio-primary-fill);
   color: var(--gap-accent-ink);
   font-size: 12.5px;
   font-weight: 600;
@@ -4418,6 +4421,7 @@ body:has(.studio-app) {
 }
 .studio-col-left .studio-col-title:first-child {
   margin-top: 2px;
+  margin-bottom: -7px;
 }
 
 /* ---- Performance Impact Dashboard ---- */
@@ -4436,11 +4440,11 @@ body:has(.studio-app) {
   margin: 0 0 4px;
   font-size: 12.5px;
   line-height: 1.3;
-  color: var(--gap-fg-inverse);
+  color: var(--gap-studio-label);
 }
 .studio-metric-line b {
-  color: var(--gap-studio-value);
-  font-weight: 700;
+  color: var(--gap-studio-metric-value);
+  font-weight: 600;
 }
 .studio-track {
   display: block;
@@ -4529,8 +4533,8 @@ body:has(.studio-app) {
   cursor: pointer;
 }
 .studio-btn-solid {
-  background: var(--gap-accent);
-  border-color: var(--gap-accent);
+  background: var(--gap-studio-primary-fill);
+  border-color: var(--gap-studio-primary);
   color: var(--gap-accent-ink);
 }
 /* The reference gives the second action its own cyan: it is the workshop path,
@@ -4544,8 +4548,8 @@ body:has(.studio-app) {
    blue so the row still reads as the reference's two actions, and says why it is
    inert in its title. */
 .studio-btn[aria-disabled='true'] {
-  background: var(--gap-accent);
-  border-color: var(--gap-accent);
+  background: var(--gap-studio-primary);
+  border-color: var(--gap-studio-primary);
   border-style: solid;
   color: var(--gap-accent-ink);
   opacity: 0.72;
@@ -4591,7 +4595,7 @@ body:has(.studio-app) {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: scale(1.1);
+  transform: scale(1.03) translateX(-2.5%);
   transform-origin: 50% 48%;
 }
 .studio-stage-top {
@@ -4720,7 +4724,7 @@ body:has(.studio-app) {
   white-space: nowrap;
 }
 .studio-viewbar li.on {
-  background: var(--gap-accent);
+  background: var(--gap-studio-primary);
   color: var(--gap-accent-ink);
   font-weight: 600;
 }
@@ -4947,8 +4951,8 @@ body:has(.studio-app) {
   color: var(--gap-accent-ink);
 }
 .studio-check.on {
-  background: var(--gap-accent);
-  border-color: var(--gap-accent);
+  background: var(--gap-studio-primary);
+  border-color: var(--gap-studio-primary);
 }
 
 /* ---- The one disclosure line under the screen ---- */

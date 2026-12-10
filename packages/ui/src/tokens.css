@@ -49,8 +49,13 @@
   --gap-studio-line-2: rgb(255 255 255 / 16%); /* edge of a control */
   --gap-studio-cyan: #28c8e5; /* the parts-and-workshop action; ink 11.6:1 on it */
   --gap-studio-cyan-ink: #04222b; /* 11.6:1 on --gap-studio-cyan */
-  --gap-studio-value: #4f9dff; /* a measured value on a studio card: 5.9:1 on #16233A */
-  --gap-studio-note: #5fb0e8; /* the caption under a value: 5.6:1 on #16233A */
+  --gap-studio-primary: #266ae9; /* the studio's primary action, top of the reference button */
+  --gap-studio-primary-deep: #1f6cf9; /* the bottom of the same button: it is a soft vertical gradient */
+  --gap-studio-primary-fill: linear-gradient(180deg, #266ae9, #1f6cf9);
+  --gap-studio-value: #4f9dff; /* the accent on a studio card: 5.9:1 on #16233A */
+  --gap-studio-metric-value: #e8eef5; /* a measured value: 12.2:1 on #1C2A3B */
+  --gap-studio-label: #93a0b3; /* the label beside a value: 5.9:1 on #1C2A3B */
+  --gap-studio-note: #3ecf8e; /* the caption under a value: 8.4:1 on #1C2A3B */
   --gap-studio-track: #2b3b4b; /* the unfilled part of a metric bar */
   --gap-studio-metric: linear-gradient(90deg, #2f6bd8, #35c2e8); /* a metric bar */
 

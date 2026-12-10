@@ -36,7 +36,8 @@ const slug = (s) =>
 
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
 const rows = data.cars.filter((c) => c.catalogue_eligible !== false);
-const withYear = rows.filter((c) => typeof c.year === 'number');
+/* 0007 made the model year nullable, so a record without one is imported with
+   NULL instead of being dropped: an absent year is a lawful state. */
 const withoutYear = rows.filter((c) => typeof c.year !== 'number');
 
 const client = new pg.Client({ connectionString: url });
@@ -75,6 +76,7 @@ async function model(brandId, name, bodyStyle) {
   );
 }
 async function generation(modelId, code, startYear) {
+  /* start_year is nullable since 0007: a record without a year passes null. */
   const existing = await client.query(
     'SELECT id FROM generations WHERE model_id = $1 AND code = $2 LIMIT 1',
     [modelId, code],
@@ -92,7 +94,7 @@ async function market(code, name) {
 }
 async function productionYear(generationId, marketId, year) {
   const existing = await client.query(
-    'SELECT id FROM production_years WHERE generation_id = $1 AND market_id = $2 AND model_year = $3 LIMIT 1',
+    'SELECT id FROM production_years WHERE generation_id = $1 AND market_id = $2 AND model_year IS NOT DISTINCT FROM $3 LIMIT 1',
     [generationId, marketId, year],
   );
   if (existing.rows[0]) return existing.rows[0].id;
@@ -148,7 +150,7 @@ async function engine(r) {
       trunc(r.engine?.layout ?? null, 30),
       r.engine?.cylinders ?? null,
       r.engine?.displacement_cc ?? null,
-      trunc(r.fuel_type ?? r.engine?.fuel_type ?? null, 30),
+      trunc(r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null, 30),
     ],
   );
 }
@@ -186,39 +188,70 @@ async function drivetrain(r) {
   ]);
 }
 
+/* A configuration that is already there is reused, so a second run over the same
+   database changes nothing instead of failing on uq_vehicle_config. */
+async function configuration(tr, ec, tx, dt, r) {
+  const existing = await client.query(
+    `SELECT id FROM vehicle_configurations
+     WHERE trim_id = $1 AND engine_configuration_id = $2 AND transmission_id = $3 AND drivetrain_id = $4
+     LIMIT 1`,
+    [tr, ec, tx, dt],
+  );
+  if (existing.rows[0]) return { id: existing.rows[0].id, created: false };
+  const { price, cur, type } = priceOf(r);
+  const row = await client.query(
+    `INSERT INTO vehicle_configurations
+       (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
+        price_amount, price_currency, price_type, acceleration_0_100_s)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+    [tr, ec, tx, dt, price, cur, type, r.acceleration_0_100_s ?? null],
+  );
+  return { id: row.rows[0].id, created: true };
+}
+
 const imported = [];
-for (const r of withYear) {
+const priceDropped = [];
+let created = 0;
+
+/* A price is an amount, a currency and a meaning, or it is nothing (0006). A
+   record stating half of one is imported without a price and listed, instead of
+   failing the whole car or storing a number with no currency beside it. */
+function priceOf(r) {
+  const { price, price_currency: cur, price_type: type } = r;
+  if (price == null && cur == null && type == null) return { price: null, cur: null, type: null };
+  if (type === 'price_on_request' && price == null) return { price: null, cur: null, type };
+  if ((type === 'starting_price' || type === 'list_price') && price != null && cur != null) {
+    return { price, cur, type };
+  }
+  priceDropped.push({ id: r.id, price, price_currency: cur ?? null, price_type: type ?? null });
+  return { price: null, cur: null, type: null };
+}
+/* A record the database refuses is listed with the database's own words, never
+   dropped quietly: the review report shows what did not land and why. */
+const refused = [];
+for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
     const br = await brand(r.make, mf);
-    const md = await model(br, r.model, r.body_type ?? null);
-    const gen = await generation(md, shortCode(`gen-${r.model}-${r.year}`, 30), r.year);
+    const md = await model(br, r.model, r.body_type_canonical ?? r.body_type ?? null);
+    const gen = await generation(
+      md,
+      shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
+      r.year ?? null,
+    );
     const mk = await market(r.market, r.market);
-    const py = await productionYear(gen, mk, r.year);
+    const py = await productionYear(gen, mk, r.year ?? null);
     const tr = await trim(py, r.trim);
     const en = await engine(r);
     const ec = await engineConfig(en, r);
     const tx = await transmission(r);
     const dt = await drivetrain(r);
-    await client.query(
-      `INSERT INTO vehicle_configurations
-         (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
-          price_amount, price_currency, price_type, acceleration_0_100_s)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [
-        tr,
-        ec,
-        tx,
-        dt,
-        r.price ?? null,
-        r.price_currency ?? null,
-        r.price_type ?? null,
-        r.acceleration_0_100_s ?? null,
-      ],
-    );
+    const cfg = await configuration(tr, ec, tx, dt, r);
+    if (cfg.created) created += 1;
     imported.push(r.id);
   } catch (e) {
-    console.error('FAILED', r.id, e.message, 'column:', e.column ?? '?', 'table:', e.table ?? '?');
+    refused.push({ id: r.id, reason: e.message.split('\n')[0] });
+    console.error('FAILED', r.id, e.message.split('\n')[0]);
   }
 }
 
@@ -237,12 +270,17 @@ const report = {
   },
   eligible: rows.length,
   imported: imported.length,
-  excluded_no_model_year: withoutYear.map((r) => ({ id: r.id, make: r.make, model: r.model })),
+  configurations_created: created,
+  /* Kept as information, not as a filter: these rows are imported with a NULL
+     model year. */
+  imported_without_model_year: withoutYear.length,
+  price_not_stored: priceDropped,
+  refused,
   database: totals.rows[0],
 };
 writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));
 console.log(JSON.stringify(report.database));
 console.log(
-  `imported ${report.imported} of ${report.eligible} eligible; ${withoutYear.length} excluded for having no model year`,
+  `imported ${report.imported} of ${report.eligible} eligible; ${withoutYear.length} of them state no model year (NULL)`,
 );
 await client.end();

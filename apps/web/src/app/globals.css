@@ -6843,3 +6843,289 @@ body:has(.car-provenance) .site-foot {
     display: none;
   }
 }
+
+/* ---- Page 06: the workshops directory ----
+ * The reference's frame: a filter row over the whole content width, a rail on
+ * the reading side and a three-up grid of cards. The records behind it are
+ * empty, so the results area holds one honest panel and the pager stays away
+ * until there is more than one page to page through. */
+.ws-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 130px minmax(0, 1.6fr) auto auto auto;
+  align-items: end;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 16px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.ws-field,
+.ws-search {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ws-field > span,
+.ws-search > .ws-sr {
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.ws-field select,
+.ws-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: inherit;
+  font-size: 16px;
+}
+.ws-search input::placeholder {
+  color: var(--gap-fg-dim);
+}
+.ws-go,
+.ws-map {
+  min-height: 44px;
+}
+.ws-count {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+  white-space: nowrap;
+}
+.ws-count b {
+  font-size: var(--gap-text-lg);
+  color: var(--gap-navy-800);
+}
+.ws-note {
+  margin: 10px 0 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.ws-layout {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin: 24px 0 0;
+}
+.ws-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.ws-rail > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.ws-rail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ws-rail-head h2 {
+  margin: 0;
+  font-size: var(--gap-text-base);
+  color: var(--gap-navy-800);
+}
+.ws-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gap-accent-text);
+  font: 600 var(--gap-text-xs) var(--w-font-body);
+  cursor: pointer;
+}
+.ws-group {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ws-group h3 {
+  margin: 0 0 4px;
+  font: 600 var(--gap-text-sm) var(--w-font-body);
+  color: var(--gap-navy-800);
+}
+.ws-check {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+  cursor: pointer;
+}
+.ws-check span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ws-check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gap-accent);
+}
+.ws-results {
+  min-width: 0;
+}
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.ws-card-media {
+  aspect-ratio: 16 / 10;
+  background: var(--gap-surface-2);
+}
+.ws-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ws-card-media-none {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gap-surface-2);
+}
+.ws-card-body {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px 16px;
+}
+.ws-card-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-accent-text);
+}
+.ws-card-rating {
+  color: var(--gap-fg-dim);
+}
+.ws-card-body h3 {
+  margin: 0;
+  font-size: var(--gap-text-base);
+  color: var(--gap-navy-800);
+}
+.ws-card-place,
+.ws-card-slot {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.ws-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.ws-card-tags span {
+  padding: 3px 8px;
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface-2);
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.ws-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ws-card-actions .btn {
+  flex: 1;
+  justify-content: center;
+}
+.ws-empty {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.ws-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+.ws-pager ol {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-page {
+  min-width: 34px;
+  min-height: 34px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg-dim);
+  font: 600 var(--gap-text-sm) var(--w-font-body);
+  cursor: pointer;
+}
+.ws-page-on {
+  border-color: var(--gap-accent);
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+}
+@media (max-width: 1080px) {
+  .ws-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-search {
+    grid-column: 1 / -1;
+  }
+  .ws-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .ws-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  /* Two columns of 44px controls plus the count line ran past a 390 phone, so
+     the row goes single-column before it can overflow. */
+  .ws-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-count {
+    white-space: normal;
+  }
+}

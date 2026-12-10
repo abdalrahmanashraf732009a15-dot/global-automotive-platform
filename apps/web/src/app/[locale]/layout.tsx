@@ -106,6 +106,12 @@ export default async function LocaleLayout({
     ui: (messages as Record<string, unknown>).ui,
     admin: (messages as Record<string, unknown>).admin,
     states: (messages as Record<string, unknown>).states,
+    /* The workshops directory filters in the browser, so its own strings have
+       to reach it; the rest of `pages` stays on the server. */
+    pages: {
+      workshops: ((messages as Record<string, unknown>).pages as Record<string, unknown>)
+        ?.workshops,
+    },
   };
   const m = messages as unknown as Messages;
   const w = m.werks;

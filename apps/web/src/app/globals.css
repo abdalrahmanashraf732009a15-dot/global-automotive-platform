@@ -6467,3 +6467,194 @@ body:has(.marketgrid) .sec {
     min-height: 220px;
   }
 }
+
+/* ---- Car detail (design page 05) ----
+ * Breadcrumb, the model line with its body-type pill, the render beside the price
+ * rail, the figure tiles and the fact tables. Every number here is a catalogue
+ * field; a field the record does not hold prints "Not available" instead of a
+ * figure, and no rating or finance row is drawn because no source stands behind
+ * one.
+ */
+.car-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.car-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.car-crumbs a:hover {
+  color: var(--gap-accent-text);
+}
+.car-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.car-head h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 34px);
+}
+.car-year {
+  margin-inline-start: 8px;
+  color: var(--gap-fg-dim);
+  font-weight: 600;
+}
+.car-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+}
+.car-sub {
+  margin: 6px 0 18px;
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+}
+.car-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+.car-gallery {
+  margin: 0;
+}
+.car-gallery-main {
+  overflow: hidden;
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-navy-800);
+}
+.car-gallery-main img,
+.car-gallery-main .vphoto-missing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.car-gallery-note {
+  margin: 8px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.car-rail {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+  box-shadow: var(--gap-shadow-sm);
+}
+.car-price {
+  margin: 0;
+  font-family: var(--w-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gap-navy-800);
+}
+.car-price-note {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.car-actions {
+  display: grid;
+  gap: 8px;
+}
+.car-actions .btn {
+  justify-content: center;
+}
+.btn.cyan {
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.btn.cyan:hover {
+  background: var(--gap-accent-soft-line);
+}
+.car-rail-line {
+  margin: 0;
+  font-size: var(--gap-text-sm);
+}
+.car-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.car-tiles li {
+  padding: 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  text-align: center;
+}
+.car-tiles b {
+  display: block;
+  font-size: 20px;
+  color: var(--gap-navy-800);
+}
+.car-tiles b small {
+  margin-inline-start: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gap-fg-dim);
+}
+.car-tiles span {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.car-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+.car-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gap-line);
+}
+.car-facts dt {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+}
+.car-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.car-sources {
+  margin: 24px 0 0;
+}
+.car-sources ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: var(--gap-text-sm);
+}
+.car-sources li {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1080px) {
+  .car-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .car-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .car-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

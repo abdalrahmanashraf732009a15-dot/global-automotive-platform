@@ -110,7 +110,7 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
   const marques = new Set<string>();
   const bodies = new Set<string>();
   const take = (test: (c: CarRow) => boolean, uniqueMarque: boolean, uniqueShape = true) => {
-    if (chosen.length >= slots) return;
+    if (chosen.length >= slots) return false;
     const pool = cars.filter(
       (c) =>
         !chosen.includes(c) &&
@@ -122,21 +122,23 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
        but never at the cost of the variety: a shape only another market holds
        is still taken, and shows its own currency. */
     const hit = pool.find((c) => c.price_currency === 'EGP') ?? pool[0];
-    if (hit) {
-      chosen.push(hit);
-      marques.add(hit.make);
-      bodies.add(bodyKey(hit));
-    }
+    if (!hit) return false;
+    chosen.push(hit);
+    marques.add(hit.make);
+    bodies.add(bodyKey(hit));
+    return true;
   };
   /* One shape each: the first shape prefers an electrified car, then the other
      bodies follow, so four cards are four different kinds of car. */
   for (const shape of SHAPES) take(shape.test, true);
-  /* Fill any slot a shape could not fill, still on a new shape and a new marque. */
-  while (chosen.length < slots) take(() => true, true, true);
+  /* Fill any slot a shape could not fill, still on a new shape and a new marque.
+     Each loop stops the moment a pass finds nothing to add: a pass that cannot
+     add is the end of the catalogue's variety, not a reason to try again. */
+  while (chosen.length < slots && take(() => true, true, true));
   /* Then a repeated marque, then a repeated shape, only if the catalogue is too
      narrow to do better. */
-  while (chosen.length < slots) take(() => true, false, true);
-  while (chosen.length < slots) take(() => true, false, false);
+  while (chosen.length < slots && take(() => true, false, true));
+  while (chosen.length < slots && take(() => true, false, false));
   return chosen.slice(0, slots);
 }
 

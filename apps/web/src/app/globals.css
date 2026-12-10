@@ -5572,7 +5572,7 @@ body:has(.hero) .top .inner {
     font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
     font-size: 48.5px;
     line-height: 1.01;
-    letter-spacing: 0;
+    letter-spacing: -0.008em;
     text-transform: uppercase;
     font-weight: 700;
   }

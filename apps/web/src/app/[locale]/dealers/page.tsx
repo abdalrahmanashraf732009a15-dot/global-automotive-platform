@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
-import { StateBlock } from '@/components/StateBlock';
+import { DealersBrowser } from '@/components/DealersBrowser';
+import { DEALERS } from '@/lib/dealers';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -26,11 +27,18 @@ export async function generateMetadata({
  * The owner's audit of 2026-12-09 asked for exactly this, and for the page to
  * stay out of the index until it has a record to show.
  */
+/**
+ * Dealers & Showrooms (design page 9).
+ *
+ * The reference's frame around the collected official locator rows: the filter
+ * row, the rail, the three-up cards and the pager. The collection carries no
+ * rating, no distance, no photograph and no stock count, so none of those is
+ * drawn, and the count is the number of rows that pass the filters.
+ */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.dealers');
-  const state = t.raw('state') as { title: string; body: string };
 
   return (
     <PageShell>
@@ -43,18 +51,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h1>{t('title')}</h1>
       <p className="lead">{t('lead')}</p>
 
-      <div className="sect-main sect-solo">
-        <StateBlock kind="empty" title={state.title} body={state.body} />
-        <p className="sect-note">{t('stateNote')}</p>
-        <div className="state-actions">
-          <Link className="btn primary" href={`/${locale}/cars`}>
-            {t('ctaCars')}
-          </Link>
-          <Link className="btn ghost" href={`/${locale}/studio`}>
-            {t('ctaStudio')}
-          </Link>
-        </div>
-      </div>
+      <DealersBrowser dealers={DEALERS} />
     </PageShell>
   );
 }

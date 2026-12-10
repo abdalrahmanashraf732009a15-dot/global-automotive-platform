@@ -796,7 +796,41 @@
       },
       "stateNote": "The structure is ready for them: name, address, marques, and after-sales services.",
       "ctaCars": "Browse the catalogue",
-      "ctaStudio": "Open the studio"
+      "ctaStudio": "Open the studio",
+      "city": "City",
+      "anyCity": "Any city",
+      "kind": {
+        "dealer": "Dealer",
+        "service_centre": "Service centre",
+        "both": "Dealer & service centre"
+      },
+      "kindAll": "All types",
+      "brand": "Brand",
+      "anyBrand": "Any brand",
+      "search": "Search",
+      "searchPlaceholder": "Search by dealership name, brand, or location…",
+      "searchButton": "Search",
+      "countLabel": "dealerships listed",
+      "viewOnMap": "View on map",
+      "mapNote": "The map appears once a dealership with published coordinates is listed.",
+      "railTitle": "Filter dealerships",
+      "reset": "Reset filters",
+      "groupKind": "Dealership category",
+      "groupBrands": "Brands carried",
+      "railNote": "Every row comes from the brand's own official locator, and the source link on each card opens that page.",
+      "hours": "Open {hours}",
+      "viewSource": "Official page",
+      "pagerLabel": "Result pages",
+      "previous": "Previous",
+      "next": "Next",
+      "service": {
+        "new_cars": "New cars",
+        "used_cars": "Used cars",
+        "servicing": "Servicing",
+        "parts": "Spare parts",
+        "test_drive": "Test drive",
+        "finance": "Finance"
+      }
     },
     "garage": {
       "title": "My Garage",

@@ -21,6 +21,10 @@ export interface VehicleSummary {
   transmissionType?: string | null;
   transmissionGears?: number | null;
   drivetrainName?: string | null;
+  priceAmount?: number | null;
+  priceCurrency?: string | null;
+  priceType?: string | null;
+  acceleration0To100?: number | null;
 }
 export interface VehicleDetail extends VehicleSummary {
   engine: Record<string, number | string | null>;

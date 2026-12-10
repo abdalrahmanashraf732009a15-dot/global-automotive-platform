@@ -53,7 +53,8 @@ py.model_year AS year, t.name AS trim, vm.body_style, mk.code AS market,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
 e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
-tr.type AS trans_type, tr.gears, dt.name AS drive_name`;
+tr.type AS trans_type, tr.gears, dt.name AS drive_name,
+vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s`;
 
 /* The joins the summary columns read. They hang off vehicle_configurations, whose
    three references are NOT NULL, so they narrow nothing: a configuration always
@@ -92,6 +93,13 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   trans_type: Transmissions['type'];
   gears: Transmissions['gears'];
   drive_name: Drivetrains['name'];
+  /* The price is an amount with a currency and a meaning, or nothing at all; the
+     database refuses a half price (migration 0006). Null here means the record
+     states none. */
+  price_amount: Selectable<VehicleConfigurations>['price_amount'];
+  price_currency: Selectable<VehicleConfigurations>['price_currency'];
+  price_type: Selectable<VehicleConfigurations>['price_type'];
+  acceleration_0_100_s: Selectable<VehicleConfigurations>['acceleration_0_100_s'];
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -117,6 +125,10 @@ function toSummary(r: SummaryRow): VehicleSummary {
     transmissionType: r.trans_type,
     transmissionGears: r.gears,
     drivetrainName: r.drive_name,
+    priceAmount: num(r.price_amount),
+    priceCurrency: r.price_currency,
+    priceType: r.price_type,
+    acceleration0To100: num(r.acceleration_0_100_s),
   };
 }
 

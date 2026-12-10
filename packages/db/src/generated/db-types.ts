@@ -754,12 +754,16 @@ export interface Vehicle3dModels {
 }
 
 export interface VehicleConfigurations {
+  acceleration_0_100_s: number | null;
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
   drivetrain_id: string;
   engine_configuration_id: string;
   id: Generated<string>;
   is_default: Generated<boolean>;
+  price_amount: Numeric | null;
+  price_currency: string | null;
+  price_type: string | null;
   source_id: string | null;
   transmission_id: string;
   trim_id: string;

@@ -1,0 +1,20 @@
+applied 0001_baseline_v1.3.1.sql
+applied 0002_auth_sessions_and_roles.sql
+applied 0003_spec_block_uniqueness.sql
+applied 0004_s04_enforcement.sql
+applied 0005_s04_fitment_consistency.sql
+applied 0006_vehicle_price_and_acceleration.sql
+
+columns 0006 added: vehicle_configurations.acceleration_0_100_s numeric null=YES, vehicle_configurations.price_amount numeric null=YES, vehicle_configurations.price_currency character null=YES, vehicle_configurations.price_type text null=YES
+columns 0006 removed: 0
+constraints 0006 added: vehicle_configurations vehicle_configurations_acceleration_check, vehicle_configurations vehicle_configurations_price_complete_check, vehicle_configurations vehicle_configurations_price_type_check
+constraints 0006 removed: 0
+
+after Down Migration, schema identical to before 0006: true
+ROLLBACK OK
+
+projection rows:
+  {"trim":"Base","make":"Testa","model":"Model A","year":2025,"market":"US","verificationStatus":"unverified","displacementCc":1998,"fuelType":"petrol","cylinders":4,"powerHp":"204.0","powerKw":"150.0","torqueNm":"320.0","transmissionType":"automatic","transmissionGears":8,"drivetrainName":"Rear-wheel drive","priceAmount":"32500.00","priceCurrency":"USD","priceType":"list_price","acceleration0To100":"7.40"}
+  {"trim":"Sport","make":"Testa","model":"Model A","year":2025,"market":"US","verificationStatus":"unverified","displacementCc":2995,"fuelType":"petrol","cylinders":6,"powerHp":"374.0","powerKw":"275.0","torqueNm":"500.0","transmissionType":"automatic","transmissionGears":8,"drivetrainName":"Rear-wheel drive","priceAmount":null,"priceCurrency":null,"priceType":null,"acceleration0To100":null}
+
+PROJECTION OK: the figures the record carries come back, the ones it does not are null

@@ -31,6 +31,25 @@ export class VehicleSummary {
   @ApiPropertyOptional({ type: String, nullable: true }) transmissionType?: string | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) transmissionGears?: number | null;
   @ApiPropertyOptional({ type: String, nullable: true }) drivetrainName?: string | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'The figure the source record states, in priceCurrency. Null when it states none.',
+  })
+  priceAmount?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) priceCurrency?: string | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'starting_price | list_price | price_on_request',
+  })
+  priceType?: string | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'Seconds, 0-100 km/h, as the source record states it',
+  })
+  acceleration0To100?: number | null;
 }
 
 export class VehicleSource {

@@ -9,7 +9,7 @@ import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
-import catalogue from '../../../../data/cars-pass.json';
+import { CATALOGUE as catalogue } from '@/lib/catalogue';
 
 /* A car page can be reached from the catalogue band, whose rows carry their own
  * picture key, and from the API catalogue, whose cars carry a make/model/year.

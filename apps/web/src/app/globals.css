@@ -562,6 +562,12 @@ svg {
   display: grid;
   gap: 10px;
   width: 100%;
+  /* A grid item's automatic minimum is its content's min-content width, and the
+     search field's input carries the browser's default 20-character size, so in
+     Arabic at 390 the field grew to 362px inside a 294px column and hung 27px
+     past the page edge. The items may shrink now; the input inside the field
+     already carries min-width: 0. */
+  min-width: 0;
   padding: 12px;
   border: 1px solid rgb(255 255 255 / 13%);
   border-radius: var(--gap-radius-lg);
@@ -570,6 +576,8 @@ svg {
 .hs-q {
   display: flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   gap: 10px;
   min-height: 46px;
   padding: 0 14px;

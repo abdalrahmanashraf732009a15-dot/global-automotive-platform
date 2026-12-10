@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import catalogue from '../../../../data/cars-pass.json';
+import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { CompareBoard } from '@/components/CompareBoard';
 import { carPhoto } from '@/lib/car-photos';
 import PageShell from '@/components/PageShell';

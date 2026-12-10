@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
-import catalogue from '../../../data/cars-pass.json';
+import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { carPhoto } from '@/lib/car-photos';
 
 /* The same 54-record catalogue the grid, the compare board and the car pages read,

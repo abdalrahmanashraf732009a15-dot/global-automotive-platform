@@ -16,7 +16,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'studio' });
-  return { description: t('description') };
+  /* The studio is experimental and stays out of the index until it passes the
+     owner's launch conditions (licensed 3D assets, fitment rules, E2E in both
+     locales, visual review, owner sign-off). */
+  return { description: t('description'), robots: { index: false, follow: false } };
 }
 
 /* Every mark on the studio screen is drawn here from one 24x24 grid: the

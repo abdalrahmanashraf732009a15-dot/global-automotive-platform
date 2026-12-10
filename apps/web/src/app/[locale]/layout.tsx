@@ -121,16 +121,14 @@ export default async function LocaleLayout({
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
   const otherDir = other === 'ar' ? 'rtl' : 'ltr';
-  /* The bar the owner's reference draws, in its order: the eight places a
-     visitor goes, Community included (owner decision, 2026-12-10, superseding
-     the earlier note that left it out). The route exists, so the link leads
-     somewhere: it states plainly that the community has not opened yet. */
+  /* Only the sections that are complete enough to open. The garage and compare
+     are deferred and the studio is experimental, so none of the three sits in
+     the bar; every item here leads to a route that exists and says something
+     true (owner decisions, 2026-12-10: garage and compare deferred, studio out
+     of the main navigation). The routes themselves stay reachable by URL. */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
-    { href: `/${locale}/cars/compare`, label: w.nav.compare },
-    { href: `/${locale}/garage`, label: w.nav.garage },
-    { href: `/${locale}/studio`, label: w.nav.customization },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
     { href: `/${locale}/dealers`, label: w.nav.dealers },
     { href: `/${locale}/community`, label: w.nav.community },

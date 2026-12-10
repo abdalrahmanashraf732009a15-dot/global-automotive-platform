@@ -727,7 +727,13 @@
       "groups": [
         {
           "title": "Sections",
-          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
+          "items": [
+            "Profile",
+            "Security",
+            "Preferences",
+            "Notifications",
+            "Privacy"
+          ]
         }
       ],
       "state": {
@@ -743,7 +749,7 @@
   "ui": {
     "heroTitle1": "Drive",
     "heroTitle2": "the unforgettable.",
-    "heroLede": "Discover, compare, customise and experience the future of automotive.",
+    "heroLede": "Discover, Compare, Customize and Experience the Future of Automotive.",
     "searchLabel": "Find a car",
     "searchMake": "Make",
     "searchBody": "Body",
@@ -937,9 +943,20 @@
     "saveBuild": "Save Build to My Garage",
     "findWorkshop": "Find Workshop & Order Parts",
     "customTitle": "Customization Studio",
-    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
+    "tabs": [
+      "Exterior",
+      "Wheels",
+      "Aero Kit",
+      "Interior",
+      "Performance"
+    ],
     "paintTitle": "Exterior Paint & Finish",
-    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
+    "finishes": [
+      "Matte",
+      "Metallic",
+      "Gloss",
+      "Carbon Wrap"
+    ],
     "colours": [
       {
         "name": "Electric Blue",
@@ -1034,8 +1051,20 @@
     ],
     "configurator": "3D Real-time Configurator",
     "stageNote": "360° Interactive View",
-    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
-    "modes": ["Studio", "Night", "Track"],
+    "views": [
+      "Front",
+      "3/4 View",
+      "Side",
+      "Rear",
+      "Top",
+      "Interior",
+      "X-Ray"
+    ],
+    "modes": [
+      "Studio",
+      "Night",
+      "Track"
+    ],
     "modelName": "Aero-GT EV"
   }
 }

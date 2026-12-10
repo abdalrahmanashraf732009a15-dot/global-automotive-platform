@@ -25,7 +25,13 @@ export type FeaturedItem = {
   body: string | null;
   powerHp: number | null;
   zeroToHundred: number | null;
+  /** Second chip's fallbacks, in order, so the chip is never a bare dash when
+   *  the record holds anything usable for it. */
   drive: string | null;
+  engine: string | null;
+  fuel: string | null;
+  /** Third chip, and the slot under it: the figure with its own currency, or the
+   *  words "Price on request" when the maker publishes no figure. */
   price: { text: string; muted: boolean } | null;
 };
 
@@ -158,7 +164,7 @@ export function FeaturedVehicles({
                       <span dir="ltr">
                         {v.zeroToHundred !== null
                           ? `${v.zeroToHundred} ${labels.unitSeconds} ${labels.zeroToHundred}`
-                          : DASH}
+                          : (v.drive ?? v.engine ?? v.fuel ?? DASH)}
                       </span>
                     </li>
                     <li>
@@ -179,7 +185,7 @@ export function FeaturedVehicles({
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span dir="ltr">{v.drive ?? DASH}</span>
+                      <span dir="ltr">{v.price ? v.price.text : labels.priceOnRequest}</span>
                     </li>
                   </ul>
                   <div className="vehcard-slot">
@@ -188,7 +194,7 @@ export function FeaturedVehicles({
                       dir="ltr"
                     >
                       {!v.price
-                        ? DASH
+                        ? labels.priceOnRequest
                         : v.price.text === 'price_on_request'
                           ? labels.priceOnRequest
                           : v.price.text}

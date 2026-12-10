@@ -23,6 +23,9 @@ type CarRow = {
   trim: string;
   year: number;
   body: string;
+  /** The catalogue's own classification, which the tab and the band both read. */
+  body_type: string | null;
+  segment: string | null;
   market: string;
   engine: { name?: string | null } | null;
   power_hp: number | null;
@@ -89,13 +92,31 @@ const SHAPES: { name: string; test: (c: CarRow) => boolean }[] = [
   { name: 'sedan', test: (c) => /sedan/i.test(c.body ?? '') },
 ];
 
+/* The shape a card shows, as the catalogue records it. The band's rule is that no
+ * two cards show the same shape, so the row reads as four different cars rather
+ * than four SUVs: the body type decides, never the name. */
+function bodyKey(car: CarRow): string {
+  const b = `${car.body_type ?? ''} ${car.body ?? ''}`.toLowerCase();
+  if (b.includes('suv') || b.includes('crossover')) return 'suv';
+  if (b.includes('mpv') || b.includes('minivan') || b.includes('van')) return 'mpv';
+  if (b.includes('coupe') || b.includes('convertible') || b.includes('roadster')) return 'coupe';
+  if (b.includes('hatch')) return 'hatchback';
+  if (b.includes('sedan') || b.includes('saloon')) return 'sedan';
+  return b.trim() || 'other';
+}
+
 function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
   const chosen: CarRow[] = [];
   const marques = new Set<string>();
-  const take = (test: (c: CarRow) => boolean, uniqueMarque: boolean) => {
+  const bodies = new Set<string>();
+  const take = (test: (c: CarRow) => boolean, uniqueMarque: boolean, uniqueShape = true) => {
     if (chosen.length >= slots) return;
     const pool = cars.filter(
-      (c) => !chosen.includes(c) && test(c) && (!uniqueMarque || !marques.has(c.make)),
+      (c) =>
+        !chosen.includes(c) &&
+        test(c) &&
+        (!uniqueMarque || !marques.has(c.make)) &&
+        (!uniqueShape || !bodies.has(bodyKey(c))),
     );
     /* Within a shape the row prefers the market the other cards are priced in,
        but never at the cost of the variety: a shape only another market holds
@@ -104,13 +125,18 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
     if (hit) {
       chosen.push(hit);
       marques.add(hit.make);
+      bodies.add(bodyKey(hit));
     }
   };
+  /* One shape each: the first shape prefers an electrified car, then the other
+     bodies follow, so four cards are four different kinds of car. */
   for (const shape of SHAPES) take(shape.test, true);
-  /* Fill any slot a shape could not fill, still avoiding a repeated marque. */
-  while (chosen.length < slots) take(() => true, true);
-  /* Only if the catalogue is too narrow on marques does a marque repeat. */
-  while (chosen.length < slots) take(() => true, false);
+  /* Fill any slot a shape could not fill, still on a new shape and a new marque. */
+  while (chosen.length < slots) take(() => true, true, true);
+  /* Then a repeated marque, then a repeated shape, only if the catalogue is too
+     narrow to do better. */
+  while (chosen.length < slots) take(() => true, false, true);
+  while (chosen.length < slots) take(() => true, false, false);
   return chosen.slice(0, slots);
 }
 
@@ -140,7 +166,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     photo: photoOf(car),
     powerHp: car.power_hp ?? car.power_hp_display ?? null,
     zeroToHundred: car.acceleration_0_100_s,
-    drive: car.drivetrain ?? car.engine?.name ?? car.fuel_type ?? null,
+    drive: car.drivetrain ?? null,
+    engine: car.engine?.name ?? null,
+    fuel: car.fuel_type ?? null,
     price: priceOf(car),
   }));
 
@@ -162,7 +190,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 src={`${hero.desktop}.jpg`}
                 alt={t('hero.artAlt')}
                 width={1916}
-                height={821}
+                height={766}
                 decoding="async"
                 fetchPriority="high"
               />

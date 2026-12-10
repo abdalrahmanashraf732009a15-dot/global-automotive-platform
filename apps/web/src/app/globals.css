@@ -5500,7 +5500,7 @@ body:has(.hero) .top .inner {
   .hero {
     position: relative;
     display: block;
-    aspect-ratio: 1916 / 821;
+    aspect-ratio: 1916 / 766;
     min-height: 0;
     padding: 0;
     background: var(--gap-navy-800);
@@ -5572,7 +5572,7 @@ body:has(.hero) .top .inner {
     font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
     font-size: 48.5px;
     line-height: 1.01;
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
     text-transform: uppercase;
     font-weight: 700;
   }
@@ -5583,8 +5583,10 @@ body:has(.hero) .top .inner {
     width: 470px;
     max-width: 470px;
     margin: 5px 0 0;
-    font-size: 13px;
+    font-size: 12.5px;
+    font-weight: 400;
     line-height: 1.45;
+    color: #8f9fb5;
   }
   .hero-search {
     width: 454px;
@@ -5596,6 +5598,16 @@ body:has(.hero) .top .inner {
   }
   .hero-stats {
     margin: 41px 0 0;
+    gap: 0;
+  }
+  /* The frame puts a hairline between the three figures. */
+  .hero-stats li + li {
+    margin-inline-start: 26px;
+    padding-inline-start: 26px;
+    border-inline-start: 1px solid rgb(255 255 255 / 16%);
+  }
+  .hero-stats li > span > span {
+    color: #a9b8cd;
   }
 }
 
@@ -5606,8 +5618,8 @@ body:has(.hero) .top .inner {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 32px;
+  width: 64px;
+  height: 26px;
   border: 0;
   border-radius: 0;
   color: #3d4a5c;
@@ -5621,7 +5633,7 @@ body:has(.hero) .top .inner {
   stroke: currentColor;
 }
 .brand-mark.is-wordmark {
-  width: 74px;
+  width: 64px;
 }
 .brand-mark.is-text {
   width: auto;
@@ -5633,4 +5645,19 @@ body:has(.hero) .top .inner {
 }
 .brandrow a:hover .brand-mark {
   color: var(--gap-accent);
+}
+
+/* View All is the frame's light pill, not a bare link. */
+.feat-all {
+  padding: 7px 15px;
+  border: 1px solid #dbe3ee;
+  border-radius: 999px;
+  background: #eef2f7;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d2b3f;
+}
+.feat-all:hover {
+  background: #e4eaf3;
+  color: #12233d;
 }

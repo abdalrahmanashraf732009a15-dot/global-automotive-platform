@@ -6,6 +6,7 @@ import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell from '@/components/StudioShell';
+import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 import { BrandMark } from '@/components/BrandMark';
 
@@ -364,6 +365,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                       </span>
                     ))}
                   </span>
+                  <StageFullscreen label={t('stage.fullscreen')} />
                 </div>
               </div>
 

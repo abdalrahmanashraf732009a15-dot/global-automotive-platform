@@ -41,14 +41,20 @@ The report must give, in plain numbers: how many cars are in the data file, how
 many are complete (22/22 fields), how many are drafts, and how many are in the
 build the screenshots came from, plus which records were left out and why.
 
-Verified in this repository: `apps/web/src/data/cars-pass.json` holds 54 cars and
-the build renders those 54. That file also carries a `count: 38` field that
-disagrees with its own 54 rows; the field is stale and the pages count the array,
-so nothing on screen is wrong, but the file should not be trusted for the number.
+The data was frozen by the owner on 2026-12-10 at 14:20 Cairo (12:20Z). The
+shipped file is that frozen file: 152 records, 101 complete, 10 in the catalogue,
+41 drafts, so 111 are eligible and reach the site, across 26 marques. The file's
+own counts agree with its array, and the home figures are counted from it in the
+browser: 111 cars, 26 marques, 158 workshops.
 
-Not in this repository: the batch files (`cars-batch-1..12.json`) the 109 figure
-comes from. The 109 / 101 complete / 43 drafts figures are the owner's numbers
-from the earlier data report and are quoted as his, not re-derived here.
+Counted from the 111 eligible rows rather than all 152: 21 carry a published
+price (13 EGP, 7 EUR, 1 SAR) and 90 carry a model year. The owner's
+124-with-a-model-year figure counts all 152 records, so the two numbers count
+different sets and neither is wrong.
+
+The frozen file and its per-car tier listing are in `docs/data/` as the review
+snapshot. Importing these records into PostgreSQL is a separate step that needs
+the owner's approval and has not run.
 
 Reading path is settled: API/PostgreSQL only, no dataset bridge at runtime. The
 data file stays the importer's input.

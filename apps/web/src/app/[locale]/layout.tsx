@@ -112,6 +112,9 @@ export default async function LocaleLayout({
       workshops: ((messages as Record<string, unknown>).pages as Record<string, unknown>)
         ?.workshops,
       dealers: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.dealers,
+      /* The sign-in card switches between its two tabs in the browser, so its
+         strings have to reach the client too. */
+      signIn: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.signIn,
     },
   };
   const m = messages as unknown as Messages;

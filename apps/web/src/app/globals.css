@@ -7461,3 +7461,94 @@ body:has(.car-provenance) .site-foot {
     white-space: nowrap;
   }
 }
+
+/* ---- Community (design page 10) ------------------------------------------
+   The reference's frame: a tab row (the shared .tabs/.tab pair above) over a
+   search bar, a feed column and a rail of three ranking panels. With no
+   accounts there is nothing to fill it with, so the bar is inert (aria-disabled,
+   no hover promise) and each rail panel says there is nothing to rank yet. */
+.cm-tabs {
+  margin: var(--gap-space-6) 0 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gap-line);
+}
+.cm-note {
+  margin: 10px 0 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+.cm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  gap: 24px;
+  margin-top: var(--gap-space-5);
+  align-items: start;
+}
+.cm-feed {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.cm-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cm-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.cm-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-md);
+  background: var(--gap-surface-sunken, rgb(15 23 42 / 4%));
+  font: inherit;
+  font-size: var(--gap-text-sm);
+  cursor: not-allowed;
+}
+.cm-sort,
+.cm-filter {
+  padding: 10px 14px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-md);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+  white-space: nowrap;
+  cursor: default;
+}
+.cm-h2 {
+  margin: 6px 0 0;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-md);
+  color: var(--gap-navy-800);
+}
+.cm-rail {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.cm-panel {
+  padding: 16px;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface);
+}
+.cm-panel h3 {
+  margin: 0 0 8px;
+  font-family: var(--gap-font-display);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-navy-800);
+}
+.cm-empty {
+  margin: 0;
+  font-size: var(--gap-text-xs);
+  color: var(--gap-fg-dim);
+}
+@media (max-width: 900px) {
+  .cm-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

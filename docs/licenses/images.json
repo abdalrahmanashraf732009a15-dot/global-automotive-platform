@@ -242,7 +242,9 @@
     },
     {
       "id": "studio-stage-hero",
-      "files": ["apps/web/public/models/stage-hero.webp"],
+      "files": [
+        "apps/web/public/models/stage-hero.webp"
+      ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
       "note": "Illustrative studio image generated for the Customization Studio stage. Not a photograph, not a catalogue vehicle, not third-party stock. The reference page was used only for lighting and camera angle.",
@@ -381,7 +383,7 @@
     {
       "id": "img-home-hero-render-v6",
       "kind": "generated-render",
-      "status": "current",
+      "status": "superseded",
       "title": "Home hero render, lit stage, softer key (1916x766, 5:2)",
       "files": [
         "apps/web/public/images/hero/hero-ltr-desktop.jpg",
@@ -404,7 +406,37 @@
         "width": 1916,
         "height": 766
       },
-      "producedAt": "2026-12-10"
+      "producedAt": "2026-12-10",
+      "supersededBy": "img-home-hero-render-v7",
+      "supersededNote": "SUPERSEDED 2026-12-10 10:55 by img-home-hero-render-v7: the owner asked for the light pool to lose its edge, the car 8 percent smaller with its tail held, and the floor streak pulled back."
+    },
+    {
+      "id": "img-home-hero-render-v7",
+      "kind": "generated-render",
+      "status": "current",
+      "title": "Home hero render, feathered pool, car scaled to the reference (1916x766, 5:2)",
+      "source": "Owner-supplied render hero-car-lit-v3.png (2026-12-10 10:52), retouched in-house on 2026-12-10 10:55 at the owner's instruction",
+      "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
+      "note": "Three measured changes against the owner's ref-01 crop: the light pool behind the car is flattened outside the car (Gaussian 52 behind a feathered car mask) so the top-right of the band carries no visible edge; the whole frame is scaled to 92 percent anchored on the right edge, which moves the nose from x 636 to x 700 at 1440 while the tail holds near x 1321; and the floor streak is multiplied down by up to 40 percent toward the bottom-right corner. One full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no CSS mask, no wash. RTL mirrored, mobile scaled.",
+      "dimensions": {
+        "width": 1916,
+        "height": 766
+      },
+      "producedAt": "2026-12-10",
+      "files": [
+        "apps/web/public/images/hero/hero-ltr-desktop.jpg",
+        "apps/web/public/images/hero/hero-ltr-desktop.webp",
+        "apps/web/public/images/hero/hero-rtl-desktop.jpg",
+        "apps/web/public/images/hero/hero-rtl-desktop.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.webp"
+      ]
     }
   ]
 }

@@ -35,9 +35,18 @@ echo "head  $HEAD_SHA ($BRANCH)"
 # and data change, readable end to end. The images are 102 files and, as base64
 # inside a diff, they are three quarters of the file and none of the review, so
 # they are listed in binaries.txt and carried complete by branch.bundle instead.
-git add -N .
-git diff "$BASE" > "$WORK/changes.patch"
-git diff "$BASE" --binary > "$WORK/changes-with-binaries.patch"
+# Stage first, then diff, and force full 40-character index lines: git 2.34
+# writes an abbreviated index line for a new file ("index 0000000..4383687"),
+# and `git apply` refuses a binary stanza without the full line. The text patch
+# also leaves the images out entirely (they are three quarters of the diff and
+# none of the review); the complete form is changes-with-binaries.patch and
+# branch.bundle.
+git add -A .
+mapfile -t BINS < <(git diff --numstat "$BASE" | awk '$1=="-"||$2=="-"{print $3}')
+EXCL=()
+for f in "${BINS[@]}"; do EXCL+=(":(exclude,literal)$f"); done
+git -c core.abbrev=40 diff "$BASE" -- . "${EXCL[@]}" > "$WORK/changes.patch"
+git -c core.abbrev=40 diff "$BASE" --binary > "$WORK/changes-with-binaries.patch"
 git diff --name-status "$BASE" > "$WORK/FILES.txt"
 git diff --numstat "$BASE" | awk '$1=="-"||$2=="-"{print $3}' > "$WORK/binaries.txt"
 
@@ -49,13 +58,18 @@ CLEAN="$WORK/clean"
 git clone --quiet --no-hardlinks . "$CLEAN"
 git -C "$CLEAN" checkout --quiet "$BASE"
 if ! git -C "$CLEAN" apply --check "$WORK/changes.patch"; then
-  echo "FAIL: the patch does not apply to a clean $BASE. The package is not ready." >&2
+  echo "FAIL: the readable text patch does not apply to a clean $BASE. The package is not ready." >&2
   exit 1
 fi
-git -C "$CLEAN" apply "$WORK/changes.patch"
-# The images the text patch leaves out come from the bundle, so the clean clone
-# ends up holding exactly what the branch holds.
-git -C "$CLEAN" bundle unpack "$WORK/branch.bundle" >/dev/null 2>&1 || true
+# The applied tree is the full patch: the text one leaves the images out, and a
+# deleted image left behind makes check:licenses fail on a file the branch does
+# not ship. Both patches are checked against the clean clone; the full one is
+# what the gates run on, so the gates see exactly the branch's content.
+if ! git -C "$CLEAN" apply --check "$WORK/changes-with-binaries.patch"; then
+  echo "FAIL: the full patch does not apply to a clean $BASE. The package is not ready." >&2
+  exit 1
+fi
+git -C "$CLEAN" apply "$WORK/changes-with-binaries.patch"
 echo "patch applies cleanly to a clean $BASE"
 
 if [ -d node_modules ]; then
@@ -71,11 +85,17 @@ GATES="typecheck lint format:check test:unit test:i18n test:i18n-render test:pha
 : > "$WORK/gates.txt"
 for g in $GATES; do
   printf '%s: ' "$g" >> "$WORK/gates.txt"
-  if (cd "$CLEAN" && pnpm -s "$g" >/dev/null 2>&1); then echo OK >> "$WORK/gates.txt"; else echo FAIL >> "$WORK/gates.txt"; fi
+  if (cd "$CLEAN" && pnpm -s "$g" >"$WORK/gate-$g.log" 2>&1); then echo OK >> "$WORK/gates.txt"; else echo FAIL >> "$WORK/gates.txt"; fi
 done
 if grep -q FAIL "$WORK/gates.txt"; then
   echo "FAIL: a gate failed in the clean clone:" >&2
   cat "$WORK/gates.txt" >&2
+  for g in $GATES; do
+    if grep -qx "$g: FAIL" "$WORK/gates.txt"; then
+      echo "--- $g (last 12 lines) ---" >&2
+      tail -12 "$WORK/gate-$g.log" >&2
+    fi
+  done
   exit 1
 fi
 echo "gates in the clean clone:"; cat "$WORK/gates.txt"

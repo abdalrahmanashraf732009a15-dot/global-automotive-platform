@@ -43,7 +43,9 @@
     "yearTo": "إلى",
     "priceMin": "أقل سعر",
     "priceMax": "أعلى سعر",
-    "yearTitle": "السنة"
+    "yearTitle": "السنة",
+    "priceTitle": "نطاق السعر",
+    "bodyTitle": "نوع الجسم / الفئة"
   },
   "car": {
     "back": "كل السيارات",

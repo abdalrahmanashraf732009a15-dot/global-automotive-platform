@@ -1367,6 +1367,13 @@ svg {
 .cat-grid {
   margin: 0;
 }
+.cat-tabs + .cat-grid {
+  margin-top: 0;
+}
+.pager-gap {
+  padding: 0 4px;
+  color: var(--gap-fg-dim);
+}
 .vehcard-trim {
   margin: -6px 0 0;
   font-size: var(--gap-text-sm);
@@ -5996,4 +6003,21 @@ body:has(.cat) .wrap.page {
   min-height: 34px;
   border-radius: var(--gap-radius-sm);
   font-size: 11.5px;
+}
+
+/* The rail is taller than the viewport at this density, so it scrolls with the
+   page instead of sticking and riding over the last row of cards. */
+body:has(.cat) .cat-rail {
+  position: static;
+}
+.cat-grid .vehcard-media,
+.cat-grid .vehcard-media picture,
+.cat-grid .vehcard-media span,
+.cat-grid .vehcard-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cat-grid .vehcard-media img {
+  object-fit: cover;
 }

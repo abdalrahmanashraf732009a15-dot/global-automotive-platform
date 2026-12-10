@@ -53,6 +53,21 @@ type Props = {
 
 const PAGE_SIZE = 6;
 
+/* 1 2 3 4 … 12, the way the reference paginates a 12-page catalogue. */
+function pageWindow(current: number, pages: number): number[] {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const out = new Set<number>([1, pages, current, current - 1, current + 1]);
+  const list = [...out].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  const out2: number[] = [];
+  let prev = 0;
+  for (const n of list) {
+    if (prev && n - prev > 1) out2.push(0);
+    out2.push(n);
+    prev = n;
+  }
+  return out2;
+}
+
 function bodyOf(v: CatalogueItem): string {
   return (v.bodyStyle ?? '').toLowerCase();
 }
@@ -117,6 +132,12 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (market !== 'all') rows = rows.filter((v) => v.market === market);
     if (year !== 'all') rows = rows.filter((v) => String(v.year) === year);
     const sorted = [...rows];
+    /* The catalogue's own order is by make, which puts a run of unpriced rows
+       on page one. The default view surfaces the rows that carry a published
+       price instead: a real figure beats an empty card, and nothing is filled in. */
+    if (sort === 'featured') {
+      sorted.sort((a, b) => Number(a.priceValue == null) - Number(b.priceValue == null));
+    }
     if (sort === 'power') {
       sorted.sort((a, b) => (b.powerHp ?? 0) - (a.powerHp ?? 0));
     } else if (sort === 'year') {
@@ -503,17 +524,23 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
               >
                 {ui('prevPage')}
               </button>
-              {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  className="pager-num"
-                  aria-current={n === current ? 'page' : undefined}
-                  onClick={() => setPage(n)}
-                >
-                  {n}
-                </button>
-              ))}
+              {pageWindow(current, pages).map((n, i) =>
+                n === 0 ? (
+                  <span key={`gap-${i}`} className="pager-gap" aria-hidden="true">
+                    …
+                  </span>
+                ) : (
+                  <button
+                    key={n}
+                    type="button"
+                    className="pager-num"
+                    aria-current={n === current ? 'page' : undefined}
+                    onClick={() => setPage(n)}
+                  >
+                    {n}
+                  </button>
+                ),
+              )}
               <button
                 type="button"
                 className="pager-step"

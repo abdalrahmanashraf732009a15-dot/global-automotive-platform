@@ -43,7 +43,9 @@
     "yearTo": "to",
     "priceMin": "Min price",
     "priceMax": "Max price",
-    "yearTitle": "Year"
+    "yearTitle": "Year",
+    "priceTitle": "Price Range",
+    "bodyTitle": "Body Type / Category"
   },
   "car": {
     "back": "All cars",

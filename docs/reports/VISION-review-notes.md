@@ -89,11 +89,24 @@ data file stays the importer's input.
   search field sits at left -27 and right 335, clipped by the page rather than
   laid out inside it.
 
+## The package method, proven before it is built
+
+`scripts/build-review-bundle.sh` builds the zip and refuses to build it when the
+package is not sound. Tested on the real base: base
+`5499487e4403c21bf9158b64c21af28c93c2719a` (also the current main), head
+`57f0749`, patch of 198 files built with `git add -N` then `git diff --binary`,
+applied to a clean clone of the base, and typecheck, format:check and test:phase
+ran green inside that clone. The script stops and leaves no zip if the patch does
+not apply or a gate fails.
+
 ## Still open
 
-- Switching the catalogue page from the data file to `/vehicles`. It needs the
-  migration applied on an isolated database so the cards can be compared with the
-  approved screenshots; PGlite can serve as that database.
+- Switching the catalogue page from the data file to `/vehicles`. The real
+  service's projection now returns the card's figures (proven on PGlite), but the
+  page can only be verified against an API that serves them: the local fixture
+  still serves the old shape, so the switch and its screenshots need a fixture
+  that mirrors the widened projection, or an isolated database behind the API.
+  The report must say which one produced any screenshot.
 - The Arabic home search field overflowing at 390, above.
 - Pushing the branch: no write credential in this environment. The GitHub account
   is connected and not read-only, but the GitHub tool family has no action that

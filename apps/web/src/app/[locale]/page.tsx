@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import catalogue from '../../data/cars-pass.json';
@@ -52,9 +54,24 @@ function topMarques(cars: CarRow[], slots: number): string[] {
 /* The picture the catalogue holds for a car. The record's own file name, served
  * from /cars. A row with no picture keeps the card's missing-photo state rather
  * than borrowing another car's frame. */
+/* The files that are actually in public/cars, read at build time. A catalogue
+ * row can name a picture the pipeline has not delivered yet, and a card that
+ * takes such a path at face value renders a broken image; the list makes that
+ * row fall back to the missing-photo panel instead. The same guard belongs on
+ * the car page. */
+const CAR_FILES = new Set(
+  (() => {
+    try {
+      return readdirSync(join(process.cwd(), 'public', 'cars'));
+    } catch {
+      return [] as string[];
+    }
+  })(),
+);
+
 function photoOf(car: CarRow) {
   const file = car.image?.split('/').pop();
-  if (!file) return null;
+  if (!file || !CAR_FILES.has(file)) return null;
   return {
     src: `/cars/${file}`,
     alt: `${car.year} ${car.make} ${car.model}`,

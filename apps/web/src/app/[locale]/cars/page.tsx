@@ -1,11 +1,32 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getVehicle, listVehicles } from '@/lib/api';
+import catalogue from '../../../data/cars-pass.json';
 import CarsBrowser from '@/components/CarsBrowser';
+import { carPhoto } from '@/lib/car-photos';
 import PageShell from '@/components/PageShell';
-import { completenessByModel } from '@/lib/completeness';
 import { StateBlock } from '@/components/StateBlock';
+/* The catalogue record as this page reads it. Only the fields the grid prints
+   are named, so a rename upstream fails the build here instead of at runtime. */
+type CarRow = {
+  id: string;
+  make: string;
+  model: string;
+  trim: string;
+  year: number;
+  body_type: string | null;
+  segment: string | null;
+  market: string;
+  fuel_type: string | null;
+  image: string | null;
+  power_hp: number | null;
+  torque_nm: number | null;
+  acceleration_0_100_s: number | null;
+  price: number | null;
+  price_currency: string | null;
+  price_type: string | null;
+  engine: { displacement_cc?: number | null } | null;
+};
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -47,31 +68,53 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('cars');
   const states = await getTranslations('states');
-  /* A failing catalogue API must not become an exception that unmounts the
-     route. It becomes the data-unavailable state: no numbers are shown, the
-     reader is told why, and there is a way to retry. */
-  let items: Awaited<ReturnType<typeof listVehicles>>['items'] = [];
-  let unavailable = false;
-  try {
-    items = (await listVehicles()).items;
-  } catch {
-    unavailable = true;
-  }
-  /* The card in the design prints power, torque and displacement. Those live on the car's
-     own record, so they are read here rather than guessed: a car whose record lacks one
-     shows a dash. */
-  const details = await Promise.all(items.map((v) => getVehicle(v.id).catch(() => null)));
-  const catalogue = items.map((v, i) => ({
-    ...v,
-    powerHp: (details[i]?.engine?.powerHp as number | undefined) ?? null,
-    torqueNm: (details[i]?.engine?.torqueNm as number | undefined) ?? null,
-    displacementCc: (details[i]?.engine?.displacementCc as number | undefined) ?? null,
+  /* The list is the catalogue the home band and the car pages already read, so a
+     visitor sees the same 54 records everywhere. Every figure on a card is that
+     record's own; a field the record does not carry prints a dash. */
+  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
+  const items = rows.map((c) => ({
+    id: c.id,
+    make: c.make,
+    model: c.model,
+    trim: c.trim,
+    year: c.year,
+    bodyStyle: c.body_type,
+    market: c.market,
+    segment: c.segment,
+    fuelType: c.fuel_type,
+    image: c.image,
+    /* Resolved here, on the server: the resolver reads the file headers, which a
+       client component cannot do. */
+    photo: carPhoto(c.image),
+    powerHp: c.power_hp,
+    torqueNm: c.torque_nm,
+    displacementCc: c.engine?.displacement_cc ?? null,
+    zeroToHundred: c.acceleration_0_100_s,
+    /* The market's own figure with its own currency, or the words the record
+       actually carries. Never converted, never a bare number. */
+    price:
+      c.price_type === 'price_on_request'
+        ? { text: 'price_on_request', muted: true }
+        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
+            c.price != null &&
+            c.price_currency
+          ? {
+              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`,
+              muted: false,
+            }
+          : null,
   }));
-  const completeness = completenessByModel();
-  const makes = [...new Set(items.map((v) => v.make))];
+  const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
+  const unavailable = false;
   return (
     <PageShell>
+      <nav className="crumb" aria-label={t('title')}>
+        <Link href={`/${locale}`}>{t('crumbHome')}</Link>
+        <span aria-hidden="true">/</span>
+        <span>{t('title')}</span>
+      </nav>
       <h1>{t('title')}</h1>
+      <p className="lead">{t('lead')}</p>
       {unavailable ? (
         <StateBlock
           kind="unavailable"
@@ -85,7 +128,7 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           }
         />
       ) : (
-        <CarsBrowser locale={locale} items={catalogue} makes={makes} completeness={completeness} />
+        <CarsBrowser locale={locale} items={items} makes={makes} />
       )}
     </PageShell>
   );

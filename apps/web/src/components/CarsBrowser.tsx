@@ -3,25 +3,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Badge, LevelBadge } from '@gap/ui';
 import { StateBlock } from '@/components/StateBlock';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { vehiclePhoto } from '@/lib/vehicle-photos';
-import { filterByMake } from '@/lib/car-filter';
-import type { VehicleSummary } from '@/lib/api';
+import type { CarPhotoInfo } from '@/lib/car-photos';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
 /** A summary plus the three engine numbers the design prints on every card. They come from
  *  the car's own detail record; a car whose record does not carry one shows a dash. */
-export type CatalogueItem = VehicleSummary & {
+export type CatalogueItem = {
+  id: string;
+  make: string;
+  model: string;
+  trim: string;
+  year: number;
+  bodyStyle: string | null;
+  market: string;
+  segment?: string | null;
+  fuelType?: string | null;
+  image?: string | null;
+  photo?: CarPhotoInfo | null;
   powerHp: number | null;
   torqueNm: number | null;
   displacementCc: number | null;
+  zeroToHundred?: number | null;
+  price?: { text: string; muted: boolean } | null;
   /* Read on the compare board only. */
   cylinders?: number | null;
   wheelbaseMm?: number | null;
-  /* Dimensions are only read on the compare board; the catalogue grid leaves them off. */
   lengthMm?: number | null;
   widthMm?: number | null;
   heightMm?: number | null;
@@ -40,7 +49,7 @@ type Props = {
   completeness?: CompletenessMap;
 };
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 6;
 
 function bodyOf(v: CatalogueItem): string {
   return (v.bodyStyle ?? '').toLowerCase();
@@ -52,14 +61,7 @@ function bodyOf(v: CatalogueItem): string {
  *  Every filter here works on the list the API returned. Nothing is invented: a car with
  *  no photograph shows its name instead of a picture, and a filter that matches nothing
  *  shows the empty state with a way back. */
-export function CarsListView({
-  locale,
-  items,
-  makes,
-  activeMake,
-  urlFilters,
-  completeness,
-}: Props) {
+export function CarsListView({ locale, items, makes, activeMake, urlFilters }: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
@@ -73,6 +75,7 @@ export function CarsListView({
      to scroll past before reaching the first car. It is open on desktop by CSS,
      where the switch is hidden. */
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [makesOpen, setMakesOpen] = useState(false);
 
   const years = useMemo(
     () => [...new Set(items.map((v) => v.year))].sort((a, b) => b - a),
@@ -81,7 +84,7 @@ export function CarsListView({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let rows = filterByMake(items, activeMake);
+    let rows = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
     if (q) {
       rows = rows.filter((v) => `${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(q));
     }
@@ -124,126 +127,26 @@ export function CarsListView({
     (query ? 1 : 0);
 
   return (
-    <div className={`cat${filtersOpen ? ' filters-open' : ''}`}>
-      <button
-        type="button"
-        className="cat-filter-toggle"
-        aria-expanded={filtersOpen}
-        aria-controls="cat-filters"
-        onClick={() => setFiltersOpen((v) => !v)}
-      >
-        <span>{ui('filtersTitle')}</span>
-        {activeFilters > 0 ? <b className="cat-filter-count">{activeFilters}</b> : null}
-      </button>
-      <aside className="cat-rail" id="cat-filters" aria-label={t('title')}>
-        <div className="cat-rail-head">
-          <h2>{ui('filtersTitle')}</h2>
-          <Link
-            className="cat-reset"
-            href={`/${locale}/cars`}
-            onClick={() => {
-              setBody('all');
-              setMarket('all');
-              setQuery('');
-              setYear('all');
-            }}
-          >
-            {ui('clearFilters')}
-          </Link>
-        </div>
-
-        <nav className="cat-group" aria-label={t('make')}>
-          <h3>{t('make')}</h3>
-          <Link className={activeMake === null ? 'on' : ''} href={`/${locale}/cars`}>
-            {t('all')}
-          </Link>
-          {makes.map((m) => (
-            <Link
-              key={m}
-              className={activeMake === m.toLowerCase() ? 'on' : ''}
-              href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
-            >
-              {m}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="cat-group">
-          <h3>{ui('filterBody')}</h3>
-          {['all', 'coupe', 'suv', 'sedan', 'hatchback'].map((key) => (
-            <label key={key} className="cat-radio">
-              <input
-                type="radio"
-                name="body"
-                checked={body === key}
-                onChange={() => setBody(key)}
-              />
-              <span>{key === 'all' ? t('all') : ui(`body_${key}` as 'body_coupe')}</span>
-            </label>
-          ))}
-        </div>
-
-        <div className="cat-group">
-          <h3>{ui('filterYear')}</h3>
-          <label className="cat-radio">
+    <>
+      {/* The frame's top row: the search field with its button on the reading side,
+          how many cars the catalogue actually holds, and the sort control. */}
+      <div className="cat-top">
+        <div className="cat-searchbar">
+          <label className="cat-searchbar-field">
+            <span className="sr-only">{ui('searchLabel')}</span>
             <input
-              type="radio"
-              name="year"
-              checked={year === 'all'}
-              onChange={() => setYear('all')}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={ui('searchPlaceholder')}
             />
-            <span>{t('all')}</span>
           </label>
-          {years.map((y) => (
-            <label key={y} className="cat-radio">
-              <input
-                type="radio"
-                name="year"
-                checked={year === String(y)}
-                onChange={() => setYear(String(y))}
-              />
-              <span dir="ltr">{y}</span>
-            </label>
-          ))}
+          <button type="button" className="btn primary cat-search-go" onClick={() => setPage(1)}>
+            {ui('search')}
+          </button>
         </div>
-
-        <p className="cat-note">{ui('coverageNote', { models: items.length })}</p>
-      </aside>
-
-      <div className="cat-main">
-        <label className="cat-search">
-          <span className="sr-only">{ui('searchLabel')}</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={ui('searchPlaceholder')}
-          />
-        </label>
-
-        <div className="tabs cat-tabs" role="tablist" aria-label={ui('filterBody')}>
-          {['all', 'coupe', 'suv', 'sedan', 'hatchback'].map((key) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={body === key}
-              className="tab"
-              onClick={() => setBody(key)}
-            >
-              {key === 'all' ? t('all') : ui(`body_${key}` as 'body_coupe')}
-            </button>
-          ))}
-        </div>
-
-        {/* A price band can be asked for and cannot be applied: no vehicle in the
-            catalogue carries a price yet. The list is not narrowed, and the page
-            says why instead of showing an empty grid that would read as "nothing
-            matches". */}
-        {urlFilters.price ? <p className="cat-notice">{ui('priceNote')}</p> : null}
-
-        <div className="cat-bar">
-          <p className="cat-count">{t('count', { count: filtered.length })}</p>
+        <div className="cat-top-right">
+          <p className="cat-showing">{t('count', { count: filtered.length })}</p>
           <label className="cat-sort">
             <span>{ui('sortLabel')}</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -253,139 +156,238 @@ export function CarsListView({
             </select>
           </label>
         </div>
-
-        {filtered.length === 0 ? (
-          items.length === 0 ? (
-            <StateBlock
-              kind="empty"
-              title={states('emptyCarsTitle')}
-              body={states('emptyCarsBody')}
-            />
-          ) : (
-            <StateBlock
-              kind="search"
-              title={states('noResultsTitle')}
-              body={states('noResultsBody')}
-              actions={
-                <Link
-                  className="btn ghost"
-                  href={`/${locale}/cars`}
-                  onClick={() => {
-                    setQuery('');
-                    setBody('all');
-                    setYear('all');
-                  }}
-                >
-                  {states('clearFilters')}
-                </Link>
-              }
-            />
-          )
-        ) : (
-          <>
-            <ul className="vehgrid cat-grid">
-              {visible.map((v) => {
-                const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
-                return (
-                  <li className="vehcard" key={v.id}>
-                    <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
-                      <VehiclePhoto
-                        photo={vehiclePhoto(v)}
-                        alt={`${v.year} ${v.make} ${v.model}`}
-                        make={v.make}
-                        model={v.model}
-                        missingLabel={ui('noImage')}
-                      />
-                    </Link>
-                    <div className="vehcard-body">
-                      <p className="vehcard-badges">
-                        <span dir="ltr">{v.year}</span>
-                        {v.bodyStyle ? <span>{v.bodyStyle}</span> : null}
-                      </p>
-                      <h2>
-                        <Link href={`/${locale}/cars/${v.id}`}>
-                          <bdi>
-                            {v.make} {v.model}
-                          </bdi>
-                        </Link>
-                      </h2>
-                      <p className="vehcard-trim">
-                        <bdi>{v.trim}</bdi>
-                      </p>
-                      <ul className="vehcard-specs">
-                        <li>
-                          <b dir="ltr">{v.powerHp ?? '—'}</b>
-                          <span>hp</span>
-                        </li>
-                        <li>
-                          <b dir="ltr">{v.torqueNm ?? '—'}</b>
-                          <span>Nm</span>
-                        </li>
-                        <li>
-                          <b dir="ltr">{v.displacementCc ?? '—'}</b>
-                          <span>cc</span>
-                        </li>
-                      </ul>
-                      <p className="vehcard-price">{ui('priceUnavailable')}</p>
-                      <div className="vehcard-foot">
-                        <LevelBadge
-                          level={v.contentLevel}
-                          label={t('level', { level: v.contentLevel })}
-                        />
-                        <Badge tone="verified">{t('verified')}</Badge>
-                        {c ? (
-                          <span className="spec-count" dir="ltr">
-                            {c.filled}/{c.total} {t('specsComplete')}
-                          </span>
-                        ) : null}
-                      </div>
-                      <Link className="btn ghost vehcard-cta" href={`/${locale}/cars/${v.id}`}>
-                        {ui('viewDetails')}
-                      </Link>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-            {visible.some((v) => vehiclePhoto(v)) ? (
-              <p className="grid-note">{ui('illustrative')}</p>
-            ) : null}
-          </>
-        )}
-
-        {pages > 1 ? (
-          <nav className="pager" aria-label={ui('pageLabel')}>
-            <button
-              type="button"
-              className="pager-step"
-              onClick={() => setPage(current - 1)}
-              disabled={current === 1}
+      </div>
+      <div className={`cat${filtersOpen ? ' filters-open' : ''}`}>
+        <button
+          type="button"
+          className="cat-filter-toggle"
+          aria-expanded={filtersOpen}
+          aria-controls="cat-filters"
+          onClick={() => setFiltersOpen((v) => !v)}
+        >
+          <span>{ui('filtersTitle')}</span>
+          {activeFilters > 0 ? <b className="cat-filter-count">{activeFilters}</b> : null}
+        </button>
+        <aside className="cat-rail" id="cat-filters" aria-label={t('title')}>
+          <div className="cat-rail-head">
+            <h2>{ui('filtersTitle')}</h2>
+            <Link
+              className="cat-reset"
+              href={`/${locale}/cars`}
+              onClick={() => {
+                setBody('all');
+                setMarket('all');
+                setQuery('');
+                setYear('all');
+              }}
             >
-              {ui('prevPage')}
-            </button>
-            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              {ui('clearFilters')}
+            </Link>
+          </div>
+
+          <nav className="cat-group" aria-label={t('make')}>
+            <h3>{t('make')}</h3>
+            <ul className="cat-check2">
+              {(makesOpen ? makes : makes.slice(0, 6)).map((m) => (
+                <li key={m}>
+                  <Link
+                    className={activeMake === m.toLowerCase() ? 'on' : ''}
+                    href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    {m}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {makes.length > 6 ? (
+              <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>
+                {makesOpen ? ui('showLess') : ui('showMore')}
+              </button>
+            ) : null}
+          </nav>
+
+          <div className="cat-group">
+            <h3>{ui('filterBody')}</h3>
+            {['all', 'coupe', 'suv', 'sedan', 'hatchback'].map((key) => (
+              <label key={key} className="cat-radio">
+                <input
+                  type="radio"
+                  name="body"
+                  checked={body === key}
+                  onChange={() => setBody(key)}
+                />
+                <span>{key === 'all' ? t('all') : ui(`body_${key}` as 'body_coupe')}</span>
+              </label>
+            ))}
+          </div>
+
+          <div className="cat-group">
+            <h3>{ui('filterYear')}</h3>
+            <label className="cat-radio">
+              <input
+                type="radio"
+                name="year"
+                checked={year === 'all'}
+                onChange={() => setYear('all')}
+              />
+              <span>{t('all')}</span>
+            </label>
+            {years.map((y) => (
+              <label key={y} className="cat-radio">
+                <input
+                  type="radio"
+                  name="year"
+                  checked={year === String(y)}
+                  onChange={() => setYear(String(y))}
+                />
+                <span dir="ltr">{y}</span>
+              </label>
+            ))}
+          </div>
+
+          <p className="cat-note">{ui('coverageNote', { models: items.length })}</p>
+        </aside>
+
+        <div className="cat-main">
+          <div className="tabs cat-tabs" role="tablist" aria-label={ui('filterBody')}>
+            {['all', 'coupe', 'suv', 'sedan', 'hatchback'].map((key) => (
               <button
-                key={n}
+                key={key}
                 type="button"
-                className="pager-num"
-                aria-current={n === current ? 'page' : undefined}
-                onClick={() => setPage(n)}
+                role="tab"
+                aria-selected={body === key}
+                className="tab"
+                onClick={() => setBody(key)}
               >
-                {n}
+                {key === 'all' ? t('all') : ui(`body_${key}` as 'body_coupe')}
               </button>
             ))}
-            <button
-              type="button"
-              className="pager-step"
-              onClick={() => setPage(current + 1)}
-              disabled={current === pages}
-            >
-              {ui('nextPage')}
-            </button>
-          </nav>
-        ) : null}
+          </div>
+
+          {/* A price band can be asked for and cannot be applied: no vehicle in the
+            catalogue carries a price yet. The list is not narrowed, and the page
+            says why instead of showing an empty grid that would read as "nothing
+            matches". */}
+          {urlFilters.price ? <p className="cat-notice">{ui('priceNote')}</p> : null}
+
+          {filtered.length === 0 ? (
+            items.length === 0 ? (
+              <StateBlock
+                kind="empty"
+                title={states('emptyCarsTitle')}
+                body={states('emptyCarsBody')}
+              />
+            ) : (
+              <StateBlock
+                kind="search"
+                title={states('noResultsTitle')}
+                body={states('noResultsBody')}
+                actions={
+                  <Link
+                    className="btn ghost"
+                    href={`/${locale}/cars`}
+                    onClick={() => {
+                      setQuery('');
+                      setBody('all');
+                      setYear('all');
+                    }}
+                  >
+                    {states('clearFilters')}
+                  </Link>
+                }
+              />
+            )
+          ) : (
+            <>
+              <ul className="vehgrid cat-grid">
+                {visible.map((v) => {
+                  return (
+                    <li className="vehcard" key={v.id}>
+                      <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
+                        <VehiclePhoto
+                          photo={v.photo ?? null}
+                          alt={`${v.year} ${v.make} ${v.model}`}
+                          make={v.make}
+                          model={v.model}
+                          missingLabel={ui('noImage')}
+                        />
+                      </Link>
+                      <div className="vehcard-body">
+                        {v.bodyStyle ? <p className="vc-badge">{v.bodyStyle}</p> : null}
+                        <h2>
+                          <Link href={`/${locale}/cars/${v.id}`}>
+                            <bdi>
+                              {v.make} {v.model}
+                            </bdi>
+                          </Link>
+                        </h2>
+                        <p className="vc-by">
+                          <bdi>{t('byMaker', { make: v.make })}</bdi>
+                          <span dir="ltr">{v.year}</span>
+                        </p>
+                        <ul className="vc-chips">
+                          <li>{v.powerHp == null ? '—' : `${v.powerHp} HP`}</li>
+                          <li>{v.zeroToHundred == null ? '—' : `${v.zeroToHundred} s`} 0-100</li>
+                          <li>{v.displacementCc == null ? '—' : `${v.displacementCc} cc`}</li>
+                        </ul>
+                        <div className="vc-buy">
+                          <p className={v.price?.muted ? 'vc-price is-muted' : 'vc-price'}>
+                            {v.price == null
+                              ? ui('priceUnavailable')
+                              : v.price.muted
+                                ? ui('priceOnRequest')
+                                : v.price.text}
+                          </p>
+                          <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
+                            {ui('viewDetails')}
+                          </Link>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              {visible.some((v) => v.photo) ? (
+                <p className="grid-note">{ui('illustrative')}</p>
+              ) : null}
+            </>
+          )}
+
+          {pages > 1 ? (
+            <nav className="pager" aria-label={ui('pageLabel')}>
+              <button
+                type="button"
+                className="pager-step"
+                onClick={() => setPage(current - 1)}
+                disabled={current === 1}
+              >
+                {ui('prevPage')}
+              </button>
+              {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  className="pager-num"
+                  aria-current={n === current ? 'page' : undefined}
+                  onClick={() => setPage(n)}
+                >
+                  {n}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="pager-step"
+                onClick={() => setPage(current + 1)}
+                disabled={current === pages}
+              >
+                {ui('nextPage')}
+              </button>
+            </nav>
+          ) : null}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

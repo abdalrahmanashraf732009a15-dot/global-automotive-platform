@@ -13,7 +13,7 @@
     "stage": "Stage 03 preview in progress. Not approved."
   },
   "cars": {
-    "title": "Cars",
+    "title": "Explore Cars",
     "count": "{count} cars",
     "empty": "No cars match.",
     "level": "Content level {level}",
@@ -21,7 +21,10 @@
     "year": "Year",
     "make": "Make",
     "all": "All",
-    "specsComplete": "specs complete"
+    "specsComplete": "specs complete",
+    "crumbHome": "Home",
+    "lead": "Browse, filter, and compare the cars in the catalogue, on the figures their makers publish.",
+    "byMaker": "By {make}"
   },
   "car": {
     "back": "All cars",
@@ -857,7 +860,9 @@
     "statWorkshopsValue": "250+",
     "statWorkshops": "Certified Workshops",
     "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs.",
-    "priceOnRequest": "Price on request"
+    "priceOnRequest": "Price on request",
+    "showMore": "+ Show More",
+    "showLess": "- Show Less"
   },
   "compare": {
     "title": "Compare cars",

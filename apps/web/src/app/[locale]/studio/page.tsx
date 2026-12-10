@@ -8,7 +8,6 @@ import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell from '@/components/StudioShell';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
-import { BrandMark } from '@/components/BrandMark';
 
 export async function generateMetadata({
   params,
@@ -192,57 +191,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           styles, so nothing of the shop front shows through. */}
       <div className="studio-dark">
         <div className="studio-shell">
-          <div className="studio-bar">
-            <a className="studio-bar-brand" href={`/${locale}`}>
-              <BrandMark />
-              <span className="studio-bar-tag">{t('appbar.tagline')}</span>
-            </a>
-            <nav className="studio-bar-nav" aria-label={t('appbar.nav')}>
-              {[
-                ['', t('appbar.home'), true],
-                ['/cars', t('appbar.explore')],
-                ['/cars/compare', t('appbar.compare')],
-                ['/garage', t('appbar.garage')],
-                ['/studio', t('appbar.customization')],
-                ['/workshops', t('appbar.workshops')],
-                ['/dealers', t('appbar.dealers')],
-                ['/community', t('appbar.community')],
-              ].map(([href, label, exact]) => (
-                <a
-                  key={label as string}
-                  href={`/${locale}${href as string}`}
-                  aria-current={exact ? 'page' : undefined}
-                >
-                  {label as string}
-                </a>
-              ))}
-            </nav>
-            <div className="studio-bar-tools">
-              <span className="studio-avatar">
-                <img src="/studio/avatar.webp" alt="" width={26} height={26} />
-                <span className="studio-avatar-dot" aria-hidden="true" />
-              </span>
-              <span className="studio-bar-icon" aria-hidden="true">
-                <Icon name="bell" size={18} />
-              </span>
-              <a
-                className="studio-bar-icon"
-                href={`/${locale}/cars`}
-                aria-label={t('appbar.search')}
-              >
-                <Icon name="search" size={18} />
-              </a>
-              <span className="studio-bar-lang">
-                <Icon name="globe" size={16} />
-                {t('appbar.lang')}
-              </span>
-              <Link className="studio-newproject" href={`/${locale}/studio`}>
-                <Icon name="plus" size={15} />
-                {t('appbar.newProject')}
-              </Link>
-            </div>
-          </div>
-
           {/* The stage is the page; the build panel and the customisation studio
               park off it and open over it (see StudioShell). */}
           <StudioShell
@@ -332,6 +280,9 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 edges of the column - so nothing here has a border or a card. */}
             <div className="studio-stage">
               <div className="studio-stage-top">
+                <Link className="studio-back" href={`/${locale}/cars`}>
+                  {t('stage.back')}
+                </Link>
                 <span className="studio-chip">
                   {demo('modelName')} · {demo('configurator')}
                 </span>

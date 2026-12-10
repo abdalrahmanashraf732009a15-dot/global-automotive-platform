@@ -279,7 +279,8 @@
       "pan": "Move the car",
       "rotate": "Rotate the stage",
       "viewBar": "Camera views",
-      "fullscreen": "Fullscreen"
+      "fullscreen": "Fullscreen",
+      "back": "Back to catalogue"
     }
   },
   "admin": {

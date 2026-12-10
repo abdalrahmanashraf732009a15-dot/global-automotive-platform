@@ -33,6 +33,7 @@ export function StageFullscreen({ label }: { label: string }) {
       }}
     >
       <svg
+        className="ico"
         viewBox="0 0 24 24"
         width={16}
         height={16}

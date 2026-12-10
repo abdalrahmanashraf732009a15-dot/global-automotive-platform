@@ -7,9 +7,13 @@ import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 import type {
   Brands,
   DataSources,
+  Drivetrains,
+  EngineConfigurations,
+  Engines,
   Markets,
   ProductionYears,
   Selectable,
+  Transmissions,
   Trims,
   VehicleConfigurations,
   VehicleModels,
@@ -46,7 +50,19 @@ JOIN markets mk ON mk.id = py.market_id`;
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
 py.model_year AS year, t.name AS trim, vm.body_style, mk.code AS market,
-vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status`;
+vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
+e.displacement_cc, e.fuel_type, e.cylinders,
+ec.power_hp, ec.power_kw, ec.torque_nm,
+tr.type AS trans_type, tr.gears, dt.name AS drive_name`;
+
+/* The joins the summary columns read. They hang off vehicle_configurations, whose
+   three references are NOT NULL, so they narrow nothing: a configuration always
+   has its engine, transmission and drivetrain row. */
+const SUMMARY_JOINS = `
+JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+JOIN engines e ON e.id = ec.engine_id
+JOIN transmissions tr ON tr.id = vc.transmission_id
+JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -64,6 +80,18 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   market: Markets['code'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
+  /* The figures the catalogue card prints. Each is nullable in the schema, and a
+     null is passed through as null: the card draws what the record carries and
+     nothing else. */
+  displacement_cc: Engines['displacement_cc'];
+  fuel_type: Engines['fuel_type'];
+  cylinders: Engines['cylinders'];
+  power_hp: Selectable<EngineConfigurations>['power_hp'];
+  power_kw: Selectable<EngineConfigurations>['power_kw'];
+  torque_nm: Selectable<EngineConfigurations>['torque_nm'];
+  trans_type: Transmissions['type'];
+  gears: Transmissions['gears'];
+  drive_name: Drivetrains['name'];
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -80,6 +108,15 @@ function toSummary(r: SummaryRow): VehicleSummary {
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
+    displacementCc: r.displacement_cc,
+    fuelType: r.fuel_type,
+    cylinders: r.cylinders,
+    powerHp: num(r.power_hp),
+    powerKw: num(r.power_kw),
+    torqueNm: num(r.torque_nm),
+    transmissionType: r.trans_type,
+    transmissionGears: r.gears,
+    drivetrainName: r.drive_name,
   };
 }
 
@@ -127,7 +164,7 @@ export class VehiclesService {
       params,
     );
     const rows = await this.db.query<SummaryRow>(
-      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ORDER BY b.name, vm.name, py.model_year DESC, t.name
+      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${SUMMARY_JOINS} ${clause} ORDER BY b.name, vm.name, py.model_year DESC, t.name
        LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
       [...params, q.take, q.skip],
     );

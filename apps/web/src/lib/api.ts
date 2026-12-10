@@ -9,6 +9,18 @@ export interface VehicleSummary {
   market: string;
   contentLevel: number;
   verificationStatus: string;
+  /* The figures the catalogue card prints. Nullable all the way down: the record
+     either carries the figure or it does not, and the card draws nothing in its
+     place rather than a zero. */
+  displacementCc?: number | null;
+  fuelType?: string | null;
+  cylinders?: number | null;
+  powerHp?: number | null;
+  powerKw?: number | null;
+  torqueNm?: number | null;
+  transmissionType?: string | null;
+  transmissionGears?: number | null;
+  drivetrainName?: string | null;
 }
 export interface VehicleDetail extends VehicleSummary {
   engine: Record<string, number | string | null>;

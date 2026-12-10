@@ -19,6 +19,18 @@ export class VehicleSummary {
   })
   contentLevel!: number;
   @ApiProperty({ example: 'verified' }) verificationStatus!: string;
+  /* The figures a catalogue card prints. Every one of them is nullable in the
+     schema, and a null here means the record does not carry that figure: the
+     client draws nothing in its place rather than a zero. */
+  @ApiPropertyOptional({ type: Number, nullable: true }) displacementCc?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) fuelType?: string | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) cylinders?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) powerHp?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) powerKw?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) torqueNm?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) transmissionType?: string | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) transmissionGears?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) drivetrainName?: string | null;
 }
 
 export class VehicleSource {

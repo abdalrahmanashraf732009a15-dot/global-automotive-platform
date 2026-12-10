@@ -830,7 +830,8 @@
         "parts": "Spare parts",
         "test_drive": "Test drive",
         "finance": "Finance"
-      }
+      },
+      "kindLabel": "Dealership type"
     },
     "garage": {
       "title": "My Garage",

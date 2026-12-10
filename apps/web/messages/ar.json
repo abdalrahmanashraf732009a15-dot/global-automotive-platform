@@ -830,7 +830,8 @@
         "parts": "قطع غيار",
         "test_drive": "تجربة قيادة",
         "finance": "تمويل"
-      }
+      },
+      "kindLabel": "نوع المعرض"
     },
     "garage": {
       "title": "مرآبي",

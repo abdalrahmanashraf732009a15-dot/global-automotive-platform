@@ -84,7 +84,7 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
           </select>
         </label>
         <label className="ws-field">
-          <span>{t('kind')}</span>
+          <span>{t('kindLabel')}</span>
           <select
             value={kind}
             onChange={(e) => {

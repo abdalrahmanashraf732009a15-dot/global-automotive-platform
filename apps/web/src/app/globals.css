@@ -4159,10 +4159,19 @@ body:has(.studio-dark) .wrap {
   }
 }
 
-/* ============ Studio: the application shell (reference page 7) ============
- * The studio is a screen of its own, not a page of the shop front: its own bar,
- * three columns and the stage between them. The site header and footer are
- * hidden on this route so nothing of the shop front shows through.
+/* ==========================================================================
+ * Customization Studio — design page 07
+ *
+ * This is the studio screen rebuilt against the reference: its own bar, the
+ * build column on the left, the stage full-bleed in the middle and the
+ * customisation column on the right. Everything below is measured from the
+ * reference at 1792x1008: the bar is 62px, the columns are 320 / 1fr / 360 with
+ * an 18px gutter and 35px page padding, and the content starts 66px under the
+ * bar. The studio is the one dark surface on the site, so it reads its colours
+ * from the --gap-studio-* tokens and nothing here invents a hex of its own.
+ *
+ * The studio is a screen, not a page of the shop front: the site header and
+ * footer are hidden on this route so nothing of the shop front shows through.
  */
 body:has(.studio-app) header.top,
 body:has(.studio-app) .site-foot {
@@ -4172,88 +4181,213 @@ body:has(.studio-app) main {
   max-width: none;
   padding: 0;
 }
+body:has(.studio-app) {
+  background: var(--gap-studio-bg);
+}
 .studio-dark:has(.studio-shell) {
   margin-inline: 0;
   padding: 0;
 }
 .studio-shell {
-  background: var(--gap-surface-inverse);
+  background: var(--gap-studio-bg);
   color: var(--gap-fg-inverse);
   min-height: 100vh;
-  padding-bottom: 22px;
+  padding-bottom: 26px;
 }
+
+/* ---- The bar ---- */
 .studio-bar {
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 62px;
-  padding: 0 22px;
-  border-bottom: 1px solid rgb(255 255 255 / 8%);
-  background: var(--gap-surface-inverse);
+  gap: 26px;
+  height: 94px;
+  padding: 0 35px;
+  border-bottom: 1px solid var(--gap-studio-line);
+  background: var(--gap-studio-bar);
 }
+/* The mark and the word sit on one line with the tagline under both, the way the
+   reference sets it: two lines of brand, not one. */
 .studio-bar-brand {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
+  column-gap: 9px;
+  row-gap: 1px;
   color: var(--gap-fg-inverse);
+  text-decoration: none;
+}
+.studio-bar-brand svg.brand-mark {
+  width: 34px;
+  height: 15px;
+  color: var(--gap-studio-value);
+}
+.studio-bar-brand .brand-word {
   font-family: var(--gap-font-display);
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  line-height: 1;
   text-transform: uppercase;
 }
-.studio-bar-brand svg {
-  color: var(--gap-inverse-accent);
+.studio-bar-tag {
+  grid-column: 1 / -1;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--gap-fg-inverse-dim);
 }
 .studio-bar-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: var(--gap-text-sm);
+  align-items: center;
+  gap: 30px;
+  margin-inline-start: clamp(24px, 9vw, 160px);
+  font-size: 14px;
   color: var(--gap-fg-inverse-dim);
 }
+.studio-bar-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.studio-bar-nav a:hover {
+  color: var(--gap-fg-inverse);
+}
 .studio-bar-nav a[aria-current='page'] {
-  color: var(--gap-inverse-accent);
+  color: var(--gap-studio-value);
   font-weight: 600;
+}
+.studio-bar-nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -7px;
+  height: 2px;
+  background: var(--gap-studio-value);
 }
 .studio-bar-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin-inline-start: auto;
 }
 .studio-avatar {
-  width: 26px;
-  height: 26px;
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--gap-navy-600);
-  border: 1px solid rgb(255 255 255 / 25%);
+  overflow: visible;
+}
+.studio-avatar img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.studio-avatar-dot {
+  position: absolute;
+  inset-inline-end: -1px;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--gap-studio-bar);
+  border-radius: 50%;
+  background: var(--gap-success);
 }
 .studio-bar-icon {
   display: grid;
   place-items: center;
   color: var(--gap-fg-inverse-dim);
+  text-decoration: none;
+}
+.studio-bar-icon:hover {
+  color: var(--gap-fg-inverse);
 }
 .studio-bar-lang {
-  font-size: var(--gap-text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--gap-fg-inverse-dim);
 }
+.studio-newproject {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---- The three columns ---- */
 .studio-app {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 322px;
-  gap: 16px;
-  padding: 16px 22px;
+  grid-template-columns: 320px minmax(0, 1fr) 360px;
+  gap: 18px;
   align-items: start;
+  margin-top: 0;
+  padding: 34px 35px 0;
 }
 .studio-col {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   align-content: start;
-  padding: 16px;
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: 14px;
-  background: var(--gap-surface-inverse-2);
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--gap-studio-line);
+  border-radius: 16px;
+  background: var(--gap-studio-card);
+}
+.studio-col-stack {
+  display: grid;
+  gap: 0;
+  align-content: start;
+  min-width: 0;
+}
+/* The build header and the dashboard read as one card in the reference, with a
+   hairline between them. Two elements, one surface: the radii meet. */
+.studio-col-head {
+  gap: 5px;
+  padding: 12px 16px 13px;
+  background: var(--gap-studio-card-l);
+  border-bottom: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.studio-col-left {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  background: var(--gap-studio-card-l);
+}
+.studio-build-name {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--gap-fg-inverse);
+}
+.studio-build-name b {
+  font-weight: 700;
+}
+.studio-build-draft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--gap-fg-inverse-dim);
 }
 .studio-col-title {
   display: flex;
@@ -4261,74 +4395,81 @@ body:has(.studio-app) main {
   gap: 8px;
   margin: 6px 0 0;
   font-family: var(--w-font-body);
-  font-size: var(--gap-text-sm);
+  font-size: 14px;
   font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--gap-fg-inverse);
 }
-.studio-example {
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: rgb(255 255 255 / 14%);
-  font-size: 9px;
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--gap-fg-inverse);
+.studio-dark .studio-col-title,
+.studio-dark .studio-sub {
+  text-transform: none;
+  letter-spacing: 0;
 }
-.studio-build-name {
+.studio-dark .studio-col-title {
+  font-size: 14px;
+}
+.studio-dark .studio-col-title-caps {
   margin: 0;
-  font-size: var(--gap-text-md);
-  color: var(--gap-fg-inverse);
+  padding-inline: 16px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
-.studio-build-draft {
-  margin: -6px 0 0;
-  font-size: var(--gap-text-xs);
-  color: var(--gap-fg-inverse-dim);
+.studio-col-left .studio-col-title:first-child {
+  margin-top: 2px;
 }
+
+/* ---- Performance Impact Dashboard ---- */
 .studio-metrics {
   display: grid;
-  gap: 12px;
+  gap: 11px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.studio-metric-head {
+.studio-metric-line {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
   margin: 0 0 4px;
-  font-size: var(--gap-text-sm);
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--gap-fg-inverse);
 }
-.studio-metric-head b {
-  color: var(--gap-inverse-accent);
+.studio-metric-line b {
+  color: var(--gap-studio-value);
+  font-weight: 700;
 }
 .studio-track {
   display: block;
-  height: 6px;
+  height: 5px;
   border-radius: 99px;
-  background: rgb(255 255 255 / 12%);
+  background: var(--gap-studio-track);
   overflow: hidden;
 }
 .studio-track > span {
   display: block;
   height: 100%;
   border-radius: 99px;
-  background: var(--gap-accent);
+  background: var(--gap-studio-metric);
 }
 .studio-metric-note {
   display: block;
-  margin-top: 4px;
-  font-size: 10.5px;
-  color: var(--gap-fg-inverse-dim);
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--gap-studio-note);
 }
+
+/* ---- Applied Modifications ---- */
 .studio-mods {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--gap-text-sm);
+  font-size: 11.5px;
   color: var(--gap-fg-inverse);
 }
 .studio-mods li {
@@ -4336,18 +4477,17 @@ body:has(.studio-app) main {
   align-items: center;
   gap: 8px;
 }
-.studio-mod-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gap-accent);
+.studio-mod-ico {
   flex: none;
+  color: var(--gap-studio-value);
 }
+
+/* ---- Cost & Checkout ---- */
 .studio-cost {
   display: grid;
-  gap: 6px;
+  gap: 5px;
   margin: 0;
-  font-size: var(--gap-text-sm);
+  font-size: 12px;
 }
 .studio-cost > div {
   display: flex;
@@ -4362,164 +4502,332 @@ body:has(.studio-app) main {
   color: var(--gap-fg-inverse);
 }
 .studio-cost-total {
-  padding-top: 6px;
-  border-top: 1px solid rgb(255 255 255 / 10%);
+  margin-top: 3px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gap-studio-line);
+  font-size: 13.5px;
   font-weight: 700;
 }
 .studio-cost-total dt,
 .studio-cost-total dd {
   color: var(--gap-fg-inverse);
 }
-.studio-stage {
-  /* The same class the old single-column studio used for its 460px viewer box.
-     Here the stage is the middle column's own stack, so the fixed height, the
-     crop and the tint are reset. It is a flex column rather than a grid so the
-     viewer can take the space the column has left over: the chip stays at the
-     top, the view bar and the 360 note at the bottom, and the car sits in the
-     middle of the stage the way the design has it. */
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: auto;
-  overflow: visible;
-  padding: 12px;
-  /* The stage is a panel like the two control columns, so the space the viewer
-     does not use reads as part of the stage instead of a hole in the page. */
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: 14px;
-  background: var(--gap-surface-inverse-2);
-}
-.studio-stage > .studio-launch {
-  margin-block: auto;
-  min-height: 0;
-}
-.studio-viewbar {
-  flex: none;
-}
-.studio-stage-top {
+.studio-btn {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--w-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.studio-btn-solid {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  color: var(--gap-accent-ink);
+}
+/* The reference gives the second action its own cyan: it is the workshop path,
+   not the primary save. */
+.studio-btn-cyan {
+  background: var(--gap-studio-cyan);
+  border-color: var(--gap-studio-cyan);
+  color: var(--gap-studio-cyan-ink);
+}
+/* A control that does nothing must not look like the primary action: it keeps the
+   blue so the row still reads as the reference's two actions, and says why it is
+   inert in its title. */
+.studio-btn[aria-disabled='true'] {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  border-style: solid;
+  color: var(--gap-accent-ink);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* ---- The stage ---- */
+.studio-app > .studio-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: auto;
+  height: calc(100vh - 128px);
+  min-height: 560px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--gap-studio-bg);
+}
+/* The old single-column viewer drew a glow under its stage; this stage is the
+   render's own room and needs no drawn light. */
+.studio-app > .studio-stage::after {
+  content: none;
+}
+.studio-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  aspect-ratio: auto;
+  /* The render fades into the page instead of ending on a rectangle: the
+     reference's room has no edge. */
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 46%, #000 62%, transparent 100%);
+}
+.studio-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.1);
+  transform-origin: 50% 48%;
+}
+.studio-stage-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  padding: 0 2px;
 }
 .studio-chip {
-  padding: 6px 12px;
-  border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 999px;
-  font-size: var(--gap-text-xs);
+  padding: 7px 13px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 8px;
+  background: rgb(15 27 43 / 62%);
+  font-size: 12px;
   color: var(--gap-fg-inverse-dim);
+  backdrop-filter: blur(6px);
 }
 .studio-tools {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: var(--gap-text-xs);
+  font-size: 11.5px;
   color: var(--gap-fg-inverse-dim);
+}
+/* Three separate controls, as the reference draws them: a zoom pair, a move
+   button and a rotate button - not one pill holding everything. */
+.studio-zoom {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 8px;
+  background: rgb(15 27 43 / 62%);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+.studio-zoom .studio-tool + .studio-tool {
+  border-inline-start: 1px solid var(--gap-studio-line-2);
 }
 .studio-tool {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid rgb(255 255 255 / 12%);
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gap-fg-inverse-dim);
+  cursor: pointer;
+}
+.studio-tool:hover {
+  color: var(--gap-fg-inverse);
+}
+.studio-tool-single {
+  border: 1px solid var(--gap-studio-line-2);
   border-radius: 8px;
+  background: rgb(15 27 43 / 62%);
+  backdrop-filter: blur(6px);
 }
 .studio-modes {
   display: flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid rgb(255 255 255 / 12%);
+  border: 1px solid var(--gap-studio-line-2);
   border-radius: 8px;
+  background: rgb(15 27 43 / 62%);
+  backdrop-filter: blur(6px);
 }
 .studio-modes > span {
-  padding: 3px 10px;
+  padding: 4px 11px;
   border-radius: 6px;
-}
-.studio-modes > .on {
-  background: rgb(255 255 255 / 14%);
-  color: var(--gap-fg-inverse);
-}
-.studio-viewbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  margin: 0;
-  padding: 6px;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 12px;
-  background: var(--gap-surface-inverse-2);
-  list-style: none;
-  font-size: var(--gap-text-xs);
   color: var(--gap-fg-inverse-dim);
 }
+.studio-modes > .on {
+  background: var(--gap-studio-card-2);
+  color: var(--gap-fg-inverse);
+}
+.studio-stage-foot {
+  position: static;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-bottom: 14px;
+}
+.studio-stage-note {
+  position: absolute;
+  inset-inline: 0;
+  top: 67.5%;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gap-fg-inverse);
+  opacity: 0.85;
+}
+/* The view bar floats inside the image, over the platform, the way the reference
+   has it - it is not a panel under the stage. */
+.studio-viewbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 10px;
+  background: rgb(11 20 33 / 74%);
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--gap-fg-inverse-dim);
+  backdrop-filter: blur(8px);
+}
 .studio-viewbar li {
-  padding: 5px 12px;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
 }
 .studio-viewbar li.on {
   background: var(--gap-accent);
   color: var(--gap-accent-ink);
   font-weight: 600;
 }
-.studio-stage-note {
-  margin: 0;
-  text-align: center;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gap-fg-inverse-dim);
+
+/* ---- The customisation column ---- */
+.studio-app > .studio-col-right {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 24px;
+  max-height: calc(100vh - 206px);
+  padding: 13px 0 0;
+  overflow: hidden;
 }
 .studio-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
   margin: 0;
-  padding: 0;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--gap-studio-line);
   list-style: none;
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--gap-fg-inverse-dim);
 }
 .studio-tabs li {
-  padding: 5px 10px;
-  border-radius: 8px;
-  border: 1px solid rgb(255 255 255 / 10%);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 6px 2px 10px;
+  text-align: center;
 }
 .studio-tabs li.on {
-  background: rgb(255 255 255 / 12%);
-  color: var(--gap-fg-inverse);
+  color: var(--gap-studio-value);
   font-weight: 600;
 }
+.studio-tabs li.on::after {
+  content: '';
+  position: absolute;
+  inset-inline: 8px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gap-studio-value);
+}
+/* The options scroll inside the card: the heading and the tabs stay put. */
+.studio-scroll {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-height: 0;
+  padding: 6px 16px 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gap-studio-line-2) transparent;
+}
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: var(--gap-studio-line-2);
+}
 .studio-sub {
-  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
   font-family: var(--w-font-body);
-  font-size: var(--gap-text-sm);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
   font-weight: 700;
   color: var(--gap-fg-inverse);
 }
+.studio-sub-rule {
+  padding-top: 14px;
+  border-top: 1px solid var(--gap-studio-line);
+}
+.studio-sub-chevron {
+  color: var(--gap-fg-inverse-dim);
+}
 .studio-finishes {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--gap-fg-inverse-dim);
 }
 .studio-finishes li {
-  padding: 4px 10px;
-  border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 8px;
+  padding: 6px 4px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 7px;
+  text-align: center;
 }
 .studio-finishes li.on {
-  border-color: var(--gap-inverse-accent);
-  color: var(--gap-fg-inverse);
+  border-color: var(--gap-studio-value);
+  color: var(--gap-studio-value);
+  font-weight: 600;
 }
 .studio-swatches {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 8px;
+  gap: 14px 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -4530,13 +4838,22 @@ body:has(.studio-app) main {
 .studio-swatches-inline {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.studio-swatches li.on {
+  color: var(--gap-fg-inverse);
+  font-weight: 600;
+}
 .studio-swatch {
   display: block;
-  width: 34px;
-  height: 34px;
-  margin: 0 auto 5px;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 6px;
   border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 22%);
+  border: 1px solid rgb(255 255 255 / 18%);
+}
+.studio-swatches li.on .studio-swatch {
+  box-shadow:
+    0 0 0 2px var(--gap-studio-card),
+    0 0 0 4px var(--gap-studio-value);
 }
 .tone-blue {
   background: var(--gap-accent);
@@ -4559,6 +4876,8 @@ body:has(.studio-app) main {
 .tone-yellow {
   background: var(--gap-swatch-yellow);
 }
+
+/* ---- Wheels & Rims: a photograph of the wheel, not a drawn circle ---- */
 .studio-wheels {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4566,44 +4885,46 @@ body:has(.studio-app) main {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--gap-fg-inverse-dim);
 }
 .studio-wheels li {
-  min-width: 0;
-  overflow: hidden;
   display: grid;
   gap: 3px;
   justify-items: center;
-  padding: 8px 6px;
-  border: 1px solid rgb(255 255 255 / 12%);
+  min-width: 0;
+  padding: 8px 5px 9px;
+  border: 1px solid var(--gap-studio-line);
   border-radius: 10px;
+  background: var(--gap-studio-card-2);
   text-align: center;
 }
 .studio-wheels li.on {
-  border-color: var(--gap-accent);
-}
-.studio-wheels b {
-  font-size: 11px;
-  color: var(--gap-fg-inverse);
+  border-color: var(--gap-studio-value);
 }
 .studio-wheel {
-  width: 44px;
-  height: 44px;
-  color: var(--gap-line-2);
+  display: block;
+  width: 100%;
+  max-width: 74px;
+  height: auto;
+  margin-bottom: 3px;
+  border-radius: 50%;
 }
-.studio-wheels li.on .studio-wheel {
-  color: var(--gap-accent);
-}
-.studio-btn-solid {
-  border: 1px solid var(--gap-accent);
-  background: var(--gap-accent);
-  color: var(--gap-accent-ink);
+.studio-wheels b {
+  font-size: 10.5px;
   font-weight: 600;
+  color: var(--gap-fg-inverse);
 }
+.studio-wheel-price {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gap-studio-value);
+}
+
+/* ---- Aero kits ---- */
 .studio-checks {
   display: grid;
-  gap: 8px;
+  gap: 9px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -4612,8 +4933,8 @@ body:has(.studio-app) main {
 }
 .studio-checks li {
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) auto;
-  gap: 8px;
+  grid-template-columns: 15px minmax(0, 1fr) auto;
+  gap: 9px;
   align-items: center;
 }
 .studio-check {
@@ -4621,31 +4942,56 @@ body:has(.studio-app) main {
   place-items: center;
   width: 15px;
   height: 15px;
-  border: 1px solid rgb(255 255 255 / 35%);
+  border: 1px solid var(--gap-studio-line-2);
   border-radius: 4px;
-  font-size: 10px;
   color: var(--gap-accent-ink);
 }
 .studio-check.on {
   background: var(--gap-accent);
   border-color: var(--gap-accent);
 }
+
+/* ---- The one disclosure line under the screen ---- */
+.studio-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 12px 35px 0;
+  font-size: 11px;
+  color: var(--gap-fg-inverse-dim);
+}
 .studio-example-note {
-  margin: 0 22px;
-  padding: 10px 14px;
-  border: 1px solid rgb(255 255 255 / 12%);
-  border-radius: 10px;
-  font-size: var(--gap-text-xs);
+  margin: 0;
+  font-size: 11px;
   color: var(--gap-fg-inverse-dim);
 }
 .studio-placeholder {
-  margin: 10px 22px 0;
-  font-size: var(--gap-text-xs);
+  margin: 0;
+  font-size: 11px;
   color: var(--gap-fg-inverse-dim);
 }
+
+/* ---- Two columns: the stage keeps the width, the panels stack ---- */
+@media (max-width: 1400px) {
+  .studio-app {
+    grid-template-columns: 290px minmax(0, 1fr) 320px;
+    padding-inline: 24px;
+  }
+  .studio-bar {
+    padding-inline: 24px;
+  }
+  .studio-example-note,
+  .studio-placeholder {
+    margin-inline: 24px;
+  }
+}
+
 @media (max-width: 1100px) {
   .studio-app {
     grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 16px 0;
   }
   /* On a phone the build's name comes first, the stage right under it, and the
      panels after: nobody should scroll past a dashboard and a price list before
@@ -4653,26 +4999,50 @@ body:has(.studio-app) main {
   .studio-col-stack {
     display: contents;
   }
-  .studio-col-head {
+  .studio-app > .studio-col-head {
     order: 1;
+    border-bottom: 1px solid var(--gap-studio-line);
+    border-radius: 16px;
   }
-  .studio-stage {
+  .studio-app > .studio-stage {
     order: 2;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
-  .studio-col-left {
+  .studio-app > .studio-col-left {
     order: 3;
+    border-radius: 16px;
   }
-  .studio-col-right {
+  .studio-app > .studio-col-right {
     order: 4;
+    max-height: none;
+  }
+  .studio-scroll {
+    overflow: visible;
   }
   .studio-bar-nav {
     display: none;
   }
+  .studio-stage-note {
+    position: static;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+  }
+  .studio-viewbar {
+    max-width: calc(100% - 4px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .studio-viewbar::-webkit-scrollbar {
+    display: none;
+  }
+  .studio-example-note,
+  .studio-placeholder {
+    margin-inline: 16px;
+  }
 }
 
-/* The studio is a desktop screen in the design; on a phone the three columns
- * stack and the bar keeps only what it needs. Without this the bar's controls and
- * the stage toolbar pushed the page 26px wider than a 390px viewport. */
 @media (max-width: 620px) {
   .studio-bar {
     gap: 10px;
@@ -4681,17 +5051,12 @@ body:has(.studio-app) main {
   .studio-bar-tools {
     gap: 8px;
   }
-  .studio-avatar,
-  .studio-bar-icon[aria-hidden='true'] {
+  .studio-bar-icon,
+  .studio-bar-lang {
     display: none;
   }
   .studio-app {
-    padding: 12px 14px;
-    gap: 12px;
-  }
-  .studio-col,
-  .studio-stage {
-    min-width: 0;
+    padding: 12px 14px 0;
   }
   .studio-stage-top {
     flex-wrap: wrap;
@@ -4699,66 +5064,17 @@ body:has(.studio-app) main {
   .studio-tools {
     flex-wrap: wrap;
   }
-  .studio-viewbar {
-    justify-content: flex-start;
-  }
-  .studio-viewbar li {
-    padding: 5px 9px;
+  .studio-chip {
+    font-size: 11px;
   }
   .studio-example-note,
   .studio-placeholder {
     margin-inline: 14px;
   }
-}
-
-/* The stage's environment. The poster still is a lit studio render on a light
- * background; on the dark stage its box read as a grey rectangle. It now sits on a
- * drawn floor with the lit platform under it, its edges fade into the room, and it
- * is tinted to the paint the build names. */
-.studio-hero {
-  position: relative;
-  /* The stage takes the render's own ratio, so the car is never cropped and the
-     ring the render draws stays where it was drawn. */
-  flex: none;
-  min-height: 0;
-  aspect-ratio: 2000 / 1100;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.studio-hero img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 55%;
-}
-.studio-col-stack {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  min-width: 0;
-}
-.studio-launch .studio-stagewrap {
-  display: none;
-}
-
-/* Phone order on the studio: the build's name, then the stage, then the panels.
- * The three columns are one stack in the markup, so the stack dissolves into the
- * page grid here and each panel takes its own place in the reading order. */
-@media (max-width: 1100px) {
-  .studio-col-stack {
-    display: contents;
+  .studio-viewbar {
+    justify-content: flex-start;
   }
-  .studio-app > .studio-col-head {
-    order: 1;
-  }
-  .studio-app > .studio-stage {
-    order: 2;
-  }
-  .studio-app > .studio-col-left {
-    order: 3;
-  }
-  .studio-app > .studio-col-right {
-    order: 4;
+  .studio-viewbar li {
+    padding: 6px 9px;
   }
 }

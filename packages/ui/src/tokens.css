@@ -36,6 +36,24 @@
   --gap-surface-inverse: #0b1526;
   --gap-surface-inverse-2: #0f1d33;
 
+  /* The studio screen of design page 07 has its own, slightly lighter stage
+     ground than the rest of the dark surface, and two action colours: the brand
+     blue for the primary action and a cyan for the parts-and-workshop action.
+     Values are the reference's own, measured from the page. */
+  --gap-studio-bg: #070d19; /* the studio page ground, measured at the page edge */
+  --gap-studio-bar: #101c2c; /* the bar above it, a step lighter than the ground */
+  --gap-studio-card: #162333; /* a card on that ground */
+  --gap-studio-card-l: #1c2a3b; /* the build column's card reads a step lighter */
+  --gap-studio-card-2: #22364d; /* an inset row or a selected card */
+  --gap-studio-line: rgb(255 255 255 / 9%); /* hairline between cards */
+  --gap-studio-line-2: rgb(255 255 255 / 16%); /* edge of a control */
+  --gap-studio-cyan: #28c8e5; /* the parts-and-workshop action; ink 11.6:1 on it */
+  --gap-studio-cyan-ink: #04222b; /* 11.6:1 on --gap-studio-cyan */
+  --gap-studio-value: #4f9dff; /* a measured value on a studio card: 5.9:1 on #16233A */
+  --gap-studio-note: #5fb0e8; /* the caption under a value: 5.6:1 on #16233A */
+  --gap-studio-track: #2b3b4b; /* the unfilled part of a metric bar */
+  --gap-studio-metric: linear-gradient(90deg, #2f6bd8, #35c2e8); /* a metric bar */
+
   /* ---- Text ---- */
   --gap-fg: #0b1b33; /* 15.49:1 on --gap-bg · 17.23:1 on --gap-surface */
   --gap-fg-dim: #5b6472; /* 5.38:1 on --gap-bg · 5.98:1 on --gap-surface */

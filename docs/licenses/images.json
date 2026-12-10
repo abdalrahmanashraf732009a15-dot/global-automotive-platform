@@ -176,11 +176,25 @@
         "apps/web/public/cars/car-mercedes-benz-c-class-2026.jpg",
         "apps/web/public/cars/car-mercedes-benz-e-200-2027.jpg",
         "apps/web/public/cars/car-mercedes-benz-gla-200-2026.jpg",
-        "apps/web/public/cars/car-mercedes-benz-glc-200-2027.jpg"
+        "apps/web/public/cars/car-mercedes-benz-glc-200-2027.jpg",
+        "apps/web/public/cars/car-audi-q3-2025.jpg"
       ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
       "note": "Illustrative images supplied with the catalogue pass (cars-pass.json) for the eight vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
+    },
+    {
+      "id": "studio-wheel-images",
+      "files": [
+        "apps/web/public/studio/wheel-vspec.webp",
+        "apps/web/public/studio/wheel-aeroblade.webp",
+        "apps/web/public/studio/wheel-trackx.webp",
+        "apps/web/public/studio/avatar.webp"
+      ],
+      "kind": "generated-image",
+      "producedAt": "2026-12-10",
+      "note": "Illustrative images generated for the Customization Studio screen: the three wheel cards and the signed-in user avatar in the bar. They are not photographs of real products and not a photograph of the account holder; the page must not present them as either.",
+      "prompt": "Studio product photographs of single supercar alloy wheels (forged carbon, titanium aero-disc, lightweight track) on a dark background, and a plain studio headshot for the bar avatar."
     }
   ]
 }

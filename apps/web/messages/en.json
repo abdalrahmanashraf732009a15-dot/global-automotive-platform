@@ -223,7 +223,16 @@
       "search": "Search",
       "lang": "EN",
       "newProject": "New Project",
-      "example": "Example data"
+      "example": "Example data",
+      "tagline": "Global Automotive Platform",
+      "community": "Community"
+    },
+    "stage": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "pan": "Move the car",
+      "rotate": "Rotate the stage",
+      "viewBar": "Camera views"
     }
   },
   "admin": {
@@ -859,37 +868,37 @@
     "newProject": "New Project",
     "buildLabel": "Build",
     "buildName": "My Aero-GT Custom",
-    "draft": "Draft saved",
+    "draft": "Draft Saved",
     "perfTitle": "Performance Impact Dashboard",
     "metrics": [
       {
         "label": "Power",
         "value": "745 HP",
-        "note": "+231 HP from sport exhaust and tune",
+        "note": "+23 HP from sport exhaust/tune",
         "pct": 78
       },
       {
         "label": "0-100 km/h",
-        "value": "2.5 s",
-        "note": "-0.1 s improvement",
+        "value": "2.5s",
+        "note": "-0.1s Improvement",
         "pct": 62
       },
       {
         "label": "Top Speed",
         "value": "298 km/h",
-        "note": "example figure",
+        "note": "",
         "pct": 84
       },
       {
         "label": "Weight",
         "value": "2,125 kg",
-        "note": "-25 kg from the carbon aero kit",
+        "note": "-25 kg from Carbon Aero kit",
         "pct": 54
       },
       {
         "label": "Downforce",
-        "value": "+18%",
-        "note": "Aero Pack V2",
+        "value": "+18% (Aero Pack V2)",
+        "note": "",
         "pct": 70
       }
     ],
@@ -952,22 +961,22 @@
         "name": "V-Spec 21\"",
         "material": "Forged Carbon",
         "price": "$4,800",
-        "tone": "obsidian",
-        "on": true
+        "on": true,
+        "image": "wheel-vspec.webp"
       },
       {
         "name": "Aero Blade 20\"",
         "material": "Titanium",
         "price": "$3,500",
-        "tone": "silver",
-        "on": false
+        "on": false,
+        "image": "wheel-aeroblade.webp"
       },
       {
         "name": "Track-X 21\"",
         "material": "Lightweight",
         "price": "$4,200",
-        "tone": "obsidian",
-        "on": false
+        "on": false,
+        "image": "wheel-trackx.webp"
       }
     ],
     "aeroTitle": "Aerodynamic Body Kits",
@@ -1015,7 +1024,8 @@
     "configurator": "3D Real-time Configurator",
     "stageNote": "360° Interactive View",
     "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
-    "modes": ["Studio", "Night", "Track"]
+    "modes": ["Studio", "Night", "Track"],
+    "modelName": "Aero-GT EV"
   },
   "homeDemo": [
     {

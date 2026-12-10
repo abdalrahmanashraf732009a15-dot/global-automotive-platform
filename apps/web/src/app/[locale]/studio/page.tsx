@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
@@ -17,6 +18,151 @@ export async function generateMetadata({
   return { description: t('description') };
 }
 
+/* Every mark on the studio screen is drawn here from one 24x24 grid: the
+   reference uses a small icon on nearly every row (the toolbar, the tabs, the
+   modification list, the two action buttons, the view bar), and a text bullet or
+   a typographic arrow in their place is the difference the owner sees. One
+   component, one stroke weight, so the set stays consistent. */
+const ICONS: Record<string, ReactNode> = {
+  plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  pan: (
+    <>
+      <path d="M12 3v18M3 12h18" />
+      <path d="m9 6 3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
+    </>
+  ),
+  rotate: (
+    <>
+      <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+      <path d="M20 4v5h-5" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9Z" />
+      <path d="M10 18a2 2 0 0 0 4 0" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m16.2 16.2 4.3 4.3" />
+    </>
+  ),
+  doc: (
+    <>
+      <path d="M6 4h8l4 4v12H6z" />
+      <path d="M14 4v4h4M9 12h6M9 16h4" />
+    </>
+  ),
+  paint: <path d="M12 3c3.6 4.4 5.5 7 5.5 9.4a5.5 5.5 0 0 1-11 0C6.5 10 8.4 7.4 12 3Z" />,
+  wheel: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="2.6" />
+      <path d="M12 3.5v5.9M4.6 16.3l5-2.9M19.4 16.3l-5-2.9" />
+    </>
+  ),
+  aero: (
+    <>
+      <path d="M5 20V4" />
+      <path d="M5 5h13l-3 4 3 4H5" />
+    </>
+  ),
+  bulb: (
+    <>
+      <path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z" />
+      <path d="M9.5 19h5M10.5 21.5h3" />
+    </>
+  ),
+  seat: (
+    <>
+      <path d="M7 3v9h8V5.5A2.5 2.5 0 0 0 12.5 3Z" />
+      <path d="M5 12h11a2 2 0 0 1 2 2v7M5 21h4" />
+    </>
+  ),
+  house: (
+    <>
+      <path d="M4 11 12 4l8 7v9H4z" />
+      <path d="M10 20v-6h4v6" />
+    </>
+  ),
+  wrench: (
+    <>
+      <path d="M15.5 3a5 5 0 0 0-4.3 7.6L3 18.8 5.2 21l8.2-8.2A5 5 0 0 0 21 8.5l-3 3-3.5-3.5 3-3A5 5 0 0 0 15.5 3Z" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M4 14h16M6 14v-2.6L8 8h8l2 3.4V14" />
+      <path d="M7.5 17.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM16.5 17.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
+    </>
+  ),
+  steer: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="2.4" />
+      <path d="M12 14.4V20M9.8 11.2 4.2 9.4M14.2 11.2l5.6-1.8" />
+    </>
+  ),
+  gauge: (
+    <>
+      <path d="M4 17a8 8 0 1 1 16 0" />
+      <path d="m12 13 4-4" />
+    </>
+  ),
+  top: (
+    <>
+      <rect x="4" y="6" width="16" height="12" rx="3" />
+      <path d="M8 10h8M8 14h8" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5z" />
+      <path d="m3 13 9 5 9-5" />
+    </>
+  ),
+  'chevron-up': <path d="m6 15 6-6 6 6" />,
+  'chevron-down': <path d="m6 9 6 6 6-6" />,
+  check: <path d="m5 12 4.5 4.5L19 7" />,
+};
+
+function Icon({
+  name,
+  size = 16,
+  className = '',
+}: {
+  name: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      className={`ico studio-ico ${className}`.trim()}
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {ICONS[name]}
+    </svg>
+  );
+}
+
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -33,6 +179,9 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   const placeholders = assets.filter(
     (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
   );
+  const tabIcons = ['car', 'wheel', 'aero', 'seat', 'gauge'];
+  const viewIcons = ['car', 'steer', 'car', 'car', 'top', 'seat', 'layers'];
+  const modIcons = ['paint', 'wheel', 'aero', 'bulb', 'seat'];
   return (
     <>
       {/* Design page 7 is a full application screen, not a page of the marketing
@@ -44,6 +193,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           <div className="studio-bar">
             <a className="studio-bar-brand" href={`/${locale}`}>
               <BrandMark />
+              <span className="studio-bar-tag">{t('appbar.tagline')}</span>
             </a>
             <nav className="studio-bar-nav" aria-label={t('appbar.nav')}>
               {[
@@ -54,6 +204,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 ['/studio', t('appbar.customization')],
                 ['/workshops', t('appbar.workshops')],
                 ['/dealers', t('appbar.dealers')],
+                ['/community', t('appbar.community')],
               ].map(([href, label, exact]) => (
                 <a
                   key={label as string}
@@ -65,44 +216,26 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
               ))}
             </nav>
             <div className="studio-bar-tools">
-              <span className="studio-avatar" aria-hidden="true" />
+              <span className="studio-avatar">
+                <img src="/studio/avatar.webp" alt="" width={26} height={26} />
+                <span className="studio-avatar-dot" aria-hidden="true" />
+              </span>
               <span className="studio-bar-icon" aria-hidden="true">
-                <svg
-                  className="ico"
-                  viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                >
-                  <path
-                    d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9Z"
-                    strokeLinejoin="round"
-                  />
-                  <path d="M10 18a2 2 0 0 0 4 0" strokeLinecap="round" />
-                </svg>
+                <Icon name="bell" size={18} />
               </span>
               <a
                 className="studio-bar-icon"
                 href={`/${locale}/cars`}
                 aria-label={t('appbar.search')}
               >
-                <svg
-                  className="ico"
-                  viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                >
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="m16.2 16.2 4.3 4.3" strokeLinecap="round" />
-                </svg>
+                <Icon name="search" size={18} />
               </a>
-              <span className="studio-bar-lang">{t('appbar.lang')}</span>
-              <Link className="studio-btn studio-btn-solid" href={`/${locale}/studio`}>
+              <span className="studio-bar-lang">
+                <Icon name="globe" size={16} />
+                {t('appbar.lang')}
+              </span>
+              <Link className="studio-newproject" href={`/${locale}/studio`}>
+                <Icon name="plus" size={15} />
                 {t('appbar.newProject')}
               </Link>
             </div>
@@ -115,12 +248,13 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 <p className="studio-build-name">
                   <b>{demo('buildLabel')}:</b> {demo('buildName')}
                 </p>
-                <p className="studio-build-draft">{demo('draft')}</p>
+                <p className="studio-build-draft">
+                  <Icon name="doc" size={14} />
+                  {demo('draft')}
+                </p>
               </aside>
               <aside className="studio-col studio-col-left">
-                <h2 className="studio-col-title">
-                  {demo('perfTitle')} <em className="studio-example">{demo('example')}</em>
-                </h2>
+                <h2 className="studio-col-title">{demo('perfTitle')}</h2>
                 <ul className="studio-metrics">
                   {(
                     demo.raw('metrics') as {
@@ -131,31 +265,29 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     }[]
                   ).map((m) => (
                     <li key={m.label}>
-                      <p className="studio-metric-head">
-                        <span>{m.label}</span>
+                      <p className="studio-metric-line">
+                        <span>{m.label}:</span>
                         <b dir="ltr">{m.value}</b>
                       </p>
                       <span className="studio-track" aria-hidden="true">
                         <span style={{ width: `${m.pct}%` }} />
                       </span>
-                      <span className="studio-metric-note">{m.note}</span>
+                      {m.note ? <span className="studio-metric-note">{m.note}</span> : null}
                     </li>
                   ))}
                 </ul>
 
                 <h2 className="studio-col-title">{demo('modsTitle')}</h2>
                 <ul className="studio-mods">
-                  {(demo.raw('mods') as string[]).map((m) => (
+                  {(demo.raw('mods') as string[]).map((m, i) => (
                     <li key={m}>
-                      <span className="studio-mod-dot" aria-hidden="true" />
+                      <Icon name={modIcons[i] ?? 'paint'} size={15} className="studio-mod-ico" />
                       {m}
                     </li>
                   ))}
                 </ul>
 
-                <h2 className="studio-col-title">
-                  {demo('costTitle')} <em className="studio-example">{demo('example')}</em>
-                </h2>
+                <h2 className="studio-col-title">{demo('costTitle')}</h2>
                 <dl className="studio-cost">
                   {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
                     <div key={r.label}>
@@ -168,37 +300,59 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     <dd dir="ltr">{demo('costTotalValue')}</dd>
                   </div>
                 </dl>
-                <span className="studio-btn" aria-disabled="true" title={t('build.save')}>
+                <span
+                  className="studio-btn studio-btn-solid"
+                  aria-disabled="true"
+                  title={t('build.save')}
+                >
+                  <Icon name="house" size={16} />
                   {demo('saveBuild')}
                 </span>
-                <Link className="studio-btn studio-btn-ghost" href={`/${locale}/workshops`}>
+                <Link className="studio-btn studio-btn-cyan" href={`/${locale}/workshops`}>
+                  <Icon name="wrench" size={16} />
                   {demo('findWorkshop')}
                 </Link>
               </aside>
             </div>
 
-            {/* The stage: the chip, the toolbar, the viewer and the view bar. */}
+            {/* The stage: the chip and the toolbar over a full-bleed render, the
+                view bar floating on the bottom of the image. The reference draws
+                no panel around the stage - the room the car stands in runs to the
+                edges of the column - so nothing here has a border or a card. */}
             <div className="studio-stage">
               <div className="studio-stage-top">
                 <span className="studio-chip">
-                  {demo('buildName')} · {demo('configurator')}
+                  {demo('modelName')} · {demo('configurator')}
                 </span>
                 <div className="studio-tools">
-                  <span className="studio-tool" aria-hidden="true">
-                    +
+                  <span className="studio-zoom">
+                    <button type="button" className="studio-tool" aria-label={t('stage.zoomIn')}>
+                      <Icon name="plus" size={16} />
+                    </button>
+                    <button type="button" className="studio-tool" aria-label={t('stage.zoomOut')}>
+                      <Icon name="minus" size={16} />
+                    </button>
                   </span>
-                  <span className="studio-tool" aria-hidden="true">
-                    −
-                  </span>
+                  <button
+                    type="button"
+                    className="studio-tool studio-tool-single"
+                    aria-label={t('stage.pan')}
+                  >
+                    <Icon name="pan" size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className="studio-tool studio-tool-single"
+                    aria-label={t('stage.rotate')}
+                  >
+                    <Icon name="rotate" size={16} />
+                  </button>
                   <span className="studio-modes" aria-hidden="true">
                     {(demo.raw('modes') as string[]).map((m, i) => (
                       <span key={m} className={i === 0 ? 'on' : ''}>
                         {m}
                       </span>
                     ))}
-                  </span>
-                  <span className="studio-tool" aria-hidden="true">
-                    ⤢
                   </span>
                 </div>
               </div>
@@ -211,8 +365,19 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   src="/models/stage-hero.webp"
                   alt={t('launch.posterAlt')}
                   width={2000}
-                  height={1100}
+                  height={1500}
                 />
+              </div>
+              <div className="studio-stage-foot">
+                <p className="studio-stage-note">{demo('stageNote')}</p>
+                <ul className="studio-viewbar">
+                  {(demo.raw('views') as string[]).map((v, i) => (
+                    <li key={v} className={i === 1 ? 'on' : ''}>
+                      <Icon name={viewIcons[i] ?? 'car'} size={15} />
+                      {v}
+                    </li>
+                  ))}
+                </ul>
               </div>
               <StudioPresetsFromParams
                 labels={{
@@ -224,158 +389,125 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   codes: t.raw('presets.codes') as Record<string, string>,
                 }}
               />
-              <ul className="studio-viewbar">
-                {(demo.raw('views') as string[]).map((v, i) => (
-                  <li key={v} className={i === 1 ? 'on' : ''}>
-                    {v}
-                  </li>
-                ))}
-              </ul>
-              <p className="studio-stage-note">{demo('stageNote')}</p>
             </div>
 
-            {/* Right column: the customisation studio. */}
+            {/* Right column: the customisation studio. The heading and the tabs stay
+                put and the options below them scroll, the way the reference has it. */}
             <aside className="studio-col studio-col-right" aria-label={demo('customTitle')}>
-              <h2 className="studio-col-title">
-                {demo('customTitle')} <em className="studio-example">{demo('example')}</em>
-              </h2>
+              <h2 className="studio-col-title studio-col-title-caps">{demo('customTitle')}</h2>
               <ul className="studio-tabs">
                 {(demo.raw('tabs') as string[]).map((tab, i) => (
                   <li key={tab} className={i === 0 ? 'on' : ''}>
+                    <Icon name={tabIcons[i] ?? 'car'} size={19} />
                     {tab}
                   </li>
                 ))}
               </ul>
 
-              <h3 className="studio-sub">{demo('paintTitle')}</h3>
-              <ul className="studio-finishes">
-                {(demo.raw('finishes') as string[]).map((f, i) => (
-                  <li key={f} className={i === 0 ? 'on' : ''}>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <ul className="studio-swatches">
-                {(demo.raw('colours') as { name: string; tone: string }[]).map((c) => (
-                  <li key={c.name}>
-                    <span className={`studio-swatch tone-${c.tone}`} aria-hidden="true" />
-                    <span>{c.name}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="studio-scroll">
+                <h3 className="studio-sub">{demo('paintTitle')}</h3>
+                <ul className="studio-finishes">
+                  {(demo.raw('finishes') as string[]).map((f, i) => (
+                    <li key={f} className={i === 0 ? 'on' : ''}>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="studio-swatches">
+                  {(demo.raw('colours') as { name: string; tone: string }[]).map((c, i) => (
+                    <li key={c.name} className={i === 0 ? 'on' : ''}>
+                      <span className={`studio-swatch tone-${c.tone}`} aria-hidden="true" />
+                      <span>{c.name}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <h3 className="studio-sub">{demo('wheelsTitle')}</h3>
-              <ul className="studio-wheels">
-                {(
-                  demo.raw('wheels') as {
-                    name: string;
-                    material: string;
-                    price: string;
-                    tone: string;
-                    on: boolean;
-                  }[]
-                ).map((w, wi) => (
-                  <li key={w.name} className={w.on ? 'on' : ''}>
-                    {/* Each card draws its own wheel: the spoke count is what tells
-                        the three designs apart, so the card is not an empty circle. */}
-                    <svg
-                      className="studio-wheel"
-                      viewBox="0 0 48 48"
-                      width={44}
-                      height={44}
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <circle
-                        cx="24"
-                        cy="24"
-                        r="21"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3"
+                <h3 className="studio-sub studio-sub-rule">{demo('wheelsTitle')}</h3>
+                <ul className="studio-wheels">
+                  {(
+                    demo.raw('wheels') as {
+                      name: string;
+                      material: string;
+                      price: string;
+                      image: string;
+                      on: boolean;
+                    }[]
+                  ).map((w) => (
+                    <li key={w.name} className={w.on ? 'on' : ''}>
+                      <img
+                        className="studio-wheel"
+                        src={`/studio/${w.image}`}
+                        alt=""
+                        width={96}
+                        height={96}
                       />
-                      <circle
-                        cx="24"
-                        cy="24"
-                        r="15"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                        opacity="0.55"
-                      />
-                      {Array.from({ length: [5, 10, 7][wi] ?? 6 }).map((_, i, arr) => {
-                        const a = (i / arr.length) * Math.PI * 2;
-                        return (
-                          <line
-                            key={i}
-                            x1={24 + Math.cos(a) * 4.5}
-                            y1={24 + Math.sin(a) * 4.5}
-                            x2={24 + Math.cos(a) * 15}
-                            y2={24 + Math.sin(a) * 15}
-                            stroke="currentColor"
-                            strokeWidth={wi === 1 ? 1.1 : 2}
-                            strokeLinecap="round"
-                          />
-                        );
-                      })}
-                      <circle cx="24" cy="24" r="4" fill="currentColor" />
-                    </svg>
-                    <b>{w.name}</b>
-                    <span>{w.material}</span>
-                    <span dir="ltr">{w.price}</span>
-                  </li>
-                ))}
-              </ul>
+                      <b>{w.name}</b>
+                      <span>{w.material}</span>
+                      <span className="studio-wheel-price" dir="ltr">
+                        {w.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
 
-              <h3 className="studio-sub">{demo('aeroTitle')}</h3>
-              <ul className="studio-checks">
-                {(demo.raw('aero') as { name: string; price: string; on: boolean }[]).map((a) => (
-                  <li key={a.name}>
-                    <span className={`studio-check${a.on ? ' on' : ''}`} aria-hidden="true">
-                      {a.on ? '✓' : ''}
-                    </span>
-                    <span>{a.name}</span>
-                    <span dir="ltr">{a.price}</span>
-                  </li>
-                ))}
-              </ul>
+                <h3 className="studio-sub studio-sub-rule">
+                  {demo('aeroTitle')}
+                  <Icon name="chevron-up" size={16} className="studio-sub-chevron" />
+                </h3>
+                <ul className="studio-checks">
+                  {(demo.raw('aero') as { name: string; price: string; on: boolean }[]).map((a) => (
+                    <li key={a.name}>
+                      <span className={`studio-check${a.on ? ' on' : ''}`} aria-hidden="true">
+                        {a.on ? <Icon name="check" size={11} /> : null}
+                      </span>
+                      <span>{a.name}</span>
+                      <span dir="ltr">{a.price}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              <h3 className="studio-sub">{demo('caliperTitle')}</h3>
-              <ul className="studio-swatches studio-swatches-inline">
-                {(demo.raw('calipers') as { name: string; tone: string }[]).map((c) => (
-                  <li key={c.name}>
-                    <span className={`studio-swatch tone-${c.tone}`} aria-hidden="true" />
-                    <span>{c.name}</span>
-                  </li>
-                ))}
-              </ul>
+                <h3 className="studio-sub studio-sub-rule">
+                  {demo('caliperTitle')}
+                  <Icon name="chevron-down" size={16} className="studio-sub-chevron" />
+                </h3>
+                <ul className="studio-swatches studio-swatches-inline">
+                  {(demo.raw('calipers') as { name: string; tone: string }[]).map((c, i) => (
+                    <li key={c.name} className={i === 0 ? 'on' : ''}>
+                      <span className={`studio-swatch tone-${c.tone}`} aria-hidden="true" />
+                      <span>{c.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </aside>
           </div>
 
-          <p className="studio-example-note">{demo('exampleNote')}</p>
+          <div className="studio-foot">
+            <p className="studio-example-note">{demo('exampleNote')}</p>
 
-          {placeholders.length > 0 && (
-            <p
-              className="studio-placeholder"
-              data-placeholder-assets={placeholders.map((a) => a.id).join(' ')}
-            >
-              <strong data-placeholder="true" dir="ltr">
-                {t('placeholder')}
-              </strong>{' '}
-              <span>{t('placeholderNote')}</span>
-            </p>
-          )}
+            {placeholders.length > 0 && (
+              <p
+                className="studio-placeholder"
+                data-placeholder-assets={placeholders.map((a) => a.id).join(' ')}
+              >
+                <strong data-placeholder="true" dir="ltr">
+                  {t('placeholder')}
+                </strong>{' '}
+                <span>{t('placeholderNote')}</span>
+              </p>
+            )}
 
-          <details className="studio-credits">
-            <summary>{t('credits')}</summary>
-            <ul className="credits">
-              {licenses.assets.map((a) => (
-                <li key={a.id} dir="ltr">
-                  {a.attributionText}
-                </li>
-              ))}
-            </ul>
-          </details>
+            <details className="studio-credits">
+              <summary>{t('credits')}</summary>
+              <ul className="credits">
+                {licenses.assets.map((a) => (
+                  <li key={a.id} dir="ltr">
+                    {a.attributionText}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
         </div>
       </div>
     </>

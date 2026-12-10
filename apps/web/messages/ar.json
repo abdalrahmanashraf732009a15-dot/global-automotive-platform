@@ -223,7 +223,16 @@
       "search": "بحث",
       "lang": "AR",
       "newProject": "مشروع جديد",
-      "example": "بيانات مثال"
+      "example": "بيانات مثال",
+      "tagline": "منصة السيارات العالمية",
+      "community": "المجتمع"
+    },
+    "stage": {
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "pan": "تحريك العربية",
+      "rotate": "تدوير المنصة",
+      "viewBar": "زوايا الكاميرا"
     }
   },
   "admin": {
@@ -865,7 +874,7 @@
       {
         "label": "القدرة",
         "value": "745 HP",
-        "note": "+231 ⁦HP⁩ من العادم الرياضي والضبط",
+        "note": "+23 ⁦HP⁩ من العادم الرياضي والضبط",
         "pct": 78
       },
       {
@@ -877,7 +886,7 @@
       {
         "label": "السرعة القصوى",
         "value": "298 كم/س",
-        "note": "رقم مثال",
+        "note": "",
         "pct": 84
       },
       {
@@ -888,8 +897,8 @@
       },
       {
         "label": "القوة السفلية",
-        "value": "+18%",
-        "note": "Aero Pack V2",
+        "value": "+18% (Aero Pack V2)",
+        "note": "",
         "pct": 70
       }
     ],
@@ -952,22 +961,22 @@
         "name": "V-Spec 21\"",
         "material": "كربون مطروق",
         "price": "$4,800",
-        "tone": "obsidian",
-        "on": true
+        "on": true,
+        "image": "wheel-vspec.webp"
       },
       {
         "name": "Aero Blade 20\"",
         "material": "تيتانيوم",
         "price": "$3,500",
-        "tone": "silver",
-        "on": false
+        "on": false,
+        "image": "wheel-aeroblade.webp"
       },
       {
         "name": "Track-X 21\"",
         "material": "خفيف",
         "price": "$4,200",
-        "tone": "obsidian",
-        "on": false
+        "on": false,
+        "image": "wheel-trackx.webp"
       }
     ],
     "aeroTitle": "أطقم الديناميكا الهوائية",
@@ -1015,7 +1024,8 @@
     "configurator": "مُهيّئ ثلاثي الأبعاد في الوقت الحقيقي",
     "stageNote": "عرض تفاعلي 360°",
     "views": ["الأمام", "الزاوية الأمامية", "الجانب", "الخلف", "السقف", "الداخل", "X-Ray"],
-    "modes": ["استوديو", "ليل", "حلبة"]
+    "modes": ["استوديو", "ليل", "حلبة"],
+    "modelName": "⁦Aero-GT EV⁩"
   },
   "homeDemo": [
     {

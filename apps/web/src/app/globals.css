@@ -7704,3 +7704,19 @@ body:has(.car-provenance) .site-foot {
     display: none;
   }
 }
+
+/* ---- Parked studio drawers: inside the box, not outside it ----------------
+   The closed drawers were parked with translateX(±102%), which put them a few
+   hundred pixels outside the page. They are invisible and the app clips them, so
+   nothing showed, but an element sitting at a negative offset is what made a
+   full-page capture of the RTL page shift sideways, and it is the kind of
+   geometry that turns into a horizontal scroll on a phone once another rule
+   changes. They now stay inside their own box and are hidden by visibility and
+   opacity alone, which is how they were already hidden; the open state is
+   unchanged. */
+.studio-app > .studio-col-stack,
+.studio-app > .studio-col-right,
+[dir='rtl'] .studio-app > .studio-col-stack,
+[dir='rtl'] .studio-app > .studio-col-right {
+  transform: none;
+}

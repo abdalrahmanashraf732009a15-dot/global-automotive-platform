@@ -52,9 +52,16 @@ price (13 EGP, 7 EUR, 1 SAR) and 90 carry a model year. The owner's
 124-with-a-model-year figure counts all 152 records, so the two numbers count
 different sets and neither is wrong.
 
-The frozen file and its per-car tier listing are in `docs/data/` as the review
-snapshot. Importing these records into PostgreSQL is a separate step that needs
-the owner's approval and has not run.
+One copy only, at the path the build reads:
+`apps/web/src/data/cars-pass.json`, 964,822 bytes,
+sha256 `affd9b34b3cdeb0e38e40f5391b9b5df9044f869169ff4d71f1dd36d9d93f3ef`,
+frozen by the owner on 2026-12-10 at 14:20 Cairo (12:20Z). It is an input
+snapshot, not a runtime source: the site reads the catalogue through
+`lib/catalogue.ts`, and importing these records into PostgreSQL is a separate
+step that needs the owner's approval and has not run. The per-car tier listing is
+kept beside it in `docs/data/cars-pass-tiers-2026-12-10T1220Z.txt`; the duplicate
+of the data file that used to sit there was removed so the patch carries one copy
+instead of two.
 
 Reading path is settled: API/PostgreSQL only, no dataset bridge at runtime. The
 data file stays the importer's input.

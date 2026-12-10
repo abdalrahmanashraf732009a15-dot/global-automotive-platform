@@ -2758,7 +2758,9 @@ svg {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
   gap: var(--gap-space-6);
-  padding: var(--gap-space-8) 0 var(--gap-space-6);
+  /* The footer element is also the page's .wrap, so this shorthand used to wipe
+     the gutter and put every link flush against the viewport edge at 390. */
+  padding: var(--gap-space-8) var(--w-gutter) var(--gap-space-6);
 }
 .site-foot-note {
   margin: 14px 0 0;

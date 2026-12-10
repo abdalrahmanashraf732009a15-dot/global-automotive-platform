@@ -7563,10 +7563,144 @@ body:has(.car-provenance) .site-foot {
   border-radius: var(--gap-radius-sm);
   font-size: var(--gap-text-xs);
   font-weight: 600;
-  color: var(--gap-studio-dim, #9fb0c6);
+  color: var(--gap-studio-label);
   text-decoration: none;
   white-space: nowrap;
 }
 .studio-back:hover {
   color: #ffffff;
+}
+
+/* ---- Studio toolbar strip: one flex row, nothing centred over anything ------
+   The strip used to hold two separately positioned groups: the chip on the left
+   and the Build / Customize switches pinned at 50% of the app, which landed on
+   top of the project name at every width and pushed the view cluster past the
+   right edge. The switches are now a child of the strip in DOM order, so the row
+   is: back, project chip, switches, then the view cluster pushed to the end.
+   The chip is the only flexible child and it truncates, so no sibling can ever
+   overlap it. */
+.studio-stage-top {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+}
+.studio-stage-top .studio-back {
+  order: 0;
+  flex: 0 0 auto;
+}
+.studio-stage-top .studio-chip {
+  order: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-stage-top .studio-panel-switches {
+  position: static;
+  order: 2;
+  flex: 0 0 auto;
+  transform: none;
+  top: auto;
+  left: auto;
+  margin: 0;
+}
+.studio-stage-top .studio-tools {
+  order: 3;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  flex-wrap: nowrap;
+}
+
+/* Two rows at the phone widths, and no more: back and the project chip on the
+   first, the switches and the icon-only view cluster on the second. The
+   decorative Studio / Night / Track labels are the first thing to go, because
+   they are the only part of the strip that carries no control. */
+@media (max-width: 900px) {
+  .studio-stage-top {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 14px;
+  }
+  .studio-stage-top .studio-chip {
+    flex: 1 1 120px;
+    order: 1;
+  }
+  .studio-stage-top .studio-panel-switches {
+    order: 3;
+  }
+  .studio-stage-top .studio-tools {
+    order: 4;
+    margin-inline-start: 0;
+  }
+  .studio-switch {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 560px) {
+  .studio-stage-top .studio-modes {
+    display: none;
+  }
+  .studio-stage-top .studio-back {
+    font-size: 11px;
+    padding: 4px 2px;
+  }
+}
+
+/* ---- One section's breath between the last content and the footer ---------
+   The page container ended with --gap-space-8 (64px) of its own padding and the
+   footer then added --gap-space-9 (96px) of margin on top of it: 160px of empty
+   page background on every short page, which reads as a layout that ran out of
+   content rather than a page that ends. The footer now follows the content at
+   the same 48px the page uses at the top, and the padding the page already has
+   is the single breath between them. */
+.page {
+  padding-bottom: var(--gap-space-7);
+}
+.site-foot {
+  margin-top: 0;
+}
+@media (max-width: 560px) {
+  /* Two rows and no more, under 96px: back and the project chip on the first,
+     the switches and the icon-only view cluster on the second. The controls
+     shrink to icon size so both fit one line at 390 without clipping. */
+  .studio-stage-top {
+    gap: 8px;
+    row-gap: 6px;
+    padding: 8px 12px;
+  }
+  .studio-stage-top .studio-back {
+    font-size: 10.5px;
+    padding: 4px 2px;
+  }
+  .studio-stage-top .studio-chip {
+    flex: 1 1 100px;
+    padding: 6px 9px;
+    font-size: 10.5px;
+  }
+  .studio-stage-top .studio-panel-switches {
+    gap: 6px;
+  }
+  .studio-stage-top .studio-switch {
+    gap: 4px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+  }
+  .studio-stage-top .studio-switch-icon {
+    width: 12px;
+    height: 12px;
+  }
+  .studio-stage-top .studio-tools {
+    gap: 6px;
+  }
+  .studio-stage-top .studio-tool {
+    width: 30px;
+    height: 30px;
+  }
+  .studio-stage-top .studio-modes {
+    display: none;
+  }
 }

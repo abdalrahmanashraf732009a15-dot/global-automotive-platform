@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 /* The reference draws page 07 as the stage and nothing else: the build panel and
    the customisation studio are not part of the frame, so a permanently fixed
@@ -16,13 +16,67 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 type Panel = 'build' | 'customize';
 
-export default function StudioShell({
-  children,
+type Switches = { open: Panel | null; toggle: (panel: Panel) => void };
+const SwitchContext = createContext<Switches | null>(null);
+
+/* The two panel switches belong in the toolbar strip, between the project chip
+   and the view controls, so the strip is one flex row and nothing is absolutely
+   centred over the chip. The strip is rendered by the page, so the switches read
+   their state from this context instead of being positioned over the stage. */
+export function StudioSwitchSlot({
   labels,
 }: {
-  children: ReactNode;
   labels: { build: string; customize: string; close: string; group: string };
 }) {
+  const state = useContext(SwitchContext);
+  if (!state) return null;
+  const { open, toggle } = state;
+  return (
+    <div className="studio-panel-switches" role="group" aria-label={labels.group}>
+      <button
+        type="button"
+        className="studio-switch"
+        aria-expanded={open === 'build'}
+        onClick={() => toggle('build')}
+      >
+        <svg
+          className="studio-switch-icon"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M9 4v16" />
+        </svg>
+        {open === 'build' ? labels.close : labels.build}
+      </button>
+      <button
+        type="button"
+        className="studio-switch"
+        aria-expanded={open === 'customize'}
+        onClick={() => toggle('customize')}
+      >
+        <svg
+          className="studio-switch-icon"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="8" cy="17" r="2" />
+        </svg>
+        {open === 'customize' ? labels.close : labels.customize}
+      </button>
+    </div>
+  );
+}
+
+export default function StudioShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState<Panel | null>(null);
 
   useEffect(() => {
@@ -37,49 +91,10 @@ export default function StudioShell({
   const toggle = (panel: Panel) => setOpen((current) => (current === panel ? null : panel));
 
   return (
-    <div className="studio-app" data-panel={open ?? 'none'}>
-      <div className="studio-panel-switches" role="group" aria-label={labels.group}>
-        <button
-          type="button"
-          className="studio-switch"
-          aria-expanded={open === 'build'}
-          onClick={() => toggle('build')}
-        >
-          <svg
-            className="studio-switch-icon"
-            viewBox="0 0 24 24"
-            width="15"
-            height="15"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="M9 4v16" />
-          </svg>
-          {open === 'build' ? labels.close : labels.build}
-        </button>
-        <button
-          type="button"
-          className="studio-switch"
-          aria-expanded={open === 'customize'}
-          onClick={() => toggle('customize')}
-        >
-          <svg
-            className="studio-switch-icon"
-            viewBox="0 0 24 24"
-            width="15"
-            height="15"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />
-            <circle cx="16" cy="7" r="2" />
-            <circle cx="8" cy="17" r="2" />
-          </svg>
-          {open === 'customize' ? labels.close : labels.customize}
-        </button>
+    <SwitchContext.Provider value={{ open, toggle }}>
+      <div className="studio-app" data-panel={open ?? 'none'}>
+        {children}
       </div>
-      {children}
-    </div>
+    </SwitchContext.Provider>
   );
 }

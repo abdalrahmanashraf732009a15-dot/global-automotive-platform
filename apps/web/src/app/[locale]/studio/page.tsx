@@ -5,7 +5,7 @@ import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
-import StudioShell from '@/components/StudioShell';
+import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 
@@ -193,14 +193,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
         <div className="studio-shell">
           {/* The stage is the page; the build panel and the customisation studio
               park off it and open over it (see StudioShell). */}
-          <StudioShell
-            labels={{
-              group: demo('panelsGroup'),
-              build: demo('panelBuild'),
-              customize: demo('panelCustomize'),
-              close: demo('panelClose'),
-            }}
-          >
+          <StudioShell>
             {/* Left column: the build, what it did to the car, and what it costs. */}
             <div className="studio-col-stack">
               <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
@@ -286,6 +279,14 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 <span className="studio-chip">
                   {demo('modelName')} · {demo('configurator')}
                 </span>
+                <StudioSwitchSlot
+                  labels={{
+                    group: demo('panelsGroup'),
+                    build: demo('panelBuild'),
+                    customize: demo('panelCustomize'),
+                    close: demo('panelClose'),
+                  }}
+                />
                 <div className="studio-tools">
                   <span className="studio-zoom">
                     <button type="button" className="studio-tool" aria-label={t('stage.zoomIn')}>

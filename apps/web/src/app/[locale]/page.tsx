@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import catalogue from '../../data/cars-pass.json';
+import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -40,6 +41,14 @@ type CarRow = {
 };
 
 const CARS = (catalogue as unknown as { cars: CarRow[] }).cars;
+
+/* The hero's counts are measured from the same records the rest of the site
+   prints, never typed in: the catalogue's own rows, the brands those rows carry,
+   and the workshop directory. A visitor who opens the catalogue after the home
+   page must see the same numbers. */
+const HERO_CARS = CARS.length;
+const HERO_BRANDS = new Set(CARS.map((c) => c.make)).size;
+const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
 
 /* The eight slots the frame draws, filled by the marques that actually hold the
  * most cars: count first, then alphabetical by name so a tie never depends on
@@ -362,7 +371,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{ui('statVehiclesValue')}</b>
+                  <b>{HERO_CARS}</b>
                   <span>{ui('statVehicles')}</span>
                 </span>
               </li>
@@ -384,7 +393,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{ui('statBrandsValue')}</b>
+                  <b>{HERO_BRANDS}</b>
                   <span>{ui('statBrands')}</span>
                 </span>
               </li>
@@ -413,7 +422,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{ui('statWorkshopsValue')}</b>
+                  <b>{HERO_WORKSHOPS}</b>
                   <span>{ui('statWorkshops')}</span>
                 </span>
               </li>

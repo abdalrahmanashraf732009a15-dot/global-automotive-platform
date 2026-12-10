@@ -66,7 +66,8 @@
     "privacy": "Privacy Policy",
     "terms": "Terms",
     "language": "Language",
-    "rights": "© 2026 VISION. All rights reserved."
+    "rights": "© 2026 VISION. All rights reserved.",
+    "demo": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs."
   },
   "studio": {
     "title": "Studio (3D spike)",
@@ -385,7 +386,7 @@
       "workshops": "Workshops",
       "dealers": "Dealers",
       "login": "Log In",
-      "signup": "Sign Up",
+      "signup": "Sign In",
       "search": "Search",
       "tagline": "Global Automotive Platform"
     },
@@ -767,7 +768,7 @@
     "featuredElectric": "Electric",
     "featuredLuxury": "Luxury",
     "featuredSports": "Sports",
-    "viewDetails": "View details",
+    "viewDetails": "View Details",
     "priceUnavailable": "Price unavailable",
     "noImage": "No photo of this car yet",
     "filtersTitle": "Filters",
@@ -779,7 +780,7 @@
     "sortYearNew": "Newest first",
     "sortYearOld": "Oldest first",
     "sortMake": "Make A–Z",
-    "searchPlaceholder": "Search make, model or category",
+    "searchPlaceholder": "Search by make, model or category...",
     "resultsCount": "{count} results",
     "pagePrev": "Previous",
     "pageNext": "Next",
@@ -820,13 +821,13 @@
     "anyCategory": "Any category",
     "searchRegion": "Region",
     "anyRegion": "Any region",
-    "brandsLead": "The manufacturers the catalogue holds",
+    "brandsLead": "Global manufacturers and exclusive custom brands",
     "featuredViewAll": "View All",
     "notAvailable": "Not available",
     "priceNote": "No vehicle has a price on record yet, so the price filter cannot narrow the list.",
     "regionUS": "United States",
     "regionEU": "Europe",
-    "unitHp": "hp",
+    "unitHp": "HP",
     "specZeroToHundred": "0-100",
     "accountsClosed": "Accounts are not open yet",
     "cardBy": "By",
@@ -837,7 +838,16 @@
     "exampleNote": "Prices, 0-100 times, ranges and ratings on these cards are example data, not real figures.",
     "ratingLabel": "Example rating",
     "unitSeconds": "s",
-    "unitKm": "km"
+    "unitKm": "km",
+    "heroLine1": "The world of",
+    "heroLine2": "automotive,",
+    "heroLine3": "reimagined.",
+    "statVehiclesValue": "12K+",
+    "statVehicles": "Vehicle Cars",
+    "statBrandsValue": "45+",
+    "statWorkshopsValue": "250+",
+    "statWorkshops": "Certified Workshops",
+    "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs."
   },
   "compare": {
     "title": "Compare cars",
@@ -1026,35 +1036,5 @@
     "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
     "modes": ["Studio", "Night", "Track"],
     "modelName": "Aero-GT EV"
-  },
-  "homeDemo": [
-    {
-      "make": "Toyota",
-      "price": "$28,400",
-      "zeroToHundred": "6.2",
-      "range": "410",
-      "hp": "203"
-    },
-    {
-      "make": "Honda",
-      "price": "$44,900",
-      "zeroToHundred": "5.4",
-      "range": "480",
-      "hp": "315"
-    },
-    {
-      "make": "Mazda",
-      "price": "$31,200",
-      "zeroToHundred": "5.7",
-      "range": "450",
-      "hp": "256"
-    },
-    {
-      "make": "Ford",
-      "price": "$42,700",
-      "zeroToHundred": "4.9",
-      "range": "430",
-      "hp": "480"
-    }
-  ]
+  }
 }

@@ -2,6 +2,35 @@
   "note": "Licence records for the home page images. Source: the images are the project owner's own original production, not stock, not third-party and not machine-generated. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered 'اه' to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received and is recorded here. It is his statement, not a proven licence: nothing in this file is independently verified, no legal review has taken place, and no external document or contract exists. Licence and commercial use stay UNKNOWN. Nothing here says how the images were produced, and nothing is claimed about the car or any brand shown.",
   "assets": [
     {
+      "id": "img-home-hero-render",
+      "title": "Home page hero (blue supercar on a dark studio stage)",
+      "author": "Generated with the image tool for this project",
+      "sourceUrl": null,
+      "license": "Machine-generated for this project; no third-party image, no stock photograph, no marque mark",
+      "commercialUseAllowed": "GENERATED IN-HOUSE: no third-party rights involved",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-10",
+      "changes": "Generated at 02:15 Cairo on 2026-12-10 to match the owner's ref-01 hero: a blue supercar on a dark navy studio stage with a vertical blue light strip and clear dark space on the left for the copy. One 1672x941 render, cropped to 1916x821 for the desktop frame and to 1000x770 and 780x600 for the mobile frames, then mirrored horizontally for the Arabic locale. JPEG and WebP only. The files of img-home-hero are kept in the repo but the home page no longer references them.",
+      "logoCheck": "No text, no badge and no marque mark was requested; none is visible.",
+      "approvalStatus": "NOT YET SEEN BY THE OWNER: it replaces his own hero frame on the home page for ref-01 parity, and the previous frame can be restored in one commit",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/hero/hero-ltr-desktop.jpg",
+        "apps/web/public/images/hero/hero-ltr-desktop.webp",
+        "apps/web/public/images/hero/hero-rtl-desktop.jpg",
+        "apps/web/public/images/hero/hero-rtl-desktop.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.webp"
+      ],
+      "prompt": "Photorealistic automotive studio photograph of a modern mid-engine supercar in deep metallic electric blue paint, three-quarter front view from the left, low camera angle, standing on a dark polished concrete studio floor with wet mirror reflections, a tall vertical strip of cool blue light behind the car on the right, very dark navy-blue studio background fading to near black on the left, cool blue rim light along the body edges, no text, no badges, no logos, no people, no props. The car sits in the right half of the frame with clean empty dark space on the left for headline copy, cinematic, high detail, 35mm lens."
+    },
+    {
       "id": "img-home-hero",
       "title": "Home page hero (car against a red panel)",
       "author": "Project owner (his own original production; statement received 2026-12-06 at 21:43 Cairo, not legally verified)",
@@ -178,7 +207,15 @@
         "apps/web/public/cars/car-audi-q8-2026.jpg",
         "apps/web/public/cars/car-bmw-3-series-2025.jpg",
         "apps/web/public/cars/car-bmw-330i-2025.jpg",
+        "apps/web/public/cars/car-chery-tiggo-4-2027.jpg",
+        "apps/web/public/cars/car-chery-tiggo-7-pro-2025.jpg",
+        "apps/web/public/cars/car-chery-tiggo-8-pro-max-2024.jpg",
         "apps/web/public/cars/car-chery-tiggo-8-pro-max-2025.jpg",
+        "apps/web/public/cars/car-hyundai-tucson-2025.jpg",
+        "apps/web/public/cars/car-kia-carnival-2027.jpg",
+        "apps/web/public/cars/car-kia-k4-2026.jpg",
+        "apps/web/public/cars/car-kia-seltos-2027.jpg",
+        "apps/web/public/cars/car-kia-sportage-2027.jpg",
         "apps/web/public/cars/car-lexus-es-250-2025.jpg",
         "apps/web/public/cars/car-mercedes-benz-c-class-2026.jpg",
         "apps/web/public/cars/car-mercedes-benz-e-200-2027.jpg",
@@ -197,7 +234,7 @@
       ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
-      "note": "Illustrative images supplied with the catalogue pass (cars-pass.json) for the twenty-five vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
+      "note": "Illustrative images supplied with the catalogue pass (src/data/cars-pass.json) for the 33 vehicles in that pass. They are generated illustrations of the model named in the record, not photographs of the physical car, and the page must not present them as photographs."
     },
     {
       "id": "studio-wheel-images",

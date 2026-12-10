@@ -59,9 +59,9 @@
 
 /* ---- Base ---- */
 :root {
-  --w-maxw: 1320px;
+  --w-maxw: 1216px;
   --w-gutter: 48px;
-  --w-navh: 76px;
+  --w-navh: 62px;
   --w-font-display: var(--gap-font-display);
   --w-font-body: var(--gap-font-ui);
   --w-font-mono: var(--gap-font-mono);
@@ -5081,4 +5081,336 @@ body:has(.studio-app) {
   .studio-viewbar li {
     padding: 6px 9px;
   }
+}
+
+/* ---- ref-01 home band (2026-12-10) ----
+ * The home page rebuilt against the owner's ref-01 frame. These rules come after
+ * the earlier home block on purpose: they are the current shape of the band
+ * (44px headline, a 500px search card, a fixed three-figure row, eight marque
+ * slots, a four-card row whose price slot becomes the button), and the older
+ * rules stay for the routes that still use their parts. Everything here is a
+ * token or a measured number from the frame at 1440 wide.
+ */
+.hero {
+  background: var(--gap-navy-800);
+}
+.hero-inner {
+  display: block;
+  min-height: 583px;
+  padding-block: 74px 38px;
+}
+.hero-copy {
+  max-width: 520px;
+  gap: 12px;
+}
+.hero-copy .eyebrow {
+  padding: 5px 12px;
+  border-color: rgb(120 165 255 / 34%);
+  background: rgb(38 106 233 / 16%);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.hero-copy h1 {
+  max-width: none;
+  font-size: 44px;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+.hero-copy h1 span {
+  display: block;
+}
+.hero-copy .lede {
+  max-width: none;
+  margin-top: 38px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #b8c6da;
+}
+.hero-search {
+  width: 100%;
+  max-width: 500px;
+  padding: 6px;
+  gap: 6px;
+  border-radius: 10px;
+}
+.hs-q {
+  min-height: 26px;
+  padding: 0 10px;
+  gap: 7px;
+}
+.hs-q input {
+  font-size: 12px;
+}
+.hs-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 26px;
+  gap: 6px;
+}
+.hs-field {
+  min-height: 26px;
+  padding-inline: 9px 20px;
+}
+.hs-field select {
+  font-size: 11px;
+}
+.hs-submit {
+  height: 26px;
+  border-color: var(--gap-accent);
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+}
+.hs-submit:hover {
+  background: var(--gap-accent-hover);
+  border-color: var(--gap-accent-hover);
+}
+.hero-copy .actions {
+  gap: 10px;
+  margin-top: 2px;
+}
+.hero .btn {
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.hero-stats {
+  gap: 8px 36px;
+  margin-top: 34px;
+}
+.hero-stats svg {
+  width: 18px;
+  height: 18px;
+  color: #9db4d6;
+}
+.hero-stats b {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.hero-stats li > span > span {
+  font-size: 10px;
+  color: #93a3ba;
+}
+
+/* The frame's brand band: eight slots, evenly spread, a drawn monogram over the
+   marque name. */
+.brandrow {
+  padding: 38px 0 43px;
+  background: #f6f8fb;
+}
+.brandrow h2 {
+  margin: 0 0 5px;
+  font-size: 22px;
+}
+.brandrow-lead {
+  margin: 0 0 36px;
+  font-size: 12px;
+}
+.brandrow ul {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+}
+.brandrow li {
+  display: flex;
+  justify-content: center;
+}
+.brandrow a {
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  min-height: 0;
+  padding: 0;
+}
+.brand-glyph {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid #97a2b2;
+  border-radius: 50%;
+  font-family: var(--gap-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #3d4a5c;
+  text-transform: uppercase;
+  transition:
+    border-color var(--gap-dur) var(--gap-ease),
+    color var(--gap-dur) var(--gap-ease);
+}
+.brand-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5768;
+  white-space: nowrap;
+}
+.brandrow a:hover .brand-glyph {
+  border-color: var(--gap-accent);
+  color: var(--gap-accent);
+}
+.brandrow a:hover .brand-name {
+  color: var(--gap-accent-text);
+}
+
+/* The four-card band: picture, name, three chips, and one slot that holds the
+   price and becomes the button on hover. */
+.sec.featured {
+  padding-block: 28px 34px;
+}
+.feat-head h2 {
+  font-size: 22px;
+}
+.feat-all {
+  gap: 5px;
+  font-size: 12px;
+}
+.tabs {
+  gap: 6px;
+  margin-top: 9px;
+}
+.tab {
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: 11px;
+}
+.vehgrid {
+  gap: 24px;
+  margin-top: 19px;
+}
+.vehcard {
+  border-radius: 10px;
+}
+.vehcard-media {
+  aspect-ratio: 5 / 3;
+}
+.vehcard-body {
+  gap: 8px;
+  padding: 12px 13px 13px;
+}
+.vehcard h3 {
+  font-size: 15px;
+  line-height: 1.3;
+}
+/* Three equal columns, so a chip holding a dash is exactly as wide as one
+   holding a figure and the row lines up across all four cards. A long value
+   clips with an ellipsis instead of pushing the row wider. */
+.vehcard-chips {
+  display: grid;
+  grid-template-columns: 0.86fr 1.06fr 0.8fr;
+  gap: 4px;
+}
+.vehcard-chips li {
+  gap: 3px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.vehcard-chips li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vehcard-chips li svg {
+  width: 11px;
+  height: 11px;
+}
+.vehcard-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 2px;
+}
+.vehcard-price {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gap-navy-800);
+  transition: opacity var(--gap-dur) var(--gap-ease);
+}
+.vehcard-cta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: 7px;
+  background: var(--gap-accent);
+  color: var(--gap-accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--gap-dur) var(--gap-ease);
+}
+.vehcard:hover .vehcard-price,
+.vehcard:focus-within .vehcard-price {
+  opacity: 0;
+}
+.vehcard:hover .vehcard-cta,
+.vehcard:focus-within .vehcard-cta {
+  opacity: 1;
+  pointer-events: auto;
+}
+.site-foot-demo {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--gap-fg-dim);
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    min-height: 0;
+    padding-block: 0 30px;
+  }
+  .hero-copy {
+    max-width: none;
+  }
+  .hero-copy h1 {
+    font-size: 34px;
+  }
+  .brandrow ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+  .vehgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The reference's tool row on the right of the bar: Log In as plain text, the
+   globe alone, and the one filled pill. */
+.top-account .top-btn,
+.top .top-tools .top-btn[aria-disabled='true'] {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--gap-fg);
+  font-size: 13px;
+  font-weight: 500;
+}
+.top-tools .btn.primary.top-btn,
+.top .top-tools .btn.primary.top-btn {
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  box-shadow: none;
+  color: var(--gap-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.top .top-tools .top-btn[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--gap-accent-text);
 }

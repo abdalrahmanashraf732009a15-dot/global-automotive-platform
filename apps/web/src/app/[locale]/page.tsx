@@ -1,18 +1,74 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { FeaturedVehicles } from '@/components/FeaturedVehicles';
-import { listVehicles, getVehicle } from '@/lib/api';
-import { vehiclePhoto } from '@/lib/vehicle-photos';
+import catalogue from '../../data/cars-pass.json';
+import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
  * The footer is rendered by the locale layout so every route shares it.
  *
- * The hero follows the owner's reference design: a dark stage, the headline and
- * the search on the reading side, and the car photograph beside it. The photo is
- * the owner's own frame (1916x821 desktop, 1429x1100 mobile), mirrored for
- * Arabic so the car sits away from the copy.
+ * This page is built against the owner's ref-01 frame, and the frame decides the
+ * shape: the copy on the reading side of a dark stage, a fixed three-figure band
+ * under the buttons, eight marque slots, and four cards that carry four things
+ * only. Where a figure is not in a car's record the card prints a dash, and the
+ * band's three figures are the frame's own copy rather than counts of anything.
  */
+
+type CarRow = {
+  id: string;
+  make: string;
+  model: string;
+  trim: string;
+  year: number;
+  body: string;
+  market: string;
+  engine: { name?: string | null } | null;
+  power_hp: number | null;
+  power_hp_display?: number | null;
+  acceleration_0_100_s: number | null;
+  drivetrain: string | null;
+  fuel_type: string | null;
+  price: { amount: number; currency: string } | null;
+  image: string | null;
+};
+
+const CARS = (catalogue as unknown as { cars: CarRow[] }).cars;
+
+/* The eight slots the frame draws, filled by the marques that actually hold the
+ * most cars: count first, then alphabetical by name so a tie never depends on
+ * the order the records arrive in. Nothing is listed by hand, so the row stays
+ * correct as rows are added and its layout never shifts. */
+function topMarques(cars: CarRow[], slots: number): string[] {
+  const counts = new Map<string, number>();
+  for (const car of cars) counts.set(car.make, (counts.get(car.make) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en'))
+    .slice(0, slots)
+    .map(([make]) => make);
+}
+
+/* The picture the catalogue holds for a car. The record's own file name, served
+ * from /cars. A row with no picture keeps the card's missing-photo state rather
+ * than borrowing another car's frame. */
+function photoOf(car: CarRow) {
+  const file = car.image?.split('/').pop();
+  if (!file) return null;
+  return {
+    src: `/cars/${file}`,
+    alt: `${car.year} ${car.make} ${car.model}`,
+    width: 1440,
+    height: 810,
+  };
+}
+
+function priceOf(car: CarRow): string | null {
+  if (!car.price) return null;
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: car.price.currency,
+    maximumFractionDigits: 0,
+  }).format(car.price.amount);
+}
 
 const HERO = {
   rtl: { desktop: '/images/hero/hero-rtl-desktop', mobile: '/images/hero/hero-rtl-mobile' },
@@ -26,76 +82,42 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ui = await getTranslations('ui');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
-  const cardDemo = (await import(`../../../messages/${locale}.json`)).default as {
-    homeDemo: { make: string; price: string; hp: string; zeroToHundred: string; range: string }[];
-  };
 
-  /* The catalogue is read once for the featured band and the brand row. A
-     failing API leaves both bands out rather than breaking the page: the rest of
-     the home page is static and must still render. */
-  let vehicles: Awaited<ReturnType<typeof listVehicles>>['items'] = [];
-  try {
-    vehicles = (await listVehicles()).items;
-  } catch {
-    vehicles = [];
-  }
-  /* Every car's record is read, not only the four on show: the third figure
-     counts the data sources behind the whole catalogue, and reading four would
-     quietly shrink it. */
-  const details = await Promise.all(
-    vehicles.slice(0, 8).map((v) => getVehicle(v.id).catch(() => null)),
-  );
-  /* The reference's band is one row of four cards; the rest of the catalogue
-     sits behind View All. */
-  const featured = vehicles.slice(0, 4).map((v, i) => {
-    const d = details[i];
-    return {
-      id: v.id,
-      make: v.make,
-      model: v.model,
-      year: v.year,
-      trim: v.trim,
-      bodyStyle: v.bodyStyle,
-      powerHp: (d?.engine?.powerHp as number | undefined) ?? null,
-      torqueNm: (d?.engine?.torqueNm as number | undefined) ?? null,
-      displacementCc: (d?.engine?.displacementCc as number | undefined) ?? null,
-      /* The car's own illustrative render, and the same plain description the
-         catalogue uses. A car with none keeps the card's missing-photo state. */
-      photo: vehiclePhoto(v),
-    };
-  });
-  /* The marques the row shows are the ones the catalogue actually holds, in the
-     order the catalogue returns them. Nothing is listed that has no record. */
-  const makes = [...new Set(vehicles.map((v) => v.make))];
-  /* The regions the search offers are the ones the cars' own market records
-     carry, so the filter never lists a market the catalogue has nothing in. */
-  const marketNames: Record<string, string> = { US: ui('regionUS'), EU: ui('regionEU') };
-  const markets = [...new Set(details.map((d) => d?.market).filter(Boolean))].map((code) => ({
-    code: code as string,
-    name: marketNames[code as string] ?? (code as string),
+  const brands = topMarques(CARS, 8);
+  const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];
+  const markets = [...new Set(CARS.map((c) => c.market).filter(Boolean))];
+
+  /* The frame's band is one row of four cards; the rest of the catalogue sits
+     behind View All. */
+  const featured: FeaturedItem[] = CARS.slice(0, 4).map((car) => ({
+    id: car.id,
+    name: `${car.make} ${car.model}`,
+    body: car.body ?? null,
+    photo: photoOf(car),
+    powerHp: car.power_hp ?? car.power_hp_display ?? null,
+    zeroToHundred: car.acceleration_0_100_s,
+    drive: car.drivetrain ?? car.engine?.name ?? car.fuel_type ?? null,
+    price: priceOf(car),
   }));
-  /* The third number is counted, not claimed: it is how many distinct data
-     sources the records behind these cars actually cite. A printed "100%" was a
-     coverage claim with no definition behind it (owner audit, 2026-12-09). */
-  const sourceCount = new Set(
-    details.flatMap((d) => (d?.sources ?? []).map((src) => src.name).filter(Boolean)),
-  ).size;
 
   return (
     <>
-      {/* 01 — hero: the dark stage from the reference design */}
+      {/* 01 — hero: the dark stage from the frame, with the car on the far side */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{ui('heroEyebrow')}</p>
-            <h1 id="hero-title">{ui('heroTitle')}</h1>
+            <h1 id="hero-title">
+              <span>{ui('heroLine1')}</span>
+              <span>{ui('heroLine2')}</span>
+              <span>{ui('heroLine3')}</span>
+            </h1>
             <p className="lede">{ui('heroLede')}</p>
 
-            {/* The search the reference puts under the copy: one field for what
-                the visitor types, then category, price and region, then the
-                button. It is a plain GET form to /cars, so it works without
-                JavaScript and every filter it offers is one the catalogue can
-                actually apply. */}
+            {/* The search the frame puts under the copy: one field for what the
+                visitor types, then category, price and region, then the button.
+                It is a plain GET form to /cars, so it works without JavaScript
+                and every filter it offers is one the catalogue can apply. */}
             <form
               className="hero-search"
               action={`/${locale}/cars`}
@@ -108,8 +130,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={16}
+                  height={16}
                   aria-hidden="true"
                   focusable="false"
                 >
@@ -136,8 +158,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <span className="sr-only">{ui('searchCategory')}</span>
                   <select name="body" defaultValue="">
                     <option value="">{ui('searchCategory')}</option>
-                    {[...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))].map((b) => (
-                      <option key={b as string} value={b as string}>
+                    {bodies.map((b) => (
+                      <option key={b} value={b}>
                         {b}
                       </option>
                     ))}
@@ -157,8 +179,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <select name="market" defaultValue="">
                     <option value="">{ui('searchRegion')}</option>
                     {markets.map((m) => (
-                      <option key={m.code} value={m.code}>
-                        {m.name}
+                      <option key={m} value={m}>
+                        {m}
                       </option>
                     ))}
                   </select>
@@ -172,8 +194,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <svg
                     className="ico"
                     viewBox="0 0 24 24"
-                    width={20}
-                    height={20}
+                    width={18}
+                    height={18}
                     aria-hidden="true"
                     focusable="false"
                   >
@@ -203,8 +225,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <svg
                   className="chev"
                   viewBox="0 0 24 24"
-                  width={18}
-                  height={18}
+                  width={16}
+                  height={16}
                   aria-hidden="true"
                   focusable="false"
                 >
@@ -223,16 +245,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </Link>
             </div>
 
-            {/* The three figures are the catalogue's own counts: the cars it
-                holds, the marques they come from, and the data sources their
-                records cite. Nothing here is a coverage claim. */}
+            {/* The frame's three figures. They are the band's own copy, not a
+                count of the catalogue: the disclosure line in the footer says
+                what they are. */}
             <ul className="hero-stats">
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={22}
-                  height={22}
+                  width={18}
+                  height={18}
                   aria-hidden="true"
                   focusable="false"
                 >
@@ -246,16 +268,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{vehicles.length}</b>
-                  <span>{ui('statModels')}</span>
+                  <b>{ui('statVehiclesValue')}</b>
+                  <span>{ui('statVehicles')}</span>
                 </span>
               </li>
               <li>
                 <svg
                   className="ico"
                   viewBox="0 0 24 24"
-                  width={22}
-                  height={22}
+                  width={18}
+                  height={18}
                   aria-hidden="true"
                   focusable="false"
                 >
@@ -268,34 +290,39 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{makes.length}</b>
+                  <b>{ui('statBrandsValue')}</b>
                   <span>{ui('statBrands')}</span>
                 </span>
               </li>
-              {sourceCount > 0 ? (
-                <li>
-                  <svg
-                    className="ico"
-                    viewBox="0 0 24 24"
-                    width={22}
-                    height={22}
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="M12 4c3.6 0 6.5 2 6.5 4.5S15.6 13 12 13 5.5 11 5.5 8.5 8.4 4 12 4Zm6.5 4.5v7c0 2.5-2.9 4.5-6.5 4.5s-6.5-2-6.5-4.5v-7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>
-                    <b>{sourceCount}</b>
-                    <span>{ui('statSources')}</span>
-                  </span>
-                </li>
-              ) : null}
+              <li>
+                <svg
+                  className="ico"
+                  viewBox="0 0 24 24"
+                  width={18}
+                  height={18}
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M14.7 6.3a3.6 3.6 0 0 1 4.6 4.6l-8 8-3.4.6.6-3.4 8-8Z"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="m4 20 4.5-4.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>
+                  <b>{ui('statWorkshopsValue')}</b>
+                  <span>{ui('statWorkshops')}</span>
+                </span>
+              </li>
             </ul>
           </div>
 
@@ -322,18 +349,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* Explore by brand: the reference's band, with the marques the catalogue
-          actually holds. The wordmarks stand in for logo files the platform does
-          not have and has no licence to use (owner decision, 2026-12-10). */}
+      {/* Explore by brand: the frame's eight slots. The platform holds no logo
+          files and no licence to use the manufacturers' marks, so each slot is a
+          drawn monogram over the marque's name (owner decision, 2026-12-10). */}
       <section className="brandrow" aria-labelledby="brands-title">
         <div className="wrap">
           <h2 id="brands-title">{ui('brandsTitle')}</h2>
           <p className="brandrow-lead">{ui('brandsLead')}</p>
           <ul>
-            {makes.map((b) => (
+            {brands.map((b) => (
               <li key={b}>
                 <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
-                  <span className="brand-wordmark">{b}</span>
+                  <span className="brand-glyph" aria-hidden="true">
+                    {b.slice(0, 1)}
+                  </span>
+                  <span className="brand-name">{b}</span>
                 </Link>
               </li>
             ))}
@@ -341,27 +371,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      {/* Featured vehicles: the band the reference design puts under the brands */}
+      {/* Featured vehicles: the frame's band under the brands */}
       {featured.length > 0 ? (
         <FeaturedVehicles
           locale={locale}
           items={featured}
-          demo={cardDemo.homeDemo}
           labels={{
             title: ui('featuredTitle'),
             viewAll: ui('featuredViewAll'),
-            notAvailable: ui('notAvailable'),
-            unitHp: ui('unitHp'),
-            zeroToHundred: ui('specZeroToHundred'),
-            specRange: ui('specRange'),
-            cardBy: ui('cardBy'),
-            exampleRating: ui('exampleRating'),
-            exampleReviews: ui('exampleReviews'),
-            exampleTag: ui('exampleTag'),
-            exampleNote: ui('exampleNote'),
-            ratingLabel: ui('ratingLabel'),
-            unitSeconds: ui('unitSeconds'),
-            unitKm: ui('unitKm'),
             all: ui('featuredAll'),
             supercars: ui('featuredSupercars'),
             suv: ui('featuredSuv'),
@@ -369,9 +386,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             luxury: ui('featuredLuxury'),
             sports: ui('featuredSports'),
             viewDetails: ui('viewDetails'),
-            priceUnavailable: ui('priceUnavailable'),
             noImage: ui('noImage'),
             emptyTab: ui('emptyTab'),
+            unitHp: ui('unitHp'),
+            zeroToHundred: ui('specZeroToHundred'),
+            unitSeconds: ui('unitSeconds'),
+            dash: ui('notAvailable'),
           }}
         />
       ) : null}

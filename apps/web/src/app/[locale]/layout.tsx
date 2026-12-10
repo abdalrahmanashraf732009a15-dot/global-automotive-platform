@@ -218,8 +218,11 @@ export default async function LocaleLayout({
                       strokeWidth="1.4"
                     />
                   </svg>
-                  <span>{w.langShort}</span>
-                  <span className="sr-only"> — {w.langLabel}</span>
+                  {/* The reference's tool row carries the globe alone, so the
+                      short code stays in the accessible name and off the bar. */}
+                  <span className="sr-only">
+                    {w.langShort} — {w.langLabel}
+                  </span>
                 </Link>
                 <span
                   className="btn primary top-btn"

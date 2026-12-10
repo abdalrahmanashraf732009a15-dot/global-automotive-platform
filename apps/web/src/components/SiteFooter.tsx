@@ -28,6 +28,9 @@ export async function SiteFooter({ locale }: { locale: string }) {
             <BrandMark />
           </Link>
           <p className="site-foot-note">{t('note')}</p>
+          {/* One disclosure line for the whole site: the home band's three
+              figures are presentation copy and every car picture is a render. */}
+          <p className="site-foot-demo">{t('demo')}</p>
         </div>
 
         <nav className="site-foot-col" aria-label={t('explore')}>

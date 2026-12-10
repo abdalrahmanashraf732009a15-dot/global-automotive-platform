@@ -2,7 +2,36 @@
   "note": "Licence records for the home page images. Source: the images are the project owner's own original production, not stock, not third-party and not machine-generated. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered 'اه' to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received and is recorded here. It is his statement, not a proven licence: nothing in this file is independently verified, no legal review has taken place, and no external document or contract exists. Licence and commercial use stay UNKNOWN. Nothing here says how the images were produced, and nothing is claimed about the car or any brand shown.",
   "assets": [
     {
-      "id": "img-home-hero-render-v2",
+      "id": "img-home-hero-render-v3",
+      "title": "Home page hero (blue mid-engine supercar, 5:2 band frame)",
+      "author": "Supplied by the project owner in chat on 2026-12-10 at 02:46 Cairo, 1916x821",
+      "sourceUrl": null,
+      "license": "Generated render supplied for this project; no third-party image, no stock photograph, no marque mark",
+      "commercialUseAllowed": "GENERATED IN-HOUSE: no third-party rights involved",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-10",
+      "changes": "Used at its native 1916x821, the band's own 5:2 aspect, so it sits full-bleed with no crop, no wash and no seam. The mobile frames are crops at 1000x770 and 780x600, mirrored horizontally for the Arabic locale. JPEG and WebP.",
+      "logoCheck": "No text, no badge and no marque mark is visible.",
+      "approvalStatus": "OWNER SUPPLIED (2026-12-10 02:46 Cairo) as the final hero",
+      "type": "image",
+      "files": [
+        "apps/web/public/images/hero/hero-ltr-desktop.jpg",
+        "apps/web/public/images/hero/hero-ltr-desktop.webp",
+        "apps/web/public/images/hero/hero-rtl-desktop.jpg",
+        "apps/web/public/images/hero/hero-rtl-desktop.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-780.webp",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-ltr-mobile-1000.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-780.webp",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.jpg",
+        "apps/web/public/images/hero/hero-rtl-mobile-1000.webp"
+      ],
+      "prompt": "Owner-supplied frame: blue mid-engine supercar, front wheel at 45% of the width, rear wheel at 93%, left 40% empty floor and background, nothing touching an edge, reflective floor, one key light from the upper left, dark navy graded background, no text or marks."
+    },
+    {
+      "id": "img-home-hero-render-v2-superseded",
       "title": "Home page hero (blue mid-engine supercar, framed with air on every side)",
       "author": "Supplied by the project owner in chat on 2026-12-10 at 02:36 Cairo, native 1672x941",
       "sourceUrl": null,
@@ -12,7 +41,7 @@
       "retrievedAt": "2026-12-10",
       "changes": "Used at its native 1672x941 pixels for the desktop frame, with no upscaling and no sharpening. The mobile frames are crops of the same render at 1000x770 and 780x600, then mirrored horizontally for the Arabic locale. JPEG and WebP.",
       "logoCheck": "No text, no badge and no marque mark is visible.",
-      "approvalStatus": "OWNER SUPPLIED (2026-12-10 02:36 Cairo)",
+      "approvalStatus": "SUPERSEDED 2026-12-10 02:46 by img-home-hero-render-v3: the owner sent a 5:2 frame that fits the band full-bleed",
       "type": "image",
       "files": [
         "apps/web/public/images/hero/hero-ltr-desktop.jpg",
@@ -218,7 +247,9 @@
     },
     {
       "id": "studio-stage-hero",
-      "files": ["apps/web/public/models/stage-hero.webp"],
+      "files": [
+        "apps/web/public/models/stage-hero.webp"
+      ],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
       "note": "Illustrative studio image generated for the Customization Studio stage. Not a photograph, not a catalogue vehicle, not third-party stock. The reference page was used only for lighting and camera angle.",

@@ -400,8 +400,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 className="hero-photo"
                 src={`${hero.desktop}.jpg`}
                 alt={t('hero.artAlt')}
-                width={1672}
-                height={941}
+                width={1916}
+                height={821}
                 decoding="async"
                 fetchPriority="high"
               />

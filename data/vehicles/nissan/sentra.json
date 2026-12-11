@@ -10,10 +10,161 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "الفئتان من كتيّب سنترا 2025 الصادر عن نيسان موتور إيجيبت؛ صفحة الطراز الرسمية تعرض فئة Premium وحدها، وبياناتها الميكانيكية مطابقة لجدول الكتيّب.",
   "variants": [
+    {
+      "name": "Highline",
+      "fields": {
+        "engine_description": {
+          "value": "1,598 سم³",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Characteristics 4 CYL, DOHC 16-Valve, C-VTC / Engine Capacity (cc) 1598 (Vehicle Highline Premium)"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (cc) 1598 (Vehicle Highline Premium)",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 118,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. Output (hp/rpm) 118 / 5,600 (Vehicle Highline Premium)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
+        "torque_nm": {
+          "value": 154,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max. Torque (nm/rpm) 154 / 4,000 (Vehicle Highline Premium)",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
+        "transmission": {
+          "value": "Xtronic CVT",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Automatic - Xtronic - CVT (Vehicle Highline Premium)"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
+        "length_mm": {
+          "value": 4615,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length x Width x Height (mm) 4,615 x 1,760 x 1,495 (Vehicle Highline Premium)",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1760,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length x Width x Height (mm) 4,615 x 1,760 x 1,495 (Vehicle Highline Premium)",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1495,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length x Width x Height (mm) 4,615 x 1,760 x 1,495 (Vehicle Highline Premium)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) 2700 (Vehicle Highline Premium)",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 510,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Luggage Capacity (Lit) 510 (Vehicle Highline Premium)",
+          "unit": "L"
+        }
+      },
+      "equipment": [
+        {
+          "value": "مكيف يدوي",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Air Conditioner ‫مكيف الهواء‬ Manual / Automatic - Dual Zone (Vehicle Highline Premium)"
+        },
+        {
+          "value": "راديو مع مشغل أسطوانات و2 سماعات ومخرج AUX",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Audio System Radio / CD / 2Speakers + AUX (Highline) مقابل Radio / CD / 4 Speakers + AUX (Premium)"
+        },
+        {
+          "value": "جنوط حديدية 195/60 R16",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Rims 60/195 R16 Steel Rims (Highline) مقابل Alloy Rims (Premium)"
+        },
+        {
+          "value": "حامل أكواب أمامي ×2 فقط",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/SENTRA.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cup Holder 2 Front (Highline) مقابل 2 Front / 2 Rear (Premium)"
+        }
+      ],
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    },
     {
       "name": "Premium",
       "fields": {

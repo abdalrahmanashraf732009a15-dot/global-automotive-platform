@@ -1063,6 +1063,7 @@
     "featuredViewAll": "View All",
     "notAvailable": "Not available",
     "priceNote": "No vehicle has a price on record yet, so the price filter cannot narrow the list.",
+    "marketFallback": "Showing every market: the market in the address is not one the catalogue carries.",
     "regionUS": "United States",
     "regionEU": "Europe",
     "unitHp": "HP",

@@ -29,3 +29,31 @@ export function normalizeMarket(raw: string | null | undefined): MarketCode | un
   const code = raw.trim().toUpperCase();
   return (MARKET_CODES as readonly string[]).includes(code) ? (code as MarketCode) : undefined;
 }
+
+/** The `?market=` parameter as the filter the page applies, and whether it named a market the
+ *  catalogue does not have.
+ *
+ *  The page has three states to answer: a documented code (`eg`) narrows the list and says
+ *  nothing; a value that is not a code (`xx`) is not a filter at all, so every market is shown
+ *  and the page says why; no value at all is no filter, and no notice. */
+export type MarketFilter = {
+  /** The code the list narrows to, or undefined for "all markets". */
+  code: MarketCode | undefined;
+  /** True only when a value was given and it is not a documented code. */
+  invalid: boolean;
+};
+
+export function resolveMarketFilter(raw: string | null | undefined): MarketFilter {
+  const code = normalizeMarket(raw);
+  const given = typeof raw === 'string' && raw.trim() !== '';
+  return { code, invalid: code === undefined && given };
+}
+
+/** The rows in one market, or every row when there is no code to narrow to. */
+export function filterByMarket<T extends { market: string }>(
+  items: T[],
+  code: MarketCode | undefined,
+): T[] {
+  if (!code) return items;
+  return items.filter((item) => normalizeMarket(item.market) === code);
+}

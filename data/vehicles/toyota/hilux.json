@@ -145,6 +145,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -165,9 +178,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -180,7 +191,8 @@
       "notes": [],
       "trim_list": [
         "SC-GL-2.7L-4X4 MT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -315,6 +327,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -335,9 +360,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -350,7 +373,8 @@
       "notes": [],
       "trim_list": [
         "SC-GL-DSL 2.8L-4X4 MT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -485,6 +509,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -505,9 +542,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -520,7 +555,8 @@
       "notes": [],
       "trim_list": [
         "SC-GL- DSL 2.8L-4X4 AT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "DC-GL 2.7L- 4X4 MT",
@@ -655,6 +691,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -675,9 +724,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -690,7 +737,8 @@
       "notes": [],
       "trim_list": [
         "DC-GL 2.7L- 4X4 MT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -825,6 +873,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/60R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/60R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 inch Alloy Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -845,9 +906,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -860,7 +919,8 @@
       "notes": [],
       "trim_list": [
         "DC- SGLX -2.7L- 4X4 AT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -995,6 +1055,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/60R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/60R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 inch Alloy Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -1015,9 +1088,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -1030,7 +1101,8 @@
       "notes": [],
       "trim_list": [
         "DC- Premium - 4.0L - 4X4 AT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -1165,6 +1237,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -1185,9 +1270,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -1200,7 +1283,8 @@
       "notes": [],
       "trim_list": [
         "DC-GL-DSL 2.8L-4X4 MT"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -1335,6 +1419,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -1355,9 +1452,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -1402,7 +1497,8 @@
           "DC-GL-DSL 2.8L-4X4 AT",
           "DC-GLX-DSL 2.8L-4X4 AT"
         ]
-      }
+      },
+      "unavailable_reason": {}
     },
     {
       "name": "DC-SGLX-DSL 2.8L-4X4 AT",
@@ -1537,6 +1633,19 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Four Wheel Drive (4x4)",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/60R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/60R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 inch Alloy Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [
@@ -1557,9 +1666,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
@@ -1572,7 +1679,222 @@
       "notes": [],
       "trim_list": [
         "DC-SGLX-DSL 2.8L-4X4 AT"
-      ]
+      ],
+      "unavailable_reason": {}
+    },
+    {
+      "name": "DC-GLX-DSL 2.8L-4X4 AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "displacement_l": {
+          "value": 2.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "engine_description": {
+          "value": "2.8L, 4 cylinders, Diesel, Turbo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine: 2.8L, 4 cylinders, Diesel, Turbo"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Output : 201 HP / 3000 - 3400 rpm"
+        },
+        "torque_nm": {
+          "value": 500,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max Torque : 500 NM / 1600 - 2800 rpm"
+        },
+        "transmission": {
+          "value": "6 Speed Automatic Transmission",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission"
+        },
+        "drivetrain": {
+          "value": "Four Wheel Drive (4x4)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5320,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Dimensions L - W - H (mm): 5320 - 1855 - 1815",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "5 Passengers (including Driver)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Economy 14.7 Km/L",
+          "unit": "km/L"
+        },
+        "kerb_weight_kg": {
+          "value": 2065,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Curb Weight (KG) - 2065",
+          "unit": "kg"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "[1] Toyota Hilux 2027| Toyota Saudi Arabia - ALJ"
+        },
+        "transmission_code": {
+          "value": "6at",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "6 Speed Automatic Transmission",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "4wd",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Four Wheel Drive (4x4)",
+          "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tire Size: 265/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "17 inch Alloy Wheel",
+          "unit": "in"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm"
+      ],
+      "measurement_definition": {
+        "power_hp": "engine output (engine output)",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
+        "height_mm": "overall height"
+      },
+      "notes": [
+        "أضيفت من صفحة الوكيل السعودية لموديل 2027 مع بقية الفئات."
+      ],
+      "trim_list": [
+        "DC-GL-DSL 2.8L-4X4 AT",
+        "DC-GLX-DSL 2.8L-4X4 AT"
+      ],
+      "merge_provenance": {
+        "pre_d3_ref": "b894337^",
+        "absorbed_rows": [
+          "DC-GLX-DSL 2.8L-4X4 AT"
+        ],
+        "inherited_fields": [],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain",
+          "dimensions"
+        ],
+        "identity_wildcard": [],
+        "conflicting_fields": [
+          {
+            "field": "kerb_weight_kg",
+            "kept_value": 2060,
+            "kept_source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+            "dropped_value": 2065,
+            "dropped_source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+            "dropped_row": "DC-GLX-DSL 2.8L-4X4 AT"
+          }
+        ],
+        "trims": [
+          "DC-GL-DSL 2.8L-4X4 AT",
+          "DC-GLX-DSL 2.8L-4X4 AT"
+        ]
+      },
+      "unavailable_reason": {}
     }
   ],
   "needs_second_source": [

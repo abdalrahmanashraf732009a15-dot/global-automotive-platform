@@ -12,143 +12,1217 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "الصفحة تعرض جدولًا واحدًا (دفع أمامي، 2.0 لتر) ولا تذكر السنة في عنوانها، فتُركت السنة فارغة. لا تُذكر قاعدة العجلات ولا الوزن ولا الصندوق ولا الخلوص.",
+  "catalog_note": "صفحة Full Specs على موقع عبداللطيف جميل (تويوتا السعودية) تعرض تسع فئات لطراز RAV4، أربع بنزين 2.0 وخمس هايبرد 2.5، لكل فئة جدولها. السنة غير مذكورة في عنوان الصفحة. لا تُذكر قاعدة العجلات ولا الوزن ولا الصندوق ولا سعر.",
   "variants": [
     {
-      "name": "الجدول الوحيد على الصفحة",
+      "name": "LE 4X2",
       "fields": {
+        "engine_description": {
+          "value": "2.0 لتر، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.0 لتر، 4 أسطوانات"
+        },
         "cylinders": {
           "value": 4,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 2.0L, 4-Cylinders"
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.0 لتر، 4 أسطوانات"
         },
         "power_hp": {
           "value": 170,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Max Output (hp): 170 HP / 6600 RPM",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Max Output (hp): 170 HP / 6600 RPM"
-        },
-        "torque_nm": {
-          "value": 203,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM"
         },
         "transmission": {
           "value": "CVT",
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Transmission: CVT"
         },
         "drivetrain": {
-          "value": "أمامي",
+          "value": "FWD",
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "All Wheel Drive (Full Time): FWD"
         },
         "length_mm": {
           "value": 4600,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1855,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1695,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
           "unit": "mm"
         },
         "fuel_tank_l": {
           "value": 55,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Fuel Tank Capacity: 55L",
           "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
         },
         "tyre_size": {
           "value": "235/65R17",
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Tyres Size: 235/65R17"
         },
         "wheel_size_in": {
           "value": 17,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Wheel Type/Size: 17\" Alloy Wheel",
           "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 17.0,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-11",
           "evidence": "Fuel Efficiency: 17.0 Km/L",
           "unit": "km/L"
         },
-        "seats": {
-          "value": 5,
+        "torque_nm": {
+          "value": 203,
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM"
         }
       },
       "unavailable": [],
       "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
         "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
+        "boot_capacity_l",
         "displacement_cc",
-        "engine_description",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
         "wheelbase_mm",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ],
-      "equipment": [
-        {
-          "value": "مصابيح LED",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "LE 4X4",
+      "fields": {
+        "engine_description": {
+          "value": "2.0 لتر، 4 أسطوانات",
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Head Lights: LED Headlamps"
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.0 لتر، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.0 لتر، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 170 HP / 6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 170 HP / 6600 RPM"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: CVT"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): 4WD"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 17\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.9,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 15.9 Km/L",
+          "unit": "km/L"
+        },
+        "torque_nm": {
+          "value": 203,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM"
         }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "XLE 4x4",
+      "fields": {
+        "engine_description": {
+          "value": "2.0 لتر، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.0 لتر، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.0 لتر، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 170 HP / 6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 170 HP / 6600 RPM"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: CVT"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): 4WD"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/60R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/60R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 18\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.9,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 15.9 Km/L",
+          "unit": "km/L"
+        },
+        "torque_nm": {
+          "value": 203,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 203 N.m / 4400-4800 RPM"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "LE 4X2 HEV",
+      "fields": {
+        "engine_description": {
+          "value": "2.5 لتر هايبرد، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 230,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 230 HP / 6000 RPM (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 230 HP / 6000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: E-CVT"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): FWD"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 17\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 26.6,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 26.6 Km/L",
+          "unit": "km/L"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 221 N.m / 3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): 221 N.m / 3600 - 5200 RPM"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "LE 4X4 HEV",
+      "fields": {
+        "engine_description": {
+          "value": "2.5 لتر هايبرد، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 239,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: E-CVT"
+        },
+        "drivetrain": {
+          "value": "(AWD E-Four) with Trail Mode",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): (AWD E-Four) with Trail Mode"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/65R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 17\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 24.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 24.8 Km/L",
+          "unit": "km/L"
+        },
+        "torque_front_nm": {
+          "value": 208,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_rear_nm": {
+          "value": 121,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "XLE 4x4 HEV",
+      "fields": {
+        "engine_description": {
+          "value": "2.5 لتر هايبرد، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 239,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: E-CVT"
+        },
+        "drivetrain": {
+          "value": "(AWD E-Four) with Trail Mode",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): (AWD E-Four) with Trail Mode"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/60R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/60R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 18\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 24.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 24.8 Km/L",
+          "unit": "km/L"
+        },
+        "torque_front_nm": {
+          "value": 208,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_rear_nm": {
+          "value": 121,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "ADV 4x4 HEV",
+      "fields": {
+        "engine_description": {
+          "value": "2.5 لتر هايبرد، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 239,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: E-CVT"
+        },
+        "drivetrain": {
+          "value": "(AWD E-Four) with Trail Mode",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): (AWD E-Four) with Trail Mode"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/60R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/60R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 18\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 24.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 24.8 Km/L",
+          "unit": "km/L"
+        },
+        "torque_front_nm": {
+          "value": 208,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_rear_nm": {
+          "value": 121,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "XSE 4x4 HEV",
+      "fields": {
+        "engine_description": {
+          "value": "2.5 لتر هايبرد، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 239,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: E-CVT"
+        },
+        "drivetrain": {
+          "value": "(AWD E-Four) with Trail Mode",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): (AWD E-Four) with Trail Mode"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/50R20",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/50R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 20\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 23.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 23.8 Km/L",
+          "unit": "km/L"
+        },
+        "torque_front_nm": {
+          "value": 208,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_rear_nm": {
+          "value": 121,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "LTD 4X4 HEV",
+      "fields": {
+        "engine_description": {
+          "value": "2.5 لتر هايبرد، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine: 2.5 لتر هايبرد، 4 أسطوانات"
+        },
+        "power_hp": {
+          "value": 239,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Output (hp): 239 HP / 6000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission: E-CVT"
+        },
+        "drivetrain": {
+          "value": "(AWD E-Four) with Trail Mode",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "All Wheel Drive (Full Time): (AWD E-Four) with Trail Mode"
+        },
+        "length_mm": {
+          "value": 4600,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1695,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dimensions L - W - H (mm): 4600 - 1855 - 1695",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating Capacity: 5 Passengers (including Driver)"
+        },
+        "tyre_size": {
+          "value": "235/50R20",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyres Size: 235/50R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Type/Size: 20\" Alloy Wheel",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 23.8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Efficiency: 23.8 Km/L",
+          "unit": "km/L"
+        },
+        "torque_front_nm": {
+          "value": 208,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_rear_nm": {
+          "value": 121,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque (Front / Rear): (208 / 121 N.m) / 3600 - 5200 RPM",
+          "unit": "Nm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "fuel_type",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_nm",
+        "transmission_code",
+        "wheelbase_mm",
+        "width_with_mirrors_mm"
       ]
     }
   ],

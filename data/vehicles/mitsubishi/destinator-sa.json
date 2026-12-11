@@ -1,0 +1,360 @@
+{
+  "id": "destinator-sa",
+  "make": "mitsubishi",
+  "model": "Destinator",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa, Al-Esayi Motors)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "field_status": {
+    "price": {
+      "state": "published_on_page",
+      "checked_at": "2026-12-11",
+      "note": "Grade prices appear on the page: Destinator 1.5 4X2 7S CVT AT ML 2027 102,256 SAR, Destinator 1.5 4X2 7S CVT AT HL 2027 110,306 SAR, Destinator 1.5 4X2 7S CVT AT PREMIUM 2027 126,406 SAR. They are not recorded as price fields."
+    }
+  },
+  "catalog_note": "Recorded ahead of the catalog row because image generation is paused. Data comes from the grade tables on the Al-Esayi Motors page.",
+  "variants": [
+    {
+      "name": "Destinator 1.5 4X2 7S CVT AT ML 2027",
+      "fields": {
+        "engine_description": {
+          "value": "1.5L Turbo 4-Cylinders",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders "
+        },
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders ",
+          "unit": "L"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders "
+        },
+        "power_hp": {
+          "value": 161.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power: 161 HP / 5,000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Power is the engine output"
+        },
+        "torque_nm": {
+          "value": 250.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque: 250 Nm / 2,000 - 4,000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque is the engine output"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Continuously Variable Transmission (CVT)"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "drivetrain_code": {
+          "value": "2wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Economy 15.1 KM/L",
+          "unit": "km/L"
+        },
+        "fuel_tank_l": {
+          "value": 45.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 45 L",
+          "unit": "L"
+        }
+      },
+      "equipment": [],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "electrification",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "Destinator 1.5 4X2 7S CVT AT HL 2027",
+      "fields": {
+        "engine_description": {
+          "value": "1.5L Turbo 4-Cylinders",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders "
+        },
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders ",
+          "unit": "L"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders "
+        },
+        "power_hp": {
+          "value": 161.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power: 161 HP / 5,000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Power is the engine output"
+        },
+        "torque_nm": {
+          "value": 250.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque: 250 Nm / 2,000 - 4,000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque is the engine output"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Continuously Variable Transmission (CVT)"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "drivetrain_code": {
+          "value": "2wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Economy 15.1 KM/L",
+          "unit": "km/L"
+        },
+        "fuel_tank_l": {
+          "value": 45.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 45 L",
+          "unit": "L"
+        }
+      },
+      "equipment": [],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "electrification",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    },
+    {
+      "name": "Destinator 1.5 4X2 7S CVT AT PREMIUM 2027",
+      "fields": {
+        "engine_description": {
+          "value": "1.5L Turbo 4-Cylinders",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders "
+        },
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders ",
+          "unit": "L"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L Turbo 4-Cylinders "
+        },
+        "power_hp": {
+          "value": 161.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power: 161 HP / 5,000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Power is the engine output"
+        },
+        "torque_nm": {
+          "value": 250.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque: 250 Nm / 2,000 - 4,000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque is the engine output"
+        },
+        "transmission": {
+          "value": "Continuously Variable Transmission (CVT)",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Continuously Variable Transmission (CVT)"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "drivetrain_code": {
+          "value": "2wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.1,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Economy 15.1 KM/L",
+          "unit": "km/L"
+        },
+        "fuel_tank_l": {
+          "value": 45.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/destinator/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 45 L",
+          "unit": "L"
+        }
+      },
+      "equipment": [],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "electrification",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

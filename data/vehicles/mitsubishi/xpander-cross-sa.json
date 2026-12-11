@@ -1,0 +1,136 @@
+{
+  "id": "xpander-cross-sa",
+  "make": "mitsubishi",
+  "model": "Xpander Cross",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa, Al-Esayi Motors)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    }
+  ],
+  "field_status": {
+    "price": {
+      "state": "published_on_page",
+      "checked_at": "2026-12-11",
+      "note": "Grade prices appear on the page: Xpander Cross 1.5L AT 7 Seats PREMIUM 2026MY 93,056 SAR. They are not recorded as price fields."
+    }
+  },
+  "catalog_note": "Recorded ahead of the catalog row because image generation is paused. Data comes from the grade tables on the Al-Esayi Motors page.",
+  "variants": [
+    {
+      "name": "Xpander Cross 1.5L AT 7 Seats PREMIUM 2026MY",
+      "fields": {
+        "engine_description": {
+          "value": "1.5L 4-Cylinders",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L 4-Cylinders "
+        },
+        "displacement_l": {
+          "value": 1.5,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L 4-Cylinders ",
+          "unit": "L"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity 1.5L 4-Cylinders "
+        },
+        "power_hp": {
+          "value": 103.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Power: 103 HP / 6,000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Power is the engine output"
+        },
+        "torque_nm": {
+          "value": 141.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Max Torque: 141 Nm / 4,000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque is the engine output"
+        },
+        "transmission": {
+          "value": "AT 4-Speed",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission AT 4-Speed "
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "drivetrain_code": {
+          "value": "2wd",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain: 2WD"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 15.7,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Economy 15.7 KM/L",
+          "unit": "km/L"
+        },
+        "fuel_tank_l": {
+          "value": 45.0,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander-cross/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity: 45 L",
+          "unit": "L"
+        }
+      },
+      "equipment": [],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "electrification",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

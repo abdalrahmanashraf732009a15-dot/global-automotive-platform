@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "النسخة 3.8L V6 XE موديل 2026. الطول 5,350 مم مع خطاف القطر، والعرض 2,030 مم بدون المرايا (2,350 بالمرايا لم تُستخدم). الفئات الأعلى SE T2 وSE Titanium وSE PLT City بأوزان وارتفاعات مختلفة قليلًا (2,690 إلى 2,761 كجم)، وهناك نسخة 3.5 لتر توين توربو 425 حصانًا و700 نيوتن متر. الكتالوج لا يذكر تسارعًا ولا استهلاكًا ولا نوع الدفع.",
+  "catalog_note": "النسخة 3.8L V6 XE موديل 2026. الطول 5,350 مم مع خطاف القطر، والعرض 2,030 مم بدون المرايا (2,350 بالمرايا لم تُستخدم). الفئات الأعلى SE T2 وSE Titanium وSE PLT City بأوزان وارتفاعات مختلفة قليلًا (2,690 إلى 2,761 كجم)، وهناك نسخة 3.5 لتر توين توربو 425 حصانًا و700 نيوتن متر. الكتالوج لا يذكر تسارعًا ولا استهلاكًا ولا نوع الدفع. أضيفت في 2026-12-12 فئة 3.5 لتر تيربو مزدوج (425 حصانًا و700 نيوتن متر) بقياسات مشتركة، وفئات LE الأربع تختلف في الوزن والارتفاع والإطارات فلم تُفرد كل واحدة.",
   "variants": [
     {
       "name": "3.8L V6 XE",
@@ -137,6 +137,166 @@
         "ground_clearance_mm",
         "battery_kwh"
       ]
+    },
+    {
+      "name": "3.5L V6 Twin Turbo (LE T1 / LE T2 / LE Titanium / LE PLT City)",
+      "fields": {
+        "engine_description": {
+          "value": "3.5-liter DOHC V6 CVTCS DIG Twin Turbo",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "TYPE 3.5-LITER DOHC, V6, CVTCS, DIG TWIN TURBO ENGINE"
+        },
+        "displacement_cc": {
+          "value": 3492,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "DISPLACEMENT CC 3,492",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ENGINE V6T - VR35"
+        },
+        "power_hp": {
+          "value": 425,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "MAX POWER (NET) 425 HP @ 5,600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine output, net figure at the quoted rpm",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "MAX POWER (NET) 425 HP @ 5,600 RPM"
+        },
+        "torque_nm": {
+          "value": 700,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "MAX TORQUE (NET) 700 NM @ 3,600 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine torque, net figure at the quoted rpm",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "MAX TORQUE (NET) 700 NM @ 3,600 RPM"
+        },
+        "transmission": {
+          "value": "9-speed automatic",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "TRANSMISSION 9 SPEED AUTOMATIC TRANSMISSION"
+        },
+        "length_mm": {
+          "value": 5350,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "OVERALL LENGTH WITH PINTLE HOOK (MM) 5,350",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 2030,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "OVERALL WIDTH WITHOUT MIRRORS (MM) 2,030",
+          "unit": "mm"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2350,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "OVERALL WIDTH WITH MIRRORS (MM) 2,350",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3075,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "WHEELBASE (MM) 3,075",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 97,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "FUEL TANK (LITRE) 97",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "SEATING CAPACITY 8"
+        }
+      },
+      "unavailable": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "height_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي مع خطاف القطر كما ينشره الكتيّب",
+        "width_body_mm": "العرض بدون المرايا",
+        "width_with_mirrors_mm": "العرض بالمرايا",
+        "power_hp": "قوة المحرك الصافية عند الدوران المذكور",
+        "torque_nm": "عزم المحرك الصافي عند الدوران المذكور"
+      },
+      "notes": [
+        "الكتيّب يسرد أربع فئات LE (T1، T2، Titanium، PLT City) بأوزان وارتفاعات ومقاسات إطارات مختلفة، فالفئة مسجلة مرة واحدة بالقياسات المشتركة فقط."
+      ],
+      "unavailable_reason": {
+        "body_style": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "fuel_type": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "electrification": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "displacement_l": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "power_ps": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "torque_front_nm": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "torque_rear_nm": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "transmission_code": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "drivetrain": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "drivetrain_code": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "height_mm": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "fuel_consumption_km_per_l": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "kerb_weight_kg": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "boot_capacity_l": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "acceleration_0_100_kph_s": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "top_speed_kph": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "model_year": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "price_min": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "price_max": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "price_currency": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "tyre_size": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "wheel_size_in": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "ground_clearance_mm": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE",
+        "battery_kwh": "التبويب الفني لا ينشر هذا الحقل لهذه الفئة أو ينشره بأكثر من قيمة بين فئات LE"
+      }
     }
   ]
 }

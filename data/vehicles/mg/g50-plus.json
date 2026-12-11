@@ -1,0 +1,160 @@
+{
+  "id": "g50-plus",
+  "make": "mg",
+  "model": "G50 Plus",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    }
+  ],
+  "variants": [
+    {
+      "name": "1.5 A/T",
+      "fields": {
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 170",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 285",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 1500,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 1500"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 7"
+        },
+        "body_style": {
+          "value": "MPV",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | MPV"
+        },
+        "length_mm": {
+          "value": 4825,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4825",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1825,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1825",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1800,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1800",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2800,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2800",
+          "unit": "mm"
+        },
+        "fuel_type": {
+          "value": "ICE (Petrol)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | ICE (Petrol)"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 50",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "FWD (Front-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | FWD (Front-Wheel Drive)"
+        },
+        "transmission": {
+          "value": "Wet DCT (Dual-Clutch Transmission)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Technology | Wet DCT (Dual-Clutch Transmission)"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 17",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "215/55/R17",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 215/55/R17"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 170"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 285"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "electrification",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

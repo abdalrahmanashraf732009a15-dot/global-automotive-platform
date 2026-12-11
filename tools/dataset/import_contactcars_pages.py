@@ -23,15 +23,23 @@ TARGETS = {
     "audi-a5-eg": {
         "url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
         "path": REPO / "data/vehicles/audi/a5.json",
+        "make": "audi",
         "model": "A5",
         "variant": "S-Line",
     },
     "audi-q7-eg": {
         "url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
         "path": REPO / "data/vehicles/audi/q7.json",
+        "make": "audi",
         "model": "Q7",
         "variant": "S-line",
     },
+    "mg-7-eg": {"url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90", "path": REPO / "data/vehicles/mg/7-eg.json", "make": "mg", "model": "7", "variant": "Trophy"},
+    "mg-4-eg": {"url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1", "path": REPO / "data/vehicles/mg/4.json", "make": "mg", "model": "4", "variant": "Standard"},
+    "mg-gt-eg": {"url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef", "path": REPO / "data/vehicles/mg/gt.json", "make": "mg", "model": "GT", "variant": "Luxury"},
+    "mg-rx9-eg": {"url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79", "path": REPO / "data/vehicles/mg/rx9.json", "make": "mg", "model": "RX9", "variant": "Luxury"},
+    "mg-g50-plus-eg": {"url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169", "path": REPO / "data/vehicles/mg/g50-plus.json", "make": "mg", "model": "G50 Plus", "variant": "1.5 A/T"},
+    "mg-cyberster-eg": {"url": "https://www.contactcars.com/en/new-cars/mg-cyberster/2fc1309b896c", "path": REPO / "data/vehicles/mg/cyberster.json", "make": "mg", "model": "Cyberster", "variant": "Trophy RWD"},
 }
 
 # page label -> (field, transform)
@@ -59,6 +67,8 @@ KEYS = {
     "Fuel Tank Capacity (Litre)": ("fuel_tank_l", lambda v: int(re.search(r"\d+", v).group())),
     "Front Tire Size": ("tyre_size", lambda v: re.sub(r"\s+", " ", v).strip()),
     "Front Wheel Size": ("wheel_size_in", lambda v: int(re.search(r"\d+", v).group())),
+    "Battery Capacity Kwh": ("battery_kwh", lambda v: float(v.replace("\u066b", ".").replace(",", ".").split()[0])),
+    "Powertrain Type": ("fuel_type", lambda v: re.sub(r"\s+", " ", v).strip()),
 }
 
 
@@ -111,7 +121,7 @@ def build(text, ident):
     missing = [f for f in FIELDS if f not in fields]
     rec = {
         "id": cfg["path"].stem,
-        "make": "audi",
+        "make": cfg["make"],
         "model": cfg["model"],
         "market": "Egypt",
         "sources": [{

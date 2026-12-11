@@ -1,0 +1,184 @@
+{
+  "id": "gt",
+  "make": "mg",
+  "model": "GT",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 170",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 275,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 275",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 1500,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 1500"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 5"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 8.5,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration (0 - 100 km/h) | 8٫5",
+          "unit": "s"
+        },
+        "body_style": {
+          "value": "Sedan",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | Sedan"
+        },
+        "boot_capacity_l": {
+          "value": 400,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear Trunk Capacity (Liter) | 400",
+          "unit": "L"
+        },
+        "length_mm": {
+          "value": 4675,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4675",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1842,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1842",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1473,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1473",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2680,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2680",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 145,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 145",
+          "unit": "mm"
+        },
+        "fuel_type": {
+          "value": "ICE (Petrol)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | ICE (Petrol)"
+        },
+        "top_speed_kph": {
+          "value": 215,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Speed (Km/h) | 215",
+          "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 50",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "FWD (Front-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | FWD (Front-Wheel Drive)"
+        },
+        "transmission": {
+          "value": "Wet DCT (Dual-Clutch Transmission)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Technology | Wet DCT (Dual-Clutch Transmission)"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 17",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "215 / 50 R17",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 215 / 50 R17"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 170"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-gt/839cba7cb9ef",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 275"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "electrification",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

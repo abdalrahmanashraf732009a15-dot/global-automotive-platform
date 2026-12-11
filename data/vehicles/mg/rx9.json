@@ -1,0 +1,171 @@
+{
+  "id": "rx9",
+  "make": "mg",
+  "model": "RX9",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 295,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 295",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 390,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 390",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 1500,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 1500"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 7"
+        },
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | SUV"
+        },
+        "length_mm": {
+          "value": 4983,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4983",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1967,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1967",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1786,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1786",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2915,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2915",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 200,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 200",
+          "unit": "mm"
+        },
+        "fuel_type": {
+          "value": "Hybrid",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | Hybrid"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 65",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "AWD (All-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | AWD (All-Wheel Drive)"
+        },
+        "transmission": {
+          "value": "eCVT (Electronic CVT)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Technology | eCVT (Electronic CVT)"
+        },
+        "battery_kwh": {
+          "value": 24.7,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Battery Capacity Kwh | 24٫7"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 20",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "255/45/R20",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 255/45/R20"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 295"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 390"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "electrification",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

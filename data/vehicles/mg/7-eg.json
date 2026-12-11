@@ -1,0 +1,184 @@
+{
+  "id": "7-eg",
+  "make": "mg",
+  "model": "7",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Trophy",
+      "fields": {
+        "power_hp": {
+          "value": 185,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 185/5500",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 300,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 300/1700-4300",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 1500,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 1500 cc"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 5"
+        },
+        "body_style": {
+          "value": "Sedan",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | Sedan"
+        },
+        "boot_capacity_l": {
+          "value": 375,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear Trunk Capacity (Liter) | 375",
+          "unit": "L"
+        },
+        "length_mm": {
+          "value": 4884,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4884",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1889,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1889",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1447,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1447",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2778,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2778",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 135,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 135",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1570,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Curb Weight (KG) | 1570",
+          "unit": "kg"
+        },
+        "fuel_type": {
+          "value": "ICE (Petrol)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | ICE (Petrol)"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Speed (Km/h) | 210",
+          "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 65",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "FWD (Front-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | FWD (Front-Wheel Drive)"
+        },
+        "transmission": {
+          "value": "Wet DCT (Dual-Clutch Transmission)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Technology | Wet DCT (Dual-Clutch Transmission)"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 19",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "245/40 R19",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 245/40 R19"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 185/5500"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 300/1700-4300"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "electrification",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "g-class",
+  "make": "mercedes-benz",
+  "model": "G-Class",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة G 500 موديل 2027. العرض 1,931 مم بدون المرايا (2,013 مطوية و2,187 بالمرايا لم تُستخدم). نصف قطر الدوران 13.6 م، الحمولة 643 كجم، 5 أبواب. الصفحة لا تذكر قاعدة العجلات ولا الإطارات ولا الخلوص الأرضي ولا الاستهلاك.",
+  "variants": [
+    {
+      "name": "G 500",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، بنزين",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,998 cc"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size: 2,998 cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 449,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "330 kW + 17 kW (449 hp + 23 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "330 kW + 17 kW (449 hp + 23 HP)"
+        },
+        "torque_nm": {
+          "value": 600,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "600 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "600 Nm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي 9G-TRONIC، 9 سرعات",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission: 9G-TRONIC"
+        },
+        "length_mm": {
+          "value": 4825,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,825 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1931,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,931 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1973,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,973 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2557,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,557 kg",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 100,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tank capacity (series): 100 L",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 575,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 575 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 5.4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 5.4 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "210 km/h",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

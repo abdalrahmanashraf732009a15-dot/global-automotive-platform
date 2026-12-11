@@ -8,6 +8,7 @@
     "migrate:down": "node-pg-migrate down -m migrations --migration-file-language sql --count 999",
     "seed": "tsx src/seed.ts",
     "test:constraints": "tsx src/test-constraints.ts",
+    "test": "tsx --test tests/*.test.ts",
     "test:mutations": "tsx src/test-mutations.ts",
     "test:rollback": "tsx src/test-rollback.ts",
     "test:seed": "tsx src/test-seed.ts",
@@ -21,6 +22,7 @@
     "pg": "^8.13.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.11.10",
     "expect-type": "^1.4.0",

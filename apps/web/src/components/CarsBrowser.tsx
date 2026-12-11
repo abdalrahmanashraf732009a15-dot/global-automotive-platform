@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { filterByMarket, resolveMarketFilter } from '@/lib/car-filter';
 import type { CarPhotoInfo } from '@/lib/car-photos';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
@@ -89,7 +90,10 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
   const [year, setYear] = useState('all');
   const [sort, setSort] = useState('featured');
   const [page, setPage] = useState(1);
-  const [market, setMarket] = useState('all');
+  /* The raw ?market= value, kept as it arrived: the filter and the notice below are both
+     read from it, so an unusable value shows every market instead of an empty grid. */
+  const [marketParam, setMarketParam] = useState('');
+  const market = useMemo(() => resolveMarketFilter(marketParam), [marketParam]);
   /* On a phone the rail is a panel behind this switch, not a block the reader has
      to scroll past before reaching the first car. It is open on desktop by CSS,
      where the switch is hidden. */
@@ -131,7 +135,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (priceMin) rows = rows.filter((v) => (v.priceValue ?? 0) >= Number(priceMin));
     if (priceMax)
       rows = rows.filter((v) => v.priceValue != null && v.priceValue <= Number(priceMax));
-    if (market !== 'all') rows = rows.filter((v) => v.market === market);
+    rows = filterByMarket(rows, market.code);
     if (year !== 'all') rows = rows.filter((v) => String(v.year) === year);
     const sorted = [...rows];
     /* The catalogue's own order is by make, which puts a run of unpriced rows
@@ -178,7 +182,9 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     appliedUrl.current = key;
     if (urlFilters.q) setQuery(urlFilters.q);
     if (urlFilters.body) setBodies([urlFilters.body]);
-    if (urlFilters.market) setMarket(urlFilters.market);
+    /* Kept raw: resolveMarketFilter decides whether it narrows the list or is a value the
+       catalogue does not have, and the notice follows from the same answer. */
+    setMarketParam(urlFilters.market);
   }, [urlFilters]);
 
   useEffect(
@@ -205,7 +211,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     (activeMake ? 1 : 0) +
     (bodies.length ? 1 : 0) +
     (year !== 'all' ? 1 : 0) +
-    (market !== 'all' ? 1 : 0) +
+    (market.code ? 1 : 0) +
     (query ? 1 : 0);
 
   return (
@@ -258,7 +264,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
               href={`/${locale}/cars`}
               onClick={() => {
                 setBodies([]);
-                setMarket('all');
+                setMarketParam('');
                 setQuery('');
                 setYear('all');
               }}
@@ -473,6 +479,11 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
             says why instead of showing an empty grid that would read as "nothing
             matches". */}
           {urlFilters.price ? <p className="cat-notice">{ui('priceNote')}</p> : null}
+
+          {/* A ?market= value the catalogue does not have is not a filter: every market
+            stays in the list and the page says which view the visitor is looking at,
+            instead of printing an empty grid that would read as "nothing matches". */}
+          {market.invalid ? <p className="cat-notice">{ui('marketFallback')}</p> : null}
 
           {filtered.length === 0 ? (
             items.length === 0 ? (

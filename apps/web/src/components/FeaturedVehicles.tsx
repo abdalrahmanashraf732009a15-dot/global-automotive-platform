@@ -140,7 +140,11 @@ export function FeaturedVehicles({
                 <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`} tabIndex={-1}>
                   <VehiclePhoto
                     photo={v.photo}
-                    alt={v.photo?.alt ?? v.name}
+                    // `||`, not `??`: a catalogue photo carries `alt: ''` on purpose
+                    // (car-photos.ts leaves the description to the caller), and `??`
+                    // keeps that empty string, so the image reached the page with no
+                    // alt and the picture link had no name (axe link-name, serious).
+                    alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}
                     model={v.name.split(' ').slice(1).join(' ')}
                     missingLabel={labels.noImage}

@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { routing } from '@/i18n/routing';
+import { dirFor } from '@/lib/dir';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
@@ -120,7 +121,7 @@ export default async function LocaleLayout({
   const m = messages as unknown as Messages;
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
-  const otherDir = other === 'ar' ? 'rtl' : 'ltr';
+  const otherDir = dirFor(other);
   /* Only the sections that are complete enough to open. The garage and compare
      are deferred and the studio is experimental, so none of the three sits in
      the bar; every item here leads to a route that exists and says something
@@ -134,7 +135,7 @@ export default async function LocaleLayout({
     { href: `/${locale}/community`, label: w.nav.community },
   ];
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir={dirFor(locale)}>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#content">

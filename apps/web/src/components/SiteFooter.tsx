@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { dirFor } from '@/lib/dir';
 import { BrandMark } from './BrandMark';
 
 /**
@@ -95,7 +96,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
             href={`/${locale}`}
             hrefLang={locale}
             lang={locale}
-            dir={locale === 'ar' ? 'rtl' : 'ltr'}
+            dir={dirFor(locale)}
             aria-current="true"
           >
             {locale === 'ar' ? 'العربية' : 'English'}
@@ -105,7 +106,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
             href={`/${other}`}
             hrefLang={other}
             lang={other}
-            dir={other === 'ar' ? 'rtl' : 'ltr'}
+            dir={dirFor(other)}
           >
             {otherLabel}
           </Link>

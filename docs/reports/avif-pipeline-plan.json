@@ -1,0 +1,1896 @@
+{
+  "generated_at": "2026-12-11T20:39:30.199Z",
+  "phase": "5 — AVIF/WebP plan, no conversion",
+  "source_dir": "apps/web/public/cars",
+  "policy": {
+    "files_converted": 0,
+    "files_deleted": 0,
+    "files_moved": 0,
+    "originals_kept": true,
+    "note": "This run only read the directory. No picture was converted, deleted, moved or rewritten; the originals stay the only files on disk."
+  },
+  "estimate_kind": "ratio_estimate",
+  "estimate_basis": {
+    "avif": {
+      "low": 0.22,
+      "mid": 0.32,
+      "high": 0.45
+    },
+    "webp": {
+      "low": 0.42,
+      "mid": 0.55,
+      "high": 0.7
+    },
+    "what_these_numbers_are": "Expected share of the source JPEG bytes at matched visual quality, taken from published encoder comparisons. They are planning estimates, not measurements: this phase forbids converting a file, so no encoder ran on these pictures.",
+    "how_to_replace_with_measurements": "Encode each file into a scratch directory (never over the original), then record the real output size per target. sharp with libaom/svt-avif and libwebp is already available in the repository (root devDependency).",
+    "caveat": "AVIF saves more bytes but costs more to decode; a <picture> with AVIF, then WebP, then the original JPEG keeps older browsers working. Serving one format only would drop browsers below the project baseline."
+  },
+  "totals": {
+    "files": 54,
+    "files_with_dimensions_read": 54,
+    "source_bytes": 13260694,
+    "source_megabytes": 12.6,
+    "avif_bytes": {
+      "low": 2917352,
+      "mid": 4243418,
+      "high": 5967311
+    },
+    "webp_bytes": {
+      "low": 5569496,
+      "mid": 7293384,
+      "high": 9282488
+    },
+    "saving_avif_bytes": {
+      "low": 7293383,
+      "mid": 9017276,
+      "high": 10343342
+    },
+    "saving_webp_bytes": {
+      "low": 3978206,
+      "mid": 5967310,
+      "high": 7691198
+    },
+    "saving_avif_percent": 68,
+    "saving_webp_percent": 45,
+    "extra_saving_if_avif_replaces_webp_bytes": 3049966,
+    "note": "Saving figures compare each target against the source file it was derived from; they are not additive."
+  },
+  "files": [
+    {
+      "source": "apps/web/public/cars/car-audi-a3-sedan-35-tfsi-2025-de-4b61d47a.jpg",
+      "source_bytes": 216254,
+      "source_format": "jpg",
+      "width": 1658,
+      "height": 640,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-a3-sedan-35-tfsi-2025-de-4b61d47a.avif",
+        "webp": "apps/web/public/cars/car-audi-a3-sedan-35-tfsi-2025-de-4b61d47a.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 47576,
+          "mid": 69201,
+          "high": 97314
+        },
+        "webp_bytes": {
+          "low": 90827,
+          "mid": 118940,
+          "high": 151378
+        },
+        "saving_avif_bytes": {
+          "low": 118940,
+          "mid": 147053,
+          "high": 168678
+        },
+        "saving_webp_bytes": {
+          "low": 64876,
+          "mid": 97314,
+          "high": 125427
+        },
+        "saving_avif_vs_webp_bytes": 49739
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-audi-a5-sedan-2026-de-cc793134.jpg",
+      "source_bytes": 218117,
+      "source_format": "jpg",
+      "width": 1582,
+      "height": 795,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-a5-sedan-2026-de-cc793134.avif",
+        "webp": "apps/web/public/cars/car-audi-a5-sedan-2026-de-cc793134.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 47986,
+          "mid": 69797,
+          "high": 98153
+        },
+        "webp_bytes": {
+          "low": 91609,
+          "mid": 119964,
+          "high": 152682
+        },
+        "saving_avif_bytes": {
+          "low": 119964,
+          "mid": 148320,
+          "high": 170131
+        },
+        "saving_webp_bytes": {
+          "low": 65435,
+          "mid": 98153,
+          "high": 126508
+        },
+        "saving_avif_vs_webp_bytes": 50167
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-audi-a6-sedan-2026-de-860a703c.jpg",
+      "source_bytes": 192028,
+      "source_format": "jpg",
+      "width": 1630,
+      "height": 724,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-a6-sedan-2026-de-860a703c.avif",
+        "webp": "apps/web/public/cars/car-audi-a6-sedan-2026-de-860a703c.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 42246,
+          "mid": 61449,
+          "high": 86413
+        },
+        "webp_bytes": {
+          "low": 80652,
+          "mid": 105615,
+          "high": 134420
+        },
+        "saving_avif_bytes": {
+          "low": 105615,
+          "mid": 130579,
+          "high": 149782
+        },
+        "saving_webp_bytes": {
+          "low": 57608,
+          "mid": 86413,
+          "high": 111376
+        },
+        "saving_avif_vs_webp_bytes": 44166
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-audi-q3-35-tfsi-2025-de-96de182f.jpg",
+      "source_bytes": 285757,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 898,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-q3-35-tfsi-2025-de-96de182f.avif",
+        "webp": "apps/web/public/cars/car-audi-q3-35-tfsi-2025-de-96de182f.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 62867,
+          "mid": 91442,
+          "high": 128591
+        },
+        "webp_bytes": {
+          "low": 120018,
+          "mid": 157166,
+          "high": 200030
+        },
+        "saving_avif_bytes": {
+          "low": 157166,
+          "mid": 194315,
+          "high": 222890
+        },
+        "saving_webp_bytes": {
+          "low": 85727,
+          "mid": 128591,
+          "high": 165739
+        },
+        "saving_avif_vs_webp_bytes": 65724
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-audi-q5-2026-de-9a843416.jpg",
+      "source_bytes": 262338,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 821,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-q5-2026-de-9a843416.avif",
+        "webp": "apps/web/public/cars/car-audi-q5-2026-de-9a843416.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 57714,
+          "mid": 83948,
+          "high": 118052
+        },
+        "webp_bytes": {
+          "low": 110182,
+          "mid": 144286,
+          "high": 183637
+        },
+        "saving_avif_bytes": {
+          "low": 144286,
+          "mid": 178390,
+          "high": 204624
+        },
+        "saving_webp_bytes": {
+          "low": 78701,
+          "mid": 118052,
+          "high": 152156
+        },
+        "saving_avif_vs_webp_bytes": 60338
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-audi-q7-2026-de-3f82d630.jpg",
+      "source_bytes": 293829,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 937,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-q7-2026-de-3f82d630.avif",
+        "webp": "apps/web/public/cars/car-audi-q7-2026-de-3f82d630.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 64642,
+          "mid": 94025,
+          "high": 132223
+        },
+        "webp_bytes": {
+          "low": 123408,
+          "mid": 161606,
+          "high": 205680
+        },
+        "saving_avif_bytes": {
+          "low": 161606,
+          "mid": 199804,
+          "high": 229187
+        },
+        "saving_webp_bytes": {
+          "low": 88149,
+          "mid": 132223,
+          "high": 170421
+        },
+        "saving_avif_vs_webp_bytes": 67581
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-audi-q8-2026-de-f39d959f.jpg",
+      "source_bytes": 273822,
+      "source_format": "jpg",
+      "width": 1671,
+      "height": 801,
+      "targets": {
+        "avif": "apps/web/public/cars/car-audi-q8-2026-de-f39d959f.avif",
+        "webp": "apps/web/public/cars/car-audi-q8-2026-de-f39d959f.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 60241,
+          "mid": 87623,
+          "high": 123220
+        },
+        "webp_bytes": {
+          "low": 115005,
+          "mid": 150602,
+          "high": 191675
+        },
+        "saving_avif_bytes": {
+          "low": 150602,
+          "mid": 186199,
+          "high": 213581
+        },
+        "saving_webp_bytes": {
+          "low": 82147,
+          "mid": 123220,
+          "high": 158817
+        },
+        "saving_avif_vs_webp_bytes": 62979
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-bmw-3-series-320i-2025-eg-3064abae.jpg",
+      "source_bytes": 233988,
+      "source_format": "jpg",
+      "width": 1549,
+      "height": 803,
+      "targets": {
+        "avif": "apps/web/public/cars/car-bmw-3-series-320i-2025-eg-3064abae.avif",
+        "webp": "apps/web/public/cars/car-bmw-3-series-320i-2025-eg-3064abae.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 51477,
+          "mid": 74876,
+          "high": 105295
+        },
+        "webp_bytes": {
+          "low": 98275,
+          "mid": 128693,
+          "high": 163792
+        },
+        "saving_avif_bytes": {
+          "low": 128693,
+          "mid": 159112,
+          "high": 182511
+        },
+        "saving_webp_bytes": {
+          "low": 70196,
+          "mid": 105295,
+          "high": 135713
+        },
+        "saving_avif_vs_webp_bytes": 53817
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-bmw-3-series-330i-2025-eg-03acb43e.jpg",
+      "source_bytes": 192781,
+      "source_format": "jpg",
+      "width": 1571,
+      "height": 601,
+      "targets": {
+        "avif": "apps/web/public/cars/car-bmw-3-series-330i-2025-eg-03acb43e.avif",
+        "webp": "apps/web/public/cars/car-bmw-3-series-330i-2025-eg-03acb43e.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 42412,
+          "mid": 61690,
+          "high": 86751
+        },
+        "webp_bytes": {
+          "low": 80968,
+          "mid": 106030,
+          "high": 134947
+        },
+        "saving_avif_bytes": {
+          "low": 106030,
+          "mid": 131091,
+          "high": 150369
+        },
+        "saving_webp_bytes": {
+          "low": 57834,
+          "mid": 86751,
+          "high": 111813
+        },
+        "saving_avif_vs_webp_bytes": 44340
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-chery-tiggo-4-urban-2027-au-e1601dcd.jpg",
+      "source_bytes": 243892,
+      "source_format": "jpg",
+      "width": 1512,
+      "height": 864,
+      "targets": {
+        "avif": "apps/web/public/cars/car-chery-tiggo-4-urban-2027-au-e1601dcd.avif",
+        "webp": "apps/web/public/cars/car-chery-tiggo-4-urban-2027-au-e1601dcd.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 53656,
+          "mid": 78045,
+          "high": 109751
+        },
+        "webp_bytes": {
+          "low": 102435,
+          "mid": 134141,
+          "high": 170724
+        },
+        "saving_avif_bytes": {
+          "low": 134141,
+          "mid": 165847,
+          "high": 190236
+        },
+        "saving_webp_bytes": {
+          "low": 73168,
+          "mid": 109751,
+          "high": 141457
+        },
+        "saving_avif_vs_webp_bytes": 56096
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-chery-tiggo-7-pro-max-2025-eg-f58fa368.jpg",
+      "source_bytes": 257683,
+      "source_format": "jpg",
+      "width": 1448,
+      "height": 868,
+      "targets": {
+        "avif": "apps/web/public/cars/car-chery-tiggo-7-pro-max-2025-eg-f58fa368.avif",
+        "webp": "apps/web/public/cars/car-chery-tiggo-7-pro-max-2025-eg-f58fa368.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 56690,
+          "mid": 82459,
+          "high": 115957
+        },
+        "webp_bytes": {
+          "low": 108227,
+          "mid": 141726,
+          "high": 180378
+        },
+        "saving_avif_bytes": {
+          "low": 141726,
+          "mid": 175224,
+          "high": 200993
+        },
+        "saving_webp_bytes": {
+          "low": 77305,
+          "mid": 115957,
+          "high": 149456
+        },
+        "saving_avif_vs_webp_bytes": 59267
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-chery-tiggo-7-pro-special-edition-2025-au-f58fa368.jpg",
+      "source_bytes": 257683,
+      "source_format": "jpg",
+      "width": 1448,
+      "height": 868,
+      "targets": {
+        "avif": "apps/web/public/cars/car-chery-tiggo-7-pro-special-edition-2025-au-f58fa368.avif",
+        "webp": "apps/web/public/cars/car-chery-tiggo-7-pro-special-edition-2025-au-f58fa368.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 56690,
+          "mid": 82459,
+          "high": 115957
+        },
+        "webp_bytes": {
+          "low": 108227,
+          "mid": 141726,
+          "high": 180378
+        },
+        "saving_avif_bytes": {
+          "low": 141726,
+          "mid": 175224,
+          "high": 200993
+        },
+        "saving_webp_bytes": {
+          "low": 77305,
+          "mid": 115957,
+          "high": 149456
+        },
+        "saving_avif_vs_webp_bytes": 59267
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-chery-tiggo-8-pro-max-luxury-2025-eg-173d4132.jpg",
+      "source_bytes": 226251,
+      "source_format": "jpg",
+      "width": 1509,
+      "height": 751,
+      "targets": {
+        "avif": "apps/web/public/cars/car-chery-tiggo-8-pro-max-luxury-2025-eg-173d4132.avif",
+        "webp": "apps/web/public/cars/car-chery-tiggo-8-pro-max-luxury-2025-eg-173d4132.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 49775,
+          "mid": 72400,
+          "high": 101813
+        },
+        "webp_bytes": {
+          "low": 95025,
+          "mid": 124438,
+          "high": 158376
+        },
+        "saving_avif_bytes": {
+          "low": 124438,
+          "mid": 153851,
+          "high": 176476
+        },
+        "saving_webp_bytes": {
+          "low": 67875,
+          "mid": 101813,
+          "high": 131226
+        },
+        "saving_avif_vs_webp_bytes": 52038
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-chery-tiggo-8-pro-max-ultimate-awd-2024-au-cf6d1263.jpg",
+      "source_bytes": 278669,
+      "source_format": "jpg",
+      "width": 1558,
+      "height": 878,
+      "targets": {
+        "avif": "apps/web/public/cars/car-chery-tiggo-8-pro-max-ultimate-awd-2024-au-cf6d1263.avif",
+        "webp": "apps/web/public/cars/car-chery-tiggo-8-pro-max-ultimate-awd-2024-au-cf6d1263.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 61307,
+          "mid": 89174,
+          "high": 125401
+        },
+        "webp_bytes": {
+          "low": 117041,
+          "mid": 153268,
+          "high": 195068
+        },
+        "saving_avif_bytes": {
+          "low": 153268,
+          "mid": 189495,
+          "high": 217362
+        },
+        "saving_webp_bytes": {
+          "low": 83601,
+          "mid": 125401,
+          "high": 161628
+        },
+        "saving_avif_vs_webp_bytes": 64094
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-exeed-vx-comfort-eg-0badf097.jpg",
+      "source_bytes": 250281,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 853,
+      "targets": {
+        "avif": "apps/web/public/cars/car-exeed-vx-comfort-eg-0badf097.avif",
+        "webp": "apps/web/public/cars/car-exeed-vx-comfort-eg-0badf097.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 55062,
+          "mid": 80090,
+          "high": 112626
+        },
+        "webp_bytes": {
+          "low": 105118,
+          "mid": 137655,
+          "high": 175197
+        },
+        "saving_avif_bytes": {
+          "low": 137655,
+          "mid": 170191,
+          "high": 195219
+        },
+        "saving_webp_bytes": {
+          "low": 75084,
+          "mid": 112626,
+          "high": 145163
+        },
+        "saving_avif_vs_webp_bytes": 57565
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-exeed-vx-luxury-eg-0badf097.jpg",
+      "source_bytes": 250281,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 853,
+      "targets": {
+        "avif": "apps/web/public/cars/car-exeed-vx-luxury-eg-0badf097.avif",
+        "webp": "apps/web/public/cars/car-exeed-vx-luxury-eg-0badf097.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 55062,
+          "mid": 80090,
+          "high": 112626
+        },
+        "webp_bytes": {
+          "low": 105118,
+          "mid": 137655,
+          "high": 175197
+        },
+        "saving_avif_bytes": {
+          "low": 137655,
+          "mid": 170191,
+          "high": 195219
+        },
+        "saving_webp_bytes": {
+          "low": 75084,
+          "mid": 112626,
+          "high": 145163
+        },
+        "saving_avif_vs_webp_bytes": 57565
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-hyundai-tucson-1-6-t-gdi-awd-2025-au-34ed500d.jpg",
+      "source_bytes": 265053,
+      "source_format": "jpg",
+      "width": 1602,
+      "height": 867,
+      "targets": {
+        "avif": "apps/web/public/cars/car-hyundai-tucson-1-6-t-gdi-awd-2025-au-34ed500d.avif",
+        "webp": "apps/web/public/cars/car-hyundai-tucson-1-6-t-gdi-awd-2025-au-34ed500d.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 58312,
+          "mid": 84817,
+          "high": 119274
+        },
+        "webp_bytes": {
+          "low": 111322,
+          "mid": 145779,
+          "high": 185537
+        },
+        "saving_avif_bytes": {
+          "low": 145779,
+          "mid": 180236,
+          "high": 206741
+        },
+        "saving_webp_bytes": {
+          "low": 79516,
+          "mid": 119274,
+          "high": 153731
+        },
+        "saving_avif_vs_webp_bytes": 60962
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-kia-carnival-diesel-2027-au-026e71df.jpg",
+      "source_bytes": 270596,
+      "source_format": "jpg",
+      "width": 1589,
+      "height": 864,
+      "targets": {
+        "avif": "apps/web/public/cars/car-kia-carnival-diesel-2027-au-026e71df.avif",
+        "webp": "apps/web/public/cars/car-kia-carnival-diesel-2027-au-026e71df.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 59531,
+          "mid": 86591,
+          "high": 121768
+        },
+        "webp_bytes": {
+          "low": 113650,
+          "mid": 148828,
+          "high": 189417
+        },
+        "saving_avif_bytes": {
+          "low": 148828,
+          "mid": 184005,
+          "high": 211065
+        },
+        "saving_webp_bytes": {
+          "low": 81179,
+          "mid": 121768,
+          "high": 156946
+        },
+        "saving_avif_vs_webp_bytes": 62237
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-kia-ev5-air-eg-49f0320c.jpg",
+      "source_bytes": 195459,
+      "source_format": "jpg",
+      "width": 1492,
+      "height": 849,
+      "targets": {
+        "avif": "apps/web/public/cars/car-kia-ev5-air-eg-49f0320c.avif",
+        "webp": "apps/web/public/cars/car-kia-ev5-air-eg-49f0320c.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 43001,
+          "mid": 62547,
+          "high": 87957
+        },
+        "webp_bytes": {
+          "low": 82093,
+          "mid": 107502,
+          "high": 136821
+        },
+        "saving_avif_bytes": {
+          "low": 107502,
+          "mid": 132912,
+          "high": 152458
+        },
+        "saving_webp_bytes": {
+          "low": 58638,
+          "mid": 87957,
+          "high": 113366
+        },
+        "saving_avif_vs_webp_bytes": 44955
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-kia-k4-1-6-turbo-2026-au-2600a125.jpg",
+      "source_bytes": 246516,
+      "source_format": "jpg",
+      "width": 1596,
+      "height": 828,
+      "targets": {
+        "avif": "apps/web/public/cars/car-kia-k4-1-6-turbo-2026-au-2600a125.avif",
+        "webp": "apps/web/public/cars/car-kia-k4-1-6-turbo-2026-au-2600a125.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 54234,
+          "mid": 78885,
+          "high": 110932
+        },
+        "webp_bytes": {
+          "low": 103537,
+          "mid": 135584,
+          "high": 172561
+        },
+        "saving_avif_bytes": {
+          "low": 135584,
+          "mid": 167631,
+          "high": 192282
+        },
+        "saving_webp_bytes": {
+          "low": 73955,
+          "mid": 110932,
+          "high": 142979
+        },
+        "saving_avif_vs_webp_bytes": 56699
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-kia-seltos-hev-fwd-2027-au-30291483.jpg",
+      "source_bytes": 217611,
+      "source_format": "jpg",
+      "width": 1624,
+      "height": 774,
+      "targets": {
+        "avif": "apps/web/public/cars/car-kia-seltos-hev-fwd-2027-au-30291483.avif",
+        "webp": "apps/web/public/cars/car-kia-seltos-hev-fwd-2027-au-30291483.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 47874,
+          "mid": 69636,
+          "high": 97925
+        },
+        "webp_bytes": {
+          "low": 91397,
+          "mid": 119686,
+          "high": 152328
+        },
+        "saving_avif_bytes": {
+          "low": 119686,
+          "mid": 147975,
+          "high": 169737
+        },
+        "saving_webp_bytes": {
+          "low": 65283,
+          "mid": 97925,
+          "high": 126214
+        },
+        "saving_avif_vs_webp_bytes": 50050
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-kia-sportage-diesel-awd-2027-au-04088f54.jpg",
+      "source_bytes": 232491,
+      "source_format": "jpg",
+      "width": 1545,
+      "height": 762,
+      "targets": {
+        "avif": "apps/web/public/cars/car-kia-sportage-diesel-awd-2027-au-04088f54.avif",
+        "webp": "apps/web/public/cars/car-kia-sportage-diesel-awd-2027-au-04088f54.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 51148,
+          "mid": 74397,
+          "high": 104621
+        },
+        "webp_bytes": {
+          "low": 97646,
+          "mid": 127870,
+          "high": 162744
+        },
+        "saving_avif_bytes": {
+          "low": 127870,
+          "mid": 158094,
+          "high": 181343
+        },
+        "saving_webp_bytes": {
+          "low": 69747,
+          "mid": 104621,
+          "high": 134845
+        },
+        "saving_avif_vs_webp_bytes": 53473
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-lexus-es-250-awd-2025-ca-da961e54.jpg",
+      "source_bytes": 295097,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 937,
+      "targets": {
+        "avif": "apps/web/public/cars/car-lexus-es-250-awd-2025-ca-da961e54.avif",
+        "webp": "apps/web/public/cars/car-lexus-es-250-awd-2025-ca-da961e54.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 64921,
+          "mid": 94431,
+          "high": 132794
+        },
+        "webp_bytes": {
+          "low": 123941,
+          "mid": 162303,
+          "high": 206568
+        },
+        "saving_avif_bytes": {
+          "low": 162303,
+          "mid": 200666,
+          "high": 230176
+        },
+        "saving_webp_bytes": {
+          "low": 88529,
+          "mid": 132794,
+          "high": 171156
+        },
+        "saving_avif_vs_webp_bytes": 67872
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mercedes-benz-c-class-c-180-2026-eg-2caa7bd6.jpg",
+      "source_bytes": 249252,
+      "source_format": "jpg",
+      "width": 1588,
+      "height": 827,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mercedes-benz-c-class-c-180-2026-eg-2caa7bd6.avif",
+        "webp": "apps/web/public/cars/car-mercedes-benz-c-class-c-180-2026-eg-2caa7bd6.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 54835,
+          "mid": 79761,
+          "high": 112163
+        },
+        "webp_bytes": {
+          "low": 104686,
+          "mid": 137089,
+          "high": 174476
+        },
+        "saving_avif_bytes": {
+          "low": 137089,
+          "mid": 169491,
+          "high": 194417
+        },
+        "saving_webp_bytes": {
+          "low": 74776,
+          "mid": 112163,
+          "high": 144566
+        },
+        "saving_avif_vs_webp_bytes": 57328
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mercedes-benz-e-class-e-200-2027-eg-b7474cac.jpg",
+      "source_bytes": 253506,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 818,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mercedes-benz-e-class-e-200-2027-eg-b7474cac.avif",
+        "webp": "apps/web/public/cars/car-mercedes-benz-e-class-e-200-2027-eg-b7474cac.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 55771,
+          "mid": 81122,
+          "high": 114078
+        },
+        "webp_bytes": {
+          "low": 106473,
+          "mid": 139428,
+          "high": 177454
+        },
+        "saving_avif_bytes": {
+          "low": 139428,
+          "mid": 172384,
+          "high": 197735
+        },
+        "saving_webp_bytes": {
+          "low": 76052,
+          "mid": 114078,
+          "high": 147033
+        },
+        "saving_avif_vs_webp_bytes": 58306
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mercedes-benz-gla-200-2026-eg-3b3ac3b1.jpg",
+      "source_bytes": 262890,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 885,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mercedes-benz-gla-200-2026-eg-3b3ac3b1.avif",
+        "webp": "apps/web/public/cars/car-mercedes-benz-gla-200-2026-eg-3b3ac3b1.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 57836,
+          "mid": 84125,
+          "high": 118301
+        },
+        "webp_bytes": {
+          "low": 110414,
+          "mid": 144590,
+          "high": 184023
+        },
+        "saving_avif_bytes": {
+          "low": 144589,
+          "mid": 178765,
+          "high": 205054
+        },
+        "saving_webp_bytes": {
+          "low": 78867,
+          "mid": 118300,
+          "high": 152476
+        },
+        "saving_avif_vs_webp_bytes": 60465
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mercedes-benz-glc-200-4matic-2027-eg-c7bdc724.jpg",
+      "source_bytes": 299359,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 855,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mercedes-benz-glc-200-4matic-2027-eg-c7bdc724.avif",
+        "webp": "apps/web/public/cars/car-mercedes-benz-glc-200-4matic-2027-eg-c7bdc724.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 65859,
+          "mid": 95795,
+          "high": 134712
+        },
+        "webp_bytes": {
+          "low": 125731,
+          "mid": 164647,
+          "high": 209551
+        },
+        "saving_avif_bytes": {
+          "low": 164647,
+          "mid": 203564,
+          "high": 233500
+        },
+        "saving_webp_bytes": {
+          "low": 89808,
+          "mid": 134712,
+          "high": 173628
+        },
+        "saving_avif_vs_webp_bytes": 68852
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-cyberster-eg-7d6f069b.jpg",
+      "source_bytes": 231940,
+      "source_format": "jpg",
+      "width": 1433,
+      "height": 767,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-cyberster-eg-7d6f069b.avif",
+        "webp": "apps/web/public/cars/car-mg-cyberster-eg-7d6f069b.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 51027,
+          "mid": 74221,
+          "high": 104373
+        },
+        "webp_bytes": {
+          "low": 97415,
+          "mid": 127567,
+          "high": 162358
+        },
+        "saving_avif_bytes": {
+          "low": 127567,
+          "mid": 157719,
+          "high": 180913
+        },
+        "saving_webp_bytes": {
+          "low": 69582,
+          "mid": 104373,
+          "high": 134525
+        },
+        "saving_avif_vs_webp_bytes": 53346
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-g50-plus-eg-2256c032.jpg",
+      "source_bytes": 231015,
+      "source_format": "jpg",
+      "width": 1521,
+      "height": 802,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-g50-plus-eg-2256c032.avif",
+        "webp": "apps/web/public/cars/car-mg-g50-plus-eg-2256c032.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 50823,
+          "mid": 73925,
+          "high": 103957
+        },
+        "webp_bytes": {
+          "low": 97026,
+          "mid": 127058,
+          "high": 161711
+        },
+        "saving_avif_bytes": {
+          "low": 127058,
+          "mid": 157090,
+          "high": 180192
+        },
+        "saving_webp_bytes": {
+          "low": 69304,
+          "mid": 103957,
+          "high": 133989
+        },
+        "saving_avif_vs_webp_bytes": 53133
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-gt-eg-e880a189.jpg",
+      "source_bytes": 247664,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 756,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-gt-eg-e880a189.avif",
+        "webp": "apps/web/public/cars/car-mg-gt-eg-e880a189.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 54486,
+          "mid": 79252,
+          "high": 111449
+        },
+        "webp_bytes": {
+          "low": 104019,
+          "mid": 136215,
+          "high": 173365
+        },
+        "saving_avif_bytes": {
+          "low": 136215,
+          "mid": 168412,
+          "high": 193178
+        },
+        "saving_webp_bytes": {
+          "low": 74299,
+          "mid": 111449,
+          "high": 143645
+        },
+        "saving_avif_vs_webp_bytes": 56963
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-hs-eg-f995a51c.jpg",
+      "source_bytes": 198226,
+      "source_format": "jpg",
+      "width": 1395,
+      "height": 714,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-hs-eg-f995a51c.avif",
+        "webp": "apps/web/public/cars/car-mg-hs-eg-f995a51c.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 43610,
+          "mid": 63432,
+          "high": 89202
+        },
+        "webp_bytes": {
+          "low": 83255,
+          "mid": 109024,
+          "high": 138758
+        },
+        "saving_avif_bytes": {
+          "low": 109024,
+          "mid": 134794,
+          "high": 154616
+        },
+        "saving_webp_bytes": {
+          "low": 59468,
+          "mid": 89202,
+          "high": 114971
+        },
+        "saving_avif_vs_webp_bytes": 45592
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-mg7-luxury-2025-eg-013e993c.jpg",
+      "source_bytes": 271248,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 780,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-mg7-luxury-2025-eg-013e993c.avif",
+        "webp": "apps/web/public/cars/car-mg-mg7-luxury-2025-eg-013e993c.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 59675,
+          "mid": 86799,
+          "high": 122062
+        },
+        "webp_bytes": {
+          "low": 113924,
+          "mid": 149186,
+          "high": 189874
+        },
+        "saving_avif_bytes": {
+          "low": 149186,
+          "mid": 184449,
+          "high": 211573
+        },
+        "saving_webp_bytes": {
+          "low": 81374,
+          "mid": 122062,
+          "high": 157324
+        },
+        "saving_avif_vs_webp_bytes": 62387
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-one-eg-62193a63.jpg",
+      "source_bytes": 268742,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 790,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-one-eg-62193a63.avif",
+        "webp": "apps/web/public/cars/car-mg-one-eg-62193a63.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 59123,
+          "mid": 85997,
+          "high": 120934
+        },
+        "webp_bytes": {
+          "low": 112872,
+          "mid": 147808,
+          "high": 188119
+        },
+        "saving_avif_bytes": {
+          "low": 147808,
+          "mid": 182745,
+          "high": 209619
+        },
+        "saving_webp_bytes": {
+          "low": 80623,
+          "mid": 120934,
+          "high": 155870
+        },
+        "saving_avif_vs_webp_bytes": 61811
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-rx5-plus-eg-2f239009.jpg",
+      "source_bytes": 282534,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 817,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-rx5-plus-eg-2f239009.avif",
+        "webp": "apps/web/public/cars/car-mg-rx5-plus-eg-2f239009.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 62157,
+          "mid": 90411,
+          "high": 127140
+        },
+        "webp_bytes": {
+          "low": 118664,
+          "mid": 155394,
+          "high": 197774
+        },
+        "saving_avif_bytes": {
+          "low": 155394,
+          "mid": 192123,
+          "high": 220377
+        },
+        "saving_webp_bytes": {
+          "low": 84760,
+          "mid": 127140,
+          "high": 163870
+        },
+        "saving_avif_vs_webp_bytes": 64983
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mg-rx9-eg-c87ef4af.jpg",
+      "source_bytes": 280820,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 907,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mg-rx9-eg-c87ef4af.avif",
+        "webp": "apps/web/public/cars/car-mg-rx9-eg-c87ef4af.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 61780,
+          "mid": 89862,
+          "high": 126369
+        },
+        "webp_bytes": {
+          "low": 117944,
+          "mid": 154451,
+          "high": 196574
+        },
+        "saving_avif_bytes": {
+          "low": 154451,
+          "mid": 190958,
+          "high": 219040
+        },
+        "saving_webp_bytes": {
+          "low": 84246,
+          "mid": 126369,
+          "high": 162876
+        },
+        "saving_avif_vs_webp_bytes": 64589
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-mitsubishi-xpander-hl-2026-sa-f14adb74.jpg",
+      "source_bytes": 296854,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 885,
+      "targets": {
+        "avif": "apps/web/public/cars/car-mitsubishi-xpander-hl-2026-sa-f14adb74.avif",
+        "webp": "apps/web/public/cars/car-mitsubishi-xpander-hl-2026-sa-f14adb74.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 65308,
+          "mid": 94993,
+          "high": 133584
+        },
+        "webp_bytes": {
+          "low": 124679,
+          "mid": 163270,
+          "high": 207798
+        },
+        "saving_avif_bytes": {
+          "low": 163270,
+          "mid": 201861,
+          "high": 231546
+        },
+        "saving_webp_bytes": {
+          "low": 89056,
+          "mid": 133584,
+          "high": 172175
+        },
+        "saving_avif_vs_webp_bytes": 68277
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-nissan-qashqai-2025-au-82472a49.jpg",
+      "source_bytes": 218445,
+      "source_format": "jpg",
+      "width": 1462,
+      "height": 779,
+      "targets": {
+        "avif": "apps/web/public/cars/car-nissan-qashqai-2025-au-82472a49.avif",
+        "webp": "apps/web/public/cars/car-nissan-qashqai-2025-au-82472a49.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 48058,
+          "mid": 69902,
+          "high": 98300
+        },
+        "webp_bytes": {
+          "low": 91747,
+          "mid": 120145,
+          "high": 152912
+        },
+        "saving_avif_bytes": {
+          "low": 120145,
+          "mid": 148543,
+          "high": 170387
+        },
+        "saving_webp_bytes": {
+          "low": 65533,
+          "mid": 98300,
+          "high": 126698
+        },
+        "saving_avif_vs_webp_bytes": 50243
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-nissan-sunny-mid-2025-eg-aec2517f.jpg",
+      "source_bytes": 255707,
+      "source_format": "jpg",
+      "width": 1604,
+      "height": 840,
+      "targets": {
+        "avif": "apps/web/public/cars/car-nissan-sunny-mid-2025-eg-aec2517f.avif",
+        "webp": "apps/web/public/cars/car-nissan-sunny-mid-2025-eg-aec2517f.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 56256,
+          "mid": 81826,
+          "high": 115068
+        },
+        "webp_bytes": {
+          "low": 107397,
+          "mid": 140639,
+          "high": 178995
+        },
+        "saving_avif_bytes": {
+          "low": 140639,
+          "mid": 173881,
+          "high": 199451
+        },
+        "saving_webp_bytes": {
+          "low": 76712,
+          "mid": 115068,
+          "high": 148310
+        },
+        "saving_avif_vs_webp_bytes": 58813
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-nissan-x-trail-2-5-fwd-2025-au-1e6df132.jpg",
+      "source_bytes": 264118,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 828,
+      "targets": {
+        "avif": "apps/web/public/cars/car-nissan-x-trail-2-5-fwd-2025-au-1e6df132.avif",
+        "webp": "apps/web/public/cars/car-nissan-x-trail-2-5-fwd-2025-au-1e6df132.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 58106,
+          "mid": 84518,
+          "high": 118853
+        },
+        "webp_bytes": {
+          "low": 110930,
+          "mid": 145265,
+          "high": 184883
+        },
+        "saving_avif_bytes": {
+          "low": 145265,
+          "mid": 179600,
+          "high": 206012
+        },
+        "saving_webp_bytes": {
+          "low": 79235,
+          "mid": 118853,
+          "high": 153188
+        },
+        "saving_avif_vs_webp_bytes": 60747
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-renault-austral-eg-14c157f8.jpg",
+      "source_bytes": 252054,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 870,
+      "targets": {
+        "avif": "apps/web/public/cars/car-renault-austral-eg-14c157f8.avif",
+        "webp": "apps/web/public/cars/car-renault-austral-eg-14c157f8.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 55452,
+          "mid": 80657,
+          "high": 113424
+        },
+        "webp_bytes": {
+          "low": 105863,
+          "mid": 138630,
+          "high": 176438
+        },
+        "saving_avif_bytes": {
+          "low": 138630,
+          "mid": 171397,
+          "high": 196602
+        },
+        "saving_webp_bytes": {
+          "low": 75616,
+          "mid": 113424,
+          "high": 146191
+        },
+        "saving_avif_vs_webp_bytes": 57973
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-renault-boreal-eg-ad912cda.jpg",
+      "source_bytes": 243404,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 794,
+      "targets": {
+        "avif": "apps/web/public/cars/car-renault-boreal-eg-ad912cda.avif",
+        "webp": "apps/web/public/cars/car-renault-boreal-eg-ad912cda.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 53549,
+          "mid": 77889,
+          "high": 109532
+        },
+        "webp_bytes": {
+          "low": 102230,
+          "mid": 133872,
+          "high": 170383
+        },
+        "saving_avif_bytes": {
+          "low": 133872,
+          "mid": 165515,
+          "high": 189855
+        },
+        "saving_webp_bytes": {
+          "low": 73021,
+          "mid": 109532,
+          "high": 141174
+        },
+        "saving_avif_vs_webp_bytes": 55983
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-renault-duster-eg-1db66150.jpg",
+      "source_bytes": 279576,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 887,
+      "targets": {
+        "avif": "apps/web/public/cars/car-renault-duster-eg-1db66150.avif",
+        "webp": "apps/web/public/cars/car-renault-duster-eg-1db66150.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 61507,
+          "mid": 89464,
+          "high": 125809
+        },
+        "webp_bytes": {
+          "low": 117422,
+          "mid": 153767,
+          "high": 195703
+        },
+        "saving_avif_bytes": {
+          "low": 153767,
+          "mid": 190112,
+          "high": 218069
+        },
+        "saving_webp_bytes": {
+          "low": 83873,
+          "mid": 125809,
+          "high": 162154
+        },
+        "saving_avif_vs_webp_bytes": 64303
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-renault-kardian-eg-58507937.jpg",
+      "source_bytes": 225756,
+      "source_format": "jpg",
+      "width": 1326,
+      "height": 850,
+      "targets": {
+        "avif": "apps/web/public/cars/car-renault-kardian-eg-58507937.avif",
+        "webp": "apps/web/public/cars/car-renault-kardian-eg-58507937.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 49666,
+          "mid": 72242,
+          "high": 101590
+        },
+        "webp_bytes": {
+          "low": 94818,
+          "mid": 124166,
+          "high": 158029
+        },
+        "saving_avif_bytes": {
+          "low": 124166,
+          "mid": 153514,
+          "high": 176090
+        },
+        "saving_webp_bytes": {
+          "low": 67727,
+          "mid": 101590,
+          "high": 130938
+        },
+        "saving_avif_vs_webp_bytes": 51924
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-renault-megane-1-6-eg-5c20e6d5.jpg",
+      "source_bytes": 234724,
+      "source_format": "jpg",
+      "width": 1536,
+      "height": 802,
+      "targets": {
+        "avif": "apps/web/public/cars/car-renault-megane-1-6-eg-5c20e6d5.avif",
+        "webp": "apps/web/public/cars/car-renault-megane-1-6-eg-5c20e6d5.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 51639,
+          "mid": 75112,
+          "high": 105626
+        },
+        "webp_bytes": {
+          "low": 98584,
+          "mid": 129098,
+          "high": 164307
+        },
+        "saving_avif_bytes": {
+          "low": 129098,
+          "mid": 159612,
+          "high": 183085
+        },
+        "saving_webp_bytes": {
+          "low": 70417,
+          "mid": 105626,
+          "high": 136140
+        },
+        "saving_avif_vs_webp_bytes": 53986
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-renault-taliant-eg-7899a9dd.jpg",
+      "source_bytes": 201092,
+      "source_format": "jpg",
+      "width": 1340,
+      "height": 842,
+      "targets": {
+        "avif": "apps/web/public/cars/car-renault-taliant-eg-7899a9dd.avif",
+        "webp": "apps/web/public/cars/car-renault-taliant-eg-7899a9dd.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 44240,
+          "mid": 64349,
+          "high": 90491
+        },
+        "webp_bytes": {
+          "low": 84459,
+          "mid": 110601,
+          "high": 140764
+        },
+        "saving_avif_bytes": {
+          "low": 110601,
+          "mid": 136743,
+          "high": 156852
+        },
+        "saving_webp_bytes": {
+          "low": 60328,
+          "mid": 90491,
+          "high": 116633
+        },
+        "saving_avif_vs_webp_bytes": 46252
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-4runner-sr5-2025-ca-89c3aac8.jpg",
+      "source_bytes": 256412,
+      "source_format": "jpg",
+      "width": 1494,
+      "height": 878,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-4runner-sr5-2025-ca-89c3aac8.avif",
+        "webp": "apps/web/public/cars/car-toyota-4runner-sr5-2025-ca-89c3aac8.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 56411,
+          "mid": 82052,
+          "high": 115385
+        },
+        "webp_bytes": {
+          "low": 107693,
+          "mid": 141027,
+          "high": 179488
+        },
+        "saving_avif_bytes": {
+          "low": 141027,
+          "mid": 174360,
+          "high": 200001
+        },
+        "saving_webp_bytes": {
+          "low": 76924,
+          "mid": 115385,
+          "high": 148719
+        },
+        "saving_avif_vs_webp_bytes": 58975
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-camry-se-2025-ca-223ab6f7.jpg",
+      "source_bytes": 240483,
+      "source_format": "jpg",
+      "width": 1598,
+      "height": 838,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-camry-se-2025-ca-223ab6f7.avif",
+        "webp": "apps/web/public/cars/car-toyota-camry-se-2025-ca-223ab6f7.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 52906,
+          "mid": 76955,
+          "high": 108217
+        },
+        "webp_bytes": {
+          "low": 101003,
+          "mid": 132266,
+          "high": 168338
+        },
+        "saving_avif_bytes": {
+          "low": 132266,
+          "mid": 163528,
+          "high": 187577
+        },
+        "saving_webp_bytes": {
+          "low": 72145,
+          "mid": 108217,
+          "high": 139480
+        },
+        "saving_avif_vs_webp_bytes": 55311
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-corolla-1-5-xli-2025-sa-9800c3d2.jpg",
+      "source_bytes": 240454,
+      "source_format": "jpg",
+      "width": 1672,
+      "height": 842,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-corolla-1-5-xli-2025-sa-9800c3d2.avif",
+        "webp": "apps/web/public/cars/car-toyota-corolla-1-5-xli-2025-sa-9800c3d2.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 52900,
+          "mid": 76945,
+          "high": 108204
+        },
+        "webp_bytes": {
+          "low": 100991,
+          "mid": 132250,
+          "high": 168318
+        },
+        "saving_avif_bytes": {
+          "low": 132250,
+          "mid": 163509,
+          "high": 187554
+        },
+        "saving_webp_bytes": {
+          "low": 72136,
+          "mid": 108204,
+          "high": 139463
+        },
+        "saving_avif_vs_webp_bytes": 55305
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-corolla-2-0-2025-ca-7d538124.jpg",
+      "source_bytes": 192967,
+      "source_format": "jpg",
+      "width": 1456,
+      "height": 781,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-corolla-2-0-2025-ca-7d538124.avif",
+        "webp": "apps/web/public/cars/car-toyota-corolla-2-0-2025-ca-7d538124.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 42453,
+          "mid": 61749,
+          "high": 86835
+        },
+        "webp_bytes": {
+          "low": 81046,
+          "mid": 106132,
+          "high": 135077
+        },
+        "saving_avif_bytes": {
+          "low": 106132,
+          "mid": 131218,
+          "high": 150514
+        },
+        "saving_webp_bytes": {
+          "low": 57890,
+          "mid": 86835,
+          "high": 111921
+        },
+        "saving_avif_vs_webp_bytes": 44383
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-corolla-cross-le-2025-ca-307117d6.jpg",
+      "source_bytes": 170445,
+      "source_format": "jpg",
+      "width": 1475,
+      "height": 647,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-corolla-cross-le-2025-ca-307117d6.avif",
+        "webp": "apps/web/public/cars/car-toyota-corolla-cross-le-2025-ca-307117d6.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 37498,
+          "mid": 54542,
+          "high": 76700
+        },
+        "webp_bytes": {
+          "low": 71587,
+          "mid": 93745,
+          "high": 119311
+        },
+        "saving_avif_bytes": {
+          "low": 93745,
+          "mid": 115903,
+          "high": 132947
+        },
+        "saving_webp_bytes": {
+          "low": 51134,
+          "mid": 76700,
+          "high": 98858
+        },
+        "saving_avif_vs_webp_bytes": 39203
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-crown-limited-2025-ca-656f4f59.jpg",
+      "source_bytes": 233097,
+      "source_format": "jpg",
+      "width": 1593,
+      "height": 764,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-crown-limited-2025-ca-656f4f59.avif",
+        "webp": "apps/web/public/cars/car-toyota-crown-limited-2025-ca-656f4f59.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 51281,
+          "mid": 74591,
+          "high": 104894
+        },
+        "webp_bytes": {
+          "low": 97901,
+          "mid": 128203,
+          "high": 163168
+        },
+        "saving_avif_bytes": {
+          "low": 128203,
+          "mid": 158506,
+          "high": 181816
+        },
+        "saving_webp_bytes": {
+          "low": 69929,
+          "mid": 104894,
+          "high": 135196
+        },
+        "saving_avif_vs_webp_bytes": 53612
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-rav4-le-awd-2025-ca-7e2a5fac.jpg",
+      "source_bytes": 220167,
+      "source_format": "jpg",
+      "width": 1504,
+      "height": 842,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-rav4-le-awd-2025-ca-7e2a5fac.avif",
+        "webp": "apps/web/public/cars/car-toyota-rav4-le-awd-2025-ca-7e2a5fac.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 48437,
+          "mid": 70453,
+          "high": 99075
+        },
+        "webp_bytes": {
+          "low": 92470,
+          "mid": 121092,
+          "high": 154117
+        },
+        "saving_avif_bytes": {
+          "low": 121092,
+          "mid": 149714,
+          "high": 171730
+        },
+        "saving_webp_bytes": {
+          "low": 66050,
+          "mid": 99075,
+          "high": 127697
+        },
+        "saving_avif_vs_webp_bytes": 50639
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-sequoia-limited-2025-ca-aa411062.jpg",
+      "source_bytes": 250668,
+      "source_format": "jpg",
+      "width": 1551,
+      "height": 896,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-sequoia-limited-2025-ca-aa411062.avif",
+        "webp": "apps/web/public/cars/car-toyota-sequoia-limited-2025-ca-aa411062.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 55147,
+          "mid": 80214,
+          "high": 112801
+        },
+        "webp_bytes": {
+          "low": 105281,
+          "mid": 137867,
+          "high": 175468
+        },
+        "saving_avif_bytes": {
+          "low": 137867,
+          "mid": 170454,
+          "high": 195521
+        },
+        "saving_webp_bytes": {
+          "low": 75200,
+          "mid": 112801,
+          "high": 145387
+        },
+        "saving_avif_vs_webp_bytes": 57653
+      }
+    },
+    {
+      "source": "apps/web/public/cars/car-toyota-sienna-le-2025-ca-3c11e0af.jpg",
+      "source_bytes": 250598,
+      "source_format": "jpg",
+      "width": 1580,
+      "height": 878,
+      "targets": {
+        "avif": "apps/web/public/cars/car-toyota-sienna-le-2025-ca-3c11e0af.avif",
+        "webp": "apps/web/public/cars/car-toyota-sienna-le-2025-ca-3c11e0af.webp"
+      },
+      "estimate": {
+        "avif_bytes": {
+          "low": 55132,
+          "mid": 80191,
+          "high": 112769
+        },
+        "webp_bytes": {
+          "low": 105251,
+          "mid": 137829,
+          "high": 175419
+        },
+        "saving_avif_bytes": {
+          "low": 137829,
+          "mid": 170407,
+          "high": 195466
+        },
+        "saving_webp_bytes": {
+          "low": 75179,
+          "mid": 112769,
+          "high": 145347
+        },
+        "saving_avif_vs_webp_bytes": 57638
+      }
+    }
+  ]
+}

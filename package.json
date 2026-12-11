@@ -30,7 +30,9 @@
     "test:i18n": "node --test apps/web/scripts/messages-placeholders.test.mjs",
     "test:i18n-render": "node --test apps/web/scripts/messages-render.test.mjs",
     "test:unit": "pnpm --filter @gap/web test:unit",
-    "check:contrast": "node apps/web/scripts/check-contrast.mjs"
+    "check:contrast": "node apps/web/scripts/check-contrast.mjs",
+    "verify:image-display": "node --experimental-strip-types scripts/verify-image-display.ts",
+    "plan:avif": "tsx scripts/prepare-avif-pipeline.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
@@ -40,6 +42,7 @@
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "^1.65.2",
     "draco3dgltf": "^1.5.9",
     "esbuild": "0.25.12",
     "eslint": "^9.17.0",
@@ -48,6 +51,7 @@
     "meshoptimizer": "^1.3.0",
     "prettier": "^3.4.2",
     "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.0"
   },

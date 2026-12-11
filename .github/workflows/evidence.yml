@@ -1,0 +1,60 @@
+name: Evidence bundle
+
+# Order 004, phase 10: when Verify finishes, gather what the run produced and
+# publish it as one archive.
+#
+# workflow_run only fires for a workflow that exists on the default branch, so
+# this file starts producing bundles after it lands on main; on a feature branch
+# it is inert. workflow_dispatch is there to bundle any run by hand in the
+# meantime, including runs that happened before this workflow existed.
+
+on:
+  workflow_run:
+    workflows: [Verify]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run-id:
+        description: The Verify run to bundle
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  MEASURED_SHA: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  bundle:
+    name: Bundle the logs, the gate reports and the commit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Downloads across runs: the artifact belongs to the Verify run, not to this
+      # one, so the run id and the token have to be named explicitly.
+      - name: Download the verify logs
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.workflow_run.id || inputs.run-id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: verify-logs
+          path: evidence/verify
+
+      - name: Bundle the evidence
+        env:
+          EVIDENCE_LOG_DIRS: evidence/verify
+        run: bash scripts/bundle-evidence.sh evidence
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-bundle-${{ github.event.workflow_run.id || inputs.run-id }}
+          path: evidence/bundle
+          retention-days: 30
+          if-no-files-found: error

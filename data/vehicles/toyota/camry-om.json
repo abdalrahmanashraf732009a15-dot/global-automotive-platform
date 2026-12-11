@@ -70,6 +70,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "· Fuel Tank Capacity: 60L · Auto A/C with Driver & Passenger Temperature Controls",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "205/65R16",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Tyre & Wheel: 205/65R16 Steel (w/Wheel Cap)"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Tyre & Wheel: 205/65R16 Steel (w/Wheel Cap)",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -99,7 +112,17 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "LED أمامي ونهاري",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Headlamps: LED + Daytime Running Lights (LED) · Door Coutrsey Lamp: LED (Front Doors ONLY)"
+        }
       ]
     },
     {
@@ -158,6 +181,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "· Fuel Tank Capacity: 60L · Auto A/C with Driver & Passenger Temperature Controls",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "215/55R17",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Transmission: 8-Speed Multimode Automatic · Tyre & Wheel: 215/55R17 Alloy Wheel"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Transmission: 8-Speed Multimode Automatic · Tyre & Wheel: 215/55R17 Alloy Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -187,7 +223,17 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "LED أمامي ونهاري",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Headlamps: LED + Daytime Running Lights (LED) · Door Coutrsey Lamp: LED (Front Doors ONLY)"
+        }
       ]
     },
     {
@@ -246,6 +292,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "· Fuel Tank Capacity: 60L · Auto A/C with Driver & Passenger Temperature Controls",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Electric Parking Brake · Tyre & Wheel: 235/45R18 Alloy Wheel"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Electric Parking Brake · Tyre & Wheel: 235/45R18 Alloy Wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -275,8 +334,31 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "LED أمامي ونهاري",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Headlamps: LED + Daytime Running Lights (LED) · Door Coutrsey Lamp: LED (Front Doors ONLY)"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/camry-om.json",
+      "superseded_sources": [
+        "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 3,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

@@ -83,6 +83,19 @@
           "evidence": "Fuel Tank Capacity: 40 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "195/65R15",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 195/65 R15"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "15\" Alloy Wheel (Made in Thailand)",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 22.1,
           "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
@@ -115,7 +128,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -187,6 +202,19 @@
           "evidence": "Fuel Tank Capacity: 40 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "195/60R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 195/60 R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16\" Alloy Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 22.1,
           "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
@@ -219,7 +247,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -291,6 +321,19 @@
           "evidence": "Fuel Tank Capacity: 40 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "195/60R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 195/60 R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16\" Alloy Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 22.1,
           "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
@@ -323,7 +366,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     }
   ],
@@ -331,12 +376,12 @@
     {
       "superseded_record": "data/vehicles/toyota/yaris.json",
       "superseded_sources": [
-        "https://www.toyota.com.sa/en/vehicles/yaris/full-specs"
+        "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 1,
+      "superseded_variants": 3,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

@@ -103,7 +103,19 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسادتان هوائيتان وABS وEBD",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "ABS + EBD AIR BAGS"
+        }
       ]
     },
     {
@@ -195,8 +207,33 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسادتان هوائيتان وABS وEBD",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "ABS + EBD AIR BAGS"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/belta.json",
+      "superseded_sources": [
+        "https://toyota.com.eg/storage/8065/Belta-brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

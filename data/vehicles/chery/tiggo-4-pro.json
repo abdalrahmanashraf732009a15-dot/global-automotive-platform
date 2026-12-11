@@ -90,6 +90,20 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Cargo Volume (L) 340",
           "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-4-pro",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value 18\" Alloy Wheel (215/ 55) S Under Grill Trimming & Side Strips Red",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-4-pro",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 180",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -116,8 +130,23 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chery/tiggo-4-pro.json",
+      "superseded_sources": [
+        "https://www.chery-eg.com/en/car/tiggo-4-pro"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

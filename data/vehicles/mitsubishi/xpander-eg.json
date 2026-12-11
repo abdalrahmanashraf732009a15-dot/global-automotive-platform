@@ -65,6 +65,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Max. speed 170 km/h 170 km/h Seatback pocket — Passenger seat",
           "unit": "km/h"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground clearance 225 mm Seat material — Fabric (Black)",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -95,7 +102,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -149,6 +159,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Max. speed 170 km/h 170 km/h Seatback pocket — Passenger seat",
           "unit": "km/h"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground clearance 225 mm Seat material — Fabric (Black)",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -179,8 +196,24 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/xpander-eg.json",
+      "superseded_sources": [
+        "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

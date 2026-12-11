@@ -158,7 +158,13 @@
         "page_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
         "accessed_at": "2026-12-04",
         "terms_of_use": "unverified"
-      }
+      },
+      "not_recorded": [
+        "battery_kwh",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ]
     }
   ],
   "needs_second_source": [],

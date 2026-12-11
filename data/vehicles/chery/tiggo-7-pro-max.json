@@ -116,8 +116,25 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chery/tiggo-7-pro-max.json",
+      "superseded_sources": [
+        "https://www.chery-eg.com/en/car/tiggo-7-pro-max"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

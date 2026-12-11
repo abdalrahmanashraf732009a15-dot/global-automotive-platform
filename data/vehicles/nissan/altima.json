@@ -34,6 +34,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
+        },
+        "tyre_size": {
+          "value": "215/60R16",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "215/60 R16 Summer"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "215/60 R16 Summer",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -68,7 +81,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -91,6 +106,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
+        },
+        "tyre_size": {
+          "value": "235/40R19",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/40 R19 Summer"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/40 R19 Summer",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -125,7 +153,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -148,6 +178,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
+        },
+        "tyre_size": {
+          "value": "235/40R19",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/40 R19 Summer"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/40 R19 Summer",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -182,8 +225,23 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/nissan/altima.json",
+      "superseded_sources": [
+        "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 3,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

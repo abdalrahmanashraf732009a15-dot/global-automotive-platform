@@ -89,6 +89,19 @@
           "evidence": "Fuel Tank: 65 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "215/65R16",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tyre Size : 215/65R16C"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16 inch Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 10.1,
           "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
@@ -120,7 +133,17 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وVSC",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Anti-Lock Break System (ABS)"
+        }
       ]
     },
     {
@@ -198,6 +221,19 @@
           "evidence": "Fuel Tank: 80 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "225/70R17",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tyre Size : 225/70R17C"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 9.9,
           "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
@@ -229,7 +265,17 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وVSC",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Anti-Lock Break System (ABS)"
+        }
       ]
     },
     {
@@ -307,6 +353,19 @@
           "evidence": "Fuel Tank: 80 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "225/70R17",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tyre Size : 225/70R17C"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 14.9,
           "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
@@ -338,7 +397,17 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وVSC",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Anti-Lock Break System (ABS)"
+        }
       ]
     },
     {
@@ -416,6 +485,19 @@
           "evidence": "Fuel Tank: 80 L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "225/70R17",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tyre Size : 225/70R17C"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17 inch Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 14.9,
           "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
@@ -447,8 +529,31 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وVSC",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Anti-Lock Break System (ABS)"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/hilux-sc.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

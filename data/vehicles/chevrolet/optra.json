@@ -103,6 +103,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Spacious Trunk with 475L Capacity ‫ ﻟﺘﺮ‬٤٧٥ ‫ﺻﻨﺪوق اﻷﻣﺘﻌﺔ ﻳﺘﺴﻊ ﻟـ‬",
           "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheels R15 Steel R15 Alloy (2-Tone) (‫ )ﻟﻮﻧﻴﻦ‬١٥R ‫ﭼﻨﻮط رﻳﺎﺿﻴﺔ‬ ١٥R ‫ﭼﻨﻮط ﺣﺪﻳﺪﻳﺔ‬ ‫ﻋﺠﻼت‬",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -127,7 +134,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -219,6 +229,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Spacious Trunk with 475L Capacity ‫ ﻟﺘﺮ‬٤٧٥ ‫ﺻﻨﺪوق اﻷﻣﺘﻌﺔ ﻳﺘﺴﻊ ﻟـ‬",
           "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheels R15 Steel R15 Alloy (2-Tone) (‫ )ﻟﻮﻧﻴﻦ‬١٥R ‫ﭼﻨﻮط رﻳﺎﺿﻴﺔ‬ ١٥R ‫ﭼﻨﻮط ﺣﺪﻳﺪﻳﺔ‬ ‫ﻋﺠﻼت‬",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -243,8 +260,32 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Daytime Running Light LED ‫ﻛﺸﺎﻓﺎت اﻹﺿﺎءة اﻟﻨﻬﺎرﻳﺔ ﺑﺘﻘﻨﻴﺔ اﻟـ‬"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chevrolet/optra.json",
+      "superseded_sources": [
+        "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

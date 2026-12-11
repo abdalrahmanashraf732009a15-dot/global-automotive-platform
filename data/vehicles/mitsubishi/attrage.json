@@ -76,6 +76,26 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Tank Capacity 42 L )‫سعة خران الوقود (لتر‬",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "185/55R15",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Outer door handles (body colored) • ‫مقابض السيارة الخارجية بنفس لون السيارة‬ 185/55R15 tyres + 15-inch alloy wheels Front grille with red accents"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Outer door handles (body colored) • ‫مقابض السيارة الخارجية بنفس لون السيارة‬ 185/55R15 tyres + 15-inch alloy wheels Front grille with red accents",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 170,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 170 mm ‫أقصى ارتفاع للسيارة عن األرض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -104,8 +124,22 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/attrage.json",
+      "superseded_sources": [
+        "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

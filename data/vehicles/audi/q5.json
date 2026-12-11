@@ -168,7 +168,13 @@
         "hand_entered": true,
         "reader": "agent",
         "method": "pdftotext -layout, page 5, single-column table"
-      }
+      },
+      "not_recorded": [
+        "battery_kwh",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ]
     }
   ],
   "needs_second_source": [],

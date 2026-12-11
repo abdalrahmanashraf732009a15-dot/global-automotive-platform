@@ -83,6 +83,12 @@
           "evidence": "Fuel Tank Capacity: 60L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "205/65R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/65R16"
+        },
         "fuel_consumption_km_per_l": {
           "value": 17.2,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -115,7 +121,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -187,6 +204,12 @@
           "evidence": "Fuel Tank Capacity: 60L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "215/55R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 215/55R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 17.2,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -219,7 +242,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -291,6 +325,12 @@
           "evidence": "Fuel Tank Capacity: 60L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
         "fuel_consumption_km_per_l": {
           "value": 17.2,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -323,7 +363,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -395,6 +446,12 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "205/65R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/65R16"
+        },
         "fuel_consumption_km_per_l": {
           "value": 27.7,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -427,7 +484,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -499,6 +567,12 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "215/55R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 215/55R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 27.7,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -531,7 +605,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -603,6 +688,12 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
         "fuel_consumption_km_per_l": {
           "value": 27.7,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -635,7 +726,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -707,6 +809,12 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
         "fuel_consumption_km_per_l": {
           "value": 27.7,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -739,7 +847,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     },
     {
@@ -811,6 +930,12 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
         "fuel_consumption_km_per_l": {
           "value": 27.7,
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
@@ -843,7 +968,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
       ]
     }
   ],
@@ -851,12 +987,12 @@
     {
       "superseded_record": "data/vehicles/toyota/camry.json",
       "superseded_sources": [
-        "https://www.toyota.com.sa/en/vehicles/camry/full-specs"
+        "https://www.toyota.com.sa/en/vehicles/camry/camry-specs"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 2,
+      "superseded_variants": 8,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

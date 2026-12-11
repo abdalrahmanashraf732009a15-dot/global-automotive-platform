@@ -61,6 +61,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Transmission type 8-speed automatic"
         },
+        "tyre_size": {
+          "value": "225/40R18",
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheels, 5-Y-spoke, Graphite Gray, gloss turned finish, 8.0J x 18, 225/40 R18 tires"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheels, 5-Y-spoke, Graphite Gray, gloss turned finish, 8.0J x 18, 225/40 R18 tires",
+          "unit": "in"
+        },
         "top_speed_kph": {
           "value": 231,
           "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
@@ -96,8 +109,23 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/audi/a3-sedan.json",
+      "superseded_sources": [
+        "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

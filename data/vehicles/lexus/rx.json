@@ -55,6 +55,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
+        "tyre_size": {
+          "value": "235/50R21",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/50R21"
+        },
         "fuel_consumption_km_per_l": {
           "value": 13.4,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -91,7 +97,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     },
     {
@@ -128,6 +145,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
+        },
+        "tyre_size": {
+          "value": "235/50R21",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/50R21"
         },
         "fuel_consumption_km_per_l": {
           "value": 13.4,
@@ -166,7 +189,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     },
     {
@@ -210,6 +244,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
+        "tyre_size": {
+          "value": "235/50R21",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/50R21"
+        },
         "fuel_consumption_km_per_l": {
           "value": 20.7,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -246,7 +286,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     },
     {
@@ -283,6 +334,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
+        },
+        "tyre_size": {
+          "value": "235/50R21",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235/50R21"
         },
         "fuel_consumption_km_per_l": {
           "value": 16,
@@ -321,7 +378,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     }
   ],
@@ -332,9 +400,9 @@
         "https://www.lexus.com.sa/en/vehicles/rx/full-specs"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 3,
+      "superseded_variants": 4,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

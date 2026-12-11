@@ -96,6 +96,13 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -121,7 +128,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -206,6 +216,13 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -231,7 +248,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -316,6 +336,13 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -341,7 +368,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -426,6 +456,13 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -451,8 +488,24 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/montero-sport-ae.json",
+      "superseded_sources": [
+        "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

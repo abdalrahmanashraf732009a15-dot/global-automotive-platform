@@ -55,6 +55,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "tyre_size": {
+          "value": "215/60R17",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "215/60R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 24,
           "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
@@ -91,8 +97,32 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 1 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1 Bi LED"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/lexus/ux.json",
+      "superseded_sources": [
+        "https://www.lexus.com.sa/en/vehicles/ux/full-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

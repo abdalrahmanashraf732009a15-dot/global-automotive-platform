@@ -75,6 +75,13 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Seat material Fabric ‫قماش‬ ‫مادة المقاعد‬ Overall width\b mm 1,750 ‫مم‬ ‫العرض اإلجمايل‬"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Minimum ground clearance: 225mm ‫ مم‬225 :‫الحد األدنى للخلوص األريض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -103,7 +110,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -167,6 +177,13 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Seat material Fabric ‫قماش‬ ‫مادة المقاعد‬ Overall width\b mm 1,750 ‫مم‬ ‫العرض اإلجمايل‬"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Minimum ground clearance: 225mm ‫ مم‬225 :‫الحد األدنى للخلوص األريض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -195,8 +212,24 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/xpander-ae.json",
+      "superseded_sources": [
+        "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

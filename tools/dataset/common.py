@@ -50,6 +50,10 @@ FIELDS = [
     "price_min",
     "price_max",
     "price_currency",
+    "tyre_size",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh",
 ]
 
 # Plain-language definition per field and basis, written into every variant so a reader
@@ -71,6 +75,10 @@ DEFINITION = {
     "electrification": "whether the published powertrain includes an electric motor",
     "transmission_code": "controlled value of the published transmission",
     "drivetrain_code": "controlled value of the published drivetrain",
+    "tyre_size": "published tyre size for that variant",
+    "wheel_size_in": "published wheel (rim) diameter in inches",
+    "ground_clearance_mm": "published minimum ground clearance",
+    "battery_kwh": "published battery capacity of the electrified variant",
 }
 
 

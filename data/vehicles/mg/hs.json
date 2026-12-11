@@ -83,6 +83,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel tank capacity(L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Tires 225/55/R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "225/55R19",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity(L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Tires 225/55/R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity(L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Tires 225/55/R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -110,7 +123,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -182,6 +197,26 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel tank capacity(L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Tires 225/55/R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "225/55R19",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity(L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Tires 225/55/R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity(L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Tires 225/55/R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬",
+          "unit": "in"
+        },
+        "battery_kwh": {
+          "value": 1.8,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery Capacity - 1.8 Kwh ‫ﺳﻌﺔ اﻟﺒﻄﺎرﻳﺔ‬ Rear Air Conditioner Vents • • ‫ﻣﺨﺎرج ﺗﻜﻴﻴﻒ ﺧﻠﻔﻴﺔ‬",
+          "unit": "kWh"
         }
       },
       "unavailable": [],
@@ -209,7 +244,16 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm"
+      ],
+      "equipment": [
+        {
+          "value": "كاميرا 360°",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4,670/1,890/1,663 (‫ اﻻرﺗﻔﺎع( )ﻣﻢ‬x ‫ اﻟﻌﺮض‬x ‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ 360 View Camera with Transparent Chassis - • ‫ ﻣﻊ اﻟﻬﻴﻜﻞ اﻟﺸﻔﺎف‬360 ‫ﻧﻈﺎم ﻛﺎﻣﻴﺮا رؤﻳﺔ‬"
+        }
       ]
     }
   ],
@@ -217,10 +261,10 @@
     {
       "superseded_record": "data/vehicles/mg/hs.json",
       "superseded_sources": [
-        "https://www.mgmotor.com.eg/model/new-hs"
+        "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
       "superseded_variants": 2,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"

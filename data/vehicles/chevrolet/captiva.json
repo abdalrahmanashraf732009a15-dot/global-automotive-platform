@@ -103,11 +103,31 @@
           "evidence": "Fuel Capacity 52 (L) Rear Parking Sensor Rear Fog Lamps",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "215/55R18",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires 215/55 R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Rear Door Child Security 18\" Alloy Wheels, Premium Design",
+          "unit": "in"
+        },
         "seats": {
           "value": 5,
           "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "SPECIFICATIONS PREMIER ( 5 & 7 SEATS)"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance at Full Load 180 (mm)",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -131,7 +151,22 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "كاميرا 360°",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 255@1600-3600 (Nm@RPM) Front Parking Sensor Front Fog Lamps with Steering Assist"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tire Pressure Monitoring System (TPMS) Exterior Mirrors with LED Turn Signal Indicators"
+        }
       ]
     },
     {
@@ -223,11 +258,31 @@
           "evidence": "Fuel Capacity 52 (L) Rear Parking Sensor Rear Fog Lamps",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "215/55R18",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires 215/55 R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Rear Door Child Security 18\" Alloy Wheels, Premium Design",
+          "unit": "in"
+        },
         "seats": {
           "value": 7,
           "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "• Available - 7 Seats"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance at Full Load 180 (mm)",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -251,8 +306,36 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "كاميرا 360°",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 255@1600-3600 (Nm@RPM) Front Parking Sensor Front Fog Lamps with Steering Assist"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tire Pressure Monitoring System (TPMS) Exterior Mirrors with LED Turn Signal Indicators"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chevrolet/captiva.json",
+      "superseded_sources": [
+        "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

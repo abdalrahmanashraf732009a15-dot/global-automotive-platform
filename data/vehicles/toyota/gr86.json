@@ -83,6 +83,13 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: (215/40) R18",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 13.4,
           "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
@@ -115,7 +122,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamps"
+        }
       ]
     },
     {
@@ -187,6 +205,13 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: (215/40) R18",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 12.2,
           "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
@@ -219,8 +244,32 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamps"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/gr86.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

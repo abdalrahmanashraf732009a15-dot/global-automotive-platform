@@ -9,6 +9,9 @@ Rules applied:
 """
 import json, os, re, pathlib, unicodedata, sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from common import FIELDS  # noqa
+
 SRC = pathlib.Path(os.environ.get('CATALOG_JSON', '/downloads/vision-file/src/vehicles.json'))
 REPO = pathlib.Path(__file__).resolve().parents[2]
 OUT = REPO / 'data/vehicles'
@@ -35,6 +38,9 @@ KEYWORDS = {
     'top': ['top speed', 'maximum speed', 'km/h', 'كم/س'],
     'seats': ['seating capacity', 'seats', 'مقاعد'],
     'cons': ['consumption', 'km/l', 'l/100', 'استهلاك'],
+    'tyre': ['tyre', 'tire', 'wheel', 'rim', 'inch', 'r16', 'r17', 'r18', 'r19', 'r20', 'r21', 'r22'],
+    'clearance': ['ground clearance', 'clearance', 'ride height'],
+    'battery': ['battery', 'kwh', 'kw h'],
 }
 
 
@@ -223,6 +229,44 @@ def parse_fields(label, value, lines):
             if e:
                 out.append(('top_speed_kph', val, e, 'km/h'))
 
+    elif label == 'الإطارات':
+        m = re.search(r'(\d{3}\s*/\s*\d{2}\s*R\s*\d{2})', v.replace(' ', ''))
+        if m:
+            size = re.sub(r'\s+', '', m.group(1))
+            pair = size.split('R')[0]
+            inch = size.split('R')[1]
+            e = find_evidence(lines, {size, pair}, KEYWORDS['tyre'])
+            if not e:
+                for l in lines:
+                    if len(l) > 240 or any(b in l for b in ('http', 'www.', '![', '.jpg', '.png', 'data-', '="')):
+                        continue
+                    if pair in l.replace(' ', '') and re.search(r'(?<![0-9])' + inch + r'(?![0-9])', l):
+                        e = l
+                        break
+            if e:
+                out.append(('tyre_size', size, e, None))
+        m2 = re.search(r'R\s*(\d{2})', v.replace(' ', '')) or re.search(r'(\d{2})\s*بوصة', v)
+        if m2:
+            inch = int(m2.group(1))
+            e2 = find_evidence(lines, {f'R{inch}', f'{inch} inch', f'{inch}\"', f'{inch} بوصة'}, KEYWORDS['tyre'])
+            if e2:
+                out.append(('wheel_size_in', inch, e2, 'in'))
+
+    elif label == 'الخلوص الأرضي':
+        val = first_int(v)
+        if val:
+            e = find_evidence(lines, num_variants(val), KEYWORDS['clearance'])
+            if e:
+                out.append(('ground_clearance_mm', val, e, 'mm'))
+
+    elif label == 'البطارية':
+        m = re.search(r'(\d[\d,\.]*)\s*كيلوواط', v)
+        if m:
+            val = float(m.group(1).replace(',', ''))
+            e = find_evidence(lines, num_variants(int(val)) | {m.group(1)}, KEYWORDS['battery'])
+            if e:
+                out.append(('battery_kwh', val, e, 'kWh'))
+
     elif label == 'المقاعد':
         val = first_int(v)
         if val:
@@ -258,7 +302,16 @@ def main():
         field_count = 0
         for v in m['variants']:
             fields = {}
+            equipment = []
             for spec in v['specs']:
+                if spec['label'] == 'التجهيزات':
+                    for item in [x.strip() for x in str(spec['value']).split('؛') if x.strip()]:
+                        tokens = {w for w in re.findall(r'[A-Za-z][A-Za-z0-9\-\.]{2,}', item)}
+                        tokens |= {x for x in re.findall(r'\d{2,}', item)}
+                        e = find_evidence(lines, tokens, ['feature', 'equipment', 'standard', 'abs', 'airbag', 'camera', 'screen', 'cruise', 'sensor', 'led', 'tire', 'tpms']) if tokens else None
+                        if e:
+                            equipment.append({'value': item, 'source_url': m['source'], 'retrieved_at': '2026-12-10', 'evidence': e})
+                    continue
                 for fname, val, evidence, unit in parse_fields(spec['label'], spec['value'], lines):
                     if fname in fields:
                         continue
@@ -266,15 +319,11 @@ def main():
                     if unit:
                         entry['unit'] = unit
                     fields[fname] = entry
-            all_fields = ['body_style', 'fuel_type', 'electrification', 'displacement_l', 'displacement_cc', 'cylinders',
-                          'engine_description', 'power_hp', 'power_basis', 'power_ps', 'torque_nm', 'torque_basis',
-                          'torque_front_nm', 'torque_rear_nm', 'transmission', 'transmission_code', 'drivetrain',
-                          'drivetrain_code', 'length_mm', 'width_body_mm', 'width_with_mirrors_mm', 'height_mm',
-                          'wheelbase_mm', 'fuel_tank_l', 'seats', 'fuel_consumption_km_per_l', 'kerb_weight_kg',
-                          'boot_capacity_l', 'acceleration_0_100_kph_s', 'top_speed_kph', 'model_year', 'price_min',
-                          'price_max', 'price_currency']
-            missing = [f for f in all_fields if f not in fields]
-            variants.append({'name': v['name'], 'fields': fields, 'unavailable': [], 'not_recorded': missing})
+            missing = [f for f in FIELDS if f not in fields]
+            rec_v = {'name': v['name'], 'fields': fields, 'unavailable': [], 'not_recorded': missing}
+            if equipment:
+                rec_v['equipment'] = equipment
+            variants.append(rec_v)
             field_count += len(fields)
 
         rec = {

@@ -44,21 +44,26 @@ Converted with `tools/dataset/import_vision_catalog.py` against page text fetche
 | الأداء | `acceleration_0_100_kph_s`, `top_speed_kph` | |
 | المقاعد | `seats` | |
 
-## Labels with no canonical field (not imported)
+## Schema fields added for this import (owner-approved 2026-12-11)
 
-The dataset schema is fixed by `tools/dataset/common.py::FIELDS`. These catalog labels
-have no field there, and adding one would change the schema, so they stay in the catalog
-File only:
+`FIELDS` in `tools/dataset/common.py` and `data/schema/fields.json` gained four optional
+fields, all under the same provenance rule:
 
-| label | rows | why |
+| field | from catalog label | unit |
 | --- | --- | --- |
-| الإطارات (tyres) | 122 | no tyre field in the schema |
-| التجهيزات (equipment lists) | 116 | no equipment field in the schema |
-| الخلوص الأرضي (ground clearance) | 39 | no ground-clearance field |
-| البطارية (battery kWh) | 2 | no battery field |
+| `tyre_size` | الإطارات | none, as published (`265/65R17`) |
+| `wheel_size_in` | الإطارات | inches |
+| `ground_clearance_mm` | الخلوص الأرضي | mm |
+| `battery_kwh` | البطارية | kWh |
 
-If the owner wants them in the dataset, that is a schema decision: add the fields to
-`FIELDS`, then re-run the import.
+Equipment lists cannot be a scalar field, so each variant may now carry
+`equipment: [{value, source_url, retrieved_at, evidence}]`, one entry per feature, each
+with its own provenance; `verify.py` checks them like fields. A feature enters only when a
+page line carries a token from it (a Latin term or a figure), so Arabic-only wording that
+has no anchor on the English page stays out and is not claimed.
+
+A record that predates these fields lists them in `not_recorded`; nothing is asserted
+about the pages for them.
 
 ## How a field earns its place
 

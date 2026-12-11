@@ -76,6 +76,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "• Fuel Tank: 47 Litres • Black Front Grille with Chrome Upper Garnish",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "195/65R15",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Tyres: 195/65 R15 with Full Wheel Caps • USB: C - Port"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Tyres: 195/65 R15 with Full Wheel Caps • USB: C - Port",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -104,7 +117,17 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Tyre Pressure Monitoring System (TPMS)"
+        }
       ]
     },
     {
@@ -134,6 +157,19 @@
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "• Engine: 1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i • Direct Shift CVT Transmission"
+        },
+        "tyre_size": {
+          "value": "205/55R16",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Power / Torque (SAE Net): 121 HP / 15.7 Kg-m • Tyres: 205/55 R16 Alloy Wheels"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Power / Torque (SAE Net): 121 HP / 15.7 Kg-m • Tyres: 205/55 R16 Alloy Wheels",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -167,8 +203,23 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/corolla-om.json",
+      "superseded_sources": [
+        "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

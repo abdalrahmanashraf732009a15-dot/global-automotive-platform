@@ -63,7 +63,19 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "شاشة 12.3 بوصة",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.3 Inch Infotainment touch screen + 6 Speakers + USB*2 ( TYPE-C*2)"
+        }
       ]
     },
     {
@@ -115,7 +127,11 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -167,8 +183,25 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/nissan/qashqai.json",
+      "superseded_sources": [
+        "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 3,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

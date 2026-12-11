@@ -151,7 +151,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -160,7 +166,9 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": ["the page does not name this trim; no grade was invented"]
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
       "name": "TXL-1",
@@ -301,7 +309,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -311,7 +325,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["TXL-1"]
+      "trim_list": [
+        "TXL-1"
+      ]
     },
     {
       "name": "MODEL-LEVEL",
@@ -452,7 +468,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -464,7 +486,13 @@
       "notes": [
         "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": ["ADV-2", "ADV-2 C", "ADV-2 DualTone", "ADV-2C DualTone", "TXL-3"]
+      "trim_list": [
+        "ADV-2",
+        "ADV-2 C",
+        "ADV-2 DualTone",
+        "ADV-2C DualTone",
+        "TXL-3"
+      ]
     },
     {
       "name": "VXL-3",
@@ -605,7 +633,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -615,7 +649,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["VXL-3"]
+      "trim_list": [
+        "VXL-3"
+      ]
     },
     {
       "name": "TX-2 DSL",
@@ -756,7 +792,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -766,7 +808,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["TX-2 DSL"]
+      "trim_list": [
+        "TX-2 DSL"
+      ]
     },
     {
       "name": "MODEL-LEVEL",
@@ -907,7 +951,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -919,7 +969,10 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": ["ADV-1 DSL", "TXL-2 DSL"]
+      "trim_list": [
+        "ADV-1 DSL",
+        "TXL-2 DSL"
+      ]
     }
   ],
   "needs_second_source": [],

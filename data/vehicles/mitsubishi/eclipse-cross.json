@@ -67,6 +67,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -96,7 +103,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -152,6 +162,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -181,7 +198,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -237,6 +257,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -266,7 +293,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -322,6 +352,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Tank Capacity and Gasoline Rate 63L- Gasoline RON 92 and Above Rear View Camera ■ ■ ‫كاميرا خلفية‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -351,7 +388,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
     },
     {
@@ -407,6 +447,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "60L- Gasoline RON 92 ‫سعة خزان الوقود‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -436,8 +483,24 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/eclipse-cross.json",
+      "superseded_sources": [
+        "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 5,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

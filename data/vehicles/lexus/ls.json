@@ -55,6 +55,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245/45R20"
+        },
         "fuel_consumption_km_per_l": {
           "value": 12.6,
           "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
@@ -91,7 +97,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     },
     {
@@ -129,6 +146,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245/45R20"
+        },
         "fuel_consumption_km_per_l": {
           "value": 16.4,
           "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
@@ -166,7 +189,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     },
     {
@@ -204,6 +238,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245/45R20"
+        },
         "fuel_consumption_km_per_l": {
           "value": 16.4,
           "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
@@ -241,7 +281,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
     },
     {
@@ -278,6 +329,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
+        },
+        "tyre_size": {
+          "value": "245/45R20",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245/45R20"
         },
         "fuel_consumption_km_per_l": {
           "value": 12.2,
@@ -316,8 +373,32 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        }
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/lexus/ls.json",
+      "superseded_sources": [
+        "https://www.lexus.com.sa/en/vehicles/ls/full-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

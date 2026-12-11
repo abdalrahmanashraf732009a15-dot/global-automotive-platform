@@ -162,7 +162,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -174,7 +180,10 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": ["DLX1 - SC 4x4 AT", "DX - SC 4x4 AT"]
+      "trim_list": [
+        "DLX1 - SC 4x4 AT",
+        "DX - SC 4x4 AT"
+      ]
     },
     {
       "name": "S-DLX - SC 4x4 AT",
@@ -326,7 +335,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -336,7 +351,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["S-DLX - SC 4x4 AT"]
+      "trim_list": [
+        "S-DLX - SC 4x4 AT"
+      ]
     },
     {
       "name": "S-DLX - DC 4x4 AT",
@@ -488,7 +505,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -498,7 +521,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["S-DLX - DC 4x4 AT"]
+      "trim_list": [
+        "S-DLX - DC 4x4 AT"
+      ]
     },
     {
       "name": "DX DSL - SC 4x4 MT",
@@ -639,7 +664,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -648,7 +679,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DX DSL - SC 4x4 MT"]
+      "trim_list": [
+        "DX DSL - SC 4x4 MT"
+      ]
     },
     {
       "name": "MODEL-LEVEL",
@@ -789,7 +822,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -800,7 +839,10 @@
       "notes": [
         "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
       ],
-      "trim_list": ["DLX2 DSL - SC 4x4 AT", "DX DSL - SC 4x4 AT"]
+      "trim_list": [
+        "DLX2 DSL - SC 4x4 AT",
+        "DX DSL - SC 4x4 AT"
+      ]
     },
     {
       "name": "DLX3 DSL - SC 4x4 MT",
@@ -941,7 +983,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -950,7 +998,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DLX3 DSL - SC 4x4 MT"]
+      "trim_list": [
+        "DLX3 DSL - SC 4x4 MT"
+      ]
     },
     {
       "name": "S-DLX DSL - SC 4x4 AT",
@@ -1091,7 +1141,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "fuel_tank_l": "published tank capacity for that body",
@@ -1100,7 +1156,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["S-DLX DSL - SC 4x4 AT"]
+      "trim_list": [
+        "S-DLX DSL - SC 4x4 AT"
+      ]
     }
   ],
   "needs_second_source": [

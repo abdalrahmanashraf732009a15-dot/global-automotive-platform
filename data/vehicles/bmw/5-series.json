@@ -144,7 +144,11 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -224,6 +228,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Electric top speed in km/h | 193",
           "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 81.2,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh | 81.2",
+          "unit": "kWh"
         }
       },
       "unavailable": [],
@@ -250,8 +261,24 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/5-series.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

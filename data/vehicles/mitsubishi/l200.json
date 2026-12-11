@@ -141,7 +141,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
@@ -150,7 +156,9 @@
         "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
         "height_mm": "overall height"
       },
-      "notes": ["the page does not name this trim; no grade was invented"]
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     },
     {
       "name": "MODEL-LEVEL",
@@ -269,7 +277,14 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
+      "not_recorded": [
+        "battery_kwh",
+        "drivetrain_code",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",

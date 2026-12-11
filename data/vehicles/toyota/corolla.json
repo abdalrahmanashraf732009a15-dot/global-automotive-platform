@@ -83,6 +83,19 @@
           "evidence": "Fuel Tank Capacity: 47L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "195/65R15",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 195/65R15"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "15\" Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 19.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -115,7 +128,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -187,6 +202,19 @@
           "evidence": "Fuel Tank Capacity: 47L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "205/55R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/55R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16\" Alloy Wheels",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 18.6,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -219,7 +247,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -291,6 +321,19 @@
           "evidence": "Fuel Tank Capacity: 43L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "195/65R15",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 195/65R15"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "15\" Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 30.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -323,7 +366,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -395,6 +440,19 @@
           "evidence": "Fuel Tank Capacity: 43L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "205/55R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/55R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16\" Alloy Wheels",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 30.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -427,7 +485,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -499,6 +559,19 @@
           "evidence": "Fuel Tank Capacity: 47L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "195/65R15",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 195/65R15"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "15\" Steel Wheel",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 20.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -531,7 +604,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -603,6 +678,19 @@
           "evidence": "Fuel Tank Capacity: 47L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "205/55R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/55R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16\" Alloy Wheels",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 20.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -635,7 +723,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -707,6 +797,19 @@
           "evidence": "Fuel Tank Capacity: 47L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "225/45R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 225/45R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17\" Alloy Wheels",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 20.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -739,7 +842,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -811,6 +916,19 @@
           "evidence": "Fuel Tank Capacity: 50L",
           "unit": "L"
         },
+        "tyre_size": {
+          "value": "225/45R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 225/45R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "17\" Alloy Wheels",
+          "unit": "in"
+        },
         "fuel_consumption_km_per_l": {
           "value": 19.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
@@ -843,7 +961,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     }
   ],
@@ -851,12 +971,12 @@
     {
       "superseded_record": "data/vehicles/toyota/corolla.json",
       "superseded_sources": [
-        "https://www.toyota.com.sa/en/vehicles/corolla/full-specs"
+        "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 3,
+      "superseded_variants": 8,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

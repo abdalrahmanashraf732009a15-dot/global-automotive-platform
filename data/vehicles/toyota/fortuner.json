@@ -55,6 +55,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/65R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 10.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -91,7 +97,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -135,6 +144,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/65R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 10.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -171,7 +186,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -215,6 +233,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/65R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 14.2,
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -251,7 +275,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -288,6 +315,12 @@
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
+        },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/65R17"
         },
         "fuel_consumption_km_per_l": {
           "value": 9.6,
@@ -326,7 +359,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -370,6 +406,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "tyre_size": {
+          "value": "265/65R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/65R17"
+        },
         "fuel_consumption_km_per_l": {
           "value": 14.6,
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -406,7 +448,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     }
   ],
@@ -414,12 +459,12 @@
     {
       "superseded_record": "data/vehicles/toyota/fortuner.json",
       "superseded_sources": [
-        "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs"
+        "https://www.toyota.com.sa/en/vehicles/fortuner"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 4,
+      "superseded_variants": 5,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

@@ -110,6 +110,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 157,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -133,7 +140,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وBA وVDC",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
+        }
       ]
     },
     {
@@ -232,6 +250,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 155,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -255,7 +280,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وBA وVDC",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
+        }
       ]
     },
     {
@@ -354,6 +390,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 155,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -377,7 +420,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وBA وVDC",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
+        }
       ]
     },
     {
@@ -476,6 +530,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
           "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 155,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -499,7 +560,18 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ABS وEBD وBA وVDC",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
+        }
       ]
     }
   ],
@@ -507,12 +579,12 @@
     {
       "superseded_record": "data/vehicles/nissan/sunny.json",
       "superseded_sources": [
-        "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html"
+        "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 2,
+      "superseded_variants": 4,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

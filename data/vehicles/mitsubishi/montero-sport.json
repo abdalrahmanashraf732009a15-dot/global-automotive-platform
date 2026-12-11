@@ -124,7 +124,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
@@ -136,10 +142,19 @@
       ],
       "merge_provenance": {
         "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["MODEL-LEVEL"],
+        "absorbed_rows": [
+          "MODEL-LEVEL"
+        ],
         "inherited_fields": [],
-        "identity_matched_on": ["engine", "power/torque", "transmission", "drivetrain"],
-        "identity_wildcard": ["dimensions"],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain"
+        ],
+        "identity_wildcard": [
+          "dimensions"
+        ],
         "conflicting_fields": [
           {
             "field": "engine_description",
@@ -272,7 +287,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
@@ -284,10 +305,19 @@
       ],
       "merge_provenance": {
         "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["MODEL-LEVEL"],
+        "absorbed_rows": [
+          "MODEL-LEVEL"
+        ],
         "inherited_fields": [],
-        "identity_matched_on": ["engine", "power/torque", "transmission", "drivetrain"],
-        "identity_wildcard": ["dimensions"],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "drivetrain"
+        ],
+        "identity_wildcard": [
+          "dimensions"
+        ],
         "conflicting_fields": [
           {
             "field": "engine_description",
@@ -406,13 +436,21 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
         "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": ["the page does not name this trim; no grade was invented"]
+      "notes": [
+        "the page does not name this trim; no grade was invented"
+      ]
     }
   ],
   "model_fields": {

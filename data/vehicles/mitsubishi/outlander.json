@@ -124,7 +124,14 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
+      "not_recorded": [
+        "battery_kwh",
+        "drivetrain_code",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output",
         "torque_nm": "engine torque",
@@ -139,10 +146,19 @@
       ],
       "merge_provenance": {
         "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["MODEL-LEVEL"],
+        "absorbed_rows": [
+          "MODEL-LEVEL"
+        ],
         "inherited_fields": [],
-        "identity_matched_on": ["engine", "power/torque", "transmission", "dimensions"],
-        "identity_wildcard": ["drivetrain"],
+        "identity_matched_on": [
+          "engine",
+          "power/torque",
+          "transmission",
+          "dimensions"
+        ],
+        "identity_wildcard": [
+          "drivetrain"
+        ],
         "conflicting_fields": [
           {
             "field": "fuel_consumption_km_per_l",

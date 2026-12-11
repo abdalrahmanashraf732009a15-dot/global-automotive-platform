@@ -85,7 +85,19 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "شاشة 10.25 بوصة",
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.25\" infotainment touchscreen § with Apple CarPlay® § & Android Auto™ §"
+        }
       ]
     },
     {
@@ -159,8 +171,25 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chevrolet/groove.json",
+      "superseded_sources": [
+        "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

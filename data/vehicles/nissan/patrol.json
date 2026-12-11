@@ -41,6 +41,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -74,7 +87,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -104,6 +119,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -137,7 +165,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -167,6 +197,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -200,7 +243,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -230,6 +275,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275/60 ​​R20 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -263,7 +315,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -293,6 +348,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -326,7 +394,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -356,6 +426,19 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "265/70 R18 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -389,7 +472,9 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -419,6 +504,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275/60 ​​R20 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -452,7 +544,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -482,6 +577,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275/60 ​​R20 All Season",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -515,7 +617,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     },
     {
@@ -545,6 +650,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+        },
+        "wheel_size_in": {
+          "value": 22,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "22\" Machine Cut Alloy Wheels",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -578,7 +690,10 @@
         "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
       ]
     }
   ],
@@ -589,9 +704,9 @@
         "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
       ],
       "superseded_retrieved_at": [
-        "2026-12-04"
+        "2026-12-10"
       ],
-      "superseded_variants": 5,
+      "superseded_variants": 9,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]

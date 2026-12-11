@@ -199,7 +199,13 @@
         "page_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
         "accessed_at": "2026-12-04",
         "terms_of_use": "unverified"
-      }
+      },
+      "not_recorded": [
+        "battery_kwh",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ]
     }
   ],
   "needs_second_source": [],

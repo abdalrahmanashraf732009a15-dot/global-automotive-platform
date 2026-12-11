@@ -12,10 +12,10 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "الأرقام من جداول المصنّع؛ الوزن بدون حمولة للفئتين مختلف (2,525 و2,090 كجم).",
+  "catalog_note": "قايمة BMW مصر للفئة السابعة فيها 740 Sedan و750e xDrive Sedan فقط. الصف كان مسجل باسم 760i xDrive و740i، واتصلّح في 2026-12-12. أرقام القوة الإجمالية للهجين القابل للشحن (420 كيلوواط و800 نيوتن متر) لم تُنسب لفئة لأن جدول البيانات الفنية لا يسمّيها.",
   "variants": [
     {
-      "name": "760i xDrive",
+      "name": "750e xDrive Sedan",
       "fields": {
         "engine_description": {
           "value": "2,998 سم³، 6 أسطوانات، بنزين مع هجين خفيف",
@@ -28,32 +28,6 @@
           "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Cylinders | 6"
-        },
-        "power_hp": {
-          "value": 571,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Power in kW (hp) | 420 (571) 3",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Power in kW (hp) | 420 (571) 3"
-        },
-        "torque_nm": {
-          "value": 800,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque in Nm | 800 3",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque in Nm | 800 3"
         },
         "transmission": {
           "value": "أوتوماتيكي، 8 سرعات",
@@ -109,30 +83,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Luggage capacity in l | 525",
           "unit": "L"
-        },
-        "acceleration_0_100_kph_s": {
-          "value": 4.3,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Acceleration 0–100 km/h in s | 4.3",
-          "unit": "s"
-        },
-        "top_speed_kph": {
-          "value": 250,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Maximum speed in km/h | 250",
-          "unit": "km/h"
         }
       },
-      "unavailable": [],
-      "not_recorded": [
+      "unavailable": [
         "body_style",
         "fuel_type",
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "power_hp",
+        "power_basis",
         "power_ps",
+        "torque_nm",
+        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -141,6 +104,8 @@
         "width_with_mirrors_mm",
         "seats",
         "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
@@ -149,10 +114,58 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "not_recorded": [],
+      "unavailable_reason": {
+        "body_style": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "fuel_type": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "electrification": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "displacement_l": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "displacement_cc": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "power_hp": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "power_basis": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "power_ps": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_nm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_basis": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_front_nm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_rear_nm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "transmission_code": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "drivetrain": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "drivetrain_code": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "width_with_mirrors_mm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "seats": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "fuel_consumption_km_per_l": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "acceleration_0_100_kph_s": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "top_speed_kph": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "model_year": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "price_min": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "price_max": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "price_currency": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "tyre_size": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "wheel_size_in": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "ground_clearance_mm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "battery_kwh": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة"
+      },
+      "notes": [
+        "اسم الفئة صُحّح في 2026-12-12 حسب قايمة الطرازات الرسمية لـBMW مصر (740 Sedan و750e xDrive Sedan)."
+      ],
+      "equipment": [
+        {
+          "value": "الاستهلاك المجمّع 6.1–5 لتر/100 كم (WLTP)",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "BMW 750e xDrive Sedan: Energy consumption, combined WLTP in l/100 km: 6.1 – 5"
+        },
+        {
+          "value": "المدى الكهربائي 70–82 كم (WLTP)",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric range, WLTP in km: 70 – 82"
+        }
       ]
     },
     {
-      "name": "740i",
+      "name": "740 Sedan",
       "fields": {
         "engine_description": {
           "value": "2,998 سم³، 6 أسطوانات، بنزين مع هجين خفيف",
@@ -167,10 +180,10 @@
           "evidence": "Cylinders | 6"
         },
         "power_hp": {
-          "value": 381,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Nominal power in kW (hp)/1/min | 280 (381) / 5,200 - 6,250",
+          "value": 400,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "BMW 740 Sedan With 294 kW (400 hp)",
           "unit": "hp"
         },
         "power_basis": {
@@ -178,19 +191,6 @@
           "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Nominal power in kW (hp)/1/min | 280 (381) / 5,200 - 6,250"
-        },
-        "torque_nm": {
-          "value": 540,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque in Nm | 540 10",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque in Nm | 540 10"
         },
         "transmission": {
           "value": "أوتوماتيكي، 8 سرعات",
@@ -248,10 +248,10 @@
           "unit": "L"
         },
         "acceleration_0_100_kph_s": {
-          "value": 5.4,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Acceleration 0–100 km/h in s | 5.4",
+          "value": 5.1,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "acceleration from 0 to 100 km/h in just 5.1 seconds",
           "unit": "s"
         },
         "top_speed_kph": {
@@ -262,14 +262,15 @@
           "unit": "km/h"
         }
       },
-      "unavailable": [],
-      "not_recorded": [
+      "unavailable": [
         "body_style",
         "fuel_type",
         "electrification",
         "displacement_l",
         "displacement_cc",
         "power_ps",
+        "torque_nm",
+        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -286,6 +287,36 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "not_recorded": [],
+      "unavailable_reason": {
+        "body_style": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "fuel_type": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "electrification": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "displacement_l": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "displacement_cc": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "power_ps": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_nm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_basis": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_front_nm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "torque_rear_nm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "transmission_code": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "drivetrain": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "drivetrain_code": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "width_with_mirrors_mm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "seats": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "fuel_consumption_km_per_l": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "model_year": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "price_min": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "price_max": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "price_currency": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "tyre_size": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "wheel_size_in": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "ground_clearance_mm": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة",
+        "battery_kwh": "الصفحة الرسمية لا تنشر هذا الحقل لهذه الفئة"
+      },
+      "notes": [
+        "اسم الفئة صُحّح في 2026-12-12 حسب قايمة الطرازات الرسمية لـBMW مصر (740 Sedan و750e xDrive Sedan)."
       ]
     }
   ],

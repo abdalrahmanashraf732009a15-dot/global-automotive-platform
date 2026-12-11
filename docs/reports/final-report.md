@@ -18,21 +18,21 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 
 ## 2. PRs delivered
 
-| # | Phase | Branch | PR | State | Key artifact |
-|---|-------|--------|----|-------|--------------|
-| 1 | State audit | `chore/audit-state` | #144 | open | `docs/reports/state-audit.md` |
-| 2 | Triage | `chore/triage` | #139 | open | `docs/reports/open-prs.md`, `stale-branches.md`, `branch-diff-main-vs-phase-a.md` |
-| 3 | Data gap | `chore/data-gap` | #140 | open | `docs/reports/data-gap-133-120.md` |
-| 4 | display_status | `feat/display-status` | #143 | open | `migration 0009`, `image-display.ts` |
-| 5 | DOM + AVIF prep | `feat/dom-verification` | #148 | open | `dom-verification.md`, `avif-pipeline-plan.json` |
-| 6 | i18n + RTL + a11y | `chore/i18n-a11y` | #147 | open | `i18n-a11y-audit.md` |
-| 7 | Security | `chore/security` | #141 | open | `security-audit.md`, `.env.example` |
-| 8 | Migrations verify | `chore/migrations-verify` | #142 | open | `migrations-verification.md` |
-| 9 | Lighthouse baseline | `chore/lighthouse` | #146 | open | `lighthouse-baseline.md` |
-| 10 | CI hardening | `ci/workflows` | #145 | open | `.github/workflows/{verify,lighthouse,evidence}.yml` |
-| 11 | Deploy preview prep | `deploy/preview-config` | #149 | open | `vercel.json`, `netlify.toml`, `deploy-prep.md` |
-| 12 | Docs + Runbook | `docs/program-report` | #150 | open | `README.md`, `runbook.md`, `architecture.md`, `decisions.md`, `onboarding.md` |
-| 13 | Final report + bundle | `docs/final-report` | #151 | open | this file + bundle |
+| #   | Phase                 | Branch                    | PR   | State | Key artifact                                                                      |
+| --- | --------------------- | ------------------------- | ---- | ----- | --------------------------------------------------------------------------------- |
+| 1   | State audit           | `chore/audit-state`       | #144 | open  | `docs/reports/state-audit.md`                                                     |
+| 2   | Triage                | `chore/triage`            | #139 | open  | `docs/reports/open-prs.md`, `stale-branches.md`, `branch-diff-main-vs-phase-a.md` |
+| 3   | Data gap              | `chore/data-gap`          | #140 | open  | `docs/reports/data-gap-133-120.md`                                                |
+| 4   | display_status        | `feat/display-status`     | #143 | open  | `migration 0009`, `image-display.ts`                                              |
+| 5   | DOM + AVIF prep       | `feat/dom-verification`   | #148 | open  | `dom-verification.md`, `avif-pipeline-plan.json`                                  |
+| 6   | i18n + RTL + a11y     | `chore/i18n-a11y`         | #147 | open  | `i18n-a11y-audit.md`                                                              |
+| 7   | Security              | `chore/security`          | #141 | open  | `security-audit.md`, `.env.example`                                               |
+| 8   | Migrations verify     | `chore/migrations-verify` | #142 | open  | `migrations-verification.md`                                                      |
+| 9   | Lighthouse baseline   | `chore/lighthouse`        | #146 | open  | `lighthouse-baseline.md`                                                          |
+| 10  | CI hardening          | `ci/workflows`            | #145 | open  | `.github/workflows/{verify,lighthouse,evidence}.yml`                              |
+| 11  | Deploy preview prep   | `deploy/preview-config`   | #149 | open  | `vercel.json`, `netlify.toml`, `deploy-prep.md`                                   |
+| 12  | Docs + Runbook        | `docs/program-report`     | #150 | open  | `README.md`, `runbook.md`, `architecture.md`, `decisions.md`, `onboarding.md`     |
+| 13  | Final report + bundle | `docs/final-report`       | #151 | open  | this file + bundle                                                                |
 
 > All 13 PR numbers were read from `gh pr list` (`--base feat/vision-phase-a`, 2026-12-11 23:07 +02:00): #139–#151, all open, none merged.
 
@@ -41,23 +41,27 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 ## 3. Key findings (from phases 1–12)
 
 ### 3.1 Broken product endpoint (fixed in #148)
+
 - `GET /vehicles/:id` returned 500 for every vehicle on `phase-a`.
 - Root cause: missing `LEFT JOIN LATERAL` on `img.storage_key`, existing since `e569339`.
 - Fix in #148. Merged? No. Open.
 
 ### 3.2 Migration numbering conflict (needs decision)
+
 - 3 branches (`feat/catalog-reference-design`, `fix/phase1-ops-evidence`, `feat/password-reset`) carry `0006/0007/0008` under different names, up to `0020`.
 - Merging any of them with `phase-a` will cause a real numeric collision.
 - Evidence: #142.
 - Proposed resolution in `docs/reports/migrations-conflict.md`. Not executed.
 
 ### 3.3 Red CI jobs on phase-a (before any of our PRs)
+
 - Original: 4 red. Corrected by Rook to 5 (adds Admin e2e / Playwright, 9 failing cases: studio + RTL).
 - Fixed in-scope: API tests (#148), axe (#147).
 - Remaining red (need decision): DB constraints (linked to migration 0003), bundle budget (/[locale] = 122 kB vs limit 114 kB), Admin e2e / Playwright (studio + RTL).
 - Evidence: #145, #142, #147, #148.
 
 ### 3.4 Image policy
+
 - 24 generated images. All display_status = 'not_displayed' by default (#143).
 - displayed requires a reason mentioning AI/generated.
 - DB audit table vehicle_images_display_audit records every change.
@@ -65,6 +69,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 - Evidence: #143, #148.
 
 ### 3.5 Data gap 133/120
+
 - Raw branch: 133 files = 125 unique models.
 - Frozen: 152 rows = 139 models, 111 eligible, 124 with year.
 - data/published.json absent → frozen used as fallback.
@@ -73,18 +78,21 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 - Evidence: #140.
 
 ### 3.6 Audit (from phase 1)
+
 - main @ 5499487; phase-a @ e569339; ahead 126, behind 0; 207 files diff; 3 migrations; 154 remote branches.
 - Folder public/cars has 54 files (not 23 — the 23 was the count of unique files for the 24 generated records; Comfort & Luxury share one file).
 - Evidence: #144.
 - Re-measured on 2026-12-11 23:06 +02:00: 126 ahead / 0 behind, 207 files, migrations `0006/0007/0008` in the diff, `apps/web/public/cars` = 54 files, 166 remote branches (the audit's 154 was the count at phase 1; the 12 phase branches opened since are the difference).
 
 ### 3.7 Security
+
 - 0 secrets in tree and in 1078 commits.
 - 14 acceptable findings (local DB passwords + test fixtures).
 - 2 high + 6 moderate in prod deps. high = postcss transitively via next.
 - Evidence: #141.
 
 ### 3.8 Accessibility + i18n
+
 - 1 serious link-name on 4 card elements → fixed (#147).
 - Post-fix: 0 violations on 28 routes.
 - global-error.tsx still hardcodes lang=ar dir=rtl for English visitor. Not fixed in this program.
@@ -92,6 +100,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 - Evidence: #147, #148.
 
 ### 3.9 Performance (Lighthouse, mobile, 3 runs)
+
 - /ar: performance 0.40–0.46, accessibility 0.97, best-practices 0.97, seo 0.92.
 - /en: performance 0.67–0.72, accessibility 0.97, best-practices 1.00, seo 0.92.
 - Target 0.8: not met in any reading.
@@ -99,6 +108,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 - Evidence: #146.
 
 ### 3.10 AVIF / WebP (prep only, no conversion)
+
 - 54 files, 12.6 MB total.
 - Estimated AVIF: ~4.0 MB (−68%), WebP: ~7.0 MB (−45%).
 - No file converted. Estimates only.
@@ -108,18 +118,18 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 
 ## 4. What was NOT done (and why)
 
-| Item | Reason |
-|------|--------|
-| Merge to main | Requires Owner written approval + branch protection + migration conflict resolution |
-| Deploy | Requires Owner approval + branch protection + preview review |
-| Convert images to AVIF/WebP | Plan only (Phase 5); execution needs Owner approval |
-| Set display_status = 'displayed' | Owner decision pending (8 decisions) |
-| Fix migration numbering | Decision pending (Supervisor) |
-| Fix postcss high | Plan in progress (fix/postcss-override PR) |
-| Fix global-error.tsx locale | Separate PR (fix/global-error-locale) |
-| Fix /cars?market=eg case | Separate PR (fix/market-case) |
-| Delete stale branches | Proposal only (46 branches); no deletion without approval |
-| Close old draft PRs (#62, #44, #46) | Proposal only; no closure without approval |
+| Item                                 | Reason                                                                                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Merge to main                        | Requires Owner written approval + branch protection + migration conflict resolution                                                           |
+| Deploy                               | Requires Owner approval + branch protection + preview review                                                                                  |
+| Convert images to AVIF/WebP          | Plan only (Phase 5); execution needs Owner approval                                                                                           |
+| Set display_status = 'displayed'     | Owner decision pending (8 decisions)                                                                                                          |
+| Fix migration numbering              | Decision pending (Supervisor)                                                                                                                 |
+| Fix postcss high                     | Plan in progress (fix/postcss-override PR)                                                                                                    |
+| Fix global-error.tsx locale          | Separate PR (fix/global-error-locale)                                                                                                         |
+| Fix /cars?market=eg case             | Separate PR (fix/market-case)                                                                                                                 |
+| Delete stale branches                | Proposal only (46 branches); no deletion without approval                                                                                     |
+| Close old draft PRs (#62, #44, #46)  | Proposal only; no closure without approval                                                                                                    |
 | Upload the bundle as a release asset | The order's step 10 uses `gh release create`, which creates a tag; tags are forbidden by the Owner's rule. Left for the Supervisor to decide. |
 
 ---
@@ -127,6 +137,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 ## 5. Open decisions
 
 ### 5.1 Owner decisions (8 — designs/images only)
+
 1. Image path: A stock primary / B generated all with AI badge / C mix (recommended)
 2. Arabic badge text: literal English / Arabic fasih translation
 3. Display 24 or 20 (exclude C180 + Sunny)
@@ -137,6 +148,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 8. Facebook page: personal account / agent prepares + Owner presses final / defer
 
 ### 5.2 Supervisor decisions (5)
+
 1. branch protection on main + phase-a with required check (not yet enabled).
 2. Migration numbering resolution (see §3.2).
 3. Constraint tests 0003 (3 missing tests; linked to migration 0008 removal).
@@ -144,6 +156,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 5. Bundle budget: 122 kB vs limit 114 kB — raise limit or split bundle.
 
 ### 5.3 Corrections from Rook (accepted)
+
 - Red CI jobs: 4 → 5 (Admin e2e / Playwright adds 9 failing cases).
 - public/cars file count: 23 → 54 (23 was unique files for the 24 generated records).
 
@@ -160,7 +173,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 - [x] No data row deleted
 - [x] No modification to apps/web/public/cars/*.jpg
 - [x] No modification to cars-pass-images
-- [x] No modification to data/vehicles/*/*.json
+- [x] No modification to data/vehicles/_/_.json
 - [x] No modification to apps/web/src/data/cars-pass.json
 - [x] No modification to tokens.css
 - [x] No display_status = 'displayed' executed
@@ -191,21 +204,21 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 
 ## 8. Program footprint
 
-| Metric | Value |
-|--------|-------|
-| Phases | 13 assigned |
-| PRs opened | 13 against `feat/vision-phase-a` (#139–#151) |
-| PRs merged | 0 |
-| Commits | 72 on the 12 phase branches #139–#150 (`git rev-list --count origin/feat/vision-phase-a..origin/<branch>`, sum), plus 3 on this branch |
-| Files added | 213 changed files: 207 summed from `gh pr list --json changedFiles` over #139–#150, plus 6 in this PR |
-| Files modified | included in the 213 above (per-PR counts; a path touched by two PRs is counted twice) |
-| Lines added | 64,962 (64,442 summed over #139–#150 from `gh pr list --json additions`, plus 520 in this PR) |
-| Lines removed | 8,203 (`gh pr list --json deletions`, #139–#150) |
-| `main` → `phase-a` | 126 commits ahead, 0 behind, 207 files, +53,320 / −2,551 (`git diff --stat origin/main..origin/feat/vision-phase-a`) |
-| Secrets leaked | 0 |
-| Images deleted | 0 |
-| Branches deleted | 0 |
-| Deploys executed | 0 |
+| Metric             | Value                                                                                                                                                                                    |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phases             | 13 assigned                                                                                                                                                                              |
+| PRs opened         | 13 against `feat/vision-phase-a` (#139–#151)                                                                                                                                             |
+| PRs merged         | 0                                                                                                                                                                                        |
+| Commits            | 72 on the 12 phase branches #139–#150 (`git rev-list --count origin/feat/vision-phase-a..origin/<branch>`, sum), plus 4 on this branch (the last one records this bundle's hash)         |
+| Files added        | 213 changed files: 207 summed from `gh pr list --json changedFiles` over #139–#150, plus 7 in this PR (6 report and script files, then the hash file written after the bundle was built) |
+| Files modified     | included in the 213 above (per-PR counts; a path touched by two PRs is counted twice)                                                                                                    |
+| Lines added        | 64,962 (64,442 summed over #139–#150 from `gh pr list --json additions`, plus 520 in this PR)                                                                                            |
+| Lines removed      | 8,203 (`gh pr list --json deletions`, #139–#150)                                                                                                                                         |
+| `main` → `phase-a` | 126 commits ahead, 0 behind, 207 files, +53,320 / −2,551 (`git diff --stat origin/main..origin/feat/vision-phase-a`)                                                                     |
+| Secrets leaked     | 0                                                                                                                                                                                        |
+| Images deleted     | 0                                                                                                                                                                                        |
+| Branches deleted   | 0                                                                                                                                                                                        |
+| Deploys executed   | 0                                                                                                                                                                                        |
 
 > Numbers are measured, not remembered: `git rev-parse`, `git rev-list --count`, `git diff --stat`, `gh pr list --json additions,deletions,changedFiles`, on 2026-12-11 23:06–23:20 +02:00.
 

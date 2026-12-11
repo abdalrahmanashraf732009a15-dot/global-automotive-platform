@@ -3,23 +3,25 @@
 Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No deploy. No tag. No secret.
 
 ### PRs
-| # | Phase | Branch | PR |
-|---|-------|--------|----|
-| 1 | State audit | chore/audit-state | #144 |
-| 2 | Triage | chore/triage | #139 |
-| 3 | Data gap | chore/data-gap | #140 |
-| 4 | display_status | feat/display-status | #143 |
-| 5 | DOM + AVIF prep | feat/dom-verification | #148 |
-| 6 | i18n + RTL + a11y | chore/i18n-a11y | #147 |
-| 7 | Security | chore/security | #141 |
-| 8 | Migrations verify | chore/migrations-verify | #142 |
-| 9 | Lighthouse | chore/lighthouse | #146 |
-| 10 | CI hardening | ci/workflows | #145 |
-| 11 | Deploy prep | deploy/preview-config | #149 |
-| 12 | Docs | docs/program-report | #150 |
-| 13 | Final report | docs/final-report | #151 |
+
+| #   | Phase             | Branch                  | PR   |
+| --- | ----------------- | ----------------------- | ---- |
+| 1   | State audit       | chore/audit-state       | #144 |
+| 2   | Triage            | chore/triage            | #139 |
+| 3   | Data gap          | chore/data-gap          | #140 |
+| 4   | display_status    | feat/display-status     | #143 |
+| 5   | DOM + AVIF prep   | feat/dom-verification   | #148 |
+| 6   | i18n + RTL + a11y | chore/i18n-a11y         | #147 |
+| 7   | Security          | chore/security          | #141 |
+| 8   | Migrations verify | chore/migrations-verify | #142 |
+| 9   | Lighthouse        | chore/lighthouse        | #146 |
+| 10  | CI hardening      | ci/workflows            | #145 |
+| 11  | Deploy prep       | deploy/preview-config   | #149 |
+| 12  | Docs              | docs/program-report     | #150 |
+| 13  | Final report      | docs/final-report       | #151 |
 
 ### Key findings
+
 1. GET /vehicles/:id 500 — fixed in #148.
 2. Migration numbering conflict — see #142.
 3. 5 red CI jobs — 2 fixed, 3 need decision.
@@ -27,6 +29,7 @@ Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No de
 5. 24 generated images — all not_displayed.
 
 ### Constraints verified
+
 - [x] No main push
 - [x] No merge
 - [x] No deploy
@@ -38,6 +41,7 @@ Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No de
 - [x] No Owner decision taken
 
 ### Waiting on
+
 - 8 Owner decisions (designs/images)
 - 5 Supervisor decisions
 - Branch protection on main + phase-a
@@ -45,8 +49,10 @@ Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No de
 - Owner deploy approval
 
 ### Full report
+
 docs/reports/final-report.md
 
 ### Bundle
+
 evidence-<ts>.tar.gz
 SHA256: `docs/reports/bundle-sha256.txt`

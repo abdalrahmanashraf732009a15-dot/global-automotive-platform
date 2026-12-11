@@ -1,0 +1,275 @@
+{
+  "id": "gr86",
+  "make": "toyota",
+  "model": "GR86",
+  "market": "Saudi Arabia",
+  "body_style_note": "كوبيه",
+  "sources": [
+    {
+      "url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "GR86 AT",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.4L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 228,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 228 HP / 7000 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 228 HP / 7000 RPM"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 250 Nm / 3700 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 250 Nm / 3700 RPM"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-speed Automatic Transmission"
+        },
+        "length_mm": {
+          "value": 4265,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4265 - 1775 - 1310",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1775,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4265 - 1775 - 1310",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1310,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4265 - 1775 - 1310",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: (215/40) R18",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 13.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamps"
+        }
+      ]
+    },
+    {
+      "name": "GR86 RS MT",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.4L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 228,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 228 HP / 7000 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 228 HP / 7000 RPM"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 250 Nm / 3700 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 250 Nm / 3700 RPM"
+        },
+        "transmission": {
+          "value": "يدوي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-speed Automatic Transmission"
+        },
+        "length_mm": {
+          "value": 4265,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4265 - 1775 - 1310",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1775,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4265 - 1775 - 1310",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1310,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4265 - 1775 - 1310",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: (215/40) R18",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.2,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 12.2 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamps"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/gr86.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

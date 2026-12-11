@@ -3,579 +3,777 @@
   "make": "lexus",
   "model": "LX",
   "market": "Saudi Arabia",
+  "body_style_note": "SUV",
   "sources": [
     {
       "url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-      "retrieved_at": "2026-12-04",
-      "publisher": "Lexus Saudi Arabia (lexus.com.sa)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": null,
   "variants": [
     {
       "name": "LX 600 BB",
       "fields": {
-        "body_style": {
-          "value": "Luxury Large High SUV",
+        "cylinders": {
+          "value": 6,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Body Style : Luxury Large High SUV"
-        },
-        "displacement_l": {
-          "value": 3.5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Size : 3.5 L",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "V6 Twin Turbo",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine : V6 Twin Turbo"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Twin Turbo"
         },
         "power_hp": {
           "value": 409,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Horsepower : 409 hp",
+          "retrieved_at": "2026-12-10",
+          "evidence": "409 hp",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "409 hp"
         },
         "torque_nm": {
           "value": 650,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 650 Nm/2000-3600 rpm",
+          "retrieved_at": "2026-12-10",
+          "evidence": "650 Nm/2000-3600 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "650 Nm/2000-3600 rpm"
         },
         "transmission": {
           "value": "10-Speed Direct-Shift Automatic",
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission : 10-Speed Direct-Shift Automatic"
+          "retrieved_at": "2026-12-10",
+          "evidence": "10-Speed Direct-Shift Automatic"
         },
         "drivetrain": {
-          "value": "All-Wheel Drive",
+          "value": "كلي",
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive"
+          "retrieved_at": "2026-12-10",
+          "evidence": "4-Zones Driver, front passenger & Rear passengers"
         },
         "length_mm": {
           "value": 5100,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Length (mm) : 5100",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5100",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1990,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Width (mm) : 1990",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1990",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1895,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Height (mm) : 1895",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1895",
           "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2850,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) : 2850",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
           "unit": "mm"
         },
         "fuel_tank_l": {
           "value": 110,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (L) : 110",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L): 110",
           "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity : 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy Combined : 10.1 KM/L",
-          "unit": "km/L"
         },
         "boot_capacity_l": {
           "value": 982,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Cargo Capacity (L) : 982",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 982",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "265/50R22",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        },
+        "wheel_size_in": {
+          "value": 22,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.1,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.1 KM/L",
+          "unit": "km/L"
         },
         "top_speed_kph": {
           "value": 210,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Top Speed : 210 KM",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 210 KM",
           "unit": "km/h"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
-        },
-        "transmission_code": {
-          "value": "at",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission : 10-Speed Direct-Shift Automatic",
-          "derived_from": "transmission"
-        },
-        "drivetrain_code": {
-          "value": "awd",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive",
-          "derived_from": "drivetrain"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
-        "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
         "width_with_mirrors_mm",
+        "seats",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "not_recorded": ["electrification"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque",
-        "fuel_tank_l": "published tank capacity for that body",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
-      },
-      "notes": [
-        "merged with the row published as 'LX 600 VP': same engine, transmission, drivetrain and dimensions"
-      ],
-      "trim_list": ["LX 600 BB", "LX 600 VP"],
-      "merge_provenance": {
-        "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["LX 600 VP"],
-        "inherited_fields": [],
-        "identity_matched_on": [
-          "engine",
-          "power/torque",
-          "transmission",
-          "drivetrain",
-          "dimensions"
-        ],
-        "identity_wildcard": [],
-        "conflicting_fields": [
-          {
-            "field": "seats",
-            "kept_value": 7,
-            "kept_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-            "dropped_value": 4,
-            "dropped_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-            "dropped_row": "LX 600 VP"
-          },
-          {
-            "field": "boot_capacity_l",
-            "kept_value": 982,
-            "kept_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-            "dropped_value": 767,
-            "dropped_source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-            "dropped_row": "LX 600 VP"
-          }
-        ],
-        "trims": ["LX 600 BB", "LX 600 VP"]
-      }
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 22 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        }
+      ]
     },
     {
       "name": "LX 600 FF",
       "fields": {
-        "body_style": {
-          "value": "Luxury Large High SUV",
+        "cylinders": {
+          "value": 6,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Body Style : Luxury Large High SUV"
-        },
-        "displacement_l": {
-          "value": 3.5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Size : 3.5 L",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "V6 Twin Turbo",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine : V6 Twin Turbo"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Twin Turbo"
         },
         "power_hp": {
           "value": 409,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Horsepower : 409 hp",
+          "retrieved_at": "2026-12-10",
+          "evidence": "409 hp",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "409 hp"
         },
         "torque_nm": {
           "value": 650,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 650 Nm/2000-3600 rpm",
+          "retrieved_at": "2026-12-10",
+          "evidence": "650 Nm/2000-3600 rpm",
           "unit": "Nm"
         },
-        "drivetrain": {
-          "value": "All-Wheel Drive",
+        "torque_basis": {
+          "value": "engine",
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive"
+          "retrieved_at": "2026-12-10",
+          "evidence": "650 Nm/2000-3600 rpm"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4-Zones Driver, front passenger & Rear passengers"
         },
         "length_mm": {
           "value": 5090,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Length (mm) : 5090",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5090",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1990,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Width (mm) : 1990",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1990",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1895,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Height (mm) : 1895",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1895",
           "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2850,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) : 2850",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
           "unit": "mm"
         },
         "fuel_tank_l": {
           "value": 110,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (L) : 110",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L): 110",
           "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity : 5"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy Combined : 10.1 KM/L",
-          "unit": "km/L"
         },
         "boot_capacity_l": {
           "value": 1109,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Cargo Capacity (L) : 1109",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 1109",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "265/50R22",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        },
+        "wheel_size_in": {
+          "value": 22,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.1,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.1 KM/L",
+          "unit": "km/L"
         },
         "top_speed_kph": {
           "value": 210,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Top Speed : 210 KM",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 210 KM",
           "unit": "km/h"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
-        },
-        "drivetrain_code": {
-          "value": "awd",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive",
-          "derived_from": "drivetrain"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
-        "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission",
+        "transmission_code",
+        "drivetrain_code",
         "width_with_mirrors_mm",
+        "seats",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "not_recorded": ["electrification", "transmission_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque",
-        "fuel_tank_l": "published tank capacity for that body",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
-      },
-      "notes": [],
-      "trim_list": ["LX 600 FF"]
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 22 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        }
+      ]
     },
     {
-      "name": "LX 700h OH",
+      "name": "LX 600 VP",
       "fields": {
-        "body_style": {
-          "value": "Luxury Large High SUV",
+        "cylinders": {
+          "value": 6,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Body Style : Luxury Large High SUV"
-        },
-        "displacement_l": {
-          "value": 3.5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Size : 3.5 L",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "V6 Twin Turbo Hybrid",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine : V6 Twin Turbo Hybrid"
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Twin Turbo"
         },
         "power_hp": {
-          "value": 457,
+          "value": 409,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Horsepower : 457 hp",
+          "retrieved_at": "2026-12-10",
+          "evidence": "409 hp",
           "unit": "hp"
         },
-        "torque_nm": {
-          "value": 790,
+        "power_basis": {
+          "value": "engine",
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 790 Nm/2000-3600 rpm",
+          "retrieved_at": "2026-12-10",
+          "evidence": "409 hp"
+        },
+        "torque_nm": {
+          "value": 650,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "650 Nm/2000-3600 rpm",
           "unit": "Nm"
         },
-        "drivetrain": {
-          "value": "All-Wheel Drive",
+        "torque_basis": {
+          "value": "engine",
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive"
+          "retrieved_at": "2026-12-10",
+          "evidence": "650 Nm/2000-3600 rpm"
+        },
+        "transmission": {
+          "value": "10-Speed Direct-Shift Automatic",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10-Speed Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4-Zones Driver, front passenger & Rear passengers"
         },
         "length_mm": {
           "value": 5100,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Length (mm) : 5100",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5100",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1990,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Width (mm) : 1990",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1990",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1895,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Height (mm) : 1895",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1895",
           "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2850,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) : 2850",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
           "unit": "mm"
         },
         "fuel_tank_l": {
-          "value": 98,
+          "value": 110,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (L) : 98",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L): 110",
           "unit": "L"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity : 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.9,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy Combined : 10.9 KM/L",
-          "unit": "km/L"
         },
         "boot_capacity_l": {
-          "value": 833,
+          "value": 767,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Cargo Capacity (L) : 833",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 767",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "265/50R22",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        },
+        "wheel_size_in": {
+          "value": 22,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.1,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.1 KM/L",
+          "unit": "km/L"
         },
         "top_speed_kph": {
           "value": 210,
           "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Top Speed : 210 KM",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 210 KM",
           "unit": "km/h"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Lexus LX 2026 Full Specs - LX 600 & LX 700h | Lexus KSA"
-        },
-        "drivetrain_code": {
-          "value": "awd",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive",
-          "derived_from": "drivetrain"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
-        "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 22 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        }
+      ]
+    },
+    {
+      "name": "LX 700h BH",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Twin Turbo"
+        },
+        "power_hp": {
+          "value": 457,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "457 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "457 hp"
+        },
+        "torque_nm": {
+          "value": 790,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "790 Nm/2000-3600 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "790 Nm/2000-3600 rpm"
+        },
+        "length_mm": {
+          "value": 5100,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5100",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1990,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1990",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1895,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1895",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 833,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 833",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "265/50R22",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        },
+        "wheel_size_in": {
+          "value": 22,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.9,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.9 KM/L",
+          "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 210 KM",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
         "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "not_recorded": ["electrification", "transmission_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque",
-        "fuel_tank_l": "published tank capacity for that body",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 22 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/50R22"
+        }
+      ]
+    },
+    {
+      "name": "LX 700h OH",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: V6 Twin Turbo"
+        },
+        "power_hp": {
+          "value": 457,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "457 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "457 hp"
+        },
+        "torque_nm": {
+          "value": 790,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "790 Nm/2000-3600 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "790 Nm/2000-3600 rpm"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4-Zones Driver, front passenger & Rear passengers"
+        },
+        "length_mm": {
+          "value": 5100,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 5100",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1990,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1990",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1895,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1895",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 833,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 833",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "265/70R18",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/70R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/70R18",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.9,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.9 KM/L",
+          "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 210 KM",
+          "unit": "km/h"
+        }
       },
-      "notes": [
-        "merged with the row published as 'LX 700h BH': same engine, transmission, drivetrain and dimensions"
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "trim_list": ["LX 700h BH", "LX 700h OH"],
-      "merge_provenance": {
-        "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["LX 700h BH"],
-        "inherited_fields": [],
-        "identity_matched_on": ["engine", "power/torque", "dimensions"],
-        "identity_wildcard": ["transmission", "drivetrain"],
-        "conflicting_fields": [],
-        "trims": ["LX 700h BH", "LX 700h OH"]
-      }
+      "equipment": [
+        {
+          "value": "مصابيح 3 Bi LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 18 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 265/70R18"
+        }
+      ]
     }
   ],
-  "needs_second_source": [
+  "history": [
     {
-      "variant": "LX 600 BB",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "LX 600 BB",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "LX 600 FF",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "LX 600 FF",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "LX 700h OH",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "LX 700h OH",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "LX 600 FF",
-      "field": "seats",
-      "value": 5.0,
-      "reason": "the same page publishes 7.0 for LX 600 BB, seats should not differ between rows of one model"
-    },
-    {
-      "variant": "LX 700h OH",
-      "field": "fuel_tank_l",
-      "value": 98.0,
-      "reason": "the same page publishes 110.0 for LX 600 BB, fuel_tank_l should not differ between rows of one model"
+      "superseded_record": "data/vehicles/lexus/lx.json",
+      "superseded_sources": [
+        "https://www.lexus.com.sa/en/vehicles/lx/full-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 5,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  ]
 }

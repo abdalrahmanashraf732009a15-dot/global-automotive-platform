@@ -1,0 +1,153 @@
+{
+  "id": "ix3",
+  "make": "bmw",
+  "model": "iX3",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الاستهلاك 18.1 إلى 15.1 كيلوواط ساعة لكل 100 كم والمدى 678 إلى 805 كم وفق WLTP. الشحن السريع بقدرة 400 كيلوواط يضيف 309 إلى 372 كم في 10 دقائق. لا تذكر الصفحة الإطارات ولا الخلوص الأرضي ولا عدد المقاعد.",
+  "variants": [
+    {
+      "name": "iX3 50 xDrive",
+      "fields": {
+        "power_hp": {
+          "value": 469,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 345 (469)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 345 (469)"
+        },
+        "torque_nm": {
+          "value": 645,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 645",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 645"
+        },
+        "length_mm": {
+          "value": 4782,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,782 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1895,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,895 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1635,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,635 mm",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2897,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,897",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2360,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4: 2,360",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 520,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 520–1,750",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.9,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s: 4.9",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electric top speed in km/h: 210",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 108.7,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh: 108.7",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/ix3.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

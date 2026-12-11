@@ -1,0 +1,258 @@
+{
+  "id": "crown",
+  "make": "toyota",
+  "model": "Crown",
+  "market": "Saudi Arabia",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Premium",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L Hybrid, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 218,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 218 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 218 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM (Engine)",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM (Engine)"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electronic Continuous Variable Transmission (E-CVT)"
+        },
+        "length_mm": {
+          "value": 4980,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4980-1840-1540",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4980-1840-1540",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1540,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4980-1840-1540",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "225/55R19",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 225/55/R19"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 225/55/R19",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "Majesta",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L Hybrid, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 344,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 344 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 344 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 550,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 550 Nm /2000 - 3000 RPM (Combined)",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 550 Nm /2000 - 3000 RPM (Combined)"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-Speed Automatic Transmission"
+        },
+        "length_mm": {
+          "value": 4980,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4980-1840-1540",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4980-1840-1540",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1540,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4980-1840-1540",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 55L",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 21,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 225/45/R21",
+          "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 18 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/crown.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/crown/crown-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

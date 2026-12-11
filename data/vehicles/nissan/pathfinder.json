@@ -1,0 +1,546 @@
+{
+  "id": "pathfinder",
+  "make": "nissan",
+  "model": "Pathfinder",
+  "market": "Saudi Arabia",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "3.5L V6 S 2WD",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, hp @ rpm: 271 @ 6,400"
+        },
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        },
+        "wheelbase_mm": {
+          "value": 2900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,900",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "255/60R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/60 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/60 R18 All Season",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. Ground Clearance, mm: 180",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "3.5L V6 S 4WD",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, hp @ rpm: 271 @ 6,400"
+        },
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "Intelligent 4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        },
+        "wheelbase_mm": {
+          "value": 2900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,900",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "255/60R18",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/60 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/60 R18 All Season",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. Ground Clearance, mm: 180",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "3.5L V6 SV 2WD",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, hp @ rpm: 271 @ 6,400"
+        },
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        },
+        "wheelbase_mm": {
+          "value": 2900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,900",
+          "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/50 ​​R20 All Season",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. Ground Clearance, mm: 180",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "3.5L V6 SV 4WD",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, hp @ rpm: 271 @ 6,400"
+        },
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "Intelligent 4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        },
+        "wheelbase_mm": {
+          "value": 2900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,900",
+          "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/50 ​​R20 All Season",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. Ground Clearance, mm: 180",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "3.5L V6 SL 4WD",
+      "fields": {
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, hp @ rpm: 271 @ 6,400"
+        },
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque, Nm @ rpm: 340 @ 4,800"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "Intelligent 4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        },
+        "wheelbase_mm": {
+          "value": 2900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,900",
+          "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "255/50 ​​R20 All Season",
+          "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 180,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. Ground Clearance, mm: 180",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/nissan/pathfinder.json",
+      "superseded_sources": [
+        "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 5,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

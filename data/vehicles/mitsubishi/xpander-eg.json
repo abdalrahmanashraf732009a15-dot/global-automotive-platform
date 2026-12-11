@@ -1,0 +1,219 @@
+{
+  "id": "xpander-eg",
+  "make": "mitsubishi",
+  "model": "Xpander",
+  "market": "Egypt",
+  "body_style_note": "متعددة الاستخدامات",
+  "sources": [
+    {
+      "url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "المستند موسوم M27 في اسم الملف فقط؛ لم أعتمد ذلك كسنة موديل.",
+  "variants": [
+    {
+      "name": "HL",
+      "fields": {
+        "length_mm": {
+          "value": 4595,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall length 4,595 mm New 3-spoke steering wheel + shift knob - 3",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1750,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width 1,750 mm Leather-wrapped 3-spoke steering wheel + leather shift knob - 3",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1730,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall height 1,730 mm 1,750 mm Steering wheel controls (Audio / Phone / Cruise / Voice)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2775,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase 2,775 mm Conventional parking brake handle",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity 45 L 45 L 3rd row — Reclining, back folding (50:50 split) (",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 15.4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h 15.4 sec 15.4 sec 100 0 2nd row — Sliding, reclining, folding, tumble (60:40 split) (60:40",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. speed 170 km/h 170 km/h Seatback pocket — Passenger seat",
+          "unit": "km/h"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground clearance 225 mm Seat material — Fabric (Black)",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "PL",
+      "fields": {
+        "length_mm": {
+          "value": 4595,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall length 4,595 mm New 3-spoke steering wheel + shift knob - 3",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1750,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width 1,750 mm Leather-wrapped 3-spoke steering wheel + leather shift knob - 3",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1750,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width 1,750 mm Leather-wrapped 3-spoke steering wheel + leather shift knob - 3",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2775,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase 2,775 mm Conventional parking brake handle",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity 45 L 45 L 3rd row — Reclining, back folding (50:50 split) (",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 15.4,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h 15.4 sec 15.4 sec 100 0 2nd row — Sliding, reclining, folding, tumble (60:40 split) (60:40",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. speed 170 km/h 170 km/h Seatback pocket — Passenger seat",
+          "unit": "km/h"
+        },
+        "ground_clearance_mm": {
+          "value": 225,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground clearance 225 mm Seat material — Fabric (Black)",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/xpander-eg.json",
+      "superseded_sources": [
+        "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Xpander%20M27.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

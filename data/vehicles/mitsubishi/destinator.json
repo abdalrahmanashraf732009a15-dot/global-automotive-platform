@@ -1,0 +1,1122 @@
+{
+ "id": "destinator",
+ "make": "mitsubishi",
+ "model": "Destinator",
+ "market": "Egypt",
+ "sources": [
+  {
+   "url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+   "retrieved_at": "2026-12-11",
+   "publisher": "المصنّع / الوكيل الرسمي",
+   "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+  }
+ ],
+ "field_status": {},
+ "catalog_note": "Three grades ML, HL and PL re-read on 2026-12-11 from the standard and optional equipment matrix in the Egypt brochure. The brochure publishes no exterior dimensions.",
+ "variants": [
+  {
+   "name": "ML",
+   "fields": {
+    "engine_description": {
+     "value": "1.5L Turbo",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column ML"
+    },
+    "displacement_l": {
+     "value": 1.5,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column ML",
+     "unit": "L"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column ML"
+    },
+    "power_hp": {
+     "value": 161,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 161 HP Power Output | column ML",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power output is the engine output"
+    },
+    "torque_nm": {
+     "value": 250,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 250 Nm Torque | column ML",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Torque is the engine output"
+    },
+    "transmission": {
+     "value": "CVT",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | CVT Transmission | column ML"
+    },
+    "transmission_code": {
+     "value": "cvt",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | CVT Transmission | column ML"
+    },
+    "drivetrain": {
+     "value": "FWD",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Front-Wheel Drive (FWD) | column ML"
+    },
+    "drivetrain_code": {
+     "value": "fwd",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Front-Wheel Drive (FWD) | column ML"
+    },
+    "top_speed_kph": {
+     "value": 180,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 180 km/h Top Speed | column ML",
+     "unit": "km/h"
+    },
+    "fuel_tank_l": {
+     "value": 45,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 45L Fuel Tank | column ML",
+     "unit": "L"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 7-Passenger Seating | column ML"
+    },
+    "tyre_size": {
+     "value": "225/55 R18",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 225/55 R18 Tires | column ML"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 18\" Alloy Wheels | column ML",
+     "unit": "in"
+    }
+   },
+   "equipment": [
+    {
+     "value": "LED Headlamps",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Headlamps | column ML"
+    },
+    {
+     "value": "LED Daytime Running Lights",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Daytime Running Lights | column ML"
+    },
+    {
+     "value": "LED Fog Lights (Front & Rear)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Fog Lights (Front & Rear) | column ML"
+    },
+    {
+     "value": "LED Tail Lights",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Tail Lights | column ML"
+    },
+    {
+     "value": "Rear Spoiler",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Spoiler | column ML"
+    },
+    {
+     "value": "Privacy Glass",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Privacy Glass | column ML"
+    },
+    {
+     "value": "Body-Colored Door Handles",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Body-Colored Door Handles | column ML"
+    },
+    {
+     "value": "Electric Adjust Mirrors",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Electric Adjust Mirrors | column ML"
+    },
+    {
+     "value": "Dark Gray Wheels",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Dark Gray Wheels | column ML"
+    },
+    {
+     "value": "Black Window Molding",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Black Window Molding | column ML"
+    },
+    {
+     "value": "Fabric Seats",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Fabric Seats | column ML"
+    },
+    {
+     "value": "Manual Driver Seat Adjustment",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Manual Driver Seat Adjustment | column ML"
+    },
+    {
+     "value": "Urethane Steering Wheel",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Urethane Steering Wheel | column ML"
+    },
+    {
+     "value": "Urethane Shift Knob",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Urethane Shift Knob | column ML"
+    },
+    {
+     "value": "Analog Speedometer",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Analog Speedometer | column ML"
+    },
+    {
+     "value": "4.2\" Instrument Display",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 4.2\" Instrument Display | column ML"
+    },
+    {
+     "value": "Sun Visor (Ticket Holder)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Sun Visor (Ticket Holder) | column ML"
+    },
+    {
+     "value": "2nd Row Split Fold",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 2nd Row Split Fold | column ML"
+    },
+    {
+     "value": "3rd Row Split Fold",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 3rd Row Split Fold | column ML"
+    },
+    {
+     "value": "Floor Console with Armrest",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Floor Console with Armrest | column ML"
+    },
+    {
+     "value": "Glovebox with Damper",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Glovebox with Damper | column ML"
+    },
+    {
+     "value": "Seatback Pockets",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Seatback Pockets | column ML"
+    },
+    {
+     "value": "8\" Touchscreen Display",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 8\" Touchscreen Display | column ML"
+    },
+    {
+     "value": "6 Speakers Audio System",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 6 Speakers Audio System | column ML"
+    },
+    {
+     "value": "6 USB Ports",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 6 USB Ports | column ML"
+    },
+    {
+     "value": "Bluetooth Connectivity",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Bluetooth Connectivity | column ML"
+    },
+    {
+     "value": "Voice Control",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Voice Control | column ML"
+    },
+    {
+     "value": "Hands-Free Calling",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Hands-Free Calling | column ML"
+    },
+    {
+     "value": "Remote Key Entry",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Remote Key Entry | column ML"
+    },
+    {
+     "value": "Push Button Start",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Push Button Start | column ML"
+    },
+    {
+     "value": "Rear Camera",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Camera | column ML"
+    },
+    {
+     "value": "Automatic AC",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Automatic AC | column ML"
+    },
+    {
+     "value": "Rear Air Conditioning",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Air Conditioning | column ML"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "cylinders",
+    "displacement_cc",
+    "electrification",
+    "fuel_consumption_km_per_l",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "HL",
+   "fields": {
+    "engine_description": {
+     "value": "1.5L Turbo",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column HL"
+    },
+    "displacement_l": {
+     "value": 1.5,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column HL",
+     "unit": "L"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column HL"
+    },
+    "power_hp": {
+     "value": 161,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 161 HP Power Output | column HL",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power output is the engine output"
+    },
+    "torque_nm": {
+     "value": 250,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 250 Nm Torque | column HL",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Torque is the engine output"
+    },
+    "transmission": {
+     "value": "CVT",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | CVT Transmission | column HL"
+    },
+    "transmission_code": {
+     "value": "cvt",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | CVT Transmission | column HL"
+    },
+    "drivetrain": {
+     "value": "FWD",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Front-Wheel Drive (FWD) | column HL"
+    },
+    "drivetrain_code": {
+     "value": "fwd",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Front-Wheel Drive (FWD) | column HL"
+    },
+    "top_speed_kph": {
+     "value": 180,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 180 km/h Top Speed | column HL",
+     "unit": "km/h"
+    },
+    "fuel_tank_l": {
+     "value": 45,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 45L Fuel Tank | column HL",
+     "unit": "L"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 7-Passenger Seating | column HL"
+    },
+    "tyre_size": {
+     "value": "225/55 R18",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 225/55 R18 Tires | column HL"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 18\" Alloy Wheels | column HL",
+     "unit": "in"
+    }
+   },
+   "equipment": [
+    {
+     "value": "Driving Modes",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Driving Modes | column HL"
+    },
+    {
+     "value": "LED Headlamps",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Headlamps | column HL"
+    },
+    {
+     "value": "LED Daytime Running Lights",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Daytime Running Lights | column HL"
+    },
+    {
+     "value": "LED Fog Lights (Front & Rear)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Fog Lights (Front & Rear) | column HL"
+    },
+    {
+     "value": "LED Tail Lights",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Tail Lights | column HL"
+    },
+    {
+     "value": "Rear Spoiler",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Spoiler | column HL"
+    },
+    {
+     "value": "Privacy Glass",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Privacy Glass | column HL"
+    },
+    {
+     "value": "Body-Colored Door Handles",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Body-Colored Door Handles | column HL"
+    },
+    {
+     "value": "Electric Folding Mirrors",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Electric Folding Mirrors | column HL"
+    },
+    {
+     "value": "Electric Adjust Mirrors",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Electric Adjust Mirrors | column HL"
+    },
+    {
+     "value": "Roof Rails",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Roof Rails | column HL"
+    },
+    {
+     "value": "Dark Gray Wheels",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Dark Gray Wheels | column HL"
+    },
+    {
+     "value": "Black Window Molding",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Black Window Molding | column HL"
+    },
+    {
+     "value": "Fabric Seats",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Fabric Seats | column HL"
+    },
+    {
+     "value": "Manual Driver Seat Adjustment",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Manual Driver Seat Adjustment | column HL"
+    },
+    {
+     "value": "Leather Steering Wheel",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Leather Steering Wheel | column HL"
+    },
+    {
+     "value": "Leather Shift Knob",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Leather Shift Knob | column HL"
+    },
+    {
+     "value": "Digital Speedometer",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Digital Speedometer | column HL"
+    },
+    {
+     "value": "8\" Instrument Display",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 8\" Instrument Display | column HL"
+    },
+    {
+     "value": "Sun Visor (Vanity Mirror + LED)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Sun Visor (Vanity Mirror + LED) | column HL"
+    },
+    {
+     "value": "2nd Row Split Fold",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 2nd Row Split Fold | column HL"
+    },
+    {
+     "value": "3rd Row Split Fold",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 3rd Row Split Fold | column HL"
+    },
+    {
+     "value": "Floor Console with Armrest",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Floor Console with Armrest | column HL"
+    },
+    {
+     "value": "Cooled Console Box",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Cooled Console Box | column HL"
+    },
+    {
+     "value": "Glovebox with Damper",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Glovebox with Damper | column HL"
+    },
+    {
+     "value": "Seatback Pockets",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Seatback Pockets | column HL"
+    },
+    {
+     "value": "8\" Touchscreen Display",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 8\" Touchscreen Display | column HL"
+    },
+    {
+     "value": "6 Speakers Audio System",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 6 Speakers Audio System | column HL"
+    },
+    {
+     "value": "6 USB Ports",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 6 USB Ports | column HL"
+    },
+    {
+     "value": "Bluetooth Connectivity",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Bluetooth Connectivity | column HL"
+    },
+    {
+     "value": "Voice Control",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Voice Control | column HL"
+    },
+    {
+     "value": "Hands-Free Calling",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Hands-Free Calling | column HL"
+    },
+    {
+     "value": "Smart Key (KOS)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Smart Key (KOS) | column HL"
+    },
+    {
+     "value": "Push Button Start",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Push Button Start | column HL"
+    },
+    {
+     "value": "Wireless Phone Charger",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Wireless Phone Charger | column HL"
+    },
+    {
+     "value": "Cruise Control",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Cruise Control | column HL"
+    },
+    {
+     "value": "Rear Camera",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Camera | column HL"
+    },
+    {
+     "value": "Automatic AC",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Automatic AC | column HL"
+    },
+    {
+     "value": "Dual Zone Auto Climate",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Dual Zone Auto Climate | column HL"
+    },
+    {
+     "value": "Rear Air Conditioning",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Air Conditioning | column HL"
+    },
+    {
+     "value": "Nanoe X Air Purifier",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Nanoe X Air Purifier | column HL"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "cylinders",
+    "displacement_cc",
+    "electrification",
+    "fuel_consumption_km_per_l",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "PL",
+   "fields": {
+    "engine_description": {
+     "value": "1.5L Turbo",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column PL"
+    },
+    "displacement_l": {
+     "value": 1.5,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column PL",
+     "unit": "L"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 1.5L Turbo Engine | column PL"
+    },
+    "power_hp": {
+     "value": 161,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 161 HP Power Output | column PL",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power output is the engine output"
+    },
+    "torque_nm": {
+     "value": 250,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 250 Nm Torque | column PL",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Torque is the engine output"
+    },
+    "transmission": {
+     "value": "CVT",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | CVT Transmission | column PL"
+    },
+    "transmission_code": {
+     "value": "cvt",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | CVT Transmission | column PL"
+    },
+    "drivetrain": {
+     "value": "FWD",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Front-Wheel Drive (FWD) | column PL"
+    },
+    "drivetrain_code": {
+     "value": "fwd",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Front-Wheel Drive (FWD) | column PL"
+    },
+    "top_speed_kph": {
+     "value": 180,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 180 km/h Top Speed | column PL",
+     "unit": "km/h"
+    },
+    "fuel_tank_l": {
+     "value": 45,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 45L Fuel Tank | column PL",
+     "unit": "L"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 7-Passenger Seating | column PL"
+    },
+    "tyre_size": {
+     "value": "225/55 R18",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 225/55 R18 Tires | column PL"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 18\" Alloy Wheels | column PL",
+     "unit": "in"
+    }
+   },
+   "equipment": [
+    {
+     "value": "Driving Modes",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Driving Modes | column PL"
+    },
+    {
+     "value": "LED Headlamps",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Headlamps | column PL"
+    },
+    {
+     "value": "LED Daytime Running Lights",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Daytime Running Lights | column PL"
+    },
+    {
+     "value": "LED Fog Lights (Front & Rear)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Fog Lights (Front & Rear) | column PL"
+    },
+    {
+     "value": "LED Tail Lights",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | LED Tail Lights | column PL"
+    },
+    {
+     "value": "Rear Spoiler",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Spoiler | column PL"
+    },
+    {
+     "value": "Privacy Glass",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Privacy Glass | column PL"
+    },
+    {
+     "value": "Body-Colored Door Handles",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Body-Colored Door Handles | column PL"
+    },
+    {
+     "value": "Electric Folding Mirrors",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Electric Folding Mirrors | column PL"
+    },
+    {
+     "value": "Electric Adjust Mirrors",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Electric Adjust Mirrors | column PL"
+    },
+    {
+     "value": "Roof Rails",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Roof Rails | column PL"
+    },
+    {
+     "value": "Chrome Window Molding",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Chrome Window Molding | column PL"
+    },
+    {
+     "value": "Panoramic Sunroof",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Panoramic Sunroof | column PL"
+    },
+    {
+     "value": "Power Tailgate (Hands-Free)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Power Tailgate (Hands-Free) | column PL"
+    },
+    {
+     "value": "Synthetic Leather Seats",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Synthetic Leather Seats | column PL"
+    },
+    {
+     "value": "Power Driver Seat Adjustment",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Power Driver Seat Adjustment | column PL"
+    },
+    {
+     "value": "Leather Steering Wheel",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Leather Steering Wheel | column PL"
+    },
+    {
+     "value": "Leather Shift Knob",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Leather Shift Knob | column PL"
+    },
+    {
+     "value": "Digital Speedometer",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Digital Speedometer | column PL"
+    },
+    {
+     "value": "8\" Instrument Display",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 8\" Instrument Display | column PL"
+    },
+    {
+     "value": "Sun Visor (Vanity Mirror + LED)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Sun Visor (Vanity Mirror + LED) | column PL"
+    },
+    {
+     "value": "2nd Row Split Fold",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 2nd Row Split Fold | column PL"
+    },
+    {
+     "value": "3rd Row Split Fold",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 3rd Row Split Fold | column PL"
+    },
+    {
+     "value": "Floor Console with Armrest",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Floor Console with Armrest | column PL"
+    },
+    {
+     "value": "Cooled Console Box",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Cooled Console Box | column PL"
+    },
+    {
+     "value": "Glovebox with Damper",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Glovebox with Damper | column PL"
+    },
+    {
+     "value": "Seatback Pockets",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Seatback Pockets | column PL"
+    },
+    {
+     "value": "Ambient Interior Lighting",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Ambient Interior Lighting | column PL"
+    },
+    {
+     "value": "12.3\" Touchscreen Display",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 12.3\" Touchscreen Display | column PL"
+    },
+    {
+     "value": "8 Speakers Yamaha Audio",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 8 Speakers Yamaha Audio | column PL"
+    },
+    {
+     "value": "6 USB Ports",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 6 USB Ports | column PL"
+    },
+    {
+     "value": "Bluetooth Connectivity",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Bluetooth Connectivity | column PL"
+    },
+    {
+     "value": "Voice Control",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Voice Control | column PL"
+    },
+    {
+     "value": "Hands-Free Calling",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Hands-Free Calling | column PL"
+    },
+    {
+     "value": "Smart Key (KOS)",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Smart Key (KOS) | column PL"
+    },
+    {
+     "value": "Push Button Start",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Push Button Start | column PL"
+    },
+    {
+     "value": "Wireless Phone Charger",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Wireless Phone Charger | column PL"
+    },
+    {
+     "value": "Cruise Control",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Cruise Control | column PL"
+    },
+    {
+     "value": "360° Camera System",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | 360° Camera System | column PL"
+    },
+    {
+     "value": "Automatic AC",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Automatic AC | column PL"
+    },
+    {
+     "value": "Dual Zone Auto Climate",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Dual Zone Auto Climate | column PL"
+    },
+    {
+     "value": "Rear Air Conditioning",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Rear Air Conditioning | column PL"
+    },
+    {
+     "value": "Nanoe X Air Purifier",
+     "source_url": "https://www.mitsubishi-motors.com.eg/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "STANDARD & OPTIONAL EQUIPMENT | Nanoe X Air Purifier | column PL"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "cylinders",
+    "displacement_cc",
+    "electrification",
+    "fuel_consumption_km_per_l",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  }
+ ]
+}

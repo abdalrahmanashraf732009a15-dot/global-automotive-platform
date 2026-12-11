@@ -1,0 +1,154 @@
+{
+  "id": "navara-single-cab-eg",
+  "make": "nissan",
+  "model": "Navara Single Cab",
+  "market": "Egypt",
+  "body_style_note": "بيك أب",
+  "sources": [
+    {
+      "url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الفئة المسجّلة هي عمود 2.5D Mid Output في كتيّب نيسان مصر (يدوي 6 سرعات، دفع ثنائي، حمولة 1,182 كجم). صفحة الموقع تذكر سعر 1,360,000 جنيه مصري. العرض 1,790 مم بدون المرايا. الكتيّب لا يذكر إطارات ولا عدد مقاعد ولا استهلاكًا.",
+  "variants": [
+    {
+      "name": "2.5D Mid Output 6MT 2WD",
+      "fields": {
+        "engine_description": {
+          "value": "2,488 سم³، 4 أسطوانات، ديزل كومون ريل",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Displacement سمcc 3 2488"
+        },
+        "displacement_cc": {
+          "value": 2488,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Displacement سمcc 3 2488",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Cylinders 4"
+        },
+        "power_hp": {
+          "value": 161,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Power 161/3600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Power 161/3600"
+        },
+        "torque_nm": {
+          "value": 403,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Torque 403/2000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Torque 403/2000"
+        },
+        "transmission": {
+          "value": "يدوي، 6 سرعات",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission 6-Speed Manual"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Driven Wheels 2WD"
+        },
+        "length_mm": {
+          "value": 5235,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall Length mm 5235",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1790,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall Width (Excluding Mirrors) mm 1790",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1755,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall Height mm 1755",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3150,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase mm 3150",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 214,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (Rear Axle) mm 214",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1801,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Min Kerb weight kg 1801",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity 80",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh",
+        "tyre_size",
+        "wheel_size_in"
+      ]
+    }
+  ]
+}

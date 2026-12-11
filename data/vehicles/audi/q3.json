@@ -1,0 +1,108 @@
+{
+  "id": "q3",
+  "make": "audi",
+  "model": "Q3",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الكتيّب يعرض فئتي Advanced وS Line بنفس الجدول الميكانيكي (35 TFSI، 1.4 لتر، 150 حصانًا، 250 نيوتن متر، S tronic 6 سرعات). الكتيّب لا يذكر أبعادًا خارجية ولا وزنًا ولا سعرًا.",
+  "variants": [
+    {
+      "name": "35 TFSI Advanced / S Line",
+      "fields": {
+        "engine_description": {
+          "value": "1.4 لتر تيربو، 35 TFSI",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Q3 (35 TFSI) (1.4T)"
+        },
+        "displacement_cc": {
+          "value": 1395,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Capacity 1395cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Output 110kW (150hp)/5000-6000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Output 110kW (150hp)/5000-6000 rpm"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque 250 Nm/1500-3500 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque 250 Nm/1500-3500 rpm"
+        },
+        "transmission": {
+          "value": "S tronic، 6 سرعات",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Gearbox 6-speed S tronic"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 9.2,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q3.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration 0-100 km/h in 9.2 sec",
+          "unit": "s"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_tank_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

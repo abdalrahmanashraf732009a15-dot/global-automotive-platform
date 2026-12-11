@@ -1,0 +1,147 @@
+{
+  "id": "i5",
+  "make": "bmw",
+  "model": "i5",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الاستهلاك 18.9 إلى 15.9 كيلوواط ساعة لكل 100 كم والمدى 498 إلى 582 كم وفق WLTP بحسب الصفحة. لا تُذكر الإطارات ولا الخلوص الأرضي ولا عدد المقاعد.",
+  "variants": [
+    {
+      "name": "i5 eDrive40 Sedan",
+      "fields": {
+        "power_hp": {
+          "value": 340,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 250 (340)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 250 (340)"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 400",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 400"
+        },
+        "length_mm": {
+          "value": 5060,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "5,060 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1900,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,900 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1515,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,515 mm",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2995,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,995",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2205,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4: 2,205",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 490",
+          "unit": "L"
+        },
+        "top_speed_kph": {
+          "value": 193,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h: 193",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 81.1,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh: 81.1",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/i5.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

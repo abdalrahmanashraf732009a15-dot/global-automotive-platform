@@ -3,289 +3,997 @@
   "make": "toyota",
   "model": "Camry",
   "market": "Saudi Arabia",
+  "body_style_note": "سيدان",
   "sources": [
     {
-      "url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-      "retrieved_at": "2026-12-04",
-      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": null,
   "variants": [
     {
-      "name": "Grande",
+      "name": "E",
       "fields": {
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.5L Engine, 4 Cylinder",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.5L Engine, 4 Cylinder"
-        },
-        "engine_description": {
-          "value": "2.5L Engine, 4 Cylinder",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.5L Engine, 4 Cylinder"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
         },
         "power_hp": {
           "value": 201,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 201 HP/6,600 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 6600 RPM",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 201 HP/6,600 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 6600 RPM"
         },
         "torque_nm": {
           "value": 240,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque: 240 Nm/4,000-5000 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 240 Nm /4,000 - 5,000 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque: 240 Nm/4,000-5000 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 240 Nm /4,000 - 5,000 RPM"
         },
         "transmission": {
-          "value": "8-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission"
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Automatic Transmission"
         },
         "length_mm": {
           "value": 4920,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions (Length-Width-Height): 4920 - 1840 - 1445",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1840,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions (Length-Width-Height): 4920 - 1840 - 1445",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1445,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions (Length-Width-Height): 4920 - 1840 - 1445",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
           "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 60L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "205/65R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/65R16"
         },
         "fuel_consumption_km_per_l": {
           "value": 17.2,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy: 17.2 KM/L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 17.2 KM/L",
           "unit": "km/L"
-        },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
-        },
-        "transmission_code": {
-          "value": "8at",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 8-Speed Automatic Transmission",
-          "derived_from": "transmission"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
+        "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height"
-      },
-      "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name",
-        "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
-      ],
-      "trim_list": ["Grande"]
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
     },
     {
-      "name": "MODEL-LEVEL",
+      "name": "LE",
       "fields": {
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.5L Engine, 4 Cylinder",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.5L Engine, 4 Cylinder"
-        },
-        "engine_description": {
-          "value": "2.5L Engine, 4 Cylinder",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.5L Engine, 4 Cylinder"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
         },
         "power_hp": {
-          "value": 226,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 226 HP/6,000 RPM",
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 6600 RPM",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 226 HP/6,000 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 6600 RPM"
         },
         "torque_nm": {
-          "value": 221,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque: 221 Nm/3,600-5200 RPM",
+          "value": 240,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 240 Nm /4,000 - 5,000 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque: 221 Nm/3,600-5200 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 240 Nm /4,000 - 5,000 RPM"
         },
         "transmission": {
-          "value": "Electronic Continuous Variable Transmission (E-CVT)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Electronic Continuous Variable Transmission (E-CVT)"
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Automatic Transmission"
         },
         "length_mm": {
           "value": 4920,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions (Length-Width-Height): 4920 - 1840 - 1445",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1840,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions (Length-Width-Height): 4920 - 1840 - 1445",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1445,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions (Length-Width-Height): 4920 - 1840 - 1445",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
           "unit": "mm"
         },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 60L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "215/55R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 215/55R17"
+        },
         "fuel_consumption_km_per_l": {
-          "value": 27.7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy: 27.7 KM/L",
+          "value": 17.2,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 17.2 KM/L",
           "unit": "km/L"
-        },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Camry 2025 Full Specs | Toyota KSA - ALJ"
-        },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Electronic Continuous Variable Transmission (E-CVT)",
-          "derived_from": "transmission"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
+        "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
-        "price_currency"
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height"
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
+    },
+    {
+      "name": "Grande",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 6600 RPM"
+        },
+        "torque_nm": {
+          "value": 240,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 240 Nm /4,000 - 5,000 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 240 Nm /4,000 - 5,000 RPM"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Automatic Transmission"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 60L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 17.2,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 17.2 KM/L",
+          "unit": "km/L"
+        }
       },
-      "notes": [
-        "identical spec block on the source page for 5 trims; collapsed into one row with the trim list in the name",
-        "a page section header or an unnamed block was removed from this name; only the trims the page names are listed"
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
       ],
-      "trim_list": ["E HEV", "E Plus HEV", "LE HEV", "Lumiere HEV"]
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
+    },
+    {
+      "name": "E HEV",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 226,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electronic Continuous Variable Transmission (E-CVT)"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "205/65R16",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 205/65R16"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 27.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 27.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
+    },
+    {
+      "name": "E PLUS HEV",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 226,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electronic Continuous Variable Transmission (E-CVT)"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "215/55R17",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 215/55R17"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 27.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 27.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
+    },
+    {
+      "name": "LE HEV",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 226,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electronic Continuous Variable Transmission (E-CVT)"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 27.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 27.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
+    },
+    {
+      "name": "LE-S HEV",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 226,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electronic Continuous Variable Transmission (E-CVT)"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 27.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 27.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
+    },
+    {
+      "name": "Lumiere HEV",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.5L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 226,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 226 HP (Combined)"
+        },
+        "torque_nm": {
+          "value": 221,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 221 Nm /3600 - 5200 RPM"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Electronic Continuous Variable Transmission (E-CVT)"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4920 - 1840 - 1445",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/45R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tires Size: 235/45R18"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 27.7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 27.7 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "LED Headlamp"
+        }
+      ]
     }
   ],
-  "needs_second_source": [],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/camry.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/camry/camry-specs"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 8,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  }
+  ]
 }

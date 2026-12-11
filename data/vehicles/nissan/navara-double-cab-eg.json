@@ -1,0 +1,154 @@
+{
+  "id": "navara-double-cab-eg",
+  "make": "nissan",
+  "model": "Navara Double Cab",
+  "market": "Egypt",
+  "body_style_note": "بيك أب",
+  "sources": [
+    {
+      "url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الفئة المسجّلة هي الأولى في جدول كتيّب نيسان مصر (2.5D XE Plus 4X4 MT) بقوة 161 حصان و403 نيوتن متر؛ الفئات الثلاث الأخرى في نفس الجدول بنفس المحرك بقوة 187 حصان و450 نيوتن متر وناقل أوتوماتيكي، وصفحة الموقع تعلن 187 حصان و450 نيوتن متر للنطاق. العرض 1,850 مم بدون المرايا. الكتيّب لا يذكر إطارات ولا مقاعد ولا سعرًا لهذه الفئة.",
+  "variants": [
+    {
+      "name": "2.5D XE Plus 4X4 MT",
+      "fields": {
+        "engine_description": {
+          "value": "2,488 سم³، 4 أسطوانات، ديزل كومون ريل",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Displacement cc 3 سم 2488 2488 2488 2488"
+        },
+        "displacement_cc": {
+          "value": 2488,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Displacement cc 3 سم 2488 2488 2488 2488",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Cylinders 4 4 4 4"
+        },
+        "power_hp": {
+          "value": 161,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Power 161/3600 187/3600 187/3600 187/3600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Power 161/3600 187/3600"
+        },
+        "torque_nm": {
+          "value": 403,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Torque 403/2000 450/2000 450/2000 450/2000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Torque 403/2000 450/2000"
+        },
+        "transmission": {
+          "value": "يدوي، 6 سرعات",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission 6-Speed Manual"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Driven Wheels 4WD"
+        },
+        "length_mm": {
+          "value": 5210,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall Length mm 5210 5260 5260 5260",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1850,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall Width (Excluding Mirrors) mm 1850 1850 1850 1850",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1810,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall Height mm 1810 1810 1840 1840",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3150,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase mm 3150 3150 3150 3150",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 223,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (Rear Axle) mm 223 223 223 223",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2049,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Min Kerb weight kg 2049 2005 2021 2105",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity 80 80 80 80",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh",
+        "tyre_size",
+        "wheel_size_in"
+      ]
+    }
+  ]
+}

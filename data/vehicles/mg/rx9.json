@@ -1,0 +1,184 @@
+{
+  "id": "rx9",
+  "make": "mg",
+  "model": "RX9",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+      "retrieved_at": "2026-12-11",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/model/mg-rx9/",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 295,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 295",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 390,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 390",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 1500,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 1500"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 7"
+        },
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | SUV"
+        },
+        "length_mm": {
+          "value": 4983,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4983",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1967,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1967",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1778,
+          "source_url": "https://www.mgmotor.com.eg/model/mg-rx9/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4,983/1,967/1,778",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2915,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2915",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 200,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 200",
+          "unit": "mm"
+        },
+        "fuel_type": {
+          "value": "Hybrid",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | Hybrid"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 65",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "AWD (All-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | AWD (All-Wheel Drive)"
+        },
+        "transmission": {
+          "value": "DHT",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-rx9/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission DHT"
+        },
+        "battery_kwh": {
+          "value": 24.7,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Battery Capacity Kwh | 24٫7"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.mgmotor.com.eg/model/mg-rx9/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rims 20\" Alloy",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "245/50 R20",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-rx9/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires 245/50 R20"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 295"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-rx9/0f72e910ed79",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 390"
+        },
+        "kerb_weight_kg": {
+          "value": 2160,
+          "source_url": "https://www.mgmotor.com.eg/model/mg-rx9/",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Kerb weight (kg) 2160",
+          "unit": "kg"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "boot_capacity_l",
+        "displacement_l",
+        "drivetrain_code",
+        "electrification",
+        "engine_description",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ],
+  "catalog_note": "صفحة MG مصر تعرض فئة واحدة PHEV: 295 حصانًا، 390 نيوتن متر، ناقل DHT، مدى 1,000 كم، ارتفاع 1,778 مم وإطارات 245/50 R20، وزن 2,160 كجم. مرجع Contactcars كان يذكر 1,786 مم و255/45 R20 وeCVT ومدى 1,100 كم، فاعتمدت صفحة الوكيل. المقاعد 7 والخلوص 200 مم من Contactcars."
+}

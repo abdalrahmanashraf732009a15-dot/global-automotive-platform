@@ -162,7 +162,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -172,7 +178,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["SC-GL-2.7L-4X4 MT"]
+      "trim_list": [
+        "SC-GL-2.7L-4X4 MT"
+      ]
     },
     {
       "name": "SC-GL-DSL 2.8L-4X4 MT",
@@ -324,7 +332,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -334,7 +348,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["SC-GL-DSL 2.8L-4X4 MT"]
+      "trim_list": [
+        "SC-GL-DSL 2.8L-4X4 MT"
+      ]
     },
     {
       "name": "SC-GL- DSL 2.8L-4X4 AT",
@@ -486,7 +502,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -496,7 +518,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["SC-GL- DSL 2.8L-4X4 AT"]
+      "trim_list": [
+        "SC-GL- DSL 2.8L-4X4 AT"
+      ]
     },
     {
       "name": "DC-GL 2.7L- 4X4 MT",
@@ -648,7 +672,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -658,7 +688,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DC-GL 2.7L- 4X4 MT"]
+      "trim_list": [
+        "DC-GL 2.7L- 4X4 MT"
+      ]
     },
     {
       "name": "DC- SGLX -2.7L- 4X4 AT",
@@ -810,7 +842,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -820,7 +858,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DC- SGLX -2.7L- 4X4 AT"]
+      "trim_list": [
+        "DC- SGLX -2.7L- 4X4 AT"
+      ]
     },
     {
       "name": "DC- Premium - 4.0L - 4X4 AT",
@@ -972,7 +1012,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -982,7 +1028,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DC- Premium - 4.0L - 4X4 AT"]
+      "trim_list": [
+        "DC- Premium - 4.0L - 4X4 AT"
+      ]
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 MT",
@@ -1134,7 +1182,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -1144,7 +1198,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DC-GL-DSL 2.8L-4X4 MT"]
+      "trim_list": [
+        "DC-GL-DSL 2.8L-4X4 MT"
+      ]
     },
     {
       "name": "DC-GL-DSL 2.8L-4X4 AT",
@@ -1296,7 +1352,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -1308,10 +1370,15 @@
       "notes": [
         "merged with the row published as 'DC-GLX-DSL 2.8L-4X4 AT': same engine, transmission, drivetrain and dimensions"
       ],
-      "trim_list": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"],
+      "trim_list": [
+        "DC-GL-DSL 2.8L-4X4 AT",
+        "DC-GLX-DSL 2.8L-4X4 AT"
+      ],
       "merge_provenance": {
         "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["DC-GLX-DSL 2.8L-4X4 AT"],
+        "absorbed_rows": [
+          "DC-GLX-DSL 2.8L-4X4 AT"
+        ],
         "inherited_fields": [],
         "identity_matched_on": [
           "engine",
@@ -1331,7 +1398,10 @@
             "dropped_row": "DC-GLX-DSL 2.8L-4X4 AT"
           }
         ],
-        "trims": ["DC-GL-DSL 2.8L-4X4 AT", "DC-GLX-DSL 2.8L-4X4 AT"]
+        "trims": [
+          "DC-GL-DSL 2.8L-4X4 AT",
+          "DC-GLX-DSL 2.8L-4X4 AT"
+        ]
       }
     },
     {
@@ -1484,7 +1554,13 @@
         "price_max",
         "price_currency"
       ],
-      "not_recorded": ["electrification"],
+      "not_recorded": [
+        "battery_kwh",
+        "electrification",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ],
       "measurement_definition": {
         "power_hp": "engine output (engine output)",
         "torque_nm": "engine torque (engine torque)",
@@ -1494,7 +1570,9 @@
         "height_mm": "overall height"
       },
       "notes": [],
-      "trim_list": ["DC-SGLX-DSL 2.8L-4X4 AT"]
+      "trim_list": [
+        "DC-SGLX-DSL 2.8L-4X4 AT"
+      ]
     }
   ],
   "needs_second_source": [

@@ -1,0 +1,114 @@
+{
+  "id": "tiggo-9",
+  "make": "chery",
+  "model": "Tiggo 9",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/tiggo-9",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "PHEV",
+      "fields": {
+        "torque_nm": {
+          "value": 440,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Torque (NM/ RPM) 440",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L T Torque (NM/ RPM) 440"
+        },
+        "wheelbase_mm": {
+          "value": 2800,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4810 Width (mm) 1925 Wheelbase (mm) 2800 Fuel Tank Capacity (L) 70 Cargo Volume (L) 143-448",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4810 Width (mm) 1925 Wheelbase (mm) 2800 Fuel Tank Capacity (L) 70 Cargo Volume (L) 143-448",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 143,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4810 Width (mm) 1925 Wheelbase (mm) 2800 Fuel Tank Capacity (L) 70 Cargo Volume (L) 143-448",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ESP وABS وEBD",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-10",
+          "evidence": "ABS (Antilock Braking System) S"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chery/tiggo-9.json",
+      "superseded_sources": [
+        "https://www.chery-eg.com/en/car/tiggo-9"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

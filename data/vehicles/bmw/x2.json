@@ -1,0 +1,157 @@
+{
+  "id": "x2",
+  "make": "bmw",
+  "model": "X2",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الصفحة تعرض سطرين للقوة لنفس الفئة: 213 كيلوواط في الملخص و125 كيلوواط في القدرة الاسمية للمحرك؛ اعتمدت القدرة الاسمية للمحرك 125 كيلوواط (170 حصانًا) مع محرك كهربائي مساعد. عدد المقاعد غير مذكور صراحة.",
+  "variants": [
+    {
+      "name": "X2 sDrive18i M Sport",
+      "fields": {
+        "engine_description": {
+          "value": "1,499 سم³، 3 أسطوانات، بنزين تيربو مع هجين خفيف 48 فولت",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3: 1,499"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Nominal power in kW (hp)/1/min: 125 (170)/4,700–6,500",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Nominal power in kW (hp)/1/min: 125 (170)/4,700–6,500"
+        },
+        "torque_nm": {
+          "value": 280,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Nominal torque in Nm/1/min: 280/1,500–4,400",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Nominal torque in Nm/1/min: 280/1,500–4,400"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 7 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "7-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4554,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,554 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,845 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1590,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,590 mm",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2692,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,692",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1645,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 5: 1,645",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 515,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 515–1,400",
+          "unit": "L"
+        },
+        "top_speed_kph": {
+          "value": 213,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h: 213",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 0.9,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh: 0.9",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x2.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

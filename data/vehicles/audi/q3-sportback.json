@@ -1,0 +1,120 @@
+{
+  "id": "q3-sportback",
+  "make": "audi",
+  "model": "Q3 Sportback",
+  "market": "Egypt",
+  "body_style_note": "SUV كوبيه",
+  "sources": [
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الكتيّب يعرض الجدول الميكانيكي نفسه لفئتين (35 TFSI، 1.4 لتر، 150 حصانًا، 250 نيوتن متر، S tronic 6 سرعات). سعة الخزان 58 لترًا والصندوق 530 لترًا. لا يذكر الكتيّب أبعادًا خارجية ولا وزنًا ولا سعرًا.",
+  "variants": [
+    {
+      "name": "35 TFSI",
+      "fields": {
+        "engine_description": {
+          "value": "1.4 لتر تيربو، 35 TFSI",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Q3 Sportback (35 TFSI) (1.4T)"
+        },
+        "displacement_cc": {
+          "value": 1395,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Capacity 1395cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Output 110kW (150hp)/5000-6000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Output 110kW (150hp)/5000-6000 rpm"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque 250 Nm/1500-3500 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Torque 250 Nm/1500-3500 rpm"
+        },
+        "transmission": {
+          "value": "S tronic، 6 سرعات",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Gearbox 6-speed S tronic"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 9.2,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration 0-100 km/h in 9.2 sec",
+          "unit": "s"
+        },
+        "fuel_tank_l": {
+          "value": 58,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Capacity 58L",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 530,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Trunk Capacity 530L",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "battery_kwh",
+        "body_style",
+        "cylinders",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Real device measurement sheet
 
+> **خلاصة عربية:** جدول قياس جهاز حقيقي فارغ يملؤه المالك من لوحة القياس، وقاعدة القبول/الرفض المقترحة التي تنتظر بياناته.
+
 **OWNER TO FILL — nothing here is measured yet.** Every empty cell is filled by the owner on a real device using the `/studio?measure=1` panel. Emulated numbers do not go in this table.
 
 How to fill it: open the preview URL on the device, add `?measure=1` to the address, wait 20 seconds, tap "Copy row for the sheet", paste into the row (or send it back). One row per device per model.

@@ -1,5 +1,7 @@
 # Database ERD v2.0
 
+> **خلاصة عربية:** صفحات مخطط ERD v2.0: مصدره، وأي صفحة تغيّرت بعد إضافة auth_sessions، وكيف تقرأ المخطط الكامل، وملاحظة عدد الجداول والفحص البصري.
+
 Source: `DATABASE_ERD_v2.0.dbml` (Stage 01 `DATABASE_ERD_v1.3.1.dbml` + the one Stage 02
 schema change: `auth_sessions`, migration 0002, decision D-02-03). Rendered with
 graphviz 2.43.0 (the same generator and version as the Stage 01 pages) on 2026-12-03.

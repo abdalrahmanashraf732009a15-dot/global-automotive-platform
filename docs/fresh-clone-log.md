@@ -1,5 +1,7 @@
 # Fresh-clone run log (P5a)
 
+> **خلاصة عربية:** سجل تشغيل نسخة نظيفة: الخطوات والأزمنة، ومشاكل README التي وُجدت وأُصلحت، وإثبات docker compose، وويندوز وماك، وpnpm doctor.
+
 Date: 2026-12-03. Environment: Linux sandbox (Ubuntu userland, Node 22.23.5), clean
 directory `/tmp/fresh`, fresh clone of branch `fix/stage-02-1`, no pre-existing
 node_modules. The README first-run steps were followed verbatim. Total command time:

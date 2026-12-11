@@ -1,5 +1,7 @@
 # Design notes (Stage 02)
 
+> **خلاصة عربية:** ملاحظات تصميم المرحلة 02: الموكابات اتجاه فقط، ومسار الحساب والإدارة لمرحلة لاحقة، والخطوط والألوان، وتغيير لون الزر، وقواعد RTL.
+
 Mockups (screens 01-12 and images 13-21) are design direction only. Cars in them are placeholders. Screens 07-12 (parts, garage, community, compare, admin) are outside Stage 02 and are not built.
 
 ## Admin console (later stage)

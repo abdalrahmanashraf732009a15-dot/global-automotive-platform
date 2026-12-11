@@ -1,5 +1,7 @@
 # Instructions
 
+> **خلاصة عربية:** مخرَج فشل Playwright لاختبار studio-fallback عند تعطيل WebGL: نص الخطأ، ولقطة شجرة الصفحة، ومصدر الاختبار.
+
 - Following Playwright test failed.
 - Explain why, be concise, respect Playwright best practices.
 - Provide a snippet of code with the fix, if possible.

@@ -1,5 +1,7 @@
 # The #49 / #56 evidence tree: what it produced, what still means anything, where it belongs
 
+> **خلاصة عربية:** ماذا أنتجت شجرة أدلة #49 و#56، وما بقي منها ذا معنى، وأين انتقل: مصير كل ملف ومكانه الحالي.
+
 T3.3. Both PRs merged into `feat/s04-studio-compare-fitment`, not into `main`: #49 at `8449637`
 (head `b6ade1d`) and #56 at `d63a2ec` (head `f2ac3ca`). Neither tree is on `main` today, and PR #61,
 the studio stack replayed onto main, does not carry either: its head `777a192` has 72 files under

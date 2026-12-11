@@ -1,5 +1,7 @@
 # 3D quality versions: Low / Medium / High (P8b)
 
+> **خلاصة عربية:** مستويات جودة الموديل Low/Medium/High بعد إعادة التسمية، وقياسات المثلثات وحجم الملف والنسيج لكل موديل.
+
 The three quality versions are named Low / Medium / High everywhere (files and
 studio UI). They were previously called LOD 2 / LOD 1 / LOD 0. Mapping:
 High = former LOD 0, Medium = former LOD 1, Low = former LOD 2.

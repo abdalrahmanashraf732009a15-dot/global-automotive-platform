@@ -1,5 +1,7 @@
 # Changelog entry draft for v0.2.0
 
+> **خلاصة عربية:** مسودة بند تغييرات الإصدار v0.2.0 بترتيب الدمج، لم تُعتمد ولم يُنشأ لها tag، ولا تغيّر CHANGELOG الرئيسي.
+
 Status: DRAFT. NOT APPROVED. No tag exists. The main `CHANGELOG.md` is not changed by this
 file. The existing `CHANGELOG.md` section `0.2.0 (unreleased, 2026-12-03)` covers Stage 02;
 at tag time that heading is replaced by the one below and its content is kept under

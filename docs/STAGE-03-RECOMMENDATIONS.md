@@ -1,5 +1,7 @@
 # Stage 03 recommendations (PROPOSED)
 
+> **خلاصة عربية:** ثماني توصيات مقترحة للمرحلة 03 مرتّبة بالأولوية، من اختبار الأداء على أجهزة حقيقية إلى قرارات المالك المعلّقة.
+
 Re-ranked 2026-12-03 (Stage 02.1): the former items 4 (fonts) and 5 (CI coverage for web, Storybook, axe, Lighthouse) are DONE in Stage 02 and removed. Fonts shipped as Cairo 3.130, Inter 4.001 and Space Grotesk 2.000, self-hosted with OFL-1.1 records; Barlow was dropped after the A/B review. CI now covers all of it.
 
 1. **Real-device 3D test first.** Run `/studio` on one Android phone, one iPhone and one laptop; record fps and load time in `docs/measurements`. Decide go/no-go for 3D on that data.

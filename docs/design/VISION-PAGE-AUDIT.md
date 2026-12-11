@@ -1,5 +1,7 @@
 # VISION page audit — the 12 reference pages, element by element
 
+> **خلاصة عربية:** تدقيق صفحة بصفحة وعنصرًا بعنصر للصفحات المرجعية الاثنتي عشرة، مع حالة كل عنصر (مطابق، مختلف، ناقص، موقوف) وقرارات المالك المجمّعة.
+
 Source of truth: `VISION-design-reference.pdf` (12 pages, 1344x756 each). Every row
 below was checked against a render of the design page and a screenshot of the
 built page at 1440. Status values: **match**, **differs**, **missing**, **blocked**

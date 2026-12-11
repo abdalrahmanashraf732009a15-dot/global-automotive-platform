@@ -1,5 +1,7 @@
 # Car images: options, licences, cost
 
+> **خلاصة عربية:** خطة مقترحة لصور السيارات: ما يحتاجه الموقع، وأربعة خيارات ترخيص وتكلفة، والتوصية، وما هو مستبعد صراحة.
+
 Status: PROPOSED. Nothing here is approved, and no image goes into the site until the owner
 confirms an option. Prepared 4 Dec 2026.
 

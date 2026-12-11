@@ -1,5 +1,7 @@
 # Incident checklist
 
+> **خلاصة عربية:** قائمة تصرف عند عطل: ما الذي سقط فعلًا، ومتى بدأ، وما تغيّر قبله، وحالة القاعدة والقرص والذاكرة، مرتبة من أعلى لأسفل.
+
 Use this when something is down or behaving strangely. Work top to bottom; write
 down what you see at each step. Do not skip the "what changed" question.
 

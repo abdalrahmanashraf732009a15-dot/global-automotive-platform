@@ -1,5 +1,7 @@
 # Clean-clone verification (Stage 03, J7)
 
+> **خلاصة عربية:** تحقق نسخة نظيفة في المرحلة 03: كل أمر شُغّل على clone جديد مع نتيجته، وأسرار محجوبة.
+
 Run on 2026-12-04 in a Linux sandbox (Node 22.23.5, pnpm 10.9.0) from a fresh
 `git clone --branch feat/s03-j7-assurance` of commit `680aaad` into `/tmp/clean`,
 no pre-existing `node_modules`, an empty PostgreSQL 16 database `gap_clean`, and

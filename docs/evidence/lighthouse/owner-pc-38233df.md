@@ -1,5 +1,7 @@
 # Lighthouse, eight URLs, owner's PC, build 38233df
 
+> **خلاصة عربية:** صف مستقل: قراءات Lighthouse الثمانية على جهاز المالك (ويندوز، WebGL برمجي) لبناء محدد، لا تُقرأ كحكم على أي صفحة.
+
 - Head: `38233df00dced01187f95b41c0c6ee45e0f7971c`
 - CI run: `none - measured on the owner's machine, not in CI` (job `none`)
 - Build line `GAP_BUILD_SHA`: not applicable; the measured build is the head above, as the source file names it.

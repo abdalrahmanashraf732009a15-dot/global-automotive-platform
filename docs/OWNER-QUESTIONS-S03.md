@@ -1,3 +1,5 @@
+> **خلاصة عربية:** الأسئلة المفتوحة للمالك من المرحلة 03: غياب جدول بلاغات للمستخدمين في المخطط، وجواب صريح عن الحسابات التي أُنشئت في المرحلتين 02 و03.
+
 ## J5 - Moderation: no user-report/flag table in schema v1.3.1
 
 What blocks: the moderation queue can only act on content that already exists

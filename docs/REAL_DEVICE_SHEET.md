@@ -1,5 +1,7 @@
 # Real-device 3D measurement sheet (Stage 03)
 
+> **خلاصة عربية:** ورقة قياس الاستوديو على أجهزة حقيقية في المرحلة 03: خطوات القياس على أندرويد وآيفون ولابتوب، وتسع جولات مسجّلة على جهاز المالك فقط.
+
 Emulated numbers cannot prove real GPU performance (the Stage 02 spike got 1
 to 54 fps in software rendering). This sheet is how the owner collects the real
 numbers on three devices: an Android phone, an iPhone (Safari) and a laptop.

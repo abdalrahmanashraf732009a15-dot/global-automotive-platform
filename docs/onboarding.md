@@ -1,6 +1,6 @@
 # Onboarding — your first week on VISION
 
-**بالعربي:** ست خطوات لأي مطور أو مسؤول جديد: افهم المشروع، اقرأ القيود، جهّز بيئتك، افهم الحالة الحقيقية، اختار مهمة، وبعدين ابعت PR. كل خطوة بتقولك تقرا إيه وتشغّل إيه وإزاي تعرف إنك خلّصتها.
+> **خلاصة عربية:** ست خطوات لأي مطور أو مسؤول جديد: افهم المشروع، اقرأ القيود، جهّز بيئتك، افهم الحالة الحقيقية، اختار مهمة، وبعدين ابعت PR. كل خطوة بتقولك تقرا إيه وتشغّل إيه وإزاي تعرف إنك خلّصتها.
 
 Six steps, in order. Each one names what to read, what to run, and how you know you are done. Do not skip step 2: the rules in it are the reason the project exists in its current shape.
 

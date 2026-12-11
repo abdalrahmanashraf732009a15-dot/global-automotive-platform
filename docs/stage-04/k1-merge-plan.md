@@ -1,5 +1,7 @@
 # K1 merge plan and record
 
+> **خلاصة عربية:** خطة وسجل دمج K1: ترتيب الثمانية PRs بدمج merge commit، وطريقة كل PR، ومعالجة التعارضات، والتراجع، والمخاطر المعروفة.
+
 Status: NOT APPROVED. Stage acceptance is the owner's alone. This file was first written
 before the first merge. It is updated here with facts that were already reported. Anything
 not proven is marked UNVERIFIED.

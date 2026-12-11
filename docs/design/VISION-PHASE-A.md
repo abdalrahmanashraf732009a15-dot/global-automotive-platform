@@ -1,5 +1,7 @@
 # VISION Phase A — identity, design system, footer, UI states
 
+> **خلاصة عربية:** ما تغيّر في المرحلة A: الرموز التصميمية، وتوحيد الاسم VISION، والتذييل الواحد، وحالات التحميل والخطأ، والصفحات المعلوماتية، وبوابات التباين.
+
 Branch `feat/vision-phase-a`, from `main` at `5499487`. Nothing merged, nothing deployed.
 
 ## What changed

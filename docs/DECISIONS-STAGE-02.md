@@ -1,5 +1,7 @@
 # Decisions and assumptions, Stage 02
 
+> **خلاصة عربية:** قرارات وافتراضات المرحلة 02 بأرقام ثابتة: لون الزر الأساسي، ومصدر المخطط، وجدول auth_sessions، وأداة الترحيل، ومستوى المحتوى في البيانات التجريبية.
+
 Status: NOT APPROVED. The owner approves or changes each of these. IDs are stable.
 
 ## Changed Stage 01 decisions (one paragraph each)

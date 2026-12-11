@@ -1,5 +1,7 @@
 # Automotive glossary: terms that stay in English in the Arabic UI
 
+> **خلاصة عربية:** قائمة المصطلحات التي تبقى لاتينية في الواجهة العربية، وما لا يُنقل حرفيًا، وقواعد عزل الاتجاه (bidi).
+
 Standard 6 of the reviewer's product standards: never invent or literally translate brand,
 model, generation, trim, part or automotive terms. In the Arabic interface these stay in
 Latin script, and every one of them must be isolated with a `bdi` element or `dir="ltr"`

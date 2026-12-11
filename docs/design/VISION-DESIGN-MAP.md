@@ -1,5 +1,7 @@
 # VISION design map — the 12 reference pages and the routes that carry them
 
+> **خلاصة عربية:** خريطة صفحات مرجع VISION الاثنتي عشرة: أي مسار في المستودع يحمل كل صفحة، وحالة كل صفحة الآن، والتعارضات التي تحتاج كلمة المالك.
+
 Source: `VISION-design-reference.pdf`, 12 pages, each one a 1344x756 image with no text
 layer. Page order confirmed by reading every page.
 

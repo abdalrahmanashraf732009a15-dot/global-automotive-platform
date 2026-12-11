@@ -1,5 +1,7 @@
 # Performance gate: what is measured and how the verdict is reached
 
+> **خلاصة عربية:** سياسة بوابة الأداء: ما يُقاس في كل PR، ولماذا تُحتسب الزيارة الأولى، وكيف تُحسب النتيجة، وما المطلوب للنجاح.
+
 The Lighthouse gate in `.github/workflows/ci.yml` (job "axe WCAG 2.2 (app + Storybook) and Lighthouse CI", step "Lighthouse CI ...") runs the URLs in `apps/web/lighthouse.config.json` on every pull request. This file states what it measures and how it decides, so a reader does not have to infer it from the script.
 
 ## The first visit is measured

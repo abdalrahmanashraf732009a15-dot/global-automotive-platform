@@ -1,6 +1,6 @@
 # Baseline audit — GLOBAL AUTOMOTIVE PLATFORM at main `8e9e408`
 
-**خلاصة بالعربية:** هذا الملف يسجّل حالة المشروع عند `8e9e408` كما قيست فعلًا في هذه المراجعة، لا كما هو مكتوب في أي تقرير سابق. كل رقم فيه مأخوذ من أمر شُغّل أو من رد واجهة GitHub، وكل ما لم يُقس يسجَّل على أنه غير متحقق. المهمة توثيقية فقط: لا كود، ولا قاعدة بيانات، ولا migrations، ولا تغيير في CI أو شروط الاختبار.
+> **خلاصة عربية:** هذا الملف يسجّل حالة المشروع عند `8e9e408` كما قيست فعلًا في هذه المراجعة، لا كما هو مكتوب في أي تقرير سابق. كل رقم فيه مأخوذ من أمر شُغّل أو من رد واجهة GitHub، وكل ما لم يُقس يسجَّل على أنه غير متحقق. المهمة توثيقية فقط: لا كود، ولا قاعدة بيانات، ولا migrations، ولا تغيير في CI أو شروط الاختبار.
 
 - **Baseline head:** `8e9e408f36b44fb85272e7cbce841f0ea1c48034` (verified with `git rev-parse origin/main` and `gh` against the repository, 2026-12-06 13:06 EET)
 - **Branch of this audit:** `docs/management-baseline-audit`, cut from that head. Nothing on `main` was touched.

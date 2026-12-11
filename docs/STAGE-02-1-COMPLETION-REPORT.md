@@ -1,5 +1,7 @@
 # Stage 02.1 completion report
 
+> **خلاصة عربية:** تقرير إتمام المرحلة 02.1: جدول ادعاء مقابل دليل لكل ما بُني في جولة الإصلاح P1–P8، وما هو مقيس وما هو محاكى وما بقي غير متحقق.
+
 **Status: NOT APPROVED. Owner decides.**
 
 Consolidated PR: [#13](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/pull/13) (branch `fix/stage-02-1` into `main`; supersedes the stacked #9-#12). Final head: the tip of `fix/stage-02-1` (the commit that adds this file; the green CI run id for that SHA is delivered with this report's delivery message, and is visible under the repo's Actions tab).

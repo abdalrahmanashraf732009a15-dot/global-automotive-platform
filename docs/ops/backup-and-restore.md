@@ -1,5 +1,7 @@
 # Backup and restore a local database
 
+> **خلاصة عربية:** نسخ قاعدة البيانات واستعادتها بـpg_dump وpg_restore، مع قاعدة تطابق إصدار العميل والسيرفر، وخطوات التحقق من الاستعادة.
+
 Plain `pg_dump` / `pg_restore` against the database in `DATABASE_URL`. Works the
 same against a local PostgreSQL 16 and a hosted one.
 

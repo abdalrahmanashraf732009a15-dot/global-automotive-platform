@@ -1,6 +1,6 @@
 # PR backlog register — all open pull requests at main `8e9e408`
 
-**خلاصة بالعربية:** هذا سجل لكل Pull Request مفتوح وقت المراجعة، عددها 14، وكل حقل فيه مأخوذ من واجهة GitHub نفسها لا من الذاكرة: الرقم، العنوان، الفرع الأساسي، فرع التعديل، هل هو Draft، هل هو قابل للدمج، هل تغييره موجود فعلًا في main، هل يعتمد على PR آخر، هل يحتاج إعادة بناء، والتوصية. لم أغلق أي PR ولم أعدّل أي واحد منها، والتوصية مقترح للمراجع والمالك فقط.
+> **خلاصة عربية:** هذا سجل لكل Pull Request مفتوح وقت المراجعة، عددها 14، وكل حقل فيه مأخوذ من واجهة GitHub نفسها لا من الذاكرة: الرقم، العنوان، الفرع الأساسي، فرع التعديل، هل هو Draft، هل هو قابل للدمج، هل تغييره موجود فعلًا في main، هل يعتمد على PR آخر، هل يحتاج إعادة بناء، والتوصية. لم أغلق أي PR ولم أعدّل أي واحد منها، والتوصية مقترح للمراجع والمالك فقط.
 
 **Method.** `gh pr list --state open --limit 100 --json …` returned 14 PRs. For each one, "change already in main" is `git merge-base --is-ancestor <head OID> origin/main` (yes means the branch's commits are contained in main). "Commits behind main" is the GitHub compare API `main...<head>` (`behind_by`). "Depends on another PR" is read from the PR's base branch and its body, and the base branch is named in the table. Nothing here was measured from memory or from an earlier report.
 

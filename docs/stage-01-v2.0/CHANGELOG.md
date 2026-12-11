@@ -1,5 +1,7 @@
 # CHANGELOG
 
+> **خلاصة عربية:** سجل تغييرات حزمة المرحلة 01 من v1.0 حتى v1.3.1: كل تصحيح بإصداره وتاريخه وسببه، والسطور القديمة تحتفظ بحالة تاريخها.
+
 ## Cleanup at the start of Stage 02 (2026-12-03)
 
 - README and completion report: status now "Stage 01 approved by the owner" (was "NOT approved / Stage 02 not started").

@@ -1,5 +1,7 @@
 # Home page image log
 
+> **خلاصة عربية:** سجل صور الصفحة الرئيسية: مصدر الحقوق كإقرار من المالك لا كترخيص متحقَّق، وملفات كل صورة وأحجامها وأين تُستخدم.
+
 Status as of 2026-12-06, branch feat/ui-06-visual-identity. The machine-readable record is `docs/licenses/images.json`; the licence gate (`pnpm check:licenses`) reads it.
 
 Rights basis: the images are the project owner's own original production. The ownership confirmation came directly from the owner in chat on 2026-12-06: at 21:43 Cairo he answered "اه" to the question whether the hero image was his, and earlier the same day he stated that he made the mockup the card pictures are cut from. That statement has been received. It is his statement, not a proven licence: nothing here is independently verified, there is no legal review and no external document, and licence and commercial use stay UNKNOWN. Presence in the repo is not proof of rights.

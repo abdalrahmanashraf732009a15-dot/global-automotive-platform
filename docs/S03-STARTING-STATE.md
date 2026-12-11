@@ -1,5 +1,7 @@
 # Stage 03 starting state (verified 2026-12-03, ~21:05 EET)
 
+> **خلاصة عربية:** حالة المستودع وقت بدء المرحلة 03 كما تحققت فعلًا: الفروع، والـPRs المفتوحة، والقيود، وقاعدة J1، والفرق الواحد عن نص الأمر.
+
 Verified with `git fetch --all`, `git log --oneline --graph --decorate --all`, and the GitHub PRs API. The master order's "current state" paragraph was checked against reality; one difference found, listed last.
 
 ## Branches

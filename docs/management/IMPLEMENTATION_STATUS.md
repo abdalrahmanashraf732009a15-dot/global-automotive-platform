@@ -1,6 +1,6 @@
 # Implementation status — classified at main `8e9e408`
 
-**خلاصة بالعربية:** كل مكوّن في المشروع مصنَّف هنا بواحد من التصنيفات الستة التي طلبتها. التصنيف مبني على دليل: ملف يُقرأ، أو اختبار شُغّل، أو وظيفة CI خضراء على نفس هذا الـcommit. وأي مكوّن لم يوجد له دليل على أنه يعمل مكتوب عليه **UNVERIFIED**، وليس IMPLEMENTED. لا يوجد في هذا الملف أي رقم أو سلوك لم أقسه أو لم أقرأه في الملف المذكور بجانبه.
+> **خلاصة عربية:** كل مكوّن في المشروع مصنَّف هنا بواحد من التصنيفات الستة التي طلبتها. التصنيف مبني على دليل: ملف يُقرأ، أو اختبار شُغّل، أو وظيفة CI خضراء على نفس هذا الـcommit. وأي مكوّن لم يوجد له دليل على أنه يعمل مكتوب عليه **UNVERIFIED**، وليس IMPLEMENTED. لا يوجد في هذا الملف أي رقم أو سلوك لم أقسه أو لم أقرأه في الملف المذكور بجانبه.
 
 Baseline: `8e9e408f36b44fb85272e7cbce841f0ea1c48034`. The CI evidence for every "green in CI" below is run **47629088136** on this head (all eight jobs success). Where I ran something myself in this audit, it says **RAN HERE** with the output. Where the only evidence is that a file exists, it says **READ**, and the classification is held to what a file can prove.
 

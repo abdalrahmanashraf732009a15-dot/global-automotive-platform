@@ -191,6 +191,44 @@
         "ground_clearance_mm",
         "tyre_size",
         "wheel_size_in"
+      ],
+      "equipment": [
+        {
+          "value": "Genuine leather power and heated seats",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Lane Departure Prevention",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Electric sunroof",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "18 inch alloy wheels",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Blind Spot Warning and Cross Traffic Alert",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Intelligent Cruise Control",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        }
       ]
     }
   ],
@@ -212,6 +250,11 @@
       "price_min": null,
       "price_max": null,
       "price_currency": null
+    },
+    "tekna_grade": {
+      "state": "missing_from_record",
+      "checked_at": "2026-12-11",
+      "note": "The Nissan Egypt page lists a Tekna grade (EGP 2,500,000: e-4ORCE all-wheel drive, 7 seats, 19-inch alloys, twin 12.3-inch screens, hands-free power tailgate, 3D Around View Monitor). The catalog shows it but this record has only the Acenta grade; the Tekna grade still needs to be read and recorded here."
     }
   },
   "needs_second_source": [

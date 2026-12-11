@@ -2,1404 +2,518 @@
   "id": "x-trail",
   "make": "nissan",
   "model": "X-Trail",
-  "market": "Saudi Arabia",
+  "market": "Egypt",
   "sources": [
     {
-      "url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-      "retrieved_at": "2026-12-11",
-      "publisher": "المصنّع / الوكيل الرسمي",
-      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+      "url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+      "retrieved_at": "2026-12-04",
+      "publisher": "Nissan Egypt (en.nissan.com.eg)",
+      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
     }
   ],
   "variants": [
     {
-      "name": "S 2WD 5 Seats",
+      "name": "Acenta Premium",
       "fields": {
         "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
+          "value": "Petrol / Electric",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol / Electric"
         },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Engine capacity, cc 1,498",
+          "unit": "cc"
         },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "No. of cylinders, configuration 3, in line"
+        },
+        "power_ps": {
+          "value": 204,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. engine power, PS (kW) @ rpm 204 (150) @ 4,600",
+          "unit": "PS"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 330 @ 2,400 - 4,400",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. torque, Nm @ rpm 330 @ 2,400 - 4,400"
         },
         "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
+          "value": "Automatic",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission type Automatic"
         },
         "drivetrain": {
-          "value": "Front-Wheel Drive (FWD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Front-Wheel Drive (FWD)"
+          "value": "2WD",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain 2WD"
         },
         "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
+          "value": 4680,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall length, mm 4,680",
+          "unit": "mm"
         },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
+        "width_with_mirrors_mm": {
+          "value": 2065,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall width with mirrors, mm 2,065",
+          "unit": "mm"
         },
         "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
+          "value": 1695,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Overall height, mm 1,695",
+          "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Wheelbase, mm 2,705",
+          "unit": "mm"
         },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel tank capacity, litres 55",
+          "unit": "L"
+        },
+        "kerb_weight_kg": {
+          "value": 1729,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Kerb Weight (min - max), kg 1,729 - 1,756",
+          "unit": "kg"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 9.4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Acceleration 0 - 100 kph, sec 9.4",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Max. speed, Kph 170",
+          "unit": "km/h"
+        },
+        "transmission_code": {
+          "value": "at",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Transmission type Automatic",
+          "derived_from": "transmission"
+        },
+        "drivetrain_code": {
+          "value": "fwd",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Drivetrain 2WD",
+          "derived_from": "drivetrain"
+        },
+        "electrification": {
+          "value": "hybrid",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Fuel Type Petrol / Electric",
+          "derived_from": "fuel_type"
+        },
+        "boot_capacity_l": {
+          "value": 575,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-04",
+          "evidence": "Luggage capacity 5 seats version (Seats Up), litres 575",
+          "unit": "L",
+          "source_type": "primary_page",
+          "filled_by": "D7",
+          "note": "the page also prints 485 for the 7-seat version and 1,396 / 1,298 with the seats folded; the row is the 5-seat grade, so 575 is recorded"
         },
         "seats": {
           "value": 5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 5"
+          "evidence": "SPECIFICATIONS | Seating capacity | 5"
         },
-        "fuel_consumption_km_per_l": {
-          "value": 16.2,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "tyre_size": {
+          "value": "235/60 R18",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 16.2"
+          "evidence": "WHEELS / TYRES | Wheel dimensions | 235 / 60 R18"
         },
-        "kerb_weight_kg": {
-          "value": 1528,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,528"
+          "evidence": "WHEELS / TYRES | Wheel Size | 18\"",
+          "unit": "in"
         },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "ground_clearance_mm": {
+          "value": 204,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
+          "evidence": "DIMENSIONS & WEIGHTS | Ground clearance | 204",
+          "unit": "mm"
         },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
+          "evidence": "DIMENSIONS & WEIGHTS | Overall width | 1840",
+          "unit": "mm"
         }
       },
       "unavailable": [
         "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
+        "displacement_l",
+        "engine_description",
+        "power_hp",
+        "power_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
+        "fuel_consumption_km_per_l",
         "model_year",
         "price_min",
         "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
+        "price_currency"
+      ],
+      "measurement_definition": {
+        "power_ps": "engine output",
+        "torque_nm": "engine torque (engine torque)",
+        "fuel_tank_l": "published tank capacity for that body",
+        "length_mm": "overall length",
+        "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
+        "height_mm": "overall height",
+        "wheelbase_mm": "wheelbase"
+      },
+      "notes": [],
+      "unavailable_reason": {
+        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+      },
+      "trim_list": [
+        "Acenta Premium"
+      ],
+      "not_recorded": [
         "battery_kwh"
       ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-S_2WD_5_SEATS، النسخة 60225-S_2WD_5_SEATS/S2WD5S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
+      "equipment": [
+        {
+          "value": "Genuine leather power and heated seats",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Lane Departure Prevention",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Electric sunroof",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "18 inch alloy wheels",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Blind Spot Warning and Cross Traffic Alert",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        },
+        {
+          "value": "Intelligent Cruise Control",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "grade highlight list for Acenta"
+        }
+      ]
     },
     {
-      "name": "S 4WD 5 Seats",
+      "name": "Tekna",
       "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "engine_description": {
+          "value": "3-cylinder 1477-1497 cc petrol e-POWER, front motor 201 hp and rear motor 134 hp",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
+          "evidence": "ENGINE & PERFORMANCE | Maximum power | 201 (FR) / 134 (RR) | 211 Combined"
         },
         "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": 1.5,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
+          "evidence": "ENGINE & PERFORMANCE | Engine displacement | 1477-1497",
+          "unit": "L"
         },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
+          "evidence": "ENGINE & PERFORMANCE | Number of cylinders | 3"
         },
-        "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
+          "evidence": "ENGINE & PERFORMANCE | e-POWER petrol engine"
         },
-        "drivetrain": {
-          "value": "Intelligent All-Wheel Drive (4WD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "electrification": {
+          "value": "Hybrid (e-POWER, series hybrid)",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Intelligent All-Wheel Drive (4WD)"
-        },
-        "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
-        },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
-        },
-        "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
-        },
-        "wheelbase_mm": {
-          "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
-        },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 5"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 15.6,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.6"
-        },
-        "kerb_weight_kg": {
-          "value": 1589,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,589"
+          "evidence": "POWERTRAINS | e-POWER description"
         },
         "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": 211,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
+          "evidence": "ENGINE & PERFORMANCE | Maximum power | 211 Combined",
           "unit": "hp"
         },
         "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": "combined",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
+          "evidence": "Maximum power | 211 Combined"
         },
         "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": 525,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
+          "evidence": "ENGINE & PERFORMANCE | Maximum torque | 330 / 195 | 525 Combined",
           "unit": "Nm"
         },
         "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": "combined",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-S_4WD_5_SEATS، النسخة 60225-S_4WD_5_SEATS/S4WD5S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
-    },
-    {
-      "name": "S 4WD 7 Seats",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
-        },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
+          "evidence": "Maximum torque | 525 Combined"
         },
         "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": "REDUCE",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
+          "evidence": "SPECIFICATIONS | Transmission | REDUCE"
+        },
+        "transmission_code": {
+          "value": "reduce",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "SPECIFICATIONS | Transmission | REDUCE"
         },
         "drivetrain": {
-          "value": "Intelligent All-Wheel Drive (4WD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": "AWD (e-4ORCE)",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Intelligent All-Wheel Drive (4WD)"
+          "evidence": "ENGINE & PERFORMANCE | Drive Wheels | AWD"
+        },
+        "drivetrain_code": {
+          "value": "awd",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "ENGINE & PERFORMANCE | Drive Wheels | AWD"
+        },
+        "top_speed_kph": {
+          "value": 180,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "ENGINE & PERFORMANCE | Top speed | 180",
+          "unit": "km/h"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.2,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "ENGINE & PERFORMANCE | Acceleration 0-100km | 7.2",
+          "unit": "s"
         },
         "length_mm": {
           "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
+          "evidence": "DIMENSIONS & WEIGHTS | Overall length | 4690",
+          "unit": "mm"
         },
         "width_body_mm": {
           "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
+          "evidence": "DIMENSIONS & WEIGHTS | Overall width | 1840",
+          "unit": "mm"
         },
         "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": 1725,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
+          "evidence": "DIMENSIONS & WEIGHTS | Overall height | 1725",
+          "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
+          "evidence": "DIMENSIONS & WEIGHTS | Wheelbase | 2705",
+          "unit": "mm"
         },
         "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "value": 193,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
+          "evidence": "DIMENSIONS & WEIGHTS | Ground clearance | 193",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "SPECIFICATIONS | Fuel tank capacity | 55",
+          "unit": "L"
         },
         "seats": {
           "value": 7,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 7"
+          "evidence": "SPECIFICATIONS | Seating capacity | 7"
         },
-        "fuel_consumption_km_per_l": {
-          "value": 15.1,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "boot_capacity_l": {
+          "value": 485,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.1"
+          "evidence": "SPECIFICATIONS | Luggage capacity behind 2nd row | 485",
+          "unit": "L"
         },
-        "kerb_weight_kg": {
-          "value": 1687,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "tyre_size": {
+          "value": "235/60 R18",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,687"
+          "evidence": "WHEELS / TYRES | Wheel dimensions | 235 / 60 R18"
         },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
+          "evidence": "WHEELS / TYRES | Wheel Size | 18\"",
+          "unit": "in"
         }
       },
-      "unavailable": [
-        "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-S_4WD_7_SEATS، النسخة 60225-S_4WD_7_SEATS/S4WD7S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
-    },
-    {
-      "name": "SV 2WD 7 Seats",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+      "equipment": [
+        {
+          "value": "LED front and rear lamps",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
+          "evidence": "EXTERIOR / INTERIOR lists | LED front and rear lamps"
         },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        {
+          "value": "Panoramic sunroof",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
+          "evidence": "EXTERIOR / INTERIOR lists | Panoramic sunroof"
         },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        {
+          "value": "Smart keyless entry hands free",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
+          "evidence": "EXTERIOR / INTERIOR lists | Smart keyless entry hands free"
         },
-        "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        {
+          "value": "Roof rails",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
+          "evidence": "EXTERIOR / INTERIOR lists | Roof rails"
         },
-        "drivetrain": {
-          "value": "Front-Wheel Drive (FWD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        {
+          "value": "Power open/close hands-free luggage door",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Front-Wheel Drive (FWD)"
+          "evidence": "EXTERIOR / INTERIOR lists | Power open/close hands-free luggage door"
         },
-        "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        {
+          "value": "18-inch wheels, 235/60 R18 tyres",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
+          "evidence": "EXTERIOR / INTERIOR lists | 18-inch wheels, 235/60 R18 tyres"
         },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
+        {
+          "value": "7 seats",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
-        },
-        "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
-        },
-        "wheelbase_mm": {
-          "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
-        },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 15.9,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.9"
-        },
-        "kerb_weight_kg": {
-          "value": 1603,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,603"
-        },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
+          "evidence": "EXTERIOR / INTERIOR lists | 7 seats"
         }
-      },
-      "unavailable": [
+      ],
+      "unavailable": [],
+      "not_recorded": [
+        "battery_kwh",
         "body_style",
-        "electrification",
         "displacement_cc",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "model_year",
         "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-SV_2WD_7_SEATS، النسخة 60225-SV_2WD_7_SEATS/SV12WD7S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
-    },
-    {
-      "name": "SV 4WD 7 Seats",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
-        },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
-        },
-        "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
-        },
-        "drivetrain": {
-          "value": "Intelligent All-Wheel Drive (4WD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Intelligent All-Wheel Drive (4WD)"
-        },
-        "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
-        },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
-        },
-        "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
-        },
-        "wheelbase_mm": {
-          "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
-        },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 15.1,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.1"
-        },
-        "kerb_weight_kg": {
-          "value": 1687,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,687"
-        },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-SV_4WD_7_SEATS، النسخة 60225-SV_4WD_7_SEATS/SV24WD7S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
-    },
-    {
-      "name": "SV+ 4WD 7 Seats",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
-        },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
-        },
-        "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
-        },
-        "drivetrain": {
-          "value": "Intelligent All-Wheel Drive (4WD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Intelligent All-Wheel Drive (4WD)"
-        },
-        "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
-        },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
-        },
-        "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
-        },
-        "wheelbase_mm": {
-          "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
-        },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 15.1,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.1"
-        },
-        "kerb_weight_kg": {
-          "value": 1687,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,687"
-        },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-SVPLUS_4WD_7_SEATS، النسخة 60225-SVPLUS_4WD_7_SEATS/SV44WD7S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
-    },
-    {
-      "name": "R Creek 4WD 7 Seats",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
-        },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
-        },
-        "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
-        },
-        "drivetrain": {
-          "value": "Intelligent All-Wheel Drive (4WD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Intelligent All-Wheel Drive (4WD)"
-        },
-        "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
-        },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
-        },
-        "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
-        },
-        "wheelbase_mm": {
-          "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
-        },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 15.1,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.1"
-        },
-        "kerb_weight_kg": {
-          "value": 1687,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,687"
-        },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-R-CREEK، النسخة 60225-R-CREEK/NT4WD7S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
-    },
-    {
-      "name": "SL 4WD 7 Seats",
-      "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "fuel type: Petrol"
-        },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacity, liter: 2.5"
-        },
-        "engine_description": {
-          "value": "DIG 16-valve 4-cylinder",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "type: DIG 16-valve 4-cylinder"
-        },
-        "transmission": {
-          "value": "Xtronic CVT®",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "transmission type: Xtronic CVT®"
-        },
-        "drivetrain": {
-          "value": "Intelligent All-Wheel Drive (4WD)",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "driven wheels: Intelligent All-Wheel Drive (4WD)"
-        },
-        "length_mm": {
-          "value": 4690,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall length, mm: 4,690"
-        },
-        "width_body_mm": {
-          "value": 1840,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall width, mm: 1,840"
-        },
-        "height_mm": {
-          "value": 1730,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - overall height, mm: 1,730"
-        },
-        "wheelbase_mm": {
-          "value": 2705,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "exterior - wheelbase, mm: 2,705"
-        },
-        "ground_clearance_mm": {
-          "value": 273,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ground clearance, mm: 273"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "capacities: 7"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 15.1,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "city/highway - km/l: 15.1"
-        },
-        "kerb_weight_kg": {
-          "value": 1687,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "curb weights, kg: 1,687"
-        },
-        "power_hp": {
-          "value": 181,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "manufacturer engine output at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. engine power, hp @ rpm: 181 @ 6,000"
-        },
-        "torque_nm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "manufacturer engine torque at the quoted rpm",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "max. torque, nm @ rpm: 244 @ 4,000"
-        },
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-11",
-          "evidence": "engine type text: DIG 16-valve 4-cylinder"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "electrification",
-        "displacement_cc",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "battery_kwh"
-      ],
-      "not_recorded": [],
-      "measurement_definition": {
-        "length_mm": "الطول الكلي كما تنشره الصفحة",
-        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
-        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
-        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
-        "power_hp": "قوة المحرك عند الدوران المذكور",
-        "torque_nm": "عزم المحرك عند الدوران المذكور"
-      },
-      "notes": [
-        "grade id على الصفحة: 60225-SL_4WD_7_SEATS، النسخة 60225-SL_4WD_7_SEATS/SL4WD7S"
-      ],
-      "unavailable_reason": {
-        "body_style": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "fuel_tank_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "tyre_size": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "wheel_size_in": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
-        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
-      },
-      "equipment": []
+        "width_with_mirrors_mm"
+      ]
     }
   ],
   "field_status": {
-    "price": "الأسعار منشورة على الصفحة الرسمية ولم تُسجل كحقول سعر: S 2WD 5 مقاعد 106,599 / S 4WD 7 مقاعد 115,999 / SV 4WD 7 مقاعد 134,099 / SV+ 4WD 7 مقاعد 143,699 / SL 4WD 7 مقاعد 150,599 ريالًا سعوديًا.",
-    "equipment": "تبويب التجهيزات على الصفحة لم يُستخرج في هذه الجولة."
+    "model_year": {
+      "state": "not_published",
+      "checked_at": "2026-12-04",
+      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
+    },
+    "price": {
+      "price_source_type": "official_brand_site",
+      "distributor": "Nissan Egypt (en.nissan.com.eg)",
+      "checked_at": "2026-12-04",
+      "expires_at": "2027-01-18",
+      "review_queue_days": 45,
+      "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
+      "status": "no price published on the source page when checked on 2026-12-04",
+      "price_min": null,
+      "price_max": null,
+      "price_currency": null
+    }
   },
   "needs_second_source": [
-    "ground_clearance_mm"
-  ],
-  "catalog_note": "سجل بيانات فقط، سُبق صف الكتالوج لأن توليد صور الذكاء الاصطناعي متوقف مؤقتًا بقرار المالك.",
-  "body_style_note": "SUV",
-  "notes": [
-    "مسار الصفحة على الموقع يسمّيها MY27، والصفحة نفسها لا تذكر سنة موديل نصًا فلم تُسجل.",
-    "الارتفاع عن الأرض 273 مم كما ينشره الجدول، وهو رقم أعلى بكثير من المعتاد في هذه الفئة، فمحتاج مصدرًا ثانيًا قبل الاعتماد عليه."
+    {
+      "variant": "Acenta Premium",
+      "field": "power_basis",
+      "value": null,
+      "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
+    }
   ]
 }

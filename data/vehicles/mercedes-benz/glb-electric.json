@@ -1,0 +1,134 @@
+{
+  "id": "glb-electric",
+  "make": "mercedes-benz",
+  "model": "GLB Electric",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة GLB 250+ EQ موديل 2027 بسبعة مقاعد. العرض 1,861 مم بدون المرايا (1,902 مطوية و2,029 بالمرايا لم تُستخدم). الشحن السريع 320 كيلوواط: 10% إلى 80% في 22 دقيقة، ويضيف 225 إلى 260 كم في 10 دقائق. نصف قطر الدوران 11.2 م، الحمولة 505 كجم.",
+  "variants": [
+    {
+      "name": "GLB 250+ EQ",
+      "fields": {
+        "power_hp": {
+          "value": 272,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "200 kW (272 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "200 kW (272 HP)"
+        },
+        "torque_nm": {
+          "value": 335,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "335 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "335 Nm"
+        },
+        "length_mm": {
+          "value": 4732,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,732 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1861,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,861 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1687,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,687 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2195,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,195 kg",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 540,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 540 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 7.4 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "210 km/h",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 85.0,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "85 kWh",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ]
+}

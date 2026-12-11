@@ -88,20 +88,17 @@ tr.type AS trans_type, tr.gears, dt.name AS drive_name,
 vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s,
 img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
-/* The joins the summary columns read. They hang off vehicle_configurations, whose
-   three references are NOT NULL, so they narrow nothing: a configuration always
-   has its engine, transmission and drivetrain row. */
-const SUMMARY_JOINS = `
-JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-JOIN engines e ON e.id = ec.engine_id
-JOIN transmissions tr ON tr.id = vc.transmission_id
-JOIN drivetrains dt ON dt.id = vc.drivetrain_id
 /* One image, or none: the primary published image for the production year (a
    trim-specific row wins over a generation-wide one) whose licence is approved
    by the same function the content-level rule uses. The join is LATERAL and
    LIMIT 1, so a car with several pictures yields one row and a car with no
    approved licence yields a null pair: the card draws its placeholder and no
-   unlicensed picture is ever served. */
+   unlicensed picture is ever served.
+   It is its own constant because the list and the detail both select the picture
+   columns and both have to join the same source: a detail query that selected
+   img.* without this join failed with "missing FROM-clause entry for table img"
+   (found by the phase-5 DOM work, 2026-12-11). */
+const PICTURE_JOIN = `
 LEFT JOIN LATERAL (
   SELECT m.storage_key, m.alt_text, l.license_type
   FROM vehicle_images i
@@ -113,6 +110,16 @@ LEFT JOIN LATERAL (
   ORDER BY i.is_primary DESC, i.sort_order, i.created_at
   LIMIT 1
 ) img ON true`;
+
+/* The joins the summary columns read. They hang off vehicle_configurations, whose
+   three references are NOT NULL, so they narrow nothing: a configuration always
+   has its engine, transmission and drivetrain row. */
+const SUMMARY_JOINS = `
+JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+JOIN engines e ON e.id = ec.engine_id
+JOIN transmissions tr ON tr.id = vc.transmission_id
+JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+${PICTURE_JOIN}`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -265,6 +272,7 @@ export class VehiclesService {
        JOIN engines e ON e.id = ec.engine_id
        JOIN transmissions tr ON tr.id = vc.transmission_id
        JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+       ${PICTURE_JOIN}
        LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
        WHERE vc.id = $1`,

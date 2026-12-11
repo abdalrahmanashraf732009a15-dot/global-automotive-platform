@@ -1,0 +1,100 @@
+{
+  "id": "4-series-convertible",
+  "make": "bmw",
+  "model": "4 Series Convertible",
+  "market": "Egypt",
+  "body_style_note": "كوبيه مكشوفة",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا عدد المقاعد صراحة.",
+  "variants": [
+    {
+      "name": "420i Convertible",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4768,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,768 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1852,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,852 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1384,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,384 mm",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/4-series-convertible.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

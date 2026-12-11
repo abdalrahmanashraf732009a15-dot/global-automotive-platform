@@ -1,0 +1,106 @@
+{
+  "id": "m3",
+  "make": "bmw",
+  "model": "M3",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا عدد المقاعد.",
+  "variants": [
+    {
+      "name": "M3 Competition Sedan M xDrive",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4801,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,801 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1903,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,903 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1438,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,438 mm",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 59,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "BMW M340i xDrive Sedan: Fuel consumption, combined WLTP in l/100 km: 7.5–7; CO2 emissions, combined WLTP in g/km: 172–159",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/m3.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

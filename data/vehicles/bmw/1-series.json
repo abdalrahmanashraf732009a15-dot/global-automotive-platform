@@ -1,0 +1,82 @@
+{
+  "id": "1-series",
+  "make": "bmw",
+  "model": "1 Series",
+  "market": "Egypt",
+  "body_style_note": "هاتشباك",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "جدول الأبعاد على الصفحة يطبع الطول 436 مم وهو خطأ واضح (الطول الفعلي نحو 4,361 مم) فلم أسجّل الطول. العرض 1,800 مم والارتفاع 1,459 مم. مساحة الأمتعة غير مذكورة.",
+  "variants": [
+    {
+      "name": "118",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 7 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "7-speed, automatic"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/1-series.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

@@ -258,6 +258,44 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Rear glass privacy",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for N-connecta Plus"
+    },
+    {
+     "value": "Auto-dimming frameless mirror",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for N-connecta Plus"
+    },
+    {
+     "value": "Around View Monitor",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for N-connecta Plus"
+    },
+    {
+     "value": "Full TFT meter (speed, tacho, gauges)",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for N-connecta Plus"
+    },
+    {
+     "value": "Partial leather seats",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for N-connecta Plus"
+    },
+    {
+     "value": "Panoramic glass roof",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for N-connecta Plus"
+    }
    ]
   },
   {
@@ -377,6 +415,44 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Power driver seat with memory function",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for Tekna"
+    },
+    {
+     "value": "Head-up display",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for Tekna"
+    },
+    {
+     "value": "Adaptive Driving Beam",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for Tekna"
+    },
+    {
+     "value": "Full leather seats",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for Tekna"
+    },
+    {
+     "value": "Full ambient lighting RGB",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for Tekna"
+    },
+    {
+     "value": "Power tailgate with sensor",
+     "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade highlight list for Tekna"
+    }
    ]
   },
   {
@@ -728,6 +804,11 @@
    "state": "not_published",
    "checked_at": "2026-12-11",
    "note": "The brochure technical table does not state a transmission type, so transmission is left out for TEKNA 4WD and N-Design e-PWR."
+  },
+  "ndesign_power": {
+   "state": "contradicted",
+   "checked_at": "2026-12-11",
+   "note": "The Nissan Egypt page says the N-Design e-PWR makes 190 PS; the Egypt brochure says 180 PS standard and 201 PS in Sport mode. The brochure figure is recorded with the contradiction noted."
   }
  }
 }

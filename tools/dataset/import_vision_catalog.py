@@ -176,7 +176,10 @@ def parse_fields(label, value, lines):
             for f, val, k in (('length_mm', L, 'dims'), ('width_body_mm', W, 'dims'), ('height_mm', H, 'dims')):
                 e = find_evidence(lines, num_variants(val), KEYWORDS[k])
                 if e:
-                    out.append((f, val, e, 'mm'))
+                    if f == 'width_body_mm' and 'mirror' in e.lower():
+                        out.append(('width_with_mirrors_mm', val, e, 'mm'))
+                    else:
+                        out.append((f, val, e, 'mm'))
 
     elif label == 'قاعدة العجلات':
         val = first_int(v)

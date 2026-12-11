@@ -17,43 +17,45 @@
     {
       "name": "SE T2",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 316,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "265/70R18",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
         },
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -63,7 +65,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -71,14 +76,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -88,50 +91,51 @@
         "price_min",
         "price_max",
         "price_currency",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "SE TITANIUM",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 316,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "265/70R18",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
         },
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -141,7 +145,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -149,14 +156,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -166,50 +171,51 @@
         "price_min",
         "price_max",
         "price_currency",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "SE TITANIUM +",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 316,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "265/70R18",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
         },
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -219,7 +225,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -227,14 +236,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -244,44 +251,45 @@
         "price_min",
         "price_max",
         "price_currency",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "SE PLATINUM CITY",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 316,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "wheel_size_in": {
           "value": 20,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "275/60 ​​R20 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 253,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -291,7 +299,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -299,14 +310,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -317,50 +326,51 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "LE T1",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 425,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "265/70R18",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
         },
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -370,7 +380,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -378,14 +391,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -395,50 +406,51 @@
         "price_min",
         "price_max",
         "price_currency",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "LE T2",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 425,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "265/70R18",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
         },
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "265/70 R18 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -448,7 +460,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -456,14 +471,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -473,44 +486,45 @@
         "price_min",
         "price_max",
         "price_currency",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "LE TITANIUM",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 425,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "wheel_size_in": {
           "value": 20,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "275/60 ​​R20 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 253,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -520,7 +534,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -528,14 +545,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -546,44 +561,45 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "LE TITANIUM+",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 425,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "wheel_size_in": {
           "value": 20,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "275/60 ​​R20 All Season",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 253,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -593,7 +609,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -601,14 +620,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -619,44 +636,45 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
     {
       "name": "LE PLATINUM CITY",
       "fields": {
-        "cylinders": {
-          "value": 6,
+        "wheelbase_mm": {
+          "value": 3075,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "DOHC, V6, CVTCS DIG Engine"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         },
-        "power_hp": {
-          "value": 425,
+        "fuel_tank_l": {
+          "value": 97,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.5L V6TT 425 HP Automatic 9 4WD"
-        },
-        "drivetrain": {
-          "value": "رباعي",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 3.8L V6 316 HP Automatic 9 4WD"
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "L"
         },
         "wheel_size_in": {
           "value": 22,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "22\" Machine Cut Alloy Wheels",
+          "evidence": "22\" Machine Cut Alloy Wheels Adaptive Air Suspension Invisible Hood View Head-up Display Iconic Puddle Lamp Adaptive Driving Beam",
           "unit": "in"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating Capacity 8"
+        },
+        "ground_clearance_mm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -666,7 +684,10 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
+        "cylinders",
         "engine_description",
+        "power_hp",
+        "power_basis",
         "power_ps",
         "torque_nm",
         "torque_basis",
@@ -674,14 +695,12 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -692,7 +711,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     }

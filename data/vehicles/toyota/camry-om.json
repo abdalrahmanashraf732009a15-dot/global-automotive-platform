@@ -1,0 +1,282 @@
+{
+  "id": "camry-om",
+  "make": "toyota",
+  "model": "Camry",
+  "market": "Oman",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "2.5 Delux",
+      "fields": {
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Power: 201HP | Torque 24.47 Kg-m",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Power: 201HP | Torque 24.47 Kg-m"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Transmission: 8-Speed Multimode Automatic · Tyre & Wheel: 215/55R17 Alloy Wheel"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2825,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Wheelbase: 2825 mm · Safety Kit",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Fuel Tank Capacity: 60L · Auto A/C with Driver & Passenger Temperature Controls",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "2.5 Premium",
+      "fields": {
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Power: 201HP | Torque 24.47 Kg-m",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Power: 201HP | Torque 24.47 Kg-m"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Transmission: 8-Speed Multimode Automatic · Tyre & Wheel: 215/55R17 Alloy Wheel"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2825,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Wheelbase: 2825 mm · Safety Kit",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Fuel Tank Capacity: 60L · Auto A/C with Driver & Passenger Temperature Controls",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "2.5 Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Power: 201HP | Torque 24.47 Kg-m",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Power: 201HP | Torque 24.47 Kg-m"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Transmission: 8-Speed Multimode Automatic · Tyre & Wheel: 215/55R17 Alloy Wheel"
+        },
+        "length_mm": {
+          "value": 4920,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Overall Dimensions (LxWxH): 4920 x 1840 x 1445 mm · Parking Sensors: Front (2 pcs)* Rear (4 pcs)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2825,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Wheelbase: 2825 mm · Safety Kit",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 60,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "· Fuel Tank Capacity: 60L · Auto A/C with Driver & Passenger Temperature Controls",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

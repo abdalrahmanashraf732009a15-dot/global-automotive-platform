@@ -3,264 +3,140 @@
   "make": "mg",
   "model": "ZS",
   "market": "Egypt",
+  "body_style_note": "SUV",
   "sources": [
     {
-      "url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-      "retrieved_at": "2026-12-04",
-      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": null,
   "variants": [
     {
-      "name": "MODEL-LEVEL",
+      "name": "حسب الكتيّب",
       "fields": {
-        "displacement_l": {
-          "value": 1.5,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "1.5L",
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |"
-        },
         "power_hp": {
-          "value": 110,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |",
+          "value": 119,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (Hp) 119@5600 •",
           "unit": "hp"
         },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (Hp) 119@5600 •"
+        },
         "torque_nm": {
-          "value": 140,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |",
+          "value": 150,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m) 150 Leather Steering Wheel •",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m) 150 Leather Steering Wheel •"
+        },
         "transmission": {
-          "value": "CVT",
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Transmission | CVT | CVT | CVT |"
+          "value": "أوتوماتيكي، 4 سرعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 4 Speed Automatic 4 Rear Camera –"
         },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Transmission | CVT | CVT | CVT |",
-          "derived_from": "transmission"
+        "length_mm": {
+          "value": 4314,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4314x1809x1624 x x 6- Ways Manual Adjustable Driver Seat • ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬6) ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ ﻟﻠﺴﺎﺋﻖ‬",
+          "unit": "mm"
         },
-        "boot_capacity_l": {
-          "value": 443,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Luggage capacity(L) 443L",
-          "unit": "L",
-          "source_type": "primary_page",
-          "filled_by": "D7",
-          "note": "the page prints one luggage figure for the model, so it is recorded as model-level"
+        "width_body_mm": {
+          "value": 1809,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4314x1809x1624 x x 6- Ways Manual Adjustable Driver Seat • ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬6) ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ ﻟﻠﺴﺎﺋﻖ‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1624,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4314x1809x1624 x x 6- Ways Manual Adjustable Driver Seat • ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬6) ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ ﻟﻠﺴﺎﺋﻖ‬",
+          "unit": "mm"
         },
         "wheelbase_mm": {
-          "value": 2610,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) 2610",
-          "unit": "mm",
-          "source_type": "primary_page",
-          "filled_by": "D7",
-          "note": "the page prints one wheelbase for the model, so it is recorded as model-level"
+          "value": 2585,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2585 Split Folding Rear Seats (60/40)",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1258,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb Weight (kg) 1258 Front Armrest •",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 48,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 48 3D Surrond Sound Audio Field •",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 495,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Capacity (L) 495/1166 Speakers 6",
+          "unit": "L"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
         "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
-        "length_mm",
-        "width_body_mm",
+        "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque"
-      },
-      "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
-      ],
-      "unavailable_reason": {
-        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      },
-      "trim_list": ["Comfort", "Luxury"]
-    },
-    {
-      "name": "Luxury Turbo",
-      "fields": {
-        "displacement_l": {
-          "value": 1.5,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "1.5L Turbo",
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Engine | 1.5L | 1.5L | 1.5L Turbo |"
-        },
-        "power_hp": {
-          "value": 170,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Max Power (hp) | 110 @ 6000 | 110 @ 6000 | 170 @ 6000 |",
-          "unit": "hp"
-        },
-        "torque_nm": {
-          "value": 275,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Max Torque (N.m) | 140 @ 4500 | 140 @ 4500 | 275 @ 4500 |",
-          "unit": "Nm"
-        },
-        "transmission": {
-          "value": "CVT",
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Transmission | CVT | CVT | CVT |"
-        },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "| Transmission | CVT | CVT | CVT |",
-          "derived_from": "transmission"
-        },
-        "boot_capacity_l": {
-          "value": 443,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Luggage capacity(L) 443L",
-          "unit": "L",
-          "source_type": "primary_page",
-          "filled_by": "D7",
-          "note": "the page prints one luggage figure for the model, so it is recorded as model-level"
-        },
-        "wheelbase_mm": {
-          "value": 2610,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) 2610",
-          "unit": "mm",
-          "source_type": "primary_page",
-          "filled_by": "D7",
-          "note": "the page prints one wheelbase for the model, so it is recorded as model-level"
-        }
-      },
-      "unavailable": [
-        "body_style",
-        "fuel_type",
-        "displacement_cc",
-        "cylinders",
-        "power_basis",
-        "power_ps",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "drivetrain",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_tank_l",
-        "seats",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque"
-      },
-      "notes": [],
-      "unavailable_reason": {
-        "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-      },
-      "trim_list": ["Luxury Turbo"]
+      ]
     }
   ],
-  "field_status": {
-    "model_year": {
-      "state": "not_published",
-      "checked_at": "2026-12-04",
-      "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-      "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-    },
-    "price": {
-      "price_source_type": "official_brand_site",
-      "distributor": "MG Motor Egypt (mgmotor.com.eg)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  },
-  "needs_second_source": [
+  "history": [
     {
-      "variant": "MODEL-LEVEL",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "Luxury Turbo",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "Luxury Turbo",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
+      "superseded_record": "data/vehicles/mg/zs.json",
+      "superseded_sources": [
+        "https://www.mgmotor.com.eg/model/all-new-zs/"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-04"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

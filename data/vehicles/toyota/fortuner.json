@@ -3,594 +3,424 @@
   "make": "toyota",
   "model": "Fortuner",
   "market": "Saudi Arabia",
+  "body_style_note": "SUV",
   "sources": [
     {
-      "url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-      "retrieved_at": "2026-12-04",
-      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": "بطاقات الفئات على صفحة الطراز. فئة VX3-S معروضة هناك بقوة 235 حصانًا فقط دون بقية أرقامها، فلم أضفها؛ وفئة VX1 لم يذكر المصدر سعة محركها فتُركت خانة المحرك فارغة.",
   "variants": [
     {
-      "name": "MODEL-LEVEL",
+      "name": "GX2 4X2",
       "fields": {
-        "fuel_type": {
-          "value": "Gasoline",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
-        },
-        "displacement_l": {
-          "value": 2.7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
-        },
-        "engine_description": {
-          "value": "2.7 L, 4-Cylinder (Gasoline)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
         },
         "power_hp": {
           "value": 164,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 164 HP",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "164 HP",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 164 HP"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "164 HP"
         },
         "torque_nm": {
           "value": 245,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 245 Nm / 4000 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245 Nm / 4000 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 245 Nm / 4000 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245 Nm / 4000 RPM"
         },
         "transmission": {
-          "value": "6-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Number of Passengers: 7 Passengers (including Driver)"
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-Speed Automatic Transmission"
         },
         "fuel_consumption_km_per_l": {
           "value": 10.3,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption (Km/L): 10.3 Km/L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.3 Km/L",
           "unit": "km/L"
-        },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
-        },
-        "transmission_code": {
-          "value": "6at",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission",
-          "derived_from": "transmission"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height"
+      ]
+    },
+    {
+      "name": "GX2 4X4",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
+        },
+        "power_hp": {
+          "value": 164,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "164 HP",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "164 HP"
+        },
+        "torque_nm": {
+          "value": 245,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245 Nm / 4000 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245 Nm / 4000 RPM"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-Speed Automatic Transmission"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10.3 Km/L",
+          "unit": "km/L"
+        }
       },
-      "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
-      ],
-      "trim_list": ["GX2 4X2", "GX2 4X4"]
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
     },
     {
       "name": "GX2 4X4 DSL",
       "fields": {
-        "fuel_type": {
-          "value": "Diesel",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L, 4-Cylinder (Diesel)"
-        },
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L, 4-Cylinder (Diesel)",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L, 4-Cylinder (Diesel)"
-        },
-        "engine_description": {
-          "value": "2.4L, 4-Cylinder (Diesel)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.4L, 4-Cylinder (Diesel)"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
         },
         "power_hp": {
           "value": 147,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 147 HP",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "147 HP",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 147 HP"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "147 HP"
         },
         "torque_nm": {
           "value": 400,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 400 Nm / 1600 - 2000 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245 Nm / 4000 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 400 Nm / 1600 - 2000 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "245 Nm / 4000 RPM"
         },
         "transmission": {
-          "value": "6-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Number of Passengers: 7 Passengers (including Driver)"
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-Speed Automatic Transmission"
         },
         "fuel_consumption_km_per_l": {
           "value": 14.2,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption (Km/L): 14.2 Km/L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "14.2 Km/L",
           "unit": "km/L"
-        },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
-        },
-        "transmission_code": {
-          "value": "6at",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission",
-          "derived_from": "transmission"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height"
-      },
-      "notes": [],
-      "trim_list": ["GX2 4X4 DSL"]
+      ]
     },
     {
-      "name": "MODEL-LEVEL",
+      "name": "VX1",
       "fields": {
-        "fuel_type": {
-          "value": "Gasoline",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-Cylinder (Gasoline)"
-        },
-        "displacement_l": {
-          "value": 4.0,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-Cylinder (Gasoline)",
-          "unit": "L"
-        },
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-Cylinder (Gasoline)"
-        },
-        "engine_description": {
-          "value": "4.0 L, 6-Cylinder (Gasoline)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 4.0 L, 6-Cylinder (Gasoline)"
-        },
         "power_hp": {
           "value": 235,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 235 HP",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235 HP",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 235 HP"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "235 HP"
         },
         "torque_nm": {
           "value": 376,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 376 Nm / 3800 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "376 Nm / 3800 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 376 Nm / 3800 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "376 Nm / 3800 RPM"
         },
         "transmission": {
-          "value": "6-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Number of Passengers: 7 Passengers (including Driver)"
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-Speed Automatic Transmission"
         },
         "fuel_consumption_km_per_l": {
           "value": 9.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption (Km/L): 9.6 Km/L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "9.6 Km/L",
           "unit": "km/L"
-        },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
-        },
-        "transmission_code": {
-          "value": "6at",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission",
-          "derived_from": "transmission"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "cylinders",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height"
-      },
-      "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
-      ],
-      "trim_list": ["VX1", "VX3-S"]
+      ]
     },
     {
       "name": "VX2-S DSL",
       "fields": {
-        "fuel_type": {
-          "value": "Diesel",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
-        },
-        "displacement_l": {
-          "value": 2.8,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.8L, 4-Cylinder (Diesel)",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
-        },
-        "engine_description": {
-          "value": "2.8L, 4-Cylinder (Diesel)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
         },
         "power_hp": {
           "value": 201,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 201 HP",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "201 HP",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Output (hp): 201 HP"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "201 HP"
         },
         "torque_nm": {
           "value": 500,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 500 Nm / 1600 - 2800 RPM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "500 Nm / 1600 - 2800 RPM",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Max Torque (N.m): 500 Nm / 1600 - 2800 RPM"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "500 Nm / 1600 - 2800 RPM"
         },
         "transmission": {
-          "value": "6-Speed Automatic Transmission",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "seats": {
-          "value": 7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Number of Passengers: 7 Passengers (including Driver)"
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6-Speed Automatic Transmission"
         },
         "fuel_consumption_km_per_l": {
           "value": 14.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Consumption (Km/L): 14.6 Km/L",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "14.6 Km/L",
           "unit": "km/L"
-        },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Fortuner 2025 | Toyota Saudi Arabia"
-        },
-        "transmission_code": {
-          "value": "6at",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: 6-Speed Automatic Transmission",
-          "derived_from": "transmission"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
+        "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/fortuner.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs"
       ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output (engine output)",
-        "torque_nm": "engine torque (engine torque)",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height"
-      },
-      "notes": [],
-      "trim_list": ["VX2-S DSL"]
+      "superseded_retrieved_at": [
+        "2026-12-04"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ],
-  "needs_second_source": [
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "displacement_l",
-      "value": 4.0,
-      "reason": "4.0 is more than 40 percent away from the median 2.75 for this model"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "cylinders",
-      "value": 6.0,
-      "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
-    }
-  ],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  ]
 }

@@ -1,0 +1,59 @@
+{
+  "id": "a5",
+  "make": "audi",
+  "model": "A5",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+      "retrieved_at": "2026-12-10",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "publisher_type": "independent market reference (not an official source)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "S line",
+      "fields": {},
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "rx5-plus",
+  "make": "mg",
+  "model": "RX5 Plus",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 171,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4571/1855/1719 6-Way Power Adjustable Driver Seat • ً",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4571/1855/1719 6-Way Power Adjustable Driver Seat • ً"
+        },
+        "torque_nm": {
+          "value": 275,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m) 275 ( ‫ ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ Adjustable Panoramic Sunroof • ‫ﺳﻘﻒ ﺑﺎﻧﻮراﻣﺎ ﻗﺎﺑﻞ ﻟﻠﻔﺘﺢ‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m) 275 ( ‫ ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ Adjustable Panoramic Sunroof • ‫ﺳﻘﻒ ﺑﺎﻧﻮراﻣﺎ ﻗﺎﺑﻞ ﻟﻠﻔﺘﺢ‬"
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 7 سرعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 7 Speed Wet Dual Clutch ‫ﻧﺎﻗﻞ ﺣﺮﻛﺔ أوﺗﻮﻣﺎﺗﻴﻚ‬ Front/Rear Arm Rest • ‫ﻣﺴﻨﺪ ﻟﻠﻴﺪ اﻣﺎﻣﻲ و ﺧﻠﻔﻲ‬"
+        },
+        "length_mm": {
+          "value": 4571,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4571/1855/1719 6-Way Power Adjustable Driver Seat • ً",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4571/1855/1719 6-Way Power Adjustable Driver Seat • ً",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1719,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4571/1855/1719 6-Way Power Adjustable Driver Seat • ً",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2708,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2708 (‫ﻗﺎﻋﺪة اﻟﻌﺠﻼت )ﻣﻢ‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻟﺮاﻛﺐ اﻷﻣﺎﻣﻲ‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1539,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb Weight (kg) 1539 (‫وزن اﻟﺴﻴﺎرة ﺑﺪون ﺣﻤﻮﻟﺔ )ﻛﺞ‬ ‫ﻛﻬﺮﺑﺎﺋﻴﺎ‬ (‫ اﺗﺠﺎﻫﺎت‬4)",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ 60/40 Split Folding Rear Seat • ‫ﻃﻲ ﻣﻨﻔﺼﻞ ﻟﻠﻤﻘﺎﻋﺪ اﻟﺨﻠﻔﻴﺔ‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 430,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Capacity (L) 430/1639 (‫ﺳﻌﺔ اﻟﺸﻨﻄﺔ )ﻟﺘﺮ‬ Angle Adjustable Rear Seat • ‫ﺗﻌﺪﻳﻞ زاوﻳﺔ اﻟﻤﻘﺎﻋﺪ اﻟﺨﻠﻔﻴﺔ‬",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

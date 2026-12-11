@@ -1,0 +1,454 @@
+{
+  "id": "hilux-sc",
+  "make": "toyota",
+  "model": "Hilux SC",
+  "market": "Saudi Arabia",
+  "body_style_note": "بيك أب",
+  "sources": [
+    {
+      "url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الأرقام من صفحة Full Specs لفئة GLX؛ الصفحة الحالية للطراز تعرض فئات إضافية (Deckless 2.4 DSL 4X2 MT وGL) لم أضفها لأن صفحة المواصفات الكاملة لا تذكرها بأرقامها.",
+  "variants": [
+    {
+      "name": "GLX 2.7L 4X2 MT",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7L , 4 cylinders ,Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 164,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output : 164 HP / 5200 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output : 164 HP / 5200 rpm"
+        },
+        "torque_nm": {
+          "value": 245,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque : 245 NM / 4000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque : 245 NM / 4000 rpm"
+        },
+        "transmission": {
+          "value": "يدوي، 5 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "5 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 4990,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4990 - 1800 - 1685",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1800,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4990 - 1800 - 1685",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1685,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4990 - 1800 - 1685",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank: 65 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 10.1,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Economy 10.1 Km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "GLX 2.7L 4X4 MT",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7L , 4 cylinders ,Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 164,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output : 164 HP / 5200 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output : 164 HP / 5200 rpm"
+        },
+        "torque_nm": {
+          "value": 245,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque : 245 NM / 4000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque : 245 NM / 4000 rpm"
+        },
+        "transmission": {
+          "value": "يدوي، 5 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "5 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "رباعي 4x4",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5325,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 9.9,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Economy 9.9 Km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "GLX 2.4L DSL 4X4 MT",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7L , 4 cylinders ,Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 147,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 147 HP / 3400 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 147 HP / 3400 rpm"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque : 245 NM / 4000 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque : 245 NM / 4000 rpm"
+        },
+        "transmission": {
+          "value": "يدوي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "رباعي 4x4",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5325,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.9,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Economy 14.9 Km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "GLX 2.8L DSL 4X4 MT",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 2.7L , 4 cylinders ,Petrol, VVT-I"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 3000 - 3400 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 201 HP / 3000 - 3400 rpm"
+        },
+        "torque_nm": {
+          "value": 420,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 420 NM / 1400-3400 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 420 NM / 1400-3400 rpm"
+        },
+        "transmission": {
+          "value": "يدوي، 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "6 Speed Manual Transmission"
+        },
+        "drivetrain": {
+          "value": "رباعي 4x4",
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Four Wheel Drive (4x4)"
+        },
+        "length_mm": {
+          "value": 5325,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1795,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 5325 - 1815 - 1795",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 80,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank: 80 L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 14.9,
+          "source_url": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Economy 14.9 Km/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

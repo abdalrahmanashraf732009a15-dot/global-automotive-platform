@@ -1,0 +1,253 @@
+{
+  "id": "nx",
+  "make": "lexus",
+  "model": "NX",
+  "market": "Saudi Arabia",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "NX 350 AA",
+      "fields": {
+        "power_hp": {
+          "value": 257,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "257 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "257 hp"
+        },
+        "torque_nm": {
+          "value": 430,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات (Sport Direct-Shift)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Sport Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.1,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "13.1 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "NX 350h BH",
+      "fields": {
+        "power_hp": {
+          "value": 240,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "240 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "240 hp"
+        },
+        "torque_nm": {
+          "value": 239,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "239 Nm/4500 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "239 Nm/4500 rpm"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 21.5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "21.5 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "NX 350 CC",
+      "fields": {
+        "power_hp": {
+          "value": 257,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "257 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "257 hp"
+        },
+        "torque_nm": {
+          "value": 430,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات (Sport Direct-Shift)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Sport Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.1,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "13.1 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

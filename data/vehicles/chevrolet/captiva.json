@@ -1,0 +1,258 @@
+{
+  "id": "captiva",
+  "make": "chevrolet",
+  "model": "Captiva",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Premier · 5 مقاعد",
+      "fields": {
+        "engine_description": {
+          "value": "1,450 سم³، تيربو، 4 أسطوانات",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1450 (cc) ABS, EBD, ESC, TC LED Day Time Running Lights"
+        },
+        "displacement_cc": {
+          "value": 1450,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1450 (cc) ABS, EBD, ESC, TC LED Day Time Running Lights",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine 1.5L DOHC Turbo 4 Cylinder 6 Airbags (1) (Frontal, Side Impact and Side Curtains) Panoramic Sunroof with Electric Sunshade"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power 148@5200 (HP@RPM) Hill Start Assist (HSA) LED Sequential Taillamps",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power 148@5200 (HP@RPM) Hill Start Assist (HSA) LED Sequential Taillamps"
+        },
+        "torque_nm": {
+          "value": 255,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 255@1600-3600 (Nm@RPM) Front Parking Sensor Front Fog Lamps with Steering Assist",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 255@1600-3600 (Nm@RPM) Front Parking Sensor Front Fog Lamps with Steering Assist"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT Electronic Parking Brakes + Automatic Vehicle Holding LED Automatic Headlamps"
+        },
+        "length_mm": {
+          "value": 4670,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (4670 mm)",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1835,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (1835 mm)",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1750,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (1750 mm)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2750,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (2750 mm)",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 52,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity 52 (L) Rear Parking Sensor Rear Fog Lamps",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "SPECIFICATIONS PREMIER ( 5 & 7 SEATS)"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Premier · 7 مقاعد",
+      "fields": {
+        "engine_description": {
+          "value": "1,450 سم³، تيربو، 4 أسطوانات",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1450 (cc) ABS, EBD, ESC, TC LED Day Time Running Lights"
+        },
+        "displacement_cc": {
+          "value": 1450,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1450 (cc) ABS, EBD, ESC, TC LED Day Time Running Lights",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine 1.5L DOHC Turbo 4 Cylinder 6 Airbags (1) (Frontal, Side Impact and Side Curtains) Panoramic Sunroof with Electric Sunshade"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power 148@5200 (HP@RPM) Hill Start Assist (HSA) LED Sequential Taillamps",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power 148@5200 (HP@RPM) Hill Start Assist (HSA) LED Sequential Taillamps"
+        },
+        "torque_nm": {
+          "value": 255,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 255@1600-3600 (Nm@RPM) Front Parking Sensor Front Fog Lamps with Steering Assist",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque 255@1600-3600 (Nm@RPM) Front Parking Sensor Front Fog Lamps with Steering Assist"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT Electronic Parking Brakes + Automatic Vehicle Holding LED Automatic Headlamps"
+        },
+        "length_mm": {
+          "value": 4670,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (4670 mm)",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1835,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (1835 mm)",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1750,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (1750 mm)",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2750,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (2750 mm)",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 52,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity 52 (L) Rear Parking Sensor Rear Fog Lamps",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Available - 7 Seats"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

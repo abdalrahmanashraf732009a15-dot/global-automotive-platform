@@ -1,0 +1,174 @@
+{
+  "id": "corolla-om",
+  "make": "toyota",
+  "model": "Corolla",
+  "market": "Oman",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "1.6 XLi SPL",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Dimensions (L x W x H)(mm): 4630 x 1780 x 1435 • Dynamic Force Engine: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i"
+        },
+        "power_hp": {
+          "value": 121,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Power / Torque (SAE Net): 121 HP / 15.7 Kg-m • Tyres: 205/55 R16 Alloy Wheels",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Power / Torque (SAE Net): 121 HP / 15.7 Kg-m • Tyres: 205/55 R16 Alloy Wheels"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Engine: 1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i • Direct Shift CVT Transmission"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Dimensions (L x W x H)(mm): 4630 x 1780 x 1435 • Dynamic Force Engine: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Dimensions (L x W x H)(mm): 4630 x 1780 x 1435 • Dynamic Force Engine: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Dimensions (L x W x H)(mm): 4630 x 1780 x 1435 • Dynamic Force Engine: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Wheelbase (mm): 2700 • Power / Torque (SAE Net): 168 HP / 20.39 Kg-m",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Fuel Tank: 47 Litres • Black Front Grille with Chrome Upper Garnish",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "2.0 XLi SPL",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Dimensions (L x W x H)(mm): 4630 x 1780 x 1435 • Dynamic Force Engine: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Wheelbase (mm): 2700 • Power / Torque (SAE Net): 168 HP / 20.39 Kg-m",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Wheelbase (mm): 2700 • Power / Torque (SAE Net): 168 HP / 20.39 Kg-m"
+        },
+        "transmission": {
+          "value": "Direct Shift CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "• Engine: 1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i • Direct Shift CVT Transmission"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

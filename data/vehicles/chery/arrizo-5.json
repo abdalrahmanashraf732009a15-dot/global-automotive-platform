@@ -1,0 +1,262 @@
+{
+  "id": "arrizo-5",
+  "make": "chery",
+  "model": "Arrizo 5",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/arrizo-5",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "صفحة الوكيل تضع 1499 تحت عنوان (L)؛ عُرض الرقم بوحدة سم³ لأنه يطابق وصف المحرك 1.5 لتر على الصفحة نفسها.",
+  "variants": [
+    {
+      "name": "Comfort · MT",
+      "fields": {
+        "engine_description": {
+          "value": "1,499 سم³ DVVT",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1499 DVVT Power (HP/ RPM) 114 HP / 6150 rpm Torque (NM/ RPM) 141 Nm / 3800 rpm Transmission 5 Speed MT & 7 Speed CVT"
+        },
+        "displacement_cc": {
+          "value": 1499,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1499 DVVT Power (HP/ RPM) 114 HP / 6150 rpm Torque (NM/ RPM) 141 Nm / 3800 rpm Transmission 5 Speed MT & 7 Speed CVT",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 114,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm.",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm."
+        },
+        "torque_nm": {
+          "value": 141,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm.",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm."
+        },
+        "transmission": {
+          "value": "يدوي، 5 سرعات",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1499 DVVT Power (HP/ RPM) 114 HP / 6150 rpm Torque (NM/ RPM) 141 Nm / 3800 rpm Transmission 5 Speed MT & 7 Speed CVT"
+        },
+        "length_mm": {
+          "value": 4532,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm) 4532",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1825,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm) 1825",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1487,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (Roof Rack) (mm) 1487",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2650,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2650",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1297,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (kg.) 1297",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 48,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 48",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 430,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Trunk Capacity 430",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Comfort · CVT",
+      "fields": {
+        "engine_description": {
+          "value": "1,499 سم³ DVVT",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1499 DVVT Power (HP/ RPM) 114 HP / 6150 rpm Torque (NM/ RPM) 141 Nm / 3800 rpm Transmission 5 Speed MT & 7 Speed CVT"
+        },
+        "displacement_cc": {
+          "value": 1499,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1499 DVVT Power (HP/ RPM) 114 HP / 6150 rpm Torque (NM/ RPM) 141 Nm / 3800 rpm Transmission 5 Speed MT & 7 Speed CVT",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 114,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm.",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm."
+        },
+        "torque_nm": {
+          "value": 141,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm.",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The Arrizo 5 is engineered with a high-strength steel body structure, designed to enhance rigidity, reduce vibrations, and maximize crash safety. It is equipped with 1.5L engine with maximum power 114 HP and maximum torque 141Nm."
+        },
+        "transmission": {
+          "value": "CVT، 7 نسب بحسب المصدر",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1499 DVVT Power (HP/ RPM) 114 HP / 6150 rpm Torque (NM/ RPM) 141 Nm / 3800 rpm Transmission 5 Speed MT & 7 Speed CVT"
+        },
+        "length_mm": {
+          "value": 4532,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm) 4532",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1825,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm) 1825",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1487,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (Roof Rack) (mm) 1487",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2650,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2650",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1297,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (kg.) 1297",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 48,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 48",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 430,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Trunk Capacity 430",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

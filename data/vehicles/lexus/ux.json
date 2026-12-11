@@ -1,0 +1,98 @@
+{
+  "id": "ux",
+  "make": "lexus",
+  "model": "UX",
+  "market": "Saudi Arabia",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "UX 300h Hybrid",
+      "fields": {
+        "power_hp": {
+          "value": 196,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "196 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "196 hp"
+        },
+        "torque_nm": {
+          "value": 188,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "188 Nm/4400-5200 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "188 Nm/4400-5200 rpm"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "E-CVT"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 24,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "24 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

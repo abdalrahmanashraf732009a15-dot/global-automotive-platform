@@ -1,0 +1,323 @@
+{
+  "id": "ls",
+  "make": "lexus",
+  "model": "LS",
+  "market": "Saudi Arabia",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "LS 350 AA",
+      "fields": {
+        "power_hp": {
+          "value": 311,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp"
+        },
+        "torque_nm": {
+          "value": 380,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/5100 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/5100 rpm"
+        },
+        "transmission": {
+          "value": "10-Speed Direct-Shift Automatic",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "10-Speed Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.6,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.6 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "LS 500h AH",
+      "fields": {
+        "power_hp": {
+          "value": 354,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp"
+        },
+        "torque_nm": {
+          "value": 350,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 16.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "LS 500h HH",
+      "fields": {
+        "power_hp": {
+          "value": 354,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "354 hp"
+        },
+        "torque_nm": {
+          "value": 350,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "350 Nm/5100 rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 16.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "LS 500 CC",
+      "fields": {
+        "power_hp": {
+          "value": 415,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "415 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "415 hp"
+        },
+        "torque_nm": {
+          "value": 600,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "600 Nm/1600-4800 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "600 Nm/1600-4800 rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.2,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.2 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

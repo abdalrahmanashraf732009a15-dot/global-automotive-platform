@@ -1,0 +1,333 @@
+{
+  "id": "pathfinder",
+  "make": "nissan",
+  "model": "Pathfinder",
+  "market": "Saudi Arabia",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "3.5L V6 S 2WD",
+      "fields": {
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "3.5L V6 S 4WD",
+      "fields": {
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "Intelligent 4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "3.5L V6 SV 2WD",
+      "fields": {
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "3.5L V6 SV 4WD",
+      "fields": {
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "Intelligent 4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "3.5L V6 SL 4WD",
+      "fields": {
+        "power_hp": {
+          "value": 271,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol 3.5L V6 271 HP 9 Speed Automatic 9 2WD"
+        },
+        "drivetrain": {
+          "value": "Intelligent 4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3.5L V6 S 4WD"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

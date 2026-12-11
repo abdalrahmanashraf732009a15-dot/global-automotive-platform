@@ -1,0 +1,174 @@
+{
+  "id": "qashqai",
+  "make": "nissan",
+  "model": "Qashqai",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "N-connecta",
+      "fields": {
+        "transmission": {
+          "value": "Xtronic CVT",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol DIG-T 147 Front-Wheel Drive (FWD)"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "N-connecta Plus",
+      "fields": {
+        "transmission": {
+          "value": "Xtronic CVT",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol DIG-T 147 Front-Wheel Drive (FWD)"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Tekna",
+      "fields": {
+        "transmission": {
+          "value": "Xtronic CVT",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Xtronic CVT®"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Petrol DIG-T 147 Front-Wheel Drive (FWD)"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

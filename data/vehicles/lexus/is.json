@@ -1,0 +1,253 @@
+{
+  "id": "is",
+  "make": "lexus",
+  "model": "IS",
+  "market": "Saudi Arabia",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "IS 350 CC",
+      "fields": {
+        "power_hp": {
+          "value": 311,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp"
+        },
+        "torque_nm": {
+          "value": 380,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/4900rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/4900rpm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات (Sport Direct-Shift)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Sport Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "IS 350 DD",
+      "fields": {
+        "power_hp": {
+          "value": 311,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp"
+        },
+        "torque_nm": {
+          "value": 380,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/4900rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/4900rpm"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "IS 350 FF",
+      "fields": {
+        "power_hp": {
+          "value": 311,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "311 hp"
+        },
+        "torque_nm": {
+          "value": 380,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/4900rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "380 Nm/4900rpm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات (Sport Direct-Shift)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Sport Direct-Shift Automatic"
+        },
+        "drivetrain": {
+          "value": "خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2-Zones Driver & front passenger"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 12.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "12.4 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

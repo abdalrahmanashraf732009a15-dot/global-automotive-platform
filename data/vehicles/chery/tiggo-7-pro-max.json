@@ -1,0 +1,123 @@
+{
+  "id": "tiggo-7-pro-max",
+  "make": "chery",
+  "model": "Tiggo 7 Pro Max",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "1.5 Turbo",
+      "fields": {
+        "power_hp": {
+          "value": 145,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance"
+        },
+        "torque_nm": {
+          "value": 210,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance"
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 6 سرعات",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance"
+        },
+        "length_mm": {
+          "value": 4553,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1862,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1696,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2670,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1483,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 51,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

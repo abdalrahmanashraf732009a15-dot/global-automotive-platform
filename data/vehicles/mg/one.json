@@ -1,0 +1,129 @@
+{
+  "id": "one",
+  "make": "mg",
+  "model": "One",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 181,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (hp) 181 hp (‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻘﻮة )ﺣﺼﺎن‬ 4 USB • USB 4",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (hp) 181 hp (‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻘﻮة )ﺣﺼﺎن‬ 4 USB • USB 4"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m) 285@ 1500-4000 (‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ Infotainment 12.3\" Touch Screen • ‫ ﺑﻮﺻﺔ ﻣﻠﻮﻧﺔ ﺗﻌﻤﻞ ﺑﺎﻟﻠﻤﺲ‬12.3 ‫ﺷﺎﺷﺔ ﻋﺮض‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m) 285@ 1500-4000 (‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ Infotainment 12.3\" Touch Screen • ‫ ﺑﻮﺻﺔ ﻣﻠﻮﻧﺔ ﺗﻌﻤﻞ ﺑﺎﻟﻠﻤﺲ‬12.3 ‫ﺷﺎﺷﺔ ﻋﺮض‬"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT ‫ﻧﺎﻗﻞ ﺣﺮﻛﺔ أوﺗﻮﻣﺎﺗﻴﻚ‬ Mobile Mirroring ‫ﻧﻈﺎم ﻟﻠﺮﺑﻂ اﻟﻬﺎﺗﻒ ﺑﺎﻟﺴﻴﺎرة‬"
+        },
+        "length_mm": {
+          "value": 4581,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4581/1871/1617 (‫ اﻻرﺗﻔﺎع( )ﻣﻢ‬x ‫ اﻟﻌﺮض‬x ‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ Leather Steering Wheel • ‫ﻋﺠﻠﺔ ﻗﻴﺎدة ﺟﻠﺪ‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1871,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4581/1871/1617 (‫ اﻻرﺗﻔﺎع( )ﻣﻢ‬x ‫ اﻟﻌﺮض‬x ‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ Leather Steering Wheel • ‫ﻋﺠﻠﺔ ﻗﻴﺎدة ﺟﻠﺪ‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1617,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4581/1871/1617 (‫ اﻻرﺗﻔﺎع( )ﻣﻢ‬x ‫ اﻟﻌﺮض‬x ‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ Leather Steering Wheel • ‫ﻋﺠﻠﺔ ﻗﻴﺎدة ﺟﻠﺪ‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2670,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2670 (‫ﻗﺎﻋﺪة اﻟﻌﺠﻼت )ﻣﻢ‬ Adjustable Panoramic Sunroof • ‫ﺳﻘﻒ ﺑﺎﻧﻮراﻣﺎ ﻗﺎﺑﻞ ﻟﻠﻔﺘﺢ‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1515,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb Weight (kg) 1515 (‫وزن اﻟﺴﻴﺎرة ﺑﺪون ﺣﻤﻮﻟﺔ )ﻛﺞ‬ Front/Rear Arm Rest • ‫ﻣﺴﻨﺪ ﻟﻠﻴﺪ اﻣﺎﻣﻲ و ﺧﻠﻔﻲ‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Keyless Entry & Keyless Start/Stop Button • ‫ﻣﻔﺘﺎح ذﻛﻲ ﻟﺪﺧﻮل اﻟﺴﻴﺎرة وﺗﺸﻐﻴﻠﻬﺎ‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 336,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Capacity (L) 336/1120 (‫ﺳﻌﺔ اﻟﺸﻨﻄﺔ )ﻟﺘﺮ‬ Front /Rear Cupholders • ‫ﺣﺎﻣﻞ اﻛﻮاب اﻣﺎﻣﻲ و ﺧﻠﻔﻲ‬",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

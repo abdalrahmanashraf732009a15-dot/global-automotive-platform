@@ -1,0 +1,143 @@
+{
+  "id": "gla",
+  "make": "mercedes-benz",
+  "model": "GLA",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "العرض 2,020 مم بالمرايا. حمولة 500 كجم ووزن إجمالي مسموح 2,070 كجم؛ قطر الدوران 11.4 م و5 أبواب. لا تُذكر الإطارات ولا الاستهلاك على الصفحة، فتُركت خاناتهما فارغة.",
+  "variants": [
+    {
+      "name": "GLA 200",
+      "fields": {
+        "engine_description": {
+          "value": "1,332 سم³، 4 أسطوانات، بنزين Premium",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size | 1,332 cc"
+        },
+        "displacement_cc": {
+          "value": 1332,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size | 1,332 cc",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinder | 4"
+        },
+        "power_hp": {
+          "value": 163,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power | 120 kW (163 hp)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power | 120 kW (163 hp)"
+        },
+        "torque_nm": {
+          "value": 270,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque | 270 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque | 270 Nm"
+        },
+        "transmission": {
+          "value": "7G-DCT أوتوماتيكي",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 7G-DCT"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Make your choice from a very wide range of drivetrain options – gasoline, diesel, plug-in hybrid and even 4MATIC all-wheel drive."
+        },
+        "kerb_weight_kg": {
+          "value": 1570,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb weight (EU) | 1,570 kg",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 43,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tank capacity (series) | 43 L",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 435,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity | 435 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 8.9,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph) | 8.9 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top speed | 210 km/h",
+          "unit": "km/h"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gla/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seats | 5"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

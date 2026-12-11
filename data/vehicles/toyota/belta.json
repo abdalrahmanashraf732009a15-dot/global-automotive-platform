@@ -1,0 +1,202 @@
+{
+  "id": "belta",
+  "make": "toyota",
+  "model": "Belta",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Active",
+      "fields": {
+        "engine_description": {
+          "value": "1,462 سم³",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1462 CC ‫سعة المحرك‬"
+        },
+        "displacement_cc": {
+          "value": 1462,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1462 CC ‫سعة المحرك‬",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 103,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output 103 HP / 6000 RPM ‫أقصى قدرة‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output 103 HP / 6000 RPM ‫أقصى قدرة‬"
+        },
+        "torque_nm": {
+          "value": 138,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque 138 NM / 4400 RPM ‫أقصى عزم دوران‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque 138 NM / 4400 RPM ‫أقصى عزم دوران‬"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 4 سرعات",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 4AT ‫ناقل الحركة‬"
+        },
+        "fuel_tank_l": {
+          "value": 43,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity 43 Liter ‫سعة خزان الوقود‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 478,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Space 478 Liter ‫مساحة التخزين الخلفية‬",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Smart",
+      "fields": {
+        "engine_description": {
+          "value": "1,462 سم³",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1462 CC ‫سعة المحرك‬"
+        },
+        "displacement_cc": {
+          "value": 1462,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine Capacity 1462 CC ‫سعة المحرك‬",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 103,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output 103 HP / 6000 RPM ‫أقصى قدرة‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output 103 HP / 6000 RPM ‫أقصى قدرة‬"
+        },
+        "torque_nm": {
+          "value": 138,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque 138 NM / 4400 RPM ‫أقصى عزم دوران‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque 138 NM / 4400 RPM ‫أقصى عزم دوران‬"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 4 سرعات",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 4AT ‫ناقل الحركة‬"
+        },
+        "fuel_tank_l": {
+          "value": 43,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity 43 Liter ‫سعة خزان الوقود‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 478,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Space 478 Liter ‫مساحة التخزين الخلفية‬",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

@@ -3,557 +3,339 @@
   "make": "lexus",
   "model": "RX",
   "market": "Saudi Arabia",
+  "body_style_note": "SUV",
   "sources": [
     {
       "url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-      "retrieved_at": "2026-12-04",
-      "publisher": "Lexus Saudi Arabia (lexus.com.sa)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": null,
   "variants": [
     {
       "name": "RX 350 BB",
       "fields": {
-        "body_style": {
-          "value": "Luxury Medium SUV",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Body Style : Luxury Medium SUV"
-        },
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Size : 2.4 L",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "I4 Turbo",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine : I4 Turbo"
-        },
         "power_hp": {
           "value": 275,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Horsepower : 275 hp",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275 hp",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275 hp"
         },
         "torque_nm": {
           "value": 430,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 430 Nm/1700-3600 rpm",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm",
           "unit": "Nm"
         },
-        "transmission": {
-          "value": "8-Speed Sport Direct-Shift Automatic",
+        "torque_basis": {
+          "value": "engine",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission : 8-Speed Sport Direct-Shift Automatic"
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات (Sport Direct-Shift)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-Speed Sport Direct-Shift Automatic"
         },
         "drivetrain": {
-          "value": "All-Wheel Drive",
+          "value": "كلي",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive"
-        },
-        "length_mm": {
-          "value": 4890,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Length (mm) : 4890",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1920,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Width (mm) : 1920",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1710,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Height (mm) : 1710",
-          "unit": "mm"
-        },
-        "wheelbase_mm": {
-          "value": 2850,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) : 2850",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 67.5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (L) : 67.5",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity : 5"
+          "retrieved_at": "2026-12-10",
+          "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
         "fuel_consumption_km_per_l": {
           "value": 13.4,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy Combined : 13.4 KM/L",
+          "retrieved_at": "2026-12-10",
+          "evidence": "13.4 KM/L",
           "unit": "km/L"
-        },
-        "boot_capacity_l": {
-          "value": 612,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Cargo Capacity (L) : 612",
-          "unit": "L"
-        },
-        "top_speed_kph": {
-          "value": 200,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Top Speed : 200 KM",
-          "unit": "km/h"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
-        },
-        "transmission_code": {
-          "value": "at",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission : 8-Speed Sport Direct-Shift Automatic",
-          "derived_from": "transmission"
-        },
-        "drivetrain_code": {
-          "value": "awd",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive",
-          "derived_from": "drivetrain"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
         "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
+        "boot_capacity_l",
         "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque",
-        "fuel_tank_l": "published tank capacity for that body",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
+      ]
+    },
+    {
+      "name": "RX 350 FF",
+      "fields": {
+        "power_hp": {
+          "value": 275,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275 hp",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "275 hp"
+        },
+        "torque_nm": {
+          "value": 430,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "430 Nm/1700-3600 rpm"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "3-Zones Driver & front passenger & Rear passengers"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "13.4 KM/L",
+          "unit": "km/L"
+        }
       },
-      "notes": [
-        "merged with the row published as 'RX 350 FF': same engine, transmission, drivetrain and dimensions"
-      ],
-      "trim_list": ["RX 350 BB", "RX 350 FF"],
-      "merge_provenance": {
-        "pre_d3_ref": "b894337^",
-        "absorbed_rows": ["RX 350 FF"],
-        "inherited_fields": [],
-        "identity_matched_on": ["engine", "power/torque", "drivetrain", "dimensions"],
-        "identity_wildcard": ["transmission"],
-        "conflicting_fields": [],
-        "trims": ["RX 350 BB", "RX 350 FF"]
-      }
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
     },
     {
       "name": "RX 350h BH",
       "fields": {
-        "body_style": {
-          "value": "Luxury Medium SUV",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Body Style : Luxury Medium SUV"
-        },
-        "displacement_l": {
-          "value": 2.5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Size : 2.5 L",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "I4 Hybrid",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine : I4 Hybrid"
-        },
         "power_hp": {
           "value": 247,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Horsepower : 247 hp",
+          "retrieved_at": "2026-12-10",
+          "evidence": "247 hp",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "247 hp"
         },
         "torque_nm": {
           "value": 239,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 239 Nm/4300-4500 rpm",
+          "retrieved_at": "2026-12-10",
+          "evidence": "239 Nm/4300-4500 rpm",
           "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "239 Nm/4300-4500 rpm"
         },
         "transmission": {
           "value": "E-CVT",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission : E-CVT"
+          "retrieved_at": "2026-12-10",
+          "evidence": "E-CVT"
         },
         "drivetrain": {
-          "value": "All-Wheel Drive",
+          "value": "كلي",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive"
-        },
-        "length_mm": {
-          "value": 4890,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Length (mm) : 4890",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1920,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Width (mm) : 1920",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1710,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Height (mm) : 1710",
-          "unit": "mm"
-        },
-        "wheelbase_mm": {
-          "value": 2850,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) : 2850",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 65,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (L) : 65",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity : 5"
+          "retrieved_at": "2026-12-10",
+          "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
         "fuel_consumption_km_per_l": {
           "value": 20.7,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy Combined : 20.7 KM/L",
+          "retrieved_at": "2026-12-10",
+          "evidence": "20.7 KM/L",
           "unit": "km/L"
-        },
-        "boot_capacity_l": {
-          "value": 612,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Cargo Capacity (L) : 612",
-          "unit": "L"
-        },
-        "top_speed_kph": {
-          "value": 200,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Top Speed : 200 KM",
-          "unit": "km/h"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
-        },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission : E-CVT",
-          "derived_from": "transmission"
-        },
-        "drivetrain_code": {
-          "value": "awd",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive",
-          "derived_from": "drivetrain"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
         "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
+        "boot_capacity_l",
         "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque",
-        "fuel_tank_l": "published tank capacity for that body",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
-      },
-      "notes": [],
-      "trim_list": ["RX 350h BH"]
+      ]
     },
     {
       "name": "RX 500h FH",
       "fields": {
-        "body_style": {
-          "value": "Luxury Medium SUV",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Body Style : Luxury Medium SUV"
-        },
-        "displacement_l": {
-          "value": 2.4,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine Size : 2.4 L",
-          "unit": "L"
-        },
-        "engine_description": {
-          "value": "I4 Turbo Hybrid",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine : I4 Turbo Hybrid"
-        },
         "power_hp": {
           "value": 366,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Horsepower : 366 hp",
+          "retrieved_at": "2026-12-10",
+          "evidence": "366 hp",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "366 hp"
         },
         "torque_nm": {
           "value": 460,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Torque : 460 Nm/3000-4000 rpm",
+          "retrieved_at": "2026-12-10",
+          "evidence": "460 Nm/3000-4000 rpm",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "460 Nm/3000-4000 rpm"
+        },
         "drivetrain": {
-          "value": "All-Wheel Drive",
+          "value": "كلي",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive"
-        },
-        "length_mm": {
-          "value": 4890,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Length (mm) : 4890",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1920,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Width (mm) : 1920",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1710,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Height (mm) : 1710",
-          "unit": "mm"
-        },
-        "wheelbase_mm": {
-          "value": 2850,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Wheelbase (mm) : 2850",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 65,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Tank Capacity (L) : 65",
-          "unit": "L"
-        },
-        "seats": {
-          "value": 5,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Seating Capacity : 5"
+          "retrieved_at": "2026-12-10",
+          "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
         "fuel_consumption_km_per_l": {
-          "value": 16.0,
+          "value": 16,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Fuel Economy Combined : 16 KM/L",
+          "retrieved_at": "2026-12-10",
+          "evidence": "16 KM/L",
           "unit": "km/L"
-        },
-        "boot_capacity_l": {
-          "value": 612,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Cargo Capacity (L) : 612",
-          "unit": "L"
-        },
-        "top_speed_kph": {
-          "value": 200,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Top Speed : 200 KM",
-          "unit": "km/h"
-        },
-        "model_year": {
-          "value": 2026,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Lexus RX 2026 Full Specs - RX 350 to RX 500h | Lexus KSA"
-        },
-        "drivetrain_code": {
-          "value": "awd",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Drivetrain : All-Wheel Drive",
-          "derived_from": "drivetrain"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
         "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
         "cylinders",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
         "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
         "kerb_weight_kg",
+        "boot_capacity_l",
         "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/lexus/rx.json",
+      "superseded_sources": [
+        "https://www.lexus.com.sa/en/vehicles/rx/full-specs"
       ],
-      "not_recorded": ["electrification", "transmission_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque",
-        "fuel_tank_l": "published tank capacity for that body",
-        "length_mm": "overall length",
-        "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
-        "height_mm": "overall height",
-        "wheelbase_mm": "wheelbase"
-      },
-      "notes": [],
-      "trim_list": ["RX 500h FH"]
+      "superseded_retrieved_at": [
+        "2026-12-04"
+      ],
+      "superseded_variants": 3,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ],
-  "needs_second_source": [
-    {
-      "variant": "RX 350h BH",
-      "field": "torque_nm",
-      "value": 239.0,
-      "reason": "239.0 is more than 40 percent away from the median 430.0 for this model"
-    },
-    {
-      "variant": "RX 350 BB",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "RX 350 BB",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "RX 350h BH",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "RX 350h BH",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "RX 500h FH",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "RX 500h FH",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "RX 350h BH",
-      "field": "fuel_tank_l",
-      "value": 65.0,
-      "reason": "the same page publishes 67.5 for RX 350 BB, fuel_tank_l should not differ between rows of one model"
-    }
-  ],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  ]
 }

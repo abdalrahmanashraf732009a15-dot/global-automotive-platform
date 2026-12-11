@@ -1,0 +1,240 @@
+{
+  "id": "5",
+  "make": "mg",
+  "model": "5",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Comfort",
+      "fields": {
+        "power_hp": {
+          "value": 120,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (hp/rpm) 120@6000 (‫ﻟﻔﺔ‬/‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻘﻮة )ﺣﺼﺎن‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (hp/rpm) 120@6000 (‫ﻟﻔﺔ‬/‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻘﻮة )ﺣﺼﺎن‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ‬"
+        },
+        "torque_nm": {
+          "value": 150,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m/rpm) 150@4500 (‫ ﻟﻔﺔ‬/ ‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬4) ‫ﻟﻠﺮاﻛﺐ‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m/rpm) 150@4500 (‫ ﻟﻔﺔ‬/ ‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬4) ‫ﻟﻠﺮاﻛﺐ‬"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT ‫ﻧﺎﻗﻞ ﺣﺮﻛﺔ أوﺗﻮﻣﺎﺗﻴﻚ‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ‬"
+        },
+        "length_mm": {
+          "value": 4601,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4601 x 1818 x 1489 (‫اﻹرﺗﻔﺎع()ﻣﻢ‬x‫اﻟﻌﺮض‬x‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ – • ‫ﻣﻔﺘﺎح زﻛﻲ ﻟﺘﺸﻐﻴﻞ اﻟﺴﻴﺎرة‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1818,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4601 x 1818 x 1489 (‫اﻹرﺗﻔﺎع()ﻣﻢ‬x‫اﻟﻌﺮض‬x‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ – • ‫ﻣﻔﺘﺎح زﻛﻲ ﻟﺘﺸﻐﻴﻞ اﻟﺴﻴﺎرة‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1489,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4601 x 1818 x 1489 (‫اﻹرﺗﻔﺎع()ﻣﻢ‬x‫اﻟﻌﺮض‬x‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ – • ‫ﻣﻔﺘﺎح زﻛﻲ ﻟﺘﺸﻐﻴﻞ اﻟﺴﻴﺎرة‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2680,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2680 Cruise Control • • ‫ﻣﺜﺒﺖ ﺳﺮﻋﺔ‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1230,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb Weight (kg) 1230 Fabric Seats • – ‫ﻣﻘﺎﻋﺪ ﻗﻤﺎش‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 45",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 512,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Capacity (L) 512 Leather Seats (PVC) – • ‫ﻣﻘﺎﻋﺪ ﺟﻠﺪ‬",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 120,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (hp/rpm) 120@6000 (‫ﻟﻔﺔ‬/‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻘﻮة )ﺣﺼﺎن‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Power (hp/rpm) 120@6000 (‫ﻟﻔﺔ‬/‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻘﻮة )ﺣﺼﺎن‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ‬"
+        },
+        "torque_nm": {
+          "value": 150,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m/rpm) 150@4500 (‫ ﻟﻔﺔ‬/ ‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬4) ‫ﻟﻠﺮاﻛﺐ‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (N.m/rpm) 150@4500 (‫ ﻟﻔﺔ‬/ ‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻲ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ ‫ اﺗﺠﺎﻫﺎت( ﻳﺪوي‬4) ‫ﻟﻠﺮاﻛﺐ‬"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission CVT ‫ﻧﺎﻗﻞ ﺣﺮﻛﺔ أوﺗﻮﻣﺎﺗﻴﻚ‬ ‫ﺗﻌﺪﻳﻞ وﺿﻊ اﻟﻜﺮﺳﻲ اﻷﻣﺎﻣﻲ‬"
+        },
+        "length_mm": {
+          "value": 4601,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4601 x 1818 x 1489 (‫اﻹرﺗﻔﺎع()ﻣﻢ‬x‫اﻟﻌﺮض‬x‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ – • ‫ﻣﻔﺘﺎح زﻛﻲ ﻟﺘﺸﻐﻴﻞ اﻟﺴﻴﺎرة‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1818,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4601 x 1818 x 1489 (‫اﻹرﺗﻔﺎع()ﻣﻢ‬x‫اﻟﻌﺮض‬x‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ – • ‫ﻣﻔﺘﺎح زﻛﻲ ﻟﺘﺸﻐﻴﻞ اﻟﺴﻴﺎرة‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1489,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length/Width/Height (mm) 4601 x 1818 x 1489 (‫اﻹرﺗﻔﺎع()ﻣﻢ‬x‫اﻟﻌﺮض‬x‫اﻟﻤﻘﺎﺳﺎت )اﻟﻄﻮل‬ – • ‫ﻣﻔﺘﺎح زﻛﻲ ﻟﺘﺸﻐﻴﻞ اﻟﺴﻴﺎرة‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2680,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2680 Cruise Control • • ‫ﻣﺜﺒﺖ ﺳﺮﻋﺔ‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1230,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb Weight (kg) 1230 Fabric Seats • – ‫ﻣﻘﺎﻋﺪ ﻗﻤﺎش‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L) 45",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 512,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage Capacity (L) 512 Leather Seats (PVC) – • ‫ﻣﻘﺎﻋﺪ ﺟﻠﺪ‬",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

@@ -3,357 +3,861 @@
   "make": "toyota",
   "model": "Corolla",
   "market": "Saudi Arabia",
+  "body_style_note": "سيدان",
   "sources": [
     {
-      "url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-      "retrieved_at": "2026-12-04",
-      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
-      "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+      "url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
+  "catalog_note": null,
   "variants": [
     {
-      "name": "MODEL-LEVEL",
+      "name": "1.5L XLI",
       "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
-        },
-        "displacement_l": {
-          "value": 1.5,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 3,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
-        },
-        "engine_description": {
-          "value": "1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.5L, 3-Cylinders"
         },
         "power_hp": {
           "value": 119,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 119 HP / 6500-6600 RPM",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 119 HP / 6500-6600 RPM"
         },
         "torque_nm": {
           "value": 148,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.5L, 3-CYLINDER, PETROL, DUAL VVT-I, 119 HP, 148 Nm",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 148 Nm / 4600-5000 RPM",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 148 Nm / 4600-5000 RPM"
+        },
         "transmission": {
-          "value": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+          "value": "CVT مع وضع يدوي يحاكي 10 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
         },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
         },
-        "transmission_code": {
-          "value": "10mt",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
-          "derived_from": "transmission"
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 47L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 19.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency: 19.3 KM/L",
+          "unit": "km/L"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
-        "length_mm",
-        "width_body_mm",
+        "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
-        "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque"
-      },
-      "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
-      ],
-      "trim_list": ["1.5L XLI", "1.5L XLI Executive"]
+      ]
     },
     {
-      "name": "MODEL-LEVEL",
+      "name": "1.5L XLI Executive",
       "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.5L, 3-Cylinders"
         },
-        "displacement_l": {
-          "value": 1.8,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm",
+        "power_hp": {
+          "value": 119,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 119 HP / 6500-6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 119 HP / 6500-6600 RPM"
+        },
+        "torque_nm": {
+          "value": 148,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 148 Nm / 4600-5000 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 148 Nm / 4600-5000 RPM"
+        },
+        "transmission": {
+          "value": "CVT مع وضع يدوي يحاكي 10 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 47L",
           "unit": "L"
         },
+        "fuel_consumption_km_per_l": {
+          "value": 18.6,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 18.6 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "1.8L XLI HEV",
+      "fields": {
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
-        },
-        "engine_description": {
-          "value": "1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.8L, 4-Cylinders"
         },
         "power_hp": {
           "value": 121,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 121 HP (Combined) / 6000 RPM",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 121 HP (Combined) / 6000 RPM"
         },
         "torque_nm": {
           "value": 142,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 1.8L, 4-CYLINDER, PETROL, DUAL VVT-I, 121 HP, 142 Nm",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 142 Nm / 3600 RPM",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 142 Nm / 3600 RPM"
+        },
         "transmission": {
-          "value": "Electronic Continuously Variable Transmission (E-CVT)",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Electronic Continuously Variable Transmission (E-CVT)"
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
         },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
         },
-        "transmission_code": {
-          "value": "cvt",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Electronic Continuously Variable Transmission (E-CVT)",
-          "derived_from": "transmission"
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1455,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1455",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 43,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 43L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 30.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 30.3 KM/L",
+          "unit": "km/L"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
-        "length_mm",
-        "width_body_mm",
+        "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
-        "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque"
-      },
-      "notes": [
-        "identical spec block on the source page for 2 trims; collapsed into one row with the trim list in the name"
-      ],
-      "trim_list": ["1.8L XLI EXECUTIVE HEV M/R", "1.8L XLI Hybrid"]
+      ]
     },
     {
-      "name": "MODEL-LEVEL",
+      "name": "1.8L XLI EXECUTIVE HEV MR",
       "fields": {
-        "fuel_type": {
-          "value": "Petrol",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
-        },
-        "displacement_l": {
-          "value": 2.0,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm",
-          "unit": "L"
-        },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.8L, 4-Cylinders"
         },
-        "engine_description": {
-          "value": "2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm"
+        "power_hp": {
+          "value": 121,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 121 HP (Combined) / 6000 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 121 HP (Combined) / 6000 RPM"
+        },
+        "torque_nm": {
+          "value": 142,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 142 Nm / 3600 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 142 Nm / 3600 RPM"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1455,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1455",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 43,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 43L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 30.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 30.3 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "2.0L XLI",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.8L, 4-Cylinders"
         },
         "power_hp": {
           "value": 168,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM",
           "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM"
         },
         "torque_nm": {
           "value": 200,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Engine: 2.0 L, 4-CYLINDER, PETROL, DUAL VVT-I, 168 HP, 200 Nm",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM",
           "unit": "Nm"
         },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM"
+        },
         "transmission": {
-          "value": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+          "value": "CVT مع وضع يدوي يحاكي 10 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
         },
-        "model_year": {
-          "value": 2025,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "[1] Toyota Corolla 2025 | Toyota Saudi Arabia - ALJ"
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
         },
-        "transmission_code": {
-          "value": "10mt",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Transmission: Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode",
-          "derived_from": "transmission"
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 47L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 20.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 20.3 KM/L",
+          "unit": "km/L"
         }
       },
-      "unavailable": [
+      "unavailable": [],
+      "not_recorded": [
         "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
         "displacement_cc",
-        "power_basis",
+        "engine_description",
         "power_ps",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission_code",
         "drivetrain",
-        "length_mm",
-        "width_body_mm",
+        "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
-        "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
+        "model_year",
         "price_min",
         "price_max",
         "price_currency"
-      ],
-      "not_recorded": ["electrification", "drivetrain_code"],
-      "measurement_definition": {
-        "power_hp": "engine output",
-        "torque_nm": "engine torque"
+      ]
+    },
+    {
+      "name": "2.0L XLI Executive",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.8L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM"
+        },
+        "torque_nm": {
+          "value": 200,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM"
+        },
+        "transmission": {
+          "value": "CVT مع وضع يدوي يحاكي 10 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 47L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 20.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 20.3 KM/L",
+          "unit": "km/L"
+        }
       },
-      "notes": [
-        "identical spec block on the source page for 4 trims; collapsed into one row with the trim list in the name"
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "2.0L XLI Executive MR",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.8L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM"
+        },
+        "torque_nm": {
+          "value": 200,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM"
+        },
+        "transmission": {
+          "value": "CVT مع وضع يدوي يحاكي 10 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 47L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 20.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency : 20.3 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "2.0L GLI MR",
+      "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: 1.8L, 4-Cylinders"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output: 168 HP / 6600 RPM"
+        },
+        "torque_nm": {
+          "value": 200,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque: 200 N-m / 4400-4800 RPM"
+        },
+        "transmission": {
+          "value": "CVT مع وضع يدوي يحاكي 10 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Continuously Variable Transmission (CVT) With 10 Speed Manual Sequential Mode"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L - W - H (mm): 4630 - 1780 - 1435",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity: 50L",
+          "unit": "L"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 19.3,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/corolla-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Efficiency: 19.3 KM/L",
+          "unit": "km/L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "seats",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/corolla.json",
+      "superseded_sources": [
+        "https://www.toyota.com.sa/en/vehicles/corolla/full-specs"
       ],
-      "trim_list": ["2.0L GLI MR", "2.0L XLI", "2.0L XLI Executive", "2.0L XLI Executive MR"]
+      "superseded_retrieved_at": [
+        "2026-12-04"
+      ],
+      "superseded_variants": 3,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ],
-  "needs_second_source": [
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "power_basis",
-      "value": null,
-      "reason": "power_hp is published but power_basis is not, so the figure cannot be compared"
-    },
-    {
-      "variant": "MODEL-LEVEL",
-      "field": "torque_basis",
-      "value": null,
-      "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
-    }
-  ],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  ]
 }

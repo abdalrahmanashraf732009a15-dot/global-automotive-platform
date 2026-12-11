@@ -1,0 +1,103 @@
+{
+  "id": "a3-sedan",
+  "make": "audi",
+  "model": "A3 Sedan",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "S line حسب الكتيّب",
+      "fields": {
+        "engine_description": {
+          "value": "1,395 سم³، 4 أسطوانات",
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement 1395 cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine type Inline 4-cylinder engine"
+        },
+        "power_hp": {
+          "value": 150,
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. power output 150 hp at 5000 - 6000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. power output 150 hp at 5000 - 6000 rpm"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque 250 Nm at 1300 - 3500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque 250 Nm at 1300 - 3500"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission type 8-speed automatic"
+        },
+        "top_speed_kph": {
+          "value": 231,
+          "source_url": "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9c5ad711-2e82-4ad6-9e70-b4227870b8c5/original/as/A3_Sedan.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top speed 231 km/h",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ]
+}

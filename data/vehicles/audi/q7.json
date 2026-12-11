@@ -3,20 +3,126 @@
   "make": "audi",
   "model": "Q7",
   "market": "Egypt",
-  "body_style_note": "SUV",
   "sources": [
     {
       "url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
-      "retrieved_at": "2026-12-10",
+      "retrieved_at": "2026-12-11",
       "publisher": "Contactcars (مرجع سوق مستقل)",
-      "publisher_type": "independent market reference (not an official source)"
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
     }
   ],
-  "catalog_note": "لم أعرض العرض الخارجي لأن رقم المرجع غير واضح.",
   "variants": [
     {
-      "name": "S line",
-      "fields": {},
+      "name": "S-line",
+      "fields": {
+        "power_hp": {
+          "value": 252,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 252/5000-6400",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 370,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 370/1600-4300",
+          "unit": "Nm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 7"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.7,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration (0 - 100 km/h) | 7٫7",
+          "unit": "s"
+        },
+        "boot_capacity_l": {
+          "value": 750,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear Trunk Capacity (Liter) | 750",
+          "unit": "L"
+        },
+        "length_mm": {
+          "value": 5063,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 5063",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1571,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1571",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1741,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1741",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2995,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2995",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 135,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 135",
+          "unit": "mm"
+        },
+        "top_speed_kph": {
+          "value": 220,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Speed (Km/h) | 220",
+          "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 75,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 75",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "tyre_size": {
+          "value": "285/45",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 285/45"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 252/5000-6400"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 370/1600-4300"
+        }
+      },
       "unavailable": [],
       "not_recorded": [
         "body_style",
@@ -24,53 +130,27 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission",
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "notes": [
+        "The page publishes Width (mm) 1571, which does not match the model (a Q7 is about 1,970 mm wide). The figure is recorded as published and flagged for a second source rather than corrected here. Trims: S-line recorded; S line Plus not read."
       ]
-    }
-  ],
-  "history": [
-    {
-      "superseded_record": "data/vehicles/audi/q7.json",
-      "superseded_sources": [
-        "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0"
-      ],
-      "superseded_retrieved_at": [
-        "2026-12-10"
-      ],
-      "superseded_variants": 1,
-      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

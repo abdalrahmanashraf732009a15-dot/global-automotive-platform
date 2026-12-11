@@ -3,74 +3,191 @@
   "make": "audi",
   "model": "A5",
   "market": "Egypt",
-  "body_style_note": "سيدان",
   "sources": [
     {
       "url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-      "retrieved_at": "2026-12-10",
+      "retrieved_at": "2026-12-11",
       "publisher": "Contactcars (مرجع سوق مستقل)",
-      "publisher_type": "independent market reference (not an official source)"
+      "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
     }
   ],
-  "catalog_note": null,
   "variants": [
     {
-      "name": "S line",
-      "fields": {},
+      "name": "S-Line",
+      "fields": {
+        "power_hp": {
+          "value": 196,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 196/4200-6000",
+          "unit": "hp"
+        },
+        "torque_nm": {
+          "value": 340,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 340/2000 - 4000",
+          "unit": "Nm"
+        },
+        "displacement_cc": {
+          "value": 2000,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine Capacity (CC) | 2000 cc"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of Seats | 5"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.8,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration (0 - 100 km/h) | 7٫8",
+          "unit": "s"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Wheel Size | 18",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Sedan",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Body Style | Sedan"
+        },
+        "boot_capacity_l": {
+          "value": 445,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear Trunk Capacity (Liter) | 445",
+          "unit": "L"
+        },
+        "length_mm": {
+          "value": 4829,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Length (mm) | 4829",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1860,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Width (mm) | 1860",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1444,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Height (mm) | 1444",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2892,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase (mm) | 2892",
+          "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 121,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground Clearance (mm) | 121",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1820,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Curb Weight (KG) | 1820",
+          "unit": "kg"
+        },
+        "fuel_type": {
+          "value": "ICE (Petrol)",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Powertrain Type | ICE (Petrol)"
+        },
+        "top_speed_kph": {
+          "value": 246,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum Speed (Km/h) | 246",
+          "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 58,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel Tank Capacity (Litre) | 58",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cylinders | 4"
+        },
+        "drivetrain": {
+          "value": "FWD (Front-Wheel Drive)",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drivetrain Type | FWD (Front-Wheel Drive)"
+        },
+        "transmission": {
+          "value": "Wet DCT (Dual-Clutch Transmission)",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission Technology | Wet DCT (Dual-Clutch Transmission)"
+        },
+        "tyre_size": {
+          "value": "245/40 R19",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front Tire Size | 245/40 R19"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Power (HP @ RPM) | 196/4200-6000"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Combined Maximum Torque (N.m @ RPM) | 340/2000 - 4000"
+        }
+      },
       "unavailable": [],
       "not_recorded": [
-        "body_style",
-        "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
         "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "notes": [
+        "The page lists two 2026 trims (Advanced, S-Line). The full specification table is shown for the selected trim, so only S-Line is recorded here; the Advanced row needs the page read with that trim selected."
       ]
-    }
-  ],
-  "history": [
-    {
-      "superseded_record": "data/vehicles/audi/a5.json",
-      "superseded_sources": [
-        "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3"
-      ],
-      "superseded_retrieved_at": [
-        "2026-12-10"
-      ],
-      "superseded_variants": 1,
-      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
   ]
 }

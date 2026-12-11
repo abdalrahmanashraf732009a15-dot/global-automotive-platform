@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 
 const MIGRATIONS = join(process.cwd(), 'packages/db/migrations');
-const NEW = '0007_model_year_nullable.sql';
+const NEW = '2026121102_model_year_nullable.sql';
 const split = (sql) => {
   const i = sql.indexOf('-- Down Migration');
   return i === -1 ? { up: sql, down: '' } : { up: sql.slice(0, i), down: sql.slice(i) };
@@ -57,7 +57,7 @@ const log = (...a) => console.log(...a);
 
 for (const f of before) await db.exec(upOf(f));
 const pre = await shape(db);
-log(`applied ${before.length} migrations (0001..${before[before.length - 1].slice(0, 4)})`);
+log(`applied ${before.length} migrations, last ${before[before.length - 1]}`);
 log('schema snapshot before 0007: taken');
 
 await db.exec(up);

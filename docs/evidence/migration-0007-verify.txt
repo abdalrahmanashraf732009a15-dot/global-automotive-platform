@@ -1,6 +1,6 @@
-applied 6 migrations (0001..0006)
+applied 6 migrations, last 2026121101_vehicle_price_and_acceleration.sql
 schema snapshot before 0007: taken
-applied 0007_model_year_nullable.sql
+applied 2026121102_model_year_nullable.sql
 nullability after 0007: [{"table_name":"generations","column_name":"start_year","is_nullable":"YES"},{"table_name":"production_years","column_name":"model_year","is_nullable":"YES"},{"table_name":"trims","column_name":"name","is_nullable":"YES"}]
 unique key: CREATE UNIQUE INDEX uq_production_year ON public.production_years USING btree (generation_id, market_id, COALESCE((model_year)::integer, 0))
 a generation with no start_year and a production year with no model_year: inserted

@@ -1,0 +1,142 @@
+{
+  "id": "cle-coupe",
+  "make": "mercedes-benz",
+  "model": "CLE Coupe",
+  "market": "Egypt",
+  "body_style_note": "كوبيه",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "العرض 2,042 مم بالمرايا. بابان وأربعة مقاعد؛ حمولة 470 كجم ووزن إجمالي مسموح 2,265 كجم؛ قطر الدوران 11.2 م. لا تُذكر الإطارات ولا الاستهلاك ولا قاعدة العجلات على الصفحة.",
+  "variants": [
+    {
+      "name": "CLE 200",
+      "fields": {
+        "engine_description": {
+          "value": "1,999 سم³، 4 أسطوانات، بنزين Premium مع هجين خفيف",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size | 1,999 cc"
+        },
+        "displacement_cc": {
+          "value": 1999,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size | 1,999 cc",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinder | 4"
+        },
+        "power_hp": {
+          "value": 204,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power | 150 kW + 17 kW (204 hp + 23 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power | 150 kW + 17 kW (204 hp + 23 HP)"
+        },
+        "torque_nm": {
+          "value": 320,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque | 320 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque | 320 Nm"
+        },
+        "transmission": {
+          "value": "9G-TRONIC أوتوماتيكي",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 9G-TRONIC"
+        },
+        "kerb_weight_kg": {
+          "value": 1795,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb weight (EU) | 1,795 kg",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 66,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Tank capacity (series) | 66 L",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 420,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity | 420 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph) | 7.4 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 240,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top speed | 240 km/h",
+          "unit": "km/h"
+        },
+        "seats": {
+          "value": 4,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The 60/40 folding rear seat backrests transform the boot into a generously sized load compartment in no time at all. Doubly practical: if you only fold down the centre segment for longer items, the two outer rear seats remain fully usable."
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

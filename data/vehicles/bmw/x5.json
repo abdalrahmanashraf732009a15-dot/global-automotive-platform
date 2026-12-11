@@ -1,0 +1,351 @@
+{
+  "id": "x5",
+  "make": "bmw",
+  "model": "X5",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الأبعاد والوزن والخزان والصندوق منشورة مرة واحدة على صفحة X5 وتخص xDrive40i؛ الفئتان الأخريان مذكور لهما القدرة والعزم والسعة والتسارع والسرعة فقط. البطارية 0.4 كيلوواط ساعة (نظام 48 فولت) كما وردت في الصفحة.",
+  "variants": [
+    {
+      "name": "xDrive40i",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، بنزين مع هجين خفيف 48 فولت",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 2,998"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 6"
+        },
+        "power_hp": {
+          "value": 381,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 280 (381)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 280 (381)"
+        },
+        "torque_nm": {
+          "value": 540,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 540 2",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 540 2"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4935,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length in mm | 4,935",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 2004,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width in mm | 2,004",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1765,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height in mm | 1,765",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2975,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm | 2,975",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2240,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 5 | 2,240",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 83,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel capacity in l | 83",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 650,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l | 650–1,870",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 5.4,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s | 5.4",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 250",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 0.4,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh | 0.4",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    },
+    {
+      "name": "xDrive50e",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، هجين قابل للشحن",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 2,998"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 6"
+        },
+        "power_hp": {
+          "value": 489,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 360 (489) 8",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 360 (489) 8"
+        },
+        "torque_nm": {
+          "value": 700,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 700 8",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 700 8"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 8-speed, automatic"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.8,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s | 5.4",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 250",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "M60i xDrive",
+      "fields": {
+        "engine_description": {
+          "value": "4,395 سم³، 8 أسطوانات، بنزين مع هجين خفيف 48 فولت",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 4,395"
+        },
+        "cylinders": {
+          "value": 8,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 8"
+        },
+        "power_hp": {
+          "value": 530,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 390 (350)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 390 (350)"
+        },
+        "torque_nm": {
+          "value": 750,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 750",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 750"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 8-speed, automatic"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.3,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s | 5.4",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 250",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

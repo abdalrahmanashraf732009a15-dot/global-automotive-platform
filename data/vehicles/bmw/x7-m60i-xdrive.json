@@ -17,6 +17,38 @@
     {
       "name": "X7 M60i xDrive",
       "fields": {
+        "engine_description": {
+          "value": "4,395 سم³، 8 أسطوانات، بنزين تيربو مع هجين خفيف 48 فولت",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3: 4,395"
+        },
+        "power_hp": {
+          "value": 530,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 390 (530)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 390 (530)"
+        },
+        "torque_nm": {
+          "value": 750,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 750",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 750"
+        },
         "transmission": {
           "value": "أوتوماتيكي، 8 سرعات",
           "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
@@ -43,6 +75,41 @@
           "retrieved_at": "2026-12-10",
           "evidence": "1,835 mm",
           "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2675,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4: 2,675",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 750,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 750–2,120",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.7,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s: 4.7",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h: 250",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 0.4,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Battery capacity in kWh: 0.4",
+          "unit": "kWh"
         }
       },
       "unavailable": [],
@@ -53,12 +120,7 @@
         "displacement_l",
         "displacement_cc",
         "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -69,18 +131,13 @@
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
+        "ground_clearance_mm"
       ]
     }
   ],

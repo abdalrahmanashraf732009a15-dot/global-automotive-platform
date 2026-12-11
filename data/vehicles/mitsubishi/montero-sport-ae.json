@@ -43,6 +43,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
         },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
+        },
         "drivetrain": {
           "value": "ثنائي",
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
@@ -117,7 +123,6 @@
         "power_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
@@ -162,6 +167,12 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
         },
         "drivetrain": {
           "value": "ثنائي",
@@ -237,7 +248,6 @@
         "power_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
@@ -282,6 +292,12 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
         },
         "drivetrain": {
           "value": "رباعي",
@@ -357,7 +373,6 @@
         "power_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
@@ -402,6 +417,12 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
         },
         "drivetrain": {
           "value": "رباعي",
@@ -477,7 +498,6 @@
         "power_basis",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",

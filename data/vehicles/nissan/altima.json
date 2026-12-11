@@ -23,6 +23,32 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
         },
+        "power_hp": {
+          "value": 188,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, HP: 188",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, HP: 188"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Torque, NM: 244",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Torque, NM: 244"
+        },
         "transmission": {
           "value": "CVT",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
@@ -34,6 +60,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
+        },
+        "wheelbase_mm": {
+          "value": 2825,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,825",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 61.3,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity, L: 61.3",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "215/60R16",
@@ -57,11 +97,7 @@
         "displacement_l",
         "displacement_cc",
         "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -70,8 +106,6 @@
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -95,6 +129,32 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
         },
+        "power_hp": {
+          "value": 188,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, HP: 188",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, HP: 188"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Torque, NM: 244",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Torque, NM: 244"
+        },
         "transmission": {
           "value": "CVT",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
@@ -106,6 +166,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
+        },
+        "wheelbase_mm": {
+          "value": 2825,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,825",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 61.3,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity, L: 61.3",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "235/40R19",
@@ -129,11 +203,7 @@
         "displacement_l",
         "displacement_cc",
         "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -142,8 +212,6 @@
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -167,6 +235,32 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
         },
+        "power_hp": {
+          "value": 188,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, HP: 188",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Engine Power, HP: 188"
+        },
+        "torque_nm": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Torque, NM: 244",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. Torque, NM: 244"
+        },
         "transmission": {
           "value": "CVT",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
@@ -178,6 +272,20 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "Petrol PR25DD – 2.5-litre DIG 16-valve 4-cylinder CVT 7 FWD"
+        },
+        "wheelbase_mm": {
+          "value": 2825,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase, mm: 2,825",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 61.3,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity, L: 61.3",
+          "unit": "L"
         },
         "tyre_size": {
           "value": "235/40R19",
@@ -201,11 +309,7 @@
         "displacement_l",
         "displacement_cc",
         "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -214,8 +318,6 @@
         "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",

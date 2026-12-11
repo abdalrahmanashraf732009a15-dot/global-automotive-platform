@@ -72,20 +72,49 @@ def num_variants(n):
 BAD = ('http', 'www.', '![', '.jpg', '.png', '.webp', '<img', 'data-', '="', '&quot')
 
 
+def _keyword_hit(low, keys):
+    """Match every keyword on word boundaries, so 'drive' does not match 'driver'."""
+    for k in keys:
+        if re.search(r'(?<![a-z0-9])' + re.escape(k) + r'(?![a-z0-9])', low):
+            return True
+    return False
+
+
+def _same_line_hit(low, keys):
+    """Original same-line rule: short keywords on word boundaries, longer ones as substrings."""
+    for k in keys:
+        if len(k) <= 4:
+            if re.search(r'(?<![a-z0-9])' + re.escape(k) + r'(?![a-z0-9])', low):
+                return True
+        elif k in low:
+            return True
+    return False
+
+
 def find_evidence(lines, numbers, keys):
-    """Return the first clean line that carries one of the numbers next to a field keyword."""
+    """Return the first clean line that carries one of the numbers next to a field keyword.
+
+    Some manufacturer pages (bmw-egypt.com) print the label on one line and the value on the
+    next, so a second pass pairs an adjacent keyword line with a value line.
+    """
     for l in lines:
         if len(l) > 240 or any(b in l for b in BAD):
             continue
-        low = l.lower()
         if not any(n in l for n in numbers):
             continue
-        for k in keys:
-            if len(k) <= 4:
-                if re.search(r'(?<![a-z0-9])' + re.escape(k) + r'(?![a-z0-9])', low):
-                    return l
-            elif k in low:
-                return l
+        if _same_line_hit(l.lower(), keys):
+            return l
+    for i in range(len(lines) - 1):
+        a, b = lines[i], lines[i + 1]
+        # only a short label line followed by a short value line is a real label/value pair
+        if len(a) > 60 or len(b) > 30 or not re.search(r'\d', b):
+            continue
+        if any(x in a for x in BAD) or any(x in b for x in BAD):
+            continue
+        if not _keyword_hit(a.lower(), keys):
+            continue
+        if any(n in b for n in numbers):
+            return f'{a}: {b}'
     return None
 
 

@@ -55,6 +55,27 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "length_mm": {
+          "value": 4795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
         "tyre_size": {
           "value": "265/65R17",
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -83,10 +104,7 @@
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
         "seats",
@@ -144,6 +162,27 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "length_mm": {
+          "value": 4795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
         "tyre_size": {
           "value": "265/65R17",
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -172,10 +211,7 @@
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
         "seats",
@@ -233,6 +269,27 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "length_mm": {
+          "value": 4795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
         "tyre_size": {
           "value": "265/65R17",
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -261,10 +318,7 @@
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
         "seats",
@@ -316,6 +370,27 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "length_mm": {
+          "value": 4795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
         "tyre_size": {
           "value": "265/65R17",
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -345,10 +420,7 @@
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
         "seats",
@@ -406,6 +478,27 @@
           "retrieved_at": "2026-12-10",
           "evidence": "6-Speed Automatic Transmission"
         },
+        "length_mm": {
+          "value": 4795,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
+          "unit": "mm"
+        },
         "tyre_size": {
           "value": "265/65R17",
           "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
@@ -434,10 +527,7 @@
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
         "wheelbase_mm",
         "fuel_tank_l",
         "seats",

@@ -17,6 +17,12 @@
     {
       "name": "UX 300h Hybrid",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Hybrid"
+        },
         "power_hp": {
           "value": 196,
           "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
@@ -55,11 +61,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "length_mm": {
+          "value": 4495,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4495",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1520,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1520",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2640,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2640",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 268,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 268",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "215/60R17",
           "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "215/60R17"
+          "evidence": "Front Tire Size: 215/60R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 215/60R17",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 24,
@@ -67,6 +115,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "24 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 177,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 177 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -76,29 +131,21 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -108,6 +155,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "1 Bi LED"
+        },
+        {
+          "value": "جنوط 17 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 215/60R17"
         }
       ]
     }

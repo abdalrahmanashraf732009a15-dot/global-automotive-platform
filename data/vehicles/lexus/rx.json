@@ -17,6 +17,12 @@
     {
       "name": "RX 350 BB",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 275,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -55,11 +61,60 @@
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
+        "length_mm": {
+          "value": 4890,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4890",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1920,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1920",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1710,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1710",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 67.5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L): 67.5",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 612,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 612",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R21",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R21"
+          "evidence": "Front Tire Size: 235/50R21"
+        },
+        "wheel_size_in": {
+          "value": 21,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 13.4,
@@ -67,6 +122,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "13.4 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 200 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -76,29 +138,20 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -108,12 +161,24 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 21 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21"
         }
       ]
     },
     {
       "name": "RX 350 FF",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 275,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -146,11 +211,60 @@
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
+        "length_mm": {
+          "value": 4890,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4890",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1920,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1920",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1710,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1710",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 67.5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (L): 67.5",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 612,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 612",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R21",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R21"
+          "evidence": "Front Tire Size: 235/50R21"
+        },
+        "wheel_size_in": {
+          "value": 21,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 13.4,
@@ -158,6 +272,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "13.4 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 200 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -167,7 +288,6 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
@@ -175,22 +295,14 @@
         "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -200,12 +312,24 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 21 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21"
         }
       ]
     },
     {
       "name": "RX 350h BH",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 247,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -244,11 +368,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
+        "length_mm": {
+          "value": 4890,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4890",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1920,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1920",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1710,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1710",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 612,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 612",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R21",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R21"
+          "evidence": "Front Tire Size: 235/50R21"
+        },
+        "wheel_size_in": {
+          "value": 21,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 20.7,
@@ -256,6 +422,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "20.7 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 200 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -265,29 +438,21 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -297,12 +462,24 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 21 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21"
         }
       ]
     },
     {
       "name": "RX 500h FH",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 366,
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
@@ -335,11 +512,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "3-Zones Driver & front passenger & Rear passengers"
         },
+        "length_mm": {
+          "value": 4890,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4890",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1920,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1920",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1710,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1710",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2850",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 612,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 612",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R21",
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R21"
+          "evidence": "Front Tire Size: 235/50R21"
+        },
+        "wheel_size_in": {
+          "value": 21,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 16,
@@ -347,6 +566,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "16 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 200 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -356,7 +582,6 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
@@ -364,22 +589,15 @@
         "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -389,6 +607,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "3 Bi LED"
+        },
+        {
+          "value": "جنوط 21 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R21"
         }
       ]
     }

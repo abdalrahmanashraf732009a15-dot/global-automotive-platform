@@ -124,6 +124,12 @@
       ],
       "equipment": [
         {
+          "value": "كاميرا 360°",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Rear View Camera S: 360° Surround View Monitor S"
+        },
+        {
           "value": "شاشة عدادات 12.3 بوصة",
           "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
           "retrieved_at": "2026-12-10",

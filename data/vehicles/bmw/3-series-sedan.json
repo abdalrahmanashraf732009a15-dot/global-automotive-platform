@@ -17,6 +17,38 @@
     {
       "name": "320i Sedan",
       "fields": {
+        "engine_description": {
+          "value": "1,597 سم³، 4 أسطوانات، بنزين تيربو",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3: 1,597"
+        },
+        "power_hp": {
+          "value": 170,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 125 (170)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 125 (170)"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 250",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 250"
+        },
         "transmission": {
           "value": "أوتوماتيكي، 8 سرعات",
           "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
@@ -43,6 +75,41 @@
           "retrieved_at": "2026-12-10",
           "evidence": "1,440 mm",
           "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2851,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,851",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1515,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 4: 1,515",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 480,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 480",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 8.1,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s: 8.1",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 228,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h: 228",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -53,26 +120,16 @@
         "displacement_l",
         "displacement_cc",
         "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",

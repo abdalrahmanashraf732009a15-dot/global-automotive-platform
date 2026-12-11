@@ -17,6 +17,12 @@
     {
       "name": "NX 350 AA",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 257,
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
@@ -55,11 +61,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "length_mm": {
+          "value": 4660,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4660",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1865",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1670,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1670",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2690,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2690",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 520,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 520",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R20",
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R20"
+          "evidence": "Front Tire Size: 235/50R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R20",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 13.1,
@@ -67,6 +115,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "13.1 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 200 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -76,29 +131,21 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -108,12 +155,24 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "1 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R20"
         }
       ]
     },
     {
       "name": "NX 350h BH",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 240,
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
@@ -146,11 +205,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "length_mm": {
+          "value": 4660,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4660",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1865",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1670,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1670",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2690,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2690",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 520,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 520",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R20",
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R20"
+          "evidence": "Front Tire Size: 235/50R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R20",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 21.5,
@@ -158,6 +259,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "21.5 KM/L",
           "unit": "km/L"
+        },
+        "top_speed_kph": {
+          "value": 200,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Top Speed: 200 KM",
+          "unit": "km/h"
         }
       },
       "unavailable": [],
@@ -167,7 +275,6 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
@@ -175,22 +282,15 @@
         "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -200,12 +300,24 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "1 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R20"
         }
       ]
     },
     {
       "name": "NX 350 CC",
       "fields": {
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine: I4 Turbo"
+        },
         "power_hp": {
           "value": 257,
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
@@ -244,11 +356,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "2-Zones Driver & front passenger"
         },
+        "length_mm": {
+          "value": 4660,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length (mm): 4660",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width (mm): 1865",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1670,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height (mm): 1670",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2690,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm): 2690",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 520,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cargo Capacity (L): 520",
+          "unit": "L"
+        },
         "tyre_size": {
           "value": "235/50R20",
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
           "retrieved_at": "2026-12-10",
-          "evidence": "235/50R20"
+          "evidence": "Front Tire Size: 235/50R20"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R20",
+          "unit": "in"
         },
         "fuel_consumption_km_per_l": {
           "value": 13.1,
@@ -265,29 +419,22 @@
         "electrification",
         "displacement_l",
         "displacement_cc",
-        "cylinders",
         "engine_description",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -297,6 +444,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "1 Bi LED"
+        },
+        {
+          "value": "جنوط 20 بوصة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Front Tire Size: 235/50R20"
         }
       ]
     }

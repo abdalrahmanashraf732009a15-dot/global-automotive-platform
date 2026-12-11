@@ -1,1105 +1,1881 @@
 {
-  "id": "land-cruiser-300",
-  "make": "toyota",
-  "model": "Land Cruiser 300",
-  "market": "Saudi Arabia",
-  "body_style_note": "SUV",
-  "sources": [
-    {
-      "url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-      "retrieved_at": "2026-12-10",
-      "publisher": "المصنّع / الوكيل الرسمي",
-      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+ "id": "land-cruiser-300",
+ "make": "toyota",
+ "model": "Land Cruiser 300",
+ "market": "Saudi Arabia",
+ "body_style_note": "SUV",
+ "sources": [
+  {
+   "url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+   "retrieved_at": "2026-12-10",
+   "publisher": "المصنّع / الوكيل الرسمي",
+   "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+  }
+ ],
+ "catalog_note": "رسم للهيكل العام؛ لا يحدد معدات الفئة. لم أدرج إصدار GR Sport إن ظهر في المصدر لاختلاف الواجهة.",
+ "variants": [
+  {
+   "name": "GXR1",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1905,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/65R18",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/65R18"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "18 inch Alloy Wheels",
+     "unit": "in"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    },
+    "engine_description": {
+     "value": "3.5L V6 Twin Turbo",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "displacement_l": {
+     "value": 3.5,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo",
+     "unit": "L"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Passengers: 7 Passengers (Including Driver)"
     }
-  ],
-  "catalog_note": "رسم للهيكل العام؛ لا يحدد معدات الفئة. لم أدرج إصدار GR Sport إن ظهر في المصدر لاختلاف الواجهة.",
-  "variants": [
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "drivetrain_code",
+    "electrification",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ],
+   "equipment": [
     {
-      "name": "GXR1",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1905,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/65R18",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/65R18"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "18 inch Alloy Wheels",
-          "unit": "in"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Spoiler: Available"
     },
     {
-      "name": "GXR2",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/65R18",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/65R18"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "18 inch Alloy Wheels",
-          "unit": "in"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Center Lock Switch on Passenger Door: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Center Lock Switch on Passenger Door: Available"
     },
     {
-      "name": "GXR3",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
     },
     {
-      "name": "GXR4",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Rear Seat Arm Rest With Cup Holder: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
     },
     {
-      "name": "GXR-S",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Apple CarPlay: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Apple CarPlay: Available"
     },
     {
-      "name": "GXR-J",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting (DAB): Available"
     },
     {
-      "name": "VX",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Engine Start/Stop Button: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Start/Stop Button: Available"
     },
     {
-      "name": "VX-R",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 409,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 409 HP"
-        },
-        "torque_nm": {
-          "value": 650,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 650 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 110,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 110 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.1,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 10.1 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Engine Auto Stop/Start System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Auto Stop/Start System: Available"
     },
     {
-      "name": "GXR-S HEV MAX",
-      "fields": {
-        "cylinders": {
-          "value": 6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 3.5L V6 Twin Turbo"
-        },
-        "power_hp": {
-          "value": 457,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 457 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Output: 457 HP"
-        },
-        "torque_nm": {
-          "value": 790,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 790 N.M.",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Torque: 790 N.M."
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 10 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10-Speed AT with Sequential Mode"
-        },
-        "drivetrain": {
-          "value": "رباعي دائم",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
-        },
-        "length_mm": {
-          "value": 5115,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1980,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1945,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 98,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity: 98 Liter",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/55R20",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires Size: 265/55R20"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 11.7,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Consumption: 11.7 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Parking Support Brake (PKSB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Parking Support Brake (PKSB): Available"
+    },
+    {
+     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "VSC + ATRC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "VSC + ATRC: Available"
+    },
+    {
+     "value": "ABS, BA: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "ABS, BA: Available"
+    },
+    {
+     "value": "TSC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "TSC: Available"
+    },
+    {
+     "value": "Tire Pressure Monitoring System (TPMS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
+    },
+    {
+     "value": "Floor Mat: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Mat: Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    },
+    {
+     "value": "Safety Pack: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Safety Pack: Available"
     }
-  ],
-  "history": [
-    {
-      "superseded_record": "data/vehicles/toyota/land-cruiser-300.json",
-      "superseded_sources": [
-        "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs"
-      ],
-      "superseded_retrieved_at": [
-        "2026-12-10"
-      ],
-      "superseded_variants": 9,
-      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+   ]
+  },
+  {
+   "name": "GXR2",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/65R18",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/65R18"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "18 inch Alloy Wheels",
+     "unit": "in"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    },
+    "engine_description": {
+     "value": "3.5L V6 Twin Turbo",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "displacement_l": {
+     "value": 3.5,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo",
+     "unit": "L"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Passengers: 7 Passengers (Including Driver)"
     }
-  ]
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "drivetrain_code",
+    "electrification",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Headlamp Cleaner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp Cleaner: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Spoiler: Available"
+    },
+    {
+     "value": "Center Lock Switch on Passenger Door: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Center Lock Switch on Passenger Door: Available"
+    },
+    {
+     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
+    },
+    {
+     "value": "Rear Seat Arm Rest With Cup Holder: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
+    },
+    {
+     "value": "Navigation System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Navigation System: Available"
+    },
+    {
+     "value": "Apple CarPlay: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Apple CarPlay: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Moon Roof: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Moon Roof: Available"
+    },
+    {
+     "value": "Engine Start/Stop Button: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Start/Stop Button: Available"
+    },
+    {
+     "value": "Engine Auto Stop/Start System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Auto Stop/Start System: Available"
+    },
+    {
+     "value": "Remote Engine Starter: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Engine Starter: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Parking Support Brake (PKSB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Parking Support Brake (PKSB): Available"
+    },
+    {
+     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "VSC + ATRC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "VSC + ATRC: Available"
+    },
+    {
+     "value": "ABS, BA: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "ABS, BA: Available"
+    },
+    {
+     "value": "TSC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "TSC: Available"
+    },
+    {
+     "value": "Tire Pressure Monitoring System (TPMS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
+    },
+    {
+     "value": "Floor Mat: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Mat: Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    },
+    {
+     "value": "Safety Pack: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Safety Pack: Available"
+    }
+   ]
+  },
+  {
+   "name": "GXR3",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    },
+    "engine_description": {
+     "value": "3.5L V6 Twin Turbo",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "displacement_l": {
+     "value": 3.5,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo",
+     "unit": "L"
+    },
+    "wheel_size_in": {
+     "value": 20.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 20 Inch Alloy Wheels",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Passengers: 7 Passengers (Including Driver)"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "drivetrain_code",
+    "electrification",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Headlamp Cleaner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp Cleaner: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Spoiler: Available"
+    },
+    {
+     "value": "Center Lock Switch on Passenger Door: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Center Lock Switch on Passenger Door: Available"
+    },
+    {
+     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
+    },
+    {
+     "value": "Rear Seat Arm Rest With Cup Holder: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
+    },
+    {
+     "value": "Navigation System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Navigation System: Available"
+    },
+    {
+     "value": "Apple CarPlay: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Apple CarPlay: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Moon Roof: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Moon Roof: Available"
+    },
+    {
+     "value": "Engine Start/Stop Button: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Start/Stop Button: Available"
+    },
+    {
+     "value": "Engine Auto Stop/Start System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Auto Stop/Start System: Available"
+    },
+    {
+     "value": "Remote Engine Starter: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Engine Starter: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Adaptive Cruise Control (ACC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Adaptive Cruise Control (ACC): Available"
+    },
+    {
+     "value": "Pre Collision System (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre Collision System (PCS): Available"
+    },
+    {
+     "value": "- Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "- Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "- Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "- Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Parking Support Brake (PKSB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Parking Support Brake (PKSB): Available"
+    },
+    {
+     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "Crawl Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Crawl Control: Available"
+    },
+    {
+     "value": "Turn Assist: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Turn Assist: Available"
+    },
+    {
+     "value": "Tonneau Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tonneau Cover: Available"
+    },
+    {
+     "value": "Under Bonnet Light: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Under Bonnet Light: Available"
+    },
+    {
+     "value": "LED Back Door Lamp \"Tailgate Lamp\": Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Back Door Lamp \"Tailgate Lamp\": Available"
+    },
+    {
+     "value": "VSC + ATRC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "VSC + ATRC: Available"
+    },
+    {
+     "value": "ABS, BA: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "ABS, BA: Available"
+    },
+    {
+     "value": "TSC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "TSC: Available"
+    },
+    {
+     "value": "Powered Back Door: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Powered Back Door: Available"
+    },
+    {
+     "value": "Tire Pressure Monitoring System (TPMS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
+    },
+    {
+     "value": "Floor Mat: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Mat: Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    },
+    {
+     "value": "Safety Pack: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Safety Pack: Available"
+    }
+   ]
+  },
+  {
+   "name": "GXR4",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    },
+    "engine_description": {
+     "value": "3.5L V6 Twin Turbo",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "displacement_l": {
+     "value": 3.5,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine: 3.5L V6 Twin Turbo",
+     "unit": "L"
+    },
+    "wheel_size_in": {
+     "value": 20.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 20 Inch Alloy Wheels",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Passengers: 7 Passengers (Including Driver)"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "drivetrain_code",
+    "electrification",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Headlamp Cleaner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp Cleaner: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Spoiler: Available"
+    },
+    {
+     "value": "Leather Shift Knob: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Leather Shift Knob: Available"
+    },
+    {
+     "value": "Wooden Interior: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wooden Interior: Available"
+    },
+    {
+     "value": "Center Lock Switch on Passenger Door: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Center Lock Switch on Passenger Door: Available"
+    },
+    {
+     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
+    },
+    {
+     "value": "Rear Seat Arm Rest With Cup Holder: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
+    },
+    {
+     "value": "Navigation System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Navigation System: Available"
+    },
+    {
+     "value": "Apple CarPlay: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Apple CarPlay: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Moon Roof: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Moon Roof: Available"
+    },
+    {
+     "value": "Engine Start/Stop Button: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Start/Stop Button: Available"
+    },
+    {
+     "value": "Engine Auto Stop/Start System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Engine Auto Stop/Start System: Available"
+    },
+    {
+     "value": "Remote Engine Starter: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Engine Starter: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Adaptive Cruise Control (ACC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Adaptive Cruise Control (ACC): Available"
+    },
+    {
+     "value": "Pre Collision System (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre Collision System (PCS): Available"
+    },
+    {
+     "value": "- Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "- Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "- Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "- Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Parking Support Brake (PKSB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Parking Support Brake (PKSB): Available"
+    },
+    {
+     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "Crawl Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Crawl Control: Available"
+    },
+    {
+     "value": "Turn Assist: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Turn Assist: Available"
+    },
+    {
+     "value": "Multi-Terrain Select: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Multi-Terrain Select: Available"
+    },
+    {
+     "value": "Under Bonnet Light: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Under Bonnet Light: Available"
+    },
+    {
+     "value": "LED Back Door Lamp \"Tailgate Lamp\": Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Back Door Lamp \"Tailgate Lamp\": Available"
+    },
+    {
+     "value": "VSC + ATRC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "VSC + ATRC: Available"
+    },
+    {
+     "value": "ABS, BA: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "ABS, BA: Available"
+    },
+    {
+     "value": "TSC: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "TSC: Available"
+    },
+    {
+     "value": "Powered Back Door: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Powered Back Door: Available"
+    },
+    {
+     "value": "Tire Pressure Monitoring System (TPMS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
+    },
+    {
+     "value": "Floor Mat: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Mat: Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    },
+    {
+     "value": "Safety Pack: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Safety Pack: Available"
+    }
+   ]
+  },
+  {
+   "name": "GXR-S",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "engine_description",
+    "power_ps",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "drivetrain_code",
+    "width_with_mirrors_mm",
+    "wheelbase_mm",
+    "seats",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh"
+   ]
+  },
+  {
+   "name": "GXR-J",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "engine_description",
+    "power_ps",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "drivetrain_code",
+    "width_with_mirrors_mm",
+    "wheelbase_mm",
+    "seats",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh"
+   ]
+  },
+  {
+   "name": "VX",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "engine_description",
+    "power_ps",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "drivetrain_code",
+    "width_with_mirrors_mm",
+    "wheelbase_mm",
+    "seats",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh"
+   ]
+  },
+  {
+   "name": "VX-R",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 409,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 409 HP"
+    },
+    "torque_nm": {
+     "value": 650,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 650 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 110,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 110 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.1,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 10.1 Km/L",
+     "unit": "km/L"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "engine_description",
+    "power_ps",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "drivetrain_code",
+    "width_with_mirrors_mm",
+    "wheelbase_mm",
+    "seats",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh"
+   ]
+  },
+  {
+   "name": "GXR-S HEV MAX",
+   "fields": {
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Engine: 3.5L V6 Twin Turbo"
+    },
+    "power_hp": {
+     "value": 457,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 457 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Max Output: 457 HP"
+    },
+    "torque_nm": {
+     "value": 790,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 790 N.M.",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Torque: 790 N.M."
+    },
+    "transmission": {
+     "value": "أوتوماتيكي، 10 سرعات",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "10-Speed AT with Sequential Mode"
+    },
+    "drivetrain": {
+     "value": "رباعي دائم",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Full Time 4WD with Transfer Case (HI/LOW)"
+    },
+    "length_mm": {
+     "value": 5115,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1980,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1905",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1945,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Dimensions L - W - H (mm): 5115 - 1980 - 1945",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 98,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Tank Capacity: 98 Liter",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/55R20",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Tires Size: 265/55R20"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 11.7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Fuel Consumption: 11.7 Km/L",
+     "unit": "km/L"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "engine_description",
+    "power_ps",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "drivetrain_code",
+    "width_with_mirrors_mm",
+    "wheelbase_mm",
+    "seats",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "wheel_size_in",
+    "ground_clearance_mm",
+    "battery_kwh"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "superseded_record": "data/vehicles/toyota/land-cruiser-300.json",
+   "superseded_sources": [
+    "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs"
+   ],
+   "superseded_retrieved_at": [
+    "2026-12-10"
+   ],
+   "superseded_variants": 9,
+   "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+  }
+ ]
 }

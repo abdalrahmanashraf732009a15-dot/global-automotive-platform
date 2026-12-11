@@ -165,6 +165,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade DX - SC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 Inch Steel Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -184,8 +191,207 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Halogen Headlamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Halogen Headlamp: Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "LED Front Fog Lamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Front Fog Lamps: Available"
+    },
+    {
+     "value": "Power Side View Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side View Mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Glove Box Cooling Vent: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Glove Box Cooling Vent: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Leather Steering Wheel with Wood Grain Effect: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Leather Steering Wheel with Wood Grain Effect: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Safety Package: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Safety Package: Available"
+    }
    ]
   },
   {
@@ -326,6 +532,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade DLX1 - SC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 Inch Steel Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -345,8 +558,213 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Electrical Winch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electrical Winch: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Halogen Headlamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Halogen Headlamp: Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "LED Front Fog Lamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Front Fog Lamps: Available"
+    },
+    {
+     "value": "Power Side View Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side View Mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Glove Box Cooling Vent: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Glove Box Cooling Vent: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Leather Steering Wheel with Wood Grain Effect: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Leather Steering Wheel with Wood Grain Effect: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Safety Package: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Safety Package: Available"
+    }
    ]
   },
   {
@@ -487,6 +905,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade S-DLX - SC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 inch Alloy Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -506,8 +931,267 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Electrical Winch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electrical Winch: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Over Fenders: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Over Fenders: Available"
+    },
+    {
+     "value": "Daytime Running Light (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Daytime Running Light (LED): Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Optitron Speedometer with 4.2 Inch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Optitron Speedometer with 4.2 Inch: Available"
+    },
+    {
+     "value": "LED Cabin Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Cabin Lamp: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Floor Interior Illumination: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Interior Illumination: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Built-in Tyre Inflator: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Built-in Tyre Inflator: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Pre-Collision system (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre-Collision system (PCS): Available"
+    },
+    {
+     "value": "Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   },
   {
@@ -648,6 +1332,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade S-DLX - DC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 inch Alloy Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -667,8 +1358,267 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Electrical Winch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electrical Winch: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Over Fenders: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Over Fenders: Available"
+    },
+    {
+     "value": "Daytime Running Light (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Daytime Running Light (LED): Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Optitron Speedometer with 4.2 Inch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Optitron Speedometer with 4.2 Inch: Available"
+    },
+    {
+     "value": "LED Cabin Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Cabin Lamp: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Floor Interior Illumination: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Interior Illumination: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Built-in Tyre Inflator: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Built-in Tyre Inflator: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Pre-Collision system (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre-Collision system (PCS): Available"
+    },
+    {
+     "value": "Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   },
   {
@@ -809,6 +1759,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade DX DSL - SC 4x4 MT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 Inch Steel Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -828,8 +1785,195 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Glove Box Cooling Vent: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Glove Box Cooling Vent: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   },
   {
@@ -970,6 +2114,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade DX DSL - SC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 Inch Steel Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -989,8 +2140,201 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Glove Box Cooling Vent: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Glove Box Cooling Vent: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   },
   {
@@ -1131,6 +2475,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade DLX3 DSL - SC 4x4 MT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 inch Alloy Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -1150,8 +2501,237 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Over Fenders: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Over Fenders: Available"
+    },
+    {
+     "value": "Daytime Running Light (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Daytime Running Light (LED): Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Glove Box Cooling Vent: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Glove Box Cooling Vent: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Optitron Speedometer with 4.2 Inch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Optitron Speedometer with 4.2 Inch: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Pre-Collision system (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre-Collision system (PCS): Available"
+    },
+    {
+     "value": "Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   },
   {
@@ -1292,6 +2872,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade DLX2 DSL - SC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 Inch Steel Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -1311,8 +2898,243 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Electrical Winch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electrical Winch: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Daytime Running Light (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Daytime Running Light (LED): Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Glove Box Cooling Vent: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Glove Box Cooling Vent: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Optitron Speedometer with 4.2 Inch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Optitron Speedometer with 4.2 Inch: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Pre-Collision system (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre-Collision system (PCS): Available"
+    },
+    {
+     "value": "Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   },
   {
@@ -1453,6 +3275,13 @@
      "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
      "retrieved_at": "2026-12-11",
      "evidence": "Model year taken from the record captured from the same page on 2026-12-04 | grade S-DLX DSL - SC 4x4 AT"
+    },
+    "wheel_size_in": {
+     "value": 16.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wheels: 16 inch Alloy Wheel",
+     "unit": "in"
     }
    },
    "unavailable": [],
@@ -1472,8 +3301,267 @@
     "torque_front_nm",
     "torque_rear_nm",
     "tyre_size",
-    "wheel_size_in",
     "width_with_mirrors_mm"
+   ],
+   "equipment": [
+    {
+     "value": "Spare Wheel Cover: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Spare Wheel Cover: Available"
+    },
+    {
+     "value": "Electrical Winch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electrical Winch: Available"
+    },
+    {
+     "value": "Rear Bumper: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Bumper: Available"
+    },
+    {
+     "value": "Over Fenders: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Over Fenders: Available"
+    },
+    {
+     "value": "Daytime Running Light (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Daytime Running Light (LED): Available"
+    },
+    {
+     "value": "Headlamp leveling: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Headlamp leveling: Available"
+    },
+    {
+     "value": "Front Fog Lamp  (LED): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Fog Lamp  (LED): Available"
+    },
+    {
+     "value": "Power Side mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Side mirrors: Available"
+    },
+    {
+     "value": "Side Stripes: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Stripes: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Side Step: Available"
+    },
+    {
+     "value": "Bed Liner: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Bed Liner: Available"
+    },
+    {
+     "value": "Mud Guard (Front & Rear): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Mud Guard (Front & Rear): Available"
+    },
+    {
+     "value": "Manual Air Conditioning: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Manual Air Conditioning: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Wood Grain Effect for Dashboard: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Wood Grain Effect for Dashboard: Available"
+    },
+    {
+     "value": "Optitron Speedometer with 4.2 Inch: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Optitron Speedometer with 4.2 Inch: Available"
+    },
+    {
+     "value": "LED Cabin Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "LED Cabin Lamp: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Floor Interior Illumination: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Floor Interior Illumination: Available"
+    },
+    {
+     "value": "2 USB-C Ports: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "2 USB-C Ports: Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting Radio (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Digital Audio Broadcasting Radio (DAB): Available"
+    },
+    {
+     "value": "USB-A Port: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "USB-A Port: Available"
+    },
+    {
+     "value": "Remote Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Remote Central Door Locking: Available"
+    },
+    {
+     "value": "Power Windows: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power Windows: Available"
+    },
+    {
+     "value": "Central Door Locking: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Central Door Locking: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cruise Control: Available"
+    },
+    {
+     "value": "Cool Box: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Cool Box: Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Rear Camera: Available"
+    },
+    {
+     "value": "Front & Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front & Rear Differential Lock: Available"
+    },
+    {
+     "value": "Built-in Tyre Inflator: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Built-in Tyre Inflator: Available"
+    },
+    {
+     "value": "Front Suspension Coil Spring: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Front Suspension Coil Spring: Available"
+    },
+    {
+     "value": "Toyota Safety Sense (TSS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Toyota Safety Sense (TSS): Available"
+    },
+    {
+     "value": "Pre-Collision system (PCS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Pre-Collision system (PCS): Available"
+    },
+    {
+     "value": "Lane Departure Alert (LDA): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Lane Departure Alert (LDA): Available"
+    },
+    {
+     "value": "Automatic High Beam (AHB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Automatic High Beam (AHB): Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Airbags (Driver & Front Passenger ): Available"
+    },
+    {
+     "value": "Anti-Lock Brake System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Anti-Lock Brake System (ABS): Available"
+    },
+    {
+     "value": "Electronic Brake-force Distribution (EBD): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Electronic Brake-force Distribution (EBD): Available"
+    },
+    {
+     "value": "Vehicle Stability Control (VSC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Vehicle Stability Control (VSC): Available"
+    },
+    {
+     "value": "Down-Hill Assist Control (DAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Down-Hill Assist Control (DAC): Available"
+    },
+    {
+     "value": "Hill-Start Assist Control (HAC): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Hill-Start Assist Control (HAC): Available"
+    },
+    {
+     "value": "Tire Pressure Warning System (TPWS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Tire Pressure Warning System (TPWS): Available"
+    },
+    {
+     "value": "Premium Horn: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Premium Horn: Available"
+    }
    ]
   }
  ]

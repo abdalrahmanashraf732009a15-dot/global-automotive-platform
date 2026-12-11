@@ -1,0 +1,306 @@
+name: Verify
+
+# The evidence gate for the VISION stabilisation programme (order 004, phase 10).
+#
+# Every push to a work branch and every pull request runs the same ordered gate
+# list, keeps one log per gate, uploads the logs as an artifact for 30 days and
+# comments the tail of verify.log and build.log on the pull request. Every gate
+# runs even when an earlier one fails, so a run always produces the full set of
+# logs; the job then fails if any gate failed. A pull request cannot show a green
+# Verify run with a failed gate behind it.
+#
+# The deep jobs stay in ci.yml and are not changed by this workflow: the dataset
+# invariants, the database job with rollback and backup/restore, the API coverage
+# gate, axe, the five-reading Lighthouse gate and the Playwright e2e. Verify
+# duplicates the lint/format/type/test/build part of that list on purpose, so the
+# ordered single-log pipeline exists without touching the jobs the owner has
+# already accepted.
+
+on:
+  pull_request:
+    # The programme integrates on feat/vision-phase-a before main, so the gate
+    # runs on pull requests into both.
+    branches: [main, feat/vision-phase-a]
+  push:
+    branches: [main, feat/vision-phase-a, 'chore/*', 'feat/*', 'ci/*', 'docs/*']
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+env:
+  DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+  API_URL: http://localhost:4000
+  API_PORT: '4000'
+  JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+  WEB_ORIGIN: http://localhost:3000
+  COOKIE_SECURE: 'false'
+  TRUST_PROXY_HOPS: '0'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    name: Gates, logs and evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: gap
+          POSTGRES_PASSWORD: gap_ci_only
+          POSTGRES_DB: gap_dev
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s
+          --health-timeout 3s --health-retries 20
+    steps:
+      # The dataset gates read the pre-migration tree out of git history, so this
+      # checkout needs the whole history and not the default single commit.
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # pnpm 10.9.0 comes from packageManager in package.json, the same way ci.yml
+      # gets it, so the two workflows cannot drift apart.
+      - name: pnpm 10.9 from packageManager
+        uses: pnpm/action-setup@v4
+
+      - name: Node 22 with the pnpm store cache
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: pnpm install --frozen-lockfile
+        run: |
+          mkdir -p logs
+          : > logs/status.tsv
+          set -o pipefail
+          if pnpm install --frozen-lockfile 2>&1 | tee logs/install.log; then
+            printf 'PASS\tinstall\tlogs/install.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tinstall\tlogs/install.log\n' >> logs/status.tsv
+            echo "::error::pnpm install failed; the gates below run against an incomplete install"
+          fi
+
+      - name: pnpm verify (lint, format, types, tests, licences)
+        run: |
+          set -o pipefail
+          if pnpm verify 2>&1 | tee logs/verify.log; then
+            printf 'PASS\tverify\tlogs/verify.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tverify\tlogs/verify.log\n' >> logs/status.tsv
+          fi
+
+      - name: pnpm check:licenses
+        run: |
+          set -o pipefail
+          if pnpm check:licenses 2>&1 | tee logs/check-licenses.log; then
+            printf 'PASS\tcheck:licenses\tlogs/check-licenses.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tcheck:licenses\tlogs/check-licenses.log\n' >> logs/status.tsv
+          fi
+
+      - name: pnpm check:phase
+        run: |
+          set -o pipefail
+          if pnpm check:phase 2>&1 | tee logs/check-phase.log; then
+            printf 'PASS\tcheck:phase\tlogs/check-phase.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tcheck:phase\tlogs/check-phase.log\n' >> logs/status.tsv
+          fi
+
+      - name: pnpm check:bidi
+        run: |
+          set -o pipefail
+          if pnpm check:bidi 2>&1 | tee logs/check-bidi.log; then
+            printf 'PASS\tcheck:bidi\tlogs/check-bidi.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tcheck:bidi\tlogs/check-bidi.log\n' >> logs/status.tsv
+          fi
+
+      - name: pnpm check:contrast (WCAG ratios recomputed from tokens.css)
+        run: |
+          set -o pipefail
+          if pnpm check:contrast 2>&1 | tee logs/check-contrast.log; then
+            printf 'PASS\tcheck:contrast\tlogs/check-contrast.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tcheck:contrast\tlogs/check-contrast.log\n' >> logs/status.tsv
+          fi
+
+      # The web build reads the catalogue from the API while it generates pages, so
+      # the database has to be migrated and seeded and the API has to be up before
+      # pnpm build. ci.yml does the same thing in its web-build job.
+      - name: Prepare the database the build reads
+        run: |
+          set -o pipefail
+          if pnpm db:migrate:deploy 2>&1 | tee logs/db-migrate.log; then
+            printf 'PASS\tdb:migrate:deploy\tlogs/db-migrate.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tdb:migrate:deploy\tlogs/db-migrate.log\n' >> logs/status.tsv
+          fi
+          if pnpm db:seed 2>&1 | tee logs/db-seed.log; then
+            printf 'PASS\tdb:seed\tlogs/db-seed.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tdb:seed\tlogs/db-seed.log\n' >> logs/status.tsv
+          fi
+
+      - name: Build the API the web build reads
+        run: |
+          set -o pipefail
+          if pnpm --filter @gap/api build 2>&1 | tee logs/api-build.log; then
+            printf 'PASS\tapi build\tlogs/api-build.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tapi build\tlogs/api-build.log\n' >> logs/status.tsv
+          fi
+
+      - name: Start the API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > logs/api-run.log 2>&1 &)
+          for _ in $(seq 1 30); do
+            if curl -sf http://localhost:4000/health; then
+              printf 'PASS\tapi start\tlogs/api-run.log\n' >> logs/status.tsv
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API did not become healthy"
+          tail -30 logs/api-run.log
+          printf 'FAIL\tapi start\tlogs/api-run.log\n' >> logs/status.tsv
+
+      - name: pnpm build
+        run: |
+          set -o pipefail
+          if pnpm build 2>&1 | tee logs/build.log; then
+            printf 'PASS\tbuild\tlogs/build.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\tbuild\tlogs/build.log\n' >> logs/status.tsv
+          fi
+
+      - name: pnpm test:unit
+        run: |
+          set -o pipefail
+          if pnpm test:unit 2>&1 | tee logs/test-unit.log; then
+            printf 'PASS\ttest:unit\tlogs/test-unit.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\ttest:unit\tlogs/test-unit.log\n' >> logs/status.tsv
+          fi
+
+      - name: pnpm test:db (constraint tests on a scratch database)
+        run: |
+          set -o pipefail
+          if pnpm test:db 2>&1 | tee logs/test-db.log; then
+            printf 'PASS\ttest:db\tlogs/test-db.log\n' >> logs/status.tsv
+          else
+            printf 'FAIL\ttest:db\tlogs/test-db.log\n' >> logs/status.tsv
+          fi
+
+      - name: Gate summary
+        if: always()
+        run: |
+          {
+            echo "### Verify gates"
+            echo
+            echo "| gate | result | log |"
+            echo "| --- | --- | --- |"
+            if [ -f logs/status.tsv ]; then
+              awk -F'\t' 'NF==3 {printf "| %s | %s | `%s` |\n", $2, $1, $3}' logs/status.tsv
+            else
+              echo "| (none) | FAIL | no status file was written |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "--- status.tsv ---"
+          cat logs/status.tsv || true
+
+      - name: Upload the gate logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-logs
+          path: logs
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Comment the tails of verify.log and build.log on the pull request
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const marker = '<!-- vision-verify-evidence -->';
+            const read = (file, lines) => {
+              try {
+                const text = fs.readFileSync(file, 'utf8').trimEnd().split('\n');
+                return text.slice(-lines).join('\n');
+              } catch {
+                return `(${file} was not produced by this run)`;
+              }
+            };
+            const fence = (text) => String(text).replace(/```/g, '``\u200b`');
+            const status = read('logs/status.tsv', 40);
+            const headSha = context.payload.pull_request?.head?.sha ?? context.sha;
+            const body = [
+              marker,
+              '## Verify evidence',
+              '',
+              `Commit \`${headSha}\`, run [#${context.runId}](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).`,
+              '',
+              '### Gates',
+              '',
+              '```text',
+              fence(status),
+              '```',
+              '',
+              '<details><summary>Tail of verify.log (last 60 lines)</summary>',
+              '',
+              '```text',
+              fence(read('logs/verify.log', 60)),
+              '```',
+              '',
+              '</details>',
+              '',
+              '<details><summary>Tail of build.log (last 60 lines)</summary>',
+              '',
+              '```text',
+              fence(read('logs/build.log', 60)),
+              '```',
+              '',
+              '</details>',
+              '',
+              'The full logs are on this run as the `verify-logs` artifact (kept 30 days).',
+            ].join('\n');
+            const text = body.length > 60000 ? `${body.slice(0, 60000)}\n\n(truncated)` : body;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
+            });
+            const existing = comments.find((c) => (c.body ?? '').includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: text });
+              core.info(`updated comment ${existing.id}`);
+            } else {
+              const created = await github.rest.issues.createComment({ owner, repo, issue_number, body: text });
+              core.info(`created comment ${created.data.id}`);
+            }
+
+      - name: Fail the run if any gate failed
+        if: always()
+        run: |
+          cat logs/status.tsv || true
+          if grep -q '^FAIL' logs/status.tsv 2>/dev/null; then
+            echo "::error::one or more gates failed; the full logs are on this run as the verify-logs artifact"
+            exit 1
+          fi
+          echo "every gate passed"

@@ -1,0 +1,425 @@
+{
+ "id": "hs-new",
+ "make": "mg",
+ "model": "HS (New)",
+ "market": "Egypt",
+ "sources": [
+  {
+   "url": "https://www.mgmotor.com.eg/model/new-hs/",
+   "retrieved_at": "2026-12-11",
+   "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+   "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+  }
+ ],
+ "field_status": {
+  "model_year": {
+   "state": "not_published",
+   "checked_at": "2026-12-11",
+   "note": "The New HS page states no model year."
+  },
+  "power_hp_hybrid": {
+   "state": "contradicted",
+   "checked_at": "2026-12-11",
+   "note": "The spec table gives 200 hp for the HYBRID grade; the marketing text on the same page says 221 HP and 340 Nm. The table figure is recorded and the contradiction is noted."
+  },
+  "dimensions_hybrid": {
+   "state": "not_published",
+   "checked_at": "2026-12-11",
+   "note": "The comparison panel shown is for HS - LUXURY; no dimensions are given for the HYBRID grade."
+  }
+ },
+ "catalog_note": "New-generation HS, recorded separately from the earlier HS brochure. Two grades, HYBRID and LUXURY. The HYBRID grade shows 200 hp in the spec table while the page text says 221 hp; the table figure is recorded and the conflict noted. No dimensions are published for the HYBRID grade.",
+ "variants": [
+  {
+   "name": "LUXURY",
+   "fields": {
+    "engine_description": {
+     "value": "1.5L Turbo",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Engine | 1.5L Turbo | 1.5L Turbo"
+    },
+    "displacement_l": {
+     "value": 1.5,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Engine | 1.5L Turbo | 1.5L Turbo",
+     "unit": "L"
+    },
+    "power_hp": {
+     "value": 170,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Max Power (hp) | 200 | 170",
+     "unit": "hp"
+    },
+    "torque_nm": {
+     "value": 275,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Max Torque (N.m) | 340 | 275",
+     "unit": "Nm"
+    },
+    "transmission": {
+     "value": "7 Speed Wet Dual Clutch",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch"
+    },
+    "length_mm": {
+     "value": 4670,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Length/Width/Height (mm) | 4,670/1,890/1,663",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1890,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Length/Width/Height (mm) | 4,670/1,890/1,663",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1663,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Length/Width/Height (mm) | 4,670/1,890/1,663",
+     "unit": "mm"
+    },
+    "wheelbase_mm": {
+     "value": 2750,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Wheelbase (mm) | 2750",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 55,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Fuel tank capacity(L) | 55",
+     "unit": "L"
+    },
+    "boot_capacity_l": {
+     "value": 507,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Luggage capacity(L) | 507/1484",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "225/55 R19",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Tires | 225/55 R19"
+    },
+    "wheel_size_in": {
+     "value": 19,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Rims | 19 Alloy",
+     "unit": "in"
+    }
+   },
+   "equipment": [
+    {
+     "value": "12.3-inch infotainment touchscreen with Apple CarPlay and Android Auto",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Technology | Infotainment Touch Screen | 12.3 Inch | 12.3 Inch"
+    },
+    {
+     "value": "12.3-inch virtual instrument cluster",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Technology | Virtual Cockpit | Virtual 12.3 Inch | Virtual 12.3 Inch"
+    },
+    {
+     "value": "Panoramic glass sunroof",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Electrical Sunroof | Panoramic | Panoramic"
+    },
+    {
+     "value": "Electrically operated tailgate",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Adjustable Power Tailgate | Yes | Yes"
+    },
+    {
+     "value": "Six airbags",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | Airbags | 6 | 6"
+    },
+    {
+     "value": "ABS with EBD and ESP",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | ABS + EBD | Yes | Yes; ESP | Yes | Yes"
+    },
+    {
+     "value": "Six-way power adjustable driver seat",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | 6 Ways Power Adjustable Driver Seats | Yes | Yes"
+    },
+    {
+     "value": "LED headlamps and tail lamps",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Headlights | LED; LED Tail Lights | Yes"
+    },
+    {
+     "value": "Tyre pressure monitoring system",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | TPMS | Yes"
+    },
+    {
+     "value": "Rear parking camera only, no 360 camera",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Rear Parking Camera | Yes; 360 View Camera | No"
+    },
+    {
+     "value": "Standard cruise control",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Cruise Control | Adaptive | Yes"
+    },
+    {
+     "value": "Dual-zone automatic air conditioning",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Dual Zone Automatic AC | Yes"
+    },
+    {
+     "value": "19-inch alloy wheels, 225/55 R19 tyres",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Rims | 19 Alloy; Tires | 225/55 R19"
+    },
+    {
+     "value": "Average fuel consumption 7.6 L/100 km (manufacturer)",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Average Fuel Consumption | 7.6 L/100 KM"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "cylinders",
+    "displacement_cc",
+    "drivetrain",
+    "drivetrain_code",
+    "electrification",
+    "fuel_consumption_km_per_l",
+    "fuel_type",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_basis",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "seats",
+    "top_speed_kph",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "HYBRID",
+   "fields": {
+    "engine_description": {
+     "value": "1.5L Turbo hybrid",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Engine | 1.5L Turbo | 1.5L Turbo"
+    },
+    "displacement_l": {
+     "value": 1.5,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Engine | 1.5L Turbo | 1.5L Turbo",
+     "unit": "L"
+    },
+    "power_hp": {
+     "value": 200,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Max Power (hp) | 200 | 170 (the same page's marketing text says 221 HP for the HS Hybrid)",
+     "unit": "hp"
+    },
+    "torque_nm": {
+     "value": 340,
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Max Torque (N.m) | 340 | 275",
+     "unit": "Nm"
+    },
+    "transmission": {
+     "value": "EDU Gen 3",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Power & Performance | Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch"
+    }
+   },
+   "equipment": [
+    {
+     "value": "12.3-inch infotainment touchscreen with Apple CarPlay and Android Auto",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Technology | Infotainment Touch Screen | 12.3 Inch | 12.3 Inch"
+    },
+    {
+     "value": "12.3-inch virtual instrument cluster",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Technology | Virtual Cockpit | Virtual 12.3 Inch | Virtual 12.3 Inch"
+    },
+    {
+     "value": "Panoramic glass sunroof",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Electrical Sunroof | Panoramic | Panoramic"
+    },
+    {
+     "value": "Electrically operated tailgate",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Adjustable Power Tailgate | Yes | Yes"
+    },
+    {
+     "value": "Six airbags",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | Airbags | 6 | 6"
+    },
+    {
+     "value": "ABS with EBD and ESP",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | ABS + EBD | Yes | Yes; ESP | Yes | Yes"
+    },
+    {
+     "value": "Six-way power adjustable driver seat",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | 6 Ways Power Adjustable Driver Seats | Yes | Yes"
+    },
+    {
+     "value": "LED headlamps and tail lamps",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | Headlights | LED; LED Tail Lights | Yes"
+    },
+    {
+     "value": "Tyre pressure monitoring system",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "COMPARE panel (HS - LUXURY) | TPMS | Yes"
+    },
+    {
+     "value": "360-degree camera",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Text and spec list | the Hybrid model is equipped with ... 360 view camera"
+    },
+    {
+     "value": "Adaptive cruise control",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Cruise Control | Adaptive | Yes"
+    },
+    {
+     "value": "Blind spot detection",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | Blind Spot Detection | Yes | No"
+    },
+    {
+     "value": "Door opening warning",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | Door Opening Warning | Yes | No"
+    },
+    {
+     "value": "Lane change warning",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | Lane Change Warning | Yes | No"
+    },
+    {
+     "value": "Rear cross traffic alert",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Safety | Rear Cross Traffic Alert | Yes | No"
+    },
+    {
+     "value": "Driving modes",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "SPECS & OPTIONS | Comfort | Driving Modes | Yes | No"
+    },
+    {
+     "value": "Wireless phone charger",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Text | the wireless charger"
+    },
+    {
+     "value": "Eight-speaker sound system",
+     "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+     "retrieved_at": "2026-12-11",
+     "evidence": "Text | an additional 2 speakers to make the total 8 speakers"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "cylinders",
+    "displacement_cc",
+    "drivetrain",
+    "drivetrain_code",
+    "electrification",
+    "fuel_consumption_km_per_l",
+    "fuel_tank_l",
+    "fuel_type",
+    "ground_clearance_mm",
+    "height_mm",
+    "kerb_weight_kg",
+    "length_mm",
+    "model_year",
+    "power_basis",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "seats",
+    "top_speed_kph",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "tyre_size",
+    "wheel_size_in",
+    "wheelbase_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm"
+   ]
+  }
+ ]
+}

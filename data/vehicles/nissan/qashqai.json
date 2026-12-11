@@ -17,17 +17,91 @@
     {
       "name": "N-connecta",
       "fields": {
-        "transmission": {
-          "value": "Xtronic CVT",
+        "engine_description": {
+          "value": "1,332 سم³، 4 أسطوانات",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Xtronic CVT®"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "displacement_cc": {
+          "value": 1332,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
         },
         "drivetrain": {
           "value": "أمامي",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol DIG-T 147 Front-Wheel Drive (FWD)"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1835,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1625,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2665,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 504,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -36,28 +110,17 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
@@ -74,24 +137,98 @@
           "value": "شاشة 12.3 بوصة",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "12.3 Inch Infotainment touch screen + 6 Speakers + USB*2 ( TYPE-C*2)"
+          "evidence": "Smart Keyless Entry LED Head & Rear Lamp Rear Camera Dual-zone Auto Air Conditioning 12.3 Inch Infotainment touch screen + 6 Speakers + USB*2 ( TYPE-C*2) With Wireless Phone Charge"
         }
       ]
     },
     {
       "name": "N-connecta Plus",
       "fields": {
-        "transmission": {
-          "value": "Xtronic CVT",
+        "engine_description": {
+          "value": "1,332 سم³، 4 أسطوانات",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Xtronic CVT®"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "displacement_cc": {
+          "value": 1332,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
         },
         "drivetrain": {
           "value": "أمامي",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol DIG-T 147 Front-Wheel Drive (FWD)"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1835,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1625,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2665,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 479,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Kerb Weight (kg) 1507 Luggage volume (litres) 479 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -100,28 +237,17 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
@@ -137,17 +263,91 @@
     {
       "name": "Tekna",
       "fields": {
-        "transmission": {
-          "value": "Xtronic CVT",
+        "engine_description": {
+          "value": "1,332 سم³، 4 أسطوانات",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Xtronic CVT®"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "displacement_cc": {
+          "value": 1332,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "power_hp": {
+          "value": 148,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
         },
         "drivetrain": {
           "value": "أمامي",
           "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol DIG-T 147 Front-Wheel Drive (FWD)"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1332 No. of cylinders 4, in line Maximum Torque (Nm/rpm) 250 / 1,600 - 3,750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 148 (110) / 5,500"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1835,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1625,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2665,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Luggage volume (litres) 504 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 479,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 55 Kerb Weight (kg) 1331 Kerb Weight (kg) 1507 Luggage volume (litres) 479 Overall length (mm) 4425 Overall width (mm) 1835 Overall height (mm) 1625 Wheelbase (mm) 2665",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -156,28 +356,17 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
+        "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",

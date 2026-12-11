@@ -17,17 +17,91 @@
     {
       "name": "Premium",
       "fields": {
+        "engine_description": {
+          "value": "1,598 سم³",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
+        "displacement_cc": {
+          "value": 1598,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 118,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
+        "torque_nm": {
+          "value": 154,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
         "transmission": {
           "value": "Xtronic CVT",
           "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "CVT"
+          "evidence": "Forward Gears CVT"
         },
         "drivetrain": {
           "value": "أمامي",
           "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
           "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 1.6 Litre 4 cylinder in-line 16-Valve Petrol Front-Wheel Drive (FWD)"
+          "evidence": "Fuel Type Petrol Engine size / Displacement 1598 No. of cylinders 4 Maximum Torque (Nm/rpm) 154/4,000 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 118/5,600"
+        },
+        "length_mm": {
+          "value": 4615,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 52 Kerb Weight (kg) 1218 Luggage volume (litres) 510 Overall length (mm) 4615 Overall width (mm) 1760 Overall height (mm) 1495 Wheelbase (mm) 2700 Ground Clearance 165",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1760,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 52 Kerb Weight (kg) 1218 Luggage volume (litres) 510 Overall length (mm) 4615 Overall width (mm) 1760 Overall height (mm) 1495 Wheelbase (mm) 2700 Ground Clearance 165",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1495,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 52 Kerb Weight (kg) 1218 Luggage volume (litres) 510 Overall length (mm) 4615 Overall width (mm) 1760 Overall height (mm) 1495 Wheelbase (mm) 2700 Ground Clearance 165",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 52 Kerb Weight (kg) 1218 Luggage volume (litres) 510 Overall length (mm) 4615 Overall width (mm) 1760 Overall height (mm) 1495 Wheelbase (mm) 2700 Ground Clearance 165",
+          "unit": "mm"
+        },
+        "boot_capacity_l": {
+          "value": 510,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Capacity (litres) 52 Kerb Weight (kg) 1218 Luggage volume (litres) 510 Overall length (mm) 4615 Overall width (mm) 1760 Overall height (mm) 1495 Wheelbase (mm) 2700 Ground Clearance 165",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -36,28 +110,17 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",

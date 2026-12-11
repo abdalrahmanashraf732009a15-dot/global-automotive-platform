@@ -16,14 +16,7 @@
   "variants": [
     {
       "name": "Acenta Premium 2WD",
-      "fields": {
-        "drivetrain": {
-          "value": "أمامي",
-          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "With instant, smooth acceleration from e-POWER and unprecedented control from the e4ORCE all-wheel drive system, your wheels welcome slippery, uneven terrain with ease. Time to take your family adventure further than ever."
-        }
-      },
+      "fields": {},
       "unavailable": [],
       "not_recorded": [
         "body_style",
@@ -42,6 +35,7 @@
         "torque_rear_nm",
         "transmission",
         "transmission_code",
+        "drivetrain",
         "drivetrain_code",
         "length_mm",
         "width_body_mm",

@@ -184,9 +184,6 @@
         "price_max",
         "price_currency",
         "battery_kwh"
-      ],
-      "notes": [
-        "The page lists two 2026 trims (Advanced, S-Line). The full specification table is shown for the selected trim, so only S-Line is recorded here; the Advanced row needs the page read with that trim selected."
       ]
     }
   ]

@@ -147,9 +147,6 @@
         "price_currency",
         "wheel_size_in",
         "battery_kwh"
-      ],
-      "notes": [
-        "The page publishes Width (mm) 1571, which does not match the model (a Q7 is about 1,970 mm wide). The figure is recorded as published and flagged for a second source rather than corrected here. Trims: S-line recorded; S line Plus not read."
       ]
     }
   ]

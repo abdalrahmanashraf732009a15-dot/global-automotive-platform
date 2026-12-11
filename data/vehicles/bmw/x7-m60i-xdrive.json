@@ -110,6 +110,39 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Battery capacity in kWh: 0.4",
           "unit": "kWh"
+        },
+        "fuel_tank_l": {
+          "value": 83,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel capacity in l: 83",
+          "unit": "L"
+        },
+        "wheelbase_mm": {
+          "value": 3105,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheelbase in mm: 3,105",
+          "unit": "mm"
+        },
+        "cylinders": {
+          "value": 8,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cylinders: 8"
+        },
+        "displacement_cc": {
+          "value": 4395,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 4,395",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -118,17 +151,12 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "model_year",
@@ -138,7 +166,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

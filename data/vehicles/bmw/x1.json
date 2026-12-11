@@ -110,6 +110,26 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 215",
           "unit": "km/h"
+        },
+        "displacement_cc": {
+          "value": 1499,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 1,499",
+          "unit": "cc"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 9.2,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Acceleration 0–100 km/h in s: 9.2",
+          "unit": "s"
+        },
+        "drivetrain": {
+          "value": "Front-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: Front-wheel drive"
         }
       },
       "unavailable": [],
@@ -118,18 +138,15 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_hp",
         "power_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
         "fuel_consumption_km_per_l",
-        "acceleration_0_100_kph_s",
         "model_year",
         "price_min",
         "price_max",
@@ -138,7 +155,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

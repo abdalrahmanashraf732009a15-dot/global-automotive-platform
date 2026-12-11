@@ -83,6 +83,33 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Luggage capacity in l | 525",
           "unit": "L"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 2,998",
+          "unit": "cc"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.3,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Acceleration 0–100 km/h in s: 4.3",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Maximum speed in km/h: 250",
+          "unit": "km/h"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [
@@ -90,7 +117,6 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_hp",
         "power_basis",
         "power_ps",
@@ -99,13 +125,10 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
         "fuel_consumption_km_per_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
         "model_year",
         "price_min",
         "price_max",
@@ -260,6 +283,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 250",
           "unit": "km/h"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 2,998",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [
@@ -267,14 +303,12 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_ps",
         "torque_nm",
         "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",

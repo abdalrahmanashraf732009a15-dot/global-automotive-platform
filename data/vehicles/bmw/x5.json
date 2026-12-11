@@ -130,6 +130,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Battery capacity in kWh | 0.4",
           "unit": "kWh"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 2,998",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -138,12 +151,10 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
@@ -155,7 +166,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "xDrive50e",
@@ -217,6 +229,54 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 250",
           "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 83,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel capacity in l: 83",
+          "unit": "L"
+        },
+        "wheelbase_mm": {
+          "value": 2975,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheelbase in mm: 2,975",
+          "unit": "mm"
+        },
+        "length_mm": {
+          "value": 4935,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Length in mm: 4,935",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 2004,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width in mm: 2,004",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1765,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Height in mm: 1,765",
+          "unit": "mm"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 2,998",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -225,19 +285,12 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -250,7 +303,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "M60i xDrive",
@@ -312,6 +366,54 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 250",
           "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 83,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel capacity in l: 83",
+          "unit": "L"
+        },
+        "wheelbase_mm": {
+          "value": 2975,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheelbase in mm: 2,975",
+          "unit": "mm"
+        },
+        "length_mm": {
+          "value": 4935,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Length in mm: 4,935",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 2004,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width in mm: 2,004",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1765,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Height in mm: 1,765",
+          "unit": "mm"
+        },
+        "displacement_cc": {
+          "value": 2998,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 2,998",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -320,19 +422,12 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -345,7 +440,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

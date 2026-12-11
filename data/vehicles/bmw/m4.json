@@ -110,6 +110,32 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h: 250",
           "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 59,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel capacity in l: 59",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cylinders: 6"
+        },
+        "displacement_cc": {
+          "value": 2993,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 2,993",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -118,16 +144,12 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "model_year",
@@ -138,7 +160,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

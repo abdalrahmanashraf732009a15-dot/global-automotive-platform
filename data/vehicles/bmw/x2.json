@@ -110,6 +110,39 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Battery capacity in kWh: 0.9",
           "unit": "kWh"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel capacity in l: 45",
+          "unit": "L"
+        },
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cylinders: 3"
+        },
+        "displacement_cc": {
+          "value": 1499,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 1,499",
+          "unit": "cc"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 9,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Acceleration 0–100 km/h in s: 9",
+          "unit": "s"
+        },
+        "drivetrain": {
+          "value": "Front-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: Front-wheel drive"
         }
       },
       "unavailable": [],
@@ -118,19 +151,14 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
-        "acceleration_0_100_kph_s",
         "model_year",
         "price_min",
         "price_max",
@@ -138,7 +166,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

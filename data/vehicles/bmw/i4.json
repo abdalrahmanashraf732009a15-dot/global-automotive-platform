@@ -98,6 +98,18 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Battery capacity in kWh: 81.1",
           "unit": "kWh"
+        },
+        "transmission": {
+          "value": "1-speed, automatic",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 1-speed, automatic"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -112,9 +124,7 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "fuel_tank_l",
@@ -128,7 +138,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ]
 }

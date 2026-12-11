@@ -123,6 +123,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 230",
           "unit": "km/h"
+        },
+        "drivetrain": {
+          "value": "Rear-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: Rear-wheel drive"
         }
       },
       "unavailable": [],
@@ -136,7 +142,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
@@ -149,7 +154,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "i5 eDrive40",
@@ -235,6 +241,25 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Battery capacity in kWh | 81.2",
           "unit": "kWh"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Acceleration 0–100 km/h in s: 6",
+          "unit": "s"
+        },
+        "transmission": {
+          "value": "1-speed, automatic",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 1-speed, automatic"
+        },
+        "drivetrain": {
+          "value": "Rear-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: Rear-wheel drive"
         }
       },
       "unavailable": [],
@@ -249,15 +274,12 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
-        "acceleration_0_100_kph_s",
         "model_year",
         "price_min",
         "price_max",
@@ -265,7 +287,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

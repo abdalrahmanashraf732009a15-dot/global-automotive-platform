@@ -123,6 +123,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 250",
           "unit": "km/h"
+        },
+        "displacement_cc": {
+          "value": 4395,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 4,395",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -131,12 +144,10 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
@@ -149,7 +160,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     },
     {
       "name": "xDrive40i M Sport",
@@ -260,6 +272,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h | 250",
           "unit": "km/h"
+        },
+        "displacement_cc": {
+          "value": 4395,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 4,395",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "All-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: All-wheel drive"
         }
       },
       "unavailable": [],
@@ -268,12 +293,10 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
@@ -286,7 +309,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

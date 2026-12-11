@@ -82,6 +82,53 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Maximum speed in km/h: 226",
           "unit": "km/h"
+        },
+        "fuel_tank_l": {
+          "value": 49,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel capacity in l: 49",
+          "unit": "L"
+        },
+        "length_mm": {
+          "value": 436,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Length in mm: 436",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1800,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width in mm: 1,800",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1459,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Height in mm: 1,459",
+          "unit": "mm"
+        },
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cylinders: 3"
+        },
+        "displacement_cc": {
+          "value": 1499,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cm3: 1,499",
+          "unit": "cc"
+        },
+        "drivetrain": {
+          "value": "Front-wheel drive",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/1-series/1-series-5doors/bmw-1-series-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drivetrain: Front-wheel drive"
         }
       },
       "unavailable": [],
@@ -90,19 +137,12 @@
         "fuel_type",
         "electrification",
         "displacement_l",
-        "displacement_cc",
-        "cylinders",
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "boot_capacity_l",
@@ -114,7 +154,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
-      ]
+      ],
+      "unavailable_reason": {}
     }
   ],
   "history": [

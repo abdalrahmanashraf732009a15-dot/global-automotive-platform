@@ -1,731 +1,1073 @@
 {
-  "id": "patrol",
-  "make": "nissan",
-  "model": "Patrol",
-  "market": "Saudi Arabia",
-  "body_style_note": "SUV",
-  "sources": [
-    {
-      "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-      "retrieved_at": "2026-12-10",
-      "publisher": "المصنّع / الوكيل الرسمي",
-      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+ "id": "patrol",
+ "make": "nissan",
+ "model": "Patrol",
+ "market": "Saudi Arabia",
+ "body_style_note": "SUV",
+ "sources": [
+  {
+   "url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+   "retrieved_at": "2026-12-10",
+   "publisher": "المصنّع / الوكيل الرسمي",
+   "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+  }
+ ],
+ "catalog_note": "لا تشمل القائمة PRO-4X أو NISMO لاختلاف تصميم الواجهة.",
+ "variants": [
+  {
+   "name": "SE T2",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/70R18",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 244,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
     }
-  ],
-  "catalog_note": "لا تشمل القائمة PRO-4X أو NISMO لاختلاف تصميم الواجهة.",
-  "variants": [
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "battery_kwh"
+   ],
+   "equipment": [
     {
-      "name": "SE T2",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/70R18",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "battery_kwh"
-      ]
+     "value": "Frameless Smart Rear View Mirror",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE T2"
     },
     {
-      "name": "SE TITANIUM",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/70R18",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "battery_kwh"
-      ]
+     "value": "Remote Engine Starter",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE T2"
     },
     {
-      "name": "SE TITANIUM +",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/70R18",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "battery_kwh"
-      ]
+     "value": "Leatherette Seats",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE T2"
     },
     {
-      "name": "SE PLATINUM CITY",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "wheel_size_in": {
-          "value": 20,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 253,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "battery_kwh"
-      ]
+     "value": "Rear Power Lift Gate",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE T2"
     },
     {
-      "name": "LE T1",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/70R18",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "battery_kwh"
-      ]
+     "value": "Rear Seat Occupant Alert",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE T2"
     },
     {
-      "name": "LE T2",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "tyre_size": {
-          "value": "265/70R18",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
-        },
-        "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "battery_kwh"
-      ]
-    },
-    {
-      "name": "LE TITANIUM",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "wheel_size_in": {
-          "value": 20,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 253,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "battery_kwh"
-      ]
-    },
-    {
-      "name": "LE TITANIUM+",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "wheel_size_in": {
-          "value": 20,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 253,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "battery_kwh"
-      ]
-    },
-    {
-      "name": "LE PLATINUM CITY",
-      "fields": {
-        "wheelbase_mm": {
-          "value": 3075,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        },
-        "fuel_tank_l": {
-          "value": 97,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "L"
-        },
-        "wheel_size_in": {
-          "value": 22,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "22\" Machine Cut Alloy Wheels Adaptive Air Suspension Invisible Hood View Head-up Display Iconic Puddle Lamp Adaptive Driving Beam",
-          "unit": "in"
-        },
-        "seats": {
-          "value": 8,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Seating Capacity 8"
-        },
-        "ground_clearance_mm": {
-          "value": 244,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
-          "unit": "mm"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_hp",
-        "power_basis",
-        "power_ps",
-        "torque_nm",
-        "torque_basis",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
-        "width_with_mirrors_mm",
-        "height_mm",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "battery_kwh"
-      ]
+     "value": "Wireless Charger",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE T2"
     }
-  ],
-  "history": [
-    {
-      "superseded_record": "data/vehicles/nissan/patrol.json",
-      "superseded_sources": [
-        "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
-      ],
-      "superseded_retrieved_at": [
-        "2026-12-10"
-      ],
-      "superseded_variants": 9,
-      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+   ]
+  },
+  {
+   "name": "SE TITANIUM",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/70R18",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 244,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
     }
-  ]
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Premium Leatherette",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM"
+    },
+    {
+     "value": "Twin 14.3” Monolith Display",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM"
+    },
+    {
+     "value": "12 Klipsch Premium Speaker",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM"
+    },
+    {
+     "value": "City Bumper",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM"
+    },
+    {
+     "value": "Panoramic Sunroof",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM"
+    },
+    {
+     "value": "Propilot + Lane Keep Assist",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM"
+    }
+   ]
+  },
+  {
+   "name": "SE TITANIUM +",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/70R18",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 244,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Genuine Quilted Leather",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM +"
+    },
+    {
+     "value": "Twin 14.3” Monolith Display",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM +"
+    },
+    {
+     "value": "12 Klipsch Premium Speaker",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM +"
+    },
+    {
+     "value": "City Bumper",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM +"
+    },
+    {
+     "value": "Panoramic Sunroof",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM +"
+    },
+    {
+     "value": "Propilot + Lane Keep Assist",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE TITANIUM +"
+    }
+   ]
+  },
+  {
+   "name": "SE PLATINUM CITY",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "wheel_size_in": {
+     "value": 20,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 253,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "tyre_size",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Genuine Quilted Leather",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE PLATINUM CITY"
+    },
+    {
+     "value": "Massage Seat + 4 Way Lumber",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE PLATINUM CITY"
+    },
+    {
+     "value": "Head Up Display",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE PLATINUM CITY"
+    },
+    {
+     "value": "3D Around View Monitor",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE PLATINUM CITY"
+    },
+    {
+     "value": "Biometric Cooling",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE PLATINUM CITY"
+    },
+    {
+     "value": "Interior Multicolor Illumination",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade SE PLATINUM CITY"
+    }
+   ]
+  },
+  {
+   "name": "LE T1",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/70R18",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 244,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Off-road Bumper",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T1"
+    },
+    {
+     "value": "Paddle Shifter",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T1"
+    },
+    {
+     "value": "Twin 12.3” Monolith Display",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T1"
+    },
+    {
+     "value": "Rear Differential Lock",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T1"
+    },
+    {
+     "value": "Cruise Control + Speed Limiter",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T1"
+    },
+    {
+     "value": "Rear View Camera + Front + Rear Parking Sensors",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T1"
+    }
+   ]
+  },
+  {
+   "name": "LE T2",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "tyre_size": {
+     "value": "265/70R18",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5"
+    },
+    "wheel_size_in": {
+     "value": 18,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 244,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Frameless Smart Rear View Mirror",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T2"
+    },
+    {
+     "value": "Rain Sensing Wiper",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T2"
+    },
+    {
+     "value": "Leatherette Seats",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T2"
+    },
+    {
+     "value": "Rear Power Lift Gate",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T2"
+    },
+    {
+     "value": "Panoramic Sunroof",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T2"
+    },
+    {
+     "value": "Wireless Charger",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE T2"
+    }
+   ]
+  },
+  {
+   "name": "LE TITANIUM",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "wheel_size_in": {
+     "value": 20,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 253,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "tyre_size",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "20\" Machine Cut Alloy Wheel",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM"
+    },
+    {
+     "value": "Twin 14.3” Monolith Display",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM"
+    },
+    {
+     "value": "12 Klipsch Premium Speaker",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM"
+    },
+    {
+     "value": "E-damper Suspension",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM"
+    },
+    {
+     "value": "Rear Power Lift Gate - Motion Sensing",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM"
+    },
+    {
+     "value": "Propilot + Lane Keep Assist",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM"
+    }
+   ]
+  },
+  {
+   "name": "LE TITANIUM+",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "wheel_size_in": {
+     "value": 20,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 253,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 253 Fuel Tank Capacity, L 97 Tyres 275/60 ​​R20 All Season Wheels 20 x 8J Approach Angle, deg 25 Departure Angle, deg 25",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "tyre_size",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "Genuine Quilted Leather",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM+"
+    },
+    {
+     "value": "Seat Heater + Ventilation",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM+"
+    },
+    {
+     "value": "12.8\" Rear Seat Entertainment",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM+"
+    },
+    {
+     "value": "Memory Function",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM+"
+    },
+    {
+     "value": "Biometric Cooling",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM+"
+    },
+    {
+     "value": "Air Filter + Ionizer",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE TITANIUM+"
+    }
+   ]
+  },
+  {
+   "name": "LE PLATINUM CITY",
+   "fields": {
+    "wheelbase_mm": {
+     "value": 3075,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    },
+    "fuel_tank_l": {
+     "value": 97,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "L"
+    },
+    "wheel_size_in": {
+     "value": 22,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "22\" Machine Cut Alloy Wheels Adaptive Air Suspension Invisible Hood View Head-up Display Iconic Puddle Lamp Adaptive Driving Beam",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 8,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Seating Capacity 8"
+    },
+    "ground_clearance_mm": {
+     "value": 244,
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-10",
+     "evidence": "Wheelbase, mm 3,075 Front track, mm 1,730 Rear track, mm 1,725 Min. Ground Clearance, mm 244 Fuel Tank Capacity, L 97 Tyres 265/70 R18 All Season Wheels 18 x 8J Approach Angle, deg 32.0 Departure Angle, deg 25.5",
+     "unit": "mm"
+    }
+   },
+   "unavailable": [],
+   "not_recorded": [
+    "body_style",
+    "fuel_type",
+    "electrification",
+    "displacement_l",
+    "displacement_cc",
+    "cylinders",
+    "engine_description",
+    "power_hp",
+    "power_basis",
+    "power_ps",
+    "torque_nm",
+    "torque_basis",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission",
+    "transmission_code",
+    "drivetrain",
+    "drivetrain_code",
+    "length_mm",
+    "width_body_mm",
+    "width_with_mirrors_mm",
+    "height_mm",
+    "fuel_consumption_km_per_l",
+    "kerb_weight_kg",
+    "boot_capacity_l",
+    "acceleration_0_100_kph_s",
+    "top_speed_kph",
+    "model_year",
+    "price_min",
+    "price_max",
+    "price_currency",
+    "tyre_size",
+    "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "22\" Machine Cut Alloy Wheels",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE PLATINUM CITY"
+    },
+    {
+     "value": "Adaptive Air Suspension",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE PLATINUM CITY"
+    },
+    {
+     "value": "Invisible Hood View",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE PLATINUM CITY"
+    },
+    {
+     "value": "Head-up Display",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE PLATINUM CITY"
+    },
+    {
+     "value": "Iconic Puddle Lamp",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE PLATINUM CITY"
+    },
+    {
+     "value": "Adaptive Driving Beam",
+     "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+     "retrieved_at": "2026-12-11",
+     "evidence": "feature list for grade LE PLATINUM CITY"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "superseded_record": "data/vehicles/nissan/patrol.json",
+   "superseded_sources": [
+    "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
+   ],
+   "superseded_retrieved_at": [
+    "2026-12-10"
+   ],
+   "superseded_variants": 9,
+   "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+  }
+ ]
 }

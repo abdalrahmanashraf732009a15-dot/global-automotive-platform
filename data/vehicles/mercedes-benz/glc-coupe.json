@@ -143,5 +143,18 @@
         "battery_kwh"
       ]
     }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mercedes-benz/glc-coupe.json",
+      "superseded_sources": [
+        "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-coupe/overview.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
   ]
 }

@@ -288,5 +288,18 @@
         "battery_kwh"
       ]
     }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x6-eg.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
   ]
 }

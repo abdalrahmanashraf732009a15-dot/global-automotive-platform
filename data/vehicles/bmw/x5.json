@@ -347,5 +347,18 @@
         "battery_kwh"
       ]
     }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x5.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 3,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
   ]
 }

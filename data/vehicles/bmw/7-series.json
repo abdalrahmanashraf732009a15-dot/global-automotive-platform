@@ -1,0 +1,292 @@
+{
+  "id": "7-series",
+  "make": "bmw",
+  "model": "7 Series",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الأرقام من جداول المصنّع؛ الوزن بدون حمولة للفئتين مختلف (2,525 و2,090 كجم).",
+  "variants": [
+    {
+      "name": "760i xDrive",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، بنزين مع هجين خفيف",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 2,998"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 6"
+        },
+        "power_hp": {
+          "value": 571,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 420 (571) 3",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp) | 420 (571) 3"
+        },
+        "torque_nm": {
+          "value": 800,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 800 3",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 800 3"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 5391,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length in mm | 5,391",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1950,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width in mm | 1,950",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1544,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height in mm | 1,544",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3215,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm | 3,215",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2525,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 9 | 2,525",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel capacity in l | 65",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 525,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l | 525",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.3,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s | 4.3",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 250",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "740i",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³، 6 أسطوانات، بنزين مع هجين خفيف",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3 | 2,998"
+        },
+        "cylinders": {
+          "value": 6,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Cylinders | 6"
+        },
+        "power_hp": {
+          "value": 381,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Nominal power in kW (hp)/1/min | 280 (381) / 5,200 - 6,250",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Nominal power in kW (hp)/1/min | 280 (381) / 5,200 - 6,250"
+        },
+        "torque_nm": {
+          "value": 540,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 540 10",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm | 540 10"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission | 8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 5391,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length in mm | 5,391",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1950,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Width in mm | 1,950",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1544,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Height in mm | 1,544",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 3215,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm | 3,215",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2090,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 9 | 2,090",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel capacity in l | 65",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 525,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l | 525",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 5.4,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s | 5.4",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h | 250",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

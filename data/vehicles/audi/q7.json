@@ -9,6 +9,12 @@
       "retrieved_at": "2026-12-11",
       "publisher": "Contactcars (مرجع سوق مستقل)",
       "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    },
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
   "variants": [
@@ -17,16 +23,16 @@
       "fields": {
         "power_hp": {
           "value": 252,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Power (HP @ RPM) | 252/5000-6400",
+          "evidence": "Max. power output 252 hp at 5000 - 6000 rpm",
           "unit": "hp"
         },
         "torque_nm": {
           "value": 370,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Torque (N.m @ RPM) | 370/1600-4300",
+          "evidence": "Max. torque 370 Nm at 1650 - 5000",
           "unit": "Nm"
         },
         "seats": {
@@ -36,10 +42,10 @@
           "evidence": "Number of Seats | 7"
         },
         "acceleration_0_100_kph_s": {
-          "value": 7.7,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "value": 7.3,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Acceleration (0 - 100 km/h) | 7٫7",
+          "evidence": "Acceleration, 0-100 km/h 7.3 s",
           "unit": "s"
         },
         "boot_capacity_l": {
@@ -54,13 +60,6 @@
           "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
           "retrieved_at": "2026-12-11",
           "evidence": "Length (mm) | 5063",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1571,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Width (mm) | 1571",
           "unit": "mm"
         },
         "height_mm": {
@@ -85,10 +84,10 @@
           "unit": "mm"
         },
         "top_speed_kph": {
-          "value": 220,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "value": 231,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Maximum Speed (Km/h) | 220",
+          "evidence": "Top speed 231 km/h",
           "unit": "km/h"
         },
         "fuel_tank_l": {
@@ -111,43 +110,55 @@
           "evidence": "Front Tire Size | 285/45"
         },
         "power_basis": {
-          "value": "combined",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Power (HP @ RPM) | 252/5000-6400"
+          "evidence": "Max. power output 252 hp at 5000 - 6000 rpm"
         },
         "torque_basis": {
-          "value": "combined",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Torque (N.m @ RPM) | 370/1600-4300"
+          "evidence": "Max. torque 370 Nm at 1650 - 5000"
+        },
+        "transmission": {
+          "value": "tiptronic، 8 سرعات",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission type 8-speed tiptronic"
+        },
+        "drivetrain": {
+          "value": "quattro",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drive type quattro (with self-locking center differential)"
         }
       },
       "unavailable": [],
       "not_recorded": [
+        "battery_kwh",
         "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
         "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain",
+        "displacement_l",
         "drivetrain_code",
-        "width_with_mirrors_mm",
+        "electrification",
+        "engine_description",
         "fuel_consumption_km_per_l",
+        "fuel_type",
         "kerb_weight_kg",
         "model_year",
-        "price_min",
-        "price_max",
+        "power_ps",
         "price_currency",
+        "price_max",
+        "price_min",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
         "wheel_size_in",
-        "battery_kwh"
+        "width_body_mm",
+        "width_with_mirrors_mm"
       ]
     }
-  ]
+  ],
+  "catalog_note": "القوة والعزم وناقل الحركة والدفع والأداء من كتيّب أودي مصر الرسمي: 0–100 في 7.3 ثانية والقصوى 231 كم/س، بينما ذكر Contactcars 7.7 ثانية و220 كم/س، فاعتمدت الكتيّب. عرض الجسم من Contactcars (1,571 مم) غير منطقي لسيارة Q7 فلم يُسجَّل. سعة المحرك غير مذكورة في الكتيّب."
 }

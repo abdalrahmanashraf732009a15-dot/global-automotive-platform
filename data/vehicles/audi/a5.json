@@ -9,6 +9,12 @@
       "retrieved_at": "2026-12-11",
       "publisher": "Contactcars (مرجع سوق مستقل)",
       "publisher_type": "independent market reference (not an official source); spec table read in the browser because the page renders it client-side"
+    },
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
   "variants": [
@@ -17,16 +23,16 @@
       "fields": {
         "power_hp": {
           "value": 196,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Power (HP @ RPM) | 196/4200-6000",
+          "evidence": "Max. power output 196 hp at 6000 rpm",
           "unit": "hp"
         },
         "torque_nm": {
           "value": 340,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Torque (N.m @ RPM) | 340/2000 - 4000",
+          "evidence": "Max. torque 340 Nm at 2000 - 4000",
           "unit": "Nm"
         },
         "displacement_cc": {
@@ -137,16 +143,16 @@
           "evidence": "Cylinders | 4"
         },
         "drivetrain": {
-          "value": "FWD (Front-Wheel Drive)",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "value": "FWD",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Drivetrain Type | FWD (Front-Wheel Drive)"
+          "evidence": "Drive type Front Wheel Drive"
         },
         "transmission": {
-          "value": "Wet DCT (Dual-Clutch Transmission)",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "value": "S tronic، 7 سرعات",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Transmission Technology | Wet DCT (Dual-Clutch Transmission)"
+          "evidence": "Transmission type 7- speed S tronic"
         },
         "tyre_size": {
           "value": "245/40 R19",
@@ -155,16 +161,16 @@
           "evidence": "Front Tire Size | 245/40 R19"
         },
         "power_basis": {
-          "value": "combined",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Power (HP @ RPM) | 196/4200-6000"
+          "evidence": "Max. power output 196 hp at 6000 rpm"
         },
         "torque_basis": {
-          "value": "combined",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+          "value": "engine",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Torque (N.m @ RPM) | 340/2000 - 4000"
+          "evidence": "Max. torque 340 Nm at 2000 - 4000"
         }
       },
       "unavailable": [],
@@ -186,5 +192,6 @@
         "battery_kwh"
       ]
     }
-  ]
+  ],
+  "catalog_note": "القوة والعزم وناقل الحركة من كتيّب أودي مصر الرسمي؛ كتيّب أودي مصر يعطي 196 حصانًا عند 6,000 د/د بينما ذكر Contactcars نطاق 4,200–6,000 د/د، فاعتمدت الكتيّب. الأبعاد والوزن والصندوق والاستهلاك من Contactcars. 0–100 في 7.8 ثانية والقصوى 246 كم/س متوافقة بين المصدرين."
 }

@@ -1,561 +1,1794 @@
 {
-  "id": "fortuner",
-  "make": "toyota",
-  "model": "Fortuner",
-  "market": "Saudi Arabia",
-  "body_style_note": "SUV",
-  "sources": [
-    {
-      "url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-      "retrieved_at": "2026-12-10",
-      "publisher": "المصنّع / الوكيل الرسمي",
-      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+ "id": "fortuner",
+ "make": "toyota",
+ "model": "Fortuner",
+ "market": "Saudi Arabia",
+ "sources": [
+  {
+   "url": "https://www.toyota.com.sa/en/vehicles/fortuner",
+   "retrieved_at": "2026-12-10",
+   "publisher": "المصنّع / الوكيل الرسمي",
+   "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+  }
+ ],
+ "field_status": {},
+ "catalog_note": "Six grades re-read on 2026-12-11 from the full-specs page: GX2 2.7 L petrol in 4x2 and 4x4, GX2 4x4 diesel, and VX1, VX2-S DSL and VX3-S. Equipment lists come from the same page.",
+ "variants": [
+  {
+   "name": "GX2 4X2",
+   "fields": {
+    "engine_description": {
+     "value": "Engine: 2.7 L, 4-Cylinder (Gasoline)",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+    },
+    "displacement_l": {
+     "value": 2.7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+    },
+    "power_hp": {
+     "value": 164.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Max Output (hp): 164 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Max Output is the engine output"
+    },
+    "torque_nm": {
+     "value": 245.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Max Torque: 245 Nm / 4000 RPM",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Max Torque is the engine output"
+    },
+    "transmission": {
+     "value": "6-Speed Automatic Transmission",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Transmission: 6-Speed Automatic Transmission"
+    },
+    "drivetrain": {
+     "value": "2WD",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | grade name GX2 4X2"
+    },
+    "drivetrain_code": {
+     "value": "2wd",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | grade name GX2 4X2"
+    },
+    "length_mm": {
+     "value": 4795.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1855.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1835.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.3,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Fuel Consumption (Km/L)",
+     "unit": "km/L"
+    },
+    "tyre_size": {
+     "value": "265/65R17",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Tires: 265/65R17"
+    },
+    "wheel_size_in": {
+     "value": 17.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Wheel Type/Size",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Number of Passengers"
     }
-  ],
-  "catalog_note": "بطاقات الفئات على صفحة الطراز. فئة VX3-S معروضة هناك بقوة 235 حصانًا فقط دون بقية أرقامها، فلم أضفها؛ وفئة VX1 لم يذكر المصدر سعة محركها فتُركت خانة المحرك فارغة.",
-  "variants": [
+   },
+   "equipment": [
     {
-      "name": "GX2 4X2",
-      "fields": {
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
-        },
-        "power_hp": {
-          "value": 164,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "164 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "164 HP"
-        },
-        "torque_nm": {
-          "value": 245,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "245 Nm / 4000 RPM",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "245 Nm / 4000 RPM"
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 6 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "tyre_size": {
-          "value": "265/65R17",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "265/65R17"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.3,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10.3 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "LED Head Lights: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | LED Head Lights: Available"
     },
     {
-      "name": "GX2 4X4",
-      "fields": {
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
-        },
-        "power_hp": {
-          "value": 164,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "164 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "164 HP"
-        },
-        "torque_nm": {
-          "value": 245,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "245 Nm / 4000 RPM",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "245 Nm / 4000 RPM"
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 6 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "tyre_size": {
-          "value": "265/65R17",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "265/65R17"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 10.3,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "10.3 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "LED Daytime Running Light (DRL): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | LED Daytime Running Light (DRL): Available"
     },
     {
-      "name": "GX2 4X4 DSL",
-      "fields": {
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
-        },
-        "power_hp": {
-          "value": 147,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "147 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "147 HP"
-        },
-        "torque_nm": {
-          "value": 400,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "245 Nm / 4000 RPM",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "245 Nm / 4000 RPM"
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 6 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "tyre_size": {
-          "value": "265/65R17",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "265/65R17"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 14.2,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "14.2 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Auto Leveling Headlamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Auto Leveling Headlamps: Available"
     },
     {
-      "name": "VX1",
-      "fields": {
-        "power_hp": {
-          "value": 235,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "235 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "235 HP"
-        },
-        "torque_nm": {
-          "value": 376,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "376 Nm / 3800 RPM",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "376 Nm / 3800 RPM"
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 6 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "tyre_size": {
-          "value": "265/65R17",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "265/65R17"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 9.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "9.6 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "cylinders",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Position Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Position Lamp: Available"
     },
     {
-      "name": "VX2-S DSL",
-      "fields": {
-        "cylinders": {
-          "value": 4,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine: 2.7 L, 4-Cylinder (Gasoline)"
-        },
-        "power_hp": {
-          "value": 201,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "201 HP",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "201 HP"
-        },
-        "torque_nm": {
-          "value": 500,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "500 Nm / 1600 - 2800 RPM",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "500 Nm / 1600 - 2800 RPM"
-        },
-        "transmission": {
-          "value": "أوتوماتيكي، 6 سرعات",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "6-Speed Automatic Transmission"
-        },
-        "length_mm": {
-          "value": 4795,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1855,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1835,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Dimensions L W H (mm): 4795 - 1855 - 1835",
-          "unit": "mm"
-        },
-        "tyre_size": {
-          "value": "265/65R17",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "265/65R17"
-        },
-        "fuel_consumption_km_per_l": {
-          "value": 14.6,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner",
-          "retrieved_at": "2026-12-10",
-          "evidence": "14.6 Km/L",
-          "unit": "km/L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "displacement_cc",
-        "engine_description",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission_code",
-        "drivetrain",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "wheelbase_mm",
-        "fuel_tank_l",
-        "seats",
-        "kerb_weight_kg",
-        "boot_capacity_l",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
+     "value": "Keyless entry \"Remote Control\": Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Keyless entry \"Remote Control\": Available"
+    },
+    {
+     "value": "Colored and Powered Outside Rear View Mirrors With TSL: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Colored and Powered Outside Rear View Mirrors With TSL: Available"
+    },
+    {
+     "value": "Power Retractable Side Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Power Retractable Side Mirrors: Available"
+    },
+    {
+     "value": "Chrome Outside Door Handles: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Chrome Outside Door Handles: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Side Step: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Rear Spoiler: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Multi Information Display: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Multi Information Display: Available"
+    },
+    {
+     "value": "Front Passenger Door Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Front Passenger Door Lock: Available"
+    },
+    {
+     "value": "Back Door Strap: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Back Door Strap: Available"
+    },
+    {
+     "value": "Sun Visors Driver (Holder) + Passenger (Mirror): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Sun Visors Driver (Holder) + Passenger (Mirror): Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Apple CarPlay System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Apple CarPlay System: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Cruise Control: Available"
+    },
+    {
+     "value": "Drive Mode Select (ECO\\NORMAL\\POWER): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Drive Mode Select (ECO\\NORMAL\\POWER): Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Rear Camera: Available"
+    },
+    {
+     "value": "Front Parking Sensors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Front Parking Sensors: Available"
+    },
+    {
+     "value": "Rear Parking Sensors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Rear Parking Sensors: Available"
+    },
+    {
+     "value": "Airbags (Driver & Front Passenger + Driver Knee ): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Airbags (Driver & Front Passenger + Driver Knee ): Available"
+    },
+    {
+     "value": "Anti-Lock Break System (ABS): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X2 | Anti-Lock Break System (ABS): Available"
     }
-  ],
-  "history": [
-    {
-      "superseded_record": "data/vehicles/toyota/fortuner.json",
-      "superseded_sources": [
-        "https://www.toyota.com.sa/en/vehicles/fortuner"
-      ],
-      "superseded_retrieved_at": [
-        "2026-12-10"
-      ],
-      "superseded_variants": 5,
-      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "fuel_tank_l",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "GX2 4X4",
+   "fields": {
+    "engine_description": {
+     "value": "Engine: 2.7 L, 4-Cylinder (Gasoline)",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+    },
+    "displacement_l": {
+     "value": 2.7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Engine: Engine: 2.7 L, 4-Cylinder (Gasoline)"
+    },
+    "power_hp": {
+     "value": 164.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Max Output (hp): 164 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Max Output is the engine output"
+    },
+    "torque_nm": {
+     "value": 245.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Max Torque: 245 Nm / 4000 RPM",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Max Torque is the engine output"
+    },
+    "transmission": {
+     "value": "6-Speed Automatic Transmission",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Transmission: 6-Speed Automatic Transmission"
+    },
+    "drivetrain": {
+     "value": "4WD",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | grade name GX2 4X4"
+    },
+    "drivetrain_code": {
+     "value": "4wd",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | grade name GX2 4X4"
+    },
+    "length_mm": {
+     "value": 4795.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1855.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1835.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 10.3,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Fuel Consumption (Km/L)",
+     "unit": "km/L"
+    },
+    "tyre_size": {
+     "value": "265/65R17",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Tires: 265/65R17"
+    },
+    "wheel_size_in": {
+     "value": 17.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Wheel Type/Size",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Number of Passengers"
     }
-  ]
+   },
+   "equipment": [
+    {
+     "value": "Part Time 4WD with Transfer Case (HI/LOW): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Part Time 4WD with Transfer Case (HI/LOW): Available"
+    },
+    {
+     "value": "LED Head Lights: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | LED Head Lights: Available"
+    },
+    {
+     "value": "LED Daytime Running Light (DRL): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | LED Daytime Running Light (DRL): Available"
+    },
+    {
+     "value": "Auto Leveling Headlamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Auto Leveling Headlamps: Available"
+    },
+    {
+     "value": "Position Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Position Lamp: Available"
+    },
+    {
+     "value": "Keyless entry \"Remote Control\": Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Keyless entry \"Remote Control\": Available"
+    },
+    {
+     "value": "Colored and Powered Outside Rear View Mirrors With TSL: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Colored and Powered Outside Rear View Mirrors With TSL: Available"
+    },
+    {
+     "value": "Power Retractable Side Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Power Retractable Side Mirrors: Available"
+    },
+    {
+     "value": "Chrome Outside Door Handles: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Chrome Outside Door Handles: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Side Step: Available"
+    },
+    {
+     "value": "Roof Rails: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Roof Rails: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Rear Spoiler: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Multi Information Display: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Multi Information Display: Available"
+    },
+    {
+     "value": "Front Passenger Door Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Front Passenger Door Lock: Available"
+    },
+    {
+     "value": "Back Door Strap: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Back Door Strap: Available"
+    },
+    {
+     "value": "Sun Visors Driver (Holder) + Passenger (Mirror): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Sun Visors Driver (Holder) + Passenger (Mirror): Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Apple CarPlay System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Apple CarPlay System: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Cruise Control: Available"
+    },
+    {
+     "value": "Drive Mode Select (ECO\\NORMAL\\POWER): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Drive Mode Select (ECO\\NORMAL\\POWER): Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Rear Camera: Available"
+    },
+    {
+     "value": "Front Parking Sensors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Front Parking Sensors: Available"
+    },
+    {
+     "value": "Rear Parking Sensors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 | Rear Parking Sensors: Available"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "fuel_tank_l",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "GX2 4X4 DSL",
+   "fields": {
+    "engine_description": {
+     "value": "2.4L, 4-Cylinder (Diesel)",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Engine: 2.4L, 4-Cylinder (Diesel)"
+    },
+    "displacement_l": {
+     "value": 2.4,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Engine: 2.4L, 4-Cylinder (Diesel)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Engine: 2.4L, 4-Cylinder (Diesel)"
+    },
+    "fuel_type": {
+     "value": "Diesel",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Engine: 2.4L, 4-Cylinder (Diesel)"
+    },
+    "power_hp": {
+     "value": 147.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Max Output (hp): 147 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Max Output is the engine output"
+    },
+    "torque_nm": {
+     "value": 400.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Max Torque: 400 Nm / 1600 - 2000 RPM",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Max Torque is the engine output"
+    },
+    "transmission": {
+     "value": "6-Speed Automatic Transmission",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Transmission: 6-Speed Automatic Transmission"
+    },
+    "drivetrain": {
+     "value": "4WD",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | grade name GX2 4X4 DSL"
+    },
+    "drivetrain_code": {
+     "value": "4wd",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | grade name GX2 4X4 DSL"
+    },
+    "length_mm": {
+     "value": 4795.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1855.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1835.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 14.2,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Fuel Consumption (Km/L)",
+     "unit": "km/L"
+    },
+    "tyre_size": {
+     "value": "265/65R17",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Tires: 265/65R17"
+    },
+    "wheel_size_in": {
+     "value": 17.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Wheel Type/Size",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Number of Passengers"
+    }
+   },
+   "equipment": [
+    {
+     "value": "Part Time 4WD with Transfer Case (HI/LOW): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Part Time 4WD with Transfer Case (HI/LOW): Available"
+    },
+    {
+     "value": "LED Head Lights: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | LED Head Lights: Available"
+    },
+    {
+     "value": "LED Daytime Running Light (DRL): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | LED Daytime Running Light (DRL): Available"
+    },
+    {
+     "value": "Auto Leveling Headlamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Auto Leveling Headlamps: Available"
+    },
+    {
+     "value": "Position Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Position Lamp: Available"
+    },
+    {
+     "value": "Keyless entry \"Remote Control\": Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Keyless entry \"Remote Control\": Available"
+    },
+    {
+     "value": "Colored and Powered Outside Rear View Mirrors With TSL: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Colored and Powered Outside Rear View Mirrors With TSL: Available"
+    },
+    {
+     "value": "Power Retractable Side Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Power Retractable Side Mirrors: Available"
+    },
+    {
+     "value": "Chrome Outside Door Handles: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Chrome Outside Door Handles: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Side Step: Available"
+    },
+    {
+     "value": "Roof Rails: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Roof Rails: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Rear Spoiler: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Multi Information Display: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Multi Information Display: Available"
+    },
+    {
+     "value": "Front Passenger Door Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Front Passenger Door Lock: Available"
+    },
+    {
+     "value": "Back Door Strap: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Back Door Strap: Available"
+    },
+    {
+     "value": "Sun Visors Driver (Holder) + Passenger (Mirror): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Sun Visors Driver (Holder) + Passenger (Mirror): Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Apple CarPlay System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Apple CarPlay System: Available"
+    },
+    {
+     "value": "Cruise Control: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Cruise Control: Available"
+    },
+    {
+     "value": "Drive Mode Select (ECO\\NORMAL\\POWER): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Drive Mode Select (ECO\\NORMAL\\POWER): Available"
+    },
+    {
+     "value": "Rear Camera: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Rear Camera: Available"
+    },
+    {
+     "value": "Front Parking Sensors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Front Parking Sensors: Available"
+    },
+    {
+     "value": "Rear Parking Sensors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade GX2 4X4 DSL | Rear Parking Sensors: Available"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "fuel_tank_l",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "VX1",
+   "fields": {
+    "engine_description": {
+     "value": "4.0 L, 6-Cylinder (Gasoline)",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Engine: 4.0 L, 6-Cylinder (Gasoline)"
+    },
+    "displacement_l": {
+     "value": 4.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Engine: 4.0 L, 6-Cylinder (Gasoline)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Engine: 4.0 L, 6-Cylinder (Gasoline)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Engine: 4.0 L, 6-Cylinder (Gasoline)"
+    },
+    "power_hp": {
+     "value": 235.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Max Output (hp): 235 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Max Output is the engine output"
+    },
+    "torque_nm": {
+     "value": 376.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Max Torque: 376 Nm / 3800 RPM",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Max Torque is the engine output"
+    },
+    "transmission": {
+     "value": "6-Speed Automatic Transmission",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Transmission: 6-Speed Automatic Transmission"
+    },
+    "drivetrain": {
+     "value": "2WD",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | grade name VX1"
+    },
+    "drivetrain_code": {
+     "value": "2wd",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | grade name VX1"
+    },
+    "length_mm": {
+     "value": 4795.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1855.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1835.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 9.6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Fuel Consumption (Km/L)",
+     "unit": "km/L"
+    },
+    "tyre_size": {
+     "value": "265/65R17",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Tires: 265/65R17"
+    },
+    "wheel_size_in": {
+     "value": 17.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Wheel Type/Size",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Number of Passengers"
+    }
+   },
+   "equipment": [
+    {
+     "value": "Part Time 4WD with Transfer Case (HI/LOW): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Part Time 4WD with Transfer Case (HI/LOW): Available"
+    },
+    {
+     "value": "Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Rear Differential Lock: Available"
+    },
+    {
+     "value": "LED Head Lights: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | LED Head Lights: Available"
+    },
+    {
+     "value": "LED Front Fog Lamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | LED Front Fog Lamps: Available"
+    },
+    {
+     "value": "LED Daytime Running Light (DRL): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | LED Daytime Running Light (DRL): Available"
+    },
+    {
+     "value": "Auto Leveling Headlamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Auto Leveling Headlamps: Available"
+    },
+    {
+     "value": "Position Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Position Lamp: Available"
+    },
+    {
+     "value": "Keyless entry \"Remote Control\": Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Keyless entry \"Remote Control\": Available"
+    },
+    {
+     "value": "Colored and Powered Outside Rear View Mirrors With TSL: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Colored and Powered Outside Rear View Mirrors With TSL: Available"
+    },
+    {
+     "value": "Power Retractable Side Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Power Retractable Side Mirrors: Available"
+    },
+    {
+     "value": "Chrome Outside Door Handles: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Chrome Outside Door Handles: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Side Step: Available"
+    },
+    {
+     "value": "Roof Rails: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Roof Rails: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Rear Spoiler: Available"
+    },
+    {
+     "value": "Leather Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Leather Steering Wheel: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Paddle Shift Controls on Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Paddle Shift Controls on Steering Wheel: Available"
+    },
+    {
+     "value": "Upper Glove Box AC Ventilation: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Upper Glove Box AC Ventilation: Available"
+    },
+    {
+     "value": "Multi Information Display: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Multi Information Display: Available"
+    },
+    {
+     "value": "Front Passenger Door Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Front Passenger Door Lock: Available"
+    },
+    {
+     "value": "Back Door Strap: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Back Door Strap: Available"
+    },
+    {
+     "value": "Sun Visors Driver (Holder) + Passenger (Mirror): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Sun Visors Driver (Holder) + Passenger (Mirror): Available"
+    },
+    {
+     "value": "Digital Audio Broadcasting (DAB): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Digital Audio Broadcasting (DAB): Available"
+    },
+    {
+     "value": "Apple CarPlay System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX1 | Apple CarPlay System: Available"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "fuel_tank_l",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "VX2-S DSL",
+   "fields": {
+    "engine_description": {
+     "value": "Engine: 2.8L, 4-Cylinder (Diesel)",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
+    },
+    "displacement_l": {
+     "value": 2.8,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Engine: Engine: 2.8L, 4-Cylinder (Diesel)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 4,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
+    },
+    "fuel_type": {
+     "value": "Diesel",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Engine: Engine: 2.8L, 4-Cylinder (Diesel)"
+    },
+    "power_hp": {
+     "value": 201.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Max Output (hp): 201 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Max Output is the engine output"
+    },
+    "torque_nm": {
+     "value": 500.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Max Torque: 500 Nm / 1600 - 2800 RPM",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Max Torque is the engine output"
+    },
+    "transmission": {
+     "value": "6-Speed Automatic Transmission",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Transmission: 6-Speed Automatic Transmission"
+    },
+    "drivetrain": {
+     "value": "2WD",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | grade name VX2-S DSL"
+    },
+    "drivetrain_code": {
+     "value": "2wd",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | grade name VX2-S DSL"
+    },
+    "length_mm": {
+     "value": 4795.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1855.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1835.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 14.6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Fuel Consumption (Km/L)",
+     "unit": "km/L"
+    },
+    "tyre_size": {
+     "value": "265/60R18",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Tires: 265/60R18"
+    },
+    "wheel_size_in": {
+     "value": 18.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Wheel Type/Size",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Number of Passengers"
+    }
+   },
+   "equipment": [
+    {
+     "value": "Part Time 4WD with Transfer Case (HI/LOW): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Part Time 4WD with Transfer Case (HI/LOW): Available"
+    },
+    {
+     "value": "Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Rear Differential Lock: Available"
+    },
+    {
+     "value": "LED Head Lights: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | LED Head Lights: Available"
+    },
+    {
+     "value": "LED Front Fog Lamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | LED Front Fog Lamps: Available"
+    },
+    {
+     "value": "LED Daytime Running Light (DRL): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | LED Daytime Running Light (DRL): Available"
+    },
+    {
+     "value": "Auto Leveling Headlamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Auto Leveling Headlamps: Available"
+    },
+    {
+     "value": "Position Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Position Lamp: Available"
+    },
+    {
+     "value": "Front Grille Black Painted: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Front Grille Black Painted: Available"
+    },
+    {
+     "value": "Smart Entry System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Smart Entry System: Available"
+    },
+    {
+     "value": "Colored and Powered Outside Rear View Mirrors With TSL: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Colored and Powered Outside Rear View Mirrors With TSL: Available"
+    },
+    {
+     "value": "Power Retractable Side Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Power Retractable Side Mirrors: Available"
+    },
+    {
+     "value": "Chrome Outside Door Handles: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Chrome Outside Door Handles: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Side Step: Available"
+    },
+    {
+     "value": "Roof Rails: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Roof Rails: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Rear Spoiler: Available"
+    },
+    {
+     "value": "Engine Start/Stop Button: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Engine Start/Stop Button: Available"
+    },
+    {
+     "value": "Front Seats Ventilation: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Front Seats Ventilation: Available"
+    },
+    {
+     "value": "Leather Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Leather Steering Wheel: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Paddle Shift Controls on Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Paddle Shift Controls on Steering Wheel: Available"
+    },
+    {
+     "value": "Upper Glove Box AC Ventilation: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Upper Glove Box AC Ventilation: Available"
+    },
+    {
+     "value": "Multi Information Display: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Multi Information Display: Available"
+    },
+    {
+     "value": "Automatic Power window all doors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Automatic Power window all doors: Available"
+    },
+    {
+     "value": "Auto-dimming Rear View Mirror: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX2-S DSL | Auto-dimming Rear View Mirror: Available"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "fuel_tank_l",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ]
+  },
+  {
+   "name": "VX3-S",
+   "fields": {
+    "engine_description": {
+     "value": "4.0 L, 6-Cylinder (Gasoline)",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Engine: 4.0 L, 6-Cylinder (Gasoline)"
+    },
+    "displacement_l": {
+     "value": 4.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Engine: 4.0 L, 6-Cylinder (Gasoline)",
+     "unit": "L"
+    },
+    "cylinders": {
+     "value": 6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Engine: 4.0 L, 6-Cylinder (Gasoline)"
+    },
+    "fuel_type": {
+     "value": "Petrol",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Engine: 4.0 L, 6-Cylinder (Gasoline)"
+    },
+    "power_hp": {
+     "value": 235.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Max Output (hp): 235 HP",
+     "unit": "hp"
+    },
+    "power_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Max Output is the engine output"
+    },
+    "torque_nm": {
+     "value": 376.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Max Torque: 376 Nm / 3800 RPM",
+     "unit": "Nm"
+    },
+    "torque_basis": {
+     "value": "engine",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Max Torque is the engine output"
+    },
+    "transmission": {
+     "value": "6-Speed Automatic Transmission",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Transmission: 6-Speed Automatic Transmission"
+    },
+    "drivetrain": {
+     "value": "2WD",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | grade name VX3-S"
+    },
+    "drivetrain_code": {
+     "value": "2wd",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | grade name VX3-S"
+    },
+    "length_mm": {
+     "value": 4795.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "width_body_mm": {
+     "value": 1855.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "height_mm": {
+     "value": 1835.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Dimensions L W H (mm)",
+     "unit": "mm"
+    },
+    "fuel_consumption_km_per_l": {
+     "value": 9.6,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Fuel Consumption (Km/L)",
+     "unit": "km/L"
+    },
+    "tyre_size": {
+     "value": "265/60R18",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Tires: 265/60R18"
+    },
+    "wheel_size_in": {
+     "value": 18.0,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Wheel Type/Size",
+     "unit": "in"
+    },
+    "seats": {
+     "value": 7,
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Number of Passengers"
+    }
+   },
+   "equipment": [
+    {
+     "value": "Part Time 4WD with Transfer Case (HI/LOW): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Part Time 4WD with Transfer Case (HI/LOW): Available"
+    },
+    {
+     "value": "Rear Differential Lock: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Rear Differential Lock: Available"
+    },
+    {
+     "value": "LED Head Lights: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | LED Head Lights: Available"
+    },
+    {
+     "value": "LED Front Fog Lamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | LED Front Fog Lamps: Available"
+    },
+    {
+     "value": "LED Daytime Running Light (DRL): Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | LED Daytime Running Light (DRL): Available"
+    },
+    {
+     "value": "Auto Leveling Headlamps: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Auto Leveling Headlamps: Available"
+    },
+    {
+     "value": "Position Lamp: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Position Lamp: Available"
+    },
+    {
+     "value": "Front Grille Black Painted: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Front Grille Black Painted: Available"
+    },
+    {
+     "value": "Front & Rear Bumper Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Front & Rear Bumper Spoiler: Available"
+    },
+    {
+     "value": "Smart Entry System: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Smart Entry System: Available"
+    },
+    {
+     "value": "Colored and Powered Outside Rear View Mirrors With TSL: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Colored and Powered Outside Rear View Mirrors With TSL: Available"
+    },
+    {
+     "value": "Power Retractable Side Mirrors: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Power Retractable Side Mirrors: Available"
+    },
+    {
+     "value": "Chrome Outside Door Handles: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Chrome Outside Door Handles: Available"
+    },
+    {
+     "value": "Side Step: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Side Step: Available"
+    },
+    {
+     "value": "Roof Rails: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Roof Rails: Available"
+    },
+    {
+     "value": "Rear Spoiler: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Rear Spoiler: Available"
+    },
+    {
+     "value": "Engine Start/Stop Button: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Engine Start/Stop Button: Available"
+    },
+    {
+     "value": "Powered Front Seats: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Powered Front Seats: Available"
+    },
+    {
+     "value": "Front Seats Ventilation: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Front Seats Ventilation: Available"
+    },
+    {
+     "value": "Leather Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Leather Steering Wheel: Available"
+    },
+    {
+     "value": "Steering Wheel Controls: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Steering Wheel Controls: Available"
+    },
+    {
+     "value": "Telescopic Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Telescopic Steering Wheel: Available"
+    },
+    {
+     "value": "Paddle Shift Controls on Steering Wheel: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Paddle Shift Controls on Steering Wheel: Available"
+    },
+    {
+     "value": "Upper Glove Box AC Ventilation: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Upper Glove Box AC Ventilation: Available"
+    },
+    {
+     "value": "Multi Information Display: Available",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
+     "retrieved_at": "2026-12-11",
+     "evidence": "grade VX3-S | Multi Information Display: Available"
+    }
+   ],
+   "unavailable": [],
+   "not_recorded": [
+    "acceleration_0_100_kph_s",
+    "battery_kwh",
+    "body_style",
+    "boot_capacity_l",
+    "displacement_cc",
+    "electrification",
+    "fuel_tank_l",
+    "ground_clearance_mm",
+    "kerb_weight_kg",
+    "model_year",
+    "power_ps",
+    "price_currency",
+    "price_max",
+    "price_min",
+    "top_speed_kph",
+    "torque_front_nm",
+    "torque_rear_nm",
+    "transmission_code",
+    "wheelbase_mm",
+    "width_with_mirrors_mm"
+   ]
+  }
+ ]
 }

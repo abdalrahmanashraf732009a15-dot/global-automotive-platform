@@ -1,5 +1,7 @@
 # Web authentication and CSRF (Stage 03, J5)
 
+> **خلاصة عربية:** مصادقة الويب وCSRF في المرحلة 03: الكوكيز HttpOnly، ودوران التوكن، والخروج، وحماية المسارات.
+
 ## Session model
 
 - The browser never stores a token in `localStorage`. Both tokens live in

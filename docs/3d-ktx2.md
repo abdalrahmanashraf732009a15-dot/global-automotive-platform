@@ -1,5 +1,7 @@
 # KTX2 decision (Stage 03, J6) - MEASURED, rejected for now
 
+> **خلاصة عربية:** قرار KTX2 في المرحلة 03: قياس فعلي على الموديلات المشحونة أثبت أن KTX2 أكبر من WebP المستخدم الآن، فتم رفضه مؤقتًا مع السبب.
+
 The Stage 02 spike marked KTX2 textures PROPOSED for Stage 03. toktx
 (KTX-Software v4.3.2, Apache-2.0) installs free and works here, so it was
 tested for real on the shipped models.

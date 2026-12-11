@@ -1,5 +1,7 @@
 # Demo script (2 minutes)
 
+> **خلاصة عربية:** سكربت عرض تجريبي مدته دقيقتان يمر على قائمة السيارات وصفحة السيارة وقاعدة الترخيص والـAPI والاستوديو ولوحة القياس، وينتهي بأدلة CI.
+
 Setup once: `docker compose up -d` (or any PostgreSQL 16), `pnpm install`, `pnpm db:migrate:deploy`, `pnpm db:seed`, start the API (`pnpm --filter @gap/api dev`) and web (`pnpm --filter @gap/web dev`).
 
 1. **0:00 Cars list, Arabic.** Open `/ar/cars`. Say: five cars, each from a manufacturer document, page is right to left, brand chips read fully. Click the language link to show English.

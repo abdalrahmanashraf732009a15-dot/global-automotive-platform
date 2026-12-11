@@ -1,5 +1,7 @@
 # WERKS screenshots (#36)
 
+> **خلاصة عربية:** عشر لقطات لموقع WERKS من بناء إنتاجي، مع بيان ما استُبدل بـstub في الـAPI وما تثبته هذه اللقطات.
+
 Ten captures of the web app on this branch, taken after main was merged in, after the
 studio credits were corrected and after the duplicate placeholder label was removed. They
 replace the eight `werks-*.png` files that showed the pre-merge design.

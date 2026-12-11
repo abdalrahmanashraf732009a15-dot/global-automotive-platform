@@ -1,5 +1,7 @@
 # Hero car spike (deliverable E)
 
+> **خلاصة عربية:** سبايك سيارة الواجهة (المُخرَج E): الموديلان المجانيان وترخيصهما، وخط إنتاج LOD، وصفحة الاستوديو، والقياسات المحاكاة، وإضافات المرحلة 02.1 من دهانات وجنوط ولوحة قياس.
+
 Status: NOT APPROVED. Spike only. The two models are generic CC-BY cars used to test the pipeline, not catalogue cars.
 
 ## Models and licences

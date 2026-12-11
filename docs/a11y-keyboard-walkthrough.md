@@ -1,5 +1,7 @@
 # Keyboard-only walk-through checklist
 
+> **خلاصة عربية:** قائمة تنقّل بلوحة المفاتيح فقط لكل صفحة، بعلامات PASS وPENDING، وما بقي يحتاج تجربة على جهاز حقيقي.
+
 Status labels: PASS (verified in the cited evidence), FAIL, PENDING (not yet walked).
 Environment: headless Chromium with SwiftShader (software WebGL). A PENDING-REAL-DEVICE
 label means the step still needs a walk on a physical phone (owner task, see

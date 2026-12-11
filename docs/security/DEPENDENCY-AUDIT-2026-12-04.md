@@ -1,5 +1,7 @@
 # Dependency security audit, 2026-12-04
 
+> **خلاصة عربية:** تدقيق أمني للتبعيات في 2026-12-04: الثغرات قبل التغيير وبعده، وما تغيّر ولماذا، والثغرات المتبقية والمخاطر المقبولة.
+
 Source: `pnpm audit --json` run in this repository on 2026-12-04. Raw output is in the CI logs and was attached to the report. Every row below comes from that output. Advisory text is at `https://github.com/advisories/<GHSA id>`.
 
 ## Result

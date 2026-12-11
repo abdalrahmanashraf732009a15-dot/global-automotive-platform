@@ -1,5 +1,7 @@
 # Rate limiting (Stage 03, J2)
 
+> **خلاصة عربية:** حدود الطلبات في الـAPI: متغيرات البيئة وقيمها، والتخزين في Redis أو الذاكرة، والسلوك عند فشل المخزن، والاختبارات.
+
 The API limits requests with `@nestjs/throttler`. Public behaviour (limits, headers,
 429 error body, OpenAPI) is unchanged from Stage 02.1.
 

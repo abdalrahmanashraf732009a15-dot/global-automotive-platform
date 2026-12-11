@@ -1,5 +1,7 @@
 # Stage 03 completion report (J1-J7)
 
+> **خلاصة عربية:** تقرير إتمام المرحلة 03 (J1–J7): كومة الـPRs، وكيف تتحقق من كل ادعاء، ومهام الخطوط والحدود وقاعدة البيانات والصور والإدارة والاستوديو والضمان.
+
 Date: 2026-12-04. Branch: `feat/s03-j7-assurance`. **Status: NOT APPROVED — only the owner can approve a stage.**
 
 This report covers the seven jobs of the Stage 03 master order, in the order's own

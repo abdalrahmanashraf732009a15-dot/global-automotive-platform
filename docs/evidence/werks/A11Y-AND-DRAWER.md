@@ -1,5 +1,7 @@
 # axe and the mobile drawer, measured tonight
 
+> **خلاصة عربية:** قياس axe لكل صفحات AR وEN بصفر مخالفات، وفحص درج القائمة على الجوال: الترتيب، والإغلاق، والانعكاس في العربية.
+
 ## axe WCAG 2.2 AA (node apps/web/scripts/axe.mjs, thresholds untouched)
 /ar: 0 violations (0 serious/critical), 26 rules passed
 /en: 0 violations (0 serious/critical), 26 rules passed

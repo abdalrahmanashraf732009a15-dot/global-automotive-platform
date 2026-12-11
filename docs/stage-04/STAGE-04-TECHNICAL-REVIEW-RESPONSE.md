@@ -1,5 +1,7 @@
 # Stage 04 technical review: response
 
+> **خلاصة عربية:** رد على مراجعة المالك الفنية للمرحلة 04 ببنودها، بعلامات PROVEN وUNVERIFIED وEMULATED، وسجل كل دمج وتشغيل CI أجازه.
+
 Status: **NOT APPROVED.** This document answers the owner's review of 4 December 2026. Acceptance is the owner's decision alone. Nothing is tagged. The pull requests this review produced are now merged to `main`, each with a merge commit, and every merge commit and the CI run that cleared it is listed under "Merge record" below.
 
 Base of everything below: `main` at `0d0e84a5b5af833ad797f92a5a97e5db5f879a25` (the tip when the review arrived).

@@ -1,5 +1,7 @@
 # New dependencies added in Stage 03
 
+> **خلاصة عربية:** كل حزمة أُضيفت في المرحلة 03، بإصدارها وترخيصها من داخل الحزمة نفسها والغرض منها.
+
 | Package                      | Version | Added in | Licence (from the package itself)                                                                               | Purpose                                                                                     |
 | ---------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | @fontsource/barlow-condensed | 5.3.0   | J1       | package MIT; bundled font OFL-1.1 (LICENSE inside the package, copied to docs/licenses/BarlowCondensed-OFL.txt) | Self-host Barlow Condensed (named in packages/ui tokens) weights 600+700, latin subset      |

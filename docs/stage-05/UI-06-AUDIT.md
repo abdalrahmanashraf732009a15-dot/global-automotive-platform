@@ -1,5 +1,7 @@
 # UI-06 home page audit
 
+> **خلاصة عربية:** تدقيق الصفحة الرئيسية UI-06 على فرع PR #68: البوابات، وحقوق الصور، والأداء، والتجاوب، والوصولية، وRTL.
+
 Branch feat/ui-06-visual-identity, PR #68 (open, not merged). Status words: PASS, FAIL, NOT RUN, BLOCKED, NEEDS HUMAN REVIEW. Measurements marked LOCAL ran against `next dev` in Chromium on one sandbox machine, not a production build. Design approval: the owner stated on 2026-12-06 that the design shown in the demo video is the approved one; this audit hardens it and does not restyle it.
 
 ## Summary

@@ -1,5 +1,7 @@
 # Measurements (Stage 02)
 
+> **خلاصة عربية:** قياسات المرحلة 02 على جهاز واحد بـLighthouse محاكى: أرقام الصفحات والطريقة، مع تنبيه أنها ليست قياسات هاتف حقيقي.
+
 All numbers here are MEASURED on one machine: a 1-CPU, 2 GB cloud sandbox, headless Chrome, 2026-12-03. They are lab runs (Lighthouse 12.8.2, mobile preset, simulated throttling). They are not real phone measurements.
 
 Method: build and start the API and web app locally, then

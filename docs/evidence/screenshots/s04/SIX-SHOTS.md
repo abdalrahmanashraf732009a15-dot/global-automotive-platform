@@ -1,5 +1,7 @@
 # Six shots from head e94343f
 
+> **خلاصة عربية:** ست لقطات لصفحات عربية (الرئيسية والاستوديو والمقارنة) على مقاسي شاشة، من head محدد، بأبعاد البكسل الفعلية.
+
 Six viewport captures of the Arabic pages, one file per shot, no resizing anywhere in the pipeline.
 Taken from the tree of head `e94343f`, the head these files landed in, served at `http://localhost:3000`
 with the local API, headless Chromium, device pixel ratio 1, `fullPage: false` so each file is exactly

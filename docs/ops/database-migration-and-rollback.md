@@ -1,5 +1,7 @@
 # Database: apply a migration, roll back, verify
 
+> **خلاصة عربية:** تشغيل الترحيل والتراجع والتحقق: الأوامر، وما يُتوقع من كل أمر، وكيف تفحص حالة المخطط، وما تفعله لو فشل ترحيل.
+
 Migrations live in `packages/db/migrations` as SQL files, run by `node-pg-migrate`.
 Never edit a migration that has been applied anywhere: add a new one.
 

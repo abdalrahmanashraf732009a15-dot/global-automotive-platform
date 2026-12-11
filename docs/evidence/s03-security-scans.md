@@ -1,5 +1,7 @@
 # Stage 03 security scans (J7)
 
+> **خلاصة عربية:** فحص أسرار gitleaks على كل تاريخ الفروع وتدقيق تبعيات pnpm في المرحلة 03، بملخصات لا تحمل أي قيمة سرية.
+
 Run on 2026-12-04 on `feat/s03-j7-assurance`. Summaries only; no secret value and no
 full advisory text is reproduced here.
 

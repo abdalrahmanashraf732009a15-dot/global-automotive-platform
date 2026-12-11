@@ -1,5 +1,7 @@
 # ref-01 home — the exact build, as specified
 
+> **خلاصة عربية:** المواصفة الحرفية لصفحة ref-01 كما طلبها المالك: ترتيب الواجهة، وشريط الأرقام، وبطاقة السيارة، والنصوص والروابط، وأين توجد الصور المرجعية.
+
 Written from the owner's channel at 02:13 Cairo, 2026-12-10, after the first
 description of the card and the stat band was rejected as an invention. This
 file is the checklist for building the page. Nothing here is inferred: every

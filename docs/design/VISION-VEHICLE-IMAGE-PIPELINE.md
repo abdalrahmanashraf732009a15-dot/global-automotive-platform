@@ -1,5 +1,7 @@
 # Adding a photograph for a car that arrives without one
 
+> **خلاصة عربية:** خطوات توليد صورة توضيحية لسيارة وصلت بلا صورة: قراءة بيانات السيارة، وأمر أداة الصور، وشكل الطلب المرسل لها، وأين تُسجَّل الصورة.
+
 The site holds no licensed manufacturer photography. Every car picture is an
 illustrative render generated in one studio style, and the page says so where the
 pictures appear.

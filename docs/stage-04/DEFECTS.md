@@ -1,5 +1,7 @@
 # Defect register — Stage 04
 
+> **خلاصة عربية:** سجل عيوب المرحلة 04: صف لكل عيب رآه أحد في بناء حقيقي، وأين رُئي وسببه وحالته، وقاعدة أن العيب لا يُغلق قبل رؤية الإصلاح في بناء.
+
 One row per defect that someone saw in a real build, with where it was seen, what caused it and
 what its current state is. A defect is not closed here until a build that contains the fix has been
 looked at; until then it stays "fixed in code, rendering unverified".

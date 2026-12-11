@@ -1,5 +1,7 @@
 # Hour-20 index
 
+> **خلاصة عربية:** فهرس الساعة العشرين: كل مُخرَج موجود، والفرع والـhead الذي يحمله، وحالته، والفجوات والأخطاء المسجّلة في البرنامج.
+
 Written 2026-12-06 at 01:15 EET. One page: what exists, where it is, which head it is on, and what is
 still missing or wrong. Every figure here is copied from the artifact that holds it, and the artifact is
 named beside it, so a reader can check any number in this page against the file or the run it came from.

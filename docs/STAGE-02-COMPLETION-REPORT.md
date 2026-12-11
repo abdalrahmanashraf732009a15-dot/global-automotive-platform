@@ -1,5 +1,7 @@
 # Stage 02 completion report
 
+> **خلاصة عربية:** تقرير إتمام المرحلة 02: كومة الـPRs من #9 إلى #12، وأمر كل ادعاء ودليله الخام، وجدول القياسات المحاكاة، وما بقي غير متحقق.
+
 **Status: NOT APPROVED.** Only the owner can approve. Date of all runs: 2026-12-03 (Cairo). Repo: https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform
 
 Pull requests (nothing merged to `main`; acceptance is the owner's):

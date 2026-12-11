@@ -1,5 +1,7 @@
 # Windows and Mac first-run checklist
 
+> **خلاصة عربية:** قائمة تشغيل أولى على ويندوز وماك لم يجرّبها أحد بعد: أوامر PowerShell والطرفية خطوة بخطوة، وما يجب أن يعود به من ينفّذها.
+
 Status: **NOT VERIFIED BY ROOK.** The whole stage was built and tested on Linux only
 (headless Ubuntu). The commands below are the Windows/Mac equivalent of the README
 first run; the owner (or anyone on those systems) should walk them and report back.

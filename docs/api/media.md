@@ -1,5 +1,7 @@
 # Media upload API (Stage 03, J4)
 
+> **خلاصة عربية:** واجهة رفع الصور مع دليل الترخيص في المرحلة 03: نقاط النهاية، والأدوار المسموحة، وسحب الترخيص، وحالات الرفض.
+
 Upload a vehicle image together with its licence evidence. Everything here uses
 synthetic fixtures only; no real car photos or logos exist in this repo.
 

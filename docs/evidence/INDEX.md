@@ -1,5 +1,7 @@
 # Evidence index
 
+> **خلاصة عربية:** فهرس الأدلة: صف لكل head مع رقم تشغيل CI ونتيجته، والصفوف التي تبقى منفصلة، وقراءات Lighthouse عبر التشغيلات.
+
 One row per head. A row counts only for the exact commit in its SHA column: a CI run on a
 different commit does not measure that head, and no row is carried over from a run that
 measured something else.

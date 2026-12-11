@@ -1,5 +1,7 @@
 # Lighthouse, eight URLs, real device
 
+> **خلاصة عربية:** صف فارغ بانتظار قياس جهاز حقيقي، مع الميزانية التي سيُحكم عليها: أول إطار تفاعلي أقل من ثلاث ثوانٍ ولا مهمة تتجاوز 200 مللي.
+
 - Head: `none yet`
 - CI run: `none` (job `none`)
 - Build line `GAP_BUILD_SHA`: not applicable.

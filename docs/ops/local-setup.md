@@ -1,5 +1,7 @@
 # Local setup from zero
 
+> **خلاصة عربية:** إعداد محلي من الصفر على نسخة نظيفة: المتطلبات، وكل أمر قابل للنسخ، والمخرجات المتوقعة، وما تفعله عند الفشل.
+
 Verified on a clean clone of `feat/s03-j7-assurance` (see the transcript in
 `docs/ROOK-REPORT-S03.md`). Every command below is copy-pasteable. Times are from
 that run on a Linux machine with Node 22.23.5 and pnpm 10.9.

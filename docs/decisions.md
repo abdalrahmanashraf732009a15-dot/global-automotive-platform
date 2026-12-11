@@ -1,6 +1,6 @@
 # Decisions — the ADR index
 
-**بالعربي:** فهرس قرارات الهندسة (ADR). كل قرار له رقم وملف وحالة، وما يلغي ما قبله مكتوب صريحًا. القرارات التي يملكها المالك تُنقل بكلماته ووقتها ورقم رسالته.
+> **خلاصة عربية:** فهرس قرارات الهندسة (ADR). كل قرار له رقم وملف وحالة، وما يلغي ما قبله مكتوب صريحًا. القرارات التي يملكها المالك تُنقل بكلماته ووقتها ورقم رسالته.
 
 An ADR records a decision that was taken, the reasoning that will not survive in the code, and what the decision does not cover. Status is one of:
 

@@ -1,5 +1,7 @@
 # studio-launch-gate.spec.ts: what it asserts, and what main can satisfy
 
+> **خلاصة عربية:** ماذا يؤكد ملف studio-launch-gate.spec، وأي تأكيد منه يستطيع main أن يحققه، مقيسًا على بناءين محليين.
+
 T3.1 audit. The spec lives at `apps/web/e2e/studio-launch-gate.spec.ts`; it exists on
 `origin/e2e-spec-fix` at `b6ade1d` and on `origin/feat/s04-studio-compare-fitment` at `d63a2ec`. It
 comes from the A line and is not on `main`.

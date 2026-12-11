@@ -1,5 +1,7 @@
 # ADR-S03: generated database types (PROPOSED)
 
+> **خلاصة عربية:** قرار مقترح بتوليد أنواع قاعدة البيانات بـkysely-codegen: أدلة التشغيل، وحدود الخريطة، وفحص عدد الجداول، وإمكانية التراجع في commit واحد.
+
 Status: PROPOSED - the owner never approved a generator. This choice is
 removable in one commit (delete the generated file, the wrapper, the script,
 the devDependencies and revert the three service files; no runtime behaviour

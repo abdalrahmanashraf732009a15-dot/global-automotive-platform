@@ -1,0 +1,100 @@
+{
+  "id": "2-series-gran-coupe",
+  "make": "bmw",
+  "model": "2 Series Gran Coupe",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا سنة الموديل. الصفحة الرئيسية للطراز تشير إلى BMW 220 Gran Coupe؛ الجدول الفني للنسخة 218.",
+  "variants": [
+    {
+      "name": "218 Gran Coupe",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 7 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "7-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4546,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,546 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1800,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,800 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1445,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,445 mm",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/2-series-gran-coupe.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "3-series-sedan",
+  "make": "bmw",
+  "model": "3 Series Sedan",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "العرض 2,068 مم بالمرايا. الوزن الإجمالي المسموح 2,070 كجم والحمل 555 كجم. الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا سنة الموديل.",
+  "variants": [
+    {
+      "name": "320i Sedan",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4713,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,713 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1827,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,827 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1440,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,440 mm",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/3-series-sedan.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

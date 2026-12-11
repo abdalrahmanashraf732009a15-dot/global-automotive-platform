@@ -1,0 +1,100 @@
+{
+  "id": "x2",
+  "make": "bmw",
+  "model": "X2",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الصفحة تعرض سطرين للقوة لنفس الفئة: 213 كيلوواط في الملخص و125 كيلوواط في القدرة الاسمية للمحرك؛ اعتمدت القدرة الاسمية للمحرك 125 كيلوواط (170 حصانًا) مع محرك كهربائي مساعد. عدد المقاعد غير مذكور صراحة.",
+  "variants": [
+    {
+      "name": "X2 sDrive18i M Sport",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 7 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "7-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4554,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,554 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1845,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,845 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1590,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,590 mm",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x2.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

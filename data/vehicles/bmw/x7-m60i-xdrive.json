@@ -1,0 +1,100 @@
+{
+  "id": "x7-m60i-xdrive",
+  "make": "bmw",
+  "model": "X7 M60i xDrive",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "قاعدة العجلات غير مذكورة في جدول الصفحة. البطارية 0.4 كيلوواط ساعة تخص نظام 48 فولت. عدد المقاعد مأخوذ من فئة X7 سبع مقاعد وليس من سطر صريح في الجدول.",
+  "variants": [
+    {
+      "name": "X7 M60i xDrive",
+      "fields": {
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 5181,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "5,181 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 2000,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,000 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,835 mm",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/x7-m60i-xdrive.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

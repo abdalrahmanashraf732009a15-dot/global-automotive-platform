@@ -4,6 +4,7 @@ import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
+import { dirFor } from '@/lib/dir';
 import { BrandLogo } from '@/components/BrandLogo';
 
 /* The approved information architecture, in the approved order:
@@ -162,7 +163,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('werks');
   const ui = await getTranslations('ui');
 
-  const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
+  const hero = HERO[dirFor(locale)];
 
   const brands = topMarques(CARS, 8);
   const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { normalizeMarket } from '@/lib/car-filter';
 import type { CarPhotoInfo } from '@/lib/car-photos';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
@@ -131,7 +132,8 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (priceMin) rows = rows.filter((v) => (v.priceValue ?? 0) >= Number(priceMin));
     if (priceMax)
       rows = rows.filter((v) => v.priceValue != null && v.priceValue <= Number(priceMax));
-    if (market !== 'all') rows = rows.filter((v) => v.market === market);
+    const activeMarket = normalizeMarket(market);
+    if (activeMarket) rows = rows.filter((v) => normalizeMarket(v.market) === activeMarket);
     if (year !== 'all') rows = rows.filter((v) => String(v.year) === year);
     const sorted = [...rows];
     /* The catalogue's own order is by make, which puts a run of unpriced rows
@@ -178,7 +180,8 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     appliedUrl.current = key;
     if (urlFilters.q) setQuery(urlFilters.q);
     if (urlFilters.body) setBodies([urlFilters.body]);
-    if (urlFilters.market) setMarket(urlFilters.market);
+    const urlMarket = normalizeMarket(urlFilters.market);
+    if (urlMarket) setMarket(urlMarket);
   }, [urlFilters]);
 
   useEffect(

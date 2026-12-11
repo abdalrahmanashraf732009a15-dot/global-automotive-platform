@@ -1,0 +1,564 @@
+{
+  "id": "x-terra",
+  "make": "nissan",
+  "model": "X-Terra",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "SE",
+      "fields": {
+        "fuel_type": {
+          "value": "PETROL",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: PETROL"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.5"
+        },
+        "engine_description": {
+          "value": "DOHC , I4, VTC(INT/EXH)",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: DOHC , I4, VTC(INT/EXH)"
+        },
+        "transmission": {
+          "value": "AUTOMATIC",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: AUTOMATIC"
+        },
+        "length_mm": {
+          "value": 4900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length with pintle hook, mm: 4,900"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width, mm: 1,865"
+        },
+        "height_mm": {
+          "value": 1865,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height, mm: 1,865"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 2,850"
+        },
+        "ground_clearance_mm": {
+          "value": 243,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 243"
+        },
+        "fuel_tank_l": {
+          "value": 78,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 78"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 7"
+        },
+        "tyre_size": {
+          "value": "255/65 R17 ALL SEASON",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 255/65 R17 ALL SEASON"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 17 x 7J",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: SUV"
+        },
+        "power_hp": {
+          "value": 165,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 165 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 165 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 241,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 241 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 241 @ 4,000"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine type text: DOHC , I4, VTC(INT/EXH)"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 29549-SE، النسخة 29549-SE/APP300"
+      ],
+      "unavailable_reason": {
+        "drivetrain": "الصفحة تعرض أكثر من قيمة لهذه الفئة (2WD / 4WD) بلا تحديد أي نسخة، فلم تُسجل",
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    },
+    {
+      "name": "Titanium",
+      "fields": {
+        "fuel_type": {
+          "value": "PETROL",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: PETROL"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.5"
+        },
+        "engine_description": {
+          "value": "DOHC , I4, VTC(INT/EXH)",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: DOHC , I4, VTC(INT/EXH)"
+        },
+        "transmission": {
+          "value": "AUTOMATIC",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: AUTOMATIC"
+        },
+        "length_mm": {
+          "value": 4900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length with pintle hook, mm: 4,900"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width, mm: 1,865"
+        },
+        "height_mm": {
+          "value": 1865,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height, mm: 1,865"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 2,850"
+        },
+        "ground_clearance_mm": {
+          "value": 243,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 243"
+        },
+        "fuel_tank_l": {
+          "value": 78,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 78"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 7"
+        },
+        "tyre_size": {
+          "value": "255/65 R17 ALL SEASON",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 255/65 R17 ALL SEASON"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 17 x 7J",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: SUV"
+        },
+        "power_hp": {
+          "value": 165,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 165 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 165 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 241,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 241 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 241 @ 4,000"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine type text: DOHC , I4, VTC(INT/EXH)"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 29549-TITANIUM، النسخة 29549-TITANIUM/APP315"
+      ],
+      "unavailable_reason": {
+        "drivetrain": "الصفحة تعرض أكثر من قيمة لهذه الفئة (2WD / 4WD) بلا تحديد أي نسخة، فلم تُسجل",
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    },
+    {
+      "name": "Platinum",
+      "fields": {
+        "fuel_type": {
+          "value": "PETROL",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: PETROL"
+        },
+        "displacement_l": {
+          "value": 2.5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.5"
+        },
+        "engine_description": {
+          "value": "DOHC , I4, VTC(INT/EXH)",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: DOHC , I4, VTC(INT/EXH)"
+        },
+        "transmission": {
+          "value": "AUTOMATIC",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: AUTOMATIC"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "driven wheels: 4WD"
+        },
+        "length_mm": {
+          "value": 4900,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length with pintle hook, mm: 4,900"
+        },
+        "width_body_mm": {
+          "value": 1865,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width, mm: 1,865"
+        },
+        "height_mm": {
+          "value": 1865,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height, mm: 1,865"
+        },
+        "wheelbase_mm": {
+          "value": 2850,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 2,850"
+        },
+        "ground_clearance_mm": {
+          "value": 243,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 243"
+        },
+        "fuel_tank_l": {
+          "value": 78,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 78"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 7"
+        },
+        "tyre_size": {
+          "value": "255/60 R18 ALL SEASON",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 255/60 R18 ALL SEASON"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 18 x 7J",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "SUV",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: SUV"
+        },
+        "power_hp": {
+          "value": 165,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 165 @ 6,000",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 165 @ 6,000"
+        },
+        "torque_nm": {
+          "value": 241,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 241 @ 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 241 @ 4,000"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/x-terra/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine type text: DOHC , I4, VTC(INT/EXH)"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 29549-PLATINUM، النسخة 29549-PLATINUM/APP325"
+      ],
+      "unavailable_reason": {
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_with_mirrors_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    }
+  ],
+  "field_status": {
+    "price": "الأسعار منشورة على الصفحة الرسمية ولم تُسجل كحقول سعر: SE 118,999 و133,999 (نسختان) / TITANIUM 129,999 و140,999 (نسختان) / PLATINUM 163,999 ريالًا سعوديًا.",
+    "equipment": "تبويب التجهيزات على الصفحة لم يُستخرج في هذه الجولة."
+  },
+  "needs_second_source": [
+    "height_mm"
+  ],
+  "catalog_note": "سجل بيانات فقط، سُبق صف الكتالوج لأن توليد صور الذكاء الاصطناعي متوقف مؤقتًا بقرار المالك.",
+  "body_style_note": "SUV",
+  "notes": [
+    "الجدول يعرض نسخة واحدة لكل فئة رغم أن صفحة الأسعار تعرض نسختين لـSE وTITANIUM، فالفئات مسجلة مرة واحدة.",
+    "العرض والارتفاع في الجدول 1,865 مم لكليهما، وهو تكرار غير معتاد؛ سُجل كما هو ومحتاج تأكيدًا."
+  ]
+}

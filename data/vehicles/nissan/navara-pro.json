@@ -1,0 +1,904 @@
+{
+  "id": "navara-pro",
+  "make": "nissan",
+  "model": "Navara PRO",
+  "market": "Saudi Arabia",
+  "sources": [
+    {
+      "url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "variants": [
+    {
+      "name": "XE Diesel",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: Diesel"
+        },
+        "displacement_l": {
+          "value": 2.3,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.3"
+        },
+        "engine_description": {
+          "value": "M9T",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: M9T"
+        },
+        "transmission": {
+          "value": "Manual",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: Manual"
+        },
+        "length_mm": {
+          "value": 5527,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length, mm: 5,527"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2220,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width with mirrors, mm: 2,220"
+        },
+        "height_mm": {
+          "value": 1946,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height (unladen), mm: 1,946"
+        },
+        "wheelbase_mm": {
+          "value": 3300,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 3,300"
+        },
+        "ground_clearance_mm": {
+          "value": 235,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 235"
+        },
+        "fuel_tank_l": {
+          "value": 73,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 73"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 5"
+        },
+        "tyre_size": {
+          "value": "265/70 R17 All Season",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 265/70 R17 All Season"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 7.5 J x 17",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Pick Up",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: Pick Up"
+        },
+        "power_hp": {
+          "value": 141,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 141 @ 3,500",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 141 @ 3,500"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 2,500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 2,500"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 60261-DSLXE، النسخة 60261-DSLXE/XEGDSL2WDAT"
+      ],
+      "unavailable_reason": {
+        "drivetrain": "الصفحة تعرض أكثر من قيمة لهذه الفئة (2WD / 4WD) بلا تحديد أي نسخة، فلم تُسجل",
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "cylinders": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_body_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    },
+    {
+      "name": "XE Petrol",
+      "fields": {
+        "fuel_type": {
+          "value": "Gasoline",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.0"
+        },
+        "engine_description": {
+          "value": "4K31TD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: 4K31TD"
+        },
+        "transmission": {
+          "value": "Automatic",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: Automatic"
+        },
+        "length_mm": {
+          "value": 5527,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length, mm: 5,527"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2220,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width with mirrors, mm: 2,220"
+        },
+        "height_mm": {
+          "value": 1946,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height (unladen), mm: 1,946"
+        },
+        "wheelbase_mm": {
+          "value": 3300,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 3,300"
+        },
+        "ground_clearance_mm": {
+          "value": 235,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 235"
+        },
+        "fuel_tank_l": {
+          "value": 73,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 73"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 5"
+        },
+        "tyre_size": {
+          "value": "265/70 R17 All Season",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 265/70 R17 All Season"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 7.5 J x 17",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Pick Up",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: Pick Up"
+        },
+        "power_hp": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 244 @ 5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 244 @ 5,600"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 4,000"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 60261-GASXE، النسخة 60261-GASXE/XEGAS2WDAT"
+      ],
+      "unavailable_reason": {
+        "drivetrain": "الصفحة تعرض أكثر من قيمة لهذه الفئة (2WD / 4WD) بلا تحديد أي نسخة، فلم تُسجل",
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "cylinders": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_body_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    },
+    {
+      "name": "SE Diesel 4WD AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Diesel",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: Diesel"
+        },
+        "displacement_l": {
+          "value": 2.3,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.3"
+        },
+        "engine_description": {
+          "value": "M9T",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: M9T"
+        },
+        "transmission": {
+          "value": "Automatic",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: Automatic"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "driven wheels: 4WD"
+        },
+        "length_mm": {
+          "value": 5527,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length, mm: 5,527"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2220,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width with mirrors, mm: 2,220"
+        },
+        "height_mm": {
+          "value": 1946,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height (unladen), mm: 1,946"
+        },
+        "wheelbase_mm": {
+          "value": 3300,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 3,300"
+        },
+        "ground_clearance_mm": {
+          "value": 235,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 235"
+        },
+        "fuel_tank_l": {
+          "value": 73,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 73"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 5"
+        },
+        "tyre_size": {
+          "value": "265/70 R17 All Season",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 265/70 R17 All Season"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 7.5 J x 17",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Pick Up",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: Pick Up"
+        },
+        "power_hp": {
+          "value": 141,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 141 @ 3,500",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 141 @ 3,500"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 2,500",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 2,500"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 60261-DSLSE، النسخة 60261-DSLSE/SEGDSL4WDAT"
+      ],
+      "unavailable_reason": {
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "cylinders": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_body_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    },
+    {
+      "name": "SE Petrol 4WD AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Gasoline",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.0"
+        },
+        "engine_description": {
+          "value": "4K31TD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: 4K31TD"
+        },
+        "transmission": {
+          "value": "Automatic",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: Automatic"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "driven wheels: 4WD"
+        },
+        "length_mm": {
+          "value": 5527,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length, mm: 5,527"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2220,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width with mirrors, mm: 2,220"
+        },
+        "height_mm": {
+          "value": 1946,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height (unladen), mm: 1,946"
+        },
+        "wheelbase_mm": {
+          "value": 3300,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 3,300"
+        },
+        "ground_clearance_mm": {
+          "value": 235,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 235"
+        },
+        "fuel_tank_l": {
+          "value": 73,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 73"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 5"
+        },
+        "tyre_size": {
+          "value": "265/70 R17 All Season",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 265/70 R17 All Season"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 7.5 J x 17",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Pick Up",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: Pick Up"
+        },
+        "power_hp": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 244 @ 5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 244 @ 5,600"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 4,000"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 60261-GASSE، النسخة 60261-GASSE/SEGAS4WDAT"
+      ],
+      "unavailable_reason": {
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "cylinders": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_body_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    },
+    {
+      "name": "Platinum Petrol 4WD AT",
+      "fields": {
+        "fuel_type": {
+          "value": "Gasoline",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel type: Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "capacity, l: 2.0"
+        },
+        "engine_description": {
+          "value": "4K31TD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "type: 4K31TD"
+        },
+        "transmission": {
+          "value": "Automatic",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission type: Automatic"
+        },
+        "drivetrain": {
+          "value": "4WD",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "driven wheels: 4WD"
+        },
+        "length_mm": {
+          "value": 5527,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall length, mm: 5,527"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2220,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall width with mirrors, mm: 2,220"
+        },
+        "height_mm": {
+          "value": 1946,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "overall height (unladen), mm: 1,946"
+        },
+        "wheelbase_mm": {
+          "value": 3300,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase, mm: 3,300"
+        },
+        "ground_clearance_mm": {
+          "value": 235,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "min. ground clearance, mm: 235"
+        },
+        "fuel_tank_l": {
+          "value": 73,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel tank capacity, l: 73"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "seating capacity: 5"
+        },
+        "tyre_size": {
+          "value": "265/65 R18 All Season",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyres: 265/65 R18 All Season"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheels: 7.5 J x 18",
+          "unit": "in"
+        },
+        "body_style": {
+          "value": "Pick Up",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "body type: Pick Up"
+        },
+        "power_hp": {
+          "value": 244,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 244 @ 5,600",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "manufacturer engine output at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. engine power, hp @ rpm: 244 @ 5,600"
+        },
+        "torque_nm": {
+          "value": 400,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "manufacturer engine torque at the quoted rpm",
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/navara-pro/specifications.html",
+          "retrieved_at": "2026-12-11",
+          "evidence": "max. torque, nm @ rpm: 400 @ 1,500 - 4,000"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_body_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ],
+      "not_recorded": [],
+      "measurement_definition": {
+        "length_mm": "الطول الكلي كما تنشره الصفحة",
+        "width_body_mm": "العرض الكلي كما تنشره الصفحة (بدون المرايا إلا إذا ذكر الصف غير ذلك)",
+        "height_mm": "الارتفاع الكلي كما تنشره الصفحة",
+        "ground_clearance_mm": "أدنى ارتفاع عن الأرض كما تنشره الصفحة",
+        "power_hp": "قوة المحرك عند الدوران المذكور",
+        "torque_nm": "عزم المحرك عند الدوران المذكور"
+      },
+      "notes": [
+        "grade id على الصفحة: 60261-PLAT، النسخة 60261-PLAT/PLATGAS4WDATS"
+      ],
+      "unavailable_reason": {
+        "electrification": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "displacement_cc": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "cylinders": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "power_ps": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_front_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "torque_rear_nm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "transmission_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "drivetrain_code": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "width_body_mm": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "fuel_consumption_km_per_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "kerb_weight_kg": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "boot_capacity_l": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "acceleration_0_100_kph_s": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "top_speed_kph": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "model_year": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_min": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_max": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "price_currency": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل",
+        "battery_kwh": "التبويب الفني لهذه الفئة لا ينشر هذا الحقل"
+      },
+      "equipment": []
+    }
+  ],
+  "field_status": {
+    "price": "الأسعار منشورة على الصفحة الرسمية ولم تُسجل كحقول سعر: XE ديزل 2WD 104,999 و4WD 114,999 / XE بنزين 2WD 108,999 و4WD 120,499 / SE ديزل 4WD 122,499 / SE بنزين 4WD 126,499 / Platinum بنزين 4WD 141,999 ريالًا سعوديًا.",
+    "equipment": "تبويب التجهيزات على الصفحة لم يُستخرج في هذه الجولة."
+  },
+  "needs_second_source": [],
+  "catalog_note": "سجل بيانات فقط، سُبق صف الكتالوج لأن توليد صور الذكاء الاصطناعي متوقف مؤقتًا بقرار المالك.",
+  "body_style_note": "بيك أب",
+  "notes": [
+    "الصفحة تكتب ناقل الحركة Manual لنسخة XE ديزل بينما مفتاح النسخة في صفحة الأسعار ينتهي بـAT، فسُجل ما في الجدول مع تسجيل التعارض.",
+    "جدول فئتَي XE يعرض قيم نسختَي 2WD و4WD في نفس العمود بلا تمييز، فالحقول التي اختلفت فيها القيم لم تُسجل وتُركت موضحة في unavailable_reason."
+  ]
+}

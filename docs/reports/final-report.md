@@ -4,7 +4,7 @@ Program: VISION Order 004 (13 phases)
 Generated: 2026-12-11T23:20:00+02:00
 Branch: feat/vision-phase-a
 Base SHA: e56933929f421efb0223c3a059d59837190a3f3e
-Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No deploy. No tag. No secret. Waiting on 8 Owner decisions + 5 Supervisor decisions.
+Status: 13 original program PRs + 6 post-delivery PRs open. 0 merges. 0 deploys. 0 tags. No secret. Waiting on 8 Owner decisions + 5 Supervisor decisions.
 
 ---
 
@@ -204,23 +204,18 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 
 ## 8. Program footprint
 
-| Metric             | Value                                                                                                                                                                                    |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phases             | 13 assigned                                                                                                                                                                              |
-| PRs opened         | 13 against `feat/vision-phase-a` (#139–#151)                                                                                                                                             |
-| PRs merged         | 0                                                                                                                                                                                        |
-| Commits            | 72 on the 12 phase branches #139–#150 (`git rev-list --count origin/feat/vision-phase-a..origin/<branch>`, sum), plus 4 on this branch (the last one records this bundle's hash)         |
-| Files added        | 213 changed files: 207 summed from `gh pr list --json changedFiles` over #139–#150, plus 7 in this PR (6 report and script files, then the hash file written after the bundle was built) |
-| Files modified     | included in the 213 above (per-PR counts; a path touched by two PRs is counted twice)                                                                                                    |
-| Lines added        | 64,962 (64,442 summed over #139–#150 from `gh pr list --json additions`, plus 520 in this PR)                                                                                            |
-| Lines removed      | 8,203 (`gh pr list --json deletions`, #139–#150)                                                                                                                                         |
-| `main` → `phase-a` | 126 commits ahead, 0 behind, 207 files, +53,320 / −2,551 (`git diff --stat origin/main..origin/feat/vision-phase-a`)                                                                     |
-| Secrets leaked     | 0                                                                                                                                                                                        |
-| Images deleted     | 0                                                                                                                                                                                        |
-| Branches deleted   | 0                                                                                                                                                                                        |
-| Deploys executed   | 0                                                                                                                                                                                        |
+| Metric | 13 original program PRs (#139–#151) | 6 post-delivery PRs (#157–#162) | Combined (per-PR sums) |
+| --- | ---: | ---: | ---: |
+| PRs opened | 13 | 6 | 19 |
+| Commits | 54 | 7 | 61 |
+| Changed files | 214 | 90 | 304 |
+| Lines added | 65,015 | 880 | 65,895 |
+| Lines removed | 8,203 | 29 | 8,232 |
+| PRs merged | 0 | 0 | 0 |
+| Deploys | 0 | 0 | 0 |
+| Tags | 0 | 0 | 0 |
 
-> Numbers are measured, not remembered: `git rev-parse`, `git rev-list --count`, `git diff --stat`, `gh pr list --json additions,deletions,changedFiles`, on 2026-12-11 23:06–23:20 +02:00.
+> Counts are measured from the live GitHub PR and commit data on 2026-12-12: PR counts, changedFiles, additions, deletions, and commits listed per PR. Changed-file and line totals are sums across PRs, so a path present in more than one PR is counted more than once. The 13-PR figures are the state before this report revision was committed; the 6 follow-up PRs are #157–#162. PR1 (chore/format) was not created and is excluded.
 
 ---
 
@@ -229,6 +224,7 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 - File: `evidence-<ts>.tar.gz` (not committed to git)
 - SHA256: in `docs/reports/bundle-sha256.txt`. The bundle contains a copy of this report, so the hash cannot be written inside the file it hashes; the committed hash file is the authority.
 - Contents: see `docs/reports/evidence-bundle.md`
+- The `evidence-20261211-2315.tar.gz` bundle and its SHA256 `235fd9160764a395cc5f5089dbca0c4943e29994cd28c7cb209ac65c44363d99` predate the six post-delivery PRs and remain unchanged. Any later verification must account for that timing.
 
 ---
 
@@ -239,3 +235,24 @@ Reviewed by: Supervisor (pending)
 Owner signature: pending (8 decisions + merge approval + deploy approval)
 
 Reminder: This report does NOT authorize merge or deploy. It is evidence of work done.
+
+
+## 11. Post-delivery PRs (Order 004 follow-up)
+
+| # | الغرض | الفرع | PR | Commit | Base |
+|---|---|---|---|---|---|
+| 1 | تنسيق 13 ملف | chore/format | — | — | لم يُنشأ |
+| 2 | bundle budget baseline | chore/bundle-budget | #158 | e4c0fc8c77297c53939fc84b373e64b18daa6c3d | feat/vision-phase-a |
+| 3 | market fallback | feat/market-fallback | #161 | 8689aea6755351806702705fda6fb7fbe5aac60f | feat/vision-phase-a |
+| 4 | ترقيم الترحيلات | chore/migrations-renumber | #162 | e096a20ffa29f20633423c1866ea8ab137f0b3db | feat/vision-phase-a |
+| 5 | تسجيل اختبار global-error | test/global-error-unit | #159 | b5e9f8d91d9956008bd571f62b0f650d8084c31b | fix/global-error-locale (مرتكز على #156) |
+| 6 | خلاصة عربية في الوثائق | chore/docs-arabic-summary | #157 | 3e7b98ab3359be16e90d589e9b7256c2e60e2b38 | docs/program-report (مرتكز على #150) |
+| 7 | حالة الـADR | chore/adr-status | #160 | 9d23a4bc4035c12c2c633780fcb0f5c35d44c58d | feat/vision-phase-a |
+
+- PR 1 (chore/format) لم يُنشأ: format:check أخضر أصلًا على feat/vision-phase-a وعلى docs/program-report بالـprettier المثبّت في الريبو (3.10.2). الادعاء بوجود 13 ملفًا غير منسّق جاء من تشغيل prettier 3.4.2. الفشل الوحيد في pnpm verify على phase-a هو خطوة test لاحتياجها Postgres محليًا.
+- PR 2: الملف الحقيقي apps/web/bundle-budget.json والسكربت apps/web/scripts/check-bundle-budget.mjs (لا وجود لـ.bundle-budget.json). الخروق نزلت من 14 إلى 1؛ الرئيسية /[locale] تبقى حمراء كدين معلن (122 kB على سقف 114). لم يُرفع أي سقف ولم يُعطَّل أي فحص.
+- PR 3: الفرع يستوعب #152 بالكامل (مبني على a39c23a)، فدمج #161 يغلق #152. البانر «عرض كل الأسواق» يظهر فقط عند فلتر غير صالح. 22 اختبارًا في car-filter.test.mjs، وtest:unit 75/75.
+- PR 4: أسماء الملفات بقت 2026121101_ / 2026121102_ / 2026121103_ (وليس بادئة واحدة، للحفاظ على ترتيب 0006←0007←0008). المحتوى بايت ببايت كما هو (rename 100%). test:db أحمر 84/84 (expected 87) على phase-a قبل التسمية وبعدها بنفس النتيجة، بسبب أن 0008 يشيل triggers الـ0003. إعادة تشغيل ترحيل على قاعدة قديمة تفشل بصخب عند 0006 (column price_amount already exists).
+- PR 5: base هو fix/global-error-locale لأن الاختبار يعتمد على مكوّن #156؛ يجب تحويل الـbase إلى feat/vision-phase-a بعد دمج #156. test:unit من 57 إلى 62.
+- PR 6: base هو docs/program-report لأن ملفات الوثائق الأربعة ليست على phase-a؛ يندمج بعد #150. 69 ملفًا أخذوا سطر خلاصة عربية، و18 ملفًا في docs/reports تُركت كما هي، ولم يتغير أي حرف إنجليزي.
+- PR 7: ADR-0001 صار DRAFT صريحًا ومعلّقًا على قرارات الصور الثمانية، وفهرس decisions.md محدّث. ADR-S06 لم يتغيّر: يبقى ACCEPTED على فرعه feat/vision-catalogue-preview بانتظار قرار المالك بين ACCEPTED وSUPERSEDED (partial).

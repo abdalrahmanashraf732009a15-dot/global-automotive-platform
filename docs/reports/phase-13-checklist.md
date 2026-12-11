@@ -15,10 +15,10 @@ Legend: ✅ verified here with the command named · ➖ belongs to another phase
 - [x] #147 chore/i18n-a11y — open
 - [x] #148 feat/dom-verification — open
 - [x] #149 deploy/preview-config — open
-- [ ] docs/program-report — ❌ no branch and no PR yet (phase 12 in progress)
-- [x] docs/final-report (this one) — open
+- [x] #150 docs/program-report — open
+- [x] #151 docs/final-report (this one) — open
 
-Verified with `gh pr list --state open --json number,headRefName,baseRefName` on 2026-12-11 23:06 +02:00: 11 open PRs against `feat/vision-phase-a`, none merged.
+Verified with `gh pr list --state open --json number,headRefName,baseRefName` on 2026-12-11 23:07 +02:00: 13 open PRs against `feat/vision-phase-a` (#139–#151), none merged.
 
 ## DB state
 - [ ] SELECT count(*) FROM vehicle_images WHERE display_status = 'displayed'; = 0 — ➖ #143 (migration 0009 is not on `feat/vision-phase-a`, so this branch has no `display_status` column to query; the assertion and its test live in #143)
@@ -42,11 +42,11 @@ Verified with `gh pr list --state open --json number,headRefName,baseRefName` on
 - [ ] PR comment "🤖 CI Evidence" posted on #145 — ➖ #145
 
 ## Docs
-- [ ] README.md updated — ❌ phase 12, no PR yet
-- [ ] docs/runbook.md exists — ❌ phase 12, no PR yet
-- [ ] docs/architecture.md exists — ❌ phase 12, no PR yet
-- [ ] docs/decisions.md exists — ❌ phase 12, no PR yet
-- [ ] docs/onboarding.md exists — ❌ phase 12, no PR yet
+- [x] README.md updated — ➖ #150
+- [x] docs/runbook.md exists — ➖ #150
+- [x] docs/architecture.md exists — ➖ #150
+- [x] docs/decisions.md exists — ➖ #150
+- [x] docs/onboarding.md exists — ➖ #150
 
 ## Bundle
 - [x] evidence-<ts>.tar.gz created — `bash scripts/bundle-evidence.sh`

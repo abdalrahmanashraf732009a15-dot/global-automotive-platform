@@ -1,6 +1,6 @@
 ## 📦 Program Delivery — Order 004 (13 phases)
 
-Status: 12 PRs open against `feat/vision-phase-a` (#139–#149 + this one). No merge. No deploy. No tag. No secret. Phase 12's PR is not open yet.
+Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No deploy. No tag. No secret.
 
 ### PRs
 | # | Phase | Branch | PR |
@@ -16,8 +16,8 @@ Status: 12 PRs open against `feat/vision-phase-a` (#139–#149 + this one). No m
 | 9 | Lighthouse | chore/lighthouse | #146 |
 | 10 | CI hardening | ci/workflows | #145 |
 | 11 | Deploy prep | deploy/preview-config | #149 |
-| 12 | Docs | docs/program-report | not open yet |
-| 13 | Final report | docs/final-report | __PR13__ |
+| 12 | Docs | docs/program-report | #150 |
+| 13 | Final report | docs/final-report | #151 |
 
 ### Key findings
 1. GET /vehicles/:id 500 — fixed in #148.

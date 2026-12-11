@@ -64,6 +64,8 @@ Every phase report lives on its own branch, and none of those branches is merged
 | `postcss-fix.md` | extra PR D (`fix/postcss-override`) | no — branch not pushed yet |
 | `licenses-audit.md` | `chore/security` (#141) | no — that PR ships `security-audit.md`; the licence gate output is in `licenses.log` |
 
+Phase 12's docs (`README.md`, `docs/runbook.md`, `docs/architecture.md`, `docs/decisions.md`, `docs/onboarding.md`) live in #150 and are not under `docs/reports/`, so this bundle's structure does not carry them; read them from that PR.
+
 The three missing files are the reports of the extra PRs C, D and E, whose branches did not exist on the remote when this bundle was built (checked with `git ls-remote` / `git branch -r` on 2026-12-11 23:06 +02:00). Re-run `scripts/bundle-evidence.sh` after those branches land, or ask the Supervisor to attach them.
 
 ## Gate logs

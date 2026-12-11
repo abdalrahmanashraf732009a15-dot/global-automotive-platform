@@ -4,13 +4,13 @@ Program: VISION Order 004 (13 phases)
 Generated: 2026-12-11T23:20:00+02:00
 Branch: feat/vision-phase-a
 Base SHA: e56933929f421efb0223c3a059d59837190a3f3e
-Status: 12 PRs open against `feat/vision-phase-a` (#139–#149 plus this one). Phase 12's PR is not open yet. No merge. No deploy. No tag. No secret. Waiting on 8 Owner decisions + 5 Supervisor decisions.
+Status: 13 PRs open against `feat/vision-phase-a` (#139–#151). No merge. No deploy. No tag. No secret. Waiting on 8 Owner decisions + 5 Supervisor decisions.
 
 ---
 
 ## 1. Executive summary
 
-13 phases were assigned; 12 PRs are open against `feat/vision-phase-a` at the time this report was generated (#139–#149 and this one). Phase 12 (docs + runbook) has its branch in progress and no PR yet.
+13 phases were assigned and 13 PRs are open against `feat/vision-phase-a` (#139–#151) at the time this report was generated.
 No merge to `main`. No deploy. No tag. No secret committed.
 All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decision.
 
@@ -31,10 +31,10 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 | 9 | Lighthouse baseline | `chore/lighthouse` | #146 | open | `lighthouse-baseline.md` |
 | 10 | CI hardening | `ci/workflows` | #145 | open | `.github/workflows/{verify,lighthouse,evidence}.yml` |
 | 11 | Deploy preview prep | `deploy/preview-config` | #149 | open | `vercel.json`, `netlify.toml`, `deploy-prep.md` |
-| 12 | Docs + Runbook | `docs/program-report` | not open | branch in progress, no PR yet | `README.md`, `runbook.md`, `architecture.md`, `decisions.md`, `onboarding.md` |
-| 13 | Final report + bundle | `docs/final-report` | __PR13__ | open | this file + bundle |
+| 12 | Docs + Runbook | `docs/program-report` | #150 | open | `README.md`, `runbook.md`, `architecture.md`, `decisions.md`, `onboarding.md` |
+| 13 | Final report + bundle | `docs/final-report` | #151 | open | this file + bundle |
 
-> PR numbers 1–11 were read from `gh pr list` (open PRs against `feat/vision-phase-a`, 68 open PRs in the repository on 2026-12-11 23:06 +02:00). Phase 12 had no branch and no PR at that moment; phase 13 is this PR.
+> All 13 PR numbers were read from `gh pr list` (`--base feat/vision-phase-a`, 2026-12-11 23:07 +02:00): #139–#151, all open, none merged.
 
 ---
 
@@ -194,13 +194,13 @@ All red CI jobs are documented; 2 fixed in-scope (#147, #148); 3 require a decis
 | Metric | Value |
 |--------|-------|
 | Phases | 13 assigned |
-| PRs opened | 12 against `feat/vision-phase-a` (#139–#149 + this PR); phase 12 PR not open yet |
+| PRs opened | 13 against `feat/vision-phase-a` (#139–#151) |
 | PRs merged | 0 |
-| Commits | 71 on the 11 phase branches #139–#149 (`git rev-list --count origin/feat/vision-phase-a..origin/<branch>`, sum), plus this branch's commits |
-| Files added | 202 changed files, summed from `gh pr list --json changedFiles` over #139–#149 |
-| Files modified | included in the 202 above (per-PR counts; a path touched by two PRs is counted twice) |
-| Lines added | 63,959 (63,728 for #139–#148 + 231 for #149, `gh pr list --json additions`) |
-| Lines removed | 8,163 (`gh pr list --json deletions`) |
+| Commits | 72 on the 12 phase branches #139–#150 (`git rev-list --count origin/feat/vision-phase-a..origin/<branch>`, sum), plus 3 on this branch |
+| Files added | 213 changed files: 207 summed from `gh pr list --json changedFiles` over #139–#150, plus 6 in this PR |
+| Files modified | included in the 213 above (per-PR counts; a path touched by two PRs is counted twice) |
+| Lines added | 64,962 (64,442 summed over #139–#150 from `gh pr list --json additions`, plus 520 in this PR) |
+| Lines removed | 8,203 (`gh pr list --json deletions`, #139–#150) |
 | `main` → `phase-a` | 126 commits ahead, 0 behind, 207 files, +53,320 / −2,551 (`git diff --stat origin/main..origin/feat/vision-phase-a`) |
 | Secrets leaked | 0 |
 | Images deleted | 0 |

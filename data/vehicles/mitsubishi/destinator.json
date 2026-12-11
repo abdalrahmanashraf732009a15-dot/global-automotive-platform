@@ -1,0 +1,107 @@
+{
+  "id": "destinator",
+  "make": "mitsubishi",
+  "model": "Destinator",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "كتيّب ميتسوبيشي موتورز مصر (موديل 2027): ثلاث فئات بنفس المحرك والتجهيز الميكانيكي (1.5 لتر تيربو، 161 حصانًا، 250 نيوتن متر، CVT، دفع ثنائي، 7 مقاعد، خزان 45 لترًا). الكتيّب لا يطبع أسماء الفئات كنص ولا يذكر أبعادًا خارجية ولا وزنًا ولا سعرًا.",
+  "variants": [
+    {
+      "name": "1.5L Turbo CVT 2WD",
+      "fields": {
+        "engine_description": {
+          "value": "1.5 لتر تيربو",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "1.5L Turbo Engine"
+        },
+        "power_hp": {
+          "value": 161,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "161 HP Power Output",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "161 HP Power Output"
+        },
+        "torque_nm": {
+          "value": 250,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "250 Nm Torque",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "250 Nm Torque"
+        },
+        "transmission": {
+          "value": "CVT أوتوماتيكي",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "CVT Transmission"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "7-Passenger Seating"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "45L Fuel Tank",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "cylinders",
+        "displacement_cc",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_type",
+        "ground_clearance_mm",
+        "height_mm",
+        "kerb_weight_kg",
+        "length_mm",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "tyre_size",
+        "wheel_size_in",
+        "wheelbase_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm"
+      ]
+    }
+  ]
+}

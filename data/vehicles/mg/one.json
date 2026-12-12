@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "جدول صفحة MG مصر ينشر جنوط وإطارات فئة Standard فقط (18 بوصة و225/55 R18)؛ مقاس Luxury (19 بوصة/225/50 R19) غير منشور في نفس الجدول ويحتاج تأكيدًا من مصدر آخر.",
   "variants": [
     {
       "name": "STANDARD",
@@ -99,17 +99,16 @@
           "unit": "L"
         },
         "tyre_size": {
-          "value": "225/50R19",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 225/50 R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬"
+          "value": "225/55R18",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 225/55 R18 (جدول فئة Standard)"
         },
         "wheel_size_in": {
-          "value": 19,
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 225/50 R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬",
-          "unit": "in"
+          "value": 18,
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims 18\" Alloy (جدول فئة Standard)"
         }
       },
       "unavailable": [],

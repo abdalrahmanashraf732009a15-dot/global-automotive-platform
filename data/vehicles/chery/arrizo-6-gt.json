@@ -121,6 +121,116 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "Driver and Passenger Airbags",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Driver and Passenger Airbags"
+        },
+        {
+          "value": "Front Side Airbags",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front Side Airbags"
+        },
+        {
+          "value": "ABS (Antilock Braking System)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ABS (Antilock Braking System)"
+        },
+        {
+          "value": "EBD (Electronic Brake Distribution)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "EBD (Electronic Brake Distribution)"
+        },
+        {
+          "value": "ESP (Electronic Stability Program)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ESP (Electronic Stability Program)"
+        },
+        {
+          "value": "TCS (Traction Control System)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "TCS (Traction Control System)"
+        },
+        {
+          "value": "HAC (Hill Assist Control)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "HAC (Hill Assist Control)"
+        },
+        {
+          "value": "EPB (Electronic Parking Brake)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "EPB (Electronic Parking Brake)"
+        },
+        {
+          "value": "Auto Hold Function",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto Hold Function"
+        },
+        {
+          "value": "ISOFIX",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ISOFIX"
+        },
+        {
+          "value": "Engine Immobilizer",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine Immobilizer"
+        },
+        {
+          "value": "TPMS (Tire Pressure Monitoring System)",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "TPMS (Tire Pressure Monitoring System)"
+        },
+        {
+          "value": "360° Surround View Monitor",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "360° Surround View Monitor"
+        },
+        {
+          "value": "Cruise Control",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control"
+        },
+        {
+          "value": "Smart Key (Start/Stop Button) + Remote Engine Start",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Smart Key (Start/Stop Button) + Remote Engine Start"
+        },
+        {
+          "value": "Auto Light Sensor",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto Light Sensor"
+        },
+        {
+          "value": "Power Sunroof",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Power Sunroof"
+        },
+        {
+          "value": "Drive Mode Select",
+          "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Drive Mode Select"
+        }
       ]
     }
   ],
@@ -135,6 +245,10 @@
       ],
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "added equipment from the Safety and Convenience tabs of the Chery Egypt page"
     }
   ]
 }

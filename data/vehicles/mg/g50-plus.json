@@ -115,15 +115,14 @@
         "wheel_size_in": {
           "value": 17,
           "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Front Wheel Size | 17",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims 17'' (كتيّب MG G50)"
         },
         "tyre_size": {
-          "value": "215/55/R17",
+          "value": "215/55R17",
           "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Front Tire Size | 215/55/R17"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 215/55/R17 (كتيّب MG G50)"
         },
         "power_basis": {
           "value": "engine",

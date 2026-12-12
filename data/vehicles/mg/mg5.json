@@ -84,6 +84,18 @@
           "source_type": "primary_page",
           "filled_by": "D7",
           "note": "the page prints one fuel tank figure for the model, so it is recorded as model-level"
+        },
+        "tyre_size": {
+          "value": "205/55R16",
+          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "مقاس الإطارات: 205/55 R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims: 16 Alloy"
         }
       },
       "unavailable": [
@@ -115,9 +127,7 @@
         "battery_kwh",
         "drivetrain_code",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output",

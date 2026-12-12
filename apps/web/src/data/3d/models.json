@@ -4,7 +4,8 @@
     "The vehicle models the studio may load. Every entry is one file set that actually exists in apps/web/public/models and one licence record in docs/licenses/3d-models.json; a model without both does not belong here, and nothing in this file may name a path that is not in the repository.",
     "approvalStatus is copied from the licence record verbatim, not resolved here. None of the four is approved for production, so the studio keeps the placeholder badge on for all of them (lib/asset-approval.ts decides that from the same field).",
     "capabilities say what the geometry can actually do. 'wheels' needs four separate wheel anchors (wheel_anchor_*), which only the two procedural test vehicles carry: the coupe has one wheel node group (WH_FL_*) and the SUV has one (Wheel_E_*), so a four-corner wheel swap cannot be shown on them and the control is disabled with the reason instead of pretending.",
-    "Files are per LOD: 0 highest detail, 2 lowest. lib/lod-policy.ts picks the starting LOD from the device."
+    "Files are per LOD: 0 highest detail, 2 lowest. lib/lod-policy.ts picks the starting LOD from the device.",
+    "capabilities.interior is false for all four: the coupe's interior is a bare shell (no dashboard, no wheel, no seats) and the two test vehicles carry a single box mesh. Until a model has cockpit geometry, the interior view is disabled with that reason rather than showing the inside of an empty body."
   ],
   "models": [
     {
@@ -22,7 +23,7 @@
       "sourceUrl": "https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac",
       "approvalStatus": "spike only, NOT approved for production use",
       "capabilities": {
-        "interior": true,
+        "interior": false,
         "wheels": false,
         "spoiler": true,
         "bodyKit": true
@@ -66,7 +67,7 @@
       "sourceUrl": "tools/3d/build-test-vehicles.mjs",
       "approvalStatus": "spike only, NOT approved for production use",
       "capabilities": {
-        "interior": true,
+        "interior": false,
         "wheels": true,
         "spoiler": true,
         "bodyKit": true
@@ -88,7 +89,7 @@
       "sourceUrl": "tools/3d/build-test-vehicles.mjs",
       "approvalStatus": "spike only, NOT approved for production use",
       "capabilities": {
-        "interior": true,
+        "interior": false,
         "wheels": true,
         "spoiler": true,
         "bodyKit": true

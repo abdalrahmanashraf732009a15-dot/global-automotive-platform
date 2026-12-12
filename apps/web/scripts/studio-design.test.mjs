@@ -38,7 +38,7 @@ const MODELS = [
     author: '',
     sourceUrl: '',
     approvalStatus: 'spike only, NOT approved for production use',
-    capabilities: { interior: true, wheels: false, spoiler: true, bodyKit: true },
+    capabilities: { interior: false, wheels: false, spoiler: true, bodyKit: true },
   },
 ];
 
@@ -57,12 +57,14 @@ function mesh(name, materialName) {
   return { isMesh: true, name, material: holder };
 }
 
-test('the seven implemented features are the ones the order names', () => {
-  assert.equal(IMPLEMENTED_FEATURES.length, 7);
+test('the implemented features are the six that are proven on the models that exist', () => {
+  assert.equal(IMPLEMENTED_FEATURES.length, 6);
   assert.deepEqual(
     [...IMPLEMENTED_FEATURES],
-    ['exterior', 'interior', 'wheels', 'paint', 'spoiler', 'bodyKit', 'save'],
+    ['exterior', 'wheels', 'paint', 'spoiler', 'bodyKit', 'save'],
   );
+  /* The interior view is not counted: no shipped model has a cockpit. */
+  assert.ok(!IMPLEMENTED_FEATURES.includes('interior'));
   assert.equal(IMPLEMENTED_FEATURES.length + PLANNED_FEATURE_COUNT, 20);
 });
 
@@ -114,9 +116,9 @@ test('a config that is not an object is refused and replaced', () => {
   }
 });
 
-test('the coupe can paint its body and cannot swap four wheels', () => {
+test('the coupe can paint its body and can swap neither four wheels nor see a cockpit', () => {
   assert.equal(isAvailable('wheels', MODELS[0]), false);
-  assert.equal(isAvailable('interior', MODELS[0]), true);
+  assert.equal(isAvailable('interior', MODELS[0]), false);
   assert.equal(isAvailable('save', MODELS[0]), true);
 });
 

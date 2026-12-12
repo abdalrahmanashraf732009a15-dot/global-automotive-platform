@@ -63,7 +63,6 @@ export type StudioFeature =
 
 export const IMPLEMENTED_FEATURES: readonly StudioFeature[] = [
   'exterior',
-  'interior',
   'wheels',
   'paint',
   'spoiler',
@@ -71,8 +70,16 @@ export const IMPLEMENTED_FEATURES: readonly StudioFeature[] = [
   'save',
 ];
 
-/** Thirteen of the plan's twenty, declared as a count only: see the file comment. */
-export const PLANNED_FEATURE_COUNT = 13;
+/**
+ * Fourteen of the plan's twenty, declared as a count only: see the file comment.
+ *
+ * The interior view is one of them, not one of the six above. Its camera, its trim
+ * control and its material rule all work, but none of the four models has a cockpit:
+ * the coupe's interior is a bare shell and the test vehicles carry one box. A view of
+ * the inside of an empty body is not a working feature, so it is disabled on every
+ * model with that reason and it is not counted.
+ */
+export const PLANNED_FEATURE_COUNT = 14;
 
 export interface ModelCapabilities {
   interior: boolean;

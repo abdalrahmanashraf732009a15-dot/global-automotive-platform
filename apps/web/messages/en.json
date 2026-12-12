@@ -1374,10 +1374,10 @@
         "tan": "Tan",
         "red": "Red",
         "grey": "Grey",
-        "unavailable": "This model has no interior, so a trim is available on the models that have one."
+        "unavailable": "The models this build can load have no cockpit: the coupe's interior is a bare shell and the test bodies carry a box, so the interior view stays off until a model with a dashboard, a wheel and seats arrives."
       },
       "partsNote": "The spoiler and the body kit are drawn in the browser from the car's own size: illustrative shapes, not licensed parts. Real parts arrive in M8.",
-      "featureNote": "7 of the plan's 20 features work in this build: exterior, interior, wheels, colours, spoiler, body kit and saving the design. The rest is M8."
+      "featureNote": "6 of the plan's 20 features work in this build: exterior view, wheels, colours, spoiler, body kit and saving the design. The rest is M8."
     },
     "save": {
       "label": "Save the design",

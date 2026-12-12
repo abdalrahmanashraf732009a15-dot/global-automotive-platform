@@ -50,16 +50,16 @@
         },
         "acceleration_0_100_kph_s": {
           "value": 7.8,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Acceleration (0 - 100 km/h) | 7٫8",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Acceleration 0–100 km/h: 7.8 s",
           "unit": "s"
         },
         "wheel_size_in": {
-          "value": 18,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Front Wheel Size | 18",
+          "value": 19,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Exterior table, S-line column: 8.0Jx19 alloy wheels, 245/40 R19 tires",
           "unit": "in"
         },
         "body_style": {
@@ -125,9 +125,9 @@
         },
         "top_speed_kph": {
           "value": 246,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Maximum Speed (Km/h) | 246",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Top speed: 246 km/h",
           "unit": "km/h"
         },
         "fuel_tank_l": {
@@ -157,9 +157,9 @@
         },
         "tyre_size": {
           "value": "245/40 R19",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Front Tire Size | 245/40 R19"
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Exterior table, S-line column: 8.0Jx19 alloy wheels, 245/40 R19 tires"
         },
         "power_basis": {
           "value": "engine",
@@ -194,5 +194,13 @@
       ]
     }
   ],
-  "catalog_note": "القوة والعزم وناقل الحركة من كتيّب أودي مصر الرسمي؛ كتيّب أودي مصر يعطي 196 حصانًا عند 6,000 د/د بينما ذكر Contactcars نطاق 4,200–6,000 د/د، فاعتمدت الكتيّب. الأبعاد والوزن والصندوق والاستهلاك من Contactcars. 0–100 في 7.8 ثانية والقصوى 246 كم/س متوافقة بين المصدرين."
+  "catalog_note": "القوة والعزم وناقل الحركة من كتيّب أودي مصر الرسمي؛ كتيّب أودي مصر يعطي 196 حصانًا عند 6,000 د/د بينما ذكر Contactcars نطاق 4,200–6,000 د/د، فاعتمدت الكتيّب. الأبعاد والوزن والصندوق والاستهلاك من Contactcars. 0–100 في 7.8 ثانية والقصوى 246 كم/س متوافقة بين المصدرين.",
+  "field_status": {
+    "wheel_size_in": {
+      "status": "official_source_preferred",
+      "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Audi Egypt assigns 18-inch to Advanced and 19-inch to S-line. Contactcars previously showed 18-inch for S-Line while also listing R19 tires."
+    }
+  }
 }

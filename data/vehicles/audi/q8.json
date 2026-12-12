@@ -100,6 +100,12 @@
           "retrieved_at": "2026-12-11",
           "evidence": "10.0J x 22, 285/40 R22 tires",
           "unit": "in"
+        },
+        "electrification": {
+          "value": "Mild Hybrid",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q8.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Assistance section: Mild hybrid"
         }
       },
       "unavailable": [],
@@ -109,7 +115,6 @@
         "boot_capacity_l",
         "displacement_l",
         "drivetrain_code",
-        "electrification",
         "fuel_consumption_km_per_l",
         "fuel_tank_l",
         "fuel_type",

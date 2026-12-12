@@ -104,10 +104,10 @@
           "evidence": "Cylinders | 4"
         },
         "tyre_size": {
-          "value": "285/45",
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Front Tire Size | 285/45"
+          "value": "285/45 R20",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Exterior table, S-line column: 9.0J x 20 wheels, 285/45 R20 tires"
         },
         "power_basis": {
           "value": "engine",
@@ -132,13 +132,26 @@
           "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
           "retrieved_at": "2026-12-11",
           "evidence": "Drive type quattro (with self-locking center differential)"
+        },
+        "displacement_cc": {
+          "value": 1984,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement in cc: 1984 cm3",
+          "unit": "cc"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Exterior table, S-line column: 9.0J x 20 wheels, 285/45 R20 tires",
+          "unit": "in"
         }
       },
       "unavailable": [],
       "not_recorded": [
         "battery_kwh",
         "body_style",
-        "displacement_cc",
         "displacement_l",
         "drivetrain_code",
         "electrification",
@@ -154,7 +167,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "wheel_size_in",
         "width_body_mm",
         "width_with_mirrors_mm"
       ]

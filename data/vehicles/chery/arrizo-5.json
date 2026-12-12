@@ -10,9 +10,15 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure linked from the current model page"
     }
   ],
-  "catalog_note": "صفحة الوكيل تضع 1499 تحت عنوان (L)؛ عُرض الرقم بوحدة سم³ لأنه يطابق وصف المحرك 1.5 لتر على الصفحة نفسها.",
+  "catalog_note": "صفحة الوكيل تضع 1499 تحت عنوان (L)؛ عُرض الرقم بوحدة سم³ لأنه يطابق وصف المحرك 1.5 لتر على الصفحة نفسها. الكتيّب المرتبط بالصفحة (2025-08-26) يذكر عرضًا 1,814 مم بدل 1,825 على الصفحة، وعجلة قيادة PU بدل الجلدية، وشاشة 8 بوصات بدل 7، وشاشة عدادات 3.5 بوصة؛ ويضيف لـComfort فتحة سقف كهربائية ومرايا قابلة للطي و4 سماعات. استُخدم جدول الصفحة عند التعارض. الكتيّب يسرد كذلك فئتي MT وBasic غير المعروضتين على الصفحة الحالية.",
   "variants": [
     {
       "name": "Comfort · MT",
@@ -123,6 +129,12 @@
           "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
           "retrieved_at": "2026-12-12",
           "evidence": "16' Alloy Wheels"
+        },
+        "tyre_size": {
+          "value": "205/55 R16",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 6 Wheels and Steering: Tire Size 205/55 R16 in the MT, Basic and Comfort columns."
         }
       },
       "unavailable": [],
@@ -147,7 +159,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "battery_kwh"
       ],
       "equipment": [
@@ -156,6 +167,84 @@
           "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
           "retrieved_at": "2026-12-10",
           "evidence": "ABS (Antilock Braking System) S"
+        },
+        {
+          "value": "وسادتا هوائية أماميتان",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Safety: Driver & Passenger Airbags S."
+        },
+        {
+          "value": "حساسات ركن خلفية وكاميرا خلفية",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Safety: Rear Parking Sensors S and Rear View Camera S."
+        },
+        {
+          "value": "مثبت سرعة ووضع ECO",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Convenience: SCC (Standard Cruise Control) S and ECO Mode S."
+        },
+        {
+          "value": "دخول بدون مفتاح وتحكم عن بعد في الصندوق",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Convenience: Keyless Entry S and Remote Trunk Control S."
+        },
+        {
+          "value": "شاشة لمس 7 بوصات مع Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Entertainment: 7' HD Touch Screen S, Apple CarPlay & Android Auto Connectivity S."
+        },
+        {
+          "value": "مصابيح هالوجين مع DRL LED",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Lighting: Halogen Headlights S and DRL (Daytime Running Lights - LED) S."
+        },
+        {
+          "value": "مرايا جانبية كهربائية بتدفئة وإشارات",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Exterior: O/S Mirrors with heating function S, Power Outside Adjustable Mirrors with side Repeater S."
+        },
+        {
+          "value": "مكيف يدوي وعجلة قيادة جلدية متعددة الوظائف",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Interior: Manual A/C S and Multi-Function Leather Steering Wheel S."
+        },
+        {
+          "value": "مقاعد خلفية قابلة للطي",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Second Row Options: Rear Seat Overall Folding S."
+        },
+        {
+          "value": "تعليق خلفي Torsion Beam وتوجيه EPS",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Suspension: Rear Suspension Type Torsion Beam, Steering Type EPS (Electronic Power Steering)."
+        },
+        {
+          "value": "شاشة عدادات 3.5 بوصة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 7 Interior: Cluster Screen 3.5'' S in all three trims."
+        },
+        {
+          "value": "فتحة سقف كهربائية ومرايا قابلة للطي",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 7: Electric Sunroof and Folding Outside Mirrors are S in the Comfort column only; the current page table does not list them."
+        },
+        {
+          "value": "4 سماعات",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 7 Entertainment: Speakers 4 in all three trims."
         }
       ]
     },
@@ -268,6 +357,12 @@
           "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
           "retrieved_at": "2026-12-12",
           "evidence": "16' Alloy Wheels"
+        },
+        "tyre_size": {
+          "value": "205/55 R16",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 6 Wheels and Steering: Tire Size 205/55 R16 in the MT, Basic and Comfort columns."
         }
       },
       "unavailable": [],
@@ -292,7 +387,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "battery_kwh"
       ],
       "equipment": [
@@ -301,6 +395,84 @@
           "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
           "retrieved_at": "2026-12-10",
           "evidence": "ABS (Antilock Braking System) S"
+        },
+        {
+          "value": "وسادتا هوائية أماميتان",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Safety: Driver & Passenger Airbags S."
+        },
+        {
+          "value": "حساسات ركن خلفية وكاميرا خلفية",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Safety: Rear Parking Sensors S and Rear View Camera S."
+        },
+        {
+          "value": "مثبت سرعة ووضع ECO",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Convenience: SCC (Standard Cruise Control) S and ECO Mode S."
+        },
+        {
+          "value": "دخول بدون مفتاح وتحكم عن بعد في الصندوق",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Convenience: Keyless Entry S and Remote Trunk Control S."
+        },
+        {
+          "value": "شاشة لمس 7 بوصات مع Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Entertainment: 7' HD Touch Screen S, Apple CarPlay & Android Auto Connectivity S."
+        },
+        {
+          "value": "مصابيح هالوجين مع DRL LED",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Lighting: Halogen Headlights S and DRL (Daytime Running Lights - LED) S."
+        },
+        {
+          "value": "مرايا جانبية كهربائية بتدفئة وإشارات",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Exterior: O/S Mirrors with heating function S, Power Outside Adjustable Mirrors with side Repeater S."
+        },
+        {
+          "value": "مكيف يدوي وعجلة قيادة جلدية متعددة الوظائف",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Interior: Manual A/C S and Multi-Function Leather Steering Wheel S."
+        },
+        {
+          "value": "مقاعد خلفية قابلة للطي",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Second Row Options: Rear Seat Overall Folding S."
+        },
+        {
+          "value": "تعليق خلفي Torsion Beam وتوجيه EPS",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Suspension: Rear Suspension Type Torsion Beam, Steering Type EPS (Electronic Power Steering)."
+        },
+        {
+          "value": "شاشة عدادات 3.5 بوصة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 7 Interior: Cluster Screen 3.5'' S in all three trims."
+        },
+        {
+          "value": "فتحة سقف كهربائية ومرايا قابلة للطي",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 7: Electric Sunroof and Folding Outside Mirrors are S in the Comfort column only; the current page table does not list them."
+        },
+        {
+          "value": "4 سماعات",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_5brochure_2025-08-26_120912.728777.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 7 Entertainment: Speakers 4 in all three trims."
         }
       ]
     }

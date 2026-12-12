@@ -108,6 +108,12 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Fuel Consumption: 15.9 Km/L",
           "unit": "km/L"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "8 Passengers (Including Driver)"
         }
       },
       "unavailable": [],
@@ -125,7 +131,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
@@ -240,6 +245,12 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Fuel Consumption: 23.7 Km/L",
           "unit": "km/L"
+        },
+        "seats": {
+          "value": 8,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "8 Passengers (Including Driver)"
         }
       },
       "unavailable": [],
@@ -257,7 +268,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
@@ -372,6 +382,12 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Fuel Consumption: 24.3 Km/L",
           "unit": "km/L"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "7 Passengers (Including Driver)"
         }
       },
       "unavailable": [],
@@ -389,7 +405,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",

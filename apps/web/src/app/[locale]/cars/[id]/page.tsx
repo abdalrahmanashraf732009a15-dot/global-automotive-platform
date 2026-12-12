@@ -113,7 +113,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const v = await getVehicle(id);
   if (!v) return {};
   return {
-    title: `${v.year} ${v.make} ${v.model}`,
+    title: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
     // No page-level description: this generateMetadata awaits the API, so Next
     // streams it and the meta tag lands in <body>, where Lighthouse (and some
     // crawlers) do not count it. The layout's description stays in <head>.
@@ -233,7 +233,7 @@ export default async function Car({ params }: P) {
       currency: null,
       priceType: null,
       photo: vehiclePhoto(v),
-      alt: `${v.year} ${v.make} ${v.model}`,
+      alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
       sources: v.sources,
       bodyKey: v.bodyStyle,
     };
@@ -277,8 +277,12 @@ export default async function Car({ params }: P) {
       ['fuel', t('fuel'), car.fuel],
       ['drive', t('drivetrain'), car.drivetrain],
       ['gearbox', t('transmission'), car.transmission],
-      ['year', t('year'), car.year == null ? null : String(car.year)],
-      ['trim', t('trim'), car.trim],
+      /* The year and the trim are two facts the page asks for, and a record that
+         states neither still answers: the row prints the site's dash in both
+         languages. Hiding the row instead would read as a page that lost the
+         field, and inventing a year is the one thing the catalogue forbids. */
+      ['year', t('year'), car.year == null ? '—' : String(car.year)],
+      ['trim', t('trim'), car.trim ?? '—'],
     ] as [string, string, string | null][]
   ).filter(([, , value]) => value);
 

@@ -12,8 +12,11 @@ type CarRow = {
   id: string;
   make: string;
   model: string;
-  trim: string;
-  year: number;
+  /* The catalogue's own rows: 28 of them state no model year and 7 name no trim
+     (migration 0007), so both fields are read as possibly absent and printed as
+     the site's dash rather than as a made-up value. */
+  trim: string | null;
+  year: number | null;
   body_type: string | null;
   segment: string | null;
   market: string;

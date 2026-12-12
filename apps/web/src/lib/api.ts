@@ -2,8 +2,10 @@ export interface VehicleSummary {
   id: string;
   make: string;
   model: string;
-  year: number;
-  trim: string;
+  /** The model year the record publishes. Null when the record states none. */
+  year: number | null;
+  /** The trim name the record publishes. Null when the record names none. */
+  trim: string | null;
   bodyStyle: string | null;
   /** The market the specification is published for, e.g. "US" or "EU". */
   market: string;

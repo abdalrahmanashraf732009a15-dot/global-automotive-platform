@@ -21,8 +21,11 @@ type CarRow = {
   id: string;
   make: string;
   model: string;
-  trim: string;
-  year: number;
+  /* 28 of the catalogue's rows state no model year and 7 name no trim, so both
+     are read as possibly absent. This page prints neither field, but the row type
+     says what the data is rather than what the page happens to use today. */
+  trim: string | null;
+  year: number | null;
   body: string;
   /** The catalogue's own classification, which the tab and the band both read. */
   body_type: string | null;

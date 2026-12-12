@@ -15,8 +15,11 @@ export type CatalogueItem = {
   id: string;
   make: string;
   model: string;
-  trim: string;
-  year: number;
+  /* Both nullable in the schema (migration 0007): a record that states no model
+     year, or names no trim, is still a catalogue row. The card prints the site's
+     dash where the year would go and never fills in a year of its own. */
+  trim: string | null;
+  year: number | null;
   bodyStyle: string | null;
   market: string;
   segment?: string | null;
@@ -106,7 +109,10 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
   const [priceMax, setPriceMax] = useState('');
 
   const years = useMemo(
-    () => [...new Set(items.map((v) => v.year))].sort((a, b) => b - a),
+    () =>
+      [...new Set(items.map((v) => v.year).filter((y): y is number => y != null))].sort(
+        (a, b) => b - a,
+      ),
     [items],
   );
 
@@ -114,7 +120,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     const q = query.trim().toLowerCase();
     let rows = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
     if (q) {
-      rows = rows.filter((v) => `${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(q));
+      rows = rows.filter((v) => `${v.make} ${v.model} ${v.trim ?? ''}`.toLowerCase().includes(q));
     }
     if (bodies.length) rows = rows.filter((v) => bodies.some((b) => bodyOf(v).includes(b)));
     if (cat === 'suv') rows = rows.filter((v) => bodyOf(v).includes('suv'));
@@ -126,13 +132,15 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (fuel.length) rows = rows.filter((v) => fuel.includes(v.fuelType ?? ''));
     if (gear.length) rows = rows.filter((v) => gear.includes(v.transmission ?? ''));
     if (minPower > 0) rows = rows.filter((v) => (v.powerHp ?? 0) >= minPower);
-    if (yearFrom) rows = rows.filter((v) => v.year >= Number(yearFrom));
-    if (yearTo) rows = rows.filter((v) => v.year <= Number(yearTo));
+    /* A row that states no model year cannot answer a year filter: it is left
+       out of a bounded search rather than treated as year zero. */
+    if (yearFrom) rows = rows.filter((v) => v.year != null && v.year >= Number(yearFrom));
+    if (yearTo) rows = rows.filter((v) => v.year != null && v.year <= Number(yearTo));
     if (priceMin) rows = rows.filter((v) => (v.priceValue ?? 0) >= Number(priceMin));
     if (priceMax)
       rows = rows.filter((v) => v.priceValue != null && v.priceValue <= Number(priceMax));
     if (market !== 'all') rows = rows.filter((v) => v.market === market);
-    if (year !== 'all') rows = rows.filter((v) => String(v.year) === year);
+    if (year !== 'all') rows = rows.filter((v) => v.year != null && String(v.year) === year);
     const sorted = [...rows];
     /* The catalogue's own order is by make, which puts a run of unpriced rows
        on page one. The default view surfaces the rows that carry a published
@@ -143,7 +151,9 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
     if (sort === 'power') {
       sorted.sort((a, b) => (b.powerHp ?? 0) - (a.powerHp ?? 0));
     } else if (sort === 'year') {
-      sorted.sort((a, b) => b.year - a.year);
+      /* Newest first; a row with no stated year sorts last instead of being read
+         as the oldest car in the catalogue. */
+      sorted.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity));
     }
     return sorted;
   }, [
@@ -510,7 +520,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
                         <VehiclePhoto
                           photo={v.photo ?? null}
-                          alt={`${v.year} ${v.make} ${v.model}`}
+                          alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
                           make={v.make}
                           model={v.model}
                           missingLabel={ui('noImage')}
@@ -551,7 +561,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                         </h2>
                         <p className="vc-by">
                           <bdi>{t('byMaker', { make: v.make })}</bdi>
-                          <span dir="ltr">{v.year}</span>
+                          <span dir="ltr">{v.year ?? '—'}</span>
                         </p>
                         {/* Numbers carrying Latin units are isolated runs: inside
                             the Arabic page the surrounding direction used to reorder

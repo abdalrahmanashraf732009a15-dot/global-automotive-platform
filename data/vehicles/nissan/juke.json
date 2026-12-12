@@ -96,6 +96,24 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
           "unit": "L"
+        },
+        "fuel_tank_l": {
+          "value": 46,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel tank capacity (L): 46"
+        },
+        "tyre_size": {
+          "value": "225/45R19",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre Size: 45/225R19"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre Size: 45/225R19 (جنوط 19 بوصة)"
         }
       },
       "unavailable": [],
@@ -112,7 +130,6 @@
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -122,8 +139,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -260,6 +275,24 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
           "unit": "L"
+        },
+        "fuel_tank_l": {
+          "value": 46,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel tank capacity (L): 46"
+        },
+        "tyre_size": {
+          "value": "225/45R19",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre Size: 45/225R19"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre Size: 45/225R19 (جنوط 19 بوصة)"
         }
       },
       "unavailable": [],
@@ -276,7 +309,6 @@
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -286,8 +318,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],

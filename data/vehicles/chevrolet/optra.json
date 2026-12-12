@@ -110,6 +110,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Wheels R15 Steel R15 Alloy (2-Tone) (‫ )ﻟﻮﻧﻴﻦ‬١٥R ‫ﭼﻨﻮط رﻳﺎﺿﻴﺔ‬ ١٥R ‫ﭼﻨﻮط ﺣﺪﻳﺪﻳﺔ‬ ‫ﻋﺠﻼت‬",
           "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 125,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ground Clearance of 125 mm at Full Load",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -136,7 +143,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "ground_clearance_mm",
         "battery_kwh"
       ]
     },
@@ -236,6 +242,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Wheels R15 Steel R15 Alloy (2-Tone) (‫ )ﻟﻮﻧﻴﻦ‬١٥R ‫ﭼﻨﻮط رﻳﺎﺿﻴﺔ‬ ١٥R ‫ﭼﻨﻮط ﺣﺪﻳﺪﻳﺔ‬ ‫ﻋﺠﻼت‬",
           "unit": "in"
+        },
+        "ground_clearance_mm": {
+          "value": 125,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ground Clearance of 125 mm at Full Load",
+          "unit": "mm"
         }
       },
       "unavailable": [],
@@ -262,7 +275,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "ground_clearance_mm",
         "battery_kwh"
       ],
       "equipment": [

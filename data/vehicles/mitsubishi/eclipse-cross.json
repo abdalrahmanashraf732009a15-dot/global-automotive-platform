@@ -74,6 +74,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 Inches Alloy Wheel Machine Finished 2-Tone; all five grades marked for New Design 18-inch Sport Alloy wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -105,7 +112,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [
@@ -333,6 +339,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 Inches Alloy Wheel Machine Finished 2-Tone; all five grades marked for New Design 18-inch Sport Alloy wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -364,7 +377,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [
@@ -592,6 +604,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 Inches Alloy Wheel Machine Finished 2-Tone; all five grades marked for New Design 18-inch Sport Alloy wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -623,7 +642,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [
@@ -863,6 +881,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 Inches Alloy Wheel Machine Finished 2-Tone; all five grades marked for New Design 18-inch Sport Alloy wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -894,7 +919,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [
@@ -1170,6 +1194,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance 180 mm ‫أرتفاع السيارة عن األرض‬ Dual Zone Automatic AC ■ ■ ‫تكييف هواء أوتوماتيكي مزدوج‬",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18 Inches Alloy Wheel Machine Finished 2-Tone; all five grades marked for New Design 18-inch Sport Alloy wheel",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -1201,7 +1232,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [

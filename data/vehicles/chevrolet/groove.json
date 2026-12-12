@@ -54,6 +54,13 @@
           "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
           "retrieved_at": "2026-12-10",
           "evidence": "CVT transmission (FWD) ​"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LT: 16-inch alloy wheels",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -87,7 +94,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -140,6 +146,13 @@
           "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
           "retrieved_at": "2026-12-10",
           "evidence": "CVT transmission (FWD) ​"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-12",
+          "evidence": "RS: 17-inch alloy wheels",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -173,7 +186,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ]

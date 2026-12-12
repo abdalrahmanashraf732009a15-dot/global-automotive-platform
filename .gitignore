@@ -19,3 +19,6 @@ apps/web/test-results/
 
 # TypeScript build info is a build artifact, never tracked
 *.tsbuildinfo
+
+# M0 evidence bundles are built locally and never committed
+.evidence-m0/

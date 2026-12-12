@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "تختلف نتيجة التسارع حسب مستوى التجهيز؛ الكتيّب يذكر أبعادًا مشتركة للطول والعرض 4,595 × 1,750 مم ويعرض أكثر من ارتفاع.",
+  "catalog_note": "كتيب الحبتور للهيكل بطول 4,595 مم: الارتفاع 1,730 أو 1,750 مم بحسب رمز التجهيز في كل ناقل؛ اليدوي 195/65 R16، والأوتوماتيكي 195/65 R16 أو 205/55 R17. القدرة الرسمية 77 كيلوواط، ولا تُسجّل كحصان متري.",
   "variants": [
     {
       "name": "5MT",
@@ -22,13 +22,6 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Soft pad trim with stitch ‫وسادة ناعمة عىل الحواف مع درزات‬ Total displacement\b cc 1,499 ³‫سم‬ ‫اإلزاحة الكلية‬"
-        },
-        "power_ps": {
-          "value": 77,
-          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Front and rear door inner door handle Material black ‫أسود‬ ‫مقابض األبواب الداخلية األمامية والخلفية‬ Max. output\b kW/rpm 77 / 6,000 ‫د‬.‫د‬/‫كيلوواط‬ ‫قوة المحرك القصوى‬",
-          "unit": "kW"
         },
         "torque_nm": {
           "value": 141,
@@ -74,7 +67,7 @@
           "value": 7,
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
-          "evidence": "Seat material Fabric ‫قماش‬ ‫مادة المقاعد‬ Overall width\b mm 1,750 ‫مم‬ ‫العرض اإلجمايل‬"
+          "evidence": "Technical Specifications p. 14: 7-seater across both transmission groups"
         },
         "ground_clearance_mm": {
           "value": 225,
@@ -82,6 +75,26 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Minimum ground clearance: 225mm ‫ مم‬225 :‫الحد األدنى للخلوص األريض‬",
           "unit": "mm"
+        },
+        "length_mm": {
+          "value": 4595,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Technical Specifications p. 14: Overall length 4,595 mm across all model codes",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1750,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Technical Specifications and Dimensional Views p. 14: Overall width 1,750 mm across all codes; diagram spans body excluding mirrors",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "195/65 R16",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Technical Specifications p. 14: Tyres 195/65R16 spans both 5MT columns"
         }
       },
       "unavailable": [],
@@ -99,8 +112,6 @@
         "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
         "fuel_tank_l",
@@ -111,9 +122,9 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "wheel_size_in",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     },
     {
@@ -124,13 +135,6 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Soft pad trim with stitch ‫وسادة ناعمة عىل الحواف مع درزات‬ Total displacement\b cc 1,499 ³‫سم‬ ‫اإلزاحة الكلية‬"
-        },
-        "power_ps": {
-          "value": 77,
-          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Front and rear door inner door handle Material black ‫أسود‬ ‫مقابض األبواب الداخلية األمامية والخلفية‬ Max. output\b kW/rpm 77 / 6,000 ‫د‬.‫د‬/‫كيلوواط‬ ‫قوة المحرك القصوى‬",
-          "unit": "kW"
         },
         "torque_nm": {
           "value": 141,
@@ -176,13 +180,27 @@
           "value": 7,
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
-          "evidence": "Seat material Fabric ‫قماش‬ ‫مادة المقاعد‬ Overall width\b mm 1,750 ‫مم‬ ‫العرض اإلجمايل‬"
+          "evidence": "Technical Specifications p. 14: 7-seater across both transmission groups"
         },
         "ground_clearance_mm": {
           "value": 225,
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Minimum ground clearance: 225mm ‫ مم‬225 :‫الحد األدنى للخلوص األريض‬",
+          "unit": "mm"
+        },
+        "length_mm": {
+          "value": 4595,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Technical Specifications p. 14: Overall length 4,595 mm across all model codes",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1750,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Technical Specifications and Dimensional Views p. 14: Overall width 1,750 mm across all codes; diagram spans body excluding mirrors",
           "unit": "mm"
         }
       },
@@ -201,8 +219,6 @@
         "transmission",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
         "fuel_tank_l",
@@ -215,7 +231,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     }
   ],
@@ -231,5 +248,27 @@
       "superseded_variants": 2,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "power": {
+      "status": "unit_not_supported",
+      "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+      "evidence": "Technical Specifications p. 14: max. output 77 kW at 6,000 rpm; not 77 PS."
+    },
+    "height_mm": {
+      "status": "varies_by_model_code",
+      "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+      "evidence": "1,730 or 1,750 mm within each transmission group."
+    },
+    "tyre_size_4at": {
+      "status": "varies_by_model_code",
+      "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+      "evidence": "195/65R16 first 4AT code; 205/55R17 other four 4AT codes."
+    },
+    "fuel_tank_l": {
+      "status": "not_confirmed_for_this_body",
+      "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Mitsubishi-Xpander-Brochure.pdf",
+      "evidence": "The 4,595 mm brochure does not list tank capacity; 45 L in the dealer brief applies to the 4,475 mm body."
+    }
+  }
 }

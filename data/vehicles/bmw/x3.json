@@ -56,6 +56,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Vmax | 215 km/h",
           "unit": "km/h"
+        },
+        "boot_capacity_l": {
+          "value": 570,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "570 litres minimum luggage compartment capacity",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -83,7 +90,6 @@
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "boot_capacity_l",
         "model_year",
         "price_min",
         "price_max",

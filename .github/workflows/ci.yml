@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, fix/stage-02-1]
+    branches: [main, fix/stage-02-1, feat/vision-phase-a]
   pull_request:
 
 concurrency:
@@ -15,6 +15,7 @@ jobs:
   quality:
     name: Lint, format, types
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -44,13 +45,23 @@ jobs:
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)
         run: pnpm test:i18n-render
-      - name: pnpm audit --prod (non-blocking)
+      # `pnpm verify` runs this locally and CI did not: a contrast regression in the
+      # tokens passed every hosted job. Same command the local gate uses.
+      - name: The design tokens still clear their measured contrast pairs (25 pairings)
+        run: pnpm check:contrast
+      # Advisory on purpose: an advisory does not fail the build, and this step is the
+      # one place a dependency advisory is visible at all. It used to carry both
+      # `continue-on-error: true` and `|| true`, so the step was green even when the
+      # command crashed; the `|| true` is gone and the real exit code now shows on the
+      # step, while the job stays green by the advisory policy.
+      - name: pnpm audit --prod (advisory, reports the real exit code, does not fail the job)
         continue-on-error: true
-        run: pnpm audit --prod || true
+        run: pnpm audit --prod
 
   dataset:
     name: Dataset invariants (schema, coverage, row counts, dedupe provenance)
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       # the row-count and dedupe checks read the pre-D3 tree out of git history,
       # so this job needs the full history, not the default single commit
@@ -87,8 +98,9 @@ jobs:
           fi
 
   database:
-    name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -105,6 +117,13 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:db
+      # The mutation tests disable each trigger in turn and assert the row it should
+      # reject is rejected, then restore. Not wired before: the job ran the constraint
+      # tests and the rollback test only, so a trigger that stopped enforcing anything
+      # stayed green. It is red today (84 of 87, three 0008 triggers absent) and is
+      # expected to stay red until that decision lands; a gate that is red for a real
+      # reason is worth more than one that is not run.
+      - run: pnpm --filter @gap/db test:mutations
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
@@ -123,6 +142,7 @@ jobs:
   api:
     name: API tests with coverage gate (80%)
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16
@@ -152,6 +172,7 @@ jobs:
   web-build:
     name: Web build + Storybook build (against the real API)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -201,6 +222,7 @@ jobs:
   a11y-lighthouse:
     name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -284,6 +306,7 @@ jobs:
   admin-e2e:
     name: Admin console e2e (Playwright) with axe and screenshots
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     services:
       postgres:
         image: postgres:16
@@ -336,6 +359,30 @@ jobs:
       - name: e2e WebKit (same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit
+      # The studio mounts its viewer only after its launch control is pressed, so the
+      # Lighthouse URL set never measures activation: the three.js chunk, the GLB and the
+      # HDRI are all fetched after the click. This runs the 3D timing script against the
+      # same served build, on the production path. NON-BLOCKING on purpose: software WebGL
+      # on a shared runner is not a device, and a step that goes red for machine noise
+      # teaches people to ignore it. The numbers are in the log and in the artifact.
+      - name: 3D studio activation timing (EMULATED, non-blocking)
+        if: always()
+        continue-on-error: true
+        env:
+          BASE: http://localhost:3000
+          RUNS: '3'
+          MODELS: coupe
+          LODS: '2'
+          OUT: /tmp/3d-activation.json
+        run: |
+          node apps/web/scripts/measure-3d-ttfv-tti.mjs
+          node -e "const d=require('/tmp/3d-activation.json'); console.log(JSON.stringify(d.summary,null,2))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 3d-activation-timing
+          path: /tmp/3d-activation.json
+          retention-days: 14
       # The failure page and Playwright's own report only exist on the runner. Uploading
       # them is what makes the next WebKit failure diagnosable instead of a guess.
       - uses: actions/upload-artifact@v4
@@ -354,6 +401,7 @@ jobs:
   compose:
     name: docker compose (postgres 16 + redis healthy, connection test, migrations)
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -22,7 +22,18 @@ const routes = (
     '/ar/studio/compare',
     '/ar/studio/measure',
     '/ar/login',
+    '/ar/about',
+    '/ar/services',
+    '/ar/contact',
+    '/ar/privacy',
+    '/ar/terms',
     '/ar/does-not-exist',
+    '/en/about',
+    '/en/services',
+    '/en/contact',
+    '/en/privacy',
+    '/en/terms',
+    '/en/does-not-exist',
   ].join(',')
 )
   .split(',')

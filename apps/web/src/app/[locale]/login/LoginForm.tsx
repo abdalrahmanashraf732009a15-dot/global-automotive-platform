@@ -16,6 +16,7 @@ export function LoginForm({ locale }: { locale: string }) {
   // shown, and the email and password end up in the URL. Keep the button disabled until
   // the handler is actually attached, and mark the form so tests can wait for it.
   const [hydrated, setHydrated] = useState(false);
+  const [show, setShow] = useState(false);
   useEffect(() => setHydrated(true), []);
 
   const submit = async (e: React.FormEvent) => {
@@ -56,12 +57,15 @@ export function LoginForm({ locale }: { locale: string }) {
       />
       <TextField
         label={t('password' as never)}
-        type="password"
+        type={show ? 'text' : 'password'}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         required
         autoComplete="current-password"
       />
+      <button type="button" className="auth-show" onClick={() => setShow((v) => !v)}>
+        {show ? t('hide' as never) : t('show' as never)}
+      </button>
       <Button type="submit" disabled={busy || !hydrated}>
         {busy ? t('signingIn' as never) : t('signIn' as never)}
       </Button>

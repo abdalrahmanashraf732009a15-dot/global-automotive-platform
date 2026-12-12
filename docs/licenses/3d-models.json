@@ -246,5 +246,18 @@
       "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
     }
   ],
-  "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL)."
+  "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL).",
+  "renders": [
+    {
+      "id": "stage-hero",
+      "file": "apps/web/public/models/stage-hero.webp",
+      "sourceModel": "coupe.high.glb (id: coupe)",
+      "method": "AI-generated image (image model, text prompt + the reference page used for lighting and camera angle only). No third-party photograph is cropped or reused.",
+      "producedAt": "2026-12-10",
+      "size": "1440x810 source, shipped as 2000x1125 webp",
+      "attributionRequired": true,
+      "note": "An illustrative generated image of the studio hero, not a catalogue vehicle photograph and not a real car.",
+      "prompt": "Photorealistic automotive studio photograph of a modern mid-engine electric supercar, deep metallic midnight-blue matte paint, three-quarter front view from the left, on a circular illuminated platform with a thin neon-blue ring on a dark glossy reflective floor, very dark navy studio background with a soft blue rim light and no wall seam, car filling about 75 percent of the frame width, no text, no badges, no logos, no people."
+    }
+  ]
 }

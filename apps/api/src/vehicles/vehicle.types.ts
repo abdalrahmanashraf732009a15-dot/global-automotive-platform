@@ -6,9 +6,25 @@ export class VehicleSummary {
   @ApiProperty() makeSlug!: string;
   @ApiProperty() model!: string;
   @ApiProperty() modelSlug!: string;
-  @ApiProperty() year!: number;
-  @ApiProperty() trim!: string;
+  /* The model year and the trim name the record publishes. Both are nullable in
+     the schema (migration 0007): a record that states no year, or names no trim,
+     stays in the catalogue and carries null here. Null is not a default year and
+     not an empty name; the client prints its dash and the API never invents one. */
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'The model year the record publishes. Null when the record states none.',
+  })
+  year!: number | null;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'The trim name the record publishes. Null when the record names none.',
+  })
+  trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
+  @ApiProperty({ example: 'US', description: 'Market the specification is published for' })
+  market!: string;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({
@@ -17,6 +33,53 @@ export class VehicleSummary {
   })
   contentLevel!: number;
   @ApiProperty({ example: 'verified' }) verificationStatus!: string;
+  /* The figures a catalogue card prints. Every one of them is nullable in the
+     schema, and a null here means the record does not carry that figure: the
+     client draws nothing in its place rather than a zero. */
+  @ApiPropertyOptional({ type: Number, nullable: true }) displacementCc?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) fuelType?: string | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) cylinders?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) powerHp?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) powerKw?: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) torqueNm?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) transmissionType?: string | null;
+  @ApiPropertyOptional({ type: Number, nullable: true }) transmissionGears?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) drivetrainName?: string | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'The figure the source record states, in priceCurrency. Null when it states none.',
+  })
+  priceAmount?: number | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) priceCurrency?: string | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'starting_price | list_price | price_on_request',
+  })
+  priceType?: string | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'Seconds, 0-100 km/h, as the source record states it',
+  })
+  acceleration0To100?: number | null;
+  /* The primary published image whose licence is approved, as the media table's
+     storage key. Null when the car has no such image: the card then draws its
+     placeholder, and no unlicensed picture is served. */
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'Storage key of the primary licensed image, or null when there is none',
+  })
+  imageKey?: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) imageAlt?: string | null;
+  @ApiPropertyOptional({
+    type: Boolean,
+    description:
+      'True when the picture is an illustration made for this project rather than a photograph of the car',
+  })
+  imageIllustrative?: boolean;
 }
 
 export class VehicleSource {
@@ -27,7 +90,6 @@ export class VehicleSource {
 }
 
 export class VehicleDetail extends VehicleSummary {
-  @ApiProperty() market!: string;
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object }) drivetrain!: Record<string, unknown>;
   @ApiPropertyOptional({ type: Object, nullable: true }) transmission!: Record<
@@ -52,4 +114,9 @@ export class VehicleList {
   @ApiProperty() total!: number;
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
+  @ApiProperty({
+    description:
+      'True when a price band was asked for and could not be applied, because no vehicle carries a price yet',
+  })
+  priceFilterIgnored!: boolean;
 }

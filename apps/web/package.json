@@ -11,8 +11,9 @@
     "prebuild": "node scripts/check-phase.mjs",
     "prestart": "node scripts/check-phase.mjs",
     "test:phase": "node --test scripts/check-phase.test.mjs",
-    "test:unit": "node --test --experimental-strip-types scripts/lod-policy.test.mjs scripts/completeness.test.mjs scripts/car-filter.test.mjs scripts/asset-manifest.test.mjs scripts/lighthouse-format.test.mjs scripts/run-stats.test.mjs scripts/run-measure.test.mjs",
-    "test:layout": "node scripts/layout-bounds.mjs"
+    "test:unit": "node --test --experimental-strip-types scripts/lod-policy.test.mjs scripts/icon-sizing.test.mjs scripts/token-usage.test.mjs scripts/completeness.test.mjs scripts/car-filter.test.mjs scripts/asset-manifest.test.mjs scripts/lighthouse-format.test.mjs scripts/run-stats.test.mjs scripts/run-measure.test.mjs scripts/photo-coverage.test.mjs scripts/nav-scope.test.mjs",
+    "test:layout": "node scripts/layout-bounds.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",

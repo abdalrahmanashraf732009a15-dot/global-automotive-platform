@@ -12,3 +12,8 @@ docs/api/openapi.json
 docs/evidence/
 apps/web/test-results/
 apps/web/public/real-device/app.js
+
+# The frozen catalogue snapshot is an input, kept byte-identical to the file the
+# data owner froze: its sha256 is cited in the review report, so it is not
+# reformatted by prettier.
+apps/web/src/data/cars-pass.json

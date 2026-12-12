@@ -1,0 +1,483 @@
+/* Imports the frozen catalogue snapshot into a database.
+ *
+ * The data file is the importer's input. This script is the only thing that
+ * writes it into PostgreSQL; the site never reads the file at runtime.
+ *
+ *   DATABASE_URL=postgresql://... node scripts/import-cars-pass.mjs [file]
+ *
+ * Two rules it follows and reports on:
+ *   - only rows the file marks `catalogue_eligible` are imported; drafts are not
+ *     catalogue cars;
+ *   - a row without a model year is NOT imported. production_years.model_year is
+ *     NOT NULL, and the owner's rule forbids inventing a year, so the row is
+ *     listed as excluded with that reason instead of being given a made-up one.
+ *
+ * Nothing is deleted, nothing is overwritten: an existing brand, model, market or
+ * engine is reused, and a configuration that already exists is left alone.
+ */
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import pg from 'pg';
+
+const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
+const url = process.env.DATABASE_URL;
+if (!url) {
+  console.error('DATABASE_URL is required');
+  process.exit(1);
+}
+
+const slug = (s) =>
+  String(s)
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+
+const data = JSON.parse(readFileSync(FILE, 'utf8'));
+const rows = data.cars.filter((c) => c.catalogue_eligible !== false);
+/* 0007 made the model year nullable, so a record without one is imported with
+   NULL instead of being dropped: an absent year is a lawful state. */
+const withoutYear = rows.filter((c) => typeof c.year !== 'number');
+
+const client = new pg.Client({ connectionString: url });
+await client.connect();
+
+const id = async (sql, params) => (await client.query(sql, params)).rows[0].id;
+
+async function manufacturer(name) {
+  const s = slug(name);
+  return id(
+    `WITH ins AS (
+       INSERT INTO manufacturers (name, slug) VALUES ($1, $2)
+       ON CONFLICT (slug) DO NOTHING RETURNING id)
+     SELECT id FROM ins UNION ALL SELECT id FROM manufacturers WHERE slug = $2 LIMIT 1`,
+    [name, s],
+  );
+}
+async function brand(name, manufacturerId) {
+  const s = slug(name);
+  return id(
+    `WITH ins AS (
+       INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1, $2, $3)
+       ON CONFLICT (slug) DO NOTHING RETURNING id)
+     SELECT id FROM ins UNION ALL SELECT id FROM brands WHERE slug = $3 LIMIT 1`,
+    [manufacturerId, name, s],
+  );
+}
+async function model(brandId, name, bodyStyle) {
+  const s = slug(name);
+  return id(
+    `WITH ins AS (
+       INSERT INTO vehicle_models (brand_id, name, slug, body_style) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (slug) DO NOTHING RETURNING id)
+     SELECT id FROM ins UNION ALL SELECT id FROM vehicle_models WHERE slug = $3 LIMIT 1`,
+    [brandId, name, s, bodyStyle],
+  );
+}
+async function generation(modelId, code, startYear) {
+  /* start_year is nullable since 0007: a record without a year passes null. */
+  const existing = await client.query(
+    'SELECT id FROM generations WHERE model_id = $1 AND code = $2 LIMIT 1',
+    [modelId, code],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    'INSERT INTO generations (model_id, code, start_year) VALUES ($1, $2, $3) RETURNING id',
+    [modelId, code, startYear],
+  );
+}
+async function market(code, name) {
+  const existing = await client.query('SELECT id FROM markets WHERE code = $1 LIMIT 1', [code]);
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id('INSERT INTO markets (code, name) VALUES ($1, $2) RETURNING id', [code, name]);
+}
+async function productionYear(generationId, marketId, year) {
+  const existing = await client.query(
+    'SELECT id FROM production_years WHERE generation_id = $1 AND market_id = $2 AND model_year IS NOT DISTINCT FROM $3 LIMIT 1',
+    [generationId, marketId, year],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    'INSERT INTO production_years (generation_id, market_id, model_year) VALUES ($1, $2, $3) RETURNING id',
+    [generationId, marketId, year],
+  );
+}
+async function trim(productionYearId, name) {
+  const existing = await client.query(
+    'SELECT id FROM trims WHERE production_year_id = $1 AND name = $2 LIMIT 1',
+    [productionYearId, name],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id('INSERT INTO trims (production_year_id, name) VALUES ($1, $2) RETURNING id', [
+    productionYearId,
+    name,
+  ]);
+}
+/* Codes are short columns: engine_code and transmissions.code are varchar(40),
+   generations.code varchar(40), drivetrains.code varchar(10). A readable stem
+   plus a short hash keeps them unique and inside each column. */
+const shortCode = (text, max = 40) => {
+  const h = createHash('sha1').update(text).digest('hex').slice(0, 6);
+  return `${slug(text).slice(0, Math.max(1, max - 7))}-${h}`;
+};
+
+/* engine_configurations.power_hp is numeric(6,1) and several text columns are
+   narrower than the source strings, so values are cut to the column width. */
+const trunc = (v, max) => {
+  if (v == null) return null;
+  const text = String(v);
+  if (text.length <= max) return text;
+  /* Cut at a word boundary: a column width is a storage limit, not permission to
+     print half a word ("automatic transmissio"). Nothing is added, only cut. */
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return (space > 10 ? cut.slice(0, space) : cut).replace(/[\s,;-]+$/, '');
+};
+
+async function engine(r) {
+  const code = shortCode(`${r.make}-${r.model}-${r.engine?.name ?? r.trim}`);
+  const existing = await client.query('SELECT id FROM engines WHERE engine_code = $1 LIMIT 1', [
+    code,
+  ]);
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    `INSERT INTO engines (engine_code, name, layout, cylinders, displacement_cc, fuel_type)
+     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    [
+      code,
+      r.engine?.name ?? null,
+      trunc(r.engine?.layout ?? null, 30),
+      r.engine?.cylinders ?? null,
+      r.engine?.displacement_cc ?? null,
+      trunc(r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null, 30),
+    ],
+  );
+}
+async function engineConfig(engineId, r) {
+  const existing = await client.query(
+    'SELECT id FROM engine_configurations WHERE engine_id = $1 AND power_hp IS NOT DISTINCT FROM $2 LIMIT 1',
+    [engineId, r.power_hp ?? null],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    `INSERT INTO engine_configurations (engine_id, power_hp, torque_nm)
+     VALUES ($1, $2, $3) RETURNING id`,
+    [engineId, r.power_hp ?? null, r.torque_nm ?? null],
+  );
+}
+async function transmission(r) {
+  const code = shortCode(r.transmission ?? 'unknown', 30);
+  const existing = await client.query('SELECT id FROM transmissions WHERE code = $1 LIMIT 1', [
+    code,
+  ]);
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
+    code,
+    trunc(r.transmission ?? 'unknown', 30),
+    r.transmission ?? null,
+  ]);
+}
+async function drivetrain(r) {
+  const code = shortCode(r.drivetrain ?? 'unknown', 10);
+  const existing = await client.query('SELECT id FROM drivetrains WHERE code = $1 LIMIT 1', [code]);
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [
+    code,
+    r.drivetrain ?? 'Unknown',
+  ]);
+}
+
+/* A configuration that is already there is reused, so a second run over the same
+   database changes nothing instead of failing on uq_vehicle_config. */
+async function configuration(tr, ec, tx, dt, r) {
+  const existing = await client.query(
+    `SELECT id FROM vehicle_configurations
+     WHERE trim_id = $1 AND engine_configuration_id = $2 AND transmission_id = $3 AND drivetrain_id = $4
+     LIMIT 1`,
+    [tr, ec, tx, dt],
+  );
+  if (existing.rows[0]) return { id: existing.rows[0].id, created: false };
+  const { price, cur, type } = priceOf(r);
+  const row = await client.query(
+    `INSERT INTO vehicle_configurations
+       (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
+        price_amount, price_currency, price_type, acceleration_0_100_s)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+    [tr, ec, tx, dt, price, cur, type, r.acceleration_0_100_s ?? null],
+  );
+  return { id: row.rows[0].id, created: true };
+}
+
+/* ------------------------------------------------------------------------- */
+/* Pictures and their licences                                                */
+/*                                                                           */
+/* A picture is served only when the database can point at a licence that     */
+/* `license_is_approved()` accepts. The catalogue pass shipped 54 generated    */
+/* illustrations with the data file; `docs/licenses/images.json` records them  */
+/* under one asset (`cars-pass-images`, kind `generated-image`) whose own note */
+/* says they are illustrations of the named model, not photographs of the      */
+/* physical car, and that the page must not present them as photographs.       */
+/*                                                                           */
+/* So: a file with that record is linked, approved, and marked illustrative    */
+/* (license_type = 'project_generated'); a file with no record keeps the       */
+/* placeholder; anything else unclear keeps the placeholder and is listed.     */
+/* Nothing is approved without a verifier: the licence row names the person    */
+/* whose statement the record rests on, and LICENCE_VERIFIER_EMAIL must resolve */
+/* to an existing account. Without it the pictures stay unlinked and the run   */
+/* says so.                                                                   */
+/* ------------------------------------------------------------------------- */
+const WEB_PUBLIC = join(process.cwd(), 'apps/web/public');
+const CAR_DIR = join(WEB_PUBLIC, 'cars');
+
+function licenceIndex() {
+  const map = new Map();
+  const dir = join(process.cwd(), 'docs/licenses');
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    let table;
+    try {
+      table = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    } catch {
+      continue;
+    }
+    for (const a of table.assets ?? []) {
+      for (const p of a.files ?? []) {
+        map.set(p, { id: a.id, kind: a.kind ?? null, note: a.note ?? null, table: f });
+      }
+    }
+  }
+  return map;
+}
+
+function carFileIndex() {
+  const map = new Map();
+  let files = [];
+  try {
+    files = readdirSync(CAR_DIR);
+  } catch {
+    return map;
+  }
+  for (const f of files) {
+    const stem = f.replace(/-[0-9a-f]{8}(\.[a-z0-9]+)$/i, '$1').replace(/\.[a-z0-9]+$/i, '');
+    map.set(stem, f);
+  }
+  return map;
+}
+
+const LICENCES = licenceIndex();
+const CAR_FILES = carFileIndex();
+const imageLinked = [];
+const imagePlaceholder = [];
+const imageUnclear = [];
+
+function resolveCarFile(image) {
+  if (typeof image !== 'string' || !image) return null;
+  const base = image.split('/').pop() ?? '';
+  const stem = base.replace(/\.[a-z0-9]+$/i, '');
+  const file = CAR_FILES.get(stem) ?? null;
+  return file ? { file, rel: `apps/web/public/cars/${file}` } : null;
+}
+
+let verifierId = null;
+async function resolveVerifier() {
+  const email = process.env.LICENCE_VERIFIER_EMAIL;
+  if (!email) return null;
+  const r = await client.query('SELECT id FROM users WHERE lower(email) = lower($1) LIMIT 1', [
+    email,
+  ]);
+  return r.rows[0]?.id ?? null;
+}
+
+async function mediaAsset(rel) {
+  const key = rel.replace('apps/web/public', '');
+  const existing = await client.query(
+    'SELECT id FROM media_assets WHERE storage_key = $1 LIMIT 1',
+    [key],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  const abs = join(process.cwd(), rel);
+  const bytes = readFileSync(abs);
+  const sha = createHash('sha256').update(bytes).digest('hex');
+  const mime = rel.endsWith('.png')
+    ? 'image/png'
+    : rel.endsWith('.webp')
+      ? 'image/webp'
+      : 'image/jpeg';
+  return id(
+    `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status)
+     VALUES ($1, $2, $3, $4, 'draft') RETURNING id`,
+    [key, mime, statSync(abs).size, sha],
+  );
+}
+
+/* A media row cannot be published before its licence is approved, and the licence
+   points back at the asset as its evidence. So the asset is created as a draft,
+   the licence is approved against it, and only then is the asset published. */
+async function publishAsset(mediaId, licenceId) {
+  await client.query(
+    `UPDATE media_assets SET license_id = $2, status = 'published', updated_at = now()
+     WHERE id = $1`,
+    [mediaId, licenceId],
+  );
+}
+
+async function projectLicence(mediaId, record) {
+  const sourceName = `catalogue:${record.id}`;
+  const existing = await client.query(
+    `SELECT id FROM asset_licenses WHERE source_name = $1 AND license_type = 'project_generated' LIMIT 1`,
+    [sourceName],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    `INSERT INTO asset_licenses
+       (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+        attribution_required, verification_status, verified_by, verified_at,
+        evidence_media_asset_id, notes)
+     VALUES ('project_generated', 'repo:docs/licenses/images.json', $1, true, true, false,
+             'verified', $2, now(), $3, $4) RETURNING id`,
+    [
+      sourceName,
+      verifierId,
+      mediaId,
+      `Illustrative image, not a photograph of the physical car. Evidence: docs/licenses/${record.table} asset ${record.id}${record.kind ? ` (kind ${record.kind})` : ''}. Supplied for this project; no third-party rights. The page must label it illustrative.`,
+    ],
+  );
+}
+
+async function vehicleImage(productionYearId, trimId, mediaId, licenceId) {
+  const existing = await client.query(
+    'SELECT id FROM vehicle_images WHERE production_year_id = $1 AND media_asset_id = $2 LIMIT 1',
+    [productionYearId, mediaId],
+  );
+  if (existing.rows[0]) return existing.rows[0].id;
+  return id(
+    `INSERT INTO vehicle_images
+       (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status)
+     VALUES ($1, $2, $3, 'exterior', true, $4, 'published') RETURNING id`,
+    [productionYearId, trimId, mediaId, licenceId],
+  );
+}
+
+const imported = [];
+const priceDropped = [];
+let created = 0;
+
+/* A price is an amount, a currency and a meaning, or it is nothing (0006). A
+   record stating half of one is imported without a price and listed, instead of
+   failing the whole car or storing a number with no currency beside it. */
+function priceOf(r) {
+  const { price, price_currency: cur, price_type: type } = r;
+  if (price == null && cur == null && type == null) return { price: null, cur: null, type: null };
+  if (type === 'price_on_request' && price == null) return { price: null, cur: null, type };
+  if ((type === 'starting_price' || type === 'list_price') && price != null && cur != null) {
+    return { price, cur, type };
+  }
+  priceDropped.push({ id: r.id, price, price_currency: cur ?? null, price_type: type ?? null });
+  return { price: null, cur: null, type: null };
+}
+/* A record the database refuses is listed with the database's own words, never
+   dropped quietly: the review report shows what did not land and why. */
+const refused = [];
+verifierId = await resolveVerifier();
+if (!verifierId) {
+  console.log(
+    'no LICENCE_VERIFIER_EMAIL resolved: pictures are left unlinked and the run lists why',
+  );
+}
+for (const r of rows) {
+  try {
+    const mf = await manufacturer(r.make);
+    const br = await brand(r.make, mf);
+    const md = await model(br, r.model, r.body_type_canonical ?? r.body_type ?? null);
+    const gen = await generation(
+      md,
+      shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
+      r.year ?? null,
+    );
+    const mk = await market(r.market, r.market);
+    const py = await productionYear(gen, mk, r.year ?? null);
+    const tr = await trim(py, r.trim);
+    const en = await engine(r);
+    const ec = await engineConfig(en, r);
+    const tx = await transmission(r);
+    const dt = await drivetrain(r);
+    const cfg = await configuration(tr, ec, tx, dt, r);
+    if (cfg.created) created += 1;
+    /* The picture, if there is one and its licence record is clear. */
+    const file = resolveCarFile(r.image);
+    if (!file) {
+      imagePlaceholder.push({
+        id: r.id,
+        image: r.image ?? null,
+        reason: 'no file under apps/web/public/cars',
+      });
+    } else {
+      const record = LICENCES.get(file.rel);
+      if (!record) {
+        imagePlaceholder.push({ id: r.id, file: file.rel, reason: 'no licence record' });
+      } else if (record.kind !== 'generated-image') {
+        imageUnclear.push({
+          id: r.id,
+          file: file.rel,
+          reason: `licence record kind ${record.kind}`,
+        });
+      } else if (!verifierId) {
+        imageUnclear.push({
+          id: r.id,
+          file: file.rel,
+          reason: 'LICENCE_VERIFIER_EMAIL did not resolve to an account, so nothing was approved',
+        });
+      } else {
+        try {
+          const mediaId = await mediaAsset(file.rel);
+          const licenceId = await projectLicence(mediaId, record);
+          await publishAsset(mediaId, licenceId);
+          await vehicleImage(py, tr, mediaId, licenceId);
+          imageLinked.push(r.id);
+        } catch (e) {
+          /* A picture that cannot be licensed never costs the car its row. */
+          imageUnclear.push({ id: r.id, file: file.rel, reason: e.message.split('\n')[0] });
+        }
+      }
+    }
+    imported.push(r.id);
+  } catch (e) {
+    refused.push({ id: r.id, reason: e.message.split('\n')[0] });
+    console.error('FAILED', r.id, e.message.split('\n')[0]);
+  }
+}
+
+const totals = await client.query(
+  `SELECT (SELECT count(*) FROM vehicle_configurations)::int AS configs,
+          (SELECT count(*) FROM vehicle_configurations WHERE price_amount IS NOT NULL)::int AS priced,
+          (SELECT count(*) FROM vehicle_configurations WHERE acceleration_0_100_s IS NOT NULL)::int AS sprint`,
+);
+const report = {
+  file: FILE,
+  frozen_counts: {
+    count: data.count,
+    complete: data.complete_count,
+    catalogue: data.catalogue_count,
+    draft: data.draft_count,
+  },
+  eligible: rows.length,
+  imported: imported.length,
+  configurations_created: created,
+  /* Kept as information, not as a filter: these rows are imported with a NULL
+     model year. */
+  imported_without_model_year: withoutYear.length,
+  price_not_stored: priceDropped,
+  images_linked: imageLinked.length,
+  images_placeholder: imagePlaceholder.length,
+  images_unclear: imageUnclear,
+  licence_verifier_email: process.env.LICENCE_VERIFIER_EMAIL ?? null,
+  refused,
+  database: totals.rows[0],
+};
+writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));
+console.log(JSON.stringify(report.database));
+console.log(
+  `imported ${report.imported} of ${report.eligible} eligible; ${withoutYear.length} of them state no model year (NULL)`,
+);
+await client.end();

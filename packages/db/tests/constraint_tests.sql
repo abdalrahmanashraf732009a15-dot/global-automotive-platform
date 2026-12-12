@@ -213,10 +213,12 @@ SELECT expect_accept('audit view is empty when data is consistent',
 -- ---------- 4. partial index exists ----------
 INSERT INTO test_results SELECT 'ix_compat_verified_only is a partial index', 'exists', (SELECT indexdef LIKE '%WHERE%verified%' FROM pg_indexes WHERE indexname='ix_compat_verified_only'), 'pg_indexes';
 
--- ---------- 5. spec-block uniqueness: migration 0003 ----------
--- One configuration per spec block (engine configuration, transmission, drivetrain,
--- dimensions) inside a production year, with trim_id deliberately out of the key.
-SELECT expect_accept('second config with a different spec block is accepted (0003)',
+-- ---------- 5. car-row uniqueness: migration 0008 ----------
+-- 0003 made the spec block (engine configuration, transmission, drivetrain, dimensions)
+-- unique inside a production year, with trim_id deliberately out of the key. 0008 replaced
+-- that with one configuration per car row: uniqueness is on vehicle_configurations.trim_id,
+-- so two trims that share a spec block are storable and the same trim twice is not.
+SELECT expect_accept('a second trim with a different spec block is accepted (0008)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d1','30000000-0000-0000-0000-000000000006','Long wheelbase') RETURNING id),
@@ -226,7 +228,7 @@ SELECT expect_accept('second config with a different spec block is accepted (000
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
    SELECT id, 4600, 1800, 1450, 2700 FROM c$$);
-SELECT expect_reject_msg('second config with the same spec block is rejected (0003)',
+SELECT expect_accept('two trims may share one spec block (0008)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d2','30000000-0000-0000-0000-000000000006','Same spec, other trim') RETURNING id),
@@ -235,18 +237,20 @@ SELECT expect_reject_msg('second config with the same spec block is rejected (00
      SELECT '30000000-0000-0000-0000-0000000000e2', id, '30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
-   SELECT id, 4600, 1800, 1450, 2700 FROM c$$, 'spec block already stored');
+   SELECT id, 4600, 1800, 1450, 2700 FROM c$$);
 
--- ---------- 6. the spec block is compared on content, and nothing is skipped ----------
--- Two engine_configurations rows can point at two engines rows that describe the same engine,
--- so comparing engine_configuration_id alone would let the same vehicle be stored twice.
+-- ---------- 6. engine content no longer decides; the car row does ----------
+-- 0003 compared engine content, so two engine_configurations rows pointing at two engines rows
+-- that describe the same engine counted as one spec block. 0008 leaves that rule defined but
+-- unattached (its Down Migration restores it), so the tests below assert what the schema
+-- enforces now: the same engine content on two trims is two cars.
 INSERT INTO engines (id,engine_code,cylinders,displacement_cc,fuel_type,aspiration) VALUES
  ('30000000-0000-0000-0000-0000000000f1','E2',6,2998,'petrol','naturally aspirated'),
  ('30000000-0000-0000-0000-0000000000f2','E3',6,2998,'petrol','naturally aspirated');
 INSERT INTO engine_configurations (id,engine_id,power_hp,torque_nm) VALUES
  ('30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-0000000000f1',280,400),
  ('30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-0000000000f2',280,400);
-SELECT expect_accept('first config on a content-identified engine is accepted (0003)',
+SELECT expect_accept('first config on a content-identified engine is accepted (0008)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d3','30000000-0000-0000-0000-000000000006','Content engine') RETURNING id),
@@ -256,7 +260,7 @@ SELECT expect_accept('first config on a content-identified engine is accepted (0
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
    SELECT id, 4700, 1850, 1460, 2750 FROM c$$);
-SELECT expect_reject_msg('a different engine_configuration id with the same engine content is rejected (0003)',
+SELECT expect_accept('the same engine content on another trim is accepted (0008)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d4','30000000-0000-0000-0000-000000000006','Same engine content') RETURNING id),
@@ -265,19 +269,19 @@ SELECT expect_reject_msg('a different engine_configuration id with the same engi
      SELECT '30000000-0000-0000-0000-0000000000e4', id, '30000000-0000-0000-0000-0000000000f4','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t
      RETURNING id)
    INSERT INTO dimensions (vehicle_configuration_id,length_mm,width_mm,height_mm,wheelbase_mm)
-   SELECT id, 4700, 1850, 1460, 2750 FROM c$$, 'spec block already stored');
-SELECT expect_accept('a configuration with no dimensions row is accepted (0003)',
+   SELECT id, 4700, 1850, 1460, 2750 FROM c$$);
+SELECT expect_accept('a configuration with no dimensions row is accepted (0008)',
  $$WITH t AS (
      INSERT INTO trims (id,production_year_id,name)
      VALUES ('30000000-0000-0000-0000-0000000000d5','30000000-0000-0000-0000-000000000006','No dimensions yet') RETURNING id)
    INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
    SELECT '30000000-0000-0000-0000-0000000000e5', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$);
-SELECT expect_reject_msg('a second configuration with no dimensions row is rejected (0003)',
- $$WITH t AS (
-     INSERT INTO trims (id,production_year_id,name)
-     VALUES ('30000000-0000-0000-0000-0000000000d6','30000000-0000-0000-0000-000000000006','No dimensions either') RETURNING id)
-   INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
-   SELECT '30000000-0000-0000-0000-0000000000e6', id, '30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b' FROM t$$, 'spec block already stored');
+-- The same car row twice: a second configuration on the trim seeded above, with a different
+-- engine configuration so that only the 0008 index on trim_id can refuse it (uq_vehicle_config
+-- from 0001 would answer for the identical tuple, which is not what 0008 added).
+SELECT expect_reject_msg('the same car row twice is refused (0008)',
+ $$INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
+   VALUES ('30000000-0000-0000-0000-0000000000e7','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-0000000000f3','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b')$$, 'uq_vehicle_config_per_trim');
 
 -- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
 -- Standard 1: a published asset needs a licence, a poly count and a compression.

@@ -7,12 +7,46 @@ import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 import type {
   Brands,
   DataSources,
+  Drivetrains,
+  EngineConfigurations,
+  Engines,
+  Markets,
+  MediaAssets,
   ProductionYears,
   Selectable,
+  Transmissions,
   Trims,
   VehicleConfigurations,
   VehicleModels,
 } from '@gap/db/src/db-types';
+
+/**
+ * Picture policy, by the reviewer's decision of 2026-12-10 (WhatsApp, 3:56 PM):
+ * a picture generated inside this project may not stand in for a real
+ * manufacturer's model, whatever its licence record allows. The licence record
+ * proves where the file came from; it does not prove that the car design shown
+ * in it is ours to publish, and the "illustrative" label does not fix that.
+ * A generated picture is therefore servable only for an original fictional car,
+ * which is why a brand id may be listed here. The catalogue holds no fictional
+ * car yet, so this list is empty and no generated picture is served at all.
+ * The media rows, the licence rows and the image files stay in the database for
+ * the reviewer: this policy withholds them from the catalogue, it deletes
+ * nothing.
+ */
+const FICTIONAL_BRAND_IDS: readonly string[] = [];
+
+/**
+ * The SQL predicate a picture has to satisfy to be served, given its licence
+ * alias and the brands alias in scope. A generated picture needs its brand in
+ * FICTIONAL_BRAND_IDS; every other licence type is served as before.
+ */
+function servablePictureSql(licenseAlias: string): string {
+  if (FICTIONAL_BRAND_IDS.length === 0) {
+    return `${licenseAlias}.license_type IS DISTINCT FROM 'project_generated'`;
+  }
+  const ids = FICTIONAL_BRAND_IDS.map((id) => `'${id}'::uuid`).join(', ');
+  return `(${licenseAlias}.license_type IS DISTINCT FROM 'project_generated' OR b.id IN (${ids}))`;
+}
 
 /**
  * Content level rule (C6), enforced here as well as in the database trigger:
@@ -25,8 +59,10 @@ const EFFECTIVE_LEVEL_SQL = `
 LEAST(vc.content_level,
   CASE
     WHEN NOT EXISTS (SELECT 1 FROM vehicle_images i
+                     JOIN asset_licenses li ON li.id = i.license_id
                      WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
-                       AND i.status = 'published' AND license_is_approved(i.license_id)) THEN 1
+                       AND i.status = 'published' AND license_is_approved(i.license_id)
+                       AND ${servablePictureSql('li')}) THEN 1
     WHEN NOT EXISTS (SELECT 1 FROM vehicle_3d_models m
                      WHERE m.generation_id = py.generation_id AND (m.trim_id IS NULL OR m.trim_id = vc.trim_id)
                        AND m.status = 'published' AND license_is_approved(m.license_id)) THEN 2
@@ -44,8 +80,42 @@ JOIN markets mk ON mk.id = py.market_id`;
 
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
-py.model_year AS year, t.name AS trim, vm.body_style,
-vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status`;
+py.model_year AS year, t.name AS trim, vm.body_style, mk.code AS market,
+vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
+e.displacement_cc, e.fuel_type, e.cylinders,
+ec.power_hp, ec.power_kw, ec.torque_nm,
+tr.type AS trans_type, tr.gears, dt.name AS drive_name,
+vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s,
+img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
+
+/* The joins the summary columns read. They hang off vehicle_configurations, whose
+   three references are NOT NULL, so they narrow nothing: a configuration always
+   has its engine, transmission and drivetrain row. */
+const SUMMARY_JOINS = `
+JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+JOIN engines e ON e.id = ec.engine_id
+JOIN transmissions tr ON tr.id = vc.transmission_id
+JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+
+/* One image, or none: the primary published image for the production year (a
+   trim-specific row wins over a generation-wide one) whose licence is approved
+   by the same function the content-level rule uses. The join is LATERAL and
+   LIMIT 1, so a car with several pictures yields one row and a car with no
+   approved licence yields a null pair: the card draws its placeholder and no
+   unlicensed picture is ever served. Shared by the list and the detail read, so
+   both answer the picture question the same way. */
+const IMAGE_JOIN = `
+LEFT JOIN LATERAL (
+  SELECT m.storage_key, m.alt_text, l.license_type
+  FROM vehicle_images i
+  JOIN media_assets m ON m.id = i.media_asset_id
+  LEFT JOIN asset_licenses l ON l.id = i.license_id
+  WHERE i.production_year_id = py.id AND (i.trim_id IS NULL OR i.trim_id = vc.trim_id)
+    AND i.status = 'published' AND i.license_id IS NOT NULL AND license_is_approved(i.license_id)
+    AND ${servablePictureSql('l')}
+  ORDER BY i.is_primary DESC, i.sort_order, i.created_at
+  LIMIT 1
+) img ON true`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -60,8 +130,34 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
+  market: Markets['code'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
+  /* The figures the catalogue card prints. Each is nullable in the schema, and a
+     null is passed through as null: the card draws what the record carries and
+     nothing else. */
+  displacement_cc: Engines['displacement_cc'];
+  fuel_type: Engines['fuel_type'];
+  cylinders: Engines['cylinders'];
+  power_hp: Selectable<EngineConfigurations>['power_hp'];
+  power_kw: Selectable<EngineConfigurations>['power_kw'];
+  torque_nm: Selectable<EngineConfigurations>['torque_nm'];
+  trans_type: Transmissions['type'];
+  gears: Transmissions['gears'];
+  drive_name: Drivetrains['name'];
+  /* The price is an amount with a currency and a meaning, or nothing at all; the
+     database refuses a half price (migration 0006). Null here means the record
+     states none. */
+  price_amount: Selectable<VehicleConfigurations>['price_amount'];
+  price_currency: Selectable<VehicleConfigurations>['price_currency'];
+  price_type: Selectable<VehicleConfigurations>['price_type'];
+  acceleration_0_100_s: Selectable<VehicleConfigurations>['acceleration_0_100_s'];
+  /* The one licensed picture, as the storage key the media table holds, or null. */
+  image_key: MediaAssets['storage_key'] | null;
+  image_alt: MediaAssets['alt_text'] | null;
+  /* 'project_generated' means an illustration made for this project, which the
+     card has to say out loud; a photograph carries its own licence type. */
+  image_license_type: string | null;
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -74,9 +170,26 @@ function toSummary(r: SummaryRow): VehicleSummary {
     year: r.year,
     trim: r.trim,
     bodyStyle: r.body_style,
+    market: r.market,
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
+    displacementCc: r.displacement_cc,
+    fuelType: r.fuel_type,
+    cylinders: r.cylinders,
+    powerHp: num(r.power_hp),
+    powerKw: num(r.power_kw),
+    torqueNm: num(r.torque_nm),
+    transmissionType: r.trans_type,
+    transmissionGears: r.gears,
+    drivetrainName: r.drive_name,
+    priceAmount: num(r.price_amount),
+    priceCurrency: r.price_currency,
+    priceType: r.price_type,
+    acceleration0To100: num(r.acceleration_0_100_s),
+    imageKey: r.image_key,
+    imageAlt: r.image_alt,
+    imageIllustrative: r.image_license_type === 'project_generated',
   };
 }
 
@@ -102,17 +215,72 @@ export class VehiclesService {
       params.push(q.minLevel);
       where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`);
     }
+    /* Free text over the three names a visitor types: the marque, the model and
+       the trim. ILIKE keeps "civic" finding "Civic Type R" without a search index. */
+    if (q.q && q.q.trim()) {
+      params.push(`%${q.q.trim()}%`);
+      where.push(
+        `(b.name ILIKE $${params.length} OR vm.name ILIKE $${params.length} OR t.name ILIKE $${params.length})`,
+      );
+    }
+    if (q.body) {
+      params.push(q.body);
+      where.push(`lower(vm.body_style) = $${params.length}`);
+    }
+    if (q.market) {
+      params.push(q.market);
+      where.push(`mk.code = $${params.length}`);
+    }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
-    const total = await this.db.query<{ n: number }>(
-      `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
-      params,
-    );
-    const rows = await this.db.query<SummaryRow>(
-      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${clause} ORDER BY b.name, vm.name, py.model_year DESC, t.name
-       LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+    /* Two phases, one statement, one round trip.
+
+       Phase one picks the page: the ids of the rows that match, in catalogue
+       order, with the total riding along as a window over the same filtered
+       set. It touches no picture, no licence and no content-level subquery, so
+       it is a plain join, a sort and a limit.
+
+       Phase two projects the summary columns for those rows only. The picture
+       lookup and the two EXISTS subqueries inside EFFECTIVE_LEVEL_SQL then run
+       once per row of the page instead of once per row of the catalogue: at
+       1,200 configurations that is 20 lateral joins instead of 1,200.
+
+       MATERIALIZED is what keeps the phases apart; without it the planner is
+       free to inline the CTE and run the lateral join over the whole table
+       again. A page past the end returns no rows at all, and then the total is
+       read on its own rather than reported as zero. */
+    const order = 'b.name, vm.name, py.model_year DESC, t.name';
+    const rows = await this.db.query<SummaryRow & { total_count: string }>(
+      `WITH page AS MATERIALIZED (
+         SELECT vc.id, row_number() OVER (ORDER BY ${order}) AS rn, count(*) OVER () AS total_count
+         ${BASE_FROM} ${clause}
+         ORDER BY ${order}
+         LIMIT $${params.length + 1} OFFSET $${params.length + 2}
+       )
+       SELECT ${SUMMARY_COLUMNS}, page.total_count
+       ${BASE_FROM} ${SUMMARY_JOINS} ${IMAGE_JOIN}
+       JOIN page ON page.id = vc.id
+       ORDER BY page.rn`,
       [...params, q.take, q.skip],
     );
-    return { items: rows.map(toSummary), total: total[0].n, take: q.take, skip: q.skip };
+    const total = rows.length
+      ? Number(rows[0].total_count)
+      : (
+          await this.db.query<{ n: number }>(
+            `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
+            params,
+          )
+        )[0].n;
+    /* The price band cannot narrow anything: a configuration carries an amount in
+       its own market's currency, and a band would have to add EGP to EUR to mean
+       anything. The response says the band was not applied instead of returning an
+       empty list that would read as "nothing matches". */
+    return {
+      items: rows.map(toSummary),
+      total,
+      take: q.take,
+      skip: q.skip,
+      priceFilterIgnored: Boolean(q.price),
+    };
   }
 
   async one(id: string): Promise<VehicleDetail> {
@@ -125,12 +293,10 @@ export class VehiclesService {
               d.length_mm, d.width_mm, d.height_mm, d.wheelbase_mm, d.curb_weight_kg, d.cargo_volume_l, d.fuel_tank_l,
               ds.name AS source_name, ds.url AS source_url, ds.retrieved_at AS source_retrieved
        ${BASE_FROM}
-       JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-       JOIN engines e ON e.id = ec.engine_id
-       JOIN transmissions tr ON tr.id = vc.transmission_id
-       JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+       ${SUMMARY_JOINS}
        LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
+       ${IMAGE_JOIN}
        WHERE vc.id = $1`,
       [id],
     );

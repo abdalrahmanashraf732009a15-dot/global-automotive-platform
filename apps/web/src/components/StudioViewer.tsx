@@ -3,7 +3,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseInitialLod } from '@/lib/lod-policy';
 import { isWebGLAvailable } from '@/lib/webgl';
 import { loadGlb } from '@/lib/glb-loader';
-import { DEFAULT_CAMERA_PRESETS, resolveCamera, type CameraPresetCode } from '@/lib/camera-presets';
+import {
+  DEFAULT_CAMERA_PRESETS,
+  refitCamera,
+  resolveCamera,
+  type CameraPresetCode,
+} from '@/lib/camera-presets';
 import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
 
 declare global {
@@ -105,6 +110,12 @@ type Props = {
     copied: string;
     measuring: string;
     canvasHint: string;
+    /** Shown when the model itself could not be fetched or parsed. */
+    loadFailed: string;
+    /** Shown when the environment map failed but the car still renders. */
+    envFailed: string;
+    /** Shown beside the interior presets when the model has no interior geometry. */
+    noInterior: string;
     webglUnavailable: string;
     contextLost: string;
     /** Localised names for the fallback camera presets, keyed by preset code. */
@@ -149,6 +160,15 @@ export default function StudioViewer({ labels }: Props) {
   const [progress, setProgress] = useState<number | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [bounds, setBounds] = useState<AssetBounds | null>(null);
+  const boundsRef = useRef<AssetBounds | null>(null);
+  const fittedRef = useRef(false);
+  /* The aspect the current fit was computed for. The canvas is sized by the
+     renderer, so the first fit can land before the stage's final CSS size exists
+     (a phone stage whose height comes from aspect-ratio), and a fit computed for
+     the wrong aspect leaves the car small. The render loop refits when it drifts. */
+  const fitAspectRef = useRef(0);
+  const fitRef = useRef<() => void>(() => {});
+  const presetRef = useRef<CameraPresetCode>('360');
   const [presetCode, setPresetCode] = useState<CameraPresetCode>('360');
   const [copied, setCopied] = useState(false);
   const [measureOn, setMeasureOn] = useState(false);
@@ -160,6 +180,19 @@ export default function StudioViewer({ labels }: Props) {
   // bumped when the renderer+scene are created: makes the model-load effect
   // deterministic instead of relying on the 1s stats re-render to notice
   const [rendererReady, setRendererReady] = useState(0);
+  // The environment map is optional for rendering and mandatory for looking right:
+  // without it the body renders almost black (measured), so its failure is shown.
+  const [envError, setEnvError] = useState(false);
+  // Whether the model in the manifest has interior geometry at all. The interior
+  // camera presets are only offered when it does, because a camera that moves into
+  // a shell with nothing inside is a control that pretends to be a feature.
+  const [hasInterior, setHasInterior] = useState(false);
+  const hydrated = useRef(false);
+  /* The stats line ("coupe Low: 5,450 tris, load 933 ms, 1 fps") is developer telemetry:
+     it names LOD levels, triangle counts and frame rates to a visitor. Behind ?debug=1
+     (or NEXT_PUBLIC_STUDIO_DEBUG=1) it stays available for the measurement work. */
+  const [debug, setDebug] = useState(false);
+  const wroteOnce = useRef(false);
 
   const R = useRef<{
     THREE?: Three;
@@ -169,6 +202,8 @@ export default function StudioViewer({ labels }: Props) {
     controls?: import('three/examples/jsm/controls/OrbitControls.js').OrbitControls;
     sun?: import('three').DirectionalLight;
     car?: import('three').Group;
+    /* The box the camera fits: measured from the loaded meshes, not the manifest. */
+    fitBounds?: AssetBounds;
     paintMats: import('three').MeshPhysicalMaterial[];
     origWheelNodes: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
@@ -213,6 +248,7 @@ export default function StudioViewer({ labels }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     setMeasureOn(q.get('measure') === '1');
+    setDebug(q.get('debug') === '1' || process.env.NEXT_PUBLIC_STUDIO_DEBUG === '1');
     const l = q.get('lod');
     if (l === '0' || l === '1' || l === '2') {
       setLodSel(Number(l));
@@ -249,6 +285,7 @@ export default function StudioViewer({ labels }: Props) {
     let onVis: (() => void) | null = null;
     (async () => {
       const THREE = await import('three');
+      R.current.THREE = THREE;
       const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
       const el = mount.current;
       if (!el || disposed) return;
@@ -386,12 +423,26 @@ export default function StudioViewer({ labels }: Props) {
             geometries: rnd.info.memory.geometries,
             textures: rnd.info.memory.textures,
             ready: R.current.tff > 0 ? 1 : 0,
+
             loads: R.current.loads,
             inFlight: R.current.inFlight,
           };
           setStats(
             `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
+        }
+        /* One fit as soon as both the canvas and the model's bounds exist: the
+           bounds can arrive before the renderer is built, so a single effect on
+           the bounds alone would run too early and never again. */
+        if (R.current.camera && boundsRef.current) {
+          const a = stageAspectRef.current();
+          const drift =
+            Math.abs(a - fitAspectRef.current) > 0.015 * Math.max(a, fitAspectRef.current);
+          if (!fittedRef.current || drift) {
+            fittedRef.current = true;
+            fitAspectRef.current = a;
+            fitRef.current();
+          }
         }
         raf = requestAnimationFrame(tick);
       };
@@ -454,6 +505,44 @@ export default function StudioViewer({ labels }: Props) {
   useEffect(() => {
     R.current.model = model;
   }, [model]);
+
+  // The configuration lives in the query string, so a design survives a reload, a Back
+  // and a link sent to someone else. replaceState, so it adds no history entries.
+  useEffect(() => {
+    if (!hydrated.current) return;
+    if (!wroteOnce.current) {
+      wroteOnce.current = true;
+      return;
+    }
+    const q = new URLSearchParams(window.location.search);
+    q.set('v', model);
+    q.set('p', String(paint));
+    q.set('w', wheels);
+    q.set('e', env);
+    q.set('q', quality);
+    q.set('l', String(lodSel));
+    window.history.replaceState(null, '', `${window.location.pathname}?${q.toString()}`);
+  }, [model, paint, wheels, env, quality, lodSel]);
+
+  // Read that configuration once, after the device policy has picked its defaults and
+  // before anything writes the URL back.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const v = q.get('v');
+    if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001') setModel(v);
+    const p = Number(q.get('p'));
+    if (Number.isInteger(p) && p >= 0 && p < PAINTS.length) setPaint(p);
+    const w = q.get('w');
+    if (w === 'original' || w === 'aero' || w === 'spoke') setWheels(w);
+    const e = q.get('e');
+    if (e === 'studio' || e === 'outdoor') setEnv(e);
+    const qq = q.get('q');
+    if (qq === 'auto' || qq === 'low' || qq === 'medium' || qq === 'high') setQuality(qq);
+    const l = q.get('l');
+    if (l === 'auto' || l === '0' || l === '1' || l === '2')
+      setLodSel(l === 'auto' ? 'auto' : Number(l));
+    hydrated.current = true;
+  }, []);
 
   // ---------- quality application ----------
   useEffect(() => {
@@ -584,6 +673,54 @@ export default function StudioViewer({ labels }: Props) {
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;
+      /* The declared box in the manifest and the model on screen are not the same
+         size: the viewer normalises every model to the same longest side. Meshes only,
+         so a ground plane, a light or an empty cannot stretch the box the camera
+         frames. This box is what the fit measures from now on. */
+      const meshBox = new THREE.Box3();
+      car.updateMatrixWorld(true);
+      /* The box the camera frames is the car, not everything in the file. A mesh
+         counts when the visitor can see it, when its name is not the ground, the
+         shadow or the body shell, and when it has height to be part of a car at all
+         (measured: the shadow plane is 2.64 x 0 x 4.6 against a 1.37 x 0.84 x 3.3
+         body, and Box3 counts hidden children). */
+      const shown = (o: import('three').Object3D) => {
+        let n: import('three').Object3D | null = o;
+        while (n && n !== car) {
+          if (!n.visible) return false;
+          n = n.parent;
+        }
+        return true;
+      };
+      const debug = new URLSearchParams(window.location.search).has('debug');
+      const rows: { n: string; s: number[]; v: boolean; in: boolean }[] = [];
+      car.traverse((o) => {
+        const m = o as import('three').Mesh;
+        if (!m.isMesh || !m.geometry) return;
+        const bb = new THREE.Box3().setFromObject(m);
+        const size = bb.getSize(new THREE.Vector3());
+        const kept =
+          shown(m) && size.y >= 0.2 && !/shadow|ground|plane|floor|body_shell/i.test(m.name);
+        if (debug)
+          rows.push({
+            n: m.name || '(noname)',
+            s: [size.x, size.y, size.z].map((v) => Number(v.toFixed(2))),
+            v: shown(m),
+            in: kept,
+          });
+        if (kept) meshBox.union(bb);
+      });
+      if (debug) console.log('FITBOX', JSON.stringify(rows));
+      if (!meshBox.isEmpty()) {
+        const mn = meshBox.min;
+        const mx = meshBox.max;
+        R.current.fitBounds = {
+          min: [mn.x, mn.y, mn.z],
+          max: [mx.x, mx.y, mx.z],
+          size: [mx.x - mn.x, mx.y - mn.y, mx.z - mn.z],
+        };
+      }
+      fitRef.current();
       scene.add(car);
       R.current.loads += 1;
       R.current.inFlight = Math.max(0, R.current.inFlight - 1);
@@ -669,7 +806,10 @@ export default function StudioViewer({ labels }: Props) {
       const { THREE, scene } = R.current;
       if (!THREE || !scene) return;
       const { RGBELoader } = await import('three/examples/jsm/loaders/RGBELoader.js');
-      const res = window.innerWidth >= 768 ? '2k' : '1k';
+      /* 1k on every screen: the environment map is blurred reflections behind a
+         tone-mapped body, and the 2k file is 6.4 MB against 1.6 MB for a difference
+         that was not visible at 1440 px (measured: same frame, see the phase E report). */
+      const res = '1k';
       const file =
         env === 'studio'
           ? `photo_studio_01_${res}.hdr`
@@ -687,7 +827,11 @@ export default function StudioViewer({ labels }: Props) {
       scene.environmentIntensity = 0.9;
       R.current.envTex?.dispose();
       R.current.envTex = tex;
-    })().catch((e) => console.error('hdri load failed', e));
+      setEnvError(false);
+    })().catch((e) => {
+      setEnvError(true);
+      console.error('hdri load failed', e);
+    });
     return () => {
       cancelled = true;
     };
@@ -762,19 +906,64 @@ export default function StudioViewer({ labels }: Props) {
         .detail;
       const { camera, controls } = R.current;
       if (!camera || !controls || !detail) return;
-      const [x, y, z] = detail.position;
       const [tx, ty, tz] = detail.target;
-      camera.position.set(x, y, z);
+      const fov = typeof detail.fov === 'number' ? detail.fov : camera.fov;
+      const b = boundsRef.current;
+      /* A stored row fixes the angle; the distance is refitted to this stage so the
+         car fills it instead of sitting small in the middle. */
+      const fitted = b
+        ? refitCamera(
+            { position: detail.position as [number, number, number], target: [tx, ty, tz], fov },
+            b,
+            stageAspect(),
+          )
+        : { position: detail.position as [number, number, number], target: [tx, ty, tz], fov };
+      camera.fov = fitted.fov;
+      camera.updateProjectionMatrix();
+      camera.position.set(fitted.position[0], fitted.position[1], fitted.position[2]);
       controls.target.set(tx, ty, tz);
-      if (typeof detail.fov === 'number') {
-        camera.fov = detail.fov;
-        camera.updateProjectionMatrix();
-      }
       controls.update();
     };
     window.addEventListener('gap:preset', onPreset);
     return () => window.removeEventListener('gap:preset', onPreset);
   }, []);
+
+  /* The stage's own aspect ratio, read from the live canvas. */
+  const stageAspect = useCallback(() => {
+    const el = R.current.renderer?.domElement;
+    if (!el || !el.clientHeight) return 16 / 9;
+    return el.clientWidth / el.clientHeight;
+  }, []);
+  /* The render loop runs inside an effect that closes over refs, not over this
+     callback, so the loop reads the aspect through a ref. */
+  const stageAspectRef = useRef(stageAspect);
+
+  /* Frame the model so it fills a constant share of the stage, whatever the model's
+     size and whatever the stage's shape. Runs when the model's bounds arrive and on
+     every resize; a stored camera row still wins over this when the visitor picks it. */
+  const fitCamera = useCallback(
+    (code: CameraPresetCode = presetRef.current) => {
+      const { camera, controls } = R.current;
+      const b = R.current.fitBounds ?? boundsRef.current;
+      if (!camera || !controls || !b) return false;
+      const preset =
+        DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];
+      const aspect = stageAspect();
+      const cam = refitCamera(resolveCamera(preset, b, undefined, aspect), b, aspect);
+      /* A car is bottom heavy in frame: the sills and the near wheel project below the
+         box centre while the roof leaves air above it, so aiming at the centre cut the
+         bumper at the bottom edge. Camera and aim drop together into the body. */
+      const drop = b.size[1] * 0.12;
+      camera.position.set(cam.position[0], cam.position[1] - drop, cam.position[2]);
+      controls.target.set(cam.target[0], cam.target[1] - drop, cam.target[2]);
+      camera.fov = cam.fov;
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      controls.update();
+      return true;
+    },
+    [stageAspect],
+  );
 
   // Phase A: the manifest gives the model's bounding box, so the six named presets work
   // even for a model that has no camera_presets rows yet. The database rows, when they
@@ -786,7 +975,10 @@ export default function StudioViewer({ labels }: Props) {
         const v = findVehicle(m, model);
         if (!alive || !v) return;
         const lvl = effLod === 0 || effLod === 1 ? effLod : 2;
-        setBounds(lodFor(v, lvl).bounds);
+        const lod = lodFor(v, lvl);
+        setBounds(lod.bounds);
+        boundsRef.current = lod.bounds;
+        setHasInterior(lod.nodes.some((n) => n.role === 'interior'));
       })
       .catch(() => setBounds(null));
     return () => {
@@ -794,13 +986,55 @@ export default function StudioViewer({ labels }: Props) {
     };
   }, [model, effLod]);
 
-  const sel = { padding: '4px 8px', borderRadius: 6, border: '1px solid #94a3b8' } as const;
+  /* The stage changes size when the window does (and the stage is the whole width
+     of a phone), so the renderer is resized with it and the camera refits. Without
+     this the canvas kept the size it was born with. */
+  useEffect(() => {
+    const el = mount.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => {
+      const { renderer } = R.current;
+      if (!renderer) return;
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h);
+      const cam = R.current.camera;
+      if (cam) {
+        cam.aspect = w / h;
+        cam.updateProjectionMatrix();
+      }
+      fitCamera();
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fitCamera]);
+
+  /* Fit whenever the bounds change (a different model, a different LOD). */
+  useEffect(() => {
+    if (!bounds) return;
+    boundsRef.current = bounds;
+    /* The canvas may not exist yet when the bounds arrive, so the flag records
+       whether the fit actually happened; the render loop retries until it does. */
+    fittedRef.current = fitCamera();
+  }, [bounds, fitCamera]);
+
+  useEffect(() => {
+    fitRef.current = () => fitCamera();
+    stageAspectRef.current = stageAspect;
+  }, [fitCamera, stageAspect]);
+
+  const sel = {
+    padding: '4px 8px',
+    borderRadius: 'var(--gap-radius-sm)',
+    border: '1px solid var(--gap-line-strong)',
+  } as const;
   /* The fallback presets sit on the light page beside the selects, so they take the
      same control styling as those selects rather than the dark panel's button look. */
   const presetBtn = {
     ...sel,
-    background: '#fff',
-    color: '#0f172a',
+    background: 'var(--gap-surface)',
+    color: 'var(--gap-fg)',
     font: 'inherit',
     fontSize: '0.85rem',
     cursor: 'pointer',
@@ -808,38 +1042,56 @@ export default function StudioViewer({ labels }: Props) {
   const posterSrc = `/models/poster-${model}.webp`;
 
   return (
-    <div>
+    <div className="studio-viewer">
       {!labels.storedPresets && (
         <ul className="preset-list" data-camera-presets="fallback">
-          {DEFAULT_CAMERA_PRESETS.map((p) => (
-            <li key={p.code}>
-              <button
-                type="button"
-                style={{
-                  ...presetBtn,
-                  borderColor: presetCode === p.code ? '#e23a0b' : '#94a3b8',
-                  opacity: bounds ? 1 : 0.5,
-                }}
-                data-preset={p.code}
-                data-kind={p.kind}
-                aria-pressed={presetCode === p.code}
-                disabled={!bounds}
-                onClick={() => {
-                  setPresetCode(p.code);
-                  if (!bounds) return;
-                  const cam = resolveCamera(p, bounds);
-                  window.dispatchEvent(
-                    new CustomEvent('gap:preset', {
-                      detail: { position: cam.position, target: cam.target, fov: cam.fov },
-                    }),
-                  );
-                }}
-              >
-                {p.code === '360' ? '360' : (labels.presetCodes[p.code] ?? p.code)}
-              </button>
-            </li>
-          ))}
+          {DEFAULT_CAMERA_PRESETS.map((p) => {
+            /* Interior views exist only for a model that has interior geometry, and no
+               preset does anything once the model itself failed to load. */
+            const unavailable =
+              !bounds || Boolean(loadError) || (p.kind === 'interior' && !hasInterior);
+            return (
+              <li key={p.code}>
+                <button
+                  type="button"
+                  style={{
+                    ...presetBtn,
+                    /* Identity tokens, not literals: the selected preset used to be
+                       painted with the previous red. */
+                    borderColor:
+                      presetCode === p.code ? 'var(--gap-accent-text)' : 'var(--gap-line-strong)',
+                    opacity: unavailable ? 0.5 : 1,
+                  }}
+                  data-preset={p.code}
+                  data-kind={p.kind}
+                  aria-pressed={presetCode === p.code}
+                  disabled={unavailable}
+                  aria-describedby={
+                    p.kind === 'interior' && !hasInterior ? 'studio-no-interior' : undefined
+                  }
+                  onClick={() => {
+                    setPresetCode(p.code);
+                    presetRef.current = p.code;
+                    if (unavailable) return;
+                    const cam = resolveCamera(p, bounds);
+                    window.dispatchEvent(
+                      new CustomEvent('gap:preset', {
+                        detail: { position: cam.position, target: cam.target, fov: cam.fov },
+                      }),
+                    );
+                  }}
+                >
+                  {p.code === '360' ? '360' : (labels.presetCodes[p.code] ?? p.code)}
+                </button>
+              </li>
+            );
+          })}
         </ul>
+      )}
+      {!labels.storedPresets && !hasInterior && (
+        <p id="studio-no-interior" className="note" data-no-interior="1">
+          {labels.noInterior}
+        </p>
       )}
       {progress !== null && (
         <p data-load-progress={Math.round(progress * 100)}>
@@ -848,87 +1100,111 @@ export default function StudioViewer({ labels }: Props) {
       )}
       {loadError && (
         <p data-load-error="1" role="alert">
-          {loadError}
+          {labels.loadFailed}{' '}
+          <span className="note" dir="ltr" style={{ fontSize: 13 }}>
+            ({loadError})
+          </span>
         </p>
       )}
-      <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 12 }}>
-        <label>
-          {labels.model}{' '}
-          <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
-            <option value="coupe">{labels.coupe}</option>
-            <option value="suv">{labels.suv}</option>
-            <option value="test_sport_001">{labels.testSport}</option>
-            <option value="test_suv_001">{labels.testSuv}</option>
-          </select>
-        </label>
-        <label>
-          {labels.paint}{' '}
-          <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
-            {PAINTS.map((p, i) => (
-              <option key={p.key} value={i}>
-                {labels.paints[p.key] ?? p.key}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {labels.wheels}{' '}
-          <select style={sel} value={wheels} onChange={(e) => setWheels(e.target.value as Wheels)}>
-            <option value="original">{labels.wheelOriginal}</option>
-            <option value="aero">{labels.wheelAero}</option>
-            <option value="spoke">{labels.wheelSpoke}</option>
-          </select>
-        </label>
-        <label>
-          {labels.env}{' '}
-          <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
-            <option value="studio">{labels.envStudio}</option>
-            <option value="outdoor">{labels.envOutdoor}</option>
-          </select>
-        </label>
-        <label>
-          {labels.quality}{' '}
-          <select
-            style={sel}
-            value={quality}
-            onChange={(e) => setQuality(e.target.value as Quality)}
-          >
-            <option value="auto">{labels.qAuto}</option>
-            <option value="low">{labels.qLow}</option>
-            <option value="medium">{labels.qMedium}</option>
-            <option value="high">{labels.qHigh}</option>
-          </select>
-        </label>
-        <label>
-          {labels.lod}{' '}
-          <select
-            style={sel}
-            value={String(lodSel)}
-            onChange={(e) => setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))}
-          >
-            <option value="auto">{labels.lodAuto}</option>
-            {([0, 1, 2] as const).map((n) => (
-              <option key={n} value={n}>
-                {[labels.qHigh, labels.qMedium, labels.qLow][n]}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <aside className="studio-panel" aria-label={labels.paint}>
+        <div className="studio-fields">
+          <label>
+            {labels.model}{' '}
+            <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
+              <option value="coupe">{labels.coupe}</option>
+              <option value="suv">{labels.suv}</option>
+              <option value="test_sport_001">{labels.testSport}</option>
+              <option value="test_suv_001">{labels.testSuv}</option>
+            </select>
+          </label>
+          <label>
+            {labels.paint}{' '}
+            <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+              {PAINTS.map((p, i) => (
+                <option key={p.key} value={i}>
+                  {labels.paints[p.key] ?? p.key}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {labels.wheels}{' '}
+            <select
+              style={sel}
+              value={wheels}
+              onChange={(e) => setWheels(e.target.value as Wheels)}
+            >
+              <option value="original">{labels.wheelOriginal}</option>
+              <option value="aero">{labels.wheelAero}</option>
+              <option value="spoke">{labels.wheelSpoke}</option>
+            </select>
+          </label>
+          <label>
+            {labels.env}{' '}
+            <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
+              <option value="studio">{labels.envStudio}</option>
+              <option value="outdoor">{labels.envOutdoor}</option>
+            </select>
+          </label>
+          <label>
+            {labels.quality}{' '}
+            <select
+              style={sel}
+              value={quality}
+              onChange={(e) => setQuality(e.target.value as Quality)}
+            >
+              <option value="auto">{labels.qAuto}</option>
+              <option value="low">{labels.qLow}</option>
+              <option value="medium">{labels.qMedium}</option>
+              <option value="high">{labels.qHigh}</option>
+            </select>
+          </label>
+          <label>
+            {labels.lod}{' '}
+            <select
+              style={sel}
+              value={String(lodSel)}
+              onChange={(e) =>
+                setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))
+              }
+            >
+              <option value="auto">{labels.lodAuto}</option>
+              {([0, 1, 2] as const).map((n) => (
+                <option key={n} value={n}>
+                  {[labels.qHigh, labels.qMedium, labels.qLow][n]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </aside>
       {glState === null ? (
         <>
           <div
+            className="studio-stage"
             ref={mount}
             role="img"
             aria-label={labels.viewerLabel}
             tabIndex={0}
             onKeyDown={onCanvasKey}
-            style={{ width: '100%', height: 420, borderRadius: 12, overflow: 'hidden' }}
           />
           <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
-          <p aria-live="polite" dir="ltr">
-            {busy ? labels.loading : stats} — {labels.active}: {level}
-          </p>
+          {envError && (
+            <p role="status" data-env-error="1">
+              {labels.envFailed}
+            </p>
+          )}
+          {/* A failed load has no stats to report; the old "0 tris" line read as a claim. */}
+          {!loadError && busy && (
+            <p aria-live="polite" dir="ltr">
+              {labels.loading}
+            </p>
+          )}
+          {!loadError && !busy && debug && (
+            <p aria-live="polite" dir="ltr" data-debug-stats="1">
+              {stats} — {labels.active}: {level}
+            </p>
+          )}
         </>
       ) : (
         <div data-testid="studio-webgl-fallback">

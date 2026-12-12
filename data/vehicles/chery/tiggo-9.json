@@ -12,13 +12,13 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     },
     {
-      "url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
-      "retrieved_at": "2026-12-12",
+      "url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-13",
       "publisher": "Chery Egypt / GB Auto",
-      "publisher_type": "official Egypt market brochure"
+      "publisher_type": "official Egypt market brochure linked from the current model page"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The brochure lists one PHEV configuration with a single value column, and the model page's spec table also has one column, so there is no trim split. Height (1,741 mm) and the 20-inch alloy wheels come from the brochure because the page's Dimensions tab does not publish height.",
   "variants": [
     {
       "name": "PHEV",
@@ -70,6 +70,20 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Battery tab: Capacity (kWh) 19.43",
           "unit": "kWh"
+        },
+        "height_mm": {
+          "value": 1741,
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Dimensions: Height (mm) 1741; the model page's Dimensions tab lists length, width, wheelbase, tank and cargo but no height.",
+          "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 20,
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Exterior: Alloy Wheels 20''.",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -90,7 +104,6 @@
         "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "height_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -101,7 +114,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "power_hp",
         "boot_capacity_l"
@@ -112,6 +124,78 @@
           "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
           "retrieved_at": "2026-12-10",
           "evidence": "ABS (Antilock Braking System) S"
+        },
+        {
+          "value": "وسائد أمامية وجانبية وستائرية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: Driver & Passenger Airbags, Front Side Airbags and Curtain Airbags are S."
+        },
+        {
+          "value": "ABS وEBD وESP وHHC وHDC وEPB وAuto Hold",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: ABS, EBD, ESP, HHC, HDC, EPB and AVH (Auto Vehicle Hold) are S."
+        },
+        {
+          "value": "TPMS وحساسات ركن أمامية وخلفية ورؤية محيطية 360° ومرآة داخلية إلكترونية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: TPMS, Rear Parking Sensors, Front Parking Sensors, 360-degree Surround View Monitor and ECM (Electrochromic Rear-view Mirror) are S."
+        },
+        {
+          "value": "TJA وFCW وAEB وLDW وLKA وBSW وRCW وتحكم بالضوء العالي",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: TJA, FCW, AEB, LDW, LKA, BSW, RCW and HBC (High Beam Control) are S."
+        },
+        {
+          "value": "مقاعد جلد أمامية بتدفئة وتهوية ومقعد سائق كهربائي بدعم قطني وذاكرة ومقعد راكب كهربائي",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Interior: Leather Seats, Front Heated Seats, Front Ventilated Seats, Powered Driver Seat + Lumbar Support, Memory Driver Seat and Powered Passenger Seat are S."
+        },
+        {
+          "value": "تكييف أوتوماتيكي مزدوج المناطق وفتحات تكييف خلفية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Interior: Automatic A/C - Dual Zone and Rear Air Vents are S."
+        },
+        {
+          "value": "شاشة عدادات 10.25 بوصة وشاشة ترفيه 15.6 بوصة وApple CarPlay وAndroid Auto لاسلكيًا وتحكم صوتي و8 سماعات",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Interior and Entertainment: Cluster Screen 10.25 inch, Infotainment Screen 15.6 inch, wireless Apple CarPlay/Android Auto, Voice Control and Speakers 8 are S."
+        },
+        {
+          "value": "سقف بانورامي وزجاج خصوصية وشاحن لاسلكي وباب خلفي كهربائي",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Convenience: Panoramic Sunroof, Privacy Glass, Wireless Cellphone Charger and Powered Tailgate are S."
+        },
+        {
+          "value": "مقابض أبواب مخفية ومرايا كهربائية بتدفئة وطيّ",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Exterior: Hidden Door Handle, Auto Folding Side Mirrors and Heated Side Mirrors are S."
+        },
+        {
+          "value": "مصابيح LED أمامية وخلفية وDRL وإضاءة داخلية متعددة الألوان",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Lighting Package: LED Headlamps, Rear (LED) Taillights, DRL (LED) and Multicolor Ambient Lighting are S."
+        },
+        {
+          "value": "تعليق خلفي متعدد الوصلات",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Suspension: Front McPherson, Rear Multi-link."
+        },
+        {
+          "value": "مثبت سرعة ذكي ودخول بدون مفتاح وتشغيل عن بعد",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Convenience: Smart Cruise Control, Keyless Entry, Smart Key (Start/Stop Button) and Remote Engine Starter are S."
         }
       ]
     }

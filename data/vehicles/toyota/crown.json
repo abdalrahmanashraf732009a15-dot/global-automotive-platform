@@ -95,6 +95,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Tires Size: 225/55/R19",
           "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 25.5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel Efficiency: 25.5 KM/L"
         }
       },
       "unavailable": [],
@@ -114,7 +120,6 @@
         "width_with_mirrors_mm",
         "wheelbase_mm",
         "seats",
-        "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
@@ -209,6 +214,18 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 18 KM/L",
           "unit": "km/L"
+        },
+        "tyre_size": {
+          "value": "225/45R21",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires Size: 225/45/R21"
+        },
+        "drivetrain": {
+          "value": "كلي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "All wheel drive"
         }
       },
       "unavailable": [],
@@ -223,7 +240,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
@@ -236,7 +252,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "ground_clearance_mm",
         "battery_kwh"
       ]

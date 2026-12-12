@@ -23,7 +23,7 @@ describe('vehicles', () => {
     expect(res.body.items).toHaveLength(5);
     for (const v of res.body.items) {
       expect(v.contentLevel).toBe(1);
-      expect(v.verificationStatus).toBe('verified');
+      expect(v.verificationStatus).toBe('unverified');
     }
   });
 
@@ -301,10 +301,11 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
     }
 
     // The second record stores 2, which is what its own evidence allows.
+    // 0010 refuses a verified row that names no reviewer, so this one names it.
     await db.query(
-      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status)
-       VALUES ($1,$2,$3,$4,$5,true,2,'verified')`,
-      [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain],
+      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, verified_by, verified_at)
+       VALUES ($1,$2,$3,$4,$5,true,2,'verified',$6,now())`,
+      [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain, ids.user],
     );
 
     // One licensed model, fitted to generation A with no trim restriction.

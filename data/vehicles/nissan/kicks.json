@@ -80,6 +80,30 @@
           "retrieved_at": "2026-12-10",
           "evidence": "215/60 R17",
           "unit": "in"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall Length, mm: 4,365"
+        },
+        "width_body_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall Width without mirrors, mm: 1,800"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Seating capacity: 5"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel Tank Capacity, L: 45"
         }
       },
       "unavailable": [],
@@ -95,12 +119,8 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -180,6 +200,30 @@
           "retrieved_at": "2026-12-10",
           "evidence": "215/60 R17",
           "unit": "in"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall Length, mm: 4,365"
+        },
+        "width_body_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall Width without mirrors, mm: 1,800"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Seating capacity: 5"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel Tank Capacity, L: 45"
         }
       },
       "unavailable": [],
@@ -195,12 +239,8 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",
@@ -280,6 +320,30 @@
           "retrieved_at": "2026-12-10",
           "evidence": "225/45 R19",
           "unit": "in"
+        },
+        "length_mm": {
+          "value": 4365,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall Length, mm: 4,365"
+        },
+        "width_body_mm": {
+          "value": 1800,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall Width without mirrors, mm: 1,800"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Seating capacity: 5"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fuel Tank Capacity, L: 45"
         }
       },
       "unavailable": [],
@@ -295,12 +359,8 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
-        "fuel_tank_l",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "boot_capacity_l",

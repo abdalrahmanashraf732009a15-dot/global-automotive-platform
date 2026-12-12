@@ -33,8 +33,10 @@ export type VehiclePhotoInfo = {
   height: number;
 };
 
-/** What a photo is looked up by: the car itself, not the row that holds it. */
-export type VehicleIdentity = { make: string; model: string; year: number };
+/** What a photo is looked up by: the car itself, not the row that holds it. A
+ *  record that states no model year has no key to look up, so it resolves to no
+ *  photograph rather than to another car's picture. */
+export type VehicleIdentity = { make: string; model: string; year: number | null };
 
 const DIR = '/images/vehicles/ai';
 const W = 1400;

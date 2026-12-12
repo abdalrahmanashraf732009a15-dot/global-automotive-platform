@@ -373,7 +373,10 @@ export interface Generations {
   model_id: string;
   name: string | null;
   sort_order: Generated<number | null>;
-  start_year: number;
+  /**
+   * First model year of the generation, when the record states one. NULL means it does not.
+   */
+  start_year: number | null;
   updated_at: Generated<Timestamp>;
 }
 
@@ -565,7 +568,10 @@ export interface ProductionYears {
   id: Generated<string>;
   is_facelift: Generated<boolean>;
   market_id: string;
-  model_year: number;
+  /**
+   * The model year the record publishes. NULL means the record states none; the car is still catalogue-eligible.
+   */
+  model_year: number | null;
   notes: string | null;
   production_end: Timestamp | null;
   production_start: Timestamp | null;
@@ -680,7 +686,10 @@ export interface Trims {
   code: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
-  name: string;
+  /**
+   * The trim name the record publishes. NULL means the record names none; the car is still catalogue-eligible.
+   */
+  name: string | null;
   production_year_id: string;
   sort_order: Generated<number | null>;
   status: Generated<PublishStatus>;
@@ -754,15 +763,24 @@ export interface Vehicle3dModels {
 }
 
 export interface VehicleConfigurations {
-  acceleration_0_100_s: number | null;
+  /**
+   * Seconds, 0-100 km/h, as the source record states it. NULL means the record states none.
+   */
+  acceleration_0_100_s: Numeric | null;
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
   drivetrain_id: string;
   engine_configuration_id: string;
   id: Generated<string>;
   is_default: Generated<boolean>;
+  /**
+   * The figure the source record states, in price_currency. NULL means the record states none.
+   */
   price_amount: Numeric | null;
   price_currency: string | null;
+  /**
+   * starting_price | list_price | price_on_request. NULL means the record does not classify a price.
+   */
   price_type: string | null;
   source_id: string | null;
   transmission_id: string;

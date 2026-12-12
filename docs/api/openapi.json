@@ -1612,10 +1612,14 @@
             "type": "string"
           },
           "year": {
-            "type": "number"
+            "type": "number",
+            "nullable": true,
+            "description": "The model year the record publishes. Null when the record states none."
           },
           "trim": {
-            "type": "string"
+            "type": "string",
+            "nullable": true,
+            "description": "The trim name the record publishes. Null when the record names none."
           },
           "bodyStyle": {
             "type": "string",
@@ -1791,10 +1795,14 @@
             "type": "string"
           },
           "year": {
-            "type": "number"
+            "type": "number",
+            "nullable": true,
+            "description": "The model year the record publishes. Null when the record states none."
           },
           "trim": {
-            "type": "string"
+            "type": "string",
+            "nullable": true,
+            "description": "The trim name the record publishes. Null when the record names none."
           },
           "bodyStyle": {
             "type": "string",

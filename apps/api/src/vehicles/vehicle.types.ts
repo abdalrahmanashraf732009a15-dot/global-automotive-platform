@@ -6,8 +6,22 @@ export class VehicleSummary {
   @ApiProperty() makeSlug!: string;
   @ApiProperty() model!: string;
   @ApiProperty() modelSlug!: string;
-  @ApiProperty() year!: number;
-  @ApiProperty() trim!: string;
+  /* The model year and the trim name the record publishes. Both are nullable in
+     the schema (migration 0007): a record that states no year, or names no trim,
+     stays in the catalogue and carries null here. Null is not a default year and
+     not an empty name; the client prints its dash and the API never invents one. */
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'The model year the record publishes. Null when the record states none.',
+  })
+  year!: number | null;
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'The trim name the record publishes. Null when the record names none.',
+  })
+  trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
   @ApiProperty({ example: 'US', description: 'Market the specification is published for' })
   market!: string;

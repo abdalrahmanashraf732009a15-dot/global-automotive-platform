@@ -79,12 +79,39 @@ This is a sequencing recommendation, not a merge: no branch was merged, and merg
 
 ---
 
+### 3.3 Hosted CI: the runs exist, and they are red
+
+The repository is public, so GitHub Actions is free on it and hosted runs do happen: **677 runs** are recorded on it as of 2026-12-12 11:20 EET. Every M0 branch has a run, triggered by its push.
+
+| Branch                               | Run         | State at 11:20 EET |
+| ------------------------------------ | ----------- | ------------------ |
+| `chore/db-constraints-fix`           | 48943632967 | completed, failure |
+| `chore/ci-gates`                     | 48943925592 | completed, failure |
+| `perf/api-hardening`                 | 48944108989 | completed, failure |
+| `perf/web-lighthouse`                | 48944307712 | completed, failure |
+| `test/api-coverage`                  | 48944498945 | completed, failure |
+| `infra/neon-free`                    | 48954793679 | completed, failure |
+| `infra/vercel-preview`               | 48954796266 | in progress        |
+| `infra/r2-storage`                   | 48954797692 | in progress        |
+| `docs/adr-m0`                        | 48954551868 | completed, failure |
+| `feat/db-schema-v2`                  | 48955100530 | completed, failure |
+| `feat/vdv-system`                    | 48954797895 | in progress        |
+| `feat/license-policy`                | 48954693047 | completed, failure |
+| `feat/3d-studio-foundation`          | 48955859593 | in progress        |
+| `docs/m0-final-report` (this branch) | 48956908552 | queued             |
+
+The hosted API suite agrees with the local one: on #167's run, **`Lint, format, types` and `API tests with coverage gate (80 %)` passed**, while the web build, admin e2e, database and axe/Lighthouse jobs failed. That is the same picture §3.1 gives locally — the detail-500 and the stale contract are what break the API job on the other branches.
+
+One correction this report makes to its own sources: the WP1.2 report (`chore/ci-gates`, #164) states that no GitHub Actions result exists for this work because the account's Actions allowance is spent until January. That is wrong — the repository is public and Actions is free on it. The WP1.2 report carries the same wrong sentence on its own branch; correcting it there is not part of this PR.
+
+---
+
 ## 4. Package findings
 
 ### WP1 — the four foundation PRs and the one that carries the repair
 
 - **#163** repairs the constraint suite after migration 0008 deliberately dropped the 0003 spec-block triggers. The owner's decision (12 Dec) was that the removal is intentional and the tests follow it, not the triggers. The suite goes back to 87 rows (86 calls + 1 direct row); the six tests that used to assert the 0003 rule now assert the 0008 rule (a second trim may share a spec block; the same car row twice is still refused). Precision note from the branch: 0008 drops **two** triggers, not three — the "3" in the earlier report was the number of tests left without a result row.
-- **#164** measures the eight CI jobs locally and adds two missing gates: `pnpm check:contrast` in `quality`, and `pnpm --filter @gap/db test:mutations` in `database`. It also records that **no GitHub Actions result exists for any of this work**: the account's included Actions allowance is spent until the January reset, so every state in that report is a local run of the same command. The repository has one workflow, `.github/workflows/ci.yml`, with 8 jobs; there is no `verify.yml`, and `pnpm verify` is not the whole gate set (it runs lint, format, typecheck, test, contrast, licences — not the build, bundle budget, axe, Lighthouse, e2e or compose).
+- **#164** measures the eight CI jobs locally and adds two missing gates: `pnpm check:contrast` in `quality`, and `pnpm --filter @gap/db test:mutations` in `database`. It also records that every state in that report is a local run of the same command. Its stated reason — that the account's Actions allowance is spent — is **wrong, and corrected here**: the repository is public, so Actions is free on it, and the repository carries 677 hosted runs. What is true is narrower: none of that branch's own jobs had a hosted result when it measured. Hosted runs were triggered for every M0 branch afterwards, and §3.3 records their state. The repository has one workflow, `.github/workflows/ci.yml`, with 8 jobs; there is no `verify.yml`, and `pnpm verify` is not the whole gate set (it runs lint, format, typecheck, test, contrast, licences — not the build, bundle budget, axe, Lighthouse, e2e or compose).
 - **#165** rewrites the catalogue page as one statement in two phases (page ids first, summary columns for those rows only), adds the read indexes, and sets the cache policy through HTTP `Cache-Control` plus a small in-process interceptor — NestJS has no `@Cache` decorator and the repo has no cache-manager dependency, so nothing was invented. Measurements ran against PGlite, so the before/after pairs are comparable but the absolute numbers are not production numbers.
 - **#166** loads the four catalogue card pictures lazily and declares the Arabic face only on Arabic pages. `next/image` was measured and rejected: with default settings the optimiser re-encodes to WebP/AVIF (forbidden by the owner's format rule), and forcing the source format makes Next serve JPEG bytes under `image/apng`; importing it also added 5 kB to first-load JS against a gate already over its limit. The `/[locale]` route stays at 122 kB against a 114 kB limit — 14 gate breaches before and after, unchanged by this branch.
 - **#167** raises API coverage to 97.6 % lines / 90.2 % branches with contract tests for vehicles, auth and admin, fixes the detail-500, and regenerates `openapi.json`. It is the branch §3.2 depends on.
@@ -137,19 +164,19 @@ So 13 of the 16 records carry no recorded commercial-use permission, and the who
 
 ## 5. What was not done, and why
 
-| Item                                                                     | Why                                                                                                                    |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| Merge, deploy, tag, force-push, push to `main`                           | Forbidden by the owner's rules for this order; every branch is open and untouched                                      |
-| `gh release` / bundle as a release asset                                 | A release creates a tag, and tags are forbidden; the bundle stays outside git                                          |
-| The bundle committed to git                                              | The order says the bundle is not committed; only the report and its SHA are                                            |
-| `chore/db-types-refresh` (regenerating `db-types.ts` for the whole repo) | Decided as a separate PR; still pending. WP5's hand edit covers only what VDV needed                                   |
-| Running `infra/neon/schema.sql` on a Postgres server                     | No server in this programme; the file is generated, not proven                                                         |
-| R2 signing against a bucket                                              | No bucket and no credential in this programme                                                                          |
-| Creating the Neon or Vercel project                                      | Owner steps; both need his account and his decision                                                                    |
-| Clearing the image licence debt                                          | Owner decision; editing an existing licence record is forbidden by the order                                           |
-| 14 of the studio's 20 features                                           | Declared M8                                                                                                            |
-| Making the data verified                                                 | Requires two independent sources per value; the trail records the gap rather than inventing levels                     |
-| GitHub Actions results                                                   | The account's included Actions allowance is spent until the January reset; all states in this programme are local runs |
+| Item                                                                     | Why                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Merge, deploy, tag, force-push, push to `main`                           | Forbidden by the owner's rules for this order; every branch is open and untouched                                                                                                                                                    |
+| `gh release` / bundle as a release asset                                 | A release creates a tag, and tags are forbidden; the bundle stays outside git                                                                                                                                                        |
+| The bundle committed to git                                              | The order says the bundle is not committed; only the report and its SHA are                                                                                                                                                          |
+| `chore/db-types-refresh` (regenerating `db-types.ts` for the whole repo) | Decided as a separate PR; still pending. WP5's hand edit covers only what VDV needed                                                                                                                                                 |
+| Running `infra/neon/schema.sql` on a Postgres server                     | No server in this programme; the file is generated, not proven                                                                                                                                                                       |
+| R2 signing against a bucket                                              | No bucket and no credential in this programme                                                                                                                                                                                        |
+| Creating the Neon or Vercel project                                      | Owner steps; both need his account and his decision                                                                                                                                                                                  |
+| Clearing the image licence debt                                          | Owner decision; editing an existing licence record is forbidden by the order                                                                                                                                                         |
+| 14 of the studio's 20 features                                           | Declared M8                                                                                                                                                                                                                          |
+| Making the data verified                                                 | Requires two independent sources per value; the trail records the gap rather than inventing levels                                                                                                                                   |
+| Hosted CI results                                                        | The runs exist and they are red (§3.3): at 11:20 EET on 12 Dec, 9 of the 14 branches had completed with failure, 4 were still running and this branch's run was queued. A green hosted run needs #167 to land and the rest to rebase |
 
 ---
 

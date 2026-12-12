@@ -28,7 +28,7 @@ Status: 13 work-package PRs open against `feat/vision-phase-a` (#163–#175) plu
 3. **The data is not verified yet, and the report says so:** 889 rows audited, 0 verified, 0 possible, 889 unknown. The trail records the gap instead of inventing levels.
 4. **Licence debt is now visible:** none of the 16 records in `docs/licenses/images.json` carries a `licenseType`; 5 say `commercialUseAllowed: UNKNOWN`, 8 have no such field at all, and one record covers 54 car files. The new CI gate prints this debt on every run and fails only with `--strict`.
 5. **The studio has 6 of 20 features**, not 7 — the interior view shows an empty shell because the models carry no cabin, so it is declared not working. Wheels work on the two test models only; spoiler and body kit are browser-drawn shapes, labelled on the page. `/[locale]/studio` is 113 kB against a 113 kB limit.
-6. **No GitHub Actions result exists for any of this.** The account's Actions allowance is spent until the January reset; every state here is a local run of the same command.
+6. **Hosted CI runs exist for every branch, and they are red.** The repository is public, so Actions is free on it; the claim that the account's Actions allowance was spent is wrong. At 11:20 EET on 12 Dec: 9 of the 14 branches had a completed run with failure, 4 were still running and this PR's run was queued. On #167's run, `Lint, format, types` and `API tests with coverage gate (80 %)` passed while the web build, admin e2e, database and axe/Lighthouse jobs failed — the same picture the local run gives.
 
 ### Constraints verified
 
@@ -45,7 +45,7 @@ Status: 13 work-package PRs open against `feat/vision-phase-a` (#163–#175) plu
 
 - Owner: landing order (#167 first), the licence question, the two DRAFT ADRs, studio interior funding, Neon region
 - Supervisor: bundle-budget decision (`/[locale]` 122 kB vs 114 kB), the `db-types.ts` refresh PR, branch protection
-- January: the Actions allowance, for the first hosted CI run
+- Hosted CI: a green run on the 14 branches (9 red, 4 in progress, 1 queued at 11:20 EET). #167's hosted API suite is already green; the rest follows the landing order above
 
 ### Full report
 

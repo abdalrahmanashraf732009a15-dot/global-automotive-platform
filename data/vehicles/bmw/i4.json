@@ -78,13 +78,6 @@
           "evidence": "Curb weight in kg 4: 2,290",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 470,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 470 - 1,290",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 3.9,
           "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
@@ -142,9 +135,23 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "i4 M50 xDrive": {
+        "status": "published_range",
+        "min_value": 470,
+        "max_value": 1290,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 470 - 1,290"
+      }
+    }
+  }
 }

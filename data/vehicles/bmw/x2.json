@@ -90,13 +90,6 @@
           "evidence": "Curb weight in kg 5: 1,645",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 515,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 515–1,400",
-          "unit": "L"
-        },
         "top_speed_kph": {
           "value": 213,
           "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
@@ -165,7 +158,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
@@ -182,5 +176,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "X2 sDrive18i M Sport": {
+        "status": "published_range",
+        "min_value": 515,
+        "max_value": 1400,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 515–1,400"
+      }
+    }
+  }
 }

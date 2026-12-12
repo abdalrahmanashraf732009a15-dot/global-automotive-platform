@@ -83,13 +83,6 @@
           "evidence": "Curb weight in kg 4: 2,675",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 750,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 750–2,120",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 4.7,
           "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
@@ -165,7 +158,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
@@ -182,5 +176,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "X7 M60i xDrive": {
+        "status": "published_range",
+        "min_value": 750,
+        "max_value": 2120,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 750–2,120"
+      }
+    }
+  }
 }

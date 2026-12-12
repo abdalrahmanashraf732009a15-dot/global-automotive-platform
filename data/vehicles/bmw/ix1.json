@@ -78,13 +78,6 @@
           "evidence": "Curb weight in kg 4: 1,940",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 490,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 490 –1,495",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 8.6,
           "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
@@ -148,9 +141,23 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "iX1 eDrive20": {
+        "status": "published_range",
+        "min_value": 490,
+        "max_value": 1495,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 490 –1,495"
+      }
+    }
+  }
 }

@@ -90,13 +90,6 @@
           "evidence": "Fuel capacity in l | 54",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 540,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l | 540–1,600",
-          "unit": "L"
-        },
         "top_speed_kph": {
           "value": 215,
           "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
@@ -148,7 +141,8 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh",
-        "power_ps"
+        "power_ps",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
@@ -177,6 +171,17 @@
       "variants": [
         "sDrive18i"
       ]
+    },
+    "luggage_capacity_ranges": {
+      "sDrive18i": {
+        "status": "published_range",
+        "min_value": 540,
+        "max_value": 1600,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l | 540–1,600"
+      }
     }
   }
 }

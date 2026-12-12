@@ -78,13 +78,6 @@
           "evidence": "Curb weight in kg 4: 2,360",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 520,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 520–1,750",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 4.9,
           "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
@@ -148,7 +141,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
@@ -165,5 +159,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "iX3 50 xDrive": {
+        "status": "published_range",
+        "min_value": 520,
+        "max_value": 1750,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 520–1,750"
+      }
+    }
+  }
 }

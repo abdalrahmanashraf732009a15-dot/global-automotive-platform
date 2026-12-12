@@ -90,13 +90,6 @@
           "evidence": "Curb weight in kg 3: 1,690",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 300,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 300–385",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 8.2,
           "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
@@ -164,7 +157,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
@@ -181,5 +175,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "420i Convertible": {
+        "status": "published_range",
+        "min_value": 300,
+        "max_value": 385,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 300–385"
+      }
+    }
+  }
 }

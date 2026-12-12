@@ -103,13 +103,6 @@
           "evidence": "Fuel capacity in l | 83",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 580,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l | 580 - 1,530",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 4.3,
           "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
@@ -164,7 +157,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     },
@@ -257,13 +251,6 @@
           "evidence": "Fuel capacity in l | 83",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 580,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l | 580 - 1,530",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 5.4,
           "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
@@ -313,7 +300,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
@@ -330,5 +318,27 @@
       "superseded_variants": 2,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "M60i xDrive": {
+        "status": "published_range",
+        "min_value": 580,
+        "max_value": 1530,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l | 580 - 1,530"
+      },
+      "xDrive40i M Sport": {
+        "status": "published_range",
+        "min_value": 580,
+        "max_value": 1530,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l | 580 - 1,530"
+      }
+    }
+  }
 }

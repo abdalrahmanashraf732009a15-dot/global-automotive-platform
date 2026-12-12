@@ -90,13 +90,6 @@
           "evidence": "Curb weight in kg 3: 1,625",
           "unit": "kg"
         },
-        "boot_capacity_l": {
-          "value": 380,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-m-135/bmw-1-series-m-automobile-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage capacity in l: 380–1,200",
-          "unit": "L"
-        },
         "acceleration_0_100_kph_s": {
           "value": 4.9,
           "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-m-135/bmw-1-series-m-automobile-technical-data.html",
@@ -164,9 +157,23 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "unavailable_reason": {}
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "M135 xDrive": {
+        "status": "published_range",
+        "min_value": 380,
+        "max_value": 1200,
+        "unit": "L",
+        "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-m-135/bmw-1-series-m-automobile-technical-data.html",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity in l: 380–1,200"
+      }
+    }
+  }
 }

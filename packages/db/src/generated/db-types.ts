@@ -40,6 +40,8 @@ export type PublishStatus = 'archived' | 'draft' | 'in_review' | 'published';
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
+export type VdvStatus = 'possible' | 'unknown' | 'verified';
+
 export type VerificationStatus =
   'deprecated' | 'in_review' | 'rejected' | 'unverified' | 'verified';
 
@@ -833,6 +835,18 @@ export interface VehicleSpecifications {
   verification_status: Generated<VerificationStatus>;
 }
 
+export interface VerificationAudit {
+  at: Generated<Timestamp>;
+  confidence_level: number | null;
+  id: Generated<string>;
+  new_status: VdvStatus;
+  old_status: VdvStatus | null;
+  reason: string | null;
+  record_id: string;
+  reviewer: string | null;
+  table_name: string;
+}
+
 export interface DB {
   articles: Articles;
   asset_licenses: AssetLicenses;
@@ -900,4 +914,5 @@ export interface DB {
   vehicle_models: VehicleModels;
   vehicle_slot_options: VehicleSlotOptions;
   vehicle_specifications: VehicleSpecifications;
+  verification_audit: VerificationAudit;
 }

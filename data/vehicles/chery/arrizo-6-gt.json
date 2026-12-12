@@ -10,12 +10,18 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/Arrizo_6_GTbrochure_2026-02-05_130351.853106.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure linked from the current model page"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The model page's spec table carries no trim name. Its contents match the LUXURY column of the brochure the same page offers for download (2026-02-05): 360-degree surround view, front side airbags, power sunroof, 10.25-inch cluster touch screen, automatic A/C, powered driver seat, cabin ambient lighting, auto light sensor, offline voice recognition and 6 speakers, where COMFORT has a rear-view camera, no side airbags, manual A/C, no sunroof and 4 speakers. COMFORT is not shown by the current page and is not recorded as a variant. Neither the page nor the brochure publishes tyre size, curb weight or ground clearance.",
   "variants": [
     {
-      "name": "1.5 Turbo",
+      "name": "Luxury",
       "fields": {
         "power_hp": {
           "value": 145,
@@ -230,6 +236,60 @@
           "source_url": "https://chery-eg.com/en/car/arrizo-6-gt",
           "retrieved_at": "2026-12-12",
           "evidence": "Drive Mode Select"
+        },
+        {
+          "value": "شاشة عدادات ولمس 10.25 بوصة",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Interior: 10.25\" Cluster Touch Screen S; brochure p. 12 Interior marks it S in both trims."
+        },
+        {
+          "value": "مقاعد جلد وعجلة قيادة جلدية متعددة الوظائف",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Interior: Leather Seat S and Multi-Function Leather Steering Wheel S."
+        },
+        {
+          "value": "ناقل حركة Shift By Wire وتكييف أوتوماتيكي ومقعد سائق كهربائي",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Interior: SBW (Shift-By-Wire) Transmission Control S, Auto A/C S, Powered Driver Seat S; brochure p. 12 marks automatic A/C and powered driver seat in the LUXURY column only."
+        },
+        {
+          "value": "فتحات تكييف خلفية وإضاءة داخلية محيطة",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Interior: Rear Air Vents S and Cabin Ambient Lighting S; brochure p. 12 marks ambient lighting LUXURY only."
+        },
+        {
+          "value": "زجاج خصوصية خلفي ومرايا كهربائية بتدفئة وطيّ",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Exterior: Rear Privacy Glass S, Electrical Adjustable, Heating & Folding Side Mirrors S."
+        },
+        {
+          "value": "مصابيح LED أمامية وخلفية وDRL",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Lighting: LED Headlamps S, Rear (LED) Taillights S, DRL S."
+        },
+        {
+          "value": "Apple CarPlay وAndroid Auto لاسلكيًا وست سماعات وتعرّف صوتي دون اتصال",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Entertainment: Wireless Apple CarPlay / Android Auto S, speakers 6, Offline Voice Recognition S; brochure p. 12 marks 6 speakers and voice recognition LUXURY only."
+        },
+        {
+          "value": "سقف كهربائي وحساس إضاءة تلقائي وأوضاع قيادة",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Convenience: Power Sunroof S, Auto Light Sensor S, Drive Mode Select S; brochure p. 12 marks sunroof and light sensor LUXURY only."
+        },
+        {
+          "value": "رؤية محيطية 360° بدل الكاميرا الخلفية",
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Safety: 360° Surround View Monitor S and no rear-view camera row; brochure p. 11 marks 360-degree monitor LUXURY only and the rear-view camera COMFORT only."
         }
       ]
     }

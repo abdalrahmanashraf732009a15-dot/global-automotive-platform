@@ -122,6 +122,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 200 KM",
           "unit": "km/h"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Seating Capacity: 5"
         }
       },
       "unavailable": [],
@@ -139,7 +145,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "fuel_tank_l",
-        "seats",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
         "model_year",
@@ -266,6 +271,18 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 200 KM",
           "unit": "km/h"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: E-CVT"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Seating Capacity: 5"
         }
       },
       "unavailable": [],
@@ -279,12 +296,10 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
         "fuel_tank_l",
-        "seats",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
         "model_year",
@@ -410,6 +425,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "13.1 KM/L",
           "unit": "km/L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.lexus.com.sa/en/vehicles/nx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Seating Capacity: 5"
         }
       },
       "unavailable": [],
@@ -427,7 +448,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "fuel_tank_l",
-        "seats",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
         "top_speed_kph",

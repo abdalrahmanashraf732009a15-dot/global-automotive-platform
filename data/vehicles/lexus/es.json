@@ -290,6 +290,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "Seating Capacity : 5"
+        },
+        "transmission": {
+          "value": "E-CVT",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: E-CVT"
         }
       },
       "unavailable": [],
@@ -303,7 +309,6 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",

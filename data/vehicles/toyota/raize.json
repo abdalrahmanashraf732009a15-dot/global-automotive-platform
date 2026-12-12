@@ -108,6 +108,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Consumption: 21.1 Km/L",
           "unit": "km/L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "5 Passengers (including Driver)"
         }
       },
       "unavailable": [],
@@ -125,7 +131,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
@@ -232,6 +237,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Consumption: 20.6 Km/L",
           "unit": "km/L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "5 Passengers (including Driver)"
         }
       },
       "unavailable": [],
@@ -249,7 +260,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "wheelbase_mm",
-        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",

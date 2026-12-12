@@ -4,9 +4,9 @@ Programme: VISION Order 005 — the M0 foundation, eight work packages (WP1–WP
 Generated: 2026-12-12 (Africa/Cairo).
 Branch: `docs/m0-final-report`, cut from `origin/feat/vision-phase-a` at `e5693392`.
 Pull request: this branch, base `feat/vision-phase-a`.
-State: 13 work-package PRs open (#163–#175) plus this one. **0 merges, 0 deploys, 0 tags, no secret.**
+State: 13 work-package PRs open (#163–#175), plus #176 (the generated-types refresh) and this one. **0 merges, 0 deploys, 0 tags, no secret.**
 
-خلاصة بالعربي: الأمر 005 اتقسم 8 حزم. سبع حزم منهم بقت PRs مفتوحة على `feat/vision-phase-a` (13 PR: #163–#175)، والحزمة الثامنة هي التقرير ده. القياس الحقيقي بيقول إن **#167 لوحده أخضر في `verify`**، والباقي من WP1 واقعين على عيب واحد في الفرع الأساسي: `GET /vehicles/:id` بيرجع 500 لأن join الصور (`img`) ناقص، و`docs/api/openapi.json` قديم. الحل الوحيد اللي مرفوع للتسليم: **#167 يدخل الأول، وبعدين الباقي يعمل rebase عليه**. باقي الحزم مسلّمة بنتائج مقاسة (WP2 بنية تحتية، WP3 ستاشر ADR، WP4 سكيما موحدة اتأكدت على PGlite، WP5 نظام تحقق بـ889 صف، WP6 سياسة تراخيص وبوابة CI، WP7 استوديو 6 من 20 خاصية شغالة). مفيش merge ولا deploy ولا tag ولا سر. الحزمة (bundle) مش متلتزمة في git؛ الـsha بتاعها متلتزم في `docs/reports/m0-bundle-sha256.txt`.
+خلاصة بالعربي: الأمر 005 اتقسم 8 حزم. سبع حزم منهم بقت PRs مفتوحة على `feat/vision-phase-a` (13 PR: #163–#175، وكمان #176 لتحديث أنواع قاعدة البيانات)، والحزمة الثامنة هي التقرير ده. القياس الحقيقي بيقول إن **#167 لوحده أخضر في `verify`**، والباقي من WP1 واقعين على عيب واحد في الفرع الأساسي: `GET /vehicles/:id` بيرجع 500 لأن join الصور (`img`) ناقص، و`docs/api/openapi.json` قديم. الحل الوحيد اللي مرفوع للتسليم: **#167 يدخل الأول، وبعدين الباقي يعمل rebase عليه**. باقي الحزم مسلّمة بنتائج مقاسة (WP2 بنية تحتية، WP3 ستاشر ADR، WP4 سكيما موحدة اتأكدت على PGlite، WP5 نظام تحقق بـ889 صف، WP6 سياسة تراخيص وبوابة CI، WP7 استوديو 6 من 20 خاصية شغالة). مفيش merge ولا deploy ولا tag ولا سر. الحزمة (bundle) مش متلتزمة في git؛ الـsha بتاعها متلتزم في `docs/reports/m0-bundle-sha256.txt`.
 
 ---
 
@@ -44,7 +44,7 @@ Commit ids below are the branch heads measured on 2026-12-12 (`git log --oneline
 | WP7   | 3D studio foundation                                      | `feat/3d-studio-foundation` | #175    | `b1007415`  | `apps/web/src/components/studio/*`, `apps/web/src/data/3d/models.json`                            |
 | WP8   | This report, the delivery note and the bundle             | `docs/m0-final-report`      | this PR | —           | this file, `m0-program-delivery.md`, `scripts/bundle-evidence-m0.sh`                              |
 
-All 13 are open against `feat/vision-phase-a` (read from the repository's pull-request list, 2026-12-12 11:08 +02:00). None is merged.
+All 14 are open against `feat/vision-phase-a` (#163–#175 and #176; read from the repository's pull-request list, 2026-12-12 11:20 +02:00). None is merged.
 
 ---
 
@@ -169,7 +169,7 @@ So 13 of the 16 records carry no recorded commercial-use permission, and the who
 | Merge, deploy, tag, force-push, push to `main`                           | Forbidden by the owner's rules for this order; every branch is open and untouched                                                                                                                                                    |
 | `gh release` / bundle as a release asset                                 | A release creates a tag, and tags are forbidden; the bundle stays outside git                                                                                                                                                        |
 | The bundle committed to git                                              | The order says the bundle is not committed; only the report and its SHA are                                                                                                                                                          |
-| `chore/db-types-refresh` (regenerating `db-types.ts` for the whole repo) | Decided as a separate PR; still pending. WP5's hand edit covers only what VDV needed                                                                                                                                                 |
+| `chore/db-types-refresh` (regenerating `db-types.ts` for the whole repo) | **Delivered as #176** on 12 Dec (`8b487cb` + `e12d0c5`, 9 files, +292/−36). The generated file was stale before it: `start_year`/`model_year`/`trims.name` were non-nullable and `acceleration_0_100_s` was `number`. Regenerated from the branch's own chain; the web and API now carry `null` and show — in both languages, with no default year. WP5's hand edit covered only what VDV needed                                                                                                                                                 |
 | Running `infra/neon/schema.sql` on a Postgres server                     | No server in this programme; the file is generated, not proven                                                                                                                                                                       |
 | R2 signing against a bucket                                              | No bucket and no credential in this programme                                                                                                                                                                                        |
 | Creating the Neon or Vercel project                                      | Owner steps; both need his account and his decision                                                                                                                                                                                  |
@@ -193,7 +193,7 @@ So 13 of the 16 records carry no recorded commercial-use permission, and the who
 
 1. Landing order: #167 first, then rebase the rest (§3.2).
 2. `/[locale]` bundle budget: 122 kB against a 114 kB limit; `/[locale]/studio` 113 kB against 113 kB. Raise the limits or split the routes.
-3. The `db-types.ts` refresh PR.
+3. #176, the `db-types.ts` refresh — delivered 12 Dec, waiting to be reviewed.
 4. Branch protection on `main` and `feat/vision-phase-a` — still not enabled.
 
 ---

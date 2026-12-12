@@ -1,6 +1,6 @@
 ## 📦 M0 delivery — Order 005 (8 work packages)
 
-Status: 13 work-package PRs open against `feat/vision-phase-a` (#163–#175) plus this one. **No merge. No deploy. No tag. No secret. The bundle is not in git.**
+Status: 13 work-package PRs open against `feat/vision-phase-a` (#163–#175), plus #176 (the generated-types refresh) and this one. **No merge. No deploy. No tag. No secret. The bundle is not in git.**
 
 ### The PRs
 
@@ -44,7 +44,7 @@ Status: 13 work-package PRs open against `feat/vision-phase-a` (#163–#175) plu
 ### Waiting on
 
 - Owner: landing order (#167 first), the licence question, the two DRAFT ADRs, studio interior funding, Neon region
-- Supervisor: bundle-budget decision (`/[locale]` 122 kB vs 114 kB), the `db-types.ts` refresh PR, branch protection
+- Supervisor: bundle-budget decision (`/[locale]` 122 kB vs 114 kB), review of #176 (`db-types.ts` refresh, delivered 12 Dec), branch protection
 - Hosted CI: a green run on the 14 branches (9 red, 4 in progress, 1 queued at 11:20 EET). #167's hosted API suite is already green; the rest follows the landing order above
 
 ### Full report

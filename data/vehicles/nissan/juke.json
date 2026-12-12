@@ -15,120 +15,6 @@
   "catalog_note": null,
   "variants": [
     {
-      "name": "Acenta",
-      "fields": {
-        "engine_description": {
-          "value": "999 سم³",
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250"
-        },
-        "displacement_cc": {
-          "value": 999,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250",
-          "unit": "cc"
-        },
-        "power_hp": {
-          "value": 115,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250",
-          "unit": "hp"
-        },
-        "power_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250"
-        },
-        "torque_nm": {
-          "value": 200,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250",
-          "unit": "Nm"
-        },
-        "torque_basis": {
-          "value": "engine",
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250"
-        },
-        "drivetrain": {
-          "value": "أمامي",
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Type Petrol Engine size / Displacement 999 No. of cylinders 3 Maximum Torque (Nm/rpm) 200 /1,750-3750 Wheels Driven Front-Wheel Drive (FWD) Maximum Power (hp/rpm) 115 / 5,250"
-        },
-        "length_mm": {
-          "value": 4210,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
-          "unit": "mm"
-        },
-        "width_body_mm": {
-          "value": 1800,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
-          "unit": "mm"
-        },
-        "height_mm": {
-          "value": 1593,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
-          "unit": "mm"
-        },
-        "wheelbase_mm": {
-          "value": 2636,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
-          "unit": "mm"
-        },
-        "boot_capacity_l": {
-          "value": 422,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Capacity (litres) 46 Kerb Weight (kg) 1243 Luggage volume (litres) 422 Overall length (mm) 4210 Overall width (mm) 1800 Overall height (mm) 1593 Wheelbase (mm) 2636 Ground Clearance (mm) 172",
-          "unit": "L"
-        }
-      },
-      "unavailable": [],
-      "not_recorded": [
-        "body_style",
-        "fuel_type",
-        "electrification",
-        "displacement_l",
-        "cylinders",
-        "power_ps",
-        "torque_front_nm",
-        "torque_rear_nm",
-        "transmission",
-        "transmission_code",
-        "drivetrain_code",
-        "width_with_mirrors_mm",
-        "fuel_tank_l",
-        "seats",
-        "fuel_consumption_km_per_l",
-        "kerb_weight_kg",
-        "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency",
-        "tyre_size",
-        "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
-      ]
-    },
-    {
       "name": "Tekna",
       "fields": {
         "engine_description": {
@@ -240,10 +126,60 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "19” Aero Alloy Wheel",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "19” Aero Alloy Wheel"
+        },
+        {
+          "value": "10 Premium Speakers (BOSE)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "10 Premium Speakers (BOSE)"
+        },
+        {
+          "value": "12.3” Digital Dashboard",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "12.3” Digital Dashboard"
+        },
+        {
+          "value": "Wireless Charger",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wireless Charger"
+        },
+        {
+          "value": "Blind Spot Warning + Lane Departure Prevention",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Blind Spot Warning + Lane Departure Prevention"
+        },
+        {
+          "value": "Forward Emergency Brake + Rear Cross Traffic Alert",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Forward Emergency Brake + Rear Cross Traffic Alert"
+        },
+        {
+          "value": "6 Airbags (DR & AS, Side, and Curtain)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "6 Airbags (DR & AS, Side, and Curtain)"
+        },
+        {
+          "value": "Black - Cloth Seats",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Black - Cloth Seats"
+        }
       ]
     },
     {
-      "name": "Tekna N.Design",
+      "name": "N-Design",
       "fields": {
         "engine_description": {
           "value": "999 سم³",
@@ -354,6 +290,56 @@
         "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "19” Black Akari Alloy Wheel",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "19” Black Akari Alloy Wheel"
+        },
+        {
+          "value": "Personalized Interior with “Icon” Yellow Alcantara",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Personalized Interior with “Icon” Yellow Alcantara"
+        },
+        {
+          "value": "10 Premium Speakers (BOSE)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "10 Premium Speakers (BOSE)"
+        },
+        {
+          "value": "12.3” Digital Dashboard",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "12.3” Digital Dashboard"
+        },
+        {
+          "value": "Wireless Charger",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wireless Charger"
+        },
+        {
+          "value": "Blind Spot Warning + Lane Departure Prevention",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Blind Spot Warning + Lane Departure Prevention"
+        },
+        {
+          "value": "Forward Emergency Brake + Rear Cross Traffic Alert",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Forward Emergency Brake + Rear Cross Traffic Alert"
+        },
+        {
+          "value": "6 Airbags (DR & AS, Side, and Curtain)",
+          "source_url": "https://en.nissan.com.eg/vehicles/new/juke/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "6 Airbags (DR & AS, Side, and Curtain)"
+        }
       ]
     }
   ],
@@ -368,6 +354,10 @@
       ],
       "superseded_variants": 3,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "removed Acenta (not in the current official Egyptian lineup), renamed Tekna N.Design to N-Design, added per-grade equipment"
     }
   ]
 }

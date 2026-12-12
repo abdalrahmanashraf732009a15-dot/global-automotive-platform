@@ -141,16 +141,58 @@
       ],
       "equipment": [
         {
-          "value": "TPMS",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "TPMS (Tire Pressure Monitoring System) • ‫ﻧﻈﺎم ﻣﺮاﻗﺒﺔ ﺿﻐﻂ اﻟﻬﻮاء ﻓﻲ اﻹﻃﺎرات‬ Multifunction Steering Wheel • ‫ﻋﺠﻠﺔ ﻗﻴﺎدة ﻣﺘﻌﺪدة اﻟﻮﻇﺎﺋﻒ‬"
+          "value": "Airbags: 4",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: 4"
         },
         {
-          "value": "شاشة 14.1 بوصة",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine Immobilizer • ‫ﻧﻈﺎم ﻣﺎﻧﻊ ﻟﻠﺴﺮﻗﺔ‬ Infotainment 14.1\" Touch Screen ‫ ﺑﻮﺻﺔ ﻣﻠﻮﻧﺔ ﺗﻌﻤﻞ ﺑﺎﻟﻠﻤﺲ‬14.1 ‫ﺷﺎﺷﺔ ﻋﺮض‬"
+          "value": "Wireless Charger: No",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wireless Charger: No"
+        },
+        {
+          "value": "Virtual Cockpit: No",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Virtual Cockpit: No"
+        },
+        {
+          "value": "360 View Camera: No",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "360 View Camera: No"
+        },
+        {
+          "value": "6 Ways Power Adjustable Driver Seats: No",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "6 Ways Power Adjustable Driver Seats: No"
+        },
+        {
+          "value": "Auto Dimming Rear View Mirror: No",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto Dimming Rear View Mirror: No"
+        },
+        {
+          "value": "Infotainment Touch Screen: 14.1 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Infotainment Touch Screen: 14.1 Inch"
+        },
+        {
+          "value": "Electrical Sunroof: Panoramic",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electrical Sunroof: Panoramic"
+        },
+        {
+          "value": "Dual Zone Automatic AC: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dual Zone Automatic AC: Yes"
         }
       ]
     },
@@ -281,16 +323,58 @@
       ],
       "equipment": [
         {
-          "value": "TPMS",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "TPMS (Tire Pressure Monitoring System) • ‫ﻧﻈﺎم ﻣﺮاﻗﺒﺔ ﺿﻐﻂ اﻟﻬﻮاء ﻓﻲ اﻹﻃﺎرات‬ Multifunction Steering Wheel • ‫ﻋﺠﻠﺔ ﻗﻴﺎدة ﻣﺘﻌﺪدة اﻟﻮﻇﺎﺋﻒ‬"
+          "value": "Airbags: 6",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: 6"
         },
         {
-          "value": "شاشة 14.1 بوصة",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Engine Immobilizer • ‫ﻧﻈﺎم ﻣﺎﻧﻊ ﻟﻠﺴﺮﻗﺔ‬ Infotainment 14.1\" Touch Screen ‫ ﺑﻮﺻﺔ ﻣﻠﻮﻧﺔ ﺗﻌﻤﻞ ﺑﺎﻟﻠﻤﺲ‬14.1 ‫ﺷﺎﺷﺔ ﻋﺮض‬"
+          "value": "Wireless Charger: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wireless Charger: Yes"
+        },
+        {
+          "value": "Virtual Cockpit: 12.3 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Virtual Cockpit: 12.3 Inch"
+        },
+        {
+          "value": "360 View Camera: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "360 View Camera: Yes"
+        },
+        {
+          "value": "6 Ways Power Adjustable Driver Seats: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "6 Ways Power Adjustable Driver Seats: Yes"
+        },
+        {
+          "value": "Auto Dimming Rear View Mirror: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto Dimming Rear View Mirror: Yes"
+        },
+        {
+          "value": "Infotainment Touch Screen: 14.1 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Infotainment Touch Screen: 14.1 Inch"
+        },
+        {
+          "value": "Electrical Sunroof: Panoramic",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electrical Sunroof: Panoramic"
+        },
+        {
+          "value": "Dual Zone Automatic AC: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dual Zone Automatic AC: Yes"
         }
       ]
     }
@@ -306,6 +390,10 @@
       ],
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "added per-grade equipment from the on-page comparison table"
     }
   ]
 }

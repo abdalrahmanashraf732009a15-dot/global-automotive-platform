@@ -5767,10 +5767,15 @@ body:has(.hero) .top .inner {
     -webkit-mask-composite: add;
     mask-composite: add;
   }
+  /* The copy takes the reading side of the band, which is the container's inline
+     start and not its physical left: in Arabic the mirrored render puts the car
+     on the left, so a physical `left: 0` laid the headline and the search card
+     straight over the car. `inset-inline-start` resolves to left in English and
+     right in Arabic, which is where the picture leaves the air for it. */
   body:has(.hero) .hero-copy {
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     display: block;
     width: 460px;
     max-width: 460px;

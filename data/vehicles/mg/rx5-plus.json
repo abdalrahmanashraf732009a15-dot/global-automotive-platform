@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "جدول صفحة MG مصر ينشر جنوط وإطارات فئة Comfort فقط (18 بوصة و235/50 R18)؛ مقاس Luxury (19 بوصة/235/45 R19) غير منشور في نفس الجدول ويحتاج تأكيدًا من مصدر آخر.",
   "variants": [
     {
       "name": "COMFORT",
@@ -99,17 +99,16 @@
           "unit": "L"
         },
         "tyre_size": {
-          "value": "235/45R19",
+          "value": "235/50R18",
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 235/45 R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 235/50 R18 (جدول فئة Comfort)"
         },
         "wheel_size_in": {
-          "value": 19,
+          "value": 18,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 235/45 R19 ‫ﻣﻘﺎس اﻹﻃﺎرات‬",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims 18\" Alloy (جدول فئة Comfort)"
         }
       },
       "unavailable": [],

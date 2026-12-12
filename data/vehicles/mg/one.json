@@ -10,6 +10,12 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/08/MG-one-Brochure-1.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "MG Motor Egypt",
+      "publisher_type": "official two-grade brochure"
     }
   ],
   "catalog_note": "جنوط وإطارات STANDARD من جدول صفحة MG مصر (18 بوصة و225/55 R18)، وجنوط وإطارات LUXURY (19 بوصة و225/50 R19) من كتيّب MG One Luxury الرسمي.",
@@ -91,13 +97,6 @@
           "evidence": "Fuel Tank Capacity (L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Keyless Entry & Keyless Start/Stop Button • ‫ﻣﻔﺘﺎح ذﻛﻲ ﻟﺪﺧﻮل اﻟﺴﻴﺎرة وﺗﺸﻐﻴﻠﻬﺎ‬",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 336,
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage Capacity (L) 336/1120 (‫ﺳﻌﺔ اﻟﺸﻨﻄﺔ )ﻟﺘﺮ‬ Front /Rear Cupholders • ‫ﺣﺎﻣﻞ اﻛﻮاب اﻣﺎﻣﻲ و ﺧﻠﻔﻲ‬",
-          "unit": "L"
-        },
         "tyre_size": {
           "value": "225/55R18",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
@@ -136,7 +135,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "equipment": [
         {
@@ -284,13 +284,6 @@
           "evidence": "Fuel Tank Capacity (L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ Keyless Entry & Keyless Start/Stop Button • ‫ﻣﻔﺘﺎح ذﻛﻲ ﻟﺪﺧﻮل اﻟﺴﻴﺎرة وﺗﺸﻐﻴﻠﻬﺎ‬",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 336,
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage Capacity (L) 336/1120 (‫ﺳﻌﺔ اﻟﺸﻨﻄﺔ )ﻟﺘﺮ‬ Front /Rear Cupholders • ‫ﺣﺎﻣﻞ اﻛﻮاب اﻣﺎﻣﻲ و ﺧﻠﻔﻲ‬",
-          "unit": "L"
-        },
         "tyre_size": {
           "value": "225/50R19",
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
@@ -329,7 +322,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "equipment": [
         {
@@ -423,5 +417,27 @@
       "date": "2026-12-12",
       "change": "split equipment per grade from the on-page comparison table; Standard previously carried Luxury airbag and screen values"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "STANDARD": {
+        "status": "published_pair_configuration_unspecified",
+        "min_value": 336,
+        "max_value": 1120,
+        "unit": "L",
+        "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/08/MG-one-Brochure-1.pdf",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity (L): 336/1120; the table does not state seat configuration."
+      },
+      "LUXURY": {
+        "status": "published_pair_configuration_unspecified",
+        "min_value": 336,
+        "max_value": 1120,
+        "unit": "L",
+        "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity (L): 336/1120; the table does not state seat configuration."
+      }
+    }
+  }
 }

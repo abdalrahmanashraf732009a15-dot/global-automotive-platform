@@ -10,6 +10,12 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/04/RX5-Plus-Brochure-.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "MG Motor Egypt",
+      "publisher_type": "official two-grade brochure"
     }
   ],
   "catalog_note": "جنوط وإطارات COMFORT من جدول صفحة MG مصر (18 بوصة و235/50 R18)، وLUXURY (19 بوصة و235/45 R19) من كتيّب RX5 Plus Luxury الرسمي.",
@@ -91,13 +97,6 @@
           "evidence": "Fuel Tank Capacity (L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ 60/40 Split Folding Rear Seat • ‫ﻃﻲ ﻣﻨﻔﺼﻞ ﻟﻠﻤﻘﺎﻋﺪ اﻟﺨﻠﻔﻴﺔ‬",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 430,
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage Capacity (L) 430/1639 (‫ﺳﻌﺔ اﻟﺸﻨﻄﺔ )ﻟﺘﺮ‬ Angle Adjustable Rear Seat • ‫ﺗﻌﺪﻳﻞ زاوﻳﺔ اﻟﻤﻘﺎﻋﺪ اﻟﺨﻠﻔﻴﺔ‬",
-          "unit": "L"
-        },
         "tyre_size": {
           "value": "235/50R18",
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
@@ -136,7 +135,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "equipment": [
         {
@@ -272,13 +272,6 @@
           "evidence": "Fuel Tank Capacity (L) 55 (‫ﺳﻌﺔ ﺧﺰان اﻟﻮﻗﻮد )ﻟﺘﺮ‬ 60/40 Split Folding Rear Seat • ‫ﻃﻲ ﻣﻨﻔﺼﻞ ﻟﻠﻤﻘﺎﻋﺪ اﻟﺨﻠﻔﻴﺔ‬",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 430,
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage Capacity (L) 430/1639 (‫ﺳﻌﺔ اﻟﺸﻨﻄﺔ )ﻟﺘﺮ‬ Angle Adjustable Rear Seat • ‫ﺗﻌﺪﻳﻞ زاوﻳﺔ اﻟﻤﻘﺎﻋﺪ اﻟﺨﻠﻔﻴﺔ‬",
-          "unit": "L"
-        },
         "tyre_size": {
           "value": "235/45R19",
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
@@ -317,7 +310,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ],
       "equipment": [
         {
@@ -393,5 +387,27 @@
       "date": "2026-12-12",
       "change": "added per-grade equipment from the on-page comparison table"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "COMFORT": {
+        "status": "published_pair_configuration_unspecified",
+        "min_value": 430,
+        "max_value": 1639,
+        "unit": "L",
+        "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/04/RX5-Plus-Brochure-.pdf",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity (L): 430/1639; the table does not state seat configuration."
+      },
+      "LUXURY": {
+        "status": "published_pair_configuration_unspecified",
+        "min_value": 430,
+        "max_value": 1639,
+        "unit": "L",
+        "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/RX5-Plus-Brochure-luxury-compressed.pdf",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity (L): 430/1639; the table does not state seat configuration."
+      }
+    }
+  }
 }

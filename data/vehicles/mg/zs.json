@@ -91,13 +91,6 @@
           "evidence": "Fuel Tank Capacity (L) 48 3D Surrond Sound Audio Field •",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 495,
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Luggage Capacity (L) 495/1166 Speakers 6",
-          "unit": "L"
-        },
         "tyre_size": {
           "value": "215/50R17",
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
@@ -137,7 +130,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "boot_capacity_l"
       ]
     }
   ],
@@ -153,5 +147,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_ranges": {
+      "حسب الكتيّب": {
+        "status": "published_pair_configuration_unspecified",
+        "min_value": 495,
+        "max_value": 1166,
+        "unit": "L",
+        "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+        "retrieved_at": "2026-12-12",
+        "evidence": "Luggage capacity (L): 495/1166; the table does not state seat configuration."
+      }
+    }
+  }
 }

@@ -100,6 +100,18 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Drivetrain: Super Select 4WD",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/60R18 110H",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires: 265/60R18 110H"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheels: 18x7.5J alloy wheels"
         }
       },
       "unavailable": [
@@ -127,9 +139,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output",
@@ -263,6 +273,18 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Drivetrain: Super Select 4WD",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/60R18 110H",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires: 265/60R18 110H"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheels: 18x7.5J alloy wheels"
         }
       },
       "unavailable": [
@@ -290,9 +312,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output",
@@ -411,6 +431,18 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Drivetrain: Super Select 4WD-II",
           "derived_from": "drivetrain"
+        },
+        "tyre_size": {
+          "value": "265/60R18 110H",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires: 265/60R18 110H"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheels: 18x7.5J alloy wheels"
         }
       },
       "unavailable": [
@@ -439,9 +471,7 @@
       "not_recorded": [
         "battery_kwh",
         "electrification",
-        "ground_clearance_mm",
-        "tyre_size",
-        "wheel_size_in"
+        "ground_clearance_mm"
       ],
       "measurement_definition": {
         "power_hp": "engine output",

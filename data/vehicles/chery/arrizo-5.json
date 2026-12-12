@@ -117,6 +117,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance (mm) 120",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-12",
+          "evidence": "16' Alloy Wheels"
         }
       },
       "unavailable": [],
@@ -142,7 +148,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [
@@ -257,6 +262,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Ground Clearance (mm) 120",
           "unit": "mm"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.chery-eg.com/en/car/arrizo-5",
+          "retrieved_at": "2026-12-12",
+          "evidence": "16' Alloy Wheels"
         }
       },
       "unavailable": [],
@@ -282,7 +293,6 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "battery_kwh"
       ],
       "equipment": [

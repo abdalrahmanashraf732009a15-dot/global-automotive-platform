@@ -10,6 +10,12 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "Chevrolet Egypt",
+      "publisher_type": "official market owner manual"
     }
   ],
   "catalog_note": null,
@@ -117,6 +123,24 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Ground Clearance of 125 mm at Full Load",
           "unit": "mm"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+          "evidence": "p. 142, Engine Layout and Driving Type: Front Wheel Drive, Forward",
+          "retrieved_at": "2026-12-12"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+          "evidence": "p. 142, Seats: 5 person",
+          "retrieved_at": "2026-12-12"
+        },
+        "tyre_size": {
+          "value": "185/60 R15",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+          "evidence": "p. 145, Tire Inflation Pressure: front and rear 185/60R15; both grades use 15-inch wheels in Egyptian brochure",
+          "retrieved_at": "2026-12-12"
         }
       },
       "unavailable": [],
@@ -130,10 +154,8 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
@@ -142,7 +164,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "battery_kwh"
       ]
     },
@@ -249,6 +270,24 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Ground Clearance of 125 mm at Full Load",
           "unit": "mm"
+        },
+        "drivetrain": {
+          "value": "FWD",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+          "evidence": "p. 142, Engine Layout and Driving Type: Front Wheel Drive, Forward",
+          "retrieved_at": "2026-12-12"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+          "evidence": "p. 142, Seats: 5 person",
+          "retrieved_at": "2026-12-12"
+        },
+        "tyre_size": {
+          "value": "185/60 R15",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/owners-manual/2026/optra/optra-owners-manual-EN.pdf",
+          "evidence": "p. 145, Tire Inflation Pressure: front and rear 185/60R15; both grades use 15-inch wheels in Egyptian brochure",
+          "retrieved_at": "2026-12-12"
         }
       },
       "unavailable": [],
@@ -262,10 +301,8 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "drivetrain",
         "drivetrain_code",
         "width_with_mirrors_mm",
-        "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
         "acceleration_0_100_kph_s",
@@ -274,7 +311,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "battery_kwh"
       ],
       "equipment": [

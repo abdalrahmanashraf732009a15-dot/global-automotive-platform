@@ -6,7 +6,13 @@ import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
-import { StageFullscreen } from '@/components/StageFullscreen';
+import DesignProvider from '@/components/studio/DesignProvider';
+import SaveDesignButton, { type SaveDesignLabels } from '@/components/studio/SaveDesignButton';
+import StageTools, { type StageToolsLabels } from '@/components/studio/StageTools';
+import StudioControls, { type StudioControlsLabels } from '@/components/studio/StudioControls';
+import StudioStage, { type StudioStageLabels } from '@/components/studio/StudioStage';
+import modelsData from '@/data/3d/models.json';
+import type { Model3D, WheelAsset } from '@/lib/3d/config';
 import Link from 'next/link';
 
 export async function generateMetadata({
@@ -183,9 +189,56 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   const placeholders = assets.filter(
     (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
   );
-  const tabIcons = ['car', 'wheel', 'aero', 'seat', 'gauge'];
   const viewIcons = ['car', 'steer', 'car', 'car', 'top', 'seat', 'layers'];
   const modIcons = ['paint', 'wheel', 'aero', 'bulb', 'seat'];
+
+  /* WP7: the studio's live half. models.json is the only list of models the studio can
+     load, and every entry carries its licence; the viewer, the panel and the saved design
+     all read the one DesignConfig this provider holds. */
+  const s3 = await getTranslations('studio3d');
+  const studioModels = modelsData.models as unknown as Model3D[];
+  const studioWheels = modelsData.wheels as unknown as WheelAsset[];
+  const studioStageLabels: StudioStageLabels = {
+    cta: s3('stage.cta'),
+    hint: s3('stage.hint'),
+    posterAlt: s3('stage.posterAlt'),
+    back: s3('stage.back'),
+    modelLabel: s3('stage.modelLabel'),
+    models: s3.raw('stage.models') as Record<string, string>,
+    viewerLabel: s3('stage.viewerLabel'),
+    loading: s3('stage.loading'),
+    loadFailed: s3('stage.loadFailed'),
+    webglUnavailable: s3('stage.webglUnavailable'),
+    canvasHint: s3('stage.canvasHint'),
+    internalNote: s3('internalModel'),
+  };
+  const studioControlsLabels: StudioControlsLabels = {
+    tabs: s3.raw('controls.tabs') as StudioControlsLabels['tabs'],
+    view: s3.raw('controls.view') as StudioControlsLabels['view'],
+    paint: s3.raw('controls.paint') as StudioControlsLabels['paint'],
+    wheels: s3.raw('controls.wheels') as StudioControlsLabels['wheels'],
+    spoiler: s3.raw('controls.spoiler') as StudioControlsLabels['spoiler'],
+    bodyKit: s3.raw('controls.bodyKit') as StudioControlsLabels['bodyKit'],
+    interior: s3.raw('controls.interior') as StudioControlsLabels['interior'],
+    partsNote: s3('controls.partsNote'),
+    featureNote: s3('controls.featureNote'),
+  };
+  const saveLabels: SaveDesignLabels = {
+    label: s3('save.label'),
+    saved: s3('save.saved'),
+    failed: s3('save.failed'),
+    reset: s3('save.reset'),
+    localNote: s3('save.localNote'),
+    restoreNote: s3('save.restoreNote'),
+  };
+  const stageToolsLabels: StageToolsLabels = {
+    group: s3('tools.group'),
+    zoomIn: s3('tools.zoomIn'),
+    zoomOut: s3('tools.zoomOut'),
+    pan: s3('tools.pan'),
+    rotate: s3('tools.rotate'),
+    fullscreen: s3('tools.fullscreen'),
+  };
   return (
     <>
       {/* Design page 7 is a full application screen, not a page of the marketing
@@ -196,258 +249,135 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
         <div className="studio-shell">
           {/* The stage is the page; the build panel and the customisation studio
               park off it and open over it (see StudioShell). */}
-          <StudioShell>
-            {/* Left column: the build, what it did to the car, and what it costs. */}
-            <div className="studio-col-stack">
-              <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
-                <p className="studio-build-name">
-                  <b>{demo('buildLabel')}:</b> {demo('buildName')}
-                </p>
-                <p className="studio-build-draft">
-                  <Icon name="doc" size={14} />
-                  {demo('draft')}
-                </p>
-              </aside>
-              <aside className="studio-col studio-col-left">
-                <h2 className="studio-col-title">{demo('perfTitle')}</h2>
-                <ul className="studio-metrics">
-                  {(
-                    demo.raw('metrics') as {
-                      label: string;
-                      value: string;
-                      note: string;
-                      pct: number;
-                    }[]
-                  ).map((m) => (
-                    <li key={m.label}>
-                      <p className="studio-metric-line">
-                        <span>{m.label}:</span>
-                        <b dir="ltr">{m.value}</b>
-                      </p>
-                      <span className="studio-track" aria-hidden="true">
-                        <span style={{ width: `${m.pct}%` }} />
-                      </span>
-                      {m.note ? <span className="studio-metric-note">{m.note}</span> : null}
-                    </li>
-                  ))}
-                </ul>
+          <DesignProvider models={studioModels} wheels={studioWheels}>
+            <StudioShell>
+              {/* Left column: the build, what it did to the car, and what it costs. */}
+              <div className="studio-col-stack">
+                <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
+                  <p className="studio-build-name">
+                    <b>{demo('buildLabel')}:</b> {demo('buildName')}
+                  </p>
+                  <p className="studio-build-draft">
+                    <Icon name="doc" size={14} />
+                    {demo('draft')}
+                  </p>
+                </aside>
+                <aside className="studio-col studio-col-left">
+                  <h2 className="studio-col-title">{demo('perfTitle')}</h2>
+                  <ul className="studio-metrics">
+                    {(
+                      demo.raw('metrics') as {
+                        label: string;
+                        value: string;
+                        note: string;
+                        pct: number;
+                      }[]
+                    ).map((m) => (
+                      <li key={m.label}>
+                        <p className="studio-metric-line">
+                          <span>{m.label}:</span>
+                          <b dir="ltr">{m.value}</b>
+                        </p>
+                        <span className="studio-track" aria-hidden="true">
+                          <span style={{ width: `${m.pct}%` }} />
+                        </span>
+                        {m.note ? <span className="studio-metric-note">{m.note}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
 
-                <h2 className="studio-col-title">{demo('modsTitle')}</h2>
-                <ul className="studio-mods">
-                  {(demo.raw('mods') as string[]).map((m, i) => (
-                    <li key={m}>
-                      <Icon name={modIcons[i] ?? 'paint'} size={15} className="studio-mod-ico" />
-                      {m}
-                    </li>
-                  ))}
-                </ul>
+                  <h2 className="studio-col-title">{demo('modsTitle')}</h2>
+                  <ul className="studio-mods">
+                    {(demo.raw('mods') as string[]).map((m, i) => (
+                      <li key={m}>
+                        <Icon name={modIcons[i] ?? 'paint'} size={15} className="studio-mod-ico" />
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
 
-                <h2 className="studio-col-title">{demo('costTitle')}</h2>
-                <dl className="studio-cost">
-                  {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
-                    <div key={r.label}>
-                      <dt>{r.label}</dt>
-                      <dd dir="ltr">{r.value}</dd>
+                  <h2 className="studio-col-title">{demo('costTitle')}</h2>
+                  <dl className="studio-cost">
+                    {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
+                      <div key={r.label}>
+                        <dt>{r.label}</dt>
+                        <dd dir="ltr">{r.value}</dd>
+                      </div>
+                    ))}
+                    <div className="studio-cost-total">
+                      <dt>{demo('costTotal')}</dt>
+                      <dd dir="ltr">{demo('costTotalValue')}</dd>
                     </div>
-                  ))}
-                  <div className="studio-cost-total">
-                    <dt>{demo('costTotal')}</dt>
-                    <dd dir="ltr">{demo('costTotalValue')}</dd>
-                  </div>
-                </dl>
-                <span
-                  className="studio-btn studio-btn-solid"
-                  aria-disabled="true"
-                  title={t('build.save')}
-                >
-                  <Icon name="house" size={16} />
-                  {demo('saveBuild')}
-                </span>
-                <Link className="studio-btn studio-btn-cyan" href={`/${locale}/workshops`}>
-                  <Icon name="wrench" size={16} />
-                  {demo('findWorkshop')}
-                </Link>
-              </aside>
-            </div>
+                  </dl>
+                  {/* WP7: a real save. It says where the design goes (this browser); the
+                    account garage arrives with the designs_3d table in WP4/M8. */}
+                  <SaveDesignButton labels={saveLabels} />
+                  <Link className="studio-btn studio-btn-cyan" href={`/${locale}/workshops`}>
+                    <Icon name="wrench" size={16} />
+                    {demo('findWorkshop')}
+                  </Link>
+                </aside>
+              </div>
 
-            {/* The stage: the chip and the toolbar over a full-bleed render, the
+              {/* The stage: the chip and the toolbar over a full-bleed render, the
                 view bar floating on the bottom of the image. The reference draws
                 no panel around the stage - the room the car stands in runs to the
                 edges of the column - so nothing here has a border or a card. */}
-            <div className="studio-stage">
-              <div className="studio-stage-top">
-                <Link className="studio-back" href={`/${locale}/cars`}>
-                  {t('stage.back')}
-                </Link>
-                <span className="studio-chip">
-                  {demo('modelName')} · {demo('configurator')}
-                </span>
-                <StudioSwitchSlot
+              <div className="studio-stage">
+                <div className="studio-stage-top">
+                  <Link className="studio-back" href={`/${locale}/cars`}>
+                    {t('stage.back')}
+                  </Link>
+                  <span className="studio-chip">
+                    {demo('modelName')} · {demo('configurator')}
+                  </span>
+                  <StudioSwitchSlot
+                    labels={{
+                      group: demo('panelsGroup'),
+                      build: demo('panelBuild'),
+                      customize: demo('panelCustomize'),
+                      close: demo('panelClose'),
+                    }}
+                  />
+                  <StageTools labels={stageToolsLabels} />
+                </div>
+
+                {/* WP7: the stage is the live viewer behind its launch control. The note
+                  at the top of the stage says in both languages that what is on it is an
+                  internal test model, not a catalogue car. */}
+                <StudioStage labels={studioStageLabels} />
+                <div className="studio-stage-foot">
+                    <ul className="studio-viewbar">
+                    {(demo.raw('views') as string[]).map((v, i) => (
+                      <li key={v} className={i === 1 ? 'on' : ''}>
+                        <Icon name={viewIcons[i] ?? 'car'} size={15} />
+                        {v}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <StudioPresetsFromParams
                   labels={{
-                    group: demo('panelsGroup'),
-                    build: demo('panelBuild'),
-                    customize: demo('panelCustomize'),
-                    close: demo('panelClose'),
+                    title: t('presets.title'),
+                    interior: t('presets.interior'),
+                    exterior: t('presets.exterior'),
+                    none: t('presets.none'),
+                    loading: t('presets.loading'),
+                    codes: t.raw('presets.codes') as Record<string, string>,
                   }}
                 />
-                <div className="studio-tools">
-                  <span className="studio-zoom">
-                    <button type="button" className="studio-tool" aria-label={t('stage.zoomIn')}>
-                      <Icon name="plus" size={16} />
-                    </button>
-                    <button type="button" className="studio-tool" aria-label={t('stage.zoomOut')}>
-                      <Icon name="minus" size={16} />
-                    </button>
-                  </span>
-                  <button
-                    type="button"
-                    className="studio-tool studio-tool-single"
-                    aria-label={t('stage.pan')}
-                  >
-                    <Icon name="pan" size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    className="studio-tool studio-tool-single"
-                    aria-label={t('stage.rotate')}
-                  >
-                    <Icon name="rotate" size={16} />
-                  </button>
-                  <span className="studio-modes" aria-hidden="true">
-                    {(demo.raw('modes') as string[]).map((m, i) => (
-                      <span key={m} className={i === 0 ? 'on' : ''}>
-                        {m}
-                      </span>
-                    ))}
-                  </span>
-                  <StageFullscreen label={t('stage.fullscreen')} />
+              </div>
+
+              {/* Right column: the customisation panel. Every control in it is wired to
+                the stage above; the panel used to be a drawing of one. */}
+              <aside className="studio-col studio-col-right" aria-label={demo('customTitle')}>
+                <h2 className="studio-col-title studio-col-title-caps">{demo('customTitle')}</h2>
+                <div className="studio-scroll">
+                  <StudioControls labels={studioControlsLabels} />
                 </div>
-              </div>
-
-              {/* The stage's own room: the licensed test model rendered offline with
-                  the build's matte blue paint on the lit platform, so the car, the
-                  ring and the floor are one image and nothing can drift apart. */}
-              <div className="studio-hero">
-                <img
-                  src="/models/stage-hero.webp"
-                  alt={t('launch.posterAlt')}
-                  width={2000}
-                  height={1500}
-                />
-              </div>
-              <div className="studio-stage-foot">
-                <p className="studio-stage-note">{demo('stageNote')}</p>
-                <ul className="studio-viewbar">
-                  {(demo.raw('views') as string[]).map((v, i) => (
-                    <li key={v} className={i === 1 ? 'on' : ''}>
-                      <Icon name={viewIcons[i] ?? 'car'} size={15} />
-                      {v}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <StudioPresetsFromParams
-                labels={{
-                  title: t('presets.title'),
-                  interior: t('presets.interior'),
-                  exterior: t('presets.exterior'),
-                  none: t('presets.none'),
-                  loading: t('presets.loading'),
-                  codes: t.raw('presets.codes') as Record<string, string>,
-                }}
-              />
-            </div>
-
-            {/* Right column: the customisation studio. The heading and the tabs stay
-                put and the options below them scroll, the way the reference has it. */}
-            <aside className="studio-col studio-col-right" aria-label={demo('customTitle')}>
-              <h2 className="studio-col-title studio-col-title-caps">{demo('customTitle')}</h2>
-              <ul className="studio-tabs">
-                {(demo.raw('tabs') as string[]).map((tab, i) => (
-                  <li key={tab} className={i === 0 ? 'on' : ''}>
-                    <Icon name={tabIcons[i] ?? 'car'} size={19} />
-                    {tab}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="studio-scroll">
-                <h3 className="studio-sub">{demo('paintTitle')}</h3>
-                <ul className="studio-finishes">
-                  {(demo.raw('finishes') as string[]).map((f, i) => (
-                    <li key={f} className={i === 0 ? 'on' : ''}>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <ul className="studio-swatches">
-                  {(demo.raw('colours') as { name: string; tone: string }[]).map((c, i) => (
-                    <li key={c.name} className={i === 0 ? 'on' : ''}>
-                      <span className={`studio-swatch tone-${c.tone}`} aria-hidden="true" />
-                      <span>{c.name}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <h3 className="studio-sub studio-sub-rule">{demo('wheelsTitle')}</h3>
-                <ul className="studio-wheels">
-                  {(
-                    demo.raw('wheels') as {
-                      name: string;
-                      material: string;
-                      price: string;
-                      image: string;
-                      on: boolean;
-                    }[]
-                  ).map((w) => (
-                    <li key={w.name} className={w.on ? 'on' : ''}>
-                      <img
-                        className="studio-wheel"
-                        src={`/studio/${w.image}`}
-                        alt=""
-                        width={96}
-                        height={96}
-                      />
-                      <b>{w.name}</b>
-                      <span>{w.material}</span>
-                      <span className="studio-wheel-price" dir="ltr">
-                        {w.price}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <h3 className="studio-sub studio-sub-rule">
-                  {demo('aeroTitle')}
-                  <Icon name="chevron-up" size={16} className="studio-sub-chevron" />
-                </h3>
-                <ul className="studio-checks">
-                  {(demo.raw('aero') as { name: string; price: string; on: boolean }[]).map((a) => (
-                    <li key={a.name}>
-                      <span className={`studio-check${a.on ? ' on' : ''}`} aria-hidden="true">
-                        {a.on ? <Icon name="check" size={11} /> : null}
-                      </span>
-                      <span>{a.name}</span>
-                      <span dir="ltr">{a.price}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <h3 className="studio-sub studio-sub-rule">
-                  {demo('caliperTitle')}
-                  <Icon name="chevron-down" size={16} className="studio-sub-chevron" />
-                </h3>
-                <ul className="studio-swatches studio-swatches-inline">
-                  {(demo.raw('calipers') as { name: string; tone: string }[]).map((c, i) => (
-                    <li key={c.name} className={i === 0 ? 'on' : ''}>
-                      <span className={`studio-swatch tone-${c.tone}`} aria-hidden="true" />
-                      <span>{c.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          </StudioShell>
+              </aside>
+            </StudioShell>
+          </DesignProvider>
 
           <div className="studio-foot">
             <p className="studio-example-note">{demo('exampleNote')}</p>

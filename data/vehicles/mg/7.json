@@ -100,15 +100,14 @@
         "tyre_size": {
           "value": "225/50R18",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 225/50 R18؛ Alloy Wheels 18\" (فئتا STD وDEL في الكتيّب السعودي v1.7)"
         },
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 225/50 R18؛ Alloy Wheels 18\" (فئتا STD وDEL في الكتيّب السعودي v1.7)"
         }
       },
       "unavailable": [],
@@ -239,15 +238,14 @@
         "tyre_size": {
           "value": "245/40R19",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 245/40 R19؛ Alloy Wheels 19\" (فئتا COM وLUX في الكتيّب السعودي v1.7)"
         },
         "wheel_size_in": {
           "value": 19,
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tires 225/50 R18 245/40 R19 Child Lock & ISOFIX ● ● ● ●",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 245/40 R19؛ Alloy Wheels 19\" (فئتا COM وLUX في الكتيّب السعودي v1.7)"
         }
       },
       "unavailable": [],

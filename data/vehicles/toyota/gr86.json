@@ -96,6 +96,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 13.4 KM/L",
           "unit": "km/L"
+        },
+        "tyre_size": {
+          "value": "215/40R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires Size: (215/40) R18"
         }
       },
       "unavailable": [],
@@ -123,7 +129,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -218,6 +223,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 12.2 KM/L",
           "unit": "km/L"
+        },
+        "tyre_size": {
+          "value": "215/40R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires Size: (215/40) R18"
         }
       },
       "unavailable": [],
@@ -245,7 +256,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
         "ground_clearance_mm",
         "battery_kwh"
       ],

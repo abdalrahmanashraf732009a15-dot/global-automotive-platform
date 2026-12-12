@@ -10,12 +10,18 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure"
     }
   ],
   "catalog_note": null,
   "variants": [
     {
-      "name": "1.5 Turbo",
+      "name": "Comfort",
       "fields": {
         "power_hp": {
           "value": 145,
@@ -90,6 +96,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
           "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "unit": "in",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "18-inch Alloy Wheels: S for Comfort and Luxury"
         }
       },
       "unavailable": [],
@@ -118,94 +131,156 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
       "equipment": [
         {
-          "value": "ABS (Antilock Braking System)",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "ABS (Antilock Braking System)"
+          "value": "جنوط سبائك 18 بوصة",
+          "evidence": "18-inch Alloy Wheels: S / S",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+          "retrieved_at": "2026-12-12"
         },
         {
-          "value": "EBD (Electronic Brake Distribution)",
+          "value": "مثبت سرعة؛ Apple CarPlay وAndroid Auto سلكيًا ولاسلكيًا",
+          "evidence": "Cruise Control and Apple CarPlay & Android Auto (Wired & Wireless): S / S",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+          "retrieved_at": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 145,
           "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance"
+        },
+        "torque_nm": {
+          "value": 210,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance"
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 6 سرعات",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powered by a 1.5T engine delivering 145 hp at 5500 rpm and 210 Nm of torque between 1750–4000 rpm, and paired with a 6-speed DCT Wet transmission, it’s built for strength, safety, and smooth performance"
+        },
+        "length_mm": {
+          "value": 4553,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1862,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1696,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2670,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1483,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 51,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4553 Width (mm) 1862 Height (Roof Rack) (mm) 1696 Wheelbase (mm) 2,670 Curb Weight (kg.) 1483 Fuel Tank Capacity (L) 51",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "unit": "in",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
           "retrieved_at": "2026-12-12",
-          "evidence": "EBD (Electronic Brake Distribution)"
+          "evidence": "18-inch Alloy Wheels: S for Comfort and Luxury"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "جنوط سبائك 18 بوصة",
+          "evidence": "18-inch Alloy Wheels: S / S",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+          "retrieved_at": "2026-12-12"
         },
         {
-          "value": "ESP (Electronic Stability Program)",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "ESP (Electronic Stability Program)"
+          "value": "مثبت سرعة؛ Apple CarPlay وAndroid Auto سلكيًا ولاسلكيًا",
+          "evidence": "Cruise Control and Apple CarPlay & Android Auto (Wired & Wireless): S / S",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+          "retrieved_at": "2026-12-12"
         },
         {
-          "value": "HDC (Hill Descend Control)",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "HDC (Hill Descend Control)"
-        },
-        {
-          "value": "EPB (Electronic Parking Brake)",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "EPB (Electronic Parking Brake)"
-        },
-        {
-          "value": "Auto Hold Function",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Auto Hold Function"
-        },
-        {
-          "value": "TPMS (Tire Pressure Monitoring System)",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "TPMS (Tire Pressure Monitoring System)"
-        },
-        {
-          "value": "Rear Parking Sensors",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Rear Parking Sensors"
-        },
-        {
-          "value": "Rear View Camera",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Rear View Camera"
-        },
-        {
-          "value": "360° Surround View Monitor",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "360° Surround View Monitor"
-        },
-        {
-          "value": "SCC (Standard Cruise Control)",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "SCC (Standard Cruise Control)"
-        },
-        {
-          "value": "Panoramic Sunroof with Electric Sunshade",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Panoramic Sunroof with Electric Sunshade"
-        },
-        {
-          "value": "Wireless Cellphone Charger",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Wireless Cellphone Charger"
-        },
-        {
-          "value": "Drive Mode Select",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Drive Mode Select"
+          "value": "سقف بانورامي بستارة كهربائية؛ شاحن لاسلكي؛ سماعات Sony",
+          "evidence": "Panoramic Sunroof (Powered Sunshade), Wireless Charger and Premium Sony Speakers: Comfort dash / Luxury S",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_7_PRO_MAXbrochure_2025-09-22_122313.167130.pdf",
+          "retrieved_at": "2026-12-12"
         }
       ]
     }

@@ -136,6 +136,12 @@
           "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Drivetrain: All-wheel drive"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2068,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width incl. mirrors (driver / passenger side) in mm: 2,068 (1,040 / 1,028)"
         }
       },
       "unavailable": [],
@@ -149,7 +155,6 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "width_with_mirrors_mm",
         "seats",
         "fuel_consumption_km_per_l",
         "model_year",

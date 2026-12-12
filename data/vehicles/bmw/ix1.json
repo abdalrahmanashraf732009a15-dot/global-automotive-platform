@@ -117,6 +117,12 @@
           "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Drivetrain: Front-wheel drive"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2104,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width incl. mirrors (driver / passenger side) in mm: 2,104"
         }
       },
       "unavailable": [],
@@ -133,7 +139,6 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "width_with_mirrors_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",

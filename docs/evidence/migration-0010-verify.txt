@@ -1,0 +1,16 @@
+Migration 0010 verify on PGlite (in-process)
+==========================================
+
+Command: node packages/db/scripts/verify-migration-0010.mjs
+Date: 2026-12-12T08:55:55Z (UTC)
+
+1. chain applied: 8 migrations (0001..0008)
+2. v1 catalogue row written before 0010: brands=1 favorites=1
+3. applied 2026121201_0010_unified_schema.sql
+4. v2 tables present: 16/16 -> brands, contact_requests, designs_3d, fitments, images, model_assets_3d, models, part_numbers, parts, saved_searches, service_centers, sources, specifications, user_favorites, users, variants
+5. v1 brand kept: name="Test Motors" name_en="Test Motors" verification_status="unknown" manufacturer=unchanged
+6. v1 favourites still accept a v1 row after 0010: 2 rows (expect 2)
+7. a v2 favourite with two targets: refused (new row for relation "user_favorites" violates check constraint "user_favorites_exactly_one_target_check")
+8. down migration applied; v2 tables left: 2 (brands and users are v1 tables and stay)
+9. v1 rows after down: brands=1 favorites=2
+10. schema identical to the pre-0010 shape: YES

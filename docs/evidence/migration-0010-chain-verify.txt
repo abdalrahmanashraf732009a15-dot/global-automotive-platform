@@ -1,0 +1,41 @@
+Migration 0010 chain + rollback log
+==================================
+
+Runner: node-pg-migrate 8 (the repository's own migrate runner) against PGlite,
+PostgreSQL compiled to WASM, exposed over the ordinary Postgres wire protocol on
+127.0.0.1; the client is psql 14 and the v1 importer (packages/db/scripts/import-cars-pass.mjs).
+Not a server, not docker, nothing deployed. node-pg-migrate's SQL echo is trimmed here;
+every line below is copied from the run output.
+
+Date: 2026-12-12T08:55:55Z (UTC)
+Node: v22.24.0
+
+=== A. chain 0001..0008 through node-pg-migrate ===
+$ node-pg-migrate up -m /tmp/mig-0008-gIfU1z --migration-file-language sql --check-order false
+Migrations complete!
+migrations applied: 8
+=== B. import the 111 catalogue cars (v1 importer, unchanged) ===
+$ node packages/db/scripts/import-cars-pass.mjs apps/web/src/data/cars-pass.json
+v1 rows: manufacturers=26 brands=26 vehicle_models=105 years=108 trims=111 configs=111 vehicle_images=0
+=== C. apply 0010 on the populated database ===
+$ node-pg-migrate up -m /downloads/repo/packages/db/migrations --migration-file-language sql --check-order false
+Migrations complete!
+applied: 0001_baseline_v1.3.1 | 0002_auth_sessions_and_roles | 0003_spec_block_uniqueness | 0004_s04_enforcement | 0005_s04_fitment_consistency | 0006_vehicle_price_and_acceleration | 0007_model_year_nullable | 0008_car_row_uniqueness | 2026121201_0010_unified_schema
+v1 rows after 0010: manufacturers=26 brands=26 vehicle_models=105 years=108 trims=111 configs=111 vehicle_images=0
+v1 row counts unchanged by 0010: YES
+v2 tables: 14 -> contact_requests, designs_3d, fitments, images, model_assets_3d, models, part_numbers, parts, saved_searches, service_centers, sources, specifications, user_favorites, variants
+=== D. roll back 0010 only ===
+$ node-pg-migrate down -m /downloads/repo/packages/db/migrations --migration-file-language sql --count 1
+Migrations complete!
+applied now: 0001_baseline_v1.3.1 | 0002_auth_sessions_and_roles | 0003_spec_block_uniqueness | 0004_s04_enforcement | 0005_s04_fitment_consistency | 0006_vehicle_price_and_acceleration | 0007_model_year_nullable | 0008_car_row_uniqueness
+v2 tables left: 0
+v1 rows after rollback: manufacturers=26 brands=26 vehicle_models=105 years=108 trims=111 configs=111 vehicle_images=0
+v1 row counts unchanged by rollback: YES
+=== E. re-apply 0010 ===
+$ node-pg-migrate up -m /downloads/repo/packages/db/migrations --migration-file-language sql --check-order false
+Migrations complete!
+v1 rows after re-apply: manufacturers=26 brands=26 vehicle_models=105 years=108 trims=111 configs=111 vehicle_images=0
+v1 row counts unchanged by re-apply: YES
+
+Note: 111 of the 152 records in apps/web/src/data/cars-pass.json are catalogue-eligible,
+which is the 111 rows this run imported before 0010 was applied.

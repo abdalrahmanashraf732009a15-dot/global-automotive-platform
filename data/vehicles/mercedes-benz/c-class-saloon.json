@@ -36,13 +36,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Engine size | 1,496 cc"
         },
-        "power_ps": {
-          "value": 17,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Power | 125 kW + 17 kW (170 hp + 23 HP)",
-          "unit": "kW"
-        },
         "torque_nm": {
           "value": 250,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
@@ -130,7 +123,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     }
   ],
@@ -146,5 +140,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "mild_hybrid_assist_power": {
+      "status": "separate_assist_no_schema_field",
+      "value": 17,
+      "unit": "kW",
+      "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "C 180: 125 kW engine + 17 kW assist (170 hp + 23 HP); assist is not total power.",
+      "variants": [
+        "C 180"
+      ]
+    }
+  }
 }

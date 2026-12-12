@@ -23,13 +23,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "‫‪The highly responsive 1.2-liter 3-cylinder MIVEC* engine delivers‬‬ ‫‪INVECS-III CVT‬‬"
         },
-        "power_ps": {
-          "value": 57,
-          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "‫‪an ample maximum output of 57 KW at 6,000 rpm and practical‬‬ ‫‪The INVECS-III* CVT wide-ratio transmission maintains optimal rpm for‬‬",
-          "unit": "kW"
-        },
         "torque_nm": {
           "value": 100,
           "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
@@ -125,7 +118,8 @@
         "price_min",
         "price_max",
         "price_currency",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     }
   ],
@@ -141,5 +135,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "engine_power": {
+      "status": "unit_not_supported",
+      "value": 57,
+      "unit": "kW",
+      "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Max Output (ECC Net) kW/RPM: 57 / 6,000",
+      "variants": [
+        "حسب الكتيّب"
+      ]
+    }
+  }
 }

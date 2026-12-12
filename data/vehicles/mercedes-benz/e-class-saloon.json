@@ -36,13 +36,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Cylinder | 4 | 4"
         },
-        "power_ps": {
-          "value": 17,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Power | 150 kW + 17 kW (204 hp + 23 HP) | 150 kW + 17 kW (204 hp + 23 HP)",
-          "unit": "kW"
-        },
         "torque_nm": {
           "value": 320,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
@@ -130,7 +123,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     },
     {
@@ -155,13 +149,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Cylinder | 4 | 4"
         },
-        "power_ps": {
-          "value": 17,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Power | 150 kW + 17 kW (204 hp + 23 HP) | 150 kW + 17 kW (204 hp + 23 HP)",
-          "unit": "kW"
-        },
         "torque_nm": {
           "value": 320,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
@@ -249,7 +236,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     }
   ],
@@ -265,5 +253,19 @@
       "superseded_variants": 2,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "mild_hybrid_assist_power": {
+      "status": "separate_assist_no_schema_field",
+      "value": 17,
+      "unit": "kW",
+      "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "E 200 and E 200 PRM: 150 kW engine + 17 kW assist (204 hp + 23 HP); assist is not total power.",
+      "variants": [
+        "E 200",
+        "E 200 PRM"
+      ]
+    }
+  }
 }

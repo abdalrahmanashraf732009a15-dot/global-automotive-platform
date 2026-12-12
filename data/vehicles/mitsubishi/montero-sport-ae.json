@@ -23,13 +23,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Displacement (cc) 2,998"
         },
-        "power_ps": {
-          "value": 160,
-          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
-          "unit": "kW"
-        },
         "torque_nm": {
           "value": 285,
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
@@ -136,7 +129,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     },
     {
@@ -147,13 +141,6 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Displacement (cc) 2,998"
-        },
-        "power_ps": {
-          "value": 160,
-          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
-          "unit": "kW"
         },
         "torque_nm": {
           "value": 285,
@@ -261,7 +248,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     },
     {
@@ -272,13 +260,6 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Displacement (cc) 2,998"
-        },
-        "power_ps": {
-          "value": 160,
-          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
-          "unit": "kW"
         },
         "torque_nm": {
           "value": 285,
@@ -386,7 +367,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     },
     {
@@ -397,13 +379,6 @@
           "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Displacement (cc) 2,998"
-        },
-        "power_ps": {
-          "value": 160,
-          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
-          "unit": "kW"
         },
         "torque_nm": {
           "value": 285,
@@ -511,7 +486,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ]
     }
   ],
@@ -527,5 +503,21 @@
       "superseded_variants": 4,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "engine_power": {
+      "status": "unit_not_supported",
+      "value": 160,
+      "unit": "kW",
+      "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Max. output (EEC net) (kW/rpm): 160/6,000",
+      "variants": [
+        "2WD · 5 مقاعد",
+        "2WD · 7 مقاعد",
+        "4WD · 5 مقاعد",
+        "4WD · 7 مقاعد"
+      ]
+    }
+  }
 }

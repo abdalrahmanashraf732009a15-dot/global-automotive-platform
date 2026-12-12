@@ -29,13 +29,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Cylinders | 3"
         },
-        "power_ps": {
-          "value": 100,
-          "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Power in kW (hp) | 100 (156)",
-          "unit": "kW"
-        },
         "torque_nm": {
           "value": 230,
           "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
@@ -154,7 +147,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_ps"
       ],
       "unavailable_reason": {}
     }
@@ -171,5 +165,18 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "nominal_engine_power": {
+      "status": "conflicting_total_power",
+      "value": 100,
+      "unit": "kW",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "sDrive18i Nominal power (kW (hp)): 100 (136). Same technical table lists Total Powertrain 100 (156) and model page Up to power 115 (156); no single system claim assigned.",
+      "variants": [
+        "sDrive18i"
+      ]
+    }
+  }
 }

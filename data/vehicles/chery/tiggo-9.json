@@ -71,13 +71,6 @@
           "retrieved_at": "2026-12-12",
           "evidence": "Battery tab: Capacity (kWh) 19.43",
           "unit": "kWh"
-        },
-        "power_hp": {
-          "value": 210,
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Battery tab: Max Power (kw) 210",
-          "unit": "kW"
         }
       },
       "unavailable": [],
@@ -110,7 +103,8 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "power_hp"
       ],
       "equipment": [
         {
@@ -138,5 +132,18 @@
       "date": "2026-12-12",
       "change": "added length, width, battery capacity and max power from the Chery Egypt spec tabs"
     }
-  ]
+  ],
+  "field_status": {
+    "battery_table_max_power": {
+      "status": "component_basis_not_specified",
+      "value": 210,
+      "unit": "kW",
+      "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Battery tab: Max Power (kw) 210; the tab does not label it as power at the wheels or combined system output.",
+      "variants": [
+        "PHEV"
+      ]
+    }
+  }
 }

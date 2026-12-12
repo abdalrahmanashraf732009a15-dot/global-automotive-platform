@@ -41,6 +41,48 @@ export interface VehicleDetail extends VehicleSummary {
 }
 const base = () => process.env.API_URL ?? 'http://localhost:4000';
 
+/** How long one server-side request to the API may take before it is abandoned.
+ *  A request that never answers would otherwise hold the page open until the
+ *  platform kills it, which is what turned a slow API into a page with no cars
+ *  and no explanation. */
+export const API_TIMEOUT_MS = 5000;
+
+/** The API did not answer within the timeout. A page that catches this can say
+ *  the catalogue did not answer in time, which is a different fact from the
+ *  catalogue being empty, and a different fact from the API refusing. */
+export class ApiTimeoutError extends Error {
+  readonly path: string;
+  constructor(path: string) {
+    super(`API ${path} did not answer within ${API_TIMEOUT_MS} ms`);
+    this.name = 'ApiTimeoutError';
+    this.path = path;
+  }
+}
+
+/** `AbortSignal.timeout` rejects with a DOMException named TimeoutError; a fetch
+ *  layer can surface the same abort as AbortError, and some wrap it in a cause. */
+function isTimeout(error: unknown): boolean {
+  if (error instanceof ApiTimeoutError) return true;
+  if (!(error instanceof Error)) return false;
+  if (error.name === 'TimeoutError' || error.name === 'AbortError') return true;
+  const cause = (error as { cause?: unknown }).cause;
+  return cause instanceof Error && (cause.name === 'TimeoutError' || cause.name === 'AbortError');
+}
+
+/** One GET against the API, bounded by API_TIMEOUT_MS. The caller decides what a
+ *  status code means; this only guarantees the request cannot hang. */
+async function apiGet(path: string, revalidate: number): Promise<Response> {
+  try {
+    return await fetch(`${base()}${path}`, {
+      next: { revalidate },
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (isTimeout(error)) throw new ApiTimeoutError(path);
+    throw error;
+  }
+}
+
 export interface VehicleFilters {
   make?: string;
   /** Free text over make, model and trim. */
@@ -83,12 +125,12 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
     if (value) params.set(key, String(value));
   }
   const qs = params.toString();
-  const r = await fetch(`${base()}/vehicles${qs ? `?${qs}` : ''}`, { next: { revalidate: 60 } });
+  const r = await apiGet(`/vehicles${qs ? `?${qs}` : ''}`, 60);
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
 }
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
-  const r = await fetch(`${base()}/vehicles/${id}`, { next: { revalidate: 60 } });
+  const r = await apiGet(`/vehicles/${id}`, 60);
   if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /vehicles/${id} ${r.status}`);
   return r.json();
@@ -112,9 +154,7 @@ export interface CameraPresetList {
 
 /** Standard 3: the named camera views stored for one 3D model, interior included. */
 export async function listCameraPresets(modelId: string): Promise<CameraPresetList | null> {
-  const r = await fetch(`${base()}/studio/models/${modelId}/camera-presets`, {
-    next: { revalidate: 30 },
-  });
+  const r = await apiGet(`/studio/models/${modelId}/camera-presets`, 30);
   if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /studio/models/${modelId}/camera-presets ${r.status}`);
   return r.json();

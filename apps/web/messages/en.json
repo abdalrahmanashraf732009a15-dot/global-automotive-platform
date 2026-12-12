@@ -578,6 +578,8 @@
     "clearFilters": "Show every car",
     "unavailableTitle": "Data unavailable right now",
     "unavailableBody": "The data source could not be reached, so no possibly stale numbers were shown. Try again in a moment.",
+    "timeoutTitle": "The catalogue did not answer in time",
+    "timeoutBody": "The request was abandoned after a few seconds rather than left hanging, so no possibly stale numbers were shown. Try again in a moment.",
     "emptyCarsTitle": "No cars published yet",
     "emptyCarsBody": "A car is published only after its specifications are documented from their source. None has met that bar yet.",
     "errorHint": "If it keeps failing, reload the page or return to the home page.",

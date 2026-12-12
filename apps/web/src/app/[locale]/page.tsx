@@ -213,9 +213,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">{ui('heroEyebrow')}</p>
+            {/* Three lines of copy, each on its own line: the spans are blocks,
+                so the heading reads as a stack. The space between them is the
+                separator the line breaks stand in for: without it the heading's
+                own text runs together as "The world ofautomotive,reimagined."
+                for anyone reading it out, selecting it or copying it, in either
+                language. The spaces do not change the stacked layout. */}
             <h1 id="hero-title">
-              <span>{ui('heroLine1')}</span>
-              <span>{ui('heroLine2')}</span>
+              <span>{ui('heroLine1')}</span> <span>{ui('heroLine2')}</span>{' '}
               <span>{ui('heroLine3')}</span>
             </h1>
             <p className="lede">{ui('heroLede')}</p>

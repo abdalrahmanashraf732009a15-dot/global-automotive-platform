@@ -10,12 +10,18 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure"
     }
   ],
   "catalog_note": null,
   "variants": [
     {
-      "name": "1.6 Turbo حسب صفحة الوكيل",
+      "name": "Luxury",
       "fields": {
         "power_hp": {
           "value": 197,
@@ -90,6 +96,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
           "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "pp. 16–17: Luxury column marks 18-inch alloy wheels with 235/55 R18 as standard.",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "235/55 R18",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "pp. 16–17: Luxury column marks 18-inch alloy wheels with 235/55 R18 as standard."
         }
       },
       "unavailable": [],
@@ -117,23 +136,149 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
       "equipment": [
         {
-          "value": "كاميرا 360°",
+          "value": "مقاعد أمامية بتدفئة وتهوية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front Seats with Heating & Ventilation Function: standard on Luxury and Flagship."
+        }
+      ]
+    },
+    {
+      "name": "Flagship",
+      "fields": {
+        "power_hp": {
+          "value": 197,
           "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
           "retrieved_at": "2026-12-10",
-          "evidence": "Rear View Camera S: 360° Surround View Monitor S"
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197/ 5,500 Torque (NM/ RPM) 290/ 2,000-4,000 Transmission 7 Speed DCT",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197/ 5,500 Torque (NM/ RPM) 290/ 2,000-4,000 Transmission 7 Speed DCT"
+        },
+        "torque_nm": {
+          "value": 290,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197/ 5,500 Torque (NM/ RPM) 290/ 2,000-4,000 Transmission 7 Speed DCT",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197/ 5,500 Torque (NM/ RPM) 290/ 2,000-4,000 Transmission 7 Speed DCT"
+        },
+        "transmission": {
+          "value": "مزدوج القابض، 7 سرعات",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197/ 5,500 Torque (NM/ RPM) 290/ 2,000-4,000 Transmission 7 Speed DCT"
+        },
+        "length_mm": {
+          "value": 4720,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1860,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1705,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2710,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1607,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 51,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4720 Width (mm) 1,860 Height (Roof Rack) (mm) 1705 Wheelbase (mm) 2,710 Curb Weight (kg.) 1607 Fuel Tank Capacity (L) 51",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "pp. 16–17: Flagship column marks 19-inch alloy wheels with 235/50 R19 as standard.",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "235/50 R19",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "pp. 16–17: Flagship column marks 19-inch alloy wheels with 235/50 R19 as standard."
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مقاعد أمامية بتدفئة وتهوية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front Seats with Heating & Ventilation Function: standard on Luxury and Flagship."
         },
         {
-          "value": "شاشة عدادات 12.3 بوصة",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-8-pro-max",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Connected 12.3” Infotainment Screen + 12.3\" Cluster Screen blend seamlessly into a panoramic dashboard, offering real-time vehicle insights, smart connectivity, and effortless access to every function. Technology that moves with you"
+          "value": "مساج لمقعد الراكب الأمامي",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Passenger Massage Seat: Flagship standard; not on Luxury."
         }
       ]
     }
@@ -150,5 +295,16 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_range": {
+      "status": "published_range",
+      "min_value": 117,
+      "max_value": 739,
+      "unit": "L",
+      "source_url": "https://www.chery-eg.com/media/files/TIGGO_8_PRO_MAXbrochure_2025-07-30_121132.684057.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "p. 16: Cargo Volume (L) 117–739 for both grades; no seat or loading configuration listed."
+    }
+  }
 }

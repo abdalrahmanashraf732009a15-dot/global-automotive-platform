@@ -5,6 +5,12 @@
   "market": "Egypt",
   "sources": [
     {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "MG Motor Egypt",
+      "publisher_type": "official Egypt market brochure"
+    },
+    {
       "url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
       "retrieved_at": "2026-12-11",
       "publisher": "Contactcars (مرجع سوق مستقل)",
@@ -17,16 +23,16 @@
       "fields": {
         "power_hp": {
           "value": 168,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Power (HP @ RPM) | 168",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Motor Power (Hp), Standard: 168 Hp",
           "unit": "hp"
         },
         "torque_nm": {
           "value": 250,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Torque (N.m @ RPM) | 250",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Max Torque (N.m): 250 in both grade columns",
           "unit": "Nm"
         },
         "seats": {
@@ -37,9 +43,9 @@
         },
         "battery_kwh": {
           "value": 51.0,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Battery Capacity Kwh | 51"
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Battery Capacity, Standard: 51 kWh"
         },
         "wheel_size_in": {
           "value": 16,
@@ -54,46 +60,39 @@
           "retrieved_at": "2026-12-11",
           "evidence": "Body Style | Hatchback"
         },
-        "boot_capacity_l": {
-          "value": 350,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Rear Trunk Capacity (Liter) | 350",
-          "unit": "L"
-        },
         "length_mm": {
           "value": 4287,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Length (mm) | 4287",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Length/Width/Height (mm): 4287/1836/1504",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1836,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Width (mm) | 1836",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Length/Width/Height (mm): 4287/1836/1504",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1504,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Height (mm) | 1504",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Length/Width/Height (mm): 4287/1836/1504",
           "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2705,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Wheelbase (mm) | 2705",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheelbase (mm): 2705",
           "unit": "mm"
         },
         "kerb_weight_kg": {
           "value": 1655,
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Curb Weight (KG) | 1655",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Kerb Weight (kg), Standard: 1655",
           "unit": "kg"
         },
         "fuel_type": {
@@ -115,16 +114,16 @@
           "evidence": "Front Tire Size | 205/60 R16"
         },
         "power_basis": {
-          "value": "combined",
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Power (HP @ RPM) | 168"
+          "value": "electric motor",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Motor Power (Hp), Standard: 168 Hp"
         },
         "torque_basis": {
-          "value": "combined",
-          "source_url": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Combined Maximum Torque (N.m @ RPM) | 250"
+          "value": "published maximum; component not stated",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Max Torque (N.m): 250; no further component basis stated"
         }
       },
       "unavailable": [],
@@ -149,8 +148,44 @@
         "price_min",
         "price_max",
         "price_currency",
-        "ground_clearance_mm"
+        "ground_clearance_mm",
+        "boot_capacity_l"
       ]
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_range": {
+      "status": "published_pair_configuration_unspecified",
+      "min_value": 350,
+      "max_value": 1165,
+      "unit": "L",
+      "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Luggage Capacity (L), Standard: 350/1165; no seat position listed."
+    },
+    "wltp_electric_range": {
+      "status": "published",
+      "value": 350,
+      "unit": "km",
+      "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Range (WLTP), Standard: 350 km"
+    },
+    "dc_charge_10_80": {
+      "status": "published",
+      "value": 40,
+      "unit": "min",
+      "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "DC Charging Time, Standard: 10–80% in 40 min"
+    },
+    "ac_charge_10_100": {
+      "status": "published",
+      "value": 7.5,
+      "unit": "h",
+      "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2024/05/MG4-Final-Borchure-1.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "AC Charging Time, Standard: 10–100% in 7.5 h"
+    }
+  }
 }

@@ -80,9 +80,8 @@
         "wheel_size_in": {
           "value": 16,
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "· Tyre & Wheel: 205/65R16 Steel (w/Wheel Cap)",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre & Wheel: 205/65R16 Steel (w/Wheel Cap)"
         },
         "torque_nm": {
           "value": 240,
@@ -202,9 +201,8 @@
         "wheel_size_in": {
           "value": 17,
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "· Transmission: 8-Speed Multimode Automatic · Tyre & Wheel: 215/55R17 Alloy Wheel",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre & Wheel: 215/55R17 All"
         },
         "torque_nm": {
           "value": 240,
@@ -324,9 +322,8 @@
         "wheel_size_in": {
           "value": 18,
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "· Electric Parking Brake · Tyre & Wheel: 235/45R18 Alloy Wheel",
-          "unit": "in"
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyre & Wheel: 235/45R18"
         },
         "torque_nm": {
           "value": 240,

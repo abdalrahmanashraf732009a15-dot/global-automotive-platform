@@ -139,9 +139,9 @@
         },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Cylinders | 4"
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine type: Inline 4-cylinder"
         },
         "drivetrain": {
           "value": "FWD",
@@ -191,6 +191,20 @@
         "price_max",
         "price_currency",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح Matrix LED",
+          "evidence": "Light table: Matrix LED headlights in S-line column",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "value": "ضمان 5 سنوات بحد أقصى 150,000 كم",
+          "evidence": "Warranty: 5 years max. 150 000 km",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12"
+        }
       ]
     }
   ],

@@ -99,9 +99,9 @@
         },
         "cylinders": {
           "value": 4,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-q7/e72c9fc56df0",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Cylinders | 4"
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine type: Inline 4-cylinder"
         },
         "tyre_size": {
           "value": "285/45 R20",
@@ -169,6 +169,26 @@
         "transmission_code",
         "width_body_mm",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "مصابيح HD Matrix LED مع إضاءة أودي الليزر",
+          "evidence": "Light table: HD Matrix LED headlamps with Audi laser light in S-line column",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "value": "وسائد هوائية أمامية وجانبية أمامية وخلفية وستائر",
+          "evidence": "Safety table: Airbags in front; side airbags in front and rear and curtain airbag system, S-line column",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "value": "ضمان سنتين دون حد للمسافة بحسب الكتيب",
+          "evidence": "Warranty: 2 years unlimited-mileage",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/Q7.pdf",
+          "retrieved_at": "2026-12-12"
+        }
       ]
     }
   ],

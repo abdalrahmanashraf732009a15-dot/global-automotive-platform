@@ -56,11 +56,13 @@ Measured on 2026-12-12 with a local PostgreSQL 16.6, one separate worktree per b
 
 | Branch                     | PR   | `verify`           | Detail                                                  |
 | -------------------------- | ---- | ------------------ | ------------------------------------------------------- |
-| `test/api-coverage`        | #167 | **green** (exit 0) | 134 tests pass; coverage 97.6 % lines / 90.2 % branches |
+| `test/api-coverage`        | #167 | **green** (exit 0) | 135 tests pass; coverage 97.6 % lines / 90.2 % branches |
 | `chore/db-constraints-fix` | #163 | red                | 15 of 112 API tests fail                                |
 | `chore/ci-gates`           | #164 | red                | 15 of 112 API tests fail                                |
 | `perf/web-lighthouse`      | #166 | red                | 15 of 112 API tests fail                                |
 | `perf/api-hardening`       | #165 | red                | 4 of 112 API tests fail                                 |
+
+قياس سابق على نفس الـcommit أعطى 134 لأن اختبار rate-limit-redis يتخطى بدون TEST_REDIS_URL؛ العدد الكلي 135.
 
 `lint`, `format:check`, `typecheck`, `check:contrast` and `check:licenses` passed on all five branches. The failures are all in the API suite, and they have two causes:
 

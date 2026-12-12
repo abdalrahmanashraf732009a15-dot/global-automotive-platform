@@ -10,6 +10,12 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-12",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure"
     }
   ],
   "catalog_note": null,
@@ -19,16 +25,16 @@
       "fields": {
         "torque_nm": {
           "value": 440,
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.5L T Torque (NM/ RPM) 440",
+          "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Combined Max Torque (NM/RPM): 440",
           "unit": "Nm"
         },
         "torque_basis": {
-          "value": "engine",
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.5L T Torque (NM/ RPM) 440"
+          "value": "combined system",
+          "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Combined Max Torque (NM/RPM): 440"
         },
         "wheelbase_mm": {
           "value": 2800,
@@ -128,17 +134,6 @@
     }
   ],
   "field_status": {
-    "battery_table_max_power": {
-      "status": "component_basis_not_specified",
-      "value": 210,
-      "unit": "kW",
-      "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
-      "retrieved_at": "2026-12-12",
-      "evidence": "Battery tab: Max Power (kw) 210; the tab does not label it as power at the wheels or combined system output.",
-      "variants": [
-        "PHEV"
-      ]
-    },
     "boot_capacity_l": {
       "status": "published_range",
       "min_value": 143,
@@ -147,6 +142,46 @@
       "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
       "retrieved_at": "2026-12-12",
       "evidence": "Cargo Volume (L): 143–448; no cargo configurations identified in the dimensions table."
+    },
+    "combined_power": {
+      "status": "published",
+      "value": 210,
+      "unit": "kW",
+      "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Combined Max Power (KW/RPM): 210"
+    },
+    "combined_torque": {
+      "status": "published",
+      "value": 440,
+      "unit": "Nm",
+      "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Combined Max Torque (NM/RPM): 440"
+    },
+    "nedc_driving_range": {
+      "status": "published",
+      "value": 1300,
+      "unit": "km",
+      "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Driving Range NEDC (KM): 1300; no electric-only range is stated."
+    },
+    "dc_charge_30_80": {
+      "status": "published",
+      "value": 33,
+      "unit": "min",
+      "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "DC Charging (30%-80%): 33 min"
+    },
+    "ac_charge_0_100": {
+      "status": "published",
+      "value": 8.5,
+      "unit": "h",
+      "source_url": "https://chery-eg.com/media/files/TIGGO_9brochure_2025-09-22_122142.211204.pdf",
+      "retrieved_at": "2026-12-12",
+      "evidence": "AC Charging (0%-100%): 8.5h"
     }
   }
 }

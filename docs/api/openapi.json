@@ -618,6 +618,49 @@
             }
           },
           {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Free text over the make, the model and the trim, for example \"civic\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "body",
+            "required": false,
+            "in": "query",
+            "description": "Body style, for example \"coupe\"",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "description": "Market code, for example \"US\" or \"EU\"",
+            "schema": {
+              "maxLength": 2,
+              "type": "string"
+            }
+          },
+          {
+            "name": "price",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "under-50",
+                "50-100",
+                "over-100"
+              ]
+            }
+          },
+          {
             "name": "year",
             "required": false,
             "in": "query",
@@ -1578,6 +1621,11 @@
             "type": "string",
             "nullable": true
           },
+          "market": {
+            "type": "string",
+            "example": "US",
+            "description": "Market the specification is published for"
+          },
           "storedContentLevel": {
             "type": "number",
             "description": "Level stored in the database (1 to 5)"
@@ -1589,6 +1637,74 @@
           "verificationStatus": {
             "type": "string",
             "example": "verified"
+          },
+          "displacementCc": {
+            "type": "number",
+            "nullable": true
+          },
+          "fuelType": {
+            "type": "string",
+            "nullable": true
+          },
+          "cylinders": {
+            "type": "number",
+            "nullable": true
+          },
+          "powerHp": {
+            "type": "number",
+            "nullable": true
+          },
+          "powerKw": {
+            "type": "number",
+            "nullable": true
+          },
+          "torqueNm": {
+            "type": "number",
+            "nullable": true
+          },
+          "transmissionType": {
+            "type": "string",
+            "nullable": true
+          },
+          "transmissionGears": {
+            "type": "number",
+            "nullable": true
+          },
+          "drivetrainName": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "The figure the source record states, in priceCurrency. Null when it states none."
+          },
+          "priceCurrency": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceType": {
+            "type": "string",
+            "nullable": true,
+            "description": "starting_price | list_price | price_on_request"
+          },
+          "acceleration0To100": {
+            "type": "number",
+            "nullable": true,
+            "description": "Seconds, 0-100 km/h, as the source record states it"
+          },
+          "imageKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "Storage key of the primary licensed image, or null when there is none"
+          },
+          "imageAlt": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageIllustrative": {
+            "type": "boolean",
+            "description": "True when the picture is an illustration made for this project rather than a photograph of the car"
           }
         },
         "required": [
@@ -1599,6 +1715,7 @@
           "modelSlug",
           "year",
           "trim",
+          "market",
           "storedContentLevel",
           "contentLevel",
           "verificationStatus"
@@ -1621,13 +1738,18 @@
           },
           "skip": {
             "type": "number"
+          },
+          "priceFilterIgnored": {
+            "type": "boolean",
+            "description": "True when a price band was asked for and could not be applied, because no vehicle carries a price yet"
           }
         },
         "required": [
           "items",
           "total",
           "take",
-          "skip"
+          "skip",
+          "priceFilterIgnored"
         ]
       },
       "VehicleSource": {
@@ -1678,6 +1800,11 @@
             "type": "string",
             "nullable": true
           },
+          "market": {
+            "type": "string",
+            "example": "US",
+            "description": "Market the specification is published for"
+          },
           "storedContentLevel": {
             "type": "number",
             "description": "Level stored in the database (1 to 5)"
@@ -1690,8 +1817,73 @@
             "type": "string",
             "example": "verified"
           },
-          "market": {
-            "type": "string"
+          "displacementCc": {
+            "type": "number",
+            "nullable": true
+          },
+          "fuelType": {
+            "type": "string",
+            "nullable": true
+          },
+          "cylinders": {
+            "type": "number",
+            "nullable": true
+          },
+          "powerHp": {
+            "type": "number",
+            "nullable": true
+          },
+          "powerKw": {
+            "type": "number",
+            "nullable": true
+          },
+          "torqueNm": {
+            "type": "number",
+            "nullable": true
+          },
+          "transmissionType": {
+            "type": "string",
+            "nullable": true
+          },
+          "transmissionGears": {
+            "type": "number",
+            "nullable": true
+          },
+          "drivetrainName": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceAmount": {
+            "type": "number",
+            "nullable": true,
+            "description": "The figure the source record states, in priceCurrency. Null when it states none."
+          },
+          "priceCurrency": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceType": {
+            "type": "string",
+            "nullable": true,
+            "description": "starting_price | list_price | price_on_request"
+          },
+          "acceleration0To100": {
+            "type": "number",
+            "nullable": true,
+            "description": "Seconds, 0-100 km/h, as the source record states it"
+          },
+          "imageKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "Storage key of the primary licensed image, or null when there is none"
+          },
+          "imageAlt": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageIllustrative": {
+            "type": "boolean",
+            "description": "True when the picture is an illustration made for this project rather than a photograph of the car"
           },
           "engine": {
             "type": "object"
@@ -1729,10 +1921,10 @@
           "modelSlug",
           "year",
           "trim",
+          "market",
           "storedContentLevel",
           "contentLevel",
           "verificationStatus",
-          "market",
           "engine",
           "drivetrain",
           "sources",

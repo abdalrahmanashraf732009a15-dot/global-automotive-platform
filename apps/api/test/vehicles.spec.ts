@@ -163,6 +163,12 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
       licenseType: 'CC-BY-4.0',
       attributionText: 'Photo by Test author, CC BY 4.0',
     });
+    /* The card columns and the detail's media list come from the same licence rule:
+       the primary published picture's storage key and alt text, and the illustrative
+       flag that separates a project illustration from a photograph. */
+    expect(d.imageKey).toBe('k/photo.jpg');
+    expect(d.imageAlt).toBe('Test photo');
+    expect(d.imageIllustrative).toBe(false);
     expect(
       (await request(app.getHttpServer()).get('/vehicles?minLevel=2').expect(200)).body.total,
     ).toBe(1);

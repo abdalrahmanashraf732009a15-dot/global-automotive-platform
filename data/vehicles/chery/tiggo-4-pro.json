@@ -10,12 +10,18 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure linked from the current model page"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The current model page's spec table is headed 'Turbo Trim' with a single Value column. The brochure the same page offers for download (2024-09-12) lists three trims: COM (1.5 naturally aspirated, 111 hp, 17-inch wheels), LUX and TURBO (1.5 turbo, 145 hp, 210 Nm). The page's single trim matches the brochure's TURBO column on every shared value and on the TURBO-only markers (red under-grille trimming and side strips, red calipers, 18-inch 215/55 wheels, 7-inch cluster, 4-way steering wheel adjustment), so TURBO-column equipment is recorded here. COM and LUX are not shown by the current page table and are not recorded as variants.",
   "variants": [
     {
-      "name": "1.5 Turbo",
+      "name": "Turbo",
       "fields": {
         "power_hp": {
           "value": 145,
@@ -138,6 +144,92 @@
         "price_max",
         "price_currency",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد أمامية وجانبية أمامية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Safety: Driver & Passenger Airbags S in all three columns; Side Airbags S in the LUX and TURBO columns."
+        },
+        {
+          "value": "ABS وEBD وESP وHHC وEPB وAuto Hold",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Safety: ABS, EBD, ESP, HHC, EPB and AH (Auto Hold) are S in all three columns."
+        },
+        {
+          "value": "كاميرا خلفية وحساسات ركن خلفية ومصابيح ضباب أمامية وخلفية وTPMS",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Safety: Rear View Camera (Dynamic Guidelines), Rear Parking Sensors, Front & Rear Fog Lamps and TPMS are S in all three columns."
+        },
+        {
+          "value": "فتحة سقف",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 8 Convenience: Sunroof S in the TURBO column (also LUX), not offered in COM."
+        },
+        {
+          "value": "مصابيح LED أمامية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 8 Lighting: LED Projection Headlamps S in the LUX and TURBO columns; Halogen Projection only in COM."
+        },
+        {
+          "value": "إضاءة داخلية محيطة",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 8 Lighting: Inside Cabin Ambient Lighting S in the TURBO column only."
+        },
+        {
+          "value": "اختيار وضع القيادة",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 8 Convenience: Drive Mode Selection (Eco/Normal) S in the TURBO column only."
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 8 Convenience: Wireless Cellphone Charger S in the TURBO column only."
+        },
+        {
+          "value": "ست سماعات",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 8 Entertainment: Speakers 4+2 in the TURBO column; 2+2 in COM and LUX."
+        },
+        {
+          "value": "مقاعد جلد بخياطة حمراء ومقعد سائق كهربائي",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Interior: Leather Seats Covering with Red Stitching and Powered Driver Seat S in the TURBO column; grey stitching and no powered seat in COM and LUX."
+        },
+        {
+          "value": "مسند ذراع خلفي وفتحات تكييف خلفية",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Interior: Rear Center Armrest and Rear Air Vents are S in the LUX and TURBO columns."
+        },
+        {
+          "value": "مرايا جانبية قابلة للطي كهربائيًا",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Exterior: Folding Outside Mirrors S in the LUX and TURBO columns."
+        },
+        {
+          "value": "فرامل حمراء",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Exterior: Red Calipers S in the TURBO column only."
+        },
+        {
+          "value": "ناقل حركة Shift By Wire",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_4_PRObrochure_2024-09-12_123606.135147.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 7 Interior: SBW (Shift-By-Wire) S in the TURBO column only."
+        }
       ]
     }
   ],

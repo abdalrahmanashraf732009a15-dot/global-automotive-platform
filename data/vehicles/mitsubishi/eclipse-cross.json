@@ -107,6 +107,170 @@
         "tyre_size",
         "wheel_size_in",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "Electric Power Steering (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Power Steering"
+        },
+        {
+          "value": "Electronic Brake Distribution (EBD) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electronic Brake Distribution (EBD)"
+        },
+        {
+          "value": "Anti-lock Brake System (ABS) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-lock Brake System (ABS)"
+        },
+        {
+          "value": "Hill start assist control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Hill start assist control"
+        },
+        {
+          "value": "Active Stability Control ( ASC/ESP) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active Stability Control ( ASC/ESP)"
+        },
+        {
+          "value": "Brake Assist System (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brake Assist System"
+        },
+        {
+          "value": "Traction Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Traction Control"
+        },
+        {
+          "value": "Active YAW Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active YAW Control"
+        },
+        {
+          "value": "Cruise Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control"
+        },
+        {
+          "value": "Anti - Theft protection device ( horn , turn , buzzer ) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti - Theft protection device ( horn , turn , buzzer )"
+        },
+        {
+          "value": "ISO - fix child restraint seat Anchor x 2 and tether anchor (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ISO - fix child restraint seat Anchor x 2 and tether anchor"
+        },
+        {
+          "value": "Engine Immobilizer (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine Immobilizer"
+        },
+        {
+          "value": "Privacy Glass (Rear and Tailgate) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Privacy Glass (Rear and Tailgate)"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel Spare Tire (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel Spare Tire"
+        },
+        {
+          "value": "Roof Spoiler with LED high mount stop light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof Spoiler with LED high mount stop light"
+        },
+        {
+          "value": "Rear Mud Guard (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Mud Guard"
+        },
+        {
+          "value": "Color Key Exterior Mirrors and Outer Door Handles (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Color Key Exterior Mirrors and Outer Door Handles"
+        },
+        {
+          "value": "Shark Fin Antenna (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Shark Fin Antenna"
+        },
+        {
+          "value": "Welcome Light and Coming Home Light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Welcome Light and Coming Home Light"
+        },
+        {
+          "value": "LED Daytime Running Lamps [DRL] (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Daytime Running Lamps [DRL]"
+        },
+        {
+          "value": "Rear Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Fog Lamps"
+        },
+        {
+          "value": "LED Front Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Front Fog Lamps"
+        },
+        {
+          "value": "Front & Rear Windshield Wipers with Intelligent Washers (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front & Rear Windshield Wipers with Intelligent Washers"
+        },
+        {
+          "value": "M-Line GLX (Black)- Midline (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "M-Line GLX (Black)- Midline"
+        },
+        {
+          "value": "Electric Mirrors (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Mirrors"
+        },
+        {
+          "value": "Projector Halogen Headlights with Leveling (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Projector Halogen Headlights with Leveling"
+        }
       ]
     },
     {
@@ -202,6 +366,170 @@
         "tyre_size",
         "wheel_size_in",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "Electric Power Steering (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Power Steering"
+        },
+        {
+          "value": "Electronic Brake Distribution (EBD) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electronic Brake Distribution (EBD)"
+        },
+        {
+          "value": "Anti-lock Brake System (ABS) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-lock Brake System (ABS)"
+        },
+        {
+          "value": "Hill start assist control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Hill start assist control"
+        },
+        {
+          "value": "Active Stability Control ( ASC/ESP) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active Stability Control ( ASC/ESP)"
+        },
+        {
+          "value": "Brake Assist System (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brake Assist System"
+        },
+        {
+          "value": "Traction Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Traction Control"
+        },
+        {
+          "value": "Active YAW Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active YAW Control"
+        },
+        {
+          "value": "Cruise Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control"
+        },
+        {
+          "value": "Anti - Theft protection device ( horn , turn , buzzer ) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti - Theft protection device ( horn , turn , buzzer )"
+        },
+        {
+          "value": "ISO - fix child restraint seat Anchor x 2 and tether anchor (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ISO - fix child restraint seat Anchor x 2 and tether anchor"
+        },
+        {
+          "value": "Engine Immobilizer (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine Immobilizer"
+        },
+        {
+          "value": "Privacy Glass (Rear and Tailgate) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Privacy Glass (Rear and Tailgate)"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel Spare Tire (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel Spare Tire"
+        },
+        {
+          "value": "Roof Spoiler with LED high mount stop light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof Spoiler with LED high mount stop light"
+        },
+        {
+          "value": "Rear Mud Guard (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Mud Guard"
+        },
+        {
+          "value": "Color Key Exterior Mirrors and Outer Door Handles (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Color Key Exterior Mirrors and Outer Door Handles"
+        },
+        {
+          "value": "Shark Fin Antenna (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Shark Fin Antenna"
+        },
+        {
+          "value": "Welcome Light and Coming Home Light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Welcome Light and Coming Home Light"
+        },
+        {
+          "value": "LED Daytime Running Lamps [DRL] (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Daytime Running Lamps [DRL]"
+        },
+        {
+          "value": "Rear Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Fog Lamps"
+        },
+        {
+          "value": "LED Front Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Front Fog Lamps"
+        },
+        {
+          "value": "Front & Rear Windshield Wipers with Intelligent Washers (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front & Rear Windshield Wipers with Intelligent Washers"
+        },
+        {
+          "value": "M-Line GLX (Black)- Midline (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "M-Line GLX (Black)- Midline"
+        },
+        {
+          "value": "Electric Mirrors (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Mirrors"
+        },
+        {
+          "value": "Projector Halogen Headlights with Leveling (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Projector Halogen Headlights with Leveling"
+        }
       ]
     },
     {
@@ -297,6 +625,182 @@
         "tyre_size",
         "wheel_size_in",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "Electric Power Steering (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Power Steering"
+        },
+        {
+          "value": "Electronic Brake Distribution (EBD) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electronic Brake Distribution (EBD)"
+        },
+        {
+          "value": "Anti-lock Brake System (ABS) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-lock Brake System (ABS)"
+        },
+        {
+          "value": "Hill start assist control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Hill start assist control"
+        },
+        {
+          "value": "Active Stability Control ( ASC/ESP) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active Stability Control ( ASC/ESP)"
+        },
+        {
+          "value": "Brake Assist System (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brake Assist System"
+        },
+        {
+          "value": "Traction Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Traction Control"
+        },
+        {
+          "value": "Active YAW Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active YAW Control"
+        },
+        {
+          "value": "Cruise Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control"
+        },
+        {
+          "value": "Anti - Theft protection device ( horn , turn , buzzer ) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti - Theft protection device ( horn , turn , buzzer )"
+        },
+        {
+          "value": "ISO - fix child restraint seat Anchor x 2 and tether anchor (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ISO - fix child restraint seat Anchor x 2 and tether anchor"
+        },
+        {
+          "value": "Engine Immobilizer (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine Immobilizer"
+        },
+        {
+          "value": "Privacy Glass (Rear and Tailgate) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Privacy Glass (Rear and Tailgate)"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel Spare Tire (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel Spare Tire"
+        },
+        {
+          "value": "Roof Spoiler with LED high mount stop light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof Spoiler with LED high mount stop light"
+        },
+        {
+          "value": "Rear Mud Guard (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Mud Guard"
+        },
+        {
+          "value": "Color Key Exterior Mirrors and Outer Door Handles (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Color Key Exterior Mirrors and Outer Door Handles"
+        },
+        {
+          "value": "Shark Fin Antenna (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Shark Fin Antenna"
+        },
+        {
+          "value": "Welcome Light and Coming Home Light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Welcome Light and Coming Home Light"
+        },
+        {
+          "value": "LED Daytime Running Lamps [DRL] (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Daytime Running Lamps [DRL]"
+        },
+        {
+          "value": "Rear Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Fog Lamps"
+        },
+        {
+          "value": "LED Front Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Front Fog Lamps"
+        },
+        {
+          "value": "Front & Rear Windshield Wipers with Intelligent Washers (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front & Rear Windshield Wipers with Intelligent Washers"
+        },
+        {
+          "value": "H-Line GLS (Silver and Black)- Highline (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "H-Line GLS (Silver and Black)- Highline"
+        },
+        {
+          "value": "Electric parking brake ( EPB) with brake auto hold (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric parking brake ( EPB) with brake auto hold"
+        },
+        {
+          "value": "Electric Mirrors with Power Folding Function (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Mirrors with Power Folding Function"
+        },
+        {
+          "value": "Roof rail black (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof rail black"
+        },
+        {
+          "value": "Projector Halogen Headlights with Leveling (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Projector Halogen Headlights with Leveling"
+        }
       ]
     },
     {
@@ -392,6 +896,218 @@
         "tyre_size",
         "wheel_size_in",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "Electric Power Steering (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Power Steering"
+        },
+        {
+          "value": "Electronic Brake Distribution (EBD) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electronic Brake Distribution (EBD)"
+        },
+        {
+          "value": "Anti-lock Brake System (ABS) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-lock Brake System (ABS)"
+        },
+        {
+          "value": "Hill start assist control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Hill start assist control"
+        },
+        {
+          "value": "Active Stability Control ( ASC/ESP) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active Stability Control ( ASC/ESP)"
+        },
+        {
+          "value": "Brake Assist System (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brake Assist System"
+        },
+        {
+          "value": "Traction Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Traction Control"
+        },
+        {
+          "value": "Active YAW Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active YAW Control"
+        },
+        {
+          "value": "Cruise Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control"
+        },
+        {
+          "value": "Anti - Theft protection device ( horn , turn , buzzer ) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti - Theft protection device ( horn , turn , buzzer )"
+        },
+        {
+          "value": "ISO - fix child restraint seat Anchor x 2 and tether anchor (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ISO - fix child restraint seat Anchor x 2 and tether anchor"
+        },
+        {
+          "value": "Engine Immobilizer (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine Immobilizer"
+        },
+        {
+          "value": "Privacy Glass (Rear and Tailgate) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Privacy Glass (Rear and Tailgate)"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel Spare Tire (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel Spare Tire"
+        },
+        {
+          "value": "Roof Spoiler with LED high mount stop light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof Spoiler with LED high mount stop light"
+        },
+        {
+          "value": "Rear Mud Guard (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Mud Guard"
+        },
+        {
+          "value": "Color Key Exterior Mirrors and Outer Door Handles (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Color Key Exterior Mirrors and Outer Door Handles"
+        },
+        {
+          "value": "Shark Fin Antenna (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Shark Fin Antenna"
+        },
+        {
+          "value": "Welcome Light and Coming Home Light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Welcome Light and Coming Home Light"
+        },
+        {
+          "value": "LED Daytime Running Lamps [DRL] (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Daytime Running Lamps [DRL]"
+        },
+        {
+          "value": "Rear Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Fog Lamps"
+        },
+        {
+          "value": "LED Front Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Front Fog Lamps"
+        },
+        {
+          "value": "Front & Rear Windshield Wipers with Intelligent Washers (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front & Rear Windshield Wipers with Intelligent Washers"
+        },
+        {
+          "value": "H-Line GLS (Silver and Black)- Highline (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "H-Line GLS (Silver and Black)- Highline"
+        },
+        {
+          "value": "Electric parking brake ( EPB) with brake auto hold (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric parking brake ( EPB) with brake auto hold"
+        },
+        {
+          "value": "Electric Mirrors with Power Folding Function (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Mirrors with Power Folding Function"
+        },
+        {
+          "value": "Roof rail black (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof rail black"
+        },
+        {
+          "value": "Power Panoramic Sunroof (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Power Panoramic Sunroof"
+        },
+        {
+          "value": "LED headlights with Leveling (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED headlights with Leveling"
+        },
+        {
+          "value": "Rain Sensors (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rain Sensors"
+        },
+        {
+          "value": "Auto on/off Exterior Headlights (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto on/off Exterior Headlights"
+        },
+        {
+          "value": "Power tailgate (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Power tailgate"
+        },
+        {
+          "value": "8 Parking Corner Sensors (Front x4, Rear x4) (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "8 Parking Corner Sensors (Front x4, Rear x4)"
+        },
+        {
+          "value": "Ultrasonic Misacceleration Mitigation System [UMS] (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ultrasonic Misacceleration Mitigation System [UMS]"
+        }
       ]
     },
     {
@@ -487,6 +1203,218 @@
         "tyre_size",
         "wheel_size_in",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "Electric Power Steering (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Power Steering"
+        },
+        {
+          "value": "Electronic Brake Distribution (EBD) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electronic Brake Distribution (EBD)"
+        },
+        {
+          "value": "Anti-lock Brake System (ABS) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-lock Brake System (ABS)"
+        },
+        {
+          "value": "Hill start assist control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Hill start assist control"
+        },
+        {
+          "value": "Active Stability Control ( ASC/ESP) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active Stability Control ( ASC/ESP)"
+        },
+        {
+          "value": "Brake Assist System (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brake Assist System"
+        },
+        {
+          "value": "Traction Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Traction Control"
+        },
+        {
+          "value": "Active YAW Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Active YAW Control"
+        },
+        {
+          "value": "Cruise Control (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control"
+        },
+        {
+          "value": "Anti - Theft protection device ( horn , turn , buzzer ) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti - Theft protection device ( horn , turn , buzzer )"
+        },
+        {
+          "value": "ISO - fix child restraint seat Anchor x 2 and tether anchor (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "ISO - fix child restraint seat Anchor x 2 and tether anchor"
+        },
+        {
+          "value": "Engine Immobilizer (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Engine Immobilizer"
+        },
+        {
+          "value": "Privacy Glass (Rear and Tailgate) (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Privacy Glass (Rear and Tailgate)"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel"
+        },
+        {
+          "value": "New Design 18” Sport Alloy wheel Spare Tire (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "New Design 18” Sport Alloy wheel Spare Tire"
+        },
+        {
+          "value": "Roof Spoiler with LED high mount stop light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof Spoiler with LED high mount stop light"
+        },
+        {
+          "value": "Rear Mud Guard (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Mud Guard"
+        },
+        {
+          "value": "Color Key Exterior Mirrors and Outer Door Handles (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Color Key Exterior Mirrors and Outer Door Handles"
+        },
+        {
+          "value": "Shark Fin Antenna (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Shark Fin Antenna"
+        },
+        {
+          "value": "Welcome Light and Coming Home Light (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Welcome Light and Coming Home Light"
+        },
+        {
+          "value": "LED Daytime Running Lamps [DRL] (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Daytime Running Lamps [DRL]"
+        },
+        {
+          "value": "Rear Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rear Fog Lamps"
+        },
+        {
+          "value": "LED Front Fog Lamps (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED Front Fog Lamps"
+        },
+        {
+          "value": "Front & Rear Windshield Wipers with Intelligent Washers (Standard)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Front & Rear Windshield Wipers with Intelligent Washers"
+        },
+        {
+          "value": "P-Line GLS AWD (Color Key and Glossy Black)- Premium (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "P-Line GLS AWD (Color Key and Glossy Black)- Premium"
+        },
+        {
+          "value": "Electric parking brake ( EPB) with brake auto hold (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric parking brake ( EPB) with brake auto hold"
+        },
+        {
+          "value": "Electric Mirrors with Power Folding Function (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Electric Mirrors with Power Folding Function"
+        },
+        {
+          "value": "Roof rail black (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Roof rail black"
+        },
+        {
+          "value": "Power Panoramic Sunroof (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Power Panoramic Sunroof"
+        },
+        {
+          "value": "LED headlights with Leveling (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "LED headlights with Leveling"
+        },
+        {
+          "value": "Rain Sensors (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rain Sensors"
+        },
+        {
+          "value": "Auto on/off Exterior Headlights (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto on/off Exterior Headlights"
+        },
+        {
+          "value": "Power tailgate (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Power tailgate"
+        },
+        {
+          "value": "8 Parking Corner Sensors (Front x4, Rear x4) (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "8 Parking Corner Sensors (Front x4, Rear x4)"
+        },
+        {
+          "value": "Ultrasonic Misacceleration Mitigation System [UMS] (Grade-specific)",
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/brouchers-26-/Eclipse%20Cross%20Brochure%203%20FEB.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ultrasonic Misacceleration Mitigation System [UMS]"
+        }
       ]
     }
   ],
@@ -501,6 +1429,10 @@
       ],
       "superseded_variants": 5,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "added per-grade equipment from the STANDARD & OPTIONAL EQUIPMENT table (columns Insport, Insport Plus, Inspire, Instyle, Infinity)"
     }
   ]
 }

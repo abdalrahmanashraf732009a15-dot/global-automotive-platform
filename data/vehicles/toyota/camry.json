@@ -95,6 +95,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 17.2 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 16-Inch"
         }
       },
       "unavailable": [],
@@ -122,7 +128,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -216,6 +221,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 17.2 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 17-Inch"
         }
       },
       "unavailable": [],
@@ -243,7 +254,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -337,6 +347,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 17.2 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 18-Inch"
         }
       },
       "unavailable": [],
@@ -364,7 +380,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -458,6 +473,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 27.7 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 16-Inch"
         }
       },
       "unavailable": [],
@@ -485,7 +506,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -579,6 +599,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 27.7 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 17-Inch"
         }
       },
       "unavailable": [],
@@ -606,7 +632,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -700,6 +725,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 27.7 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 18-Inch"
         }
       },
       "unavailable": [],
@@ -727,7 +758,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -821,6 +851,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 27.7 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 18-Inch"
         }
       },
       "unavailable": [],
@@ -848,7 +884,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -942,6 +977,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Efficiency : 27.7 KM/L",
           "unit": "km/L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy Wheel 18-Inch"
         }
       },
       "unavailable": [],
@@ -969,7 +1010,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],

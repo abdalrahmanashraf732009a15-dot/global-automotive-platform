@@ -147,6 +147,28 @@
         "retrieved_at": "2026-12-12",
         "evidence": "Luggage capacity in l: 525–1,400"
       }
+    },
+    "wltp_electric_consumption": {
+      "status": "published",
+      "min_value": 16.3,
+      "max_value": 17.7,
+      "unit": "kWh/100 km",
+      "basis": "combined WLTP",
+      "variant": "iX2 xDrive30",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "iX2 xDrive30 technical-data table: Energy consumption, combined WLTP in kWh/100 km: 16.3–17.7"
+    },
+    "wltp_electric_range": {
+      "status": "published",
+      "min_value": 417,
+      "max_value": 449,
+      "unit": "km",
+      "basis": "WLTP",
+      "variant": "iX2 xDrive30",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "iX2 xDrive30 technical-data table: Electric range, WLTP in km: 417–449"
     }
   }
 }

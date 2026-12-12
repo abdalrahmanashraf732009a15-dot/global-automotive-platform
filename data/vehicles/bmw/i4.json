@@ -152,6 +152,28 @@
         "retrieved_at": "2026-12-12",
         "evidence": "Luggage capacity in l: 470 - 1,290"
       }
+    },
+    "wltp_electric_consumption": {
+      "status": "published",
+      "min_value": 21.9,
+      "max_value": 21.9,
+      "unit": "kWh/100 km",
+      "basis": "combined WLTP",
+      "variant": "i4 M50 xDrive",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "i4 M50 xDrive technical-data table: Energy consumption, combined WLTP in kWh/100 km: 21.9"
+    },
+    "wltp_electric_range": {
+      "status": "published",
+      "min_value": 416,
+      "max_value": 520,
+      "unit": "km",
+      "basis": "WLTP",
+      "variant": "i4 M50 xDrive",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "i4 M50 xDrive technical-data table: Electric range, WLTP in km: 416–520"
     }
   }
 }

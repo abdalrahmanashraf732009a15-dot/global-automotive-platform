@@ -158,6 +158,29 @@
         "retrieved_at": "2026-12-12",
         "evidence": "Luggage capacity in l: 490 –1,495"
       }
+    },
+    "wltp_electric_consumption": {
+      "status": "published",
+      "min_value": 16,
+      "max_value": 16.1,
+      "unit": "kWh/100 km",
+      "basis": "combined WLTP",
+      "variant": "iX1 eDrive20",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "iX1 eDrive20 technical-data table: Energy consumption, combined WLTP in kWh/100 km: 16–16.1"
+    },
+    "wltp_electric_range": {
+      "status": "published",
+      "min_value": 458,
+      "max_value": 514,
+      "unit": "km",
+      "basis": "WLTP",
+      "variant": "iX1 eDrive20",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "iX1 eDrive20 technical-data table: Electric range, WLTP in km: 458–514",
+      "source_note": "The separately labeled eDrive20 NEW lists 460–516 km; the 64.8 kWh eDrive20 table is 458–514 km."
     }
   }
 }

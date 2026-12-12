@@ -171,6 +171,28 @@
         "retrieved_at": "2026-12-12",
         "evidence": "Luggage capacity in l: 520–1,750"
       }
+    },
+    "wltp_electric_consumption": {
+      "status": "published",
+      "min_value": 15.1,
+      "max_value": 18.1,
+      "unit": "kWh/100 km",
+      "basis": "combined WLTP",
+      "variant": "iX3 50 xDrive",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "iX3 50 xDrive technical-data table: Energy consumption, combined WLTP in kWh/100 km: 15.1–18.1"
+    },
+    "wltp_electric_range": {
+      "status": "published",
+      "min_value": 678,
+      "max_value": 805,
+      "unit": "km",
+      "basis": "WLTP",
+      "variant": "iX3 50 xDrive",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "iX3 50 xDrive technical-data table: Electric range, WLTP in km: 678–805"
     }
   }
 }

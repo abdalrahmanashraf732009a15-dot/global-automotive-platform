@@ -160,5 +160,30 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "wltp_electric_consumption": {
+      "status": "published",
+      "min_value": 15.9,
+      "max_value": 18.9,
+      "unit": "kWh/100 km",
+      "basis": "combined WLTP",
+      "variant": "i5 eDrive40 Sedan",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "i5 eDrive40 Sedan technical-data table: Energy consumption, combined WLTP in kWh/100 km: 15.9–18.9"
+    },
+    "wltp_electric_range": {
+      "status": "published",
+      "min_value": 489,
+      "max_value": 582,
+      "unit": "km",
+      "basis": "WLTP",
+      "variant": "i5 eDrive40 Sedan",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "i5 eDrive40 Sedan technical-data table: Electric range, WLTP in km: 489–582",
+      "source_note": "Footer reads 498–582 km without naming the grade; use the eDrive40 table (489–582 km)."
+    }
+  }
 }

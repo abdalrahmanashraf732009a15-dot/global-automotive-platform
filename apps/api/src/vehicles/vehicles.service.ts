@@ -261,10 +261,7 @@ export class VehiclesService {
               d.length_mm, d.width_mm, d.height_mm, d.wheelbase_mm, d.curb_weight_kg, d.cargo_volume_l, d.fuel_tank_l,
               ds.name AS source_name, ds.url AS source_url, ds.retrieved_at AS source_retrieved
        ${BASE_FROM}
-       JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-       JOIN engines e ON e.id = ec.engine_id
-       JOIN transmissions tr ON tr.id = vc.transmission_id
-       JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+       ${SUMMARY_JOINS}
        LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
        WHERE vc.id = $1`,

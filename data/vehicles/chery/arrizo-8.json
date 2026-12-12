@@ -10,93 +10,106 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure"
     }
   ],
   "catalog_note": null,
   "variants": [
     {
-      "name": "1.6 Turbo",
+      "name": "Luxury",
       "fields": {
         "power_hp": {
           "value": 197,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Power (HP/RPM) 197 / 5500 in both the Luxury and Flagship columns.",
           "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet"
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: power published for the engine in both grade columns."
         },
         "torque_nm": {
           "value": 290,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Torque (NM/RPM) 290 / 2000-4000 in both grade columns.",
           "unit": "Nm"
         },
         "torque_basis": {
           "value": "engine",
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet"
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: torque published for the engine in both grade columns."
         },
         "transmission": {
           "value": "مزدوج القابض الرطب، 7 سرعات",
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Engine Capacity (L) 1.6L Turbo Power (HP/ RPM) 197 / 5500 Torque (NM/ RPM) 290 / 2000-4000 Transmission 7 DCT-wet"
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Transmission 7 DCT-Wet in both grade columns."
         },
         "length_mm": {
           "value": 4757,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Length (mm) 4757",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Length (mm) 4757 for both grades.",
           "unit": "mm"
         },
         "width_body_mm": {
           "value": 1832,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Width (mm) 1832",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Width (mm) 1832 for both grades.",
           "unit": "mm"
         },
         "height_mm": {
           "value": 1467,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Height (Roof Rack) (mm) 1467",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Height (mm) 1467 for both grades.",
           "unit": "mm"
         },
         "wheelbase_mm": {
           "value": 2770,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Wheelbase (mm) 2770",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Wheelbase (mm) 2770 for both grades.",
           "unit": "mm"
         },
         "kerb_weight_kg": {
           "value": 1414,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Curb Weight (kg.) 1414",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Curb Weight (kg) 1414 for both grades.",
           "unit": "kg"
         },
         "fuel_tank_l": {
           "value": 55,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Fuel Tank Capacity (L) 55",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Fuel Tank (L) 55 for both grades.",
           "unit": "L"
         },
         "boot_capacity_l": {
           "value": 445,
-          "source_url": "https://www.chery-eg.com/en/car/arrizo-8",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Cargo Volume (L) 445",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Cargo Volume (L) 445 for both grades; no seat configuration stated.",
           "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Alloy Wheels 17\" in the Luxury column; 18\" in Flagship.",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -124,9 +137,313 @@
         "price_max",
         "price_currency",
         "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية وجانبية وستائر",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "pp. 18: Driver and Passenger Airbags, Side Airbags and Curtain Airbags are S in both grade columns."
+        },
+        {
+          "value": "ABS وEBD وESP وHAC وTPMS وEPB وAuto Hold",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: ABS, EBD, ESP, HAC, TPMS, EPB and Auto Hold are S in both grade columns."
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية ومصابيح ضباب أمامية وخلفية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Front & Rear Fog Lamps and Front & Rear Parking Sensors are S in both grade columns."
+        },
+        {
+          "value": "مقاعد جلد أمامية كهربائية بتدفئة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Leather Seats, Powered Driver & Passenger Seats and Driver & Passenger Heated Seats are S in both grade columns; ventilation is Flagship only."
+        },
+        {
+          "value": "سقف بانورامي بستارة كهربائية ومفتاح ذكي ودخول بدون مفتاح وتشغيل المحرك والتكييف عن بعد",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Panoramic Sunroof + Power Sunshade, Smart Key, Keyless Entry, Remote Engine Starter and A/C Remote Starter are S in both grade columns."
+        },
+        {
+          "value": "اختيار وضع القيادة وحساس إضاءة أوتوماتيكي",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: DMS (Drive Mode Select) and Auto Light Sensor are S in both grade columns."
+        },
+        {
+          "value": "شاحن لاسلكي وApple CarPlay وAndroid Auto لاسلكيًا وبلوتوث وعجلة قيادة متعددة الوظائف",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Wireless Charger, Apple CarPlay & Android Auto Connectivity (Wireless), Bluetooth and Multi-Function Steering Wheel are S in both grade columns."
+        },
+        {
+          "value": "إضاءة داخلية محيطية متعددة الألوان ومصابيح LED أمامية وDRL وخلفية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Cabin Ambient Lighting (Multi-color), LED Headlamps, DRL (LED) and LED Taillights are S in both grade columns."
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بالتسخين وزجاج خصوصية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Electric Heated Folding Mirrors and Privacy Glass are S in both grade columns."
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Rear View Camera is S in the Luxury column and not offered in Flagship, which lists the 540° Surround View Monitor instead."
+        },
+        {
+          "value": "شاشة عدادات وشاشة ترفيه 10.25 بوصة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Cluster Screen 10.25\" and Infotainment Screen 10.25\" in the Luxury column; both are 12.3\" in Flagship."
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Cruise Control is S in the Luxury column and not offered in Flagship, which lists Adaptive Cruise Control instead."
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Speakers 6 in the Luxury column and 8 (Sony) in Flagship."
+        }
+      ]
+    },
+    {
+      "name": "Flagship",
+      "fields": {
+        "power_hp": {
+          "value": 197,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Power (HP/RPM) 197 / 5500 in both the Luxury and Flagship columns.",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: power published for the engine in both grade columns."
+        },
+        "torque_nm": {
+          "value": 290,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Torque (NM/RPM) 290 / 2000-4000 in both grade columns.",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: torque published for the engine in both grade columns."
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 7 سرعات",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Transmission 7 DCT-Wet in both grade columns."
+        },
+        "length_mm": {
+          "value": 4757,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Length (mm) 4757 for both grades.",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1832,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Width (mm) 1832 for both grades.",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1467,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Height (mm) 1467 for both grades.",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2770,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Wheelbase (mm) 2770 for both grades.",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1414,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Curb Weight (kg) 1414 for both grades.",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Fuel Tank (L) 55 for both grades.",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 445,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Cargo Volume (L) 445 for both grades; no seat configuration stated.",
+          "unit": "L"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Alloy Wheels 18\" in the Flagship column; 17\" in Luxury.",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية وجانبية وستائر",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "pp. 18: Driver and Passenger Airbags, Side Airbags and Curtain Airbags are S in both grade columns."
+        },
+        {
+          "value": "ABS وEBD وESP وHAC وTPMS وEPB وAuto Hold",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: ABS, EBD, ESP, HAC, TPMS, EPB and Auto Hold are S in both grade columns."
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية ومصابيح ضباب أمامية وخلفية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: Front & Rear Fog Lamps and Front & Rear Parking Sensors are S in both grade columns."
+        },
+        {
+          "value": "مقاعد جلد أمامية كهربائية بتدفئة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Leather Seats, Powered Driver & Passenger Seats and Driver & Passenger Heated Seats are S in both grade columns; ventilation is Flagship only."
+        },
+        {
+          "value": "سقف بانورامي بستارة كهربائية ومفتاح ذكي ودخول بدون مفتاح وتشغيل المحرك والتكييف عن بعد",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Panoramic Sunroof + Power Sunshade, Smart Key, Keyless Entry, Remote Engine Starter and A/C Remote Starter are S in both grade columns."
+        },
+        {
+          "value": "اختيار وضع القيادة وحساس إضاءة أوتوماتيكي",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: DMS (Drive Mode Select) and Auto Light Sensor are S in both grade columns."
+        },
+        {
+          "value": "شاحن لاسلكي وApple CarPlay وAndroid Auto لاسلكيًا وبلوتوث وعجلة قيادة متعددة الوظائف",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Wireless Charger, Apple CarPlay & Android Auto Connectivity (Wireless), Bluetooth and Multi-Function Steering Wheel are S in both grade columns."
+        },
+        {
+          "value": "إضاءة داخلية محيطية متعددة الألوان ومصابيح LED أمامية وDRL وخلفية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Cabin Ambient Lighting (Multi-color), LED Headlamps, DRL (LED) and LED Taillights are S in both grade columns."
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بالتسخين وزجاج خصوصية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Electric Heated Folding Mirrors and Privacy Glass are S in both grade columns."
+        },
+        {
+          "value": "رؤية محيطية 540° بدل الكاميرا الخلفية",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: 540° Surround View Monitor is S in the Flagship column and not offered in Luxury; the plain Rear View Camera is the reverse."
+        },
+        {
+          "value": "مرآة داخلية إلكترونية (ECM)",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 18: ECM (Electrochromic Inside Mirror) is S in the Flagship column only."
+        },
+        {
+          "value": "حزمة مساعدة السائق LDW وLKA وBSD وFCW وRCW وAEB وTJA وRCTA وDOW",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "pp. 18-19: Lane Departure Warning, Lane Keeping Assist, Blind-spot Detection, Front Collision Warning, Rear Collision Warning, Autonomous Emergency Braking, Traffic Jam Assist, RCTA and DOW Door open warning are S in the Flagship column only."
+        },
+        {
+          "value": "شاشة عدادات وشاشة ترفيه 12.3 بوصة",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Cluster Screen 12.3\" and Infotainment Screen 12.3\" in the Flagship column; both are 10.25\" in Luxury."
+        },
+        {
+          "value": "مقاعد أمامية بتدفئة وتهوية ودعم قطني للسائق وذاكرة لمقعد السائق",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Driver & Passenger Ventilated Seats, Driver Lumbar Support and Driver Seat with Memory Function are S in the Flagship column only; heating and powered adjustment are shared."
+        },
+        {
+          "value": "مقابض تغيير السرعة ومثبت سرعة تكيفي",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Paddle Shifter and Adaptive Cruise Control are S in the Flagship column only; plain Cruise Control is Luxury only."
+        },
+        {
+          "value": "تعرّف صوتي",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Voice Control is S in the Flagship column and not offered in Luxury."
+        },
+        {
+          "value": "8 سماعات Sony",
+          "source_url": "https://www.chery-eg.com/media/files/ARRIZO_8brochure_2025-07-31_102846.119434.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 19: Speakers 8 (Sony) in the Flagship column and 6 in Luxury."
+        }
       ]
     }
   ],
@@ -141,6 +458,17 @@
       ],
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "superseded_record": "data/vehicles/chery/arrizo-8.json",
+      "superseded_sources": [
+        "https://www.chery-eg.com/en/car/arrizo-8"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; the 2025-07-31 Egypt brochure sells Luxury and Flagship instead of one unlabelled trim"
     }
   ]
 }

@@ -35,7 +35,7 @@ test.describe('home', () => {
   test('EN home is LTR English', async ({ page }) => {
     await page.goto('/en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('h1')).toHaveText('Build it exactly as you would have it.');
+    await expect(page.locator('h1')).toHaveText('The world of automotive, reimagined.');
     await shot(page, 'home-en-1280');
   });
 });
@@ -92,7 +92,7 @@ test.describe('language switch, RTL and keyboard', () => {
     await page.locator('header a.lang[lang="en"]').click();
     await page.waitForURL('**/en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('h1')).toHaveText('Build it exactly as you would have it.');
+    await expect(page.locator('h1')).toHaveText('The world of automotive, reimagined.');
   });
 
   test('keyboard: Tab reaches the nav and Enter navigates', async ({ page }) => {

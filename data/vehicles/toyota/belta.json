@@ -75,6 +75,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Luggage Space 478 Liter ‫مساحة التخزين الخلفية‬",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "185/65 R15",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheel Size 185/65 R15 Wheel Cap"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheel Size 185/65 R15 Wheel Cap",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -104,8 +117,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],
@@ -179,6 +190,19 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Luggage Space 478 Liter ‫مساحة التخزين الخلفية‬",
           "unit": "L"
+        },
+        "tyre_size": {
+          "value": "195/55 R16",
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheel Size 195/55 R16 Sport Rims"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheel Size 195/55 R16 Sport Rims",
+          "unit": "in"
         }
       },
       "unavailable": [],
@@ -208,8 +232,6 @@
         "price_min",
         "price_max",
         "price_currency",
-        "tyre_size",
-        "wheel_size_in",
         "ground_clearance_mm",
         "battery_kwh"
       ],

@@ -50,6 +50,34 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Option Value Length (mm) 4810 Width (mm) 1925 Wheelbase (mm) 2800 Fuel Tank Capacity (L) 70 Cargo Volume (L) 143-448",
           "unit": "L"
+        },
+        "length_mm": {
+          "value": 4810,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dimensions tab: Length (mm) 4810",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1925,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dimensions tab: Width (mm) 1925",
+          "unit": "mm"
+        },
+        "battery_kwh": {
+          "value": 19.43,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Battery tab: Capacity (kWh) 19.43",
+          "unit": "kWh"
+        },
+        "power_hp": {
+          "value": 210,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Battery tab: Max Power (kw) 210",
+          "unit": "kW"
         }
       },
       "unavailable": [],
@@ -61,7 +89,6 @@
         "displacement_cc",
         "cylinders",
         "engine_description",
-        "power_hp",
         "power_basis",
         "power_ps",
         "torque_front_nm",
@@ -70,8 +97,6 @@
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
         "seats",
@@ -85,8 +110,7 @@
         "price_currency",
         "tyre_size",
         "wheel_size_in",
-        "ground_clearance_mm",
-        "battery_kwh"
+        "ground_clearance_mm"
       ],
       "equipment": [
         {
@@ -109,6 +133,10 @@
       ],
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "added length, width, battery capacity and max power from the Chery Egypt spec tabs"
     }
   ]
 }

@@ -10,9 +10,15 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+      "retrieved_at": "2026-12-12",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "عنوان صفحة المواصفات يقول Veloz 2024 فاعتُمدت السنة. الصفحة لا تذكر الأبعاد ولا العزم ولا الصندوق ولا الوزن ولا قاعدة العجلات.",
+  "catalog_note": "الصف اتحدّث من صفحة Veloz 2024 القديمة لصفحة Veloz 2026 الرسمية؛ الأرقام المشتركة متطابقة (104 حصان، خزان 43 لترًا، 18.6 كم/لتر، إطارات 205/50R17)، والجديد هو العزم 138 نيوتن متر والأبعاد وقاعدة العجلات وعدد المقاعد. الصفحة لا تنشر الوزن ولا الصندوق.",
   "variants": [
     {
       "name": "GLX",
@@ -74,6 +80,59 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Fuel Economy Km/L: 18.6 KM/L",
           "unit": "km/L"
+        },
+        "torque_nm": {
+          "value": 138,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Max Torque: 138 Nm / 4200 RPM",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Max Torque: 138 Nm / 4200 RPM"
+        },
+        "length_mm": {
+          "value": 4475,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dimensions L - W - H (mm): 4,475 - 1,750 - 1,700",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1750,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dimensions L - W - H (mm): 4,475 - 1,750 - 1,700",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1700,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Dimensions L - W - H (mm): 4,475 - 1,750 - 1,700",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2750,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wheelbase (mm): 2,750",
+          "unit": "mm"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "7 Passengers (Including Driver)"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Veloz 2026 Full Specifications (page title)"
         }
       },
       "unavailable": [],
@@ -85,23 +144,15 @@
         "displacement_cc",
         "engine_description",
         "power_ps",
-        "torque_nm",
-        "torque_basis",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
-        "height_mm",
-        "wheelbase_mm",
-        "seats",
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency",
@@ -135,6 +186,10 @@
       ],
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "source page moved from veloz/full-specs (2024) to veloz/veloz-specs (2026); added torque, dimensions, wheelbase, seats, model_year"
     }
   ]
 }

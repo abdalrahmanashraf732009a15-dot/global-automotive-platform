@@ -356,17 +356,10 @@ export function CompareBoard({
                       <th scope="row">{r.label}</th>
                       {r.values.map((val, i) => {
                         const text = format(r.key, val);
-                        /* A year or a trim the record does not state prints the
-                           site's dash, in both languages: the cell answers the
-                           question the row asks without putting a year or a name
-                           into the table that the record never carried. Every
-                           other row keeps the board's own wording. */
-                        const missing =
-                          r.key === 'year' || r.key === 'trim' ? '—' : labels.unavailable;
                         return (
                           <td key={i}>
                             {text === null ? (
-                              <span className="cmp-na">{missing}</span>
+                              <span className="cmp-na">{labels.unavailable}</span>
                             ) : (
                               <span className="cmp-val" dir="ltr">
                                 {text}

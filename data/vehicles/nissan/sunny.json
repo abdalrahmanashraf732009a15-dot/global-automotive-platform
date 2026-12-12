@@ -1,707 +1,813 @@
 {
- "id": "sunny",
- "make": "nissan",
- "model": "Sunny",
- "market": "Egypt",
- "body_style_note": "سيدان",
- "sources": [
-  {
-   "url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-   "retrieved_at": "2026-12-10",
-   "publisher": "وكيل Nissan (الطارق)",
-   "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
-  }
- ],
- "catalog_note": null,
- "variants": [
-  {
-   "name": "Manual",
-   "fields": {
-    "engine_description": {
-     "value": "1,498 سم³، 4 أسطوانات",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
-    },
-    "displacement_cc": {
-     "value": 1498,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
-     "unit": "cc"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
-    },
-    "power_hp": {
-     "value": 108,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
-     "unit": "hp"
-    },
-    "power_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
-    },
-    "torque_nm": {
-     "value": 134,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
-     "unit": "Nm"
-    },
-    "torque_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
-    },
-    "length_mm": {
-     "value": 4425,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "width_body_mm": {
-     "value": 1695,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "height_mm": {
-     "value": 1500,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "wheelbase_mm": {
-     "value": 2600,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
-     "unit": "mm"
-    },
-    "kerb_weight_kg": {
-     "value": 1015,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
-     "unit": "kg"
-    },
-    "fuel_tank_l": {
-     "value": 41,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
-     "unit": "L"
-    },
-    "boot_capacity_l": {
-     "value": 490,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
-     "unit": "L"
-    },
-    "ground_clearance_mm": {
-     "value": 157,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
-     "unit": "mm"
-    },
-    "tyre_size": {
-     "value": "185/65 R15",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15 (grade column Manual)"
-    },
-    "wheel_size_in": {
-     "value": 15,
-     "unit": "in",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15"
+  "id": "sunny",
+  "make": "nissan",
+  "model": "Sunny",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "وكيل Nissan (الطارق)",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
-   },
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "displacement_l",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "fuel_type",
-    "model_year",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission",
-    "transmission_code",
-    "width_with_mirrors_mm"
-   ],
-   "equipment": [
+  ],
+  "catalog_note": null,
+  "variants": [
     {
-     "value": "ABS وEBD وBA وVDC",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
+      "name": "Manual",
+      "fields": {
+        "engine_description": {
+          "value": "1,498 سم³، 4 أسطوانات",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
+        },
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
+        },
+        "power_hp": {
+          "value": 108,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
+        },
+        "torque_nm": {
+          "value": 134,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1500,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2600,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1015,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 41,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 157,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "185/65 R15",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15 (grade column Manual)"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "unit": "in",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_type",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "Anti-Theft Device (Immobilizer)",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-Theft Device (Immobilizer)"
+        },
+        {
+          "value": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA"
+        },
+        {
+          "value": "Airbags: Driver/ Front Passenger",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: Driver/ Front Passenger"
+        },
+        {
+          "value": "Air conditioner: Manual",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Air conditioner: Manual"
+        },
+        {
+          "value": "Steel Wheel",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Steel Wheel"
+        },
+        {
+          "value": "7-Inch Touch Screen: not available",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "7-Inch Touch Screen: not available"
+        },
+        {
+          "value": "Parking sensor: not available",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Parking sensor: not available"
+        }
+      ]
     },
     {
-     "value": "Steel wheels",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | Steel Wheel / Alloy wheel (grade column Manual)"
+      "name": "Standard",
+      "fields": {
+        "engine_description": {
+          "value": "1,498 سم³، 4 أسطوانات",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
+        },
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
+        },
+        "power_hp": {
+          "value": 108,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
+        },
+        "torque_nm": {
+          "value": 134,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1500,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2600,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1029,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 41,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 155,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "185/65 R15",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15 (grade column Standard)"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "unit": "in",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_type",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "Anti-Theft Device (Immobilizer)",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-Theft Device (Immobilizer)"
+        },
+        {
+          "value": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA"
+        },
+        {
+          "value": "Airbags: Driver/ Front Passenger",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: Driver/ Front Passenger"
+        },
+        {
+          "value": "Air conditioner: Manual",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Air conditioner: Manual"
+        },
+        {
+          "value": "Steel Wheel",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Steel Wheel"
+        },
+        {
+          "value": "7-Inch Touch Screen: not available",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "7-Inch Touch Screen: not available"
+        },
+        {
+          "value": "Parking sensor: not available",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Parking sensor: not available"
+        }
+      ]
     },
     {
-     "value": "Two front airbags (driver and passenger)",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Features | Airbags | Driver / Front Passenger"
+      "name": "Full Option",
+      "fields": {
+        "engine_description": {
+          "value": "1,498 سم³، 4 أسطوانات",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
+        },
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
+        },
+        "power_hp": {
+          "value": 108,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
+        },
+        "torque_nm": {
+          "value": 134,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1500,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2600,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1029,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 41,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 155,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "185/65 R15",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15 (grade column Full Option)"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "unit": "in",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_type",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "Anti-Theft Device (Immobilizer)",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-Theft Device (Immobilizer)"
+        },
+        {
+          "value": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA"
+        },
+        {
+          "value": "Airbags: Driver/ Front Passenger",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: Driver/ Front Passenger"
+        },
+        {
+          "value": "Air conditioner: Automatic",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Air conditioner: Automatic"
+        },
+        {
+          "value": "Alloy wheel",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy wheel"
+        },
+        {
+          "value": "7-Inch Touch Screen",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "7-Inch Touch Screen"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Apple CarPlay"
+        },
+        {
+          "value": "Parking sensor",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Parking sensor"
+        }
+      ]
     },
     {
-     "value": "Minimum turning radius 5.3 m",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Min Turning Radius (m) | 5.3"
+      "name": "Super Salon",
+      "fields": {
+        "engine_description": {
+          "value": "1,498 سم³، 4 أسطوانات",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
+        },
+        "displacement_cc": {
+          "value": 1498,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
+        },
+        "power_hp": {
+          "value": 108,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
+        },
+        "torque_nm": {
+          "value": 134,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
+        },
+        "length_mm": {
+          "value": 4425,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1695,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1500,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2600,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1029,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 41,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 490,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
+          "unit": "L"
+        },
+        "ground_clearance_mm": {
+          "value": 155,
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
+          "unit": "mm"
+        },
+        "tyre_size": {
+          "value": "185/65 R15",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15 (grade column Super Salon)"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "unit": "in",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tires & Wheels | 65/185 R15"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "displacement_l",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "fuel_type",
+        "model_year",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "Anti-Theft Device (Immobilizer)",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Anti-Theft Device (Immobilizer)"
+        },
+        {
+          "value": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Brakes system: Vehicle dynamic control VDC/ABS/EBD/BA"
+        },
+        {
+          "value": "Airbags: Driver/ Front Passenger",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: Driver/ Front Passenger"
+        },
+        {
+          "value": "Air conditioner: Automatic",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Air conditioner: Automatic"
+        },
+        {
+          "value": "Alloy wheel",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Alloy wheel"
+        },
+        {
+          "value": "7-Inch Touch Screen",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "7-Inch Touch Screen"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Apple CarPlay"
+        },
+        {
+          "value": "Parking sensor",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Parking sensor"
+        },
+        {
+          "value": "Smart Key: Start/Stop Button",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Smart Key: Start/Stop Button"
+        },
+        {
+          "value": "Fine vision meters",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Fine vision meters"
+        },
+        {
+          "value": "Luxury trim & chrome",
+          "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Luxury trim & chrome"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": "Standard",
-   "fields": {
-    "engine_description": {
-     "value": "1,498 سم³، 4 أسطوانات",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/nissan/sunny.json",
+      "superseded_sources": [
+        "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     },
-    "displacement_cc": {
-     "value": 1498,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
-     "unit": "cc"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
-    },
-    "power_hp": {
-     "value": 108,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
-     "unit": "hp"
-    },
-    "power_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
-    },
-    "torque_nm": {
-     "value": 134,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
-     "unit": "Nm"
-    },
-    "torque_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
-    },
-    "length_mm": {
-     "value": 4425,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "width_body_mm": {
-     "value": 1695,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "height_mm": {
-     "value": 1500,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "wheelbase_mm": {
-     "value": 2600,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
-     "unit": "mm"
-    },
-    "kerb_weight_kg": {
-     "value": 1029,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
-     "unit": "kg"
-    },
-    "fuel_tank_l": {
-     "value": 41,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
-     "unit": "L"
-    },
-    "boot_capacity_l": {
-     "value": 490,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
-     "unit": "L"
-    },
-    "ground_clearance_mm": {
-     "value": 155,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
-     "unit": "mm"
-    },
-    "tyre_size": {
-     "value": "185/65 R15",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15 (grade column Standard)"
-    },
-    "wheel_size_in": {
-     "value": 15,
-     "unit": "in",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15"
+    {
+      "date": "2026-12-12",
+      "change": "added per-grade equipment from the brochure specification table"
     }
-   },
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "displacement_l",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "fuel_type",
-    "model_year",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission",
-    "transmission_code",
-    "width_with_mirrors_mm"
-   ],
-   "equipment": [
-    {
-     "value": "ABS وEBD وBA وVDC",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
-    },
-    {
-     "value": "Steel wheels",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | Steel Wheel / Alloy wheel (grade column Standard)"
-    },
-    {
-     "value": "Two front airbags (driver and passenger)",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Features | Airbags | Driver / Front Passenger"
-    },
-    {
-     "value": "Minimum turning radius 5.3 m",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Min Turning Radius (m) | 5.3"
-    }
-   ]
-  },
-  {
-   "name": "Full Option",
-   "fields": {
-    "engine_description": {
-     "value": "1,498 سم³، 4 أسطوانات",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
-    },
-    "displacement_cc": {
-     "value": 1498,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
-     "unit": "cc"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
-    },
-    "power_hp": {
-     "value": 108,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
-     "unit": "hp"
-    },
-    "power_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
-    },
-    "torque_nm": {
-     "value": 134,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
-     "unit": "Nm"
-    },
-    "torque_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
-    },
-    "length_mm": {
-     "value": 4425,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "width_body_mm": {
-     "value": 1695,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "height_mm": {
-     "value": 1500,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "wheelbase_mm": {
-     "value": 2600,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
-     "unit": "mm"
-    },
-    "kerb_weight_kg": {
-     "value": 1029,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
-     "unit": "kg"
-    },
-    "fuel_tank_l": {
-     "value": 41,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
-     "unit": "L"
-    },
-    "boot_capacity_l": {
-     "value": 490,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
-     "unit": "L"
-    },
-    "ground_clearance_mm": {
-     "value": 155,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
-     "unit": "mm"
-    },
-    "tyre_size": {
-     "value": "185/65 R15",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15 (grade column Full Option)"
-    },
-    "wheel_size_in": {
-     "value": 15,
-     "unit": "in",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15"
-    }
-   },
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "displacement_l",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "fuel_type",
-    "model_year",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission",
-    "transmission_code",
-    "width_with_mirrors_mm"
-   ],
-   "equipment": [
-    {
-     "value": "ABS وEBD وBA وVDC",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
-    },
-    {
-     "value": "Alloy wheels",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | Steel Wheel / Alloy wheel (grade column Full Option)"
-    },
-    {
-     "value": "Two front airbags (driver and passenger)",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Features | Airbags | Driver / Front Passenger"
-    },
-    {
-     "value": "Minimum turning radius 5.3 m",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Min Turning Radius (m) | 5.3"
-    }
-   ]
-  },
-  {
-   "name": "Super Salon",
-   "fields": {
-    "engine_description": {
-     "value": "1,498 سم³، 4 أسطوانات",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬"
-    },
-    "displacement_cc": {
-     "value": 1498,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine capacity (cc) 1,498 ١٬٤٩٨ )‫سعة المحرك (سي سي‬",
-     "unit": "cc"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Engine characteristics 4 CYL in-line/ -16Value ‫ صباب‬١٦/ ‫سلندر‬٤ ‫خصائص المحرك‬"
-    },
-    "power_hp": {
-     "value": 108,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬",
-     "unit": "hp"
-    },
-    "power_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Output (hp/rpm) 108/6,000 ٦٬٠٠٠/١٠٨ ‫الحد األقصى للقدرة‬"
-    },
-    "torque_nm": {
-     "value": 134,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬",
-     "unit": "Nm"
-    },
-    "torque_basis": {
-     "value": "engine",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Max Torque (nm/rpm) 134/4,000 ٤٬٠٠٠/١٣٤ ‫الحد األقصى للعزم (نيوتن‬"
-    },
-    "length_mm": {
-     "value": 4425,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "width_body_mm": {
-     "value": 1695,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "height_mm": {
-     "value": 1500,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Length x Width x Height 4,425 x 1,695 x 1,500 ٤٬٤٢٥ x ١٬٦٩٥ x ١٬٥٠٠ ‫ اإلرتفاع‬x ‫ العرض‬x ‫الطول‬",
-     "unit": "mm"
-    },
-    "wheelbase_mm": {
-     "value": 2600,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Wheelbase (mm) 2,600 ٢٬٦٠٠ )‫قاعدة العجالت (مم‬",
-     "unit": "mm"
-    },
-    "kerb_weight_kg": {
-     "value": 1029,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Curb Weight (Kg) 1,015 1,029 ١٬٠٢٩ ١٬٠١٥ ‫وزن السيارة بدون حمولة‬",
-     "unit": "kg"
-    },
-    "fuel_tank_l": {
-     "value": 41,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Fuel Tank Capacity (Lit) 41 ٤١ )‫سعة خزان الوقود (لتر‬",
-     "unit": "L"
-    },
-    "boot_capacity_l": {
-     "value": 490,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "‫‪- Large trunk capacity (490 Lit).‬‬",
-     "unit": "L"
-    },
-    "ground_clearance_mm": {
-     "value": 155,
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Ground Clearance (mm) 157 155 ١٥٥ ١٥٧ ‫اإلرتفاع األدني عن األرض‬",
-     "unit": "mm"
-    },
-    "tyre_size": {
-     "value": "185/65 R15",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15 (grade column Super Salon)"
-    },
-    "wheel_size_in": {
-     "value": 15,
-     "unit": "in",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | 65/185 R15"
-    }
-   },
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "displacement_l",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "fuel_type",
-    "model_year",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission",
-    "transmission_code",
-    "width_with_mirrors_mm"
-   ],
-   "equipment": [
-    {
-     "value": "ABS وEBD وBA وVDC",
-     "source_url": "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-10",
-     "evidence": "Brakes system Vehicle dynamic control VDC/ABS/EBD/BA ‫نظام‬/‫ توزيع إليكتروني للفرامل‬/‫ مانع لإلنغللق‬/‫نظام التحكم الديناميكي‬ ‫نظام الفرامل‬"
-    },
-    {
-     "value": "Alloy wheels",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tires & Wheels | Steel Wheel / Alloy wheel (grade column Super Salon)"
-    },
-    {
-     "value": "Two front airbags (driver and passenger)",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Features | Airbags | Driver / Front Passenger"
-    },
-    {
-     "value": "Minimum turning radius 5.3 m",
-     "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/nissan-sunny-tarek.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Min Turning Radius (m) | 5.3"
-    }
-   ]
-  }
- ],
- "history": [
-  {
-   "superseded_record": "data/vehicles/nissan/sunny.json",
-   "superseded_sources": [
-    "https://editorial-bkend.davinci-cms.com/storage/files/folders/Egypt-en/Brochures/Documents/nissan-sunny-tarek.pdf"
-   ],
-   "superseded_retrieved_at": [
-    "2026-12-10"
-   ],
-   "superseded_variants": 4,
-   "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
-  }
- ]
+  ]
 }

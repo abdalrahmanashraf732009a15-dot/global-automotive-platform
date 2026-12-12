@@ -137,10 +137,21 @@ export function FeaturedVehicles({
           <ul className="vehgrid">
             {shown.map((v) => (
               <li className="vehcard" key={v.id}>
-                <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`} tabIndex={-1}>
+                {/* The picture is a link to the car, and a link needs a name.
+                    The photograph's own alt is empty by design (car-photos.ts
+                    leaves the description to the caller), so `??` never reached
+                    the car's name and the link had none at all; `||` treats the
+                    empty string as the missing value it is. The aria-label says
+                    the link goes to this car even before the picture loads, and
+                    the link is in the tab order so a keyboard reaches it. */}
+                <Link
+                  className="vehcard-media"
+                  href={`/${locale}/cars/${v.id}`}
+                  aria-label={v.name}
+                >
                   <VehiclePhoto
                     photo={v.photo}
-                    alt={v.photo?.alt ?? v.name}
+                    alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}
                     model={v.name.split(' ').slice(1).join(' ')}
                     missingLabel={labels.noImage}

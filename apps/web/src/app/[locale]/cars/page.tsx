@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import CarsBrowser from '@/components/CarsBrowser';
-import { listAllVehicles, type VehicleSummary } from '@/lib/api';
+import { ApiTimeoutError, listAllVehicles, type VehicleSummary } from '@/lib/api';
 import { carPhoto } from '@/lib/car-photos';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
@@ -92,11 +92,16 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
      reads a file while claiming to read the catalogue would hide an outage. */
   let items: ReturnType<typeof toItem>[] = [];
   let unavailable = false;
+  /* A request that ran out of time is not the same as a catalogue with nothing
+     in it, and not the same as an API that refused: the page says which one
+     happened instead of one sentence for every failure. */
+  let timedOut = false;
   try {
     const list = await listAllVehicles();
     items = list.items.map(toItem);
-  } catch {
+  } catch (error) {
     unavailable = true;
+    timedOut = error instanceof ApiTimeoutError;
   }
   const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
   return (
@@ -111,8 +116,8 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
       {unavailable ? (
         <StateBlock
           kind="unavailable"
-          title={states('unavailableTitle')}
-          body={states('unavailableBody')}
+          title={timedOut ? states('timeoutTitle') : states('unavailableTitle')}
+          body={timedOut ? states('timeoutBody') : states('unavailableBody')}
           hint={states('unavailableHint')}
           actions={
             <Link className="btn primary" href={`/${locale}/cars`}>

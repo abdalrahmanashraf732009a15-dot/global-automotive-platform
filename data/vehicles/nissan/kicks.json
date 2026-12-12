@@ -23,13 +23,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "DIG 16-valve 4-cylinder"
         },
-        "power_hp": {
-          "value": 142,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 2.0L 142 PS CVT FWD",
-          "unit": "hp"
-        },
         "power_basis": {
           "value": "engine",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -104,6 +97,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Fuel Tank Capacity, L: 45"
+        },
+        "power_ps": {
+          "value": 142,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Petrol 2.0L 142 PS CVT FWD",
+          "unit": "PS"
         }
       },
       "unavailable": [],
@@ -114,7 +114,6 @@
         "displacement_l",
         "displacement_cc",
         "engine_description",
-        "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -131,7 +130,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_hp"
       ]
     },
     {
@@ -143,13 +143,6 @@
           "retrieved_at": "2026-12-10",
           "evidence": "DIG 16-valve 4-cylinder"
         },
-        "power_hp": {
-          "value": 142,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 2.0L 142 PS CVT FWD",
-          "unit": "hp"
-        },
         "power_basis": {
           "value": "engine",
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -224,6 +217,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Fuel Tank Capacity, L: 45"
+        },
+        "power_ps": {
+          "value": 142,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Petrol 2.0L 142 PS CVT FWD",
+          "unit": "PS"
         }
       },
       "unavailable": [],
@@ -234,7 +234,6 @@
         "displacement_l",
         "displacement_cc",
         "engine_description",
-        "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -251,7 +250,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_hp"
       ]
     },
     {
@@ -262,13 +262,6 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
           "retrieved_at": "2026-12-10",
           "evidence": "DIG 16-valve 4-cylinder"
-        },
-        "power_hp": {
-          "value": 142,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Petrol 2.0L 142 PS CVT FWD",
-          "unit": "hp"
         },
         "power_basis": {
           "value": "engine",
@@ -344,6 +337,13 @@
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Fuel Tank Capacity, L: 45"
+        },
+        "power_ps": {
+          "value": 142,
+          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Petrol 2.0L 142 PS CVT FWD",
+          "unit": "PS"
         }
       },
       "unavailable": [],
@@ -354,7 +354,6 @@
         "displacement_l",
         "displacement_cc",
         "engine_description",
-        "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -371,7 +370,8 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_hp"
       ]
     }
   ],

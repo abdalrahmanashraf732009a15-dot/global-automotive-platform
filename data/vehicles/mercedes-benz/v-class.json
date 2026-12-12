@@ -30,13 +30,6 @@
           "evidence": "Engine size: 1,999 cm3",
           "unit": "cc"
         },
-        "power_hp": {
-          "value": 231,
-          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/van/v-class/overview.html",
-          "retrieved_at": "2026-12-10",
-          "evidence": "170 kW (231 PS)",
-          "unit": "hp"
-        },
         "power_basis": {
           "value": "engine",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/van/v-class/overview.html",
@@ -96,6 +89,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Boot capacity: 4,630 l",
           "unit": "L"
+        },
+        "power_ps": {
+          "value": 231,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/van/v-class/overview.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "170 kW (231 PS)",
+          "unit": "PS"
         }
       },
       "unavailable": [],
@@ -105,7 +105,6 @@
         "electrification",
         "displacement_l",
         "cylinders",
-        "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
@@ -125,7 +124,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "battery_kwh"
+        "battery_kwh",
+        "power_hp"
       ]
     }
   ]

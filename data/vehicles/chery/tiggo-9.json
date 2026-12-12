@@ -44,13 +44,6 @@
           "evidence": "Option Value Length (mm) 4810 Width (mm) 1925 Wheelbase (mm) 2800 Fuel Tank Capacity (L) 70 Cargo Volume (L) 143-448",
           "unit": "L"
         },
-        "boot_capacity_l": {
-          "value": 143,
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Option Value Length (mm) 4810 Width (mm) 1925 Wheelbase (mm) 2800 Fuel Tank Capacity (L) 70 Cargo Volume (L) 143-448",
-          "unit": "L"
-        },
         "length_mm": {
           "value": 4810,
           "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
@@ -104,7 +97,8 @@
         "tyre_size",
         "wheel_size_in",
         "ground_clearance_mm",
-        "power_hp"
+        "power_hp",
+        "boot_capacity_l"
       ],
       "equipment": [
         {
@@ -144,6 +138,15 @@
       "variants": [
         "PHEV"
       ]
+    },
+    "boot_capacity_l": {
+      "status": "published_range",
+      "min_value": 143,
+      "max_value": 448,
+      "unit": "L",
+      "source_url": "https://www.chery-eg.com/en/car/tiggo-9",
+      "retrieved_at": "2026-12-12",
+      "evidence": "Cargo Volume (L): 143–448; no cargo configurations identified in the dimensions table."
     }
   }
 }

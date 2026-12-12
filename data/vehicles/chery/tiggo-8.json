@@ -10,9 +10,15 @@
       "retrieved_at": "2026-12-10",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.chery-eg.com/media/files/TIGGO_8brochure_2024-10-28_170320.927337.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "Chery Egypt / GB Auto",
+      "publisher_type": "official Egypt market brochure linked from the current model page"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The model page's own spec table is headed 'Luxury Trim' and includes Third Row Options, i.e. the seven-seat Luxury. The brochure the same page offers for download (2024-10-28) lists four configurations: 5 Seats Comfort, 5 Seats Luxury, 7 Seats Comfort, 7 Seats Luxury. The current page table documents only the Luxury configuration, so the Comfort trims and the five-seat body are not recorded here; trunk capacity is kept as a published range for the seven-seat column.",
   "variants": [
     {
       "name": "Luxury",
@@ -144,6 +150,54 @@
           "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
           "retrieved_at": "2026-12-10",
           "evidence": "TPMS (Tire Pressure Monitoring System) S"
+        },
+        {
+          "value": "ست وسائد هوائية",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Safety section: 6 Airbags; brochure pp. 8-9 marks driver/passenger, front side and curtain airbags S in both Luxury columns."
+        },
+        {
+          "value": "الصف الثالث 50:50",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page spec table, Third Row Options: Seats (2-Ways) Adjustments (50:50) S; brochure p. 10: Seats (50:50) Flat Folding S in the 7 Seats columns only."
+        },
+        {
+          "value": "تدفئة المقاعد الأمامية",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page spec table, First Row: Seats Heating Function; brochure p. 10: Seats Heating Function S in both Luxury columns, not offered in Comfort."
+        },
+        {
+          "value": "مقاعد كهربائية للسائق والراكب",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page spec table, Interior: Powered Driver Seat S and Powered Passenger Seat S; brochure p. 10: Driver Seat Adjustments Power (6-Ways) in the Luxury columns."
+        },
+        {
+          "value": "إضاءة داخلية محيطة",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page spec table, Interior: Cabin Ambient Lighting S; brochure p. 9: Cabin Ambient Lighting (7 Colors) S in the Luxury columns only."
+        },
+        {
+          "value": "مرايا جانبية قابلة للطي كهربائيًا",
+          "source_url": "https://www.chery-eg.com/media/files/TIGGO_8brochure_2024-10-28_170320.927337.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "p. 10: Auto Folding Side Mirrors S in both Luxury columns, not offered in Comfort."
+        },
+        {
+          "value": "شاشة عدادات 7 بوصات وشاشة ترفيه 10.25 بوصة",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Technology section: 7' colored cluster screen and 10.25' Colored Infotainment Screen; brochure p. 9 marks the 7-inch cluster S in all four columns."
+        },
+        {
+          "value": "Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page Technology section lists Apple CarPlay & Android Auto Connectivity."
         }
       ]
     }
@@ -160,5 +214,16 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "luggage_capacity_range": {
+      "status": "published_range",
+      "min_value": 193,
+      "max_value": 1930,
+      "unit": "L",
+      "source_url": "https://www.chery-eg.com/media/files/TIGGO_8brochure_2024-10-28_170320.927337.pdf",
+      "retrieved_at": "2026-12-13",
+      "evidence": "p. 8: Trunk Capacity (L) 193-1930 in the 7 Seats group; the 5 Seats group shows 889-1930. No seat configuration is stated for the range endpoints beyond the seat-group column."
+    }
+  }
 }

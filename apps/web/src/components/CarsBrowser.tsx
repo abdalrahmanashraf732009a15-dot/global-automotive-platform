@@ -311,7 +311,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
           </nav>
 
           <div className="cat-group">
-            <h3>{ui('filterBody')}</h3>
+            <h3>{ui('searchBody')}</h3>
             <ul className="cat-check2">
               {(['coupe', 'suv', 'sedan', 'hatchback'] as const).map((key) => (
                 <li key={key}>

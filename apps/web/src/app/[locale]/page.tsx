@@ -266,9 +266,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </label>
               <div className="hs-row">
                 <label className="hs-field">
-                  <span className="sr-only">{ui('searchCategory')}</span>
+                  <span className="sr-only">{ui('searchBody')}</span>
                   <select name="body" defaultValue="">
-                    <option value="">{ui('searchCategory')}</option>
+                    <option value="">{ui('searchBody')}</option>
                     {bodies.map((b) => (
                       <option key={b} value={b}>
                         {b}

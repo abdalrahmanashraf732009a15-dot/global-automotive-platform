@@ -1289,5 +1289,103 @@
     "panelBuild": "Build",
     "panelCustomize": "Customize",
     "panelClose": "Close panel"
+  },
+  "studio3d": {
+    "internalModel": "What you see here is an internal test model with an open licence. It is not a car from the site's catalogue, and the spoiler and body kit added to it are illustrative shapes, not real parts.",
+    "stage": {
+      "cta": "Open the 3D viewer",
+      "hint": "The viewer loads when you press this, so the page stays light on a phone.",
+      "posterAlt": "A still of the internal test coupe in the studio",
+      "back": "Close the viewer",
+      "modelLabel": "Model",
+      "viewerLabel": "3D car viewer: drag to orbit, scroll to zoom",
+      "loading": "Loading the model…",
+      "loadFailed": "The 3D model could not be loaded.",
+      "webglUnavailable": "The 3D preview is not available on this device or browser.",
+      "canvasHint": "Drag to orbit, scroll to zoom.",
+      "models": {
+        "coupe": "Generic coupe",
+        "suv": "Generic SUV",
+        "testSport": "Test sports coupe",
+        "testSuv": "Test SUV"
+      }
+    },
+    "tools": {
+      "group": "View controls",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "pan": "Pan",
+      "rotate": "Rotate automatically",
+      "fullscreen": "Full screen"
+    },
+    "controls": {
+      "tabs": {
+        "exterior": "Exterior",
+        "wheels": "Wheels",
+        "aero": "Aero",
+        "interior": "Interior"
+      },
+      "view": {
+        "title": "View",
+        "exterior": "Outside",
+        "interior": "Inside"
+      },
+      "paint": {
+        "title": "Paint colour",
+        "finishTitle": "Finish",
+        "colors": {
+          "electric": "Electric blue",
+          "midnight": "Midnight blue",
+          "crimson": "Crimson",
+          "graphite": "Graphite",
+          "silver": "Silver",
+          "sand": "Sand",
+          "racing-green": "Racing green",
+          "pearl": "Pearl white"
+        },
+        "finishes": {
+          "gloss": "Gloss",
+          "metallic": "Metallic",
+          "matte": "Matte",
+          "satin": "Satin"
+        }
+      },
+      "wheels": {
+        "title": "Wheel design",
+        "original": "Original wheels",
+        "aero": "Aero disc",
+        "spoke": "Five spoke",
+        "unavailable": "This model has no separate wheel anchors, so a wheel swap is available on the test models only."
+      },
+      "spoiler": {
+        "title": "Spoiler",
+        "none": "None",
+        "lip": "Lip spoiler",
+        "wing": "Wing"
+      },
+      "bodyKit": {
+        "title": "Body kit",
+        "none": "None",
+        "street": "Street kit"
+      },
+      "interior": {
+        "title": "Interior trim",
+        "black": "Black",
+        "tan": "Tan",
+        "red": "Red",
+        "grey": "Grey",
+        "unavailable": "This model has no interior, so a trim is available on the models that have one."
+      },
+      "partsNote": "The spoiler and the body kit are drawn in the browser from the car's own size: illustrative shapes, not licensed parts. Real parts arrive in M8.",
+      "featureNote": "7 of the plan's 20 features work in this build: exterior, interior, wheels, colours, spoiler, body kit and saving the design. The rest is M8."
+    },
+    "save": {
+      "label": "Save the design",
+      "saved": "Saved",
+      "failed": "The browser refused the save",
+      "reset": "Back to default",
+      "localNote": "For now the design is saved in this browser only; saving it to your account arrives in M8.",
+      "restoreNote": "The stored design had values this build no longer accepts, so they were replaced with the defaults."
+    }
   }
 }

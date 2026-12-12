@@ -7739,3 +7739,231 @@ body:has(.car-provenance) .site-foot {
 [dir='rtl'] .studio-app > .studio-col-right {
   transform: none;
 }
+
+/* ---- WP7: the live studio stage and its panel ----
+   The stage section takes the place the poster render used to fill inside
+   .studio-stage, and the panel's controls replace the drawn lists that were there.
+   Colours come from the studio's own tokens so the panel keeps the design's palette. */
+.studio-stage > section[data-studio-stage] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 64px 18px 78px;
+  overflow: hidden;
+}
+.studio3d-internal {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 196 0 / 38%);
+  border-radius: 10px;
+  background: rgb(255 196 0 / 8%);
+  color: var(--gap-fg-inverse);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.studio3d-launch-row {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+/* .studio-btn is full width for the sidebar; on the stage it is a control, not a row. */
+.studio3d-launch-row .studio-btn,
+.studio3d-stage-bar .studio-btn {
+  width: auto;
+  flex: 0 0 auto;
+}
+.studio3d-poster {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  /* The still is a render on a light backdrop; the fade lets it sit in the dark stage
+     instead of ending on a pale rectangle. */
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 58%, transparent 100%);
+}
+.studio3d-note {
+  margin: 0;
+  color: var(--gap-studio-note);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.studio3d-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.studio3d-model-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gap-fg-inverse-dim);
+  font-size: 12px;
+}
+.studio3d-model-picker select {
+  padding: 6px 10px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 8px;
+  background: var(--gap-studio-card-2);
+  color: var(--gap-fg-inverse);
+  font: inherit;
+  font-size: 12px;
+}
+.studio3d-viewer {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  outline: none;
+}
+.studio3d-canvas-wrap {
+  position: relative;
+  height: 100%;
+  min-height: 300px;
+}
+.studio3d-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0a0c11;
+}
+.studio3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.studio3d-canvas-skeleton {
+  width: 100%;
+  min-height: 320px;
+  border-radius: 14px;
+  background: #0a0c11;
+}
+.studio3d-status {
+  position: absolute;
+  inset-inline: 12px;
+  top: 50%;
+  margin: 0;
+  color: var(--gap-fg-inverse);
+  font-size: 14px;
+  text-align: center;
+  transform: translateY(-50%);
+}
+.studio3d-status-error {
+  color: #ff9a9a;
+}
+.studio3d-error-detail {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.studio3d-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8px;
+  margin: 0;
+  color: var(--gap-studio-label);
+  font-size: 12px;
+  text-align: center;
+}
+.studio3d-controls {
+  display: grid;
+  gap: 14px;
+}
+.studio3d-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.studio3d-tab {
+  padding: 7px 12px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--gap-fg-inverse-dim);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.studio3d-tab.on {
+  border-color: var(--gap-studio-cyan);
+  color: var(--gap-studio-cyan);
+}
+.studio3d-tab:focus-visible,
+.studio3d-chip:focus-visible,
+.studio3d-swatch:focus-visible {
+  outline: 2px solid var(--gap-studio-value);
+  outline-offset: 2px;
+}
+.studio3d-group {
+  display: grid;
+  gap: 8px;
+}
+.studio3d-swatches,
+.studio3d-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.studio3d-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gap-fg-inverse-dim);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.studio3d-swatch.on {
+  border-color: var(--gap-studio-cyan);
+  color: var(--gap-fg-inverse);
+}
+.studio3d-swatch:disabled,
+.studio3d-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.studio3d-swatch-dot {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+}
+.studio3d-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gap-fg-inverse-dim);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.studio3d-chip.on {
+  border-color: var(--gap-studio-cyan);
+  background: rgb(47 123 255 / 16%);
+  color: var(--gap-fg-inverse);
+}
+.studio3d-save {
+  display: grid;
+  gap: 8px;
+}
+.studio3d-feature-note {
+  padding-top: 10px;
+  border-top: 1px solid var(--gap-studio-line);
+}

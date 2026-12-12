@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "note": [
+    "The vehicle models the studio may load. Every entry is one file set that actually exists in apps/web/public/models and one licence record in docs/licenses/3d-models.json; a model without both does not belong here, and nothing in this file may name a path that is not in the repository.",
+    "approvalStatus is copied from the licence record verbatim, not resolved here. None of the four is approved for production, so the studio keeps the placeholder badge on for all of them (lib/asset-approval.ts decides that from the same field).",
+    "capabilities say what the geometry can actually do. 'wheels' needs four separate wheel anchors (wheel_anchor_*), which only the two procedural test vehicles carry: the coupe has one wheel node group (WH_FL_*) and the SUV has one (Wheel_E_*), so a four-corner wheel swap cannot be shown on them and the control is disabled with the reason instead of pretending.",
+    "Files are per LOD: 0 highest detail, 2 lowest. lib/lod-policy.ts picks the starting LOD from the device."
+  ],
+  "models": [
+    {
+      "id": "coupe",
+      "labelKey": "coupe",
+      "files": {
+        "0": "/models/coupe.high.glb",
+        "1": "/models/coupe.medium.glb",
+        "2": "/models/coupe.low.glb"
+      },
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "This work is based on \"Generic Coupe Azura\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, merged meshes, simplified for LOD1 and LOD2, textures resized and converted to WebP, meshopt compression.",
+      "author": "mk2design",
+      "sourceUrl": "https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "capabilities": {
+        "interior": true,
+        "wheels": false,
+        "spoiler": true,
+        "bodyKit": true
+      },
+      "internalOnly": true
+    },
+    {
+      "id": "suv",
+      "labelKey": "suv",
+      "files": {
+        "0": "/models/suv.high.glb",
+        "1": "/models/suv.medium.glb",
+        "2": "/models/suv.low.glb"
+      },
+      "license": "CC-BY-4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: kept only the SUV body and its wheel nodes from the pack, then the same pipeline as the coupe.",
+      "author": "Comrade1280",
+      "sourceUrl": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "capabilities": {
+        "interior": false,
+        "wheels": false,
+        "spoiler": true,
+        "bodyKit": true
+      },
+      "internalOnly": true
+    },
+    {
+      "id": "test_sport_001",
+      "labelKey": "testSport",
+      "files": {
+        "0": "/models/test_sport_001.high.glb",
+        "1": "/models/test_sport_001.medium.glb",
+        "2": "/models/test_sport_001.low.glb"
+      },
+      "license": "self-made (generated in this repository, no third-party assets)",
+      "licenseUrl": "",
+      "attribution": "test-sport-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+      "author": "Rook (project script)",
+      "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "capabilities": {
+        "interior": true,
+        "wheels": true,
+        "spoiler": true,
+        "bodyKit": true
+      },
+      "internalOnly": true
+    },
+    {
+      "id": "test_suv_001",
+      "labelKey": "testSuv",
+      "files": {
+        "0": "/models/test_suv_001.high.glb",
+        "1": "/models/test_suv_001.medium.glb",
+        "2": "/models/test_suv_001.low.glb"
+      },
+      "license": "self-made (generated in this repository, no third-party assets)",
+      "licenseUrl": "",
+      "attribution": "test-suv-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+      "author": "Rook (project script)",
+      "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+      "approvalStatus": "spike only, NOT approved for production use",
+      "capabilities": {
+        "interior": true,
+        "wheels": true,
+        "spoiler": true,
+        "bodyKit": true
+      },
+      "internalOnly": true
+    }
+  ],
+  "wheels": [
+    {
+      "id": "aero",
+      "file": "/models/wheel-aero.glb",
+      "license": "self-made (generated in this repository, no third-party assets)",
+      "licenseUrl": "",
+      "attribution": "Aero disc wheel, generated procedurally by tools/3d/build-wheels.mjs (self-made, no external assets).",
+      "sourceUrl": "tools/3d/build-wheels.mjs"
+    },
+    {
+      "id": "spoke",
+      "file": "/models/wheel-spoke.glb",
+      "license": "self-made (generated in this repository, no third-party assets)",
+      "licenseUrl": "",
+      "attribution": "Five spoke wheel, generated procedurally by tools/3d/build-wheels.mjs (self-made, no external assets).",
+      "sourceUrl": "tools/3d/build-wheels.mjs"
+    }
+  ],
+  "licenseUrlNote": "licenseUrl is empty exactly for the assets generated inside this repository: there is no external licence to link to, and inventing a URL would be worse than an empty field. Every third-party asset carries the licence URL from its record in docs/licenses/3d-models.json.",
+  "productionWaitlist": [],
+  "productionWaitlistNote": "Empty on purpose: no model here is approved for production, so the list of production models is empty. A model enters this array only with a licence that allows commercial use, a recorded attribution, and an approvalStatus of 'approved for production' in docs/licenses/3d-models.json. Until then the studio shows the four internal test models above with the PLACEHOLDER badge, never as catalogue cars."
+}

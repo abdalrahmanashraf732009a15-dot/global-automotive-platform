@@ -110,6 +110,12 @@
           "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Drivetrain: All-wheel drive"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2073,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width incl. mirrors (driver / passenger side) in mm: 2,073 (1,042 / 1,031)"
         }
       },
       "unavailable": [],
@@ -126,7 +132,6 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "width_with_mirrors_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",

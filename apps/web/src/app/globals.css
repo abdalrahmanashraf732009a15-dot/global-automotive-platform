@@ -28,13 +28,11 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Noto Kufi Arabic';
-  src: url('/fonts/NotoKufiArabic.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Noto Kufi Arabic is not declared here. It is a 140 kB file, and a browser with
+ * an Arabic glyph to draw will fetch a declared face that covers it even when the
+ * element's own stack never names it: the English home page paid that download
+ * for the single word "العربية" in the language switcher. The face is declared
+ * only on the Arabic pages, in the locale layout, where that text lives. */
 @font-face {
   font-family: 'IBM Plex Mono';
   src: url('/fonts/IBMPlexMono-400.woff2') format('woff2');

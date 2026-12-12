@@ -13,10 +13,24 @@ import { BrandMark } from './BrandMark';
  * missing. The design cars in the reference PDF are never used here, because
  * they are not the cars in the catalogue (owner decision, 2026-12-09 8:50 PM).
  *
- * The slot never shows an empty rectangle: the image loads eagerly (five renders
- * of ~115 KB are cheaper than a card that looks broken while it waits), and if
- * the file 404s or decodes badly the same branded panel takes its place instead
- * of a blank navy block.
+ * The slot loads lazily unless the picture is the first thing a visitor sees.
+ * Four catalogue renders sat in the home page's first paint, below the fold:
+ * 1034 kB of a 1470 kB page, fetched and decoded while the hero - the element
+ * Lighthouse measures - was waiting to be painted. A picture that is above the
+ * fold passes `priority`, which keeps the eager fetch and adds the high priority
+ * hint.
+ *
+ * The pictures are not resized or re-encoded on the way out. next/image would do
+ * that, but its optimiser re-encodes to WebP/AVIF by default, and the owner's
+ * rule is that no picture is converted to those formats; forcing the source
+ * format instead (`images.formats: []`) makes Next serve JPEG bytes under an
+ * `image/apng` content type, which is worse than the bytes it saves. So the
+ * source file is what a card downloads, and making it smaller needs either that
+ * format decision or resized JPEG derivatives added to the repository - both
+ * owner decisions, neither taken here.
+ *
+ * If the file 404s or decodes badly the same branded panel takes its place
+ * instead of a blank navy block.
  *
  * The photograph is an illustrative render, so its alt text says so and the
  * pages that show it carry a visible line saying the same.
@@ -28,7 +42,7 @@ export function VehiclePhoto({
   model,
   missingLabel,
   className = '',
-  eager = true,
+  priority = false,
 }: {
   photo?: VehiclePhotoInfo | null;
   alt: string;
@@ -36,7 +50,8 @@ export function VehiclePhoto({
   model: string;
   missingLabel: string;
   className?: string;
-  eager?: boolean;
+  /** Set on the picture a visitor sees first: eager, with a high priority hint. */
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -49,7 +64,8 @@ export function VehiclePhoto({
         width={photo.width}
         height={photo.height}
         style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
-        loading={eager ? 'eager' : 'lazy'}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
         onError={() => setFailed(true)}
       />

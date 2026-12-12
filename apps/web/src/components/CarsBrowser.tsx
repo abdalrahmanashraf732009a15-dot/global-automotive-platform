@@ -685,11 +685,22 @@ export default function CarsBrowser(props: Omit<Props, 'activeMake' | 'urlFilter
     price: '',
   });
 
-  // Runs after every render (a soft navigation re-renders this component), and setState with an
-  // unchanged value is a no-op, so clicking a make link updates the filter without a loop.
+  // Runs after every render (a soft navigation re-renders this component), so clicking a make link
+  // updates the filter. The comparison is what keeps it from looping: readUrlFilters builds a new
+  // object every call, so handing that object straight to setState changed state on every render,
+  // re-rendered, and ran this effect again - an endless loop that kept the page from ever going
+  // network-idle (and so kept the axe job on /ar/cars and /en/cars waiting until its 120 s timeout).
   useEffect(() => {
     setMake(readMake());
-    setUrlFilters(readUrlFilters());
+    const next = readUrlFilters();
+    setUrlFilters((cur) =>
+      cur.q === next.q &&
+      cur.body === next.body &&
+      cur.market === next.market &&
+      cur.price === next.price
+        ? cur
+        : next,
+    );
   });
 
   useEffect(() => {

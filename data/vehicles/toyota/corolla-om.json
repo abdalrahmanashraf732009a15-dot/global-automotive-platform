@@ -1,725 +1,745 @@
 {
- "id": "corolla-om",
- "make": "toyota",
- "model": "Corolla",
- "market": "Oman",
- "body_style_note": "سيدان",
- "sources": [
-  {
-   "url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-   "retrieved_at": "2026-12-10",
-   "publisher": "المصنّع / الوكيل الرسمي",
-   "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
-  }
- ],
- "catalog_note": null,
- "variants": [
-  {
-   "name": "1.6 XLi SPL",
-   "fields": {
-    "engine_description": {
-     "value": "1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "engine_description: 1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i"
-    },
-    "displacement_l": {
-     "value": 1.6,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "displacement_l: 1.6"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "cylinders: 4"
-    },
-    "fuel_type": {
-     "value": "Petrol",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_type: Petrol"
-    },
-    "power_hp": {
-     "value": 121,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "power_hp: 121"
-    },
-    "torque_nm": {
-     "value": 154,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "torque_nm: 154"
-    },
-    "transmission": {
-     "value": "CVT",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "transmission: CVT"
-    },
-    "length_mm": {
-     "value": 4630,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "length_mm: 4630"
-    },
-    "width_body_mm": {
-     "value": 1780,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "width_body_mm: 1780"
-    },
-    "height_mm": {
-     "value": 1435,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "height_mm: 1435"
-    },
-    "wheelbase_mm": {
-     "value": 2700,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "wheelbase_mm: 2700"
-    },
-    "fuel_tank_l": {
-     "value": 47,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_tank_l: 47"
-    },
-    "tyre_size": {
-     "value": "195/65 R15",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "tyre_size: 195/65 R15"
-    },
-    "model_year": {
-     "value": 2026,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Brochure cover: 2026"
+  "id": "corolla-om",
+  "make": "toyota",
+  "model": "Corolla",
+  "market": "Oman",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
-   },
-   "equipment": [
+  ],
+  "catalog_note": null,
+  "variants": [
     {
-     "value": "Projector type halogen headlamps",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Projector type halogen headlamps — Corolla 1.6 XLi SPL standard equipment"
+      "name": "1.6 XLi SPL",
+      "fields": {
+        "engine_description": {
+          "value": "1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine_description: 1.6L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i"
+        },
+        "displacement_l": {
+          "value": 1.6,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "displacement_l: 1.6"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "cylinders: 4"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_type: Petrol"
+        },
+        "power_hp": {
+          "value": 121,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "power_hp: 121"
+        },
+        "torque_nm": {
+          "value": 154,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "torque_nm: 154"
+        },
+        "transmission": {
+          "value": "CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission: CVT"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "length_mm: 4630"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "width_body_mm: 1780"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "height_mm: 1435"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase_mm: 2700"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_tank_l: 47"
+        },
+        "tyre_size": {
+          "value": "195/65 R15",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyre_size: 195/65 R15"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Brochure cover: 2026"
+        },
+        "wheel_size_in": {
+          "value": 15,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyres: 195/65 R15 with Full Wheel Caps"
+        }
+      },
+      "equipment": [
+        {
+          "value": "Projector type halogen headlamps",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Projector type halogen headlamps — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "LED rear combination lamps",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "LED rear combination lamps — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "8 inch display audio with 4 speakers",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "8 inch display audio with 4 speakers — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "Fabric seat material",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fabric seat material — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "Cruise control",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Cruise control — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "Airbags: driver, front passenger and front side",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Airbags: driver, front passenger and front side — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "ABS, EBD and BA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "ABS, EBD and BA — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "Vehicle stability control",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Vehicle stability control — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "Tyre pressure monitoring system",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Tyre pressure monitoring system — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "ISOFIX and top tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "ISOFIX and top tether — Corolla 1.6 XLi SPL standard equipment"
+        },
+        {
+          "value": "Rear parking sensors",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear parking sensors — Corolla 1.6 XLi SPL standard equipment"
+        }
+      ],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "power_basis",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ]
     },
     {
-     "value": "LED rear combination lamps",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "LED rear combination lamps — Corolla 1.6 XLi SPL standard equipment"
+      "name": "2.0 XLi SPL",
+      "fields": {
+        "engine_description": {
+          "value": "2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i (Dynamic Force)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine_description: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i (Dynamic Force)"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "displacement_l: 2.0"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "cylinders: 4"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_type: Petrol"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "power_hp: 168"
+        },
+        "torque_nm": {
+          "value": 200,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "torque_nm: 200"
+        },
+        "transmission": {
+          "value": "Direct Shift CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission: Direct Shift CVT"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "length_mm: 4630"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "width_body_mm: 1780"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "height_mm: 1435"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase_mm: 2700"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_tank_l: 47"
+        },
+        "tyre_size": {
+          "value": "205/55 R16 alloy wheels",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyre_size: 205/55 R16 alloy wheels"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Brochure cover: 2026"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyres: 205/55 R16 Alloy Wheels"
+        }
+      },
+      "equipment": [
+        {
+          "value": "Dynamic Force 2.0L engine",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Dynamic Force 2.0L engine — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "Power 168 HP / torque 20.39 kg-m",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Power 168 HP / torque 20.39 kg-m — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "Direct Shift CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Direct Shift CVT — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "205/55 R16 alloy wheels",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "205/55 R16 alloy wheels — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "LED clearance lamp",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "LED clearance lamp — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "Black front grille with chrome upper garnish",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Black front grille with chrome upper garnish — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "Audio system with 6 speakers",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Audio system with 6 speakers — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "Sport drive mode",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Sport drive mode — In addition to Corolla 1.6 XLi SPL"
+        },
+        {
+          "value": "USB-C port",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "USB-C port — In addition to Corolla 1.6 XLi SPL"
+        }
+      ],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "power_basis",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ]
     },
     {
-     "value": "8 inch display audio with 4 speakers",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "8 inch display audio with 4 speakers — Corolla 1.6 XLi SPL standard equipment"
+      "name": "2.0 XLi S.SPL",
+      "fields": {
+        "engine_description": {
+          "value": "2.0L, 4 Cylinder, Dynamic Force",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine_description: 2.0L, 4 Cylinder, Dynamic Force"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "displacement_l: 2.0"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "cylinders: 4"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_type: Petrol"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "power_hp: 168"
+        },
+        "torque_nm": {
+          "value": 200,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "torque_nm: 200"
+        },
+        "transmission": {
+          "value": "Direct Shift CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission: Direct Shift CVT"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "length_mm: 4630"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "width_body_mm: 1780"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "height_mm: 1435"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase_mm: 2700"
+        },
+        "fuel_tank_l": {
+          "value": 47,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_tank_l: 47"
+        },
+        "tyre_size": {
+          "value": "205/55 R16 alloy wheels",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyre_size: 205/55 R16 alloy wheels"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Brochure cover: 2026"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyres: 205/55 R16 Alloy Wheels"
+        }
+      },
+      "equipment": [
+        {
+          "value": "Moonroof",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Moonroof — In addition to the above"
+        },
+        {
+          "value": "Smart entry and push button start",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Smart entry and push button start — In addition to the above"
+        },
+        {
+          "value": "USB charger in console box",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "USB charger in console box — In addition to the above"
+        }
+      ],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "power_basis",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ]
     },
     {
-     "value": "Fabric seat material",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Fabric seat material — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "Cruise control",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cruise control — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "Airbags: driver, front passenger and front side",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Airbags: driver, front passenger and front side — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "ABS, EBD and BA",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "ABS, EBD and BA — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "Vehicle stability control",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Vehicle stability control — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "Tyre pressure monitoring system",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tyre pressure monitoring system — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "ISOFIX and top tether",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "ISOFIX and top tether — Corolla 1.6 XLi SPL standard equipment"
-    },
-    {
-     "value": "Rear parking sensors",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear parking sensors — Corolla 1.6 XLi SPL standard equipment"
+      "name": "2.0 GLi LIMITED",
+      "fields": {
+        "engine_description": {
+          "value": "2.0L, 4 Cylinder, Dynamic Force",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "engine_description: 2.0L, 4 Cylinder, Dynamic Force"
+        },
+        "displacement_l": {
+          "value": 2.0,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "displacement_l: 2.0"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "cylinders: 4"
+        },
+        "fuel_type": {
+          "value": "Petrol",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_type: Petrol"
+        },
+        "power_hp": {
+          "value": 168,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "power_hp: 168"
+        },
+        "torque_nm": {
+          "value": 200,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "torque_nm: 200"
+        },
+        "transmission": {
+          "value": "Direct Shift CVT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "transmission: Direct Shift CVT"
+        },
+        "length_mm": {
+          "value": 4630,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "length_mm: 4630"
+        },
+        "width_body_mm": {
+          "value": 1780,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "width_body_mm: 1780"
+        },
+        "height_mm": {
+          "value": 1435,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "height_mm: 1435"
+        },
+        "wheelbase_mm": {
+          "value": 2700,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "wheelbase_mm: 2700"
+        },
+        "fuel_tank_l": {
+          "value": 50,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "fuel_tank_l: 50"
+        },
+        "tyre_size": {
+          "value": "225/45 R17 alloy wheels",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "tyre_size: 225/45 R17 alloy wheels"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Brochure cover: 2026"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tyres: 225/45 R17 Alloy Wheels"
+        }
+      },
+      "equipment": [
+        {
+          "value": "225/45 R17 alloy wheels",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "225/45 R17 alloy wheels — In addition to the above"
+        },
+        {
+          "value": "LED projector headlamps with integrated daytime running lights",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "LED projector headlamps with integrated daytime running lights — In addition to the above"
+        },
+        {
+          "value": "Chrome outside door handles",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Chrome outside door handles — In addition to the above"
+        },
+        {
+          "value": "Satin chrome inside door handles",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Satin chrome inside door handles — In addition to the above"
+        },
+        {
+          "value": "Auto air conditioner",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Auto air conditioner — In addition to the above"
+        },
+        {
+          "value": "50 litre fuel tank",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "50 litre fuel tank — In addition to the above"
+        },
+        {
+          "value": "Rear suspension double wishbone",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Rear suspension double wishbone — In addition to the above"
+        },
+        {
+          "value": "LED front fog lamps",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "LED front fog lamps — In addition to the above"
+        },
+        {
+          "value": "4.2 inch TFT multi information display",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "4.2 inch TFT multi information display — In addition to the above"
+        },
+        {
+          "value": "Power retractable outer mirrors",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Power retractable outer mirrors — In addition to the above"
+        },
+        {
+          "value": "Superior fabric seat material",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Superior fabric seat material — In addition to the above"
+        },
+        {
+          "value": "Leather steering wheel",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Leather steering wheel — In addition to the above"
+        },
+        {
+          "value": "Front sensors",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Front sensors — In addition to the above"
+        },
+        {
+          "value": "60:40 split fold rear seat",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "60:40 split fold rear seat — In addition to the above"
+        }
+      ],
+      "unavailable": [],
+      "not_recorded": [
+        "acceleration_0_100_kph_s",
+        "battery_kwh",
+        "body_style",
+        "boot_capacity_l",
+        "displacement_cc",
+        "drivetrain",
+        "drivetrain_code",
+        "electrification",
+        "fuel_consumption_km_per_l",
+        "ground_clearance_mm",
+        "kerb_weight_kg",
+        "power_basis",
+        "power_ps",
+        "price_currency",
+        "price_max",
+        "price_min",
+        "seats",
+        "top_speed_kph",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "width_with_mirrors_mm"
+      ]
     }
-   ],
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "boot_capacity_l",
-    "displacement_cc",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "ground_clearance_mm",
-    "kerb_weight_kg",
-    "power_basis",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_basis",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission_code",
-    "wheel_size_in",
-    "width_with_mirrors_mm"
-   ]
-  },
-  {
-   "name": "2.0 XLi SPL",
-   "fields": {
-    "engine_description": {
-     "value": "2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i (Dynamic Force)",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "engine_description: 2.0L, 4 Cylinder, 16 Valve, DOHC & Dual VVT-i (Dynamic Force)"
-    },
-    "displacement_l": {
-     "value": 2.0,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "displacement_l: 2.0"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "cylinders: 4"
-    },
-    "fuel_type": {
-     "value": "Petrol",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_type: Petrol"
-    },
-    "power_hp": {
-     "value": 168,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "power_hp: 168"
-    },
-    "torque_nm": {
-     "value": 200,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "torque_nm: 200"
-    },
-    "transmission": {
-     "value": "Direct Shift CVT",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "transmission: Direct Shift CVT"
-    },
-    "length_mm": {
-     "value": 4630,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "length_mm: 4630"
-    },
-    "width_body_mm": {
-     "value": 1780,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "width_body_mm: 1780"
-    },
-    "height_mm": {
-     "value": 1435,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "height_mm: 1435"
-    },
-    "wheelbase_mm": {
-     "value": 2700,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "wheelbase_mm: 2700"
-    },
-    "fuel_tank_l": {
-     "value": 47,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_tank_l: 47"
-    },
-    "tyre_size": {
-     "value": "205/55 R16 alloy wheels",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "tyre_size: 205/55 R16 alloy wheels"
-    },
-    "model_year": {
-     "value": 2026,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Brochure cover: 2026"
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/toyota/corolla-om.json",
+      "superseded_sources": [
+        "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 2,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-   },
-   "equipment": [
-    {
-     "value": "Dynamic Force 2.0L engine",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Dynamic Force 2.0L engine — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "Power 168 HP / torque 20.39 kg-m",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Power 168 HP / torque 20.39 kg-m — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "Direct Shift CVT",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Direct Shift CVT — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "205/55 R16 alloy wheels",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "205/55 R16 alloy wheels — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "LED clearance lamp",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "LED clearance lamp — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "Black front grille with chrome upper garnish",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Black front grille with chrome upper garnish — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "Audio system with 6 speakers",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Audio system with 6 speakers — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "Sport drive mode",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Sport drive mode — In addition to Corolla 1.6 XLi SPL"
-    },
-    {
-     "value": "USB-C port",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "USB-C port — In addition to Corolla 1.6 XLi SPL"
-    }
-   ],
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "boot_capacity_l",
-    "displacement_cc",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "ground_clearance_mm",
-    "kerb_weight_kg",
-    "power_basis",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_basis",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission_code",
-    "wheel_size_in",
-    "width_with_mirrors_mm"
-   ]
-  },
-  {
-   "name": "2.0 XLi S.SPL",
-   "fields": {
-    "engine_description": {
-     "value": "2.0L, 4 Cylinder, Dynamic Force",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "engine_description: 2.0L, 4 Cylinder, Dynamic Force"
-    },
-    "displacement_l": {
-     "value": 2.0,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "displacement_l: 2.0"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "cylinders: 4"
-    },
-    "fuel_type": {
-     "value": "Petrol",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_type: Petrol"
-    },
-    "power_hp": {
-     "value": 168,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "power_hp: 168"
-    },
-    "torque_nm": {
-     "value": 200,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "torque_nm: 200"
-    },
-    "transmission": {
-     "value": "Direct Shift CVT",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "transmission: Direct Shift CVT"
-    },
-    "length_mm": {
-     "value": 4630,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "length_mm: 4630"
-    },
-    "width_body_mm": {
-     "value": 1780,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "width_body_mm: 1780"
-    },
-    "height_mm": {
-     "value": 1435,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "height_mm: 1435"
-    },
-    "wheelbase_mm": {
-     "value": 2700,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "wheelbase_mm: 2700"
-    },
-    "fuel_tank_l": {
-     "value": 47,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_tank_l: 47"
-    },
-    "tyre_size": {
-     "value": "205/55 R16 alloy wheels",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "tyre_size: 205/55 R16 alloy wheels"
-    },
-    "model_year": {
-     "value": 2026,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Brochure cover: 2026"
-    }
-   },
-   "equipment": [
-    {
-     "value": "Moonroof",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Moonroof — In addition to the above"
-    },
-    {
-     "value": "Smart entry and push button start",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Smart entry and push button start — In addition to the above"
-    },
-    {
-     "value": "USB charger in console box",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "USB charger in console box — In addition to the above"
-    }
-   ],
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "boot_capacity_l",
-    "displacement_cc",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "ground_clearance_mm",
-    "kerb_weight_kg",
-    "power_basis",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_basis",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission_code",
-    "wheel_size_in",
-    "width_with_mirrors_mm"
-   ]
-  },
-  {
-   "name": "2.0 GLi LIMITED",
-   "fields": {
-    "engine_description": {
-     "value": "2.0L, 4 Cylinder, Dynamic Force",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "engine_description: 2.0L, 4 Cylinder, Dynamic Force"
-    },
-    "displacement_l": {
-     "value": 2.0,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "displacement_l: 2.0"
-    },
-    "cylinders": {
-     "value": 4,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "cylinders: 4"
-    },
-    "fuel_type": {
-     "value": "Petrol",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_type: Petrol"
-    },
-    "power_hp": {
-     "value": 168,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "power_hp: 168"
-    },
-    "torque_nm": {
-     "value": 200,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "torque_nm: 200"
-    },
-    "transmission": {
-     "value": "Direct Shift CVT",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "transmission: Direct Shift CVT"
-    },
-    "length_mm": {
-     "value": 4630,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "length_mm: 4630"
-    },
-    "width_body_mm": {
-     "value": 1780,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "width_body_mm: 1780"
-    },
-    "height_mm": {
-     "value": 1435,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "height_mm: 1435"
-    },
-    "wheelbase_mm": {
-     "value": 2700,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "wheelbase_mm: 2700"
-    },
-    "fuel_tank_l": {
-     "value": 50,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "fuel_tank_l: 50"
-    },
-    "tyre_size": {
-     "value": "225/45 R17 alloy wheels",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "tyre_size: 225/45 R17 alloy wheels"
-    },
-    "model_year": {
-     "value": 2026,
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Brochure cover: 2026"
-    }
-   },
-   "equipment": [
-    {
-     "value": "225/45 R17 alloy wheels",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "225/45 R17 alloy wheels — In addition to the above"
-    },
-    {
-     "value": "LED projector headlamps with integrated daytime running lights",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "LED projector headlamps with integrated daytime running lights — In addition to the above"
-    },
-    {
-     "value": "Chrome outside door handles",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Chrome outside door handles — In addition to the above"
-    },
-    {
-     "value": "Satin chrome inside door handles",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Satin chrome inside door handles — In addition to the above"
-    },
-    {
-     "value": "Auto air conditioner",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Auto air conditioner — In addition to the above"
-    },
-    {
-     "value": "50 litre fuel tank",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "50 litre fuel tank — In addition to the above"
-    },
-    {
-     "value": "Rear suspension double wishbone",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear suspension double wishbone — In addition to the above"
-    },
-    {
-     "value": "LED front fog lamps",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "LED front fog lamps — In addition to the above"
-    },
-    {
-     "value": "4.2 inch TFT multi information display",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "4.2 inch TFT multi information display — In addition to the above"
-    },
-    {
-     "value": "Power retractable outer mirrors",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Power retractable outer mirrors — In addition to the above"
-    },
-    {
-     "value": "Superior fabric seat material",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Superior fabric seat material — In addition to the above"
-    },
-    {
-     "value": "Leather steering wheel",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Leather steering wheel — In addition to the above"
-    },
-    {
-     "value": "Front sensors",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Front sensors — In addition to the above"
-    },
-    {
-     "value": "60:40 split fold rear seat",
-     "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-     "retrieved_at": "2026-12-11",
-     "evidence": "60:40 split fold rear seat — In addition to the above"
-    }
-   ],
-   "unavailable": [],
-   "not_recorded": [
-    "acceleration_0_100_kph_s",
-    "battery_kwh",
-    "body_style",
-    "boot_capacity_l",
-    "displacement_cc",
-    "drivetrain",
-    "drivetrain_code",
-    "electrification",
-    "fuel_consumption_km_per_l",
-    "ground_clearance_mm",
-    "kerb_weight_kg",
-    "power_basis",
-    "power_ps",
-    "price_currency",
-    "price_max",
-    "price_min",
-    "seats",
-    "top_speed_kph",
-    "torque_basis",
-    "torque_front_nm",
-    "torque_rear_nm",
-    "transmission_code",
-    "wheel_size_in",
-    "width_with_mirrors_mm"
-   ]
-  }
- ],
- "history": [
-  {
-   "superseded_record": "data/vehicles/toyota/corolla-om.json",
-   "superseded_sources": [
-    "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf"
-   ],
-   "superseded_retrieved_at": [
-    "2026-12-10"
-   ],
-   "superseded_variants": 2,
-   "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
-  }
- ]
+  ]
 }

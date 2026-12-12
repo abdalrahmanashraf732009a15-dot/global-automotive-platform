@@ -29,6 +29,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      - name: Image and 3D licence policy (ADR-0018, ADR-0019)
+        run: pnpm check:license-compliance
       - name: The 3D asset manifest still matches the GLBs on disk
         run: |
           node apps/web/scripts/gen-asset-manifest.mjs

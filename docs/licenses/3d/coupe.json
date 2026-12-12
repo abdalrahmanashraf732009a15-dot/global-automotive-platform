@@ -1,0 +1,24 @@
+{
+  "modelId": "coupe",
+  "title": "Generic Coupe \"Azura\"",
+  "licenseType": "cc-by",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "mk2design",
+  "authorUrl": "https://sketchfab.com/mk2design",
+  "sourceUrl": "https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac",
+  "commercialUseAllowed": true,
+  "attributionRequired": true,
+  "attributionText": "This work is based on \"Generic Coupe \"Azura\"\" (https://sketchfab.com/3d-models/generic-coupe-azura-2e1a3699de7e4f688d328dc005ef1aac) by mk2design (https://sketchfab.com/mk2design) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) Modified: Re-exported to glTF binary; merged meshes; centered; mesh simplified for LOD1 and LOD2; textures resized and converted to WebP; meshopt compression. Done with gltf-transform (tools/3d/build-lods.mjs).",
+  "retrievedAt": "2026-12-03",
+  "files": [
+    "apps/web/public/models/coupe.high.glb",
+    "apps/web/public/models/coupe.medium.glb",
+    "apps/web/public/models/coupe.low.glb",
+    "apps/web/public/models/poster-coupe.webp"
+  ],
+  "record": "docs/licenses/3d-models.json#coupe",
+  "derivedFrom": "docs/licenses/3d-models.json#coupe",
+  "derivedAt": "2026-12-12",
+  "note": "Licence terms for this model, copied from the index record on 2026-12-12 (order 005, WP6) so the licence travels with the model. The index keeps the audit prose (changes, logoCheck, approvalStatus). scripts/check-license-compliance.ts fails if this file and the index disagree."
+}

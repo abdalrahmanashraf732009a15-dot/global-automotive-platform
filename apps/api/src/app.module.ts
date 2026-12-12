@@ -6,13 +6,14 @@ import {
   OnApplicationShutdown,
   OnModuleInit,
 } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
 import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
+import { PublicCacheInterceptor } from './common/public-cache';
 import { RedisThrottlerStorage, createRateLimitRedis } from './common/throttle/redis-store';
 import type Redis from 'ioredis';
 
@@ -53,6 +54,7 @@ export class AppModule {
       providers: [
         { provide: APP_CONFIG, useValue: cfg },
         { provide: APP_GUARD, useClass: ClientThrottlerGuard },
+        { provide: APP_INTERCEPTOR, useClass: PublicCacheInterceptor },
         { provide: RATE_LIMIT_REDIS, useValue: rateLimitRedis },
         RateLimitRedisLifecycle,
       ],

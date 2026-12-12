@@ -34,6 +34,12 @@ export interface AppConfig {
   trustProxyHops: number;
   buildSha: string;
   logLevel: string;
+  /**
+   * Seconds an in-process cache may answer a cacheable public read from memory.
+   * 0 turns the in-process layer off and leaves only the Cache-Control header.
+   * Never larger than the route's own max-age; the smaller of the two wins.
+   */
+  cacheTtlSeconds: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -78,6 +84,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     trustProxyHops: intRange('TRUST_PROXY_HOPS', env.TRUST_PROXY_HOPS, 0, 0, 5),
     buildSha: env.BUILD_SHA ?? 'dev',
     logLevel: env.LOG_LEVEL ?? 'info',
+    cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
   };
 }
 

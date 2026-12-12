@@ -95,13 +95,16 @@ const SUMMARY_JOINS = `
 JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 JOIN engines e ON e.id = ec.engine_id
 JOIN transmissions tr ON tr.id = vc.transmission_id
-JOIN drivetrains dt ON dt.id = vc.drivetrain_id
+JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+
 /* One image, or none: the primary published image for the production year (a
    trim-specific row wins over a generation-wide one) whose licence is approved
    by the same function the content-level rule uses. The join is LATERAL and
    LIMIT 1, so a car with several pictures yields one row and a car with no
    approved licence yields a null pair: the card draws its placeholder and no
-   unlicensed picture is ever served. */
+   unlicensed picture is ever served. Shared by the list and the detail read, so
+   both answer the picture question the same way. */
+const IMAGE_JOIN = `
 LEFT JOIN LATERAL (
   SELECT m.storage_key, m.alt_text, l.license_type
   FROM vehicle_images i
@@ -229,22 +232,51 @@ export class VehiclesService {
       where.push(`mk.code = $${params.length}`);
     }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
-    const total = await this.db.query<{ n: number }>(
-      `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
-      params,
-    );
-    const rows = await this.db.query<SummaryRow>(
-      `SELECT ${SUMMARY_COLUMNS} ${BASE_FROM} ${SUMMARY_JOINS} ${clause} ORDER BY b.name, vm.name, py.model_year DESC, t.name
-       LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+    /* Two phases, one statement, one round trip.
+
+       Phase one picks the page: the ids of the rows that match, in catalogue
+       order, with the total riding along as a window over the same filtered
+       set. It touches no picture, no licence and no content-level subquery, so
+       it is a plain join, a sort and a limit.
+
+       Phase two projects the summary columns for those rows only. The picture
+       lookup and the two EXISTS subqueries inside EFFECTIVE_LEVEL_SQL then run
+       once per row of the page instead of once per row of the catalogue: at
+       1,200 configurations that is 20 lateral joins instead of 1,200.
+
+       MATERIALIZED is what keeps the phases apart; without it the planner is
+       free to inline the CTE and run the lateral join over the whole table
+       again. A page past the end returns no rows at all, and then the total is
+       read on its own rather than reported as zero. */
+    const order = 'b.name, vm.name, py.model_year DESC, t.name';
+    const rows = await this.db.query<SummaryRow & { total_count: string }>(
+      `WITH page AS MATERIALIZED (
+         SELECT vc.id, row_number() OVER (ORDER BY ${order}) AS rn, count(*) OVER () AS total_count
+         ${BASE_FROM} ${clause}
+         ORDER BY ${order}
+         LIMIT $${params.length + 1} OFFSET $${params.length + 2}
+       )
+       SELECT ${SUMMARY_COLUMNS}, page.total_count
+       ${BASE_FROM} ${SUMMARY_JOINS} ${IMAGE_JOIN}
+       JOIN page ON page.id = vc.id
+       ORDER BY page.rn`,
       [...params, q.take, q.skip],
     );
+    const total = rows.length
+      ? Number(rows[0].total_count)
+      : (
+          await this.db.query<{ n: number }>(
+            `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
+            params,
+          )
+        )[0].n;
     /* The price band cannot narrow anything: a configuration carries an amount in
        its own market's currency, and a band would have to add EGP to EUR to mean
        anything. The response says the band was not applied instead of returning an
        empty list that would read as "nothing matches". */
     return {
       items: rows.map(toSummary),
-      total: total[0].n,
+      total,
       take: q.take,
       skip: q.skip,
       priceFilterIgnored: Boolean(q.price),
@@ -264,6 +296,7 @@ export class VehiclesService {
        ${SUMMARY_JOINS}
        LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
+       ${IMAGE_JOIN}
        WHERE vc.id = $1`,
       [id],
     );

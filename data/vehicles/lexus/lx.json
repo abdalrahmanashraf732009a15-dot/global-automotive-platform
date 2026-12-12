@@ -279,6 +279,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 210 KM",
           "unit": "km/h"
+        },
+        "transmission": {
+          "value": "10-Speed Direct-Shift Automatic",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 10-Speed Direct-Shift Automatic"
         }
       },
       "unavailable": [],
@@ -292,7 +298,6 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
@@ -573,6 +578,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 210 KM",
           "unit": "km/h"
+        },
+        "transmission": {
+          "value": "10-Speed Direct-Shift Automatic",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 10-Speed Direct-Shift Automatic"
         }
       },
       "unavailable": [],
@@ -586,7 +597,6 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain",
         "drivetrain_code",
@@ -719,6 +729,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 210 KM",
           "unit": "km/h"
+        },
+        "transmission": {
+          "value": "10-Speed Direct-Shift Automatic",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 10-Speed Direct-Shift Automatic"
         }
       },
       "unavailable": [],
@@ -732,7 +748,6 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",

@@ -279,6 +279,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 200 KM",
           "unit": "km/h"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات (Sport Direct-Shift)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 8-Speed Sport Direct-Shift Automatic"
         }
       },
       "unavailable": [],
@@ -292,7 +298,6 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",
@@ -573,6 +578,12 @@
           "retrieved_at": "2026-12-10",
           "evidence": "Top Speed: 200 KM",
           "unit": "km/h"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 6 سرعات",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Transmission: 6-Speed Automatic"
         }
       },
       "unavailable": [],
@@ -586,7 +597,6 @@
         "power_ps",
         "torque_front_nm",
         "torque_rear_nm",
-        "transmission",
         "transmission_code",
         "drivetrain_code",
         "width_with_mirrors_mm",

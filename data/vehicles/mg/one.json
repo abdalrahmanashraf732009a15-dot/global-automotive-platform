@@ -141,10 +141,70 @@
       ],
       "equipment": [
         {
-          "value": "شاشة 12.3 بوصة",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Torque (N.m) 285@ 1500-4000 (‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ Infotainment 12.3\" Touch Screen • ‫ ﺑﻮﺻﺔ ﻣﻠﻮﻧﺔ ﺗﻌﻤﻞ ﺑﺎﻟﻠﻤﺲ‬12.3 ‫ﺷﺎﺷﺔ ﻋﺮض‬"
+          "value": "Airbags: 2",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: 2"
+        },
+        {
+          "value": "Blind Spot Detection: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Blind Spot Detection: No"
+        },
+        {
+          "value": "Door Opening Warning: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Door Opening Warning: No"
+        },
+        {
+          "value": "Infotainment Touch Screen: 10.25 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Infotainment Touch Screen: 10.25 Inch"
+        },
+        {
+          "value": "Virtual Cockpit: 12.3 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Virtual Cockpit: 12.3 Inch"
+        },
+        {
+          "value": "Wireless Charger: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wireless Charger: No"
+        },
+        {
+          "value": "Leather Seats: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Leather Seats: No"
+        },
+        {
+          "value": "360 View Camera: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "360 View Camera: No"
+        },
+        {
+          "value": "6 Ways Power Adjustable Driver Seats: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "6 Ways Power Adjustable Driver Seats: No"
+        },
+        {
+          "value": "Auto Dimming Rear View Mirror: No",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto Dimming Rear View Mirror: No"
+        },
+        {
+          "value": "Cruise Control: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control: Yes"
         }
       ]
     },
@@ -275,10 +335,76 @@
       ],
       "equipment": [
         {
-          "value": "شاشة 12.3 بوصة",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-one-Brochure-luxury-1-compressed.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Max Torque (N.m) 285@ 1500-4000 (‫ﻣﺘﺮ‬.‫اﻟﺤﺪ اﻷﻗﺼﻰ ﻟﻠﻌﺰم )ﻧﻴﻮﺗﻦ‬ Infotainment 12.3\" Touch Screen • ‫ ﺑﻮﺻﺔ ﻣﻠﻮﻧﺔ ﺗﻌﻤﻞ ﺑﺎﻟﻠﻤﺲ‬12.3 ‫ﺷﺎﺷﺔ ﻋﺮض‬"
+          "value": "Airbags: 6",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Airbags: 6"
+        },
+        {
+          "value": "Blind Spot Detection: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Blind Spot Detection: Yes"
+        },
+        {
+          "value": "Door Opening Warning: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Door Opening Warning: Yes"
+        },
+        {
+          "value": "Infotainment Touch Screen: 12.3 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Infotainment Touch Screen: 12.3 Inch"
+        },
+        {
+          "value": "Virtual Cockpit: 12.3 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Virtual Cockpit: 12.3 Inch"
+        },
+        {
+          "value": "30-inch Wrap Around Triple Screen: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "30-inch Wrap Around Triple Screen: Yes"
+        },
+        {
+          "value": "Wireless Charger: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Wireless Charger: Yes"
+        },
+        {
+          "value": "Leather Seats: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Leather Seats: Yes"
+        },
+        {
+          "value": "360 View Camera: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "360 View Camera: Yes"
+        },
+        {
+          "value": "6 Ways Power Adjustable Driver Seats: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "6 Ways Power Adjustable Driver Seats: Yes"
+        },
+        {
+          "value": "Auto Dimming Rear View Mirror: Yes",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Auto Dimming Rear View Mirror: Yes"
+        },
+        {
+          "value": "Cruise Control: Adaptive",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Cruise Control: Adaptive"
         }
       ]
     }
@@ -294,6 +420,10 @@
       ],
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    },
+    {
+      "date": "2026-12-12",
+      "change": "split equipment per grade from the on-page comparison table; Standard previously carried Luxury airbag and screen values"
     }
   ]
 }

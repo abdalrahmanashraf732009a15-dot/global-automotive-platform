@@ -1,0 +1,23 @@
+{
+  "modelId": "test-suv-001",
+  "title": "test_suv_001 SUV (self-made)",
+  "licenseType": "in-house",
+  "license": "self-made",
+  "licenseUrl": "",
+  "author": "Rook (project script)",
+  "authorUrl": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform",
+  "sourceUrl": "tools/3d/build-test-vehicles.mjs",
+  "commercialUseAllowed": true,
+  "attributionRequired": false,
+  "attributionText": "test-suv-001, generated procedurally by tools/3d/build-test-vehicles.mjs (self-made, no external assets).",
+  "retrievedAt": "2026-12-05",
+  "files": [
+    "apps/web/public/models/test_suv_001.high.glb",
+    "apps/web/public/models/test_suv_001.medium.glb",
+    "apps/web/public/models/test_suv_001.low.glb"
+  ],
+  "record": "docs/licenses/3d-models.json#test-suv-001",
+  "derivedFrom": "docs/licenses/3d-models.json#test-suv-001",
+  "derivedAt": "2026-12-12",
+  "note": "Licence terms for this model, copied from the index record on 2026-12-12 (order 005, WP6) so the licence travels with the model. The index keeps the audit prose (changes, logoCheck, approvalStatus). scripts/check-license-compliance.ts fails if this file and the index disagree."
+}

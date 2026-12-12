@@ -1,0 +1,24 @@
+{
+  "modelId": "suv",
+  "title": "Generic passenger car pack (SUV only)",
+  "licenseType": "cc-by",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+  "author": "Comrade1280",
+  "authorUrl": "https://sketchfab.com/comrade1280",
+  "sourceUrl": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+  "commercialUseAllowed": true,
+  "attributionRequired": true,
+  "attributionText": "This work is based on \"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280 (https://sketchfab.com/comrade1280) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) Modified: Kept only the SUV body and its wheel nodes from the pack (tools/3d/extract-suv.mjs); the shipped file carries two wheel-role nodes, Wheel_E_Wheel_0 and Wheel_E_Body_0, not four separately identified wheels; then the same pipeline as the coupe.",
+  "retrievedAt": "2026-12-03",
+  "files": [
+    "apps/web/public/models/suv.high.glb",
+    "apps/web/public/models/suv.medium.glb",
+    "apps/web/public/models/suv.low.glb",
+    "apps/web/public/models/poster-suv.webp"
+  ],
+  "record": "docs/licenses/3d-models.json#suv",
+  "derivedFrom": "docs/licenses/3d-models.json#suv",
+  "derivedAt": "2026-12-12",
+  "note": "Licence terms for this model, copied from the index record on 2026-12-12 (order 005, WP6) so the licence travels with the model. The index keeps the audit prose (changes, logoCheck, approvalStatus). scripts/check-license-compliance.ts fails if this file and the index disagree."
+}

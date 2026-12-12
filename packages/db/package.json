@@ -10,6 +10,8 @@
     "test:constraints": "tsx src/test-constraints.ts",
     "test:mutations": "tsx src/test-mutations.ts",
     "test:rollback": "tsx src/test-rollback.ts",
+    "test:schema-v2": "node --import tsx --test tests/schema-v2.test.ts",
+    "verify:migration-0010": "node scripts/verify-migration-0010.mjs",
     "test:seed": "tsx src/test-seed.ts",
     "test:backup-restore": "tsx src/test-backup-restore.ts",
     "typecheck": "tsc --noEmit",
@@ -21,6 +23,7 @@
     "pg": "^8.13.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.11.10",
     "expect-type": "^1.4.0",

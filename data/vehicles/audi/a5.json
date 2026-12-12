@@ -36,10 +36,11 @@
           "unit": "Nm"
         },
         "displacement_cc": {
-          "value": 2000,
-          "source_url": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Engine Capacity (CC) | 2000 cc"
+          "value": 1984,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Displacement 1984 cc",
+          "unit": "cc"
         },
         "seats": {
           "value": 5,

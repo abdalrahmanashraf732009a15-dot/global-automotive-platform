@@ -105,7 +105,7 @@
         "fuel_consumption_km_per_l": {
           "value": 15.9,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-12",
           "evidence": "Fuel Consumption: 15.9 Km/L",
           "unit": "km/L"
         }
@@ -237,7 +237,7 @@
         "fuel_consumption_km_per_l": {
           "value": 23.7,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-12",
           "evidence": "Fuel Consumption: 23.7 Km/L",
           "unit": "km/L"
         }
@@ -369,7 +369,7 @@
         "fuel_consumption_km_per_l": {
           "value": 24.3,
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
-          "retrieved_at": "2026-12-10",
+          "retrieved_at": "2026-12-12",
           "evidence": "Fuel Consumption: 24.3 Km/L",
           "unit": "km/L"
         }

@@ -382,6 +382,7 @@ export default async function Car({ params }: P) {
               make={car.make}
               model={car.model}
               missingLabel={t('galleryMissing')}
+              priority
             />
           </div>
           {car.photo ? (

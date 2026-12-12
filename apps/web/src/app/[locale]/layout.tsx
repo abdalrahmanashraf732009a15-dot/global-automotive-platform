@@ -136,6 +136,15 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
+        {/* The Arabic face, declared only on the pages that draw Arabic. It used to
+            sit in the global stylesheet, where an English page still fetched its
+            140 kB for one word in the language switcher. React moves this style
+            into the document head, so it is in place before the first paint. */}
+        {locale === 'ar' ? (
+          <style precedence="font-arabic">
+            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}`}
+          </style>
+        ) : null}
         <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#content">
             {w.skip}

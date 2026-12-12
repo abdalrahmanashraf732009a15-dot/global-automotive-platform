@@ -146,6 +146,12 @@
           "retrieved_at": "2026-12-12",
           "evidence": "DIMENSIONAL VIEWS: wheelbase 2815",
           "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 214,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ground Clearance: 214 mm"
         }
       },
       "equipment": [
@@ -358,7 +364,6 @@
         "displacement_cc",
         "electrification",
         "fuel_consumption_km_per_l",
-        "ground_clearance_mm",
         "kerb_weight_kg",
         "model_year",
         "power_ps",
@@ -502,6 +507,12 @@
           "retrieved_at": "2026-12-12",
           "evidence": "DIMENSIONAL VIEWS: wheelbase 2815",
           "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 214,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ground Clearance: 214 mm"
         }
       },
       "equipment": [
@@ -762,7 +773,6 @@
         "displacement_cc",
         "electrification",
         "fuel_consumption_km_per_l",
-        "ground_clearance_mm",
         "kerb_weight_kg",
         "model_year",
         "power_ps",
@@ -906,6 +916,12 @@
           "retrieved_at": "2026-12-12",
           "evidence": "DIMENSIONAL VIEWS: wheelbase 2815",
           "unit": "mm"
+        },
+        "ground_clearance_mm": {
+          "value": 214,
+          "source_url": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Ground Clearance: 214 mm"
         }
       },
       "equipment": [
@@ -1178,7 +1194,6 @@
         "displacement_cc",
         "electrification",
         "fuel_consumption_km_per_l",
-        "ground_clearance_mm",
         "kerb_weight_kg",
         "model_year",
         "power_ps",

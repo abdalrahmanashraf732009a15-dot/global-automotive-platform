@@ -80,6 +80,18 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Transmission: 4-speed automatic",
           "derived_from": "transmission"
+        },
+        "length_mm": {
+          "value": 4595,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall length: 4,595 mm"
+        },
+        "width_body_mm": {
+          "value": 1750,
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Overall width: 1,750 mm"
         }
       },
       "unavailable": [
@@ -92,8 +104,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "drivetrain",
-        "length_mm",
-        "width_body_mm",
         "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",

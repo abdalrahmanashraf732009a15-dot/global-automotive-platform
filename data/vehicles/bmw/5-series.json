@@ -260,6 +260,12 @@
           "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
           "retrieved_at": "2026-12-12",
           "evidence": "Drivetrain: Rear-wheel drive"
+        },
+        "width_with_mirrors_mm": {
+          "value": 2156,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/5-series/sedan/bmw-5-series-sedan-technical-data.html",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Width incl. mirrors (driver / passenger side) in mm: 2,156"
         }
       },
       "unavailable": [],
@@ -276,7 +282,6 @@
         "torque_rear_nm",
         "transmission_code",
         "drivetrain_code",
-        "width_with_mirrors_mm",
         "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",

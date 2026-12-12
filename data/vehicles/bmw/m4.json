@@ -181,5 +181,20 @@
       "superseded_variants": 1,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "wltp_fuel_consumption": {
+      "status": "published_range",
+      "variants": [
+        "M4 Competition Coupé M xDrive"
+      ],
+      "min_value": 10,
+      "max_value": 10.1,
+      "unit": "L/100 km",
+      "basis": "combined WLTP",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "M4 Competition Coupé with M xDrive: fuel consumption, combined WLTP, 10.1–10 L/100 km in grade table and site footer."
+    }
+  }
 }

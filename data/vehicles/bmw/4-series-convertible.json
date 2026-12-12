@@ -187,6 +187,19 @@
         "retrieved_at": "2026-12-12",
         "evidence": "Luggage capacity in l: 300–385"
       }
+    },
+    "wltp_fuel_consumption": {
+      "status": "published_range",
+      "variants": [
+        "420i Convertible"
+      ],
+      "min_value": 6.7,
+      "max_value": 7.4,
+      "unit": "L/100 km",
+      "basis": "combined WLTP",
+      "source_url": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+      "retrieved_at": "2026-12-12",
+      "evidence": "420i Convertible: footer reports 7.4–6.7 L/100 km; technical table reports 7.4 L/100 km."
     }
   }
 }

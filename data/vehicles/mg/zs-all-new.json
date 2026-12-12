@@ -88,6 +88,12 @@
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
           "evidence": "Tire Size 215/60R16"
+        },
+        "wheel_size_in": {
+          "value": 16,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims 16 Inch؛ Tire Size 215/60/R16"
         }
       },
       "unavailable": [],
@@ -117,7 +123,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "wheel_size_in",
         "width_with_mirrors_mm"
       ]
     },
@@ -195,6 +200,12 @@
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
           "evidence": "Tire Size 215/55R17"
+        },
+        "wheel_size_in": {
+          "value": 17,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims 17 Inch Two Tone؛ Tire Size 215/55/R17"
         }
       },
       "unavailable": [],
@@ -224,7 +235,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "wheel_size_in",
         "width_with_mirrors_mm"
       ]
     },
@@ -302,6 +312,12 @@
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
           "evidence": "Tire Size 215/50R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Rims 18 Inch Two Tone؛ Tire Size 215/50/R18"
         }
       },
       "unavailable": [],
@@ -331,7 +347,6 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "wheel_size_in",
         "width_with_mirrors_mm"
       ]
     }

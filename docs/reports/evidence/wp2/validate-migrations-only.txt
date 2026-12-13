@@ -1,0 +1,41 @@
+6466a904e654b48547e555d913760e94cfffe0d3
+                                                                             version                                                                              
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Ubuntu 16.16-1~20261211.0604.g4de9a089ee4.pgdg22.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit
+(1 row)
+
+                name                 
+-------------------------------------
+ 0001_baseline_v1.3.1
+ 0002_auth_sessions_and_roles
+ 0003_spec_block_uniqueness
+ 0004_s04_enforcement
+ 0005_s04_fitment_consistency
+ 0006_vehicle_price_and_acceleration
+ 0007_model_year_nullable
+ 0008_car_row_uniqueness
+ 0009_api_read_indexes
+ 0010_schema_hardening
+(10 rows)
+
+ manufacturers | brands | vehicle_models | data_sources 
+---------------+--------+----------------+--------------
+             0 |      0 |              0 |            0
+(1 row)
+
+mode: database only (no manifests)
+PASS  no data_sources row has a NULL or empty url — 0 row(s)
+PASS  every registered source is a usable definition (url, licence and terms present) — 2 registered
+PASS  every source whose terms require a licence record has license_id set — 0 row(s)
+PASS  every data_sources.license_id resolves to an asset_licenses row — 0 row(s)
+PASS  no verified row points at a source whose licence is not recorded — 0 row(s)
+PASS  no row is verified without a reviewer and a date (all seven tables) — 0 row(s)
+PASS  every verified_by names a real users row (never a free-text string) — 0 row(s)
+PASS  no row lacks a source_id in any of the six tables that have one (compatibility_records, dimensions, engine_configurations, vehicle_configurations, vehicle_slot_options, vehicle_specifications) — 0 row(s)
+PASS  verification_audit is still append-only (both triggers present, UPDATE, DELETE and TRUNCATE refused by the guard itself) — UPDATE: refused by the guard, DELETE: refused by the guard, TRUNCATE: refused by the guard; triggers: trg_verification_audit_no_update_or_delete, trg_verification_audit_no_truncate
+PASS  no ingested model was published on its own (every model is still draft) — 0 row(s)
+PASS  every row in manufacturers has a provenance row in audit_logs (entity_type = manufacturers, its id, and a source_url) — 0 row(s)
+PASS  every row in brands has a provenance row in audit_logs (entity_type = brands, its id, and a source_url) — 0 row(s)
+PASS  every row in vehicle_models has a provenance row in audit_logs (entity_type = vehicle_models, its id, and a source_url) — 0 row(s)
+
+ALL PASSED (13/13 checks)

@@ -39,27 +39,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 27,
-      "scoreRaw": 27,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 0,
-        "license": 12,
-        "free": 10,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "0 very low poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image too dark: mean brightness 44.51 of 255",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/80162fe6fadd4650a2a6c38fca3662a0/thumbnails/6ef291259f3a4c32956baa94172e5334/710ff55a9d9644839e8757ac990d474b.jpeg",
+        "httpStatus": 200,
+        "bytes": 174733,
+        "ocrText": "\\\n\n=\n\niS\n\n}\n\n\\\n\n———\n\n——\n\n==\n\nf\n\nfi\n\n/",
+        "verdict": "rejected:too dark",
+        "notes": "mean brightness 44.51 of 255",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 44.51,
+        "std": 53.48,
+        "saturation": 16.86,
+        "cornerUniform": true,
+        "edgeMean": 6.71,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -104,15 +114,15 @@
         "checkedAt": "2026-12-13T21:08:47Z"
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 72,
-      "scoreRaw": 72,
+      "score": 77,
+      "scoreRaw": 77,
       "scoreBreakdown": {
         "interior": 25,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
@@ -120,14 +130,30 @@
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
       "glbBytes": 33778244,
       "meshChecked": true,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/2c3f0d73b2854ad99527bf700aaff54a/thumbnails/4ec935ea0568480eb2d5e4e2f5d4d026/5d4b70479c464d9daa109d07d0f9176b.jpeg",
+        "httpStatus": 200,
+        "bytes": 133841,
+        "ocrText": "ft\n\na\n\nae es\n\ntee eames\n\neal\n\nCTUrare\n\naes\n\nps\n\na\n\n——\n\n~~\n\n>\n\na\n\nre",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 204.75,
+        "std": 40.44,
+        "saturation": 7.86,
+        "cornerUniform": true,
+        "edgeMean": 5.13,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -173,15 +199,15 @@
         "checkedAt": "2026-12-13T21:08:48Z"
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 80,
-      "scoreRaw": 79.5,
+      "score": 85,
+      "scoreRaw": 84.5,
       "scoreBreakdown": {
         "interior": 25,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 7.5
       },
       "scoreReasons": [
@@ -189,14 +215,30 @@
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "+7.5 recent generation (7 years)"
       ],
       "rejected": false,
       "rejectionReason": null,
       "glbBytes": 19351676,
       "meshChecked": true,
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/d36a29d57bba4eb1a09077030e7dafa3/thumbnails/830801a6845d48b19c12e848c12c5857/4f5ffd96ef7d481b977c92fcbded9349.jpeg",
+        "httpStatus": 200,
+        "bytes": 107969,
+        "ocrText": "Us,\n\naa\n\ngm",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 85.88,
+        "std": 40.27,
+        "saturation": 31.42,
+        "cornerUniform": true,
+        "edgeMean": 3.17,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -228,27 +270,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 55,
-      "scoreRaw": 54.5,
+      "score": 60,
+      "scoreRaw": 59.5,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 7.5
       },
       "scoreReasons": [
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "+7.5 recent generation (7 years)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/d8b24fd4586041ddad77d93b2ff7f6f5/thumbnails/fef1c007392a4584a972b997e1b29b6b/da598df1dd794a6f838536afa886b268.jpeg",
+        "httpStatus": 200,
+        "bytes": 102949,
+        "ocrText": "ee\n\nene\n\n—____\n\neZ\n\nSes\n\na\n\nre\n\n~ op\n\n¥\n\nmm ©\n\nie\n\né\n\nSe\n\nq\n\n<F\n\nSs\n\n2\n\n\\ ’\n\n“\n\n“er",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 203.83,
+        "std": 45.97,
+        "saturation": 2.74,
+        "cornerUniform": true,
+        "edgeMean": 3.6,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -307,12 +365,28 @@
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+5.0 clean render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/2443ad8459e144edb02b063510b1a6be/thumbnails/a60a03695e84415fbaa473df655dbf7f/66e32910151a45059976814b472b6094.jpeg",
+        "httpStatus": 200,
+        "bytes": 331052,
+        "ocrText": "Da\n\nvii\n\nPa\n\n~\n\n—_—\n\n—\n\nSs ee\n\nr]\n\niC)\n\n3\n\ny|\n\nLd\n\noc\n\nSie\n\n&",
+        "verdict": "valid:clean",
+        "notes": "real image, mixed background",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 102.93,
+        "std": 55.2,
+        "saturation": 113.96,
+        "cornerUniform": false,
+        "edgeMean": 15,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -354,27 +428,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 41,
-      "scoreRaw": 41,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 14,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "+14.0 medium poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image too dark: mean brightness 29.86 of 255",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/708ab81564854000af146e79282375be/thumbnails/444cd7bc4512424c9a8566abe3eb4846/39659f62d00d4354b19c68231f416893.jpeg",
+        "httpStatus": 200,
+        "bytes": 203743,
+        "ocrText": "Ti)\n\n5)\n\nTR >\n\nCo\n\n=\n\ng”\n\n*~\n\n=~\n\ni\n\npt\n\n=<\n\nie\n\n—\n\n= Dp",
+        "verdict": "rejected:too dark",
+        "notes": "mean brightness 29.86 of 255",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 29.86,
+        "std": 29.58,
+        "saturation": 17.83,
+        "cornerUniform": true,
+        "edgeMean": 5.82,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -452,8 +536,24 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "mesh defects: the metadata shows the car snow-covered or damaged",
-      "modelYearSource": "none"
+      "rejectionReason": "image too dark: mean brightness 39.67 of 255",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/ee30651d805d4327adef9692de98472e/thumbnails/b419a2f4c4b348159e41253cc4d72eb5/53f7aed4b635436ba15478341e388968.jpeg",
+        "httpStatus": 200,
+        "bytes": 232026,
+        "ocrText": "YL LL aa\n\na}\n\n0\n\ny!\n\n———\n\n—\n\n——\n\n—<—S\n\n<=\n\ner a\n\n)\n\n|\n\n\\\n\nSSN\n\n\\\\\n\ni\n\n\\)\n\n—",
+        "verdict": "rejected:too dark",
+        "notes": "mean brightness 39.67 of 255",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 39.67,
+        "std": 20.99,
+        "saturation": 5.91,
+        "cornerUniform": true,
+        "edgeMean": 10.23,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -484,27 +584,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 27,
-      "scoreRaw": 27,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 0,
-        "license": 12,
-        "free": 10,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "0 very low poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image clay: nearly greyscale (saturation 1.69)",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/a322bbc8904c4717b6c04224b88647db/thumbnails/96a1a5289af2417da0a3721787b4fbda/8b651182739643e399e4197f5216d3e4.jpeg",
+        "httpStatus": 200,
+        "bytes": 62807,
+        "ocrText": "ry\n\nea.\n\nI",
+        "verdict": "rejected:clay",
+        "notes": "nearly greyscale (saturation 1.69)",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 214.66,
+        "std": 34.81,
+        "saturation": 1.69,
+        "cornerUniform": true,
+        "edgeMean": 2,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -546,27 +656,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 52,
+      "scoreRaw": 52,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 generation: the only year (2026) is a tag, not a stated model year"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "tags"
+      "modelYearSource": "tags",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/4e18fae2b5114603a980976650da3e4b/thumbnails/00bd0d2c0db34886a5d17729fb346d22/d85abd7943944fbd8130b40d1513baec.jpeg",
+        "httpStatus": 200,
+        "bytes": 471265,
+        "ocrText": "some\n\ncen\n\na)\n\nrs\n\nvs\n\n~_\n\ni\n\nP\n\nLI\n\n>\n\nN\n\n4h\n\nIv\n\noh\n\ny\n\nI\n\nli\n\nA\n\nwe,\n\nif\n\nHi\n\n‘ wnt\n\nf\n\ni\n\nBI\n\n60046\n\ni\n\ni\n\n|\n\nEn\n\n=\n\n\\ae\n\na\n\n‘\n\nA",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 70.9,
+        "std": 62.61,
+        "saturation": 55.58,
+        "cornerUniform": true,
+        "edgeMean": 27,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -612,7 +738,23 @@
       "scoreReasons": [],
       "rejected": true,
       "rejectionReason": "37 years old, past the 10-year limit: not a current generation",
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/290e9e8d7d154fedaa60dabf4fbb66ab/thumbnails/e494f8b9e64c4ae5a7f828b5129fe481/041c0d8eb1d641e0ad2e93206ddd70b8.jpeg",
+        "httpStatus": 200,
+        "bytes": 86027,
+        "ocrText": "0 (=) 3",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 192.92,
+        "std": 58.24,
+        "saturation": 2.87,
+        "cornerUniform": true,
+        "edgeMean": 3.04,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -658,7 +800,23 @@
       "scoreReasons": [],
       "rejected": true,
       "rejectionReason": "39 years old, past the 10-year limit: not a current generation",
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/4ef6c9e18aae4278badedeeb7a710d95/thumbnails/7b4e89eb4ece4eb3ad6cd9d2a693cb0f/74d9b8e081e848e1b4f7041d638bc97e.jpeg",
+        "httpStatus": 200,
+        "bytes": 88439,
+        "ocrText": "oo",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 186.5,
+        "std": 65.59,
+        "saturation": 7.65,
+        "cornerUniform": true,
+        "edgeMean": 2.94,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -689,27 +847,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 27,
-      "scoreRaw": 27,
+      "score": 32,
+      "scoreRaw": 32,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 0,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "0 very low poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/778f16ce7b7940e4a89c10a4d0e903d6/thumbnails/7b90cae5adc34c93a9ebbe01d59b0e11/125a3df93f35418381974db91239366a.jpeg",
+        "httpStatus": 200,
+        "bytes": 106963,
+        "ocrText": "eS\n\nee we\n\nA\n\ny\n\n~~\n\n.\n\nS,\n\noe)",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 185.12,
+        "std": 65.67,
+        "saturation": 7.27,
+        "cornerUniform": true,
+        "edgeMean": 3.25,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -740,27 +914,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 35,
-      "scoreRaw": 35,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 8,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "+8.0 low poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image clay: nearly greyscale (saturation 16.88)",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/bd5e4f12dd9e4bd29224451e61ba5fa1/thumbnails/0f6a90985ac04cfc8ca9f126a3860e03/d5d6d72bbd0f4ddc8c7d8b3185db601d.jpeg",
+        "httpStatus": 200,
+        "bytes": 56803,
+        "ocrText": "aN\n\nwee\n\n—E\n\na\n\nyw",
+        "verdict": "rejected:clay",
+        "notes": "nearly greyscale (saturation 16.88)",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 110.9,
+        "std": 37.18,
+        "saturation": 16.88,
+        "cornerUniform": true,
+        "edgeMean": 1.81,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -806,7 +990,23 @@
       "scoreReasons": [],
       "rejected": true,
       "rejectionReason": "22 years old, past the 10-year limit: not a current generation",
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/b1ad13990d504d60bf3848431e7d9d76/thumbnails/9d47f505162542f79e24192966a68815/fda3690c32684e4dbc3ea956040c360e.jpeg",
+        "httpStatus": 200,
+        "bytes": 90165,
+        "ocrText": "",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 192.39,
+        "std": 55.17,
+        "saturation": 3.17,
+        "cornerUniform": true,
+        "edgeMean": 3.01,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -852,30 +1052,39 @@
         "checkedAt": "2026-12-13T21:08:52Z"
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 87,
-      "scoreRaw": 87,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
-        "interior": 25,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "interior": 0,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
-        "generationMatch": 15
+        "renderQuality": 0,
+        "generationMatch": 0
       },
-      "scoreReasons": [
-        "+25 interior (verified in the GLB)",
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "+15 current generation"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
       "glbBytes": 91326564,
       "meshChecked": true,
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+        "httpStatus": 200,
+        "bytes": 28643,
+        "ocrText": "ty\n\nean\n\nme\n\na\n\na\n\ni\n\n-\n\na.\n\ni\n\nies\n\nfs\n\nAD",
+        "verdict": "rejected:placeholder",
+        "notes": "Sketchfab's default thumbnail for a model with no preview",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 178.22,
+        "std": 14.1,
+        "saturation": 0,
+        "cornerUniform": true,
+        "edgeMean": 1.95,
+        "width": 1024,
+        "height": 640
+      }
     },
     {
       "source": "sketchfab",
@@ -906,27 +1115,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 52,
+      "scoreRaw": 52,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/9be2b41043cf44d2a40483340ec82d35/thumbnails/92438d52fb1f4f9f96cb98aee51387c6/483c6406fbee46e3bfa3cb5a3fa051b6.jpeg",
+        "httpStatus": 200,
+        "bytes": 138086,
+        "ocrText": "sy\n\na\n\naah\n\n|\n\n—",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 174.16,
+        "std": 65.42,
+        "saturation": 6.79,
+        "cornerUniform": true,
+        "edgeMean": 5.09,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -972,12 +1197,28 @@
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+5.0 clean render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/016e93bac3c94a9fa78caf9630553b6b/thumbnails/baf554a6bca34cc1a3e23d82254cfe61/6ed4bdab95fb4aa98fd5029150a1bbc9.jpeg",
+        "httpStatus": 200,
+        "bytes": 301224,
+        "ocrText": "oe\n\nCie\n\nae\n\na\n\ne\n\n2\n\nas\n\na\n\ny\n\n7\n\n:\n\n7\n\n:\n\ny\n\n-\n\na\n\no\n\nae\n\n-\n\n5\n\n2\n\no\n\n-\n\na\n\n-\n\nQ\n\n:\n\noF\n\n:\n\no\n\n7\n\n[\n\n7\n\n:\n\n|\n\n:\n\noy\n\na\n\nS\n\n-\n\n-\n\n2\n\nae\n\n:\n\n7\n\na\n\noS\n\n:\n\n|\n\na\n\noe\n\n7\n\na\n\no.\n\nQ\n\neS\n\ni\n\ny\n\n-\n\neC\n\nae\n\ni\n\nv\n\ne\n\nSS\n\ni\n\n2\n\n.\n\n-\n\na8\n\n5\n\na\n\n,\n\nSo\n\nS\n\n:\n\nD\n\noe\n\ne\n\ne\n\nc\n\n|\n\n—)\n\nar\n\n=\n\nie\n\n=\n\nVY,\n\n=\n\n“aa\n\n-\n\no\n\nQ\n\ng\n\n-\n\na\n\n-\n\n-\n\na\n\na\n\nS\n\n2\n\n:\n\n:\n\nDS\n\nSo\n\na\n\na\n\n-\n\nae\n\nZ\n\na\n\n7\n\neo\n\noo\n\n.\n\n.\n\nQ\n\n:\n\n2\n\na\n\n:\n\nS\n\n",
+        "verdict": "valid:clean",
+        "notes": "real image, mixed background",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 175.48,
+        "std": 45.72,
+        "saturation": 4.39,
+        "cornerUniform": false,
+        "edgeMean": 20.81,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1066,12 +1307,28 @@
         "+8.0 low poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+5.0 clean render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/497d495f37f741dbb87caa4507dcba88/thumbnails/41cc818843924c078b8cda81753e7403/0c29b98715684838864401648b24014c.jpeg",
+        "httpStatus": 200,
+        "bytes": 97741,
+        "ocrText": "Fm i *\n\nee ke ei aa ers\n\n& Follow for more\n\nte ee\n\nIt)\n\naa\n\n—\n\n———\n\n————_—=\n\na\n\nSSS",
+        "verdict": "valid:clean",
+        "notes": "real image, mixed background",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 105.18,
+        "std": 26.5,
+        "saturation": 21.54,
+        "cornerUniform": true,
+        "edgeMean": 2.57,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1102,27 +1359,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+        "httpStatus": 200,
+        "bytes": 28643,
+        "ocrText": "ty\n\nean\n\nme\n\na\n\na\n\ni\n\n-\n\na.\n\ni\n\nies\n\nfs\n\nAD",
+        "verdict": "rejected:placeholder",
+        "notes": "Sketchfab's default thumbnail for a model with no preview",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 178.22,
+        "std": 14.1,
+        "saturation": 0,
+        "cornerUniform": true,
+        "edgeMean": 1.95,
+        "width": 1024,
+        "height": 640
+      }
     },
     {
       "source": "sketchfab",
@@ -1153,27 +1420,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 27,
-      "scoreRaw": 27,
+      "score": 32,
+      "scoreRaw": 32,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 0,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "0 very low poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/24186e5d0f7643e7a7998b9c14c46a67/thumbnails/26a4bce0dfaf46db8ef130d8f20d2ca6/a506c160937f4f04a042a3ba99ba6d81.jpeg",
+        "httpStatus": 200,
+        "bytes": 116633,
+        "ocrText": "Ma AMS\n\nUa\n\ni)",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 150.29,
+        "std": 43.6,
+        "saturation": 56.11,
+        "cornerUniform": true,
+        "edgeMean": 3.32,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1219,7 +1502,23 @@
       "scoreReasons": [],
       "rejected": true,
       "rejectionReason": "not a nissan: the title and tags never name it",
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/f08be0d3b2c74f19b2c87c3702530d7e/thumbnails/5afb4154099c4a618ef890d205aceb54/7a305230feea46699939be22cdfb0609.jpeg",
+        "httpStatus": 200,
+        "bytes": 60185,
+        "ocrText": "",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 204.41,
+        "std": 53.1,
+        "saturation": 16.68,
+        "cornerUniform": true,
+        "edgeMean": 1.56,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1250,27 +1549,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 52,
+      "scoreRaw": 52,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/9f9f7fdf49d1431ca7a69a4128d5884c/thumbnails/ce56290a7dc9405f9939382cc1dbd343/486c0a0702dd44aa88a2c0e6c928adb6.jpeg",
+        "httpStatus": 200,
+        "bytes": 87444,
+        "ocrText": "——s=\n\nlettered\n\nee\n\nSw tao\n\na\n\nSe\n\nw",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 206.06,
+        "std": 42.31,
+        "saturation": 2.88,
+        "cornerUniform": true,
+        "edgeMean": 2.73,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1302,27 +1617,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
-      "score": 55,
-      "scoreRaw": 54.5,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
-        "generationMatch": 7.5
+        "renderQuality": 0,
+        "generationMatch": 0
       },
-      "scoreReasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "+7.5 recent generation (9 years)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "title"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image clay: nearly greyscale (saturation 2.4)",
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/6af1a844e623461a950e0f4aecc57cfd/thumbnails/e53495905602400c9dc279ea854dba4a/cf0883330e6f4cbdb1c09c052587bbe3.jpeg",
+        "httpStatus": 200,
+        "bytes": 52815,
+        "ocrText": "aah,\n\n\"|\n\n—— A",
+        "verdict": "rejected:clay",
+        "notes": "nearly greyscale (saturation 2.4)",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 219.72,
+        "std": 16.1,
+        "saturation": 2.4,
+        "cornerUniform": true,
+        "edgeMean": 1.66,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1367,8 +1692,24 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "37 years old, past the 10-year limit: not a current generation",
-      "modelYearSource": "title"
+      "rejectionReason": "image clay: nearly greyscale (saturation 3.66)",
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/8db110c685bb4a7a9ef996aa40c6d639/thumbnails/90d1dae0adb2404bb457d0fcc10d0eea/3d2c408486fe4908b6b90e657b92844c.jpeg",
+        "httpStatus": 200,
+        "bytes": 50118,
+        "ocrText": "—\n\naN)\n\ner\n\n[er\n\n@\n\n=",
+        "verdict": "rejected:clay",
+        "notes": "nearly greyscale (saturation 3.66)",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 222.18,
+        "std": 15.04,
+        "saturation": 3.66,
+        "cornerUniform": true,
+        "edgeMean": 1.27,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -1413,8 +1754,24 @@
       "scoreReasons": [],
       "rejected": true,
       "rejectionReason": "CC-BY-SA is share-alike: the reduction is a derivative, so the platform would inherit the licence",
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+        "httpStatus": 200,
+        "bytes": 28643,
+        "ocrText": "ty\n\nean\n\nme\n\na\n\na\n\ni\n\n-\n\na.\n\ni\n\nies\n\nfs\n\nAD",
+        "verdict": "rejected:placeholder",
+        "notes": "Sketchfab's default thumbnail for a model with no preview",
+        "checkedAt": "2026-12-13T22:17:13Z",
+        "mean": 178.22,
+        "std": 14.1,
+        "saturation": 0,
+        "cornerUniform": true,
+        "edgeMean": 1.95,
+        "width": 1024,
+        "height": 640
+      }
     }
   ],
-  "scoredAt": "2026-12-13T21:20:11.409Z"
+  "scoredAt": "2026-12-13T22:24:20.032Z"
 }

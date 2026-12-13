@@ -58,6 +58,23 @@ export interface ModelCandidate {
   /** Triangles, as the source reports them. */
   polygons: number;
   thumbnail: string;
+  /** What the downloaded preview image actually is (scripts/3d/check_thumbnails.py). */
+  thumbnailCheck?: {
+    url: string;
+    httpStatus: number;
+    bytes: number;
+    width?: number;
+    height?: number;
+    mean?: number;
+    std?: number;
+    saturation?: number;
+    cornerUniform?: boolean;
+    edgeMean?: number;
+    ocrText?: string;
+    verdict: string;
+    notes: string;
+    checkedAt: string;
+  };
   modelYear?: number;
   /** Where the year came from; only a year in the model's name counts as stated. */
   modelYearSource?: ModelYearSource;

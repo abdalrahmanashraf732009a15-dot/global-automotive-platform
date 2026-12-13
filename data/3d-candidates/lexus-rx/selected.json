@@ -42,15 +42,15 @@
     "fetchedAt": "2026-12-13T21:06:28Z",
     "glbBytes": 63956840,
     "meshChecked": true,
-    "score": 87,
-    "scoreRaw": 87,
+    "score": 92,
+    "scoreRaw": 92,
     "scoreBreakdown": {
       "interior": 25,
       "realism": 20,
       "license": 12,
       "free": 10,
       "materials": 0,
-      "renderQuality": 5,
+      "renderQuality": 10,
       "generationMatch": 15
     },
     "scoreReasons": [
@@ -58,12 +58,28 @@
       "+20 high poly",
       "+12.0 CC-BY (attribution required)",
       "+10 free",
-      "+5.0 clean render",
+      "+10 studio render (from the preview image)",
       "+15 current generation"
     ],
     "rejected": false,
     "rejectionReason": null,
-    "modelYearSource": "title"
+    "modelYearSource": "title",
+    "thumbnailCheck": {
+      "url": "https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg",
+      "httpStatus": 200,
+      "bytes": 117364,
+      "ocrText": "iA\n\n2 tie",
+      "verdict": "valid:studio",
+      "notes": "uniform background, textured subject",
+      "checkedAt": "2026-12-13T22:19:43Z",
+      "mean": 192.59,
+      "std": 53.34,
+      "saturation": 26.94,
+      "cornerUniform": true,
+      "edgeMean": 3.79,
+      "width": 1920,
+      "height": 1080
+    }
   },
   "title": "2023 Lexus RX500h F Sport",
   "url": "https://sketchfab.com/3d-models/none-8a3267c9972e4b638a3d5cc7e049211b",
@@ -73,15 +89,15 @@
   "modelYear": 2023,
   "hasInterior": true,
   "isStudioRender": false,
-  "score": 87,
-  "raw": 87,
+  "score": 92,
+  "raw": 92,
   "breakdown": {
     "interior": 25,
     "realism": 20,
     "license": 12,
     "free": 10,
     "materials": 0,
-    "renderQuality": 5,
+    "renderQuality": 10,
     "generationMatch": 15
   },
   "reasons": [
@@ -89,19 +105,19 @@
     "+20 high poly",
     "+12.0 CC-BY (attribution required)",
     "+10 free",
-    "+5.0 clean render",
+    "+10 studio render (from the preview image)",
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T21:20:11.407Z",
+  "selectedAt": "2026-12-13T22:24:20.030Z",
   "targetScore": 70,
   "targetMet": true,
-  "candidatesConsidered": 9,
-  "candidatesRejected": 3,
+  "candidatesConsidered": 5,
+  "candidatesRejected": 7,
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
     "render: no studio or render wording",
-    "3 of 12 candidates rejected before scoring"
+    "7 of 12 candidates rejected before scoring"
   ]
 }

@@ -1,0 +1,297 @@
+{
+  "brand": "honda",
+  "model": "civic",
+  "scoredAt": "2026-12-13T22:24:20.018Z",
+  "rejected": [
+    {
+      "uid": "f6cc79cd02a34b659c640e96a42f4fe8",
+      "title": "Honda Civic (Free Raw Scan)",
+      "author": "Renafox",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "mesh defects: the metadata shows the car rusty-covered or damaged",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f6cc79cd02a34b659c640e96a42f4fe8.jpg"
+    },
+    {
+      "uid": "f81da34570b145deb463fa091604d251",
+      "title": "1991 Honda Civic EG6",
+      "author": "rifdanzz",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 48.4 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f81da34570b145deb463fa091604d251.jpg"
+    },
+    {
+      "uid": "c79e8d2fb2ba4796b5bbb07730413cdf",
+      "title": "Honda Civic TypeR FK8 Vaho 2018 | www.vecarz.com",
+      "author": "vecarz",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.05)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/c79e8d2fb2ba4796b5bbb07730413cdf.jpg"
+    },
+    {
+      "uid": "c36abddc783445fbb00f72356c576fca",
+      "title": "Custom Honda Civic Type-R (2024)",
+      "author": "Jumping Jax",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 45.83 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/c36abddc783445fbb00f72356c576fca.jpg"
+    },
+    {
+      "uid": "d17fb2ff91c4496e8d6049fa7cd6d056",
+      "title": "Honda Civic SiR-II (EG) '93",
+      "author": "Asadawut.Kaewma",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 53.27 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d17fb2ff91c4496e8d6049fa7cd6d056.jpg"
+    },
+    {
+      "uid": "07444f75a4de4e50a5d66439c0045681",
+      "title": "1993 Honda Civic EJ1 VIS Racing Bomber",
+      "author": "Raysh",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "33 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/07444f75a4de4e50a5d66439c0045681.jpg"
+    },
+    {
+      "uid": "075fc091336646a4a5ac59c5ffd91883",
+      "title": "2009 Honda Civic Type-R + Interior",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "17 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/075fc091336646a4a5ac59c5ffd91883.jpg"
+    },
+    {
+      "uid": "f17114c709b143a581fbedc3673fc7aa",
+      "title": "2016 honda civic",
+      "author": "NSJayden23",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.26)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f17114c709b143a581fbedc3673fc7aa.jpg"
+    },
+    {
+      "uid": "d1200600b7a343a5883875bea15c0fee",
+      "title": "2022 Honda Civic",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.67)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d1200600b7a343a5883875bea15c0fee.jpg"
+    },
+    {
+      "uid": "c7c7e9920ef5406192102e39ba6c0ac3",
+      "title": "Honda Civic (1997)",
+      "author": "lazercar",
+      "license": "CC-BY-SA",
+      "score": 0,
+      "reason": "CC-BY-SA is share-alike: the reduction is a derivative, so the platform would inherit the licence",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/c7c7e9920ef5406192102e39ba6c0ac3.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "adbfaeddc4714fbda2049c300ca42bcd",
+      "title": "2024 Honda Civic Super GT ARTA",
+      "author": "Dave Love SketchFab",
+      "license": "CC-BY",
+      "score": 67,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+15 current generation"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/adbfaeddc4714fbda2049c300ca42bcd.jpg"
+    },
+    {
+      "uid": "7cfbf41c94fc4f8a988ab441af702722",
+      "title": "2017 Honda Civic Si custom",
+      "author": "Socksthecat",
+      "license": "CC-BY",
+      "score": 60,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+7.5 recent generation (9 years)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/7cfbf41c94fc4f8a988ab441af702722.jpg"
+    },
+    {
+      "uid": "b9604dd71c6546ec842702682019492a",
+      "title": "Honda Civic Type R -98 (Free Asset)",
+      "author": "tiedtke",
+      "license": "CC-BY",
+      "score": 57,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5 materials",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b9604dd71c6546ec842702682019492a.jpg"
+    },
+    {
+      "uid": "ff844e296f214e709c0d0691d031c68b",
+      "title": "Honda civic",
+      "author": "Aldios",
+      "license": "CC-BY",
+      "score": 57,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5 materials",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/ff844e296f214e709c0d0691d031c68b.jpg"
+    },
+    {
+      "uid": "382f78083aef442591d52c78af726b35",
+      "title": "Honda Civic Ek9 Spoon Sports | www.vecarz.com",
+      "author": "vecarz",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/382f78083aef442591d52c78af726b35.jpg"
+    },
+    {
+      "uid": "770a5c9b025449f59769d8cd27d915bb",
+      "title": "Honda Civic Type-R",
+      "author": "shindedhirendra780",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5 materials",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/770a5c9b025449f59769d8cd27d915bb.jpg"
+    },
+    {
+      "uid": "1f0d3d471bee42908e336b11da6b5e61",
+      "title": "Honda Civic TypeR 98 Gen6 | www.vecarz.com",
+      "author": "vecarz",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/1f0d3d471bee42908e336b11da6b5e61.jpg"
+    },
+    {
+      "uid": "14e0204f694441a7b1c6b0741e81b4db",
+      "title": "Civic photo scan",
+      "author": "BoostedZ6",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/14e0204f694441a7b1c6b0741e81b4db.jpg"
+    },
+    {
+      "uid": "3ab991e2ff594036aac203e1dd96cc1c",
+      "title": "Honda Civic eg6",
+      "author": "Whill",
+      "license": "CC-BY",
+      "score": 47,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/3ab991e2ff594036aac203e1dd96cc1c.jpg"
+    },
+    {
+      "uid": "81317a396a1947d48fa17d1c1cb20108",
+      "title": "honda civic",
+      "author": "ItsDiyor",
+      "license": "CC-BY",
+      "score": 47,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/81317a396a1947d48fa17d1c1cb20108.jpg"
+    },
+    {
+      "uid": "b3306f377c694fb0925996411bd1c6d5",
+      "title": "Honda Civic Malaysia Police Car",
+      "author": "tarenrafebuwy",
+      "license": "CC-BY",
+      "score": 46,
+      "reasons": [
+        "+14.0 medium poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b3306f377c694fb0925996411bd1c6d5.jpg"
+    },
+    {
+      "uid": "62d7f8d33978447fb27cefd9d19f86af",
+      "title": "Honda Civic Type-R TC1 | www.vecarz.com",
+      "author": "vecarz",
+      "license": "CC-BY",
+      "score": 40,
+      "reasons": [
+        "+8.0 low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/62d7f8d33978447fb27cefd9d19f86af.jpg"
+    },
+    {
+      "uid": "de6ed136c13b441993b2e7017f4f61bb",
+      "title": "Honda civic",
+      "author": "uzb_rx7",
+      "license": "CC-BY",
+      "score": 32,
+      "reasons": [
+        "0 very low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/de6ed136c13b441993b2e7017f4f61bb.jpg"
+    }
+  ]
+}

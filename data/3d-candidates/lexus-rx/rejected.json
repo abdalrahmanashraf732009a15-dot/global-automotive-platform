@@ -1,0 +1,117 @@
+{
+  "brand": "lexus",
+  "model": "rx",
+  "scoredAt": "2026-12-13T22:24:20.029Z",
+  "rejected": [
+    {
+      "uid": "22988559e1f94b08a5a71fe1edb5623d",
+      "title": "NFS Prostreet Java Cars Set 2",
+      "author": "YourLocalJavaCarDealer",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 44.92 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/22988559e1f94b08a5a71fe1edb5623d.jpg"
+    },
+    {
+      "uid": "5adac240037e4daabfe4145fc034d727",
+      "title": "2010 Lexus RX",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: OCR read \"humster\" on the image",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/5adac240037e4daabfe4145fc034d727.jpg"
+    },
+    {
+      "uid": "3c232be56b1b44e2aa6000a0f626680c",
+      "title": "Lexus RX 350 MK2 2003-2008",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.42)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/3c232be56b1b44e2aa6000a0f626680c.jpg"
+    },
+    {
+      "uid": "098b5ef4fa324173be107396cd4d2266",
+      "title": "2023 Lexus RX500h F Sport",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.79)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/098b5ef4fa324173be107396cd4d2266.jpg"
+    },
+    {
+      "uid": "492460160e724a0b950d084e8665c36c",
+      "title": "Lexus RX",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/492460160e724a0b950d084e8665c36c.jpg"
+    },
+    {
+      "uid": "cf95f6cf76cf49d7bf660a4c96b05dbd",
+      "title": "Lexus RX 2020",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/cf95f6cf76cf49d7bf660a4c96b05dbd.jpg"
+    },
+    {
+      "uid": "355b521097834003ba85e5a42ac28320",
+      "title": "Lexus RX",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/355b521097834003ba85e5a42ac28320.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "6b9a1994b2dd445c8248270c81eead6b",
+      "title": "Lexus RX 350 + rigged (+ rigged driver (human) )",
+      "author": "menarzuw",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/6b9a1994b2dd445c8248270c81eead6b.jpg"
+    },
+    {
+      "uid": "334faf3f1312478f8aa35ffa666ce1e9",
+      "title": "Low Poly Mazda RX-7 FD3S",
+      "author": "Unprofessional Modeler",
+      "license": "CC-BY",
+      "score": 32,
+      "reasons": [
+        "0 very low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/334faf3f1312478f8aa35ffa666ce1e9.jpg"
+    },
+    {
+      "uid": "f10f83f126204edca523a9afc3968e57",
+      "title": "NFS Most Wanted Java Mod Blacklist (Beta Models)",
+      "author": "YourLocalJavaCarDealer",
+      "license": "CC-BY",
+      "score": 27,
+      "reasons": [
+        "0 very low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 generation: the only year (2005) is a tag, not a stated model year"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f10f83f126204edca523a9afc3968e57.jpg"
+    }
+  ]
+}

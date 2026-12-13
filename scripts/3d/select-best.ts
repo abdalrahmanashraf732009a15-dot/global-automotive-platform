@@ -119,6 +119,13 @@ export function main(argv: string[]): number {
   const selected: SelectedFile[] = [];
   const gaps: { brand: string; model: string; reason: string }[] = [];
   const rejectedRows: { brand: string; title: string; reason: string; thumbnail: string }[] = [];
+  const belowRows: {
+    brand: string;
+    title: string;
+    score: number;
+    reason: string;
+    thumbnail: string;
+  }[] = [];
 
   for (const file of files) {
     const stored = JSON.parse(readFileSync(file, 'utf8')) as CandidateFile;
@@ -153,19 +160,73 @@ export function main(argv: string[]): number {
     );
 
     const rejected = ranked.filter((entry) => entry.score.rejected);
-    for (const entry of rejected.slice(0, 3)) {
+    // Every rejected candidate is recorded, not the first three: the reviewer counts
+    // them, so a truncated list would be a false number.
+    for (const entry of rejected) {
       rejectedRows.push({
         brand: record.brand,
         title: entry.candidate.title,
         reason: entry.score.rejectionReason ?? 'rejected',
-        thumbnail: entry.candidate.thumbnail,
+        thumbnail: `evidence/wp7/thumbs/${entry.candidate.uid}.jpg`,
       });
     }
+
+    // Candidates that pass every gate but do not reach the minimum score sit in their
+    // own table, so "rejected" never swallows "scored below 70".
+    for (const entry of ranked) {
+      if (entry.score.rejected || entry.score.total >= TARGET_SCORE) continue;
+      belowRows.push({
+        brand: record.brand,
+        title: entry.candidate.title,
+        score: entry.score.total,
+        reason: entry.score.reasons.join(', '),
+        thumbnail: `evidence/wp7/thumbs/${entry.candidate.uid}.jpg`,
+      });
+    }
+
+    writeFileSync(
+      join(file, '..', 'rejected.json'),
+      `${JSON.stringify(
+        {
+          brand: record.brand,
+          model: record.model,
+          scoredAt: new Date().toISOString(),
+          rejected: rejected.map((entry) => ({
+            uid: entry.candidate.uid,
+            title: entry.candidate.title,
+            author: entry.candidate.author,
+            license: entry.candidate.license,
+            score: entry.score.total,
+            reason: entry.score.rejectionReason,
+            thumbnail: `docs/reports/evidence/wp7/thumbs/${entry.candidate.uid}.jpg`,
+          })),
+          below70: ranked
+            .filter((entry) => !entry.score.rejected && entry.score.total < TARGET_SCORE)
+            .map((entry) => ({
+              uid: entry.candidate.uid,
+              title: entry.candidate.title,
+              author: entry.candidate.author,
+              license: entry.candidate.license,
+              score: entry.score.total,
+              reasons: entry.score.reasons,
+              thumbnail: `docs/reports/evidence/wp7/thumbs/${entry.candidate.uid}.jpg`,
+            })),
+        },
+        null,
+        2,
+      )}\n`,
+    );
 
     const usable = ranked.filter((entry) => !entry.score.rejected);
     const best = usable[0];
 
     if (!best) {
+      // A selection from an earlier round must not survive as if it were current.
+      try {
+        unlinkSync(join(file, '..', 'selected.json'));
+      } catch {
+        /* nothing to remove */
+      }
       const reason = BRAND_3D_REFUSED[record.brand]
         ? BRAND_3D_REFUSED[record.brand]
         : record.candidates.length === 0
@@ -176,6 +237,11 @@ export function main(argv: string[]): number {
     }
 
     if (best.score.total < TARGET_SCORE) {
+      try {
+        unlinkSync(join(file, '..', 'selected.json'));
+      } catch {
+        /* nothing to remove */
+      }
       gaps.push({
         brand: record.brand,
         model: record.model,
@@ -185,7 +251,7 @@ export function main(argv: string[]): number {
         brand: record.brand,
         title: best.candidate.title,
         reason: `score ${best.score.total} < ${TARGET_SCORE} minimum`,
-        thumbnail: best.candidate.thumbnail,
+        thumbnail: `evidence/wp7/thumbs/${best.candidate.uid}.jpg`,
       });
       continue;
     }
@@ -231,7 +297,7 @@ export function main(argv: string[]): number {
   const acceptedRows = selected
     .map(
       (item) =>
-        `| ${item.brand} | ${cell(item.title, 40)} | ${item.modelYear ?? 'unknown'} | ${item.score} | ${interiorCell(item.selected)} | ${item.license} | [thumb](${item.selected.thumbnail}) |`,
+        `| ${item.brand} | ${cell(item.title, 40)} | ${item.modelYear ?? 'unknown'} | ${item.score} | ${interiorCell(item.selected)} | ${item.license} | ![${item.brand}](evidence/wp7/thumbs/${item.selected.uid}.jpg) |`,
     )
     .join('\n');
 

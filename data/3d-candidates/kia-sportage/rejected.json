@@ -1,0 +1,253 @@
+{
+  "brand": "kia",
+  "model": "sportage",
+  "scoredAt": "2026-12-13T22:24:20.028Z",
+  "rejected": [
+    {
+      "uid": "98a84407998a4bc6b4dee912b289f15b",
+      "title": "Kia Sportage",
+      "author": "karaman.arman",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 43.85 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/98a84407998a4bc6b4dee912b289f15b.jpg"
+    },
+    {
+      "uid": "f15205a444fb42f7a2ebf6765a36026a",
+      "title": "Kia Sportage (SL 2011-2014)",
+      "author": "farhad.Guli",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "15 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f15205a444fb42f7a2ebf6765a36026a.jpg"
+    },
+    {
+      "uid": "e239ad27c5854f4189fe467ffb1ec303",
+      "title": "Hyundai ix35 (Tucson)",
+      "author": "Savelliy 07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.03)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e239ad27c5854f4189fe467ffb1ec303.jpg"
+    },
+    {
+      "uid": "a50e6423aa49488bb1e6936979884748",
+      "title": "Kia Optima (K5)",
+      "author": "Savelliy 07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.0)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a50e6423aa49488bb1e6936979884748.jpg"
+    },
+    {
+      "uid": "f0abf340503f4e5b864dc24ac6569314",
+      "title": "Kia Sportage",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.72)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f0abf340503f4e5b864dc24ac6569314.jpg"
+    },
+    {
+      "uid": "1bf75af459fc4eab9878c1753376f2ed",
+      "title": "Kia Sportage 2011",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "15 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/1bf75af459fc4eab9878c1753376f2ed.jpg"
+    },
+    {
+      "uid": "8f794775950041d7a9ae867e40646a33",
+      "title": "2018 Kia Sportage",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.75)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/8f794775950041d7a9ae867e40646a33.jpg"
+    },
+    {
+      "uid": "87c6560c7c4e419f92b0b278cdd2a052",
+      "title": "2026 Kia Sportage",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.58)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/87c6560c7c4e419f92b0b278cdd2a052.jpg"
+    },
+    {
+      "uid": "072c826d3f30414a8cc91f4f6444a633",
+      "title": "Kia Sportage HQ Interior",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/072c826d3f30414a8cc91f4f6444a633.jpg"
+    },
+    {
+      "uid": "178361a328244388ba535f1f1a7a7ed3",
+      "title": "Kia Sportage",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.46)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/178361a328244388ba535f1f1a7a7ed3.jpg"
+    },
+    {
+      "uid": "e5e87f711d0a444fb8210e99933b3bf2",
+      "title": "KIA Sportage MK3 2010-2018",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.72)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e5e87f711d0a444fb8210e99933b3bf2.jpg"
+    },
+    {
+      "uid": "89cc320440ef47c289c8b4f04ffee008",
+      "title": "Kia Sportage GT-Line QL 2015-2021",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/89cc320440ef47c289c8b4f04ffee008.jpg"
+    },
+    {
+      "uid": "bef0e132aebb4a1998c728a4e6e9a09a",
+      "title": "2005 Kia Sidewinder Car",
+      "author": "Maroi Mister Let Me Think Official 3D Studio",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "21 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/bef0e132aebb4a1998c728a4e6e9a09a.jpg"
+    },
+    {
+      "uid": "4f80931267dc49bc911d95e2cc298a7c",
+      "title": "Kia Sportage 1995",
+      "author": "teenlin3",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "31 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/4f80931267dc49bc911d95e2cc298a7c.jpg"
+    },
+    {
+      "uid": "054cbc16870f4a2caeb50b9ecba321e3",
+      "title": "Kia Sportage 2017",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.66)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/054cbc16870f4a2caeb50b9ecba321e3.jpg"
+    },
+    {
+      "uid": "520fc6e4d8454a48a51e8ae753394968",
+      "title": "Kia Sportage 2009",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.27)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/520fc6e4d8454a48a51e8ae753394968.jpg"
+    },
+    {
+      "uid": "424132729dba4e49a98957cec04b64e1",
+      "title": "Kia_Sportage_2011",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.37)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/424132729dba4e49a98957cec04b64e1.jpg"
+    },
+    {
+      "uid": "0d5dd9b8670f4348bc8d6021a1758885",
+      "title": "Kia Sportage 2014",
+      "author": "teenlin3",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 8.58)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/0d5dd9b8670f4348bc8d6021a1758885.jpg"
+    },
+    {
+      "uid": "990251906d7d433bafda2f307ba9c788",
+      "title": "Kia Sportage 2006",
+      "author": "teenlin3",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "20 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/990251906d7d433bafda2f307ba9c788.jpg"
+    },
+    {
+      "uid": "dbf20286af304857914bd5e4569cd36c",
+      "title": "Kia Sportage 2017",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.84)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/dbf20286af304857914bd5e4569cd36c.jpg"
+    },
+    {
+      "uid": "74252f7f48db47ea91104af017cf9d18",
+      "title": "KIA Sportage 2022",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.45)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/74252f7f48db47ea91104af017cf9d18.jpg"
+    },
+    {
+      "uid": "b044e974d471493dbe6a20e59e83c304",
+      "title": "Kia Sportage GT Line 2022",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.42)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b044e974d471493dbe6a20e59e83c304.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "330cfc0ad1cd41c1bcf54aaf421bb601",
+      "title": "Kia Sportage 2026",
+      "author": "teenlin3",
+      "license": "CC-BY",
+      "score": 67,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+15 current generation"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/330cfc0ad1cd41c1bcf54aaf421bb601.jpg"
+    },
+    {
+      "uid": "1f4ecb159d6f4d4884e1e4856f3c70a4",
+      "title": "Kia Sportage HQ Interior",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "0 interior: claimed in metadata only, not verified in the GLB",
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/1f4ecb159d6f4d4884e1e4856f3c70a4.jpg"
+    },
+    {
+      "uid": "212016fe1b8b47fda3d0c30e1a22af2f",
+      "title": "Carro KIA Sportage Xnova360",
+      "author": "xnova360",
+      "license": "CC-BY",
+      "score": 47,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/212016fe1b8b47fda3d0c30e1a22af2f.jpg"
+    }
+  ]
+}

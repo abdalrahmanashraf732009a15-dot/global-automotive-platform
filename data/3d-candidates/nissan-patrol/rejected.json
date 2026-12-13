@@ -1,0 +1,271 @@
+{
+  "brand": "nissan",
+  "model": "patrol",
+  "scoredAt": "2026-12-13T22:24:20.032Z",
+  "rejected": [
+    {
+      "uid": "ee30651d805d4327adef9692de98472e",
+      "title": "Nissan Super Safari SDC PERFORMANCE™️",
+      "author": "SDC PERFORMANCE™️",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 39.67 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/ee30651d805d4327adef9692de98472e.jpg"
+    },
+    {
+      "uid": "80162fe6fadd4650a2a6c38fca3662a0",
+      "title": "Nissan Patrol Nismo",
+      "author": "radekstepan",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 44.51 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/80162fe6fadd4650a2a6c38fca3662a0.jpg"
+    },
+    {
+      "uid": "708ab81564854000af146e79282375be",
+      "title": "Nissan Patrol EXTREME",
+      "author": "CursedCrown",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 29.86 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/708ab81564854000af146e79282375be.jpg"
+    },
+    {
+      "uid": "4ef6c9e18aae4278badedeeb7a710d95",
+      "title": "Nissan Patrol (Y60) 5door 1987",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "39 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/4ef6c9e18aae4278badedeeb7a710d95.jpg"
+    },
+    {
+      "uid": "a322bbc8904c4717b6c04224b88647db",
+      "title": "Nissan Patrol Nismo",
+      "author": "506609",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.69)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a322bbc8904c4717b6c04224b88647db.jpg"
+    },
+    {
+      "uid": "290e9e8d7d154fedaa60dabf4fbb66ab",
+      "title": "Nissan Patrol (Mk3) 1989",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "37 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/290e9e8d7d154fedaa60dabf4fbb66ab.jpg"
+    },
+    {
+      "uid": "b1ad13990d504d60bf3848431e7d9d76",
+      "title": "Nissan Patrol (Y61) 5door 2004",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "22 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b1ad13990d504d60bf3848431e7d9d76.jpg"
+    },
+    {
+      "uid": "bd5e4f12dd9e4bd29224451e61ba5fa1",
+      "title": "Nissan Patrol LE",
+      "author": "AkaIntensity",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 16.88)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/bd5e4f12dd9e4bd29224451e61ba5fa1.jpg"
+    },
+    {
+      "uid": "9a2cda9f9a11474aa069e1895ff93443",
+      "title": "Nissan Patrol 2021",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/9a2cda9f9a11474aa069e1895ff93443.jpg"
+    },
+    {
+      "uid": "f08be0d3b2c74f19b2c87c3702530d7e",
+      "title": "Ford Mustang Gt-350r (2017)",
+      "author": "danjogamingqw",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a nissan: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/f08be0d3b2c74f19b2c87c3702530d7e.jpg"
+    },
+    {
+      "uid": "8db110c685bb4a7a9ef996aa40c6d639",
+      "title": "Nissan Patrol Y60 1989-1998",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 3.66)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/8db110c685bb4a7a9ef996aa40c6d639.jpg"
+    },
+    {
+      "uid": "6af1a844e623461a950e0f4aecc57cfd",
+      "title": "Nissan Patrol NISMO 2017",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.4)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/6af1a844e623461a950e0f4aecc57cfd.jpg"
+    },
+    {
+      "uid": "37096fa8cdfe4756b42a4b80e2315d67",
+      "title": "Nissan Patrol Y62",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/37096fa8cdfe4756b42a4b80e2315d67.jpg"
+    },
+    {
+      "uid": "d1e61073fd8b47c5b178f5a6f924b3f4",
+      "title": "Patrol",
+      "author": "Raiderguy145",
+      "license": "CC-BY-SA",
+      "score": 0,
+      "reason": "CC-BY-SA is share-alike: the reduction is a derivative, so the platform would inherit the licence",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d1e61073fd8b47c5b178f5a6f924b3f4.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "d8b24fd4586041ddad77d93b2ff7f6f5",
+      "title": "Nissan Patrol VTC SUPER SAFARI 2019",
+      "author": "DR1KING100K",
+      "license": "CC-BY",
+      "score": 60,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+7.5 recent generation (7 years)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d8b24fd4586041ddad77d93b2ff7f6f5.jpg"
+    },
+    {
+      "uid": "4e18fae2b5114603a980976650da3e4b",
+      "title": "nissan patrol y61",
+      "author": "Belmihoub",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 generation: the only year (2026) is a tag, not a stated model year"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/4e18fae2b5114603a980976650da3e4b.jpg"
+    },
+    {
+      "uid": "9be2b41043cf44d2a40483340ec82d35",
+      "title": "Nissan Patrol",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/9be2b41043cf44d2a40483340ec82d35.jpg"
+    },
+    {
+      "uid": "9f9f7fdf49d1431ca7a69a4128d5884c",
+      "title": "Nissan patrol",
+      "author": "Pro_modeler",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/9f9f7fdf49d1431ca7a69a4128d5884c.jpg"
+    },
+    {
+      "uid": "016e93bac3c94a9fa78caf9630553b6b",
+      "title": "Chevrolet Impala Highway Patrol",
+      "author": "David_Holiday",
+      "license": "CC-BY",
+      "score": 47,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/016e93bac3c94a9fa78caf9630553b6b.jpg"
+    },
+    {
+      "uid": "2443ad8459e144edb02b063510b1a6be",
+      "title": "Nissan Patrol Y60",
+      "author": "シRuletăシ",
+      "license": "CC-BY",
+      "score": 47,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/2443ad8459e144edb02b063510b1a6be.jpg"
+    },
+    {
+      "uid": "497d495f37f741dbb87caa4507dcba88",
+      "title": "Low Poly Game Ready Nissan Patrol Car",
+      "author": "costoWRLD",
+      "license": "CC-BY",
+      "score": 35,
+      "reasons": [
+        "0 interior: claimed in metadata only, not verified in the GLB",
+        "+8.0 low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/497d495f37f741dbb87caa4507dcba88.jpg"
+    },
+    {
+      "uid": "778f16ce7b7940e4a89c10a4d0e903d6",
+      "title": "Nissan Patrol",
+      "author": "Superfamicom",
+      "license": "CC-BY",
+      "score": 32,
+      "reasons": [
+        "0 very low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/778f16ce7b7940e4a89c10a4d0e903d6.jpg"
+    },
+    {
+      "uid": "24186e5d0f7643e7a7998b9c14c46a67",
+      "title": "Nissan Patrol VTC",
+      "author": "zairiq-123",
+      "license": "CC-BY",
+      "score": 32,
+      "reasons": [
+        "0 very low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/24186e5d0f7643e7a7998b9c14c46a67.jpg"
+    }
+  ]
+}

@@ -104,69 +104,44 @@ criterion measures against the geometry rather than the whole file:
 
 ## 3D model selection: the nine brands in the database
 
-Order 011 §2 replaced the earlier ten-brand list. The target is now **nine models, one per brand that
-the database actually carries**, after removing Mercedes-Benz (its 3D rights were refused, so no
-Mercedes model may be selected at all):
+Order 011 §2 set the target at nine models, one for each brand the database carries, after removing
+Mercedes-Benz (its 3D rights were refused): BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet,
+Lexus. The reviewer then refused the first selection because three chosen models had Sketchfab's grey
+placeholder as their preview and a metadata heuristic still scored it as a render. The selection was
+rebuilt around the image itself:
 
-**BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet, Lexus.**
+- `scripts/3d/check_thumbnails.py` downloads every candidate's preview, opens it, measures it (size,
+  brightness, spread, saturation, corner uniformity, edge energy) and runs OCR over the frame and its
+  bottom band. Placeholder, watermark, clay render, a frame too dark to judge and a missing image all
+  refuse the model.
+- Render quality is read from that image only: a studio render earns the full 10, a clean render 5,
+  and nothing else scores.
+- Interior is only counted when the downloaded GLB carries interior node or material names.
+- Generation is a stated model year: five years or newer full, five to ten half, older than ten
+  refuses, a year that appears only in a tag scores nothing.
 
-`data/3d-candidates/` was deleted and rebuilt from scratch for those nine; the three brands that were
-in the old list but not in the database (Chery, MG, Mitsubishi) are gone, and Toyota, Honda, Hyundai
-and Kia were built from zero. Each brand has one model, chosen by `scripts/3d/select-best.ts` from the
-candidates its search found; `docs/reports/m1-wp7-3d-selection-report.md` is the full report.
+**Result: 4 of 9 usable, 5 need M2 (budget or a commercial licence).**
 
-| Brand | Model | Year | Score | Interior | Licence | Thumbnail |
-| ----- | ----- | ---: | ----: | -------- | ------- | --------- |
+| Brand   | Model                               | Year | Score | Licence |
+| ------- | ----------------------------------- | ---: | ----: | ------- |
+| Honda   | 2023 Honda civic type r             | 2023 |    92 | CC-BY   |
+| Hyundai | 2025 Hyundai Tucson Plug- In Hybrid | 2025 |    92 | CC-BY   |
+| Lexus   | 2023 Lexus RX500h F Sport           | 2023 |    92 | CC-BY   |
+| Nissan  | Nissan Patrol VTC 2019              | 2019 |    85 | CC-BY   |
 
-| audi | Audi A6 2019 | 2019 | 80 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/45903ad838ec4566be29320df1516ef3/thumbnails/a28ea150ec884b1a9664c490ab9212dc/930b7b26679d4a2da338b7148346ef2c.jpeg) |
-| bmw | BMW 3-series Sedan With HQ Interior | unknown | 72 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/d66ebd8f1a3e4b4f93ce7d6c210c8125/thumbnails/393aa2bb7c7040ad834418ee66884c34/69e19c54d01b4de7a4aaf56c558869d9.jpeg) |
-| chevrolet | tahoe, chevrolet | unknown | 72 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/1dd78851ba384230a8d21385be473f3b/thumbnails/c4541195ccbb47a6af15d6def8b6ff5b/586f2f7f01dc4f5c87fa51a606187010.jpeg) |
-| honda | 2023 Honda civic type r | 2023 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/84a92c8e57344dfc8ac175438267f51c/thumbnails/82290e09215343e6a39dd342b32887dc/f09995f275704ce69e6ffcf84c903a64.jpeg) |
-| hyundai | 2025 Hyundai Tucson Plug- In Hybrid | 2025 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8/thumbnails/01351b0d74c84a928b275574ae9bbfc3/031164eea5c24cd88ec2d5abb0bc07bd.jpeg) |
-| kia | Kia Sportage HQ Interior | unknown | 72 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg) |
-| lexus | 2023 Lexus RX500h F Sport | 2023 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg) |
-| nissan | Nissan Patrol 2021 | 2021 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg) |
-| toyota | 2022_ Toyota_ Land_ Cruiser_300_VX | 2022 | 97 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg) |
+BMW, Audi, Toyota, Kia and Chevrolet have no model that clears every gate once the image is evidence:
 
-**Accepted: 9 of 9. Rejected: 0 of 9.**
+| Brand     | Why nothing was selected                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BMW       | the only model with a real preview and an interior (BMW 3-series Sedan With HQ Interior) carries a HUM3D plate; the six previews by the same author read "humster" by OCR |
+| Audi      | the A6 2019 preview is a flat clay frame (spread 8.2, edge energy 1.5); the 2021 C8 has no interior node                                                                  |
+| Toyota    | every Land Cruiser 300 preview is Sketchfab's default placeholder or a clay render                                                                                        |
+| Kia       | the Sportage previews are placeholders or clay; the 2026 model has no interior node                                                                                       |
+| Chevrolet | the Tahoe previews are too dark to judge (mean brightness 22 of 255) or carry UV defects                                                                                  |
 
-The seven scoring criteria and their weights are the order-011 weights, out of 100 with a minimum of
-70: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation match 15.
-Every licence above is CC-BY, which is inside the allowed set (CC0, CC-BY, commercial) and needs the
-attribution recorded in the report; CC-BY-SA, CC-BY-NC, CC-BY-ND, view-only, personal-use-only and
-unknown licences are refused before scoring, as is any price above zero.
-
-Two things a reviewer should see rather than infer:
-
-- **Accepted without a stated model year: BMW, Chevrolet and Kia.** Their authors publish no year in
-  the model name, tags or description, so generation match scores zero and each still clears 70 on
-  everything else. **6 of 9 match the order's filter literally; 3 need the reviewer's decision.** They
-  are not presented as current-generation.
-
-  A second, organised pass was run on those three brands before writing this: extra Sketchfab queries
-  (`bmw 330i 2021`, `bmw g20 2022`, `chevrolet tahoe 2023`, `tahoe rst 2022`, `kia sportage 2023`,
-  `kia sportage gt line 2022`, plus `... interior` variants) and a GLB download of every candidate
-  that carried a stated year. No candidate for those three brands has both a stated year inside 10
-  years and a score of 70 or more:
-
-  | brand     | best candidate with a stated year | year | why it does not clear 70                                          |
-  | --------- | --------------------------------- | ---: | ----------------------------------------------------------------- |
-  | BMW       | BMW 3 Series MK7 (G20) 2018       | 2018 | no interior node in the GLB: 60                                   |
-  | BMW       | 2021 BMW M430i Coupe              | 2021 | no interior node in the GLB: 61                                   |
-  | Chevrolet | 2021 Unmarked Chevrolet Tahoe Z71 | 2021 | interior found, but 51 of 76 primitives carry no UVs: mesh defect |
-  | Kia       | 2026 Kia Sportage                 | 2026 | no interior node in the GLB: 67, below the 70 minimum             |
-
-  So the choice is the reviewer's: keep the three unknown-year models (9 of 9 on score, 6 of 9 on the
-  literal filter), or drop them and record BMW, Chevrolet and Kia as gaps (6 of 9, M2 debt).
-
-- **Every interior above was verified by downloading the GLB** and reading its node and material
-  names. A metadata claim alone scores nothing, which is why several candidates that name an interior
-  in their title sit at 72 rather than 97.
-
-Every rejected candidate, with its own reason (`rejected - price: $X`, a refused licence, a watermark,
-mesh defects, an old generation, or a title that never names the brand and model), is recorded in
-`data/3d-candidates/<brand>-<model>/all-candidates.json`; the selection report lists them in a table
-with thumbnails.
+Full tables, with every refused candidate and every candidate that scores under 70, are in
+`docs/reports/m1-wp7-3d-selection-report.md`, and the preview image of each is committed under
+`docs/reports/evidence/wp7/thumbs/`.
 
 ## Numbers, from the logs
 

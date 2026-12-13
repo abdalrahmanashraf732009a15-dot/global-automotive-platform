@@ -185,6 +185,14 @@ export function scoreCandidate(
   const licenseRefusal = refusalReason(candidate.license);
   if (licenseRefusal) return refuse(licenseRefusal);
   if (candidate.price > 0) return refuse(`rejected - price: $${candidate.price}`);
+  // The preview image is evidence, not decoration: the reviewer refused the first
+  // selection because three chosen models had Sketchfab's grey placeholder scored as a
+  // render. No real image, a placeholder, a watermark, a clay render or a frame too
+  // dark to judge all refuse the model outright.
+  const image = candidate.thumbnailCheck;
+  if (!image) return refuse('image: the preview was never downloaded and checked');
+  if (image.verdict.startsWith('rejected'))
+    return refuse(`image ${image.verdict.slice(9)}: ${image.notes}`);
   if (candidate.hasWatermark)
     return refuse(`watermark: ${candidate.watermarkEvidence || 'detected'}`);
   if (candidate.hasMeshDefects) return refuse(`mesh defects: ${candidate.meshNotes || 'detected'}`);
@@ -234,12 +242,15 @@ export function scoreCandidate(
     reasons.push(`+${WEIGHTS.materials} materials`);
   }
 
-  if (candidate.isStudioRender) {
+  // Render quality comes from the image the reviewer can see, never from metadata.
+  if (image.verdict === 'valid:studio') {
     breakdown.renderQuality = WEIGHTS.renderQuality;
-    reasons.push(`+${WEIGHTS.renderQuality} studio render`);
-  } else if (!candidate.hasWatermark && !candidate.hasMeshDefects) {
+    reasons.push(`+${WEIGHTS.renderQuality} studio render (from the preview image)`);
+  } else {
     breakdown.renderQuality = WEIGHTS.renderQuality * 0.5;
-    reasons.push(`+${(WEIGHTS.renderQuality * 0.5).toFixed(1)} clean render`);
+    reasons.push(
+      `+${(WEIGHTS.renderQuality * 0.5).toFixed(1)} clean render (from the preview image)`,
+    );
   }
 
   breakdown.generationMatch = generation.points;

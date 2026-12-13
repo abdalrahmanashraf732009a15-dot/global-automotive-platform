@@ -1,0 +1,212 @@
+{
+  "brand": "chevrolet",
+  "model": "tahoe",
+  "scoredAt": "2026-12-13T22:24:20.014Z",
+  "rejected": [
+    {
+      "uid": "61befedd07774fb8ada78f6da3733149",
+      "title": "Chevrolet in the snow",
+      "author": "Neo_minigan",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "mesh defects: the metadata shows the car snow-covered or damaged",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/61befedd07774fb8ada78f6da3733149.jpg"
+    },
+    {
+      "uid": "c63ed07ceac642b8ab2f360fe6ff016f",
+      "title": "Ps1 Low-poly 2021 Chevrolet Tahoe z71",
+      "author": "LolAndPop!",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 31.87 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/c63ed07ceac642b8ab2f360fe6ff016f.jpg"
+    },
+    {
+      "uid": "c18bbb58fafa41f18b168f3a2d980850",
+      "title": "2021 Chevrolet Tahoe RST-Police",
+      "author": "David_Holiday",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "mesh defects: 32/33 primitives without UVs",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/c18bbb58fafa41f18b168f3a2d980850.jpg"
+    },
+    {
+      "uid": "a11d407e141b4a88b2a424060075e357",
+      "title": "Chevrolet Tahoe 2007",
+      "author": "David_Holiday",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "19 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a11d407e141b4a88b2a424060075e357.jpg"
+    },
+    {
+      "uid": "df1db9833bbd4cf0905aa42d619997c5",
+      "title": "1995 Chevrolet Tahoe",
+      "author": "ImperialBlue3D",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 52.33 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/df1db9833bbd4cf0905aa42d619997c5.jpg"
+    },
+    {
+      "uid": "298b079768eb47948421a40a3311868b",
+      "title": "2021 Unmarked Chevrolet Tahoe Z71 Premier Unit",
+      "author": "Emmanual Robinson, Jr.",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "mesh defects: 51/76 primitives without UVs",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/298b079768eb47948421a40a3311868b.jpg"
+    },
+    {
+      "uid": "1dd78851ba384230a8d21385be473f3b",
+      "title": "tahoe, chevrolet",
+      "author": "🫪",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 22.32 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/1dd78851ba384230a8d21385be473f3b.jpg"
+    },
+    {
+      "uid": "39b86984238941b0b6a46da6a8c31907",
+      "title": "Chevrolet Tahoe Suv",
+      "author": "maznalamri80",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 8.23)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/39b86984238941b0b6a46da6a8c31907.jpg"
+    },
+    {
+      "uid": "8248b851dc9646bb8e2da175846d28d0",
+      "title": "2010 Chevrolet Tahoe",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.1)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/8248b851dc9646bb8e2da175846d28d0.jpg"
+    },
+    {
+      "uid": "de359a090c5e41c6876ec4e3faef5364",
+      "title": "Chevrolet Tahoe 2007-FBI",
+      "author": "David_Holiday",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "19 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/de359a090c5e41c6876ec4e3faef5364.jpg"
+    },
+    {
+      "uid": "ba06d54e197e447c9770fdd039ce9dc3",
+      "title": "chevrolet_tahoe-bam0",
+      "author": "Mosab-ali00q",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.02)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/ba06d54e197e447c9770fdd039ce9dc3.jpg"
+    },
+    {
+      "uid": "eb9942834dae45a6a80bb35f1643f1ff",
+      "title": "Chevrolet Tahoe Police Patrol Car",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg"
+    },
+    {
+      "uid": "7311ddf49f79406686a60b569bfbf710",
+      "title": "Chevrolet Tahoe MK3 2005-2014",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 0.49)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/7311ddf49f79406686a60b569bfbf710.jpg"
+    },
+    {
+      "uid": "53a95459dffb4b6ca1679d0a575cef3a",
+      "title": "Chevrolet tahoe",
+      "author": "Leg1on Models",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: flat image (std 11.88, edge 1.07)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/53a95459dffb4b6ca1679d0a575cef3a.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "a22087b46ad446508a480b050001d4fa",
+      "title": "2021 Police Chevrolet Tahoe SC-SO UNIT 4",
+      "author": "Emmanual Robinson, Jr.",
+      "license": "CC-BY",
+      "score": 67,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+15 current generation"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a22087b46ad446508a480b050001d4fa.jpg"
+    },
+    {
+      "uid": "1905b0a10836428ea58fdd19e44cf7f6",
+      "title": "Chevrolet Tahoe Police",
+      "author": "Racing Carz U3D",
+      "license": "CC-BY",
+      "score": 65,
+      "reasons": [
+        "+25 interior (verified in the GLB)",
+        "+8.0 low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/1905b0a10836428ea58fdd19e44cf7f6.jpg"
+    },
+    {
+      "uid": "85bf071f6d27412e8e48c9d4b480f215",
+      "title": "Chevrolet Tahoe 4x4",
+      "author": "Racing Carz U3D",
+      "license": "CC-BY",
+      "score": 65,
+      "reasons": [
+        "+25 interior (verified in the GLB)",
+        "+8.0 low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/85bf071f6d27412e8e48c9d4b480f215.jpg"
+    },
+    {
+      "uid": "9c27e36085b447ea8d8e3f5eef69358a",
+      "title": "Chevy Tahoe school project",
+      "author": "Emmanual Robinson, Jr.",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/9c27e36085b447ea8d8e3f5eef69358a.jpg"
+    },
+    {
+      "uid": "a57419775930479492b058b4bcfe8549",
+      "title": "Chevrolet Suburban Z71",
+      "author": "Tawy_Awy",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 generation: the only year (2026) is a tag, not a stated model year"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a57419775930479492b058b4bcfe8549.jpg"
+    }
+  ]
+}

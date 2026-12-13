@@ -1,0 +1,62 @@
+{
+  "brand": "toyota",
+  "model": "land-cruiser-300",
+  "scoredAt": "2026-12-13T22:24:20.033Z",
+  "rejected": [
+    {
+      "uid": "30b7566b8752430a97c770df0744f82c",
+      "title": "Toyota Land Cruiser 300",
+      "author": "ZapupaNekra",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.88)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/30b7566b8752430a97c770df0744f82c.jpg"
+    },
+    {
+      "uid": "1b085c709c304ace8017a9bb0c26ad48",
+      "title": "2022_ Toyota_ Land_ Cruiser_300_VX",
+      "author": "rexrain studio",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/1b085c709c304ace8017a9bb0c26ad48.jpg"
+    },
+    {
+      "uid": "60b30561361645bc9e16a8f299ce8f28",
+      "title": "300 land cruiser",
+      "author": "YOYO",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.88)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/60b30561361645bc9e16a8f299ce8f28.jpg"
+    },
+    {
+      "uid": "20a84c1cf9834e9cbaf1da82827c600e",
+      "title": "2022_toyota_land_cruiser_300_vx.r",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 1.65)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/20a84c1cf9834e9cbaf1da82827c600e.jpg"
+    },
+    {
+      "uid": "4bdf91eb400746e597b0be07ed193bfa",
+      "title": "2022-toyota-land-cruiser-300-vxr",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 5.23)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/4bdf91eb400746e597b0be07ed193bfa.jpg"
+    },
+    {
+      "uid": "b9896db53df445d8a497d1fd296694f3",
+      "title": "TOYOTA",
+      "author": "Hita",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: flat image (std 9.26, edge 1.17)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b9896db53df445d8a497d1fd296694f3.jpg"
+    }
+  ],
+  "below70": []
+}

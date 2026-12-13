@@ -34,15 +34,15 @@
     "fetchedAt": "2026-12-13T21:06:32Z",
     "glbBytes": 54977264,
     "meshChecked": true,
-    "score": 87,
-    "scoreRaw": 87,
+    "score": 92,
+    "scoreRaw": 92,
     "scoreBreakdown": {
       "interior": 25,
       "realism": 20,
       "license": 12,
       "free": 10,
       "materials": 0,
-      "renderQuality": 5,
+      "renderQuality": 10,
       "generationMatch": 15
     },
     "scoreReasons": [
@@ -50,12 +50,28 @@
       "+20 high poly",
       "+12.0 CC-BY (attribution required)",
       "+10 free",
-      "+5.0 clean render",
+      "+10 studio render (from the preview image)",
       "+15 current generation"
     ],
     "rejected": false,
     "rejectionReason": null,
-    "modelYearSource": "title"
+    "modelYearSource": "title",
+    "thumbnailCheck": {
+      "url": "https://media.sketchfab.com/models/84a92c8e57344dfc8ac175438267f51c/thumbnails/82290e09215343e6a39dd342b32887dc/f09995f275704ce69e6ffcf84c903a64.jpeg",
+      "httpStatus": 200,
+      "bytes": 163249,
+      "ocrText": "PM\n\nal\n\nON\n\n————___\n\ni\n\na\n\n~«é\n\nq\n\nee\n\n—\n\na—— 7 Sa BZ y TA | ”\ny | - |\nne ——— a \" / 7\n\\ rm —— ail ! y\nee | J =\n\n~~\n\nos\n\nx\n\naa",
+      "verdict": "valid:studio",
+      "notes": "uniform background, textured subject",
+      "checkedAt": "2026-12-13T22:21:36Z",
+      "mean": 162.24,
+      "std": 60.41,
+      "saturation": 71.79,
+      "cornerUniform": true,
+      "edgeMean": 5.75,
+      "width": 1920,
+      "height": 1080
+    }
   },
   "title": "2023 Honda civic type r",
   "url": "https://sketchfab.com/3d-models/none-84a92c8e57344dfc8ac175438267f51c",
@@ -65,15 +81,15 @@
   "modelYear": 2023,
   "hasInterior": true,
   "isStudioRender": false,
-  "score": 87,
-  "raw": 87,
+  "score": 92,
+  "raw": 92,
   "breakdown": {
     "interior": 25,
     "realism": 20,
     "license": 12,
     "free": 10,
     "materials": 0,
-    "renderQuality": 5,
+    "renderQuality": 10,
     "generationMatch": 15
   },
   "reasons": [
@@ -81,19 +97,19 @@
     "+20 high poly",
     "+12.0 CC-BY (attribution required)",
     "+10 free",
-    "+5.0 clean render",
+    "+10 studio render (from the preview image)",
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T21:20:11.402Z",
+  "selectedAt": "2026-12-13T22:24:20.019Z",
   "targetScore": 70,
   "targetMet": true,
-  "candidatesConsidered": 20,
-  "candidatesRejected": 5,
+  "candidatesConsidered": 15,
+  "candidatesRejected": 10,
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
     "render: no studio or render wording",
-    "5 of 25 candidates rejected before scoring"
+    "10 of 25 candidates rejected before scoring"
   ]
 }

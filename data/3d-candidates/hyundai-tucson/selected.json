@@ -45,15 +45,15 @@
     "fetchedAt": "2026-12-13T21:06:36Z",
     "glbBytes": 22631316,
     "meshChecked": true,
-    "score": 87,
-    "scoreRaw": 87,
+    "score": 92,
+    "scoreRaw": 92,
     "scoreBreakdown": {
       "interior": 25,
       "realism": 20,
       "license": 12,
       "free": 10,
       "materials": 0,
-      "renderQuality": 5,
+      "renderQuality": 10,
       "generationMatch": 15
     },
     "scoreReasons": [
@@ -61,12 +61,28 @@
       "+20 high poly",
       "+12.0 CC-BY (attribution required)",
       "+10 free",
-      "+5.0 clean render",
+      "+10 studio render (from the preview image)",
       "+15 current generation"
     ],
     "rejected": false,
     "rejectionReason": null,
-    "modelYearSource": "title"
+    "modelYearSource": "title",
+    "thumbnailCheck": {
+      "url": "https://media.sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8/thumbnails/01351b0d74c84a928b275574ae9bbfc3/031164eea5c24cd88ec2d5abb0bc07bd.jpeg",
+      "httpStatus": 200,
+      "bytes": 62100,
+      "ocrText": "di :",
+      "verdict": "valid:studio",
+      "notes": "uniform background, textured subject",
+      "checkedAt": "2026-12-13T22:21:36Z",
+      "mean": 208.58,
+      "std": 44.01,
+      "saturation": 1.92,
+      "cornerUniform": true,
+      "edgeMean": 1.88,
+      "width": 1920,
+      "height": 1080
+    }
   },
   "title": "2025 Hyundai Tucson Plug- In Hybrid",
   "url": "https://sketchfab.com/3d-models/none-d475600c7ede4ff1ad2c2e7315c869b8",
@@ -76,15 +92,15 @@
   "modelYear": 2025,
   "hasInterior": true,
   "isStudioRender": false,
-  "score": 87,
-  "raw": 87,
+  "score": 92,
+  "raw": 92,
   "breakdown": {
     "interior": 25,
     "realism": 20,
     "license": 12,
     "free": 10,
     "materials": 0,
-    "renderQuality": 5,
+    "renderQuality": 10,
     "generationMatch": 15
   },
   "reasons": [
@@ -92,19 +108,19 @@
     "+20 high poly",
     "+12.0 CC-BY (attribution required)",
     "+10 free",
-    "+5.0 clean render",
+    "+10 studio render (from the preview image)",
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T21:20:11.404Z",
+  "selectedAt": "2026-12-13T22:24:20.026Z",
   "targetScore": 70,
   "targetMet": true,
-  "candidatesConsidered": 13,
-  "candidatesRejected": 9,
+  "candidatesConsidered": 8,
+  "candidatesRejected": 14,
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
     "render: no studio or render wording",
-    "9 of 22 candidates rejected before scoring"
+    "14 of 22 candidates rejected before scoring"
   ]
 }

@@ -53,8 +53,24 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "16 years old, past the 10-year limit: not a current generation",
-      "modelYearSource": "title"
+      "rejectionReason": "image watermark: OCR read \"humster\" on the image",
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/5adac240037e4daabfe4145fc034d727/thumbnails/f8b9c2cf6ba94e3d97708c2d74252f3f/032bdf11bac94895ada7deb98423fd96.jpeg",
+        "httpStatus": 200,
+        "bytes": 55719,
+        "ocrText": "2\n\nHUMSTERSD / )\nx 4 ®\n\nHUMSTERSD",
+        "verdict": "rejected:watermark",
+        "notes": "OCR read \"humster\" on the image",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 211.27,
+        "std": 33.41,
+        "saturation": 8.81,
+        "cornerUniform": true,
+        "edgeMean": 1.5,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -100,27 +116,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 52,
+      "scoreRaw": 52,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/6b9a1994b2dd445c8248270c81eead6b/thumbnails/55963620d1754c5fb2a23edbe7afcdb7/79eca8c275a74c3794aceb2af841af35.jpeg",
+        "httpStatus": 200,
+        "bytes": 121632,
+        "ocrText": "ae\n\n—\n\n= —)\n\n| i\né 7!\n. — : = mr /\nJ ne ) Be\n\n|",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 171.81,
+        "std": 77.26,
+        "saturation": 42.83,
+        "cornerUniform": true,
+        "edgeMean": 4.18,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -151,27 +183,38 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/492460160e724a0b950d084e8665c36c/thumbnails/74f186025da24b199f0294ac4663d542/9ec764b0eddb4799a2962b71fa2d8f72.jpeg",
+        "httpStatus": 200,
+        "bytes": 197788,
+        "ocrText": "=,\n\nva\n\n| aw\n\nAl\n\n=>\n\na\n\nA\n\nveo\n\nShe\n\nws\n\nhaa\n\nwe\n\nANS\n\n* Ey\n\nig\n\nao\n\nSRN\n\nA\n\nA\n\namy.\n\n<S\n\nos)\n\n4\n\ni\n\nsik)\n\nBRS RSS\n\nSS\n\n.\n\nYS\n\naS\n\nSSS\n\ncS\n\nSS\n\ns\n\ntd\n\n<~s:\n\na\n\nBs\n\n04 oan fas\nmij \\. \\\n, / = 4 y, i} Ve all —_\n— kf — y —_—_\nson —— hp W a\nSZ ad\na a\nA 5 *\nP ES\n== = a any\n2 = “sf ee)\nAy’ a A a ]\nLn ih a Meera eae > Aa =\npar A ae es y\nSan cd , Yi\nSS aaa Se\nLia Pg\n‘SORSSaSa § OLS\n“OSS Oe:\nNe WSS PP an p",
+        "verdict": "rejected:watermark",
+        "notes": "the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 146.24,
+        "std": 81.48,
+        "saturation": 9.12,
+        "cornerUniform": true,
+        "edgeMean": 8.02,
+        "width": 1920,
+        "height": 1080,
+        "watermarkAuthor": "Nieve5677"
+      }
     },
     {
       "source": "sketchfab",
@@ -203,27 +246,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 55,
-      "scoreRaw": 54.5,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
-        "generationMatch": 7.5
+        "renderQuality": 0,
+        "generationMatch": 0
       },
-      "scoreReasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "+7.5 recent generation (6 years)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "title"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+        "httpStatus": 200,
+        "bytes": 28643,
+        "ocrText": "a,\n\n(anaes\n\n7\n\n‘old\n\nMie\n\nos\n\nis\n\nfea\n\nae ae ee\nac ae fer,\naoe — a\n~— ae\net ee 5.\ne. ——\noa\na =\n; a\n” a\na. wr i\no> i\n: “a\n2 ae\nir a?\nBe =\n7 ei\n; F\n‘ cr\nfad: 7 ;\ni 5 Sal\neas ae\n\nwe\n\na\n\nve\n\na\n\nse\n\ni\n\n‘a",
+        "verdict": "rejected:placeholder",
+        "notes": "Sketchfab's default thumbnail for a model with no preview",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 178.22,
+        "std": 14.1,
+        "saturation": 0,
+        "cornerUniform": true,
+        "edgeMean": 1.95,
+        "width": 1024,
+        "height": 640
+      }
     },
     {
       "source": "sketchfab",
@@ -268,8 +321,24 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "23 years old, past the 10-year limit: not a current generation",
-      "modelYearSource": "title"
+      "rejectionReason": "image clay: nearly greyscale (saturation 2.42)",
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/3c232be56b1b44e2aa6000a0f626680c/thumbnails/a3f7f45fd9c04a6d858dcf235e998dcd/ce38108d9ee2437ea82e8a7d79191172.jpeg",
+        "httpStatus": 200,
+        "bytes": 55620,
+        "ocrText": "Nem | 7\n\\e ,",
+        "verdict": "rejected:clay",
+        "notes": "nearly greyscale (saturation 2.42)",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 219.31,
+        "std": 16.57,
+        "saturation": 2.42,
+        "cornerUniform": true,
+        "edgeMean": 1.6,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -311,15 +380,15 @@
       "fetchedAt": "2026-12-13T21:06:28Z",
       "glbBytes": 63067272,
       "meshChecked": true,
-      "score": 87,
-      "scoreRaw": 87,
+      "score": 92,
+      "scoreRaw": 92,
       "scoreBreakdown": {
         "interior": 25,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 15
       },
       "scoreReasons": [
@@ -327,12 +396,28 @@
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "+15 current generation"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/13ddc257995b4e3fa6be35af690251c8/thumbnails/14e6faff573e4634bfd2331ca9a5d0d1/3feb1d44a840409c95988ad0609f2af5.jpeg",
+        "httpStatus": 200,
+        "bytes": 111030,
+        "ocrText": "a\n\n]\n\nWW)\n\nW/\n\ni)\n\na\n\n\\V\n\nJ\n\nl\n\nWZ\n\nSN\n\n>;\n\ni 4 2\nee _- a. / ) y\nAZ\nRy Be\n. | SS.\n\n———\n\nes\n\nJ am\n\nKY)\n\nYA\n\n>;\n\nA",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 196.04,
+        "std": 50.97,
+        "saturation": 3.76,
+        "cornerUniform": true,
+        "edgeMean": 3.99,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -375,15 +460,15 @@
       "fetchedAt": "2026-12-13T21:06:28Z",
       "glbBytes": 63956840,
       "meshChecked": true,
-      "score": 87,
-      "scoreRaw": 87,
+      "score": 92,
+      "scoreRaw": 92,
       "scoreBreakdown": {
         "interior": 25,
         "realism": 20,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 15
       },
       "scoreReasons": [
@@ -391,12 +476,28 @@
         "+20 high poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "+15 current generation"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "title"
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg",
+        "httpStatus": 200,
+        "bytes": 117364,
+        "ocrText": "iA\n\n2 tie",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 192.59,
+        "std": 53.34,
+        "saturation": 26.94,
+        "cornerUniform": true,
+        "edgeMean": 3.79,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -427,27 +528,38 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 47,
-      "scoreRaw": 47,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 0,
         "generationMatch": 0
       },
-      "scoreReasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "0 unknown generation (year not stated)"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "none"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/355b521097834003ba85e5a42ac28320/thumbnails/ff576fb2aacf426d90eee96827144e1a/0fc24b7192264c4da16445d0aec51d05.jpeg",
+        "httpStatus": 200,
+        "bytes": 148030,
+        "ocrText": "—\n\n(£\n\n—@\n\n(it 4\n\na\n\ngl\n\neA\n\n7s\n\nrn\n\nLZ\n\na , A £ é\n| y\n~<a |\ns 7 =\n(4 ‘Z é ¥\n| ela ae Mn\nRSA LZ\n| Oy 7\n\n“ar\n\na)",
+        "verdict": "rejected:watermark",
+        "notes": "the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 160.15,
+        "std": 75.4,
+        "saturation": 29.08,
+        "cornerUniform": true,
+        "edgeMean": 4.95,
+        "width": 1920,
+        "height": 1080,
+        "watermarkAuthor": "Nieve5677"
+      }
     },
     {
       "source": "sketchfab",
@@ -494,27 +606,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 62,
-      "scoreRaw": 62,
+      "score": 0,
+      "scoreRaw": 0,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 20,
-        "license": 12,
-        "free": 10,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
         "materials": 0,
-        "renderQuality": 5,
-        "generationMatch": 15
+        "renderQuality": 0,
+        "generationMatch": 0
       },
-      "scoreReasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+5.0 clean render",
-        "+15 current generation"
-      ],
-      "rejected": false,
-      "rejectionReason": null,
-      "modelYearSource": "title"
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "image clay: nearly greyscale (saturation 0.79)",
+      "modelYearSource": "title",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/098b5ef4fa324173be107396cd4d2266/thumbnails/d175d20cfaa44cda8f6a8c91a69b7b15/f84bbdf95112486fa48d1f927a549d2e.jpeg",
+        "httpStatus": 200,
+        "bytes": 83059,
+        "ocrText": "~\n\n—\n\noT\n\nSS\n\nSS\n\nSts\n\nBe / ff a <\nen — Lf / —_— ~ ,\nfi |\n' y\n2 \\ . | | i\nORS es = '\neS My\n> >.\nSen i\na =< aN 7 |\n<a — _ Za ow\n\n>) er ae\n\nSa\n\nWY,\n\n=\n\nx\n\nSer\n\n=\n\n———\n\nj |",
+        "verdict": "rejected:clay",
+        "notes": "nearly greyscale (saturation 0.79)",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 227.06,
+        "std": 15.27,
+        "saturation": 0.79,
+        "cornerUniform": true,
+        "edgeMean": 2.57,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -558,8 +680,24 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "not a lexus: the title and tags never name it",
-      "modelYearSource": "none"
+      "rejectionReason": "image too dark: mean brightness 44.92 of 255",
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/22988559e1f94b08a5a71fe1edb5623d/thumbnails/18656403825f4de594986d51f1001163/a3ced93eaa8c4d89a7f3ed3c9e99301b.jpeg",
+        "httpStatus": 200,
+        "bytes": 189216,
+        "ocrText": "=\n\nMLN.\n\nes\n\nBe\n\nSa\n\naS\n\ne\n\ni\n\n_,\n\nSa\n\n—\n\nSBS\n\na\n\nPS\n\nSe\n\n4\n\nKy\n\nie =\n\ny os\nSa. ——\ni . ies \\, Sy :\nS . ' ~ 7 wy\nee 3\nSe \\ leat —S Z\n’ y aN he I\n=| Cc —_— XS % aca\nBI Wy o s\nme\nwa ——— wv\n\ny\n\neZ",
+        "verdict": "rejected:too dark",
+        "notes": "mean brightness 44.92 of 255",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 44.92,
+        "std": 37.16,
+        "saturation": 15.07,
+        "cornerUniform": true,
+        "edgeMean": 5.71,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -606,27 +744,43 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 27,
-      "scoreRaw": 27,
+      "score": 32,
+      "scoreRaw": 32,
       "scoreBreakdown": {
         "interior": 0,
         "realism": 0,
         "license": 12,
         "free": 10,
         "materials": 0,
-        "renderQuality": 5,
+        "renderQuality": 10,
         "generationMatch": 0
       },
       "scoreReasons": [
         "0 very low poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+10 studio render (from the preview image)",
         "0 unknown generation (year not stated)"
       ],
       "rejected": false,
       "rejectionReason": null,
-      "modelYearSource": "none"
+      "modelYearSource": "none",
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/334faf3f1312478f8aa35ffa666ce1e9/thumbnails/9a302025d86f4fd6908e986e9aef2897/6ba9051c75d547289ebb32146ad424e3.jpeg",
+        "httpStatus": 200,
+        "bytes": 286155,
+        "ocrText": "fa\n\nih\n\nVay\n\nSN\n\nee\n\nk\n\n\\\n\ny\n\n——\n\n——— [ AN =\niC le ;\nWe rN ”\na fai oe\nye ee 7 :\nee =\nKay rs \\",
+        "verdict": "valid:studio",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 203.8,
+        "std": 48.58,
+        "saturation": 13.72,
+        "cornerUniform": true,
+        "edgeMean": 13.02,
+        "width": 1920,
+        "height": 1080
+      }
     },
     {
       "source": "sketchfab",
@@ -713,14 +867,30 @@
         "0 very low poly",
         "+12.0 CC-BY (attribution required)",
         "+10 free",
-        "+5.0 clean render",
+        "+5.0 clean render (from the preview image)",
         "0 generation: the only year (2005) is a tag, not a stated model year"
       ],
       "rejected": false,
       "rejectionReason": null,
       "modelYearSource": "tags",
-      "modelYear": 2005
+      "modelYear": 2005,
+      "thumbnailCheck": {
+        "url": "https://media.sketchfab.com/models/f10f83f126204edca523a9afc3968e57/thumbnails/6dc4d22890b74fb295dac178a9455aaa/80a1b8f3033344b5a54a10c4c489151f.jpeg",
+        "httpStatus": 200,
+        "bytes": 462341,
+        "ocrText": "————\n\n=\n\n'\n\n=\n\n|\n\n—\n\ni ais\n\na\n\na\n\na=!\n\n‘i\n\nel\n\nwile\n\n=\n\n4\n\nlee\n\na.\n\nE 4 y j\n\nSz\n\n>\n\nRS\n\nee\n\nPal\n\n— N —= a\n. SS ss\n= —— eens fa\n— 2 = = a = wo “ Ea a ils | — i\nif =| a cts é \" Se. ; ~ al\nae | we Ss a he (\nx y Se =A fare i‘ iS - , —\nc 3 a. ote Soe\noe Ze i 4 Sd WJ > mess 5 tag rs\na a -_ A ie\ni. ag — N s ae\n$ eo, } i AN 7 =\ni= —_— -_— @\n\n>»\n\n2\n\n——\n\nae\n\n\\)\n\nas\n\nfa\n\nee",
+        "verdict": "valid:clean",
+        "notes": "real image, mixed background",
+        "checkedAt": "2026-12-13T22:19:43Z",
+        "mean": 124.11,
+        "std": 61.4,
+        "saturation": 62.46,
+        "cornerUniform": false,
+        "edgeMean": 20.41,
+        "width": 1920,
+        "height": 1080
+      }
     }
   ],
-  "scoredAt": "2026-12-13T21:20:11.407Z"
+  "scoredAt": "2026-12-13T22:24:20.029Z"
 }

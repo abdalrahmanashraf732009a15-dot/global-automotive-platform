@@ -54,11 +54,12 @@ jobs:
       # migrate:up (node-pg-migrate), db:seed -> @gap/db seed (tsx src/seed.ts).
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      # WP2's pipeline, on the same database: `pnpm exec tsx` runs the tsx already
-      # pinned in pnpm-lock.yaml (4.x), so nothing is downloaded from the registry
-      # at this point. The ingestion reads the live NHTSA vPIC API and Wikimedia,
-      # so this job needs network egress; both scripts exit non-zero on failure,
-      # and the job fails with them.
+      # WP2's pipeline, on the same database. `tsx` is a root devDependency and is
+      # pinned in pnpm-lock.yaml, so `pnpm exec` runs the installed binary from
+      # node_modules/.bin and downloads nothing from the registry here. The
+      # ingestion reads the live NHTSA vPIC API and Wikimedia, so this job needs
+      # network egress; both scripts exit non-zero on failure and the job fails
+      # with them.
       - run: pnpm exec tsx scripts/ingestion/ingest-nhtsa.ts
       - run: pnpm exec tsx scripts/ingestion/validate-data.ts
       # The gate this workflow exists for.

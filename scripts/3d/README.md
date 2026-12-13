@@ -166,6 +166,19 @@ ACHIEVABLE_TARGET_PCT=90 GEOMETRY_RATIO=0.5
 - `images_size` = the embedded images in the source GLB, which must not be touched
 - `json_chunk_size` = the source GLB's JSON chunk, read from the file and recorded
 - `geometry_size = size_before - images_size`
+
+The official form of the criterion (order 011 §1), in the order's own notation:
+
+```
+geometry      = file_size - images_size
+max_possible  = 0.5 * geometry
+target        = 0.9 * max_possible
+```
+
+Which is the same arithmetic as the implementation below, with `GEOMETRY_RATIO=0.5` and
+`ACHIEVABLE_TARGET_PCT=90`: the images sit outside the base, so nothing may shrink them and the target
+is measured only against the geometry that is left.
+
 - `max_possible = size_before - images_size - geometry_size * (1 - GEOMETRY_RATIO)`
 - `achievable_target = max_possible * ACHIEVABLE_TARGET_PCT / 100`
 - the model passes when `(size_before - size_after) >= achievable_target`
@@ -206,18 +219,24 @@ non-texture bytes.
 
 Four scripts, no dependencies, run with `node --experimental-strip-types`:
 
-| script              | what it does                                                                                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `search-models.ts`  | Searches Sketchfab (one query per allowed licence) and Poly Pizza; writes `data/3d-candidates/<brand>-<model>/all-candidates.json`.                          |
-| `compare-models.ts` | Scores five criteria, weights interior 30, realism 25, licence 20, price 15, materials 10; refuses an unknown or view-only licence and any price above zero. |
-| `select-best.ts`    | Picks the best model per brand, writes `selected.json`, and rewrites `docs/reports/m1-wp7-3d-selection-report.md`.                                           |
-| `licenses-check.ts` | The allowed list (`CC0`, `CC-BY`, `CC-BY-SA`, `COMMERCIAL`) and a check that every `selected.json` is inside it.                                             |
+| script              | what it does                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search-models.ts`  | Searches Sketchfab (one query per allowed licence) and Poly Pizza; writes `data/3d-candidates/<brand>-<model>/all-candidates.json`.                                                                                                                                                                                                                                           |
+| `compare-models.ts` | Scores seven criteria out of 100 (order 011 §1): interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation match 15, with a minimum of 70. Refuses CC-BY-SA, CC-BY-NC, CC-BY-ND, view-only, personal-use-only and unknown licences, any price above zero, a watermark, mesh defects, a model older than 10 years, and any Mercedes-Benz model. |
+| `select-best.ts`    | Picks the best model per brand, writes `selected.json`, and rewrites `docs/reports/m1-wp7-3d-selection-report.md`.                                                                                                                                                                                                                                                            |
+| `licenses-check.ts` | The allowed list (`CC0`, `CC-BY`, `COMMERCIAL`; CC-BY-SA, NC, ND, view-only, personal-use-only and unknown are refused) and a check that every `selected.json` is inside it.                                                                                                                                                                                                  |
 
 ```bash
 node --experimental-strip-types scripts/3d/search-models.ts --brand bmw --model 3-series
 node --experimental-strip-types scripts/3d/select-best.ts
 node --experimental-strip-types scripts/3d/licenses-check.ts
 ```
+
+The target is one model for each of the **nine brands the database carries**: BMW, Audi, Toyota,
+Honda, Nissan, Hyundai, Kia, Chevrolet and Lexus. Mercedes-Benz is excluded because its 3D rights were
+refused, and a brand outside those nine is never searched for a selection. If a brand has no model
+that clears the gates, the report records the gap with the numbers rather than filling it; the M2
+expansion brands are Mazda, Subaru and Volvo.
 
 A search is anonymous. Checking whether a model really has an interior downloads
 its GLB and reads the node and material names, and that needs an account token in
@@ -247,52 +266,6 @@ returns an empty list and the reason is recorded in every candidate file.
 Every `run:` block starts with `set -euo pipefail`. Blender is pinned by sha256
 and downloaded from the official site with two mirrors behind it; the hash is
 checked on every path, cache hit included.
-
-## The criterion: the most reduction possible without touching the images
-
-Per file:
-
-- `reduction_pct = (1 - size_after / size_before) * 100`
-- `images_size` = the bytes of the embedded images in the source GLB
-- `geometry_size = size_before - images_size`
-- `reduction_possible = (geometry_size * 0.5) / size_before * 100`
-- the target is `reduction_pct >= reduction_possible * 0.9`
-
-`scripts/3d/artifacts_summary.py` computes all of it for a directory of optimized
-files and writes the record in `docs/reports/wp7-artifacts-summary.json`;
-`scripts/3d/check_target.py` turns that record into a pass or a failure.
-
-On the four studio vehicles, at `--ratio 0.5`:
-
-| model            | reduction | possible | needed (90%) | target |
-| ---------------- | --------: | -------: | -----------: | :----- |
-| `coupe`          |    31.23% |   20.94% |       18.85% | met    |
-| `suv`            |    30.55% |   19.81% |       17.83% | met    |
-| `test_sport_001` |    -7.09% |   50.00% |       45.00% | missed |
-| `test_suv_001`   |    -7.36% |   50.00% |       45.00% | missed |
-
-The two procedural test vehicles cannot reach it. They are 10-14 KB files with no
-textures at all, so `reduction_possible` is the full 50%, and the target asks for
-a 45% smaller file while their JSON chunk alone is 7.8 KB of 13.9 KB. Blender's
-round trip writes a slightly larger JSON and splits some primitives, so the floor
-sits above the target. At `--ratio 0.25` they do shrink (8.43% and 8.00%) but not
-by 45%. That is a property of those assets, not of the optimizer.
-
-For the two textured vehicles the pictures are the larger part of the file:
-
-| file               | texture bytes in source | share of source | ceiling with textures untouched |
-| ------------------ | ----------------------: | --------------: | ------------------------------: |
-| `coupe.high.glb`   |               1,193,530 |           58.1% |                          41.87% |
-| `coupe.medium.glb` |                 362,528 |           45.7% |                          54.35% |
-| `coupe.low.glb`    |                 111,462 |           30.9% |                          69.11% |
-| `suv.high.glb`     |                 340,788 |           60.4% |                          39.62% |
-| `suv.medium.glb`   |                 253,694 |           68.8% |                          31.24% |
-| `suv.low.glb`      |                  85,582 |           48.6% |                          51.37% |
-
-`ceiling` is `100 * (1 - texture_bytes / total)`: the most any amount of geometry
-work could ever save on that file while the textures stay untouched. On those
-files the geometry itself shrinks far more than the file does: `coupe.high` loses
-about 76% of its non-texture bytes.
 
 ## What this does not do
 

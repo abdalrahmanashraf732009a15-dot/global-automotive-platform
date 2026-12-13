@@ -3,23 +3,27 @@
   "model": "rx",
   "selected": {
     "source": "sketchfab",
-    "url": "https://sketchfab.com/3d-models/2023-lexus-rx500h-f-sport-8a3267c9972e4b638a3d5cc7e049211b",
+    "url": "https://sketchfab.com/3d-models/none-8a3267c9972e4b638a3d5cc7e049211b",
     "title": "2023 Lexus RX500h F Sport",
     "license": "CC-BY",
     "licenseLabel": "CC Attribution",
     "price": 0,
     "hasInterior": true,
-    "hasMaterials": true,
+    "hasMaterials": false,
     "polygons": 598789,
     "thumbnail": "https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg",
+    "modelYear": 2023,
+    "hasWatermark": false,
+    "hasMeshDefects": false,
+    "isStudioRender": false,
+    "studioEvidence": "no studio or render wording",
     "uid": "8a3267c9972e4b638a3d5cc7e049211b",
     "author": "tonielpro520",
     "vertexCount": 356709,
-    "materialCount": 69,
-    "textureCount": 5,
+    "materialCount": 0,
+    "textureCount": 0,
     "likeCount": 22,
-    "viewCount": 1350,
-    "downloadCount": 470,
+    "viewCount": 1351,
     "publishedAt": "2026-03-10T18:19:59.533805",
     "tags": ["lexus", "g", "f", "rx", "car", "free", "sport", "2023", "500h", "rx500", "rx500h"],
     "interiorEvidence": {
@@ -33,44 +37,71 @@
         "M_2023_Lexus_RX500h_F_Sport_V_FSP_SEATS_SUEDE",
         "M_2023_Lexus_RX500h_F_Sport_V_STD_SEATS_LTHR_A"
       ],
-      "checkedAt": "2026-12-13T16:47:59Z"
+      "checkedAt": "2026-12-13T21:07:33Z"
     },
-    "fetchedAt": "2026-12-13T16:46:59Z",
-    "score": {
-      "total": 70,
-      "breakdown": {
-        "interior": 0,
-        "realism": 25,
-        "license": 20,
-        "price": 15,
-        "materials": 10
-      },
-      "refused": null
+    "fetchedAt": "2026-12-13T21:06:28Z",
+    "glbBytes": 63956840,
+    "meshChecked": true,
+    "score": 87,
+    "scoreRaw": 87,
+    "scoreBreakdown": {
+      "interior": 25,
+      "realism": 20,
+      "license": 12,
+      "free": 10,
+      "materials": 0,
+      "renderQuality": 5,
+      "generationMatch": 15
     },
-    "glbBytes": 63956840
+    "scoreReasons": [
+      "+25 interior (verified in the GLB)",
+      "+20 high poly",
+      "+12.0 CC-BY (attribution required)",
+      "+10 free",
+      "+5.0 clean render",
+      "+15 current generation"
+    ],
+    "rejected": false,
+    "rejectionReason": null,
+    "modelYearSource": "title"
   },
   "title": "2023 Lexus RX500h F Sport",
-  "url": "https://sketchfab.com/3d-models/2023-lexus-rx500h-f-sport-8a3267c9972e4b638a3d5cc7e049211b",
+  "url": "https://sketchfab.com/3d-models/none-8a3267c9972e4b638a3d5cc7e049211b",
   "license": "CC-BY",
   "price": 0,
   "polygons": 598789,
+  "modelYear": 2023,
   "hasInterior": true,
-  "score": 100,
+  "isStudioRender": false,
+  "score": 87,
+  "raw": 87,
   "breakdown": {
-    "interior": 30,
-    "realism": 25,
-    "license": 20,
-    "price": 15,
-    "materials": 10
+    "interior": 25,
+    "realism": 20,
+    "license": 12,
+    "free": 10,
+    "materials": 0,
+    "renderQuality": 5,
+    "generationMatch": 15
   },
+  "reasons": [
+    "+25 interior (verified in the GLB)",
+    "+20 high poly",
+    "+12.0 CC-BY (attribution required)",
+    "+10 free",
+    "+5.0 clean render",
+    "+15 current generation"
+  ],
+  "scoreSource": "recomputed",
+  "selectedAt": "2026-12-13T21:10:09.800Z",
   "targetScore": 70,
   "targetMet": true,
-  "candidatesConsidered": 11,
-  "candidatesRefused": 1,
-  "generatedAt": "2026-12-13T16:50:50Z",
+  "candidatesConsidered": 9,
+  "candidatesRejected": 3,
   "notes": [
-    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
-    "1 of 12 candidates refused before scoring"
+    "render: no studio or render wording",
+    "3 of 12 candidates rejected before scoring"
   ]
 }

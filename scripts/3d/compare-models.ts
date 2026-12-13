@@ -1,20 +1,29 @@
 /**
- * Score the 3D model candidates (M1 WP7).
+ * Score the 3D model candidates (M1 WP7, order 010 §1.1).
  *
- * Five criteria, fixed weights that add up to 100:
+ * Seven criteria, 100 points of weight:
  *
- *   interior   30   the car has an interior a visitor can look at
- *   realism    25   polygon count, as the closest thing the platforms expose
- *   licence    20   the licence allows commercial use and modification
- *   price      15   free, because the budget is zero
- *   materials  10   the model carries materials, not a bare mesh
+ *   interior        25   an interior a visitor can look at
+ *   realism         20   polygon bands
+ *   licence         15   CC0 15, CC-BY 12, commercial 15
+ *   free            10   zero price
+ *   materials        5   the model carries materials
+ *   renderQuality   10   a studio render, or at least a clean one
+ *   generationMatch 15   current generation scores full, older scores less
  *
- * A candidate is refused outright, not merely scored low, when its licence is
- * outside the allowed list (unknown and view-only included) or when it costs
- * anything. A refusal never reaches selection.
+ * A candidate is **rejected**, not scored, when:
+ *
+ *   - its licence is CC-BY-NC, CC-BY-ND, CC-BY-SA, unknown or view-only
+ *   - it costs anything: `rejected - price: $X`
+ *   - it carries a watermark from a known stock source
+ *   - the mesh is defective (checked on the downloaded GLB)
+ *   - the car is 20 years old or more
+ *   - it is not the brand and model that was asked for
+ *   - the brand's 3D rights are refused (Mercedes-Benz: data and name allowed,
+ *     3D rejected on 2026-12-09)
  *
  *   node --experimental-strip-types scripts/3d/compare-models.ts \
- *     --in data/3d-candidates/bmw-m3/all-candidates.json
+ *     --in data/3d-candidates/bmw-3-series/all-candidates.json
  */
 
 import { readFileSync } from 'node:fs';
@@ -23,45 +32,69 @@ import { isAllowedLicense, refusalReason } from './licenses-check.ts';
 import type { CandidateFile, ModelCandidate } from './search-models.ts';
 
 export const WEIGHTS = {
-  interior: 30,
-  realism: 25,
-  license: 20,
-  price: 15,
-  materials: 10,
+  interior: 25,
+  realism: 20,
+  license: 15,
+  free: 10,
+  materials: 5,
+  renderQuality: 10,
+  generationMatch: 15,
 } as const;
 
-export interface ScoreBreakdown {
-  interior: number;
-  realism: number;
-  license: number;
-  price: number;
-  materials: number;
-}
+/** The weights add up to 100 (order 011 §1), so the score is already out of 100. */
+export const WEIGHT_TOTAL = Object.values(WEIGHTS).reduce((sum, value) => sum + value, 0);
+export const TARGET_SCORE = 70;
+export const MAX_MODEL_AGE_YEARS = 10;
 
-export interface Score {
-  total: number;
-  breakdown: ScoreBreakdown;
-  refused: string | null;
-}
-
-/**
- * Polygon bands. A car body under 10k triangles reads as a toy at studio
- * distance, 60k-250k is the usual range for a good free model, and past half a
- * million the extra detail rarely survives the LOD pass.
- */
-export function realismPoints(polygons: number): number {
-  if (polygons >= 500_000) return 25;
-  if (polygons >= 250_000) return 23;
-  if (polygons >= 120_000) return 20;
-  if (polygons >= 60_000) return 16;
-  if (polygons >= 25_000) return 11;
-  if (polygons >= 10_000) return 6;
-  return 2;
-}
+/** Brands whose 3D assets are refused by the rights decision, data and name aside. */
+export const BRAND_3D_REFUSED: Record<string, string> = {
+  'mercedes-benz':
+    'Mercedes-Benz 3D is refused (rights refused 2026-12-09); the catalogue keeps the data and the name only',
+};
 
 export interface Subject {
   brand: string;
   model: string;
+}
+
+export interface Score {
+  /** Normalised to 100. */
+  total: number;
+  /** The raw points out of WEIGHT_TOTAL, before normalisation. */
+  raw: number;
+  breakdown: {
+    interior: number;
+    realism: number;
+    license: number;
+    free: number;
+    materials: number;
+    renderQuality: number;
+    generationMatch: number;
+  };
+  reasons: string[];
+  rejected: boolean;
+  rejectionReason: string | null;
+}
+
+const EMPTY = {
+  interior: 0,
+  realism: 0,
+  license: 0,
+  free: 0,
+  materials: 0,
+  renderQuality: 0,
+  generationMatch: 0,
+};
+
+function refuse(reason: string): Score {
+  return {
+    total: 0,
+    raw: 0,
+    breakdown: { ...EMPTY },
+    reasons: [],
+    rejected: true,
+    rejectionReason: reason,
+  };
 }
 
 /** Tokens a title or tag has to carry for the model to be the car we asked for. */
@@ -83,10 +116,6 @@ export function subjectTokens(subject: Subject): { brand: string[]; model: strin
   return { brand, model };
 }
 
-/**
- * A search for "audi a6" happily returns a Dodge Ram, so the subject is a gate of
- * its own: the brand has to be in the title or the tags, and so does the model.
- */
 export function subjectRefusal(candidate: ModelCandidate, subject: Subject): string | null {
   const haystack = [candidate.title, ...(candidate.tags ?? [])].join(' ').toLowerCase();
   const tokens = subjectTokens(subject);
@@ -99,51 +128,143 @@ export function subjectRefusal(candidate: ModelCandidate, subject: Subject): str
   return null;
 }
 
-export function scoreCandidate(candidate: ModelCandidate): Score {
+export function realismPoints(polygons: number): { points: number; reason: string } {
+  if (polygons > 100_000)
+    return { points: WEIGHTS.realism, reason: `+${WEIGHTS.realism} high poly` };
+  if (polygons > 50_000)
+    return {
+      points: WEIGHTS.realism * 0.7,
+      reason: `+${(WEIGHTS.realism * 0.7).toFixed(1)} medium poly`,
+    };
+  if (polygons > 20_000)
+    return {
+      points: WEIGHTS.realism * 0.4,
+      reason: `+${(WEIGHTS.realism * 0.4).toFixed(1)} low poly`,
+    };
+  return { points: 0, reason: '0 very low poly' };
+}
+
+export function generationPoints(
+  modelYear: number | undefined,
+  currentYear: number,
+  source: 'title' | 'tags' | 'none' | undefined = 'title',
+): { points: number; reason: string; tooOld: boolean } {
+  if (!modelYear)
+    return { points: 0, reason: '0 unknown generation (year not stated)', tooOld: false };
+  if (source === 'tags')
+    return {
+      points: 0,
+      reason: `0 generation: the only year (${modelYear}) is a tag, not a stated model year`,
+      tooOld: false,
+    };
+  const age = currentYear - modelYear;
+  if (age <= 5)
+    return {
+      points: WEIGHTS.generationMatch,
+      reason: `+${WEIGHTS.generationMatch} current generation`,
+      tooOld: false,
+    };
+  if (age <= MAX_MODEL_AGE_YEARS)
+    return {
+      points: WEIGHTS.generationMatch * 0.5,
+      reason: `+${WEIGHTS.generationMatch * 0.5} recent generation (${age} years)`,
+      tooOld: false,
+    };
+  return {
+    points: 0,
+    reason: `${age} years old, past the ${MAX_MODEL_AGE_YEARS}-year limit: not a current generation`,
+    tooOld: true,
+  };
+}
+
+export function scoreCandidate(
+  candidate: ModelCandidate,
+  currentYear = 2026,
+  subject?: Subject,
+): Score {
   const licenseRefusal = refusalReason(candidate.license);
-  if (licenseRefusal) {
-    return {
-      total: 0,
-      breakdown: { interior: 0, realism: 0, license: 0, price: 0, materials: 0 },
-      refused: licenseRefusal,
-    };
-  }
-  if (candidate.price > 0) {
-    return {
-      total: 0,
-      breakdown: { interior: 0, realism: 0, license: 0, price: 0, materials: 0 },
-      refused: `costs ${candidate.price}: the budget is zero`,
-    };
-  }
-  if (!isAllowedLicense(candidate.license)) {
-    return {
-      total: 0,
-      breakdown: { interior: 0, realism: 0, license: 0, price: 0, materials: 0 },
-      refused: `licence ${candidate.license} is not allowed`,
-    };
+  if (licenseRefusal) return refuse(licenseRefusal);
+  if (candidate.price > 0) return refuse(`rejected - price: $${candidate.price}`);
+  if (candidate.hasWatermark)
+    return refuse(`watermark: ${candidate.watermarkEvidence || 'detected'}`);
+  if (candidate.hasMeshDefects) return refuse(`mesh defects: ${candidate.meshNotes || 'detected'}`);
+  if (subject && BRAND_3D_REFUSED[subject.brand]) return refuse(BRAND_3D_REFUSED[subject.brand]);
+  if (subject) {
+    const subjectIssue = subjectRefusal(candidate, subject);
+    if (subjectIssue) return refuse(subjectIssue);
   }
 
-  const breakdown: ScoreBreakdown = {
-    interior: candidate.hasInterior ? WEIGHTS.interior : 0,
-    realism: realismPoints(candidate.polygons),
-    license: WEIGHTS.license,
-    price: WEIGHTS.price,
-    materials: candidate.hasMaterials ? WEIGHTS.materials : 0,
+  const generation = generationPoints(candidate.modelYear, currentYear, candidate.modelYearSource);
+  if (generation.tooOld) return refuse(generation.reason);
+
+  const reasons: string[] = [];
+  const breakdown = { ...EMPTY };
+
+  // Interior only counts when the GLB itself carries interior nodes; a metadata claim is
+  // not evidence (three Chery candidates claimed an interior and had no interior node).
+  if (candidate.hasInterior && candidate.interiorEvidence?.source === 'glb-node-names') {
+    breakdown.interior = WEIGHTS.interior;
+    reasons.push(`+${WEIGHTS.interior} interior (verified in the GLB)`);
+  } else if (candidate.hasInterior) {
+    reasons.push('0 interior: claimed in metadata only, not verified in the GLB');
+  }
+
+  const realism = realismPoints(candidate.polygons);
+  breakdown.realism = realism.points;
+  reasons.push(realism.reason);
+
+  if (candidate.license === 'CC0') {
+    breakdown.license = WEIGHTS.license;
+    reasons.push(`+${WEIGHTS.license} CC0`);
+  } else if (candidate.license === 'CC-BY') {
+    breakdown.license = WEIGHTS.license * 0.8;
+    reasons.push(`+${(WEIGHTS.license * 0.8).toFixed(1)} CC-BY (attribution required)`);
+  } else if (candidate.license === 'commercial') {
+    breakdown.license = WEIGHTS.license;
+    reasons.push(`+${WEIGHTS.license} commercial`);
+  }
+
+  if (candidate.price === 0) {
+    breakdown.free = WEIGHTS.free;
+    reasons.push(`+${WEIGHTS.free} free`);
+  }
+
+  if (candidate.hasMaterials) {
+    breakdown.materials = WEIGHTS.materials;
+    reasons.push(`+${WEIGHTS.materials} materials`);
+  }
+
+  if (candidate.isStudioRender) {
+    breakdown.renderQuality = WEIGHTS.renderQuality;
+    reasons.push(`+${WEIGHTS.renderQuality} studio render`);
+  } else if (!candidate.hasWatermark && !candidate.hasMeshDefects) {
+    breakdown.renderQuality = WEIGHTS.renderQuality * 0.5;
+    reasons.push(`+${(WEIGHTS.renderQuality * 0.5).toFixed(1)} clean render`);
+  }
+
+  breakdown.generationMatch = generation.points;
+  reasons.push(generation.reason);
+
+  const raw = Object.values(breakdown).reduce((sum, value) => sum + value, 0);
+  const total = Math.round((raw / WEIGHT_TOTAL) * 100);
+
+  return {
+    total,
+    raw: Math.round(raw * 10) / 10,
+    breakdown,
+    reasons,
+    rejected: false,
+    rejectionReason: null,
   };
-  const total = Object.values(breakdown).reduce((sum, value) => sum + value, 0);
-  return { total, breakdown, refused: null };
 }
 
 export function rankCandidates(
   candidates: ModelCandidate[],
   subject?: Subject,
+  currentYear = 2026,
 ): { candidate: ModelCandidate; score: Score }[] {
   return candidates
-    .map((candidate) => {
-      const subjectIssue = subject ? subjectRefusal(candidate, subject) : null;
-      const score = scoreCandidate(candidate);
-      return { candidate, score: subjectIssue ? { ...score, refused: subjectIssue } : score };
-    })
+    .map((candidate) => ({ candidate, score: scoreCandidate(candidate, currentYear, subject) }))
     .sort((a, b) => {
       if (b.score.total !== a.score.total) return b.score.total - a.score.total;
       return (b.candidate.likeCount ?? 0) - (a.candidate.likeCount ?? 0);
@@ -159,9 +280,11 @@ function main(argv: string[]): number {
   }
   const record = JSON.parse(readFileSync(file, 'utf8')) as CandidateFile;
   const ranked = rankCandidates(record.candidates, { brand: record.brand, model: record.model });
-  console.log(`${record.brand} ${record.model}: ${ranked.length} candidates`);
+  console.log(
+    `${record.brand} ${record.model}: ${ranked.length} candidates (weights ${WEIGHT_TOTAL} -> 100)`,
+  );
   for (const { candidate, score } of ranked.slice(0, 10)) {
-    const verdict = score.refused ? `refused: ${score.refused}` : `score ${score.total}`;
+    const verdict = score.rejected ? `REJECTED ${score.rejectionReason}` : `score ${score.total}`;
     console.log(
       `  ${candidate.title.slice(0, 44).padEnd(46)} ${candidate.license.padEnd(11)} ${verdict}`,
     );

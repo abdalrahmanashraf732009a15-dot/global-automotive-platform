@@ -1,19 +1,18 @@
 /**
- * Model licences for the 3D selection (M1 WP7).
+ * Model licences for the 3D selection (M1 WP7, order 010 §0.1).
  *
- * The platform is commercial, so a model may only be used when its licence
- * allows commercial use and modification. That is this list and nothing else:
+ * Allowed: CC0 and CC-BY (attribution is mandatory for CC-BY), plus an explicit
+ * commercial licence from the source.
  *
- *   CC0        public domain, no conditions
- *   CC-BY      attribution
- *   CC-BY-SA   attribution, share-alike
- *   COMMERCIAL an explicit commercial licence from the source
+ * Refused, and refused outright rather than scored low:
  *
- * Everything else is refused, including the two states that are not licences at
- * all: UNKNOWN (the source does not say) and VIEW-ONLY (the model cannot be
- * downloaded, so it cannot be shipped). CC-BY-ND is refused because the studio
- * modifies geometry, and every NC variant is refused because the platform is
- * commercial.
+ *   CC-BY-NC     no commercial use, and the platform is commercial
+ *   CC-BY-ND     no derivatives, and the studio modifies geometry
+ *   CC-BY-SA     share-alike: the LOD reduction is a derivative, so the whole
+ *                platform would inherit the licence
+ *   view-only    cannot be downloaded, so it cannot be shipped
+ *   personal     free for personal use only, which the platform is not
+ *   unknown      the source does not say, and an unclear licence is a refusal
  *
  *     node --experimental-strip-types scripts/3d/licenses-check.ts \
  *       [--root data/3d-candidates]
@@ -25,15 +24,17 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const ALLOWED_LICENSES = ['CC0', 'CC-BY', 'CC-BY-SA', 'COMMERCIAL'] as const;
+export const ALLOWED_LICENSES = ['CC0', 'CC-BY', 'COMMERCIAL'] as const;
 
 export type AllowedLicense = (typeof ALLOWED_LICENSES)[number];
 export type License =
   | AllowedLicense
+  | 'CC-BY-SA'
   | 'CC-BY-ND'
   | 'CC-BY-NC'
   | 'CC-BY-NC-SA'
   | 'CC-BY-NC-ND'
+  | 'PERSONAL-USE'
   | 'UNKNOWN'
   | 'VIEW-ONLY';
 
@@ -75,10 +76,18 @@ export function refusalReason(license: string): string | null {
       return 'licence unknown: the source does not say, and an unclear licence is a refusal';
     case 'VIEW-ONLY':
       return 'view-only: the model cannot be downloaded, so it cannot be shipped';
+    case 'PERSONAL-USE':
+      return 'free for personal use only, and the platform is commercial';
     case 'CC-BY-ND':
-      return 'CC-BY-ND forbids derivatives, and the studio modifies geometry';
-    default:
+      return 'CC-BY-ND forbids derivatives, and the LOD reduction is a derivative';
+    case 'CC-BY-SA':
+      return 'CC-BY-SA is share-alike: the reduction is a derivative, so the platform would inherit the licence';
+    case 'CC-BY-NC':
+    case 'CC-BY-NC-SA':
+    case 'CC-BY-NC-ND':
       return `${license} forbids commercial use, and the platform is commercial`;
+    default:
+      return `${license} is not on the allowed list`;
   }
 }
 

@@ -1,65 +1,65 @@
 {
   "brand": "toyota",
   "model": "land-cruiser-300",
-  "generatedAt": "2026-12-13T16:50:12Z",
-  "queries": ["toyota land cruiser 300"],
+  "generatedAt": "2026-12-13T21:07:22Z",
+  "queries": ["toyota land cruiser 300", "toyota land cruiser 300 2023"],
   "sourceNotes": {
-    "sketchfab": "6 downloadable models for \"toyota land cruiser 300\", enriched with /v3/models detail",
-    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+    "sketchfab": "4 downloadable models for \"toyota land cruiser 300 2023\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
+    "turbosquid": "no TurboSquid API key: searched for registration only, and selection stays on the free sources",
+    "cgtrader": "no CGTrader OAuth credentials: searched for registration only, and selection stays on the free sources"
   },
   "candidates": [
     {
       "source": "sketchfab",
-      "url": "https://sketchfab.com/3d-models/toyota-land-cruiser-300-30b7566b8752430a97c770df0744f82c",
+      "url": "https://sketchfab.com/3d-models/none-30b7566b8752430a97c770df0744f82c",
       "title": "Toyota Land Cruiser 300",
       "license": "CC-BY",
       "licenseLabel": "CC Attribution",
       "price": 0,
-      "hasInterior": true,
-      "hasMaterials": true,
+      "hasInterior": false,
+      "hasMaterials": false,
       "polygons": 689713,
       "thumbnail": "https://media.sketchfab.com/models/30b7566b8752430a97c770df0744f82c/thumbnails/dc54eeb69ab84c6ca997158df0075ff5/be55c10e61fc42289540b5aa46d1280a.jpeg",
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": false,
+      "studioEvidence": "no studio or render wording",
       "uid": "30b7566b8752430a97c770df0744f82c",
       "author": "ZapupaNekra",
       "vertexCount": 404297,
-      "materialCount": 3,
+      "materialCount": 0,
       "textureCount": 0,
       "likeCount": 17,
-      "viewCount": 615,
-      "downloadCount": 249,
+      "viewCount": 616,
       "publishedAt": "2026-05-08T04:40:51.219510",
       "tags": ["suv", "offroad", "toyota", "car", "free", "gameready", "lc300"],
       "interiorEvidence": {
-        "source": "glb-node-names",
-        "matches": [
-          "mesh.025_lc300ken_interior_0",
-          "mesh.033_lc300ken_interior2_0",
-          "mesh.037_lc300ken_steer_0",
-          "mesh.040_lc300ken_steer_0",
-          "mesh.041_lc300ken_steer_0",
-          "mesh.042_lc300ken_steer_0",
-          "mesh.043_lc300ken_steer_0",
-          "mesh.044_lc300ken_steer_0",
-          "mesh.056_lc300ken_seats_0",
-          "mesh.056_lc300ken_seats2_0",
-          "mesh.057_lc300ken_seats_0",
-          "mesh.057_lc300ken_seats1_0"
-        ],
-        "checkedAt": "2026-12-13T16:50:12Z"
+        "source": "none",
+        "matches": []
       },
-      "fetchedAt": "2026-12-13T16:47:03Z",
-      "score": {
-        "total": 100,
-        "breakdown": {
-          "interior": 30,
-          "realism": 25,
-          "license": 20,
-          "price": 15,
-          "materials": 10
-        },
-        "refused": null
+      "fetchedAt": "2026-12-13T21:06:23Z",
+      "score": 47,
+      "scoreRaw": 47,
+      "scoreBreakdown": {
+        "interior": 0,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
+        "materials": 0,
+        "renderQuality": 5,
+        "generationMatch": 0
       },
-      "glbBytes": 32063228
+      "scoreReasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render",
+        "0 unknown generation (year not stated)"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
+      "modelYearSource": "none"
     },
     {
       "source": "sketchfab",
@@ -68,10 +68,15 @@
       "license": "CC-BY",
       "licenseLabel": "CC Attribution",
       "price": 0,
-      "hasInterior": false,
+      "hasInterior": true,
       "hasMaterials": true,
       "polygons": 408529,
       "thumbnail": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+      "modelYear": 2022,
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": true,
+      "studioEvidence": "materials 17, textures 29, mentions \"studio\"",
       "uid": "1b085c709c304ace8017a9bb0c26ad48",
       "author": "rexrain studio",
       "vertexCount": 237524,
@@ -79,7 +84,7 @@
       "textureCount": 29,
       "likeCount": 8,
       "viewCount": 725,
-      "downloadCount": 115,
+      "downloadCount": 117,
       "publishedAt": "2025-09-22T18:54:46.280898",
       "tags": [
         "to",
@@ -120,21 +125,39 @@
         "wwwchasingcarscomau"
       ],
       "interiorEvidence": {
-        "source": "none",
-        "matches": []
+        "source": "glb-node-names",
+        "matches": [
+          "T_SM_Body_101_SM_Body_101_MI_Cabin_A_027_T_MI_Dashboard_007_0_52",
+          "TMI_Dashboard_007"
+        ],
+        "checkedAt": "2026-12-13T21:07:21Z"
       },
-      "fetchedAt": "2026-12-13T16:47:03Z",
-      "score": {
-        "total": 68,
-        "breakdown": {
-          "interior": 0,
-          "realism": 23,
-          "license": 20,
-          "price": 15,
-          "materials": 10
-        },
-        "refused": null
-      }
+      "fetchedAt": "2026-12-13T21:06:23Z",
+      "glbBytes": 15629824,
+      "meshChecked": true,
+      "score": 97,
+      "scoreRaw": 97,
+      "scoreBreakdown": {
+        "interior": 25,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
+        "materials": 5,
+        "renderQuality": 10,
+        "generationMatch": 15
+      },
+      "scoreReasons": [
+        "+25 interior (verified in the GLB)",
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5 materials",
+        "+10 studio render",
+        "+15 current generation"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
+      "modelYearSource": "title"
     },
     {
       "source": "sketchfab",
@@ -147,6 +170,10 @@
       "hasMaterials": true,
       "polygons": 408529,
       "thumbnail": "https://media.sketchfab.com/models/20a84c1cf9834e9cbaf1da82827c600e/thumbnails/7364364d30944ea2a995ca22ef6d6778/67c2ff46e21b492085324987ec4bd8ad.jpeg",
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": false,
+      "studioEvidence": "no studio or render wording",
       "uid": "20a84c1cf9834e9cbaf1da82827c600e",
       "author": "007",
       "vertexCount": 237524,
@@ -161,18 +188,30 @@
         "source": "none",
         "matches": []
       },
-      "fetchedAt": "2026-12-13T16:47:03Z",
-      "score": {
-        "total": 68,
-        "breakdown": {
-          "interior": 0,
-          "realism": 23,
-          "license": 20,
-          "price": 15,
-          "materials": 10
-        },
-        "refused": null
-      }
+      "fetchedAt": "2026-12-13T21:06:23Z",
+      "score": 67,
+      "scoreRaw": 67,
+      "scoreBreakdown": {
+        "interior": 0,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
+        "materials": 5,
+        "renderQuality": 5,
+        "generationMatch": 15
+      },
+      "scoreReasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5 materials",
+        "+5.0 clean render",
+        "+15 current generation"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
+      "modelYearSource": "title",
+      "modelYear": 2022
     },
     {
       "source": "sketchfab",
@@ -181,10 +220,15 @@
       "license": "CC-BY",
       "licenseLabel": "CC Attribution",
       "price": 0,
-      "hasInterior": false,
+      "hasInterior": true,
       "hasMaterials": true,
       "polygons": 408529,
       "thumbnail": "https://media.sketchfab.com/models/4bdf91eb400746e597b0be07ed193bfa/thumbnails/f171a9b906004fd38a75f6db3a909902/f3a6bee2820f49bab108ea1cc5d49103.jpeg",
+      "modelYear": 2022,
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": false,
+      "studioEvidence": "no studio or render wording",
       "uid": "4bdf91eb400746e597b0be07ed193bfa",
       "author": "007",
       "vertexCount": 237524,
@@ -196,59 +240,91 @@
       "publishedAt": "2026-08-25T06:08:49.402468",
       "tags": [],
       "interiorEvidence": {
-        "source": "none",
-        "matches": []
+        "source": "glb-node-names",
+        "matches": [
+          "T:SM_Body_101_SM_Body_101_MI_Cabin_A_027_T:MI_Dashboard_007_0",
+          "T:SM_Body_101_SM_Body_101_MI_Cabin_A_027_T:MI_Dashboard_007_0",
+          "TMI_Dashboard_007"
+        ],
+        "checkedAt": "2026-12-13T21:07:22Z"
       },
-      "fetchedAt": "2026-12-13T16:47:03Z",
-      "score": {
-        "total": 68,
-        "breakdown": {
-          "interior": 0,
-          "realism": 23,
-          "license": 20,
-          "price": 15,
-          "materials": 10
-        },
-        "refused": null
-      }
+      "fetchedAt": "2026-12-13T21:06:23Z",
+      "glbBytes": 16797068,
+      "meshChecked": true,
+      "score": 92,
+      "scoreRaw": 92,
+      "scoreBreakdown": {
+        "interior": 25,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
+        "materials": 5,
+        "renderQuality": 5,
+        "generationMatch": 15
+      },
+      "scoreReasons": [
+        "+25 interior (verified in the GLB)",
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5 materials",
+        "+5.0 clean render",
+        "+15 current generation"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
+      "modelYearSource": "title"
     },
     {
       "source": "sketchfab",
-      "url": "https://sketchfab.com/3d-models/300-land-cruiser-60b30561361645bc9e16a8f299ce8f28",
+      "url": "https://sketchfab.com/3d-models/none-60b30561361645bc9e16a8f299ce8f28",
       "title": "300 land cruiser",
       "license": "CC-BY",
       "licenseLabel": "CC Attribution",
       "price": 0,
       "hasInterior": false,
-      "hasMaterials": true,
+      "hasMaterials": false,
       "polygons": 1093327,
       "thumbnail": "https://media.sketchfab.com/models/60b30561361645bc9e16a8f299ce8f28/thumbnails/e110db5390134399a6399a19bd4b7ec4/5a8c66e103334fa2abf9d1a11bbe793c.jpeg",
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": false,
+      "studioEvidence": "no studio or render wording",
       "uid": "60b30561361645bc9e16a8f299ce8f28",
       "author": "YOYO",
       "vertexCount": 575383,
-      "materialCount": 40,
-      "textureCount": 1,
+      "materialCount": 0,
+      "textureCount": 0,
       "likeCount": 8,
       "viewCount": 1010,
-      "downloadCount": 316,
       "publishedAt": "2025-02-16T14:56:24.793245",
       "tags": ["300", "prado", "vehicle", "car", "toyota-land-cruiser"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
       },
-      "fetchedAt": "2026-12-13T16:47:03Z",
-      "score": {
-        "total": 70,
-        "breakdown": {
-          "interior": 0,
-          "realism": 25,
-          "license": 20,
-          "price": 15,
-          "materials": 10
-        },
-        "refused": null
-      }
+      "fetchedAt": "2026-12-13T21:06:23Z",
+      "score": 47,
+      "scoreRaw": 47,
+      "scoreBreakdown": {
+        "interior": 0,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
+        "materials": 0,
+        "renderQuality": 5,
+        "generationMatch": 0
+      },
+      "scoreReasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+5.0 clean render",
+        "0 unknown generation (year not stated)"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
+      "modelYearSource": "none"
     },
     {
       "source": "sketchfab",
@@ -261,6 +337,10 @@
       "hasMaterials": true,
       "polygons": 214693,
       "thumbnail": "https://media.sketchfab.com/models/b9896db53df445d8a497d1fd296694f3/thumbnails/8b850893453b4e04bc176d79deee5d93/3cc969a0287144b6afae1c29135de4ac.jpeg",
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": false,
+      "studioEvidence": "no studio or render wording",
       "uid": "b9896db53df445d8a497d1fd296694f3",
       "author": "Hita",
       "vertexCount": 125365,
@@ -275,18 +355,23 @@
         "source": "none",
         "matches": []
       },
-      "fetchedAt": "2026-12-13T16:47:03Z",
-      "score": {
-        "total": 65,
-        "breakdown": {
-          "interior": 0,
-          "realism": 20,
-          "license": 20,
-          "price": 15,
-          "materials": 10
-        },
-        "refused": null
-      }
+      "fetchedAt": "2026-12-13T21:06:23Z",
+      "score": 0,
+      "scoreRaw": 0,
+      "scoreBreakdown": {
+        "interior": 0,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
+        "materials": 0,
+        "renderQuality": 0,
+        "generationMatch": 0
+      },
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "not a land-cruiser-300: the title and tags never name it",
+      "modelYearSource": "none"
     }
-  ]
+  ],
+  "scoredAt": "2026-12-13T21:10:09.804Z"
 }

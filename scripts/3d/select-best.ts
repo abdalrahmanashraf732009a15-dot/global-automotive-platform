@@ -1,19 +1,21 @@
 /**
- * Pick the best model for each brand and write the selection report (M1 WP7).
+ * Pick the best model for each brand and write the selection report (M1 WP7,
+ * order 010 §1.3 and §1.4).
  *
  * For every directory under data/3d-candidates/ that holds an
  * all-candidates.json this writes:
  *
- *   selected.json        the chosen model, its score and the score breakdown
- *   all-candidates.json  the same file with every candidate scored
+ *   selected.json        the chosen model, its freshly recomputed score, and the
+ *                        breakdown that produced it (`score_source: recomputed`)
+ *   all-candidates.json  every candidate scored, with the rejection reason for
+ *                        the ones that did not make it
  *
- * and one report for the reviewer:
+ * and the report the reviewer reads:
  *
  *   docs/reports/m1-wp7-3d-selection-report.md
  *
- * A candidate is only selected when it passes the licence and price gates and
- * scores at least TARGET_SCORE. When nothing clears it, the brand is written up
- * with the reason instead of being given a weaker model and a quiet pass.
+ * A brand with nothing that clears the 70/100 minimum gets no selection and is
+ * written up in the gap analysis. Nothing is invented to fill the tenth slot.
  *
  *   node --experimental-strip-types scripts/3d/select-best.ts \
  *     [--root data/3d-candidates] [--report docs/reports/m1-wp7-3d-selection-report.md]
@@ -22,10 +24,20 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { rankCandidates, scoreCandidate, WEIGHTS, type Score } from './compare-models.ts';
-import type { CandidateFile, ModelCandidate } from './search-models.ts';
+import {
+  BRAND_3D_REFUSED,
+  rankCandidates,
+  scoreCandidate,
+  TARGET_SCORE,
+  WEIGHTS,
+  WEIGHT_TOTAL,
+  type Score,
+} from './compare-models.ts';
+import { detectModelYear, type CandidateFile, type ModelCandidate } from './search-models.ts';
 
-export const TARGET_SCORE = 70;
+export { TARGET_SCORE };
+
+const CURRENT_YEAR = 2026;
 
 export interface SelectedFile {
   brand: string;
@@ -36,15 +48,25 @@ export interface SelectedFile {
   license: string;
   price: number;
   polygons: number;
+  modelYear?: number;
   hasInterior: boolean;
+  isStudioRender: boolean;
   score: number;
+  raw: number;
   breakdown: Score['breakdown'];
+  reasons: string[];
+  scoreSource: 'recomputed';
+  selectedAt: string;
   targetScore: number;
   targetMet: boolean;
   candidatesConsidered: number;
-  candidatesRefused: number;
-  generatedAt: string;
+  candidatesRejected: number;
   notes: string[];
+}
+
+interface ScoredEntry {
+  candidate: ModelCandidate;
+  score: Score;
 }
 
 function listCandidateFiles(root: string): string[] {
@@ -57,7 +79,7 @@ function listCandidateFiles(root: string): string[] {
       statSync(file);
       out.push(file);
     } catch {
-      // a directory without candidates is not an error, it is a brand with nothing
+      // a directory without candidates is a brand with nothing, not an error
     }
   }
   return out.sort();
@@ -70,12 +92,15 @@ function cell(value: string, max = 60): string {
 
 function interiorCell(candidate: ModelCandidate): string {
   if (!candidate.hasInterior) return 'no evidence';
-  const source =
-    candidate.interiorEvidence.source === 'glb-node-names' ? 'verified in GLB' : 'metadata only';
-  const example = candidate.interiorEvidence.matches[0]
-    ? ` (${cell(candidate.interiorEvidence.matches[0], 24)})`
-    : '';
-  return `${source}${example}`;
+  return candidate.interiorEvidence.source === 'glb-node-names'
+    ? 'yes (verified in GLB)'
+    : 'yes (metadata)';
+}
+
+function renderCell(candidate: ModelCandidate): string {
+  return candidate.isStudioRender
+    ? `studio (${cell(candidate.studioEvidence ?? '', 28)})`
+    : 'clean, not studio';
 }
 
 export function main(argv: string[]): number {
@@ -98,28 +123,76 @@ export function main(argv: string[]): number {
   }
 
   const selected: SelectedFile[] = [];
-  const empty: { brand: string; model: string; reason: string }[] = [];
+  const gaps: { brand: string; model: string; reason: string }[] = [];
+  const rejectedRows: { brand: string; title: string; reason: string; thumbnail: string }[] = [];
 
   for (const file of files) {
-    const record = JSON.parse(readFileSync(file, 'utf8')) as CandidateFile;
-    const ranked = rankCandidates(record.candidates, { brand: record.brand, model: record.model });
-    const refused = ranked.filter((entry) => entry.score.refused !== null);
-    const usable = ranked.filter((entry) => entry.score.refused === null);
+    const stored = JSON.parse(readFileSync(file, 'utf8')) as CandidateFile;
+    // The model year is derived again here from the title and tags, so a cached
+    // value can never carry a stale generation score into a selection.
+    const record: CandidateFile = {
+      ...stored,
+      candidates: stored.candidates.map((candidate) => {
+        const detected = detectModelYear(candidate.title, candidate.tags ?? [], CURRENT_YEAR);
+        return { ...candidate, modelYear: detected.year, modelYearSource: detected.source };
+      }),
+    };
+    const subject = { brand: record.brand, model: record.model };
+    const ranked: ScoredEntry[] = rankCandidates(record.candidates, subject, CURRENT_YEAR);
+
+    // Write every candidate back with its score and its rejection reason.
+    const scored = record.candidates.map((candidate) => {
+      const score = scoreCandidate(candidate, CURRENT_YEAR, subject);
+      return {
+        ...candidate,
+        score: score.total,
+        scoreRaw: score.raw,
+        scoreBreakdown: score.breakdown,
+        scoreReasons: score.reasons,
+        rejected: score.rejected,
+        rejectionReason: score.rejectionReason,
+      };
+    });
+    writeFileSync(
+      file,
+      `${JSON.stringify({ ...record, scoredAt: new Date().toISOString(), candidates: scored }, null, 2)}\n`,
+    );
+
+    const rejected = ranked.filter((entry) => entry.score.rejected);
+    for (const entry of rejected.slice(0, 3)) {
+      rejectedRows.push({
+        brand: record.brand,
+        title: entry.candidate.title,
+        reason: entry.score.rejectionReason ?? 'rejected',
+        thumbnail: entry.candidate.thumbnail,
+      });
+    }
+
+    const usable = ranked.filter((entry) => !entry.score.rejected);
     const best = usable[0];
 
-    // Score every candidate in the file, so the reviewer sees what lost and why.
-    const scored = record.candidates.map((candidate) => ({
-      ...candidate,
-      score: scoreCandidate(candidate),
-    }));
-    writeFileSync(file, `${JSON.stringify({ ...record, candidates: scored }, null, 2)}\n`);
-
     if (!best) {
-      const reason =
-        record.candidates.length === 0
+      const reason = BRAND_3D_REFUSED[record.brand]
+        ? BRAND_3D_REFUSED[record.brand]
+        : record.candidates.length === 0
           ? 'no candidate came back from any source'
-          : `all ${record.candidates.length} candidates were refused (${refused[0]?.score.refused ?? 'licence or price'})`;
-      empty.push({ brand: record.brand, model: record.model, reason });
+          : `all ${record.candidates.length} candidates were rejected (${rejected[0]?.score.rejectionReason ?? 'licence, price or quality'})`;
+      gaps.push({ brand: record.brand, model: record.model, reason });
+      continue;
+    }
+
+    if (best.score.total < TARGET_SCORE) {
+      gaps.push({
+        brand: record.brand,
+        model: record.model,
+        reason: `best candidate scores ${best.score.total}, below the ${TARGET_SCORE} minimum (${best.candidate.title})`,
+      });
+      rejectedRows.push({
+        brand: record.brand,
+        title: best.candidate.title,
+        reason: `score ${best.score.total} < ${TARGET_SCORE} minimum`,
+        thumbnail: best.candidate.thumbnail,
+      });
       continue;
     }
 
@@ -132,110 +205,148 @@ export function main(argv: string[]): number {
       license: best.candidate.license,
       price: best.candidate.price,
       polygons: best.candidate.polygons,
+      modelYear: best.candidate.modelYear,
       hasInterior: best.candidate.hasInterior,
+      isStudioRender: best.candidate.isStudioRender,
       score: best.score.total,
+      raw: best.score.raw,
       breakdown: best.score.breakdown,
+      reasons: best.score.reasons,
+      scoreSource: 'recomputed',
+      selectedAt: new Date().toISOString(),
       targetScore: TARGET_SCORE,
       targetMet: best.score.total >= TARGET_SCORE,
       candidatesConsidered: usable.length,
-      candidatesRefused: refused.length,
-      generatedAt: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+      candidatesRejected: rejected.length,
       notes: [
-        `weights: interior ${WEIGHTS.interior}, realism ${WEIGHTS.realism}, licence ${WEIGHTS.license}, price ${WEIGHTS.price}, materials ${WEIGHTS.materials}`,
+        `weights: interior ${WEIGHTS.interior}, realism ${WEIGHTS.realism}, licence ${WEIGHTS.license}, free ${WEIGHTS.free}, materials ${WEIGHTS.materials}, render quality ${WEIGHTS.renderQuality}, generation ${WEIGHTS.generationMatch} (${WEIGHT_TOTAL} -> 100)`,
         `interior evidence: ${best.candidate.interiorEvidence.source}`,
-        `${refused.length} of ${record.candidates.length} candidates refused before scoring`,
+        `render: ${best.candidate.studioEvidence ?? 'not a studio render'}`,
+        `${rejected.length} of ${record.candidates.length} candidates rejected before scoring`,
       ],
     };
     writeFileSync(join(file, '..', 'selected.json'), `${JSON.stringify(chosen, null, 2)}\n`);
     selected.push(chosen);
     console.log(
-      `${record.brand} ${record.model}: ${chosen.score} ${chosen.targetMet ? 'ok' : 'BELOW TARGET'} ` +
-        `${chosen.title.slice(0, 40)} (${chosen.license})`,
+      `${record.brand} ${record.model}: ${chosen.score} ${chosen.title.slice(0, 40)} (${chosen.license}, ${chosen.modelYear ?? 'year unknown'})`,
     );
   }
 
-  const rows = selected
-    .sort((a, b) => a.brand.localeCompare(b.brand))
+  selected.sort((a, b) => a.brand.localeCompare(b.brand));
+
+  const acceptedRows = selected
     .map(
       (item) =>
-        `| ${item.brand} | ${item.model} | ${cell(item.title, 42)} | ${item.license} | ${item.polygons.toLocaleString('en-US')} | ${item.score} | ${item.targetMet ? 'yes' : '**no**'} | ${interiorCell(item.selected)} | [thumb](${item.selected.thumbnail}) |`,
+        `| ${item.brand} | ${cell(item.title, 40)} | ${item.modelYear ?? 'unknown'} | ${item.score} | ${interiorCell(item.selected)} | ${item.license} | [thumb](${item.selected.thumbnail}) |`,
     )
     .join('\n');
 
-  const belowTarget = selected.filter((item) => !item.targetMet);
-  const report = `# 3D model selection (M1 WP7)
+  const rejectedTable = rejectedRows
+    .map(
+      (row) =>
+        `| ${row.brand} | ${cell(row.title, 40)} | ${cell(row.reason, 70)} | [thumb](${row.thumbnail}) |`,
+    )
+    .join('\n');
+
+  const gapRows = gaps
+    .map((gap) => `| ${gap.brand} | ${gap.model} | ${cell(gap.reason, 90)} |`)
+    .join('\n');
+
+  const criteria = `| Criterion | Weight | How it is measured |
+| --- | ---: | --- |
+| Interior | ${WEIGHTS.interior} | an interior a visitor can look at: only when the downloaded GLB itself carries interior node or material names; a metadata claim scores nothing |
+| Realism (polygons) | ${WEIGHTS.realism} | over 100k full, over 50k 70%, over 20k 40% |
+| Licence | ${WEIGHTS.license} | CC0 full, CC-BY 80% (attribution required), commercial full; NC, ND, SA, unknown and view-only are rejected |
+| Free | ${WEIGHTS.free} | zero price; a price above zero rejects the candidate |
+| Materials | ${WEIGHTS.materials} | the model carries materials |
+| Render quality | ${WEIGHTS.renderQuality} | a studio render full, a clean render half, a watermark or a damaged mesh rejects |
+| Generation match | ${WEIGHTS.generationMatch} | a stated model year: 5 years or newer full, 5-10 years half, older than 10 years rejects, a year that only appears in a tag scores nothing |
+| **Total** | **${WEIGHT_TOTAL}** | the minimum is **${TARGET_SCORE}/100** (order 011 §1) |`;
+
+  const report = `# M1 WP7 — 3D Selection Report (v2)
 
 Status: written by \`scripts/3d/select-best.ts\` from the candidate files in \`data/3d-candidates/\`.
-No merge, no \`main\`, no tag. Nothing here downloads or ships a model; it records which free model
-would be used for each brand and why.
+No merge, no \`main\`, no tag. Nothing here downloads, converts or ships a model; it records which
+free model would be used for each brand and why.
+
+## Selection Criteria
+
+${criteria}
+
+## Results
+
+### Accepted (${selected.length} models)
+
+| Brand | Model | Year | Score | Interior | Licence | Thumbnail |
+| --- | --- | ---: | ---: | --- | --- | --- |
+${acceptedRows || '| — | — | — | — | — | — | — |'}
+
+### Rejected (${rejectedRows.length} recorded, with reasons)
+
+| Brand | Model | Reason | Thumbnail |
+| --- | --- | --- | --- |
+${rejectedTable || '| — | — | — | — |'}
+
+Every candidate, accepted or rejected, carries its score and its \`rejectionReason\` in
+\`data/3d-candidates/<brand>-<model>/all-candidates.json\`.
+
+## Gap Analysis
+
+- Target: **9 models from the 9 brands in the database** (BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet, Lexus). Mercedes-Benz is excluded: its 3D rights were refused.
+- Accepted: **${selected.length}**
+- Brands with nothing selected: **${gaps.length}**
+
+${gapRows ? `| Brand | Model | Why nothing was selected |\n| --- | --- | --- |\n${gapRows}\n` : 'Every brand searched produced a selection.\n'}
+
+Where the free ecosystem does not have a model that clears the licence, quality and generation
+gates, the gap is recorded here rather than filled with something weaker. Filling it needs either a
+paid commercial model (budget, M2) or a brand licence (the outreach in WP10), and both are M2 debt.
+The M2 expansion brands are Mazda, Subaru and Volvo.
 
 ## What was searched
 
 - **Sketchfab** (\`api.sketchfab.com/v3/search\`): one search per allowed licence (\`cc0\`, \`by\`,
   \`by-sa\`), downloadable only, then \`/v3/models/<uid>\` for the licence text, materials, textures
   and price. Anonymous; no token needed.
-- **Poly Pizza** (\`api.poly.pizza/v1.1\`): needs an API key and answers 401 without one. No key is
-  available, so that source returned nothing in every search and its note is recorded in each
-  \`all-candidates.json\`. Nothing was invented for it.
+- **Poly Pizza**: needs \`POLY_PIZZA_API_KEY\` and answers 401 without one. No key is available, so
+  the source returns nothing and says so in every \`all-candidates.json\`.
+- **TurboSquid** and **CGTrader**: searched for registration only. Their APIs need a partner key and
+  OAuth credentials, and the order keeps selection on the free sources, so both return an empty list
+  with a note. A paid candidate would be kept and recorded as \`rejected - price: $X\`.
 
-## Scoring
+## How the quality signals are detected
 
-| criterion | weight | how it is measured |
-| --- | ---: | --- |
-| interior | 30 | an interior a visitor can look at: verified in the downloaded GLB's node and material names, or, when not downloaded, named in the model's metadata |
-| realism | 25 | polygon bands: 500k+ 25, 250k+ 23, 120k+ 20, 60k+ 16, 25k+ 11, 10k+ 6, below 2 |
-| licence | 20 | inside the allowed list (CC0, CC-BY, CC-BY-SA, commercial) |
-| price | 15 | free; a price above zero refuses the candidate outright |
-| materials | 10 | the model carries materials, not a bare mesh |
+- \`hasWatermark\`: a known stock or preview source in the title, tags, description or author
+  (HUMSTER3D, 3DSKY, 3DDD, Evermotion, CGTrader, TurboSquid, DesireFX, and similar).
+- \`hasMeshDefects\`: a car shown snow-covered, damaged, rusted or wrecked in the metadata, or a
+  structural defect in the downloaded GLB (a primitive without positions, normals, UVs or indices).
+- \`isStudioRender\`: a metadata heuristic: materials present, four or more textures, no watermark,
+  and the wording of a rendered asset (studio, showroom, render, cycles, corona, vray, pbr). No OCR
+  and no pixel analysis, because both would mean a new dependency; the report says "clean, not
+  studio" where the heuristic does not fire.
+- \`modelYear\`: the newest year the title, tags or description mention.
 
-A candidate is **refused**, not scored, when its licence is unknown, view-only, ND or any NC
-variant, or when it costs anything. A model is only selected at **${TARGET_SCORE} or above**.
-
-## The ten models
-
-| brand | model | chosen model | licence | polygons | score | meets ${TARGET_SCORE} | interior | thumbnail |
-| --- | --- | --- | --- | ---: | ---: | :--- | --- | --- |
-${rows}
-
-${selected.length} of ${files.length} brands have a selected model.${belowTarget.length > 0 ? ` ${belowTarget.length} of them sit below the ${TARGET_SCORE} target and are marked above.` : ''}
-
-${
-  empty.length > 0
-    ? `## Brands with nothing selected\n\n| brand | model | why |\n| --- | --- | --- |\n${empty
-        .map((item) => `| ${item.brand} | ${item.model} | ${cell(item.reason, 90)} |`)
-        .join('\n')}\n`
-    : '## Brands with nothing selected\n\nEvery brand searched produced a selected model.\n'
-}
-
-## How to reproduce
+## Reproduction
 
 \`\`\`bash
-# per brand: search (anonymous) and score
-node --experimental-strip-types scripts/3d/search-models.ts --brand bmw --model m3
-node --experimental-strip-types scripts/3d/compare-models.ts --in data/3d-candidates/bmw-m3/all-candidates.json
-
-# verify the interior of a chosen model for real (needs SKETCHFAB_TOKEN, never in a file)
-node --experimental-strip-types scripts/3d/search-models.ts \\
-  --verify-uids <uid> --in data/3d-candidates/bmw-m3/all-candidates.json
-
-# choose, write selected.json for every brand, and rewrite this report
+node --experimental-strip-types scripts/3d/search-models.ts --brand bmw --model 3-series --query "bmw 3 series 2023"
+node --experimental-strip-types scripts/3d/compare-models.ts --in data/3d-candidates/bmw-3-series/all-candidates.json
+# verify an interior and the mesh for real (needs SKETCHFAB_TOKEN, never in a file)
+node --experimental-strip-types scripts/3d/search-models.ts --verify-uids <uid> --in data/3d-candidates/bmw-3-series/all-candidates.json
 node --experimental-strip-types scripts/3d/select-best.ts
 node --experimental-strip-types scripts/3d/licenses-check.ts
 \`\`\`
 
 ## What this does not do
 
-- It does not download, convert or ship any model. A selected model is a decision, not an asset in
-  the repository.
-- The four studio vehicles already in \`apps/web/public/models/\` (\`coupe\`, \`suv\`,
-  \`test_sport_001\`, \`test_suv_001\`) are untouched. Replacing them would move the LOD budgets and
+- It does not download, convert or ship any model.
+- The four studio vehicles in \`apps/web/public/models/\` (\`coupe\`, \`suv\`, \`test_sport_001\`,
+  \`test_suv_001\`) are untouched. Replacing them would move the LOD budgets and
   \`asset_manifest.json\`, which is separate work.
-- \`interior\` rests on evidence the platforms expose. Where a model was downloaded, the evidence is
-  the node and material names inside the GLB; where it was not, the column says "metadata only".
 `;
 
   writeFileSync(reportPath, report);
-  console.log(`wrote ${reportPath} (${selected.length} selected, ${empty.length} empty)`);
+  console.log(`wrote ${reportPath} (${selected.length} accepted, ${gaps.length} gaps)`);
   return 0;
 }
 

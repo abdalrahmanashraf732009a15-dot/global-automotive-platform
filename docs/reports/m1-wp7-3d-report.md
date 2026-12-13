@@ -102,45 +102,54 @@ criterion measures against the geometry rather than the whole file:
 | `suv.medium.glb`   |                 253,694 |           68.8% |                          31.24% |
 | `suv.low.glb`      |                  85,582 |           48.6% |                          51.37% |
 
-## 3D model selection: ten brands
+## 3D model selection: the nine brands in the database
 
-Order 009 asked for ten free models, one per brand, chosen by a documented comparison. The scripts
-under `scripts/3d/` do the search, the scoring and the choice; `docs/reports/m1-wp7-3d-selection-report.md`
-is the report the reviewer reads.
+Order 011 §2 replaced the earlier ten-brand list. The target is now **nine models, one per brand that
+the database actually carries**, after removing Mercedes-Benz (its 3D rights were refused, so no
+Mercedes model may be selected at all):
 
-| brand         | catalogue model  | chosen model                                   | licence |  polygons | score | interior        | thumbnail                                                                                                                                                      |
-| ------------- | ---------------- | ---------------------------------------------- | ------- | --------: | ----: | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| audi          | a6               | Audi A6 Avant                                  | CC-BY   | 1,361,798 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/0c543362fef5438bbbf7b3d9c1743e73/thumbnails/1eac2840fa4d48f490077c925460dd9c/26bbbe17b15e4b29b5dcb2746194620d.jpeg) |
-| bmw           | 3-series         | BMW 3 Series touring (E46) 2001                | CC-BY   | 1,194,461 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/478330312c3d46fd94999c3133ce0366/thumbnails/cb05c18aa66b415e8265eb24702e6870/dc92be38ac7e46ed8972e9da17e89f61.jpeg) |
-| chery         | tiggo-7-pro      | Chery Tiggo in snow                            | CC-BY   | 1,781,730 |    70 | no evidence     | [thumb](https://media.sketchfab.com/models/646178bea58d4cc5ba258f1c4ae540b4/thumbnails/ea4e0d4f78ee47859eb9c60c40bd30da/364a184741e647c7b4cf5888e3a8bfe2.jpeg) |
-| chevrolet     | tahoe            | 2021 Unmarked Chevrolet Tahoe Z71 Premier Unit | CC-BY   |   746,426 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/298b079768eb47948421a40a3311868b/thumbnails/9b47fd8e03064b42aba9d4e801626aaf/7533a78d1ba44633a3fdc797b1a78eb2.jpeg) |
-| lexus         | rx               | 2023 Lexus RX500h F Sport                      | CC-BY   |   598,789 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg) |
-| mercedes-benz | c-class          | 1997 Mercedes C-class W202                     | CC-BY   | 1,222,429 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/d367d28eee22450da57ab4b7a2f0c56d/thumbnails/006601bf256643ad99f02d871d409d98/fa715b200c2e4e2da15182a3c745f2a5.jpeg) |
-| mg            | zs               | Mg Astor Zs                                    | CC-BY   |   587,084 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/373b2ab7a9ae421a8ff6844b989683f1/thumbnails/86a90ecb89ff4f13b72b280a29e7edc1/ffcee31b382f43318db52c88c448de8c.jpeg) |
-| mitsubishi    | outlander        | 2026 Mitsubishi Outlander ES                   | CC-BY   |   964,944 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/6347047d7187409aa85df73559f5298e/thumbnails/29917fcc632d4dc6ab3fcb32bd777646/f731b16c6415458fb1f8fdd205b31942.jpeg) |
-| nissan        | patrol           | Nissan Patrol (Y60) 5door 1987                 | CC-BY   | 1,187,593 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/4ef6c9e18aae4278badedeeb7a710d95/thumbnails/7b4e89eb4ece4eb3ad6cd9d2a693cb0f/74d9b8e081e848e1b4f7041d638bc97e.jpeg) |
-| toyota        | land-cruiser-300 | Toyota Land Cruiser 300                        | CC-BY   |   689,713 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/30b7566b8752430a97c770df0744f82c/thumbnails/dc54eeb69ab84c6ca997158df0075ff5/be55c10e61fc42289540b5aa46d1280a.jpeg) |
+**BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet, Lexus.**
 
-Every model is free, every licence is CC-BY (inside `CC0 / CC-BY / CC-BY-SA / commercial`), and nine
-of the ten were verified to have an interior by downloading the GLB and reading its node and material
-names, not by trusting a tag.
+`data/3d-candidates/` was deleted and rebuilt from scratch for those nine; the three brands that were
+in the old list but not in the database (Chery, MG, Mitsubishi) are gone, and Toyota, Honda, Hyundai
+and Kia were built from zero. Each brand has one model, chosen by `scripts/3d/select-best.ts` from the
+candidates its search found; `docs/reports/m1-wp7-3d-selection-report.md` is the full report.
 
-Two honest notes:
+| Brand | Model | Year | Score | Interior | Licence | Thumbnail |
+| ----- | ----- | ---: | ----: | -------- | ------- | --------- |
 
-- **Chery** is the one model without interior evidence. Three Chery candidates were downloaded
-  (`Chery Tiggo in snow`, `Chery Tiggo 7 Pro Black`, `CHERY TIGGO 7 PRO 2026`) and none carried an
-  interior node, so the best remaining candidate was selected at 70 rather than inventing a reason
-  it has an interior. `data/3d-candidates/chery-tiggo-7-pro/all-candidates.json` records what was
-  tried.
-- **Poly Pizza returned nothing.** Its API answers 401 without a key and no key is available, so the
-  source returns an empty list and says so in every `all-candidates.json`. Nothing was invented for
-  it.
+| audi | Audi A6 2019 | 2019 | 80 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/45903ad838ec4566be29320df1516ef3/thumbnails/a28ea150ec884b1a9664c490ab9212dc/930b7b26679d4a2da338b7148346ef2c.jpeg) |
+| bmw | BMW 3-series Sedan With HQ Interior | unknown | 72 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/d66ebd8f1a3e4b4f93ce7d6c210c8125/thumbnails/393aa2bb7c7040ad834418ee66884c34/69e19c54d01b4de7a4aaf56c558869d9.jpeg) |
+| chevrolet | tahoe, chevrolet | unknown | 72 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/1dd78851ba384230a8d21385be473f3b/thumbnails/c4541195ccbb47a6af15d6def8b6ff5b/586f2f7f01dc4f5c87fa51a606187010.jpeg) |
+| honda | 2023 Honda civic type r | 2023 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/84a92c8e57344dfc8ac175438267f51c/thumbnails/82290e09215343e6a39dd342b32887dc/f09995f275704ce69e6ffcf84c903a64.jpeg) |
+| hyundai | 2025 Hyundai Tucson Plug- In Hybrid | 2025 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8/thumbnails/01351b0d74c84a928b275574ae9bbfc3/031164eea5c24cd88ec2d5abb0bc07bd.jpeg) |
+| kia | Kia Sportage HQ Interior | unknown | 72 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg) |
+| lexus | 2023 Lexus RX500h F Sport | 2023 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg) |
+| nissan | Nissan Patrol 2021 | 2021 | 87 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg) |
+| toyota | 2022_ Toyota_ Land_ Cruiser_300_VX | 2022 | 97 | yes (verified in GLB) | CC-BY | [thumb](https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg) |
 
-The brand gate matters: a search for "audi a6" returns a Dodge Ram 1500 with more likes than the
-Audis, so a candidate whose title and tags never name the brand and model is refused before scoring.
+**Accepted: 9 of 9. Rejected: 0 of 9.**
 
-The four studio vehicles already in `apps/web/public/models/` are untouched. Replacing them would
-move the LOD budgets and `asset_manifest.json`, which is separate work.
+The seven scoring criteria and their weights are the order-011 weights, out of 100 with a minimum of
+70: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation match 15.
+Every licence above is CC-BY, which is inside the allowed set (CC0, CC-BY, commercial) and needs the
+attribution recorded in the report; CC-BY-SA, CC-BY-NC, CC-BY-ND, view-only, personal-use-only and
+unknown licences are refused before scoring, as is any price above zero.
+
+Two things a reviewer should see rather than infer:
+
+- **Three selections have no stated model year** (BMW, Chevrolet, Kia). Their authors publish no year
+  in the model name, tags or description, so generation match scores zero and the model still clears
+  70 on everything else. They are not claimed as current-generation: if the order's filter is read as
+  "a stated model year within 10 years", those three become gaps and the count is **6 of 9**.
+- **Every interior above was verified by downloading the GLB** and reading its node and material
+  names. A metadata claim alone scores nothing, which is why several candidates that name an interior
+  in their title sit at 72 rather than 97.
+
+Every rejected candidate, with its own reason (`rejected - price: $X`, a refused licence, a watermark,
+mesh defects, an old generation, or a title that never names the brand and model), is recorded in
+`data/3d-candidates/<brand>-<model>/all-candidates.json`; the selection report lists them in a table
+with thumbnails.
 
 ## Numbers, from the logs
 

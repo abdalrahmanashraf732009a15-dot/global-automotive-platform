@@ -204,11 +204,17 @@
           "evidence": "Warranty: 5 years max. 150 000 km",
           "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
           "retrieved_at": "2026-12-12"
+        },
+        {
+          "value": "مصابيح Matrix LED مع غسّالات مصابيح وLED خلفية pro وإضاءة إسقاط في المرايا؛ سقف زجاجي بانورامي بشفافية قابلة للتبديل وزجاج عازل للحرارة والصوت وزجاج ملوّن؛ مرايا كهربائية بتدفئة وطيّ وتعتيم تلقائي؛ حزمة S line الخارجية وعجلة قيادة رياضية جلدية مسطحة بمفتاحي تغيير؛ مقاعد جلد وجلد صناعي كهربائية بذاكرة للسائق ومراياها ودعم قطني 4 اتجاهات؛ تكييف أوتوماتيكي ثلاثي المناطق؛ سقف داخلي أسود وخياطة متباينة وحليات ألومنيوم وإضاءة محيطة plus؛ Audi sound system وAudi virtual cockpit plus وSmartphone interface وشاحن لاسلكي ومنافذ USB في الصفين؛ Audi drive select وتعليق S sport مع التحكم بالمخمدات؛ حزمة المساعدة drive and park plus مع رؤية محيطية ومساعد تغيير المسار والفرملة الأمامية الطارئة وشاشة HUD ومثبت سرعة تكيفي؛ TPMS وKeyless مع Safelock وإنذار ضد السرقة وقفل أمان كهربائي للأطفال وISOFIX أمامي وخلفي؛ وسائد أمامية وجانبية وستائرية؛ ضمان 5 سنوات أو 150,000 كم",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/A5.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure equipment table, S-line column, lists these items; the same table also has Advanced and S-line Plus columns."
         }
       ]
     }
   ],
-  "catalog_note": "القوة والعزم وناقل الحركة من كتيّب أودي مصر الرسمي؛ كتيّب أودي مصر يعطي 196 حصانًا عند 6,000 د/د بينما ذكر Contactcars نطاق 4,200–6,000 د/د، فاعتمدت الكتيّب. الأبعاد والوزن والصندوق والاستهلاك من Contactcars. 0–100 في 7.8 ثانية والقصوى 246 كم/س متوافقة بين المصدرين.",
+  "catalog_note": "القوة والعزم وناقل الحركة من كتيّب أودي مصر الرسمي؛ كتيّب أودي مصر يعطي 196 حصانًا عند 6,000 د/د بينما ذكر Contactcars نطاق 4,200–6,000 د/د، فاعتمدت الكتيّب. الأبعاد والوزن والصندوق والاستهلاك من Contactcars. 0–100 في 7.8 ثانية والقصوى 246 كم/س متوافقة بين المصدرين. The brochure equipment table has three columns, Advanced, S-line and S-line Plus; only the S-line column is recorded because that is the trim this row carries.",
   "field_status": {
     "wheel_size_in": {
       "status": "official_source_preferred",

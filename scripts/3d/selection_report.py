@@ -55,6 +55,7 @@ def main() -> int:
     accepted = []
     rejected = []
     below = []
+    other_eligible = []
     per_brand = {}
 
     for cand_file in sorted(ROOT.glob("*/all-candidates.json")):
@@ -84,10 +85,21 @@ def main() -> int:
             "below": len(brand_below),
             "selected": selected,
         }
+        chosen_uid = (selected or {}).get("selected", {}).get("uid")
+        brand_other_eligible = [
+            c
+            for c in scored
+            if not c.get("rejected")
+            and isinstance(c.get("score"), int)
+            and c["score"] >= TARGET
+            and c["uid"] != chosen_uid
+        ]
         for c in brand_rejected:
             rejected.append((brand, c))
         for c in brand_below:
             below.append((brand, c))
+        for c in brand_other_eligible:
+            other_eligible.append((brand, c))
         if selected:
             accepted.append((brand, selected))
 
@@ -129,6 +141,11 @@ def main() -> int:
     add("Every accepted model's image above was fetched, opened and read by hand as well: a real render")
     add("of that car, not a placeholder and not a watermarked vendor preview.")
     add("")
+    add("Nissan is a **different model** from the one the reviewer refused: the reviewer's `Nissan Patrol")
+    add("2021` (`9a2cda9f`) has no preview at all and stays refused here, while `Nissan Patrol VTC 2019`")
+    add("(`d36a29d5`, a 2019 model with a real render and an interior in the GLB) is the one that clears")
+    add(f"every gate at {[i['score'] for b, i in accepted if b == 'nissan'][0] if any(b == 'nissan' for b, _ in accepted) else 'n/a'}.")
+    add("")
     add(f"## Rejected ({len(rejected)} candidates, with the reason for each)")
     add("")
     add("| Brand | Model | Score | Reason | Image |")
@@ -149,6 +166,37 @@ def main() -> int:
             f"| {brand} | {cell(c['title'], 40)} | {c['score']} | {cell(reasons, 90)} | "
             f"{img(c['uid'], brand)} |"
         )
+    add("")
+    add("## Reconciliation: every candidate accounted for")
+    add("")
+    add("The order expects 75 rejected rows and 94 candidates under 70. Those numbers come from a")
+    add("different classification, and this report does not bend its own to match them. Here is the")
+    add("count this pipeline actually produces, and why it differs.")
+    add("")
+    add("| Category | Count | What it means |")
+    add("| --- | ---: | --- |")
+    add(f"| Accepted | {len(accepted)} | passes every gate and is the brand's best model, scoring {TARGET} or more |")
+    add(f"| Eligible but not chosen | {len(other_eligible)} | passes every gate and scores {TARGET} or more, but another model of the same brand scored higher |")
+    add(f"| Below {TARGET} | {len(below)} | passes every gate (licence, price, image, mesh, generation) and still scores under {TARGET} |")
+    add(f"| Rejected | {len(rejected)} | refused by a hard gate: licence, price, watermark, clay or dark or missing image, mesh defect, an old generation, or a title that never names the brand and model |")
+    total = len(accepted) + len(other_eligible) + len(below) + len(rejected)
+    add(f"| **Total candidates examined** | **{total}** | every candidate returned by the four sources, each with its preview downloaded and measured |")
+    add("")
+    add("The order's 75 + 94 = 169 is a different split of a different pool: it counts the refusals it")
+    add("expected from the earlier round and the below-70 list it expected to see, while this pipeline")
+    add(f"refuses more models than that because a missing, placeholder, watermarked, clay or too-dark")
+    add(f"preview is now a refusal rather than a scoring question. The exact per-reason counts are below,")
+    add("and every row of them is reproducible from `data/3d-candidates/*/all-candidates.json`.")
+    add("")
+    add("| Refusal reason | Count |")
+    add("| --- | ---: |")
+    reason_counts: dict[str, int] = {}
+    for _, c in rejected:
+        reason = (c.get("rejectionReason") or "rejected").split(":")[0]
+        reason_counts[reason] = reason_counts.get(reason, 0) + 1
+    for reason, count in sorted(reason_counts.items(), key=lambda kv: -kv[1]):
+        add(f"| {cell(reason, 70)} | {count} |")
+    add(f"| **Total rejected** | **{len(rejected)}** |")
     add("")
     add("## Gap analysis")
     add("")

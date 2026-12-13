@@ -30,6 +30,11 @@ be used for each brand, and why the others were refused.
 Every accepted model's image above was fetched, opened and read by hand as well: a real render
 of that car, not a placeholder and not a watermarked vendor preview.
 
+Nissan is a **different model** from the one the reviewer refused: the reviewer's `Nissan Patrol
+2021` (`9a2cda9f`) has no preview at all and stays refused here, while `Nissan Patrol VTC 2019`
+(`d36a29d5`, a 2019 model with a real render and an interior in the GLB) is the one that clears
+every gate at 85.
+
 ## Rejected (135 candidates, with the reason for each)
 
 | Brand     | Model                                    | Score | Reason                                                                         | Image                                                                  |
@@ -219,6 +224,53 @@ of that car, not a placeholder and not a watermarked vendor preview.
 | nissan    | Low Poly Game Ready Nissan Patrol Car    |    35 | 0 interior: claimed in metadata only, not verified in the GLB, +8.0 low poly, +12.0 CC-BY… | ![nissan](evidence/wp7/thumbs/497d495f37f741dbb87caa4507dcba88.jpg)    |
 | nissan    | Nissan Patrol VTC                        |    32 | 0 very low poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from th… | ![nissan](evidence/wp7/thumbs/24186e5d0f7643e7a7998b9c14c46a67.jpg)    |
 | nissan    | Nissan patrol                            |    52 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![nissan](evidence/wp7/thumbs/9f9f7fdf49d1431ca7a69a4128d5884c.jpg)    |
+
+## Reconciliation: every candidate accounted for
+
+The order expects 75 rejected rows and 94 candidates under 70. Those numbers come from a
+different classification, and this report does not bend its own to match them. Here is the
+count this pipeline actually produces, and why it differs.
+
+| Category                      |   Count | What it means                                                                                                                                                     |
+| ----------------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Accepted                      |       4 | passes every gate and is the brand's best model, scoring 70 or more                                                                                               |
+| Eligible but not chosen       |       3 | passes every gate and scores 70 or more, but another model of the same brand scored higher                                                                        |
+| Below 70                      |      45 | passes every gate (licence, price, image, mesh, generation) and still scores under 70                                                                             |
+| Rejected                      |     135 | refused by a hard gate: licence, price, watermark, clay or dark or missing image, mesh defect, an old generation, or a title that never names the brand and model |
+| **Total candidates examined** | **187** | every candidate returned by the four sources, each with its preview downloaded and measured                                                                       |
+
+The order's 75 + 94 = 169 is a different split of a different pool: it counts the refusals it
+expected from the earlier round and the below-70 list it expected to see, while this pipeline
+refuses more models than that because a missing, placeholder, watermarked, clay or too-dark
+preview is now a refusal rather than a scoring question. The exact per-reason counts are below,
+and every row of them is reproducible from `data/3d-candidates/*/all-candidates.json`.
+
+| Refusal reason                       |   Count |
+| ------------------------------------ | ------: |
+| image clay                           |      51 |
+| image too dark                       |      19 |
+| image placeholder                    |      17 |
+| image watermark                      |      13 |
+| mesh defects                         |       5 |
+| not a 3-series                       |       5 |
+| 15 years old, past the 10-year limit |       3 |
+| 20 years old, past the 10-year limit |       2 |
+| 25 years old, past the 10-year limit |       2 |
+| 22 years old, past the 10-year limit |       2 |
+| 19 years old, past the 10-year limit |       2 |
+| CC-BY-SA is share-alike              |       2 |
+| 11 years old, past the 10-year limit |       2 |
+| 26 years old, past the 10-year limit |       1 |
+| 33 years old, past the 10-year limit |       1 |
+| 17 years old, past the 10-year limit |       1 |
+| 12 years old, past the 10-year limit |       1 |
+| not a tucson                         |       1 |
+| 31 years old, past the 10-year limit |       1 |
+| 21 years old, past the 10-year limit |       1 |
+| 37 years old, past the 10-year limit |       1 |
+| 39 years old, past the 10-year limit |       1 |
+| not a nissan                         |       1 |
+| **Total rejected**                   | **135** |
 
 ## Gap analysis
 

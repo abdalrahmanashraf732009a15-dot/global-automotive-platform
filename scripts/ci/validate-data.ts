@@ -7,7 +7,7 @@
  * 1. data_sources.url carries a value on every row. A source with no URL cannot
  *    be cited, so a row without one is an error, not a warning.
  * 2. No row claims 'verified' without saying who verified it and when, on the
- *    five catalogue tables that carry a verification level.
+ *    seven tables that carry a verification level.
  * 3. verification_audit is still append-only: UPDATE, DELETE and TRUNCATE are
  *    refused by the database itself, not merely avoided by the application.
  *
@@ -44,9 +44,9 @@ interface Check {
 }
 
 /**
- * The five tables that carry a verification level and the two attribution
- * columns. A fixed list, not a lookup: a new table has to be added here on
- * purpose, and the names below are never taken from input.
+ * The seven tables that carry a verification level and, since 0010, the two
+ * attribution columns as well. A fixed list, not a lookup: a new table has to be
+ * added here on purpose, and the names below are never taken from input.
  */
 const TABLES_WITH_VERIFICATION = [
   'engine_configurations',
@@ -54,6 +54,8 @@ const TABLES_WITH_VERIFICATION = [
   'dimensions',
   'vehicle_specifications',
   'compatibility_records',
+  'asset_licenses',
+  'vehicle_slot_options',
 ] as const;
 
 /** PostgreSQL SQLSTATE raised by verification_audit_append_only(). */

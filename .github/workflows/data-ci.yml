@@ -2,8 +2,9 @@ name: Data CI
 
 # Data invariants that a migration alone cannot keep: a source with no URL, a
 # row marked verified with no attribution, and the append-only audit trail. Runs
-# against a throwaway postgres:16 database with every migration and the seed
-# applied, so it checks the data the catalogue actually ships with.
+# against a throwaway postgres:16 database with every migration, the seed, and
+# WP2's own ingestion pipeline applied, so it checks the data the catalogue
+# actually ships with rather than the seed alone.
 #
 # Path-scoped on purpose: a change to the data, the migrations, an ingestion or
 # verification script, or the gate itself is what can move these invariants.
@@ -53,4 +54,12 @@ jobs:
       # migrate:up (node-pg-migrate), db:seed -> @gap/db seed (tsx src/seed.ts).
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      - run: pnpm dlx tsx scripts/ci/validate-data.ts
+      # WP2's pipeline, on the same database: `pnpm exec tsx` runs the tsx already
+      # pinned in pnpm-lock.yaml (4.x), so nothing is downloaded from the registry
+      # at this point. The ingestion reads the live NHTSA vPIC API and Wikimedia,
+      # so this job needs network egress; both scripts exit non-zero on failure,
+      # and the job fails with them.
+      - run: pnpm exec tsx scripts/ingestion/ingest-nhtsa.ts
+      - run: pnpm exec tsx scripts/ingestion/validate-data.ts
+      # The gate this workflow exists for.
+      - run: pnpm exec tsx scripts/ci/validate-data.ts

@@ -12,10 +12,10 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The brochure lists a single specification column headed Comfort, so the model is recorded as one trim named Comfort. The model page does not publish a trim name or a spec table in text.",
   "variants": [
     {
-      "name": "حسب الكتيّب",
+      "name": "Comfort",
       "fields": {
         "power_hp": {
           "value": 119,
@@ -132,6 +132,62 @@
         "ground_clearance_mm",
         "battery_kwh",
         "boot_capacity_l"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد أمامية وجانبية وISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Safety: Front Airbags, Side Airbags and Rear ISOFIX Child Fitting are listed for the Comfort column."
+        },
+        {
+          "value": "ABS وEBD وESP وCBC وHHC وTCS وBDW",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Safety: ABS + EBD + ESP + CBC + HHC + TCS + BDW marked for the Comfort column."
+        },
+        {
+          "value": "TPMS مباشر وإيموبليزر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Safety: Direct TPMS and Engine Immobilizer marked for the Comfort column."
+        },
+        {
+          "value": "مصابيح هالوجين مع DRL LED ومصابيح ضباب أمامية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Exterior: Halogen Headlamps, LED DRL and Front Fog Lamp marked; LED Headlamps is not offered."
+        },
+        {
+          "value": "حامل سقف ومرايا خارجية كهربائية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Exterior: Roof Rail and Power Adjust Outside Mirror marked."
+        },
+        {
+          "value": "مقاعد جلد وتعديل يدوي للسائق بستة اتجاهات ومسند ذراع أمامي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Interior: Seats Leather, 6-Ways Manual Adjustable Driver Seat and Front Armrest marked."
+        },
+        {
+          "value": "طي المقاعد الخلفية 60/40",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Interior: Split Folding Rear Seats (60/40)."
+        },
+        {
+          "value": "تكييف يدوي ومثبت سرعة وعجلة قيادة جلدية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Interior: AC Controls Manual, Cruise Control and Leather Steering Wheel marked."
+        },
+        {
+          "value": "شاشة InkaLink 8 بوصات مع بلوتوث وأوامر صوتية و6 سماعات و3D surround ومنفذي USB/AUX",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 5 Interior: InkaLink Infotainment System, Infotainment 8-inch Touch Screen, Smart Radio With Bluetooth, 6 Speakers, 3D Surround Sound Audio Field and AUX + USB Port x2."
+        }
       ]
     }
   ],

@@ -103,4 +103,15 @@ parser reading the 26-character probe document it built.
 
 ## CI
 
-Recorded in the follow-up commit once the run finishes.
+PR #186, head `0e649377`, run `49100348678`: **completed, failure**, with the same three jobs red as
+on `main` at `5eee7594` (run `49008327228`) and nothing else:
+
+- green: `Lint, format, types`, `Dataset invariants`, `API tests with coverage gate (80%)`,
+  `Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container`,
+  `docker compose`, and the three Vercel deployments.
+- red: `Web build + Storybook build` (step `Bundle budget (first-load JS per route)`),
+  `axe WCAG 2.2 (app + Storybook) and Lighthouse CI` (step `axe on every Storybook story`),
+  `Admin console e2e (Playwright) with axe and screenshots` (steps `e2e Chromium` and `e2e WebKit`).
+
+The five required checks are green. No new dependency was added, so the lockfile job and
+`check:licenses` had nothing new to look at.

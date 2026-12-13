@@ -2,7 +2,9 @@
   "brand": "hyundai",
   "model": "tucson",
   "generatedAt": "2026-12-13T21:07:53Z",
-  "queries": ["hyundai tucson"],
+  "queries": [
+    "hyundai tucson"
+  ],
   "sourceNotes": {
     "sketchfab": "22 downloadable models for \"hyundai tucson\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -34,7 +36,13 @@
       "likeCount": 106,
       "viewCount": 12870,
       "publishedAt": "2019-08-01T13:02:01.097604",
-      "tags": ["suv", "hyundai", "vehicle", "lowpoly", "car"],
+      "tags": [
+        "suv",
+        "hyundai",
+        "vehicle",
+        "lowpoly",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -79,7 +87,12 @@
       "likeCount": 34,
       "viewCount": 3842,
       "publishedAt": "2022-05-11T12:45:15.970381",
-      "tags": ["hyundai", "blender3dmodel", "tucson", "ix35"],
+      "tags": [
+        "hyundai",
+        "blender3dmodel",
+        "tucson",
+        "ix35"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -130,7 +143,12 @@
       "likeCount": 32,
       "viewCount": 3017,
       "publishedAt": "2024-06-26T12:02:38.928433",
-      "tags": ["hyundai", "hilux", "tucson", "toytoa"],
+      "tags": [
+        "hyundai",
+        "hilux",
+        "tucson",
+        "toytoa"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -599,7 +617,13 @@
       "likeCount": 105,
       "viewCount": 9858,
       "publishedAt": "2025-08-18T10:43:15.334788",
-      "tags": ["suv", "kia", "vehicle", "car", "sportage"],
+      "tags": [
+        "suv",
+        "kia",
+        "vehicle",
+        "car",
+        "sportage"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -917,7 +941,12 @@
       "likeCount": 1,
       "viewCount": 139,
       "publishedAt": "2025-06-18T05:23:13.425941",
-      "tags": ["rodin", "shaded", "gen-1", "createdwithai"],
+      "tags": [
+        "rodin",
+        "shaded",
+        "gen-1",
+        "createdwithai"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -969,7 +998,12 @@
       "likeCount": 3,
       "viewCount": 55,
       "publishedAt": "2026-10-29T22:34:16.192411",
-      "tags": ["lowpoly", "car", "hyundai-tucson", "tucson-hyundai"],
+      "tags": [
+        "lowpoly",
+        "car",
+        "hyundai-tucson",
+        "tucson-hyundai"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1112,7 +1146,14 @@
       "likeCount": 10,
       "viewCount": 1905,
       "publishedAt": "2023-10-14T16:32:58.206120",
-      "tags": ["huyndai", "honda", "santafe", "tucson", "ioniq", "ioniq-5"],
+      "tags": [
+        "huyndai",
+        "honda",
+        "santafe",
+        "tucson",
+        "ioniq",
+        "ioniq-5"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1141,5 +1182,5 @@
       "modelYearSource": "none"
     }
   ],
-  "scoredAt": "2026-12-13T21:11:13.653Z"
+  "scoredAt": "2026-12-13T21:20:11.404Z"
 }

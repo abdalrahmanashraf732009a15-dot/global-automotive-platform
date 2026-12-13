@@ -42,7 +42,15 @@
       "likeCount": 63,
       "viewCount": 5071,
       "publishedAt": "2021-02-02T14:28:57.020821",
-      "tags": ["police", "truck", "nissan", "bmw", "suv", "chevrolet", "4x4"],
+      "tags": [
+        "police",
+        "truck",
+        "nissan",
+        "bmw",
+        "suv",
+        "chevrolet",
+        "4x4"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -213,7 +221,10 @@
       "likeCount": 10,
       "viewCount": 1552,
       "publishedAt": "2021-03-31T02:18:22.987313",
-      "tags": ["omega", "intruder"],
+      "tags": [
+        "omega",
+        "intruder"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -258,7 +269,11 @@
       "likeCount": 18,
       "viewCount": 1965,
       "publishedAt": "2023-02-21T11:00:33.189189",
-      "tags": ["chevrolet", "caprice", "tahoe"],
+      "tags": [
+        "chevrolet",
+        "caprice",
+        "tahoe"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": [],
@@ -313,7 +328,11 @@
       "likeCount": 78,
       "viewCount": 5166,
       "publishedAt": "2021-05-05T14:22:45.551273",
-      "tags": ["suv", "omega", "intruder"],
+      "tags": [
+        "suv",
+        "omega",
+        "intruder"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": [],
@@ -362,7 +381,10 @@
       "likeCount": 23,
       "viewCount": 442,
       "publishedAt": "2026-11-22T09:11:28.709061",
-      "tags": ["chevrolet", "tahoe"],
+      "tags": [
+        "chevrolet",
+        "tahoe"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -426,10 +448,20 @@
       "likeCount": 46,
       "viewCount": 4567,
       "publishedAt": "2023-04-28T11:52:35.236301",
-      "tags": ["chevrolet", "unit", "tahoe", "premier", "2021", "unmarked", "z71"],
+      "tags": [
+        "chevrolet",
+        "unit",
+        "tahoe",
+        "premier",
+        "2021",
+        "unmarked",
+        "z71"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
-        "matches": ["Interior"],
+        "matches": [
+          "Interior"
+        ],
         "checkedAt": "2026-12-13T21:07:26Z"
       },
       "fetchedAt": "2026-12-13T21:06:24Z",
@@ -655,7 +687,12 @@
       "likeCount": 52,
       "viewCount": 2888,
       "publishedAt": "2023-04-12T13:10:13.651010",
-      "tags": ["unit", "agressive", "2021", "sc-so"],
+      "tags": [
+        "unit",
+        "agressive",
+        "2021",
+        "sc-so"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -930,7 +967,11 @@
       "likeCount": 0,
       "viewCount": 207,
       "publishedAt": "2026-02-14T14:58:13.650154",
-      "tags": ["chevrolet", "car", "chevrolet-tahoe"],
+      "tags": [
+        "chevrolet",
+        "car",
+        "chevrolet-tahoe"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -981,7 +1022,13 @@
       "likeCount": 13,
       "viewCount": 926,
       "publishedAt": "2023-04-12T01:59:17.316196",
-      "tags": ["chevrolet", "unit", "tahoe", "unmarked", "scso"],
+      "tags": [
+        "chevrolet",
+        "unit",
+        "tahoe",
+        "unmarked",
+        "scso"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1033,7 +1080,14 @@
       "likeCount": 4,
       "viewCount": 411,
       "publishedAt": "2026-08-20T00:44:38.865627",
-      "tags": ["chevrolet", "chevy", "suburban", "tahoe", "2026", "chevrolet-suburban"],
+      "tags": [
+        "chevrolet",
+        "chevy",
+        "suburban",
+        "tahoe",
+        "2026",
+        "chevrolet-suburban"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1062,5 +1116,5 @@
       "modelYearSource": "tags"
     }
   ],
-  "scoredAt": "2026-12-13T21:11:13.649Z"
+  "scoredAt": "2026-12-13T21:20:11.400Z"
 }

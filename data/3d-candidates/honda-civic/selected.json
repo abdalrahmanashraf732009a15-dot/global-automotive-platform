@@ -25,10 +25,18 @@
     "likeCount": 27,
     "viewCount": 2384,
     "publishedAt": "2026-04-13T14:48:46.351338",
-    "tags": ["honda", "civic", "jdm", "type-r"],
+    "tags": [
+      "honda",
+      "civic",
+      "jdm",
+      "type-r"
+    ],
     "interiorEvidence": {
       "source": "glb-node-names",
-      "matches": ["M_2023_Honda_Civic_Type_R_Interior", "M_2023_Honda_Civic_Type_R_RedSeats"],
+      "matches": [
+        "M_2023_Honda_Civic_Type_R_Interior",
+        "M_2023_Honda_Civic_Type_R_RedSeats"
+      ],
       "checkedAt": "2026-12-13T21:07:46Z"
     },
     "fetchedAt": "2026-12-13T21:06:32Z",
@@ -85,7 +93,7 @@
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T21:11:13.651Z",
+  "selectedAt": "2026-12-13T21:20:11.402Z",
   "targetScore": 70,
   "targetMet": true,
   "candidatesConsidered": 20,

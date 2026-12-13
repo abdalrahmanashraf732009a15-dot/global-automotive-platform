@@ -97,12 +97,6 @@ function interiorCell(candidate: ModelCandidate): string {
     : 'yes (metadata)';
 }
 
-function renderCell(candidate: ModelCandidate): string {
-  return candidate.isStudioRender
-    ? `studio (${cell(candidate.studioEvidence ?? '', 28)})`
-    : 'clean, not studio';
-}
-
 export function main(argv: string[]): number {
   let root = 'data/3d-candidates';
   let reportPath = 'docs/reports/m1-wp7-3d-selection-report.md';

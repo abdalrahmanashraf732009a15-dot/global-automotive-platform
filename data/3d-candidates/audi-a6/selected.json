@@ -28,7 +28,9 @@
     "tags": [],
     "interiorEvidence": {
       "source": "glb-node-names",
-      "matches": ["interior"],
+      "matches": [
+        "interior"
+      ],
       "checkedAt": "2026-12-13T21:09:27Z"
     },
     "fetchedAt": "2026-12-13T21:06:17Z",
@@ -85,7 +87,7 @@
     "+7.5 recent generation (7 years)"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T21:11:13.642Z",
+  "selectedAt": "2026-12-13T21:20:11.391Z",
   "targetScore": 70,
   "targetMet": true,
   "candidatesConsidered": 12,

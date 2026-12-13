@@ -28,7 +28,7 @@
 
 import { readFileSync } from 'node:fs';
 
-import { isAllowedLicense, refusalReason } from './licenses-check.ts';
+import { refusalReason } from './licenses-check.ts';
 import type { CandidateFile, ModelCandidate } from './search-models.ts';
 
 export const WEIGHTS = {

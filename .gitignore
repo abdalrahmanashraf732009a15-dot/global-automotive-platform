@@ -8,6 +8,8 @@ coverage
 storybook-static
 .turbo
 *.log
+# ...except the CI evidence logs, which are the record a review points at
+!docs/reports/evidence/**/*.log
 /source-models
 /measurements/raw
 

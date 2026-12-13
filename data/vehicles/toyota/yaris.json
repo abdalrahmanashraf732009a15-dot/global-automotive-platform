@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": " Per-trim equipment comes from the View Yaris Full specs accordion on the Toyota Saudi page; seat count is not published there.",
   "variants": [
     {
       "name": "Y",
@@ -131,6 +131,14 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "جنوط 15 بوصة سبائك وإطار 195/65 R15؛ مصابيح LED أمامية؛ مرايا بلون الهيكل قابلة للطي يدويًا؛ دخول بدون مفتاح بريموت؛ شاشة لمس 7 بوصات مع بلوتوث وApple CarPlay ومنفذ USB و4 سماعات؛ مقاعد قماش وعجلة قيادة بأزرار صوت وهاتف وتكييف رقمي وفتحات تكييف خلفية؛ كاميرا خلفية ووسادتا هوائية أماميتان وABS وBA وEBD وVSC وحساسات ركن خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full specs accordion, Y trim on the Toyota Saudi Yaris specs page lists these items."
+        }
       ]
     },
     {
@@ -250,6 +258,14 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "جنوط 16 بوصة سبائك وإطار 195/60 R16؛ مصابيح LED أمامية وسبويلر خلفي؛ مرايا بلون الهيكل قابلة للطي يدويًا؛ دخول بدون مفتاح بريموت؛ عدادات رقمية وشاشة معلومات 7 بوصات TFT؛ شاشة لمس 9 بوصات مع بلوتوث وApple CarPlay ومنفذ USB و4 سماعات؛ مقاعد قماش وتكييف رقمي وفتحات تكييف خلفية وعجلة قيادة بأزرار صوت ومثبت تكيفي؛ كاميرا خلفية وشاحن لاسلكي وToyota Safety Sense (PCS وACC وLDA) وEPB مع Brake Hold ووسادتا هوائية أماميتان وABS وBA وEBD وVSC وحساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full specs accordion, Y PLUS trim on the Toyota Saudi Yaris specs page lists these items."
+        }
       ]
     },
     {
@@ -369,6 +385,14 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "جنوط 16 بوصة سبائك وإطار 195/60 R16؛ مصابيح LED أمامية وخلفية؛ مرايا بإشارات LED وطيّ تلقائي؛ دخول ذكي بزر تشغيل؛ عدادات رقمية وشاشة معلومات 7 بوصات TFT؛ شاشة لمس 9 بوصات مع بلوتوث وApple CarPlay و3 منافذ USB و6 سماعات؛ مقاعد قماش فاخرة وتكييف أوتوماتيكي وفتحات تكييف خلفية وعجلة قيادة جلدية بأزرار صوت ومثبت تكيفي وعمود قيادة تلسكوبي وشبكة صندوق؛ كاميرا خلفية وشاحن لاسلكي وToyota Safety Sense (PCS وACC وLDA) وEPB مع Brake Hold وست وسائد (أمامية وجانبية وستائر) وABS وBA وEBD وVSC وحساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/yaris-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full specs accordion, YX trim on the Toyota Saudi Yaris specs page lists these items."
+        }
       ]
     }
   ],

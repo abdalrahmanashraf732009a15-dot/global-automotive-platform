@@ -135,13 +135,14 @@ and on demand:
 - **`Optimizer smoke (coupe)`** runs the optimizer on `apps/web/public/models/coupe.high.glb` with
   `--min-saving 1`, so the job fails unless the output really is smaller than the input, and
   uploads `glb-optimized-smoke-coupe`.
-- **`Optimize <model> (three LODs)`** runs the four models in a matrix and uploads one artifact per
-  model with all three LODs. This job deliberately has no size gate: two of the four vehicles are
-  already smaller than a round trip through Blender can make them, and a gate there would demand a
-  false result. Its step summary prints the before and after numbers.
+- **`Optimize the four studio vehicles`** runs all twelve files in one job and uploads one artifact
+  per model with all three LODs. This job deliberately has no size gate: two of the four vehicles
+  are already smaller than a round trip through Blender can make them, and a gate there would
+  demand a false result. Its step summary prints the before and after numbers.
 
-Blender is pinned by URL and sha256 and cached between runs. The workflow touches nothing else in
-the repository and needs no dependency install.
+Blender is pinned by sha256 and downloaded from the official site with two mirrors behind it; every
+URL is checked against that hash before use, and the tarball is cached between runs. The workflow
+touches nothing else in the repository and needs no dependency install.
 
 ## Deviations
 

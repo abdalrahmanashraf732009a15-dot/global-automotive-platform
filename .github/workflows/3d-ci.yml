@@ -11,14 +11,19 @@ permissions:
 
 env:
   BLENDER_TARBALL: blender-5.3.1-linux-x64.tar.xz
-  BLENDER_URL: https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
   BLENDER_SHA256: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
+  # Every URL is checked against the pinned sha256, so a mirror can only ever
+  # supply the exact bytes or be rejected.
+  BLENDER_URLS: >-
+    https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
+    https://mirrors.dotsrc.org/blender/blender-release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
+    https://ftp.nluug.nl/pub/graphics/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz
 
 jobs:
   smoke:
     name: Optimizer smoke (coupe)
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -33,8 +38,25 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           mkdir -p "$HOME/blender-tarball"
-          curl -fsSL --retry 3 -o "$HOME/blender-tarball/$BLENDER_TARBALL" "$BLENDER_URL"
-          echo "$BLENDER_SHA256  $HOME/blender-tarball/$BLENDER_TARBALL" | sha256sum -c -
+          out="$HOME/blender-tarball/$BLENDER_TARBALL"
+          for pass in 1 2; do
+            for url in $BLENDER_URLS; do
+              echo "pass $pass: trying $url"
+              if curl -fsSL --retry 3 --retry-all-errors --retry-delay 5 \
+                   --connect-timeout 30 --max-time 600 -o "$out.part" "$url"; then
+                if echo "$BLENDER_SHA256  $out.part" | sha256sum -c -; then
+                  mv "$out.part" "$out"
+                  echo "downloaded and verified from $url"
+                  exit 0
+                fi
+                echo "::warning::$url served a file that does not match the pinned sha256; refusing it"
+                rm -f "$out.part"
+              fi
+            done
+            sleep 20
+          done
+          echo "::error::could not download Blender from any pinned URL"
+          exit 1
 
       - name: Unpack Blender
         run: |
@@ -49,7 +71,7 @@ jobs:
             apps/web/public/models/coupe.high.glb \
             "$RUNNER_TEMP/coupe.high-optimized.glb" \
             --min-saving 1 | tee "$RUNNER_TEMP/smoke.log"
-          echo "the run exits 3 when the output is not at least 1% smaller than the input"
+          echo "the script exits 3 when the output is not at least 1% smaller than its input"
 
       - name: Step summary
         if: always()
@@ -72,13 +94,9 @@ jobs:
           retention-days: 30
 
   models:
-    name: Optimize ${{ matrix.model }} (three LODs)
+    name: Optimize the four studio vehicles
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        model: [coupe, suv, test_sport_001, test_suv_001]
     steps:
       - uses: actions/checkout@v4
 
@@ -93,8 +111,25 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           mkdir -p "$HOME/blender-tarball"
-          curl -fsSL --retry 3 -o "$HOME/blender-tarball/$BLENDER_TARBALL" "$BLENDER_URL"
-          echo "$BLENDER_SHA256  $HOME/blender-tarball/$BLENDER_TARBALL" | sha256sum -c -
+          out="$HOME/blender-tarball/$BLENDER_TARBALL"
+          for pass in 1 2; do
+            for url in $BLENDER_URLS; do
+              echo "pass $pass: trying $url"
+              if curl -fsSL --retry 3 --retry-all-errors --retry-delay 5 \
+                   --connect-timeout 30 --max-time 600 -o "$out.part" "$url"; then
+                if echo "$BLENDER_SHA256  $out.part" | sha256sum -c -; then
+                  mv "$out.part" "$out"
+                  echo "downloaded and verified from $url"
+                  exit 0
+                fi
+                echo "::warning::$url served a file that does not match the pinned sha256; refusing it"
+                rm -f "$out.part"
+              fi
+            done
+            sleep 20
+          done
+          echo "::error::could not download Blender from any pinned URL"
+          exit 1
 
       - name: Unpack Blender
         run: |
@@ -102,15 +137,17 @@ jobs:
           tar -xJf "$HOME/blender-tarball/$BLENDER_TARBALL" -C "$RUNNER_TEMP/blender" --strip-components=1
           "$RUNNER_TEMP/blender/blender" --version | head -1
 
-      - name: Optimize ${{ matrix.model }} at high, medium and low
+      - name: Optimize the four vehicles at high, medium and low
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/out"
-          for lod in high medium low; do
-            "$RUNNER_TEMP/blender/blender" --background --python scripts/3d/optimize_glb.py -- \
-              "apps/web/public/models/${{ matrix.model }}.$lod.glb" \
-              "$RUNNER_TEMP/out/${{ matrix.model }}.$lod-optimized.glb" \
-              | tee "$RUNNER_TEMP/out/${{ matrix.model }}.$lod.log"
+          for model in coupe suv test_sport_001 test_suv_001; do
+            for lod in high medium low; do
+              "$RUNNER_TEMP/blender/blender" --background --python scripts/3d/optimize_glb.py -- \
+                "apps/web/public/models/$model.$lod.glb" \
+                "$RUNNER_TEMP/out/$model.$lod-optimized.glb" \
+                | tee "$RUNNER_TEMP/out/$model.$lod.log"
+            done
           done
           echo "no file-size gate here: two of the four vehicles are already smaller than a" \
                "round trip through Blender can make them, and the report says so"
@@ -119,16 +156,40 @@ jobs:
         if: always()
         run: |
           {
-            echo "## ${{ matrix.model }}: before and after"
+            echo "## The four studio vehicles: before and after"
             echo '```'
             grep -hE '^optimize_glb: ' "$RUNNER_TEMP"/out/*.log | grep -v ' images ' || echo "no output"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload the optimized files
+      - name: Upload the coupe files
         uses: actions/upload-artifact@v4
         with:
-          name: glb-optimized-${{ matrix.model }}
-          path: ${{ runner.temp }}/out/
+          name: glb-optimized-coupe
+          path: ${{ runner.temp }}/out/coupe.*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the suv files
+        uses: actions/upload-artifact@v4
+        with:
+          name: glb-optimized-suv
+          path: ${{ runner.temp }}/out/suv.*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the test_sport_001 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: glb-optimized-test_sport_001
+          path: ${{ runner.temp }}/out/test_sport_001.*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload the test_suv_001 files
+        uses: actions/upload-artifact@v4
+        with:
+          name: glb-optimized-test_suv_001
+          path: ${{ runner.temp }}/out/test_suv_001.*
           if-no-files-found: error
           retention-days: 30

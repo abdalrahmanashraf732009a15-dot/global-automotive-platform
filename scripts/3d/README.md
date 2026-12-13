@@ -136,14 +136,16 @@ each output in `docs/reports/evidence/wp7/sha256-manifest.txt`.
 - `Optimizer smoke (coupe)` optimizes `coupe.high.glb` with `--min-saving 1`, so
   the job fails unless the output really is smaller than the input, and uploads
   `glb-optimized-smoke-coupe`.
-- `Optimize <model> (three LODs)` runs the four vehicles and uploads one artifact
-  per model (`glb-optimized-coupe`, `glb-optimized-suv`,
+- `Optimize the four studio vehicles` runs all twelve files in one job and uploads
+  one artifact per model (`glb-optimized-coupe`, `glb-optimized-suv`,
   `glb-optimized-test_sport_001`, `glb-optimized-test_suv_001`), three LODs each.
   That job has no size gate on purpose: two of the four vehicles are already
   smaller than a round trip through Blender can make them, so a gate there would
   demand a false result. Its step summary prints the before and after numbers.
 
-Blender is pinned by URL and sha256 in that workflow and cached between runs.
+Blender is pinned by sha256 and downloaded from the official site with two
+mirrors behind it; every URL is checked against that hash before use, and the
+tarball is cached between runs.
 
 ## Why most files miss a 50% target
 

@@ -10,12 +10,18 @@
       "retrieved_at": "2026-12-11",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/model/all-new-zs/",
+      "retrieved_at": "2026-12-13",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "الجيل الجديد من MG ZS: ثلاث فئات (Standard، Comfort، Luxury Turbo). الأولى والثانية 1.5 لتر 110 حصان و140 نيوتن متر، والثالثة تيربو 170 حصانًا و275 نيوتن متر، وكلها CVT. صفحة الوكيل تسمّي الأعمدة COMFORT وLUXURY وLUXURY TURBO بينما الكتيّب يسمّيها Standard وComfort وLuxury Turbo، فاعتمدت أسماء الكتيّب. لا يذكر الكتيّب وزنًا ولا خزانًا ولا استهلاكًا ولا سعرًا.",
+  "catalog_note": "الجيل الجديد من MG ZS بثلاث فئات. صفحة الوكيل تسمّي الأعمدة COMFORT وLUXURY وLUXURY TURBO، والكتيّب يسمّي نفس الأعمدة بالترتيب Standard وComfort وLuxury Turbo، فاعتمدت أسماء الصفحة لأنها المرجع الحالي؛ والأعمدة متطابقة بالترتيب في الوسائد (2/4/6) والسقف (بدون/بانوراما/بانوراما) والمقاعد (قماش/جلد/جلد) والشاشة (10.25/10.25/12.3). الفئتان الأوليان 1.5 لتر 110 حصان و140 نيوتن متر، والثالثة تيربو 170 حصانًا و275 نيوتن متر، وكلها CVT. الصفحة تضيف دورات القياس (6,000 للقوة و4,500 للعزم). لا المصدران يذكران الدفع ولا الوزن ولا الخزان ولا الاستهلاك ولا السعر، فبقيت غير مسجّلة؛ ونص الصفحة التعريفي يقول شاشة 12 بوصة بينما جدولها والكتيّب يقولان 12.3.",
   "variants": [
     {
-      "name": "Standard",
+      "name": "Comfort",
       "fields": {
         "engine_description": {
           "value": "1.5 لتر، 4 أسطوانات",
@@ -27,7 +33,7 @@
           "value": 110,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Max Power (hp) 110",
+          "evidence": "Max Power (hp) 110 (brochure); page table: 110 @ 6000",
           "unit": "hp"
         },
         "power_basis": {
@@ -40,7 +46,7 @@
           "value": 140,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Max Torque (N.m) 140",
+          "evidence": "Max Torque (N.m) 140 Nm (brochure); page table: 140 @ 4500",
           "unit": "Nm"
         },
         "torque_basis": {
@@ -94,6 +100,13 @@
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-12",
           "evidence": "Rims 16 Inch؛ Tire Size 215/60/R16"
+        },
+        "boot_capacity_l": {
+          "value": 443,
+          "unit": "L",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Trunk Capacity 443L (single merged cell across the three columns); the page repeats '443 L Trunk'."
         }
       },
       "unavailable": [],
@@ -101,7 +114,6 @@
         "acceleration_0_100_kph_s",
         "battery_kwh",
         "body_style",
-        "boot_capacity_l",
         "cylinders",
         "displacement_cc",
         "displacement_l",
@@ -124,10 +136,24 @@
         "torque_rear_nm",
         "transmission_code",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية مزدوجة (2)؛ مثبت سرعة؛ ESP وABS وEBD وCBC وARP وHDC وHAC؛ فرامل يد إلكترونية مع Auto Hold؛ إيموبليزر وISOFIX خلفي؛ حساسات ركن خلفية وكاميرا خلفية عادية؛ مصابيح هالوجين أمامية مع DRL LED وتشغيل أوتوماتيكي للمصابيح؛ مرايا خارجية كهربائية للضبط فقط؛ مقاعد قماش ومسند ذراع أمامي وحامل أكواب؛ عجلة قيادة جلد متعددة الوظائف؛ تكييف هواء رقمي؛ طي المقاعد الخلفية؛ مفتاح ذكي لتشغيل المحرك؛ شاشة 10.25 بوصة مع Apple CarPlay وAndroid Auto لاسلكي؛ منفذَا USB؛ 4 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p4 SPECIFICATIONS, column 1 (labelled Standard in the brochure, Comfort on the page): Front Dual Airbags •, Side Dual Airbags -, Curtain -, Cruise Control •, TPMS -, Headlights Halogen, Roof Rails -, Panoramic Sunroof -, Keyless Entry -, USB 2, Wireless Charger -, Rear Air Conditioner Vents -, Multi Driving Modes -, Seats Material Fabric, Front Seat Heating -, Power Adjustable Driver Seat -, Infotainment 10.25 Inch, Rear View Camera • (not 360), Rims 16 Inch, speakers 4. Page table: Airbags 2, 360 View Camera No, Electrical Sunroof No, Leather Seats No, Rear Parking Sensors Yes."
+        },
+        {
+          "value": "تعليق أمامي McPherson وخلفي Torsion Beam؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Front Suspension Mcpherson; Rear Suspension Torsion Beam; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
+        }
       ]
     },
     {
-      "name": "Comfort",
+      "name": "Luxury",
       "fields": {
         "engine_description": {
           "value": "1.5 لتر، 4 أسطوانات",
@@ -139,7 +165,7 @@
           "value": 110,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Max Power (hp) 110",
+          "evidence": "Max Power (hp) 110 (brochure); page table: 110 @ 6000",
           "unit": "hp"
         },
         "power_basis": {
@@ -152,7 +178,7 @@
           "value": 140,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Max Torque (N.m) 140",
+          "evidence": "Max Torque (N.m) 140 Nm (brochure); page table: 140 @ 4500",
           "unit": "Nm"
         },
         "torque_basis": {
@@ -206,6 +232,13 @@
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-12",
           "evidence": "Rims 17 Inch Two Tone؛ Tire Size 215/55/R17"
+        },
+        "boot_capacity_l": {
+          "value": 443,
+          "unit": "L",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Trunk Capacity 443L (single merged cell across the three columns); the page repeats '443 L Trunk'."
         }
       },
       "unavailable": [],
@@ -213,7 +246,6 @@
         "acceleration_0_100_kph_s",
         "battery_kwh",
         "body_style",
-        "boot_capacity_l",
         "cylinders",
         "displacement_cc",
         "displacement_l",
@@ -236,6 +268,20 @@
         "torque_rear_nm",
         "transmission_code",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية وجانبية (4)؛ مثبت سرعة؛ ESP وABS وEBD وCBC وARP وHDC وHAC؛ نظام مراقبة ضغط الإطارات TPMS؛ فرامل يد إلكترونية مع Auto Hold؛ إيموبليزر وISOFIX خلفي؛ حساسات ركن خلفية وكاميرا محيطية 360 درجة؛ مصابيح LED أمامية مع DRL LED؛ سقف بانوراما وقضبان سقف؛ مرايا خارجية كهربائية بتدفئة؛ دخول بدون مفتاح وتشغيل بزر؛ مقاعد جلد ومسند ذراع أمامي وحامل أكواب؛ عجلة قيادة جلد متعددة الوظائف؛ تكييف هواء رقمي مع مخارج خلفية؛ طي المقاعد الخلفية 40/60؛ شاشة 10.25 بوصة مع Apple CarPlay وAndroid Auto لاسلكي؛ 3 منافذ USB؛ 6 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p4 SPECIFICATIONS, column 2 (labelled Comfort in the brochure, Luxury on the page): Side Dual Airbags •, Curtain -, Cruise Control •, TPMS •, Headlights LED, Roof Rails •, Panoramic Sunroof •, Keyless Entry •, USB 3 (merged cols 2-3), Wireless Charger -, Rear Air Conditioner Vents •, Multi Driving Modes -, Seats Material Leather (merged cols 2-3), Front Seat Heating -, Power Adjustable Driver Seat -, Infotainment 10.25 Inch, Rear View Camera 360 (merged cols 2-3), Rims 17 Inch Two Tone, speakers 6. Page table: Airbags 4, 360 View Camera Yes, Electrical Sunroof Panoramic, Leather Seats Yes."
+        },
+        {
+          "value": "تعليق أمامي McPherson وخلفي Torsion Beam؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Front Suspension Mcpherson; Rear Suspension Torsion Beam; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
+        }
       ]
     },
     {
@@ -251,7 +297,7 @@
           "value": 170,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Max Power (hp) 170",
+          "evidence": "Max Power (hp) 170 hp (brochure); page table: 170 @ 6000",
           "unit": "hp"
         },
         "power_basis": {
@@ -264,7 +310,7 @@
           "value": 275,
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-11",
-          "evidence": "Max Torque (N.m) 275",
+          "evidence": "Max Torque (N.m) 275 Nm (brochure); page table: 275 @ 4500",
           "unit": "Nm"
         },
         "torque_basis": {
@@ -318,6 +364,13 @@
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
           "retrieved_at": "2026-12-12",
           "evidence": "Rims 18 Inch Two Tone؛ Tire Size 215/50/R18"
+        },
+        "boot_capacity_l": {
+          "value": 443,
+          "unit": "L",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Trunk Capacity 443L (single merged cell across the three columns); the page repeats '443 L Trunk'."
         }
       },
       "unavailable": [],
@@ -325,7 +378,6 @@
         "acceleration_0_100_kph_s",
         "battery_kwh",
         "body_style",
-        "boot_capacity_l",
         "cylinders",
         "displacement_cc",
         "displacement_l",
@@ -348,6 +400,20 @@
         "torque_rear_nm",
         "transmission_code",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية وجانبية وستائرية (6)؛ مثبت سرعة تكيفي؛ نظام مراقبة النقطة العمياء BSD وأنظمة مساعدة السائق ADAS؛ ESP وABS وEBD وCBC وARP وHDC وHAC؛ نظام مراقبة ضغط الإطارات TPMS؛ فرامل يد إلكترونية مع Auto Hold؛ إيموبليزر وISOFIX خلفي؛ حساسات ركن خلفية وكاميرا محيطية 360 درجة؛ مصابيح LED أمامية مع DRL LED؛ سقف بانوراما وقضبان سقف؛ مرايا خارجية كهربائية بتدفئة وطي كهربائي؛ دخول بدون مفتاح وتشغيل بزر؛ مقاعد جلد بتسخين أمامي وتعديل كهربائي لمقعد السائق؛ عجلة قيادة جلد متعددة الوظائف؛ ناقل حركة إلكتروني SBW؛ شاحن لاسلكي؛ أوضاع قيادة متعددة؛ تكييف هواء أوتوماتيكي مع مخارج خلفية؛ طي المقاعد الخلفية 40/60؛ فتح باب الشنطة كهربائيًا؛ شاشة 12.3 بوصة مع Apple CarPlay وAndroid Auto لاسلكي؛ 3 منافذ USB؛ 6 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p4 SPECIFICATIONS, column 3 (Luxury Turbo): Curtain Airbags •, Cruise Control Adaptive, BSD •, ADAS •, TPMS •, Headlights LED, Power Liftgate •, Outside Power Foldable Mirrors •, Rear View Mirrors With Heating •, USB 3, Wireless Charger •, Digital Air Conditioner Auto, Multi Driving Modes •, Front Seat Heating •, Power Adjustable Driver Seat •, SBW Gear Shifter •, Infotainment 12.3 Inch, Rims 18 Inch Two Tone, speakers 6. Page table: Airbags 6, 360 View Camera Yes, Electrical Sunroof Panoramic, Leather Seats Yes."
+        },
+        {
+          "value": "تعليق أمامي McPherson وخلفي Torsion Beam؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Front Suspension Mcpherson; Rear Suspension Torsion Beam; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
+        }
       ]
     }
   ]

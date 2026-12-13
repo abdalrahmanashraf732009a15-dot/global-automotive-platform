@@ -269,5 +269,10 @@
       "superseded_variants": 2,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "merged_into": {
+    "record": "data/vehicles/mg/hs-new.json",
+    "merged_at": "2026-12-13",
+    "reason": "Duplicate of the same model already recorded from the manufacturer page; owner approved the merge on 2026-12-13. This record is kept for provenance only and is not a separate catalogue row."
+  }
 }

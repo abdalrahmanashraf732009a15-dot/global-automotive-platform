@@ -9,6 +9,12 @@
       "retrieved_at": "2026-12-11",
       "publisher": "MG Motor Egypt (mgmotor.com.eg)",
       "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
   "field_status": {
@@ -45,7 +51,7 @@
       }
     }
   },
-  "catalog_note": "New-generation HS, recorded separately from the earlier HS brochure. Two grades, HYBRID and LUXURY. The HYBRID grade shows 200 hp in the spec table while the page text says 221 hp; the table figure is recorded and the conflict noted. No dimensions are published for the HYBRID grade.",
+  "catalog_note": "جيل HS الحالي بفئتين HYBRID وLUXURY، من صفحة الوكيل وكتيّب أغسطس 2025 معًا بعد دمج الصفين. الصفحة تنشر التجهيزات والشاشات والسقف والوسائد، والكتيّب ينشر الاستهلاك (7.6 لتر/100 كم للـLuxury و5.5 للهجين) والبطارية 1.8 كيلوواط ساعة والتعليق McPherson/Multi-link والضمان 6 سنوات أو 150,000 كم. تعارض: النص التسويقي في الصفحة يقول إن الهجين 221 حصانًا، وجدول الصفحة يقول 200، والكتيّب يقول 221؛ سُجّل رقم الجدول ومعه التناقض. رقمَا سعة الأمتعة منشوران لـLUXURY فقط. لا المصدران يذكران سنة موديل ولا سعرًا.",
   "variants": [
     {
       "name": "LUXURY",
@@ -130,6 +136,13 @@
           "retrieved_at": "2026-12-11",
           "evidence": "COMPARE panel (HS - LUXURY) | Rims | 19 Alloy",
           "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 13.2,
+          "unit": "km/l",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Average Fuel Consumption 7.6L/100Km for the Luxury column (converted to km/l: 100/7.6)."
         }
       },
       "equipment": [
@@ -216,6 +229,12 @@
           "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
           "retrieved_at": "2026-12-11",
           "evidence": "COMPARE panel (HS - LUXURY) | Average Fuel Consumption | 7.6 L/100 KM"
+        },
+        {
+          "value": "تعليق أمامي McPherson وخلفي Multi-link؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Front Suspension Mcpherson; Rear Suspension Multi-link; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
         }
       ],
       "unavailable": [],
@@ -228,7 +247,6 @@
         "drivetrain",
         "drivetrain_code",
         "electrification",
-        "fuel_consumption_km_per_l",
         "fuel_type",
         "ground_clearance_mm",
         "kerb_weight_kg",
@@ -283,6 +301,69 @@
           "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
           "retrieved_at": "2026-12-11",
           "evidence": "Power & Performance | Transmission | EDU Gen 3 | 7 Speed Wet Dual Clutch"
+        },
+        "length_mm": {
+          "value": 4670,
+          "unit": "mm",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Length/Width/Height (mm) 4,670/1,890/1,663 (merged across both columns)"
+        },
+        "width_body_mm": {
+          "value": 1890,
+          "unit": "mm",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Length/Width/Height (mm) 4,670/1,890/1,663 (merged across both columns)"
+        },
+        "height_mm": {
+          "value": 1663,
+          "unit": "mm",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Length/Width/Height (mm) 4,670/1,890/1,663 (merged across both columns)"
+        },
+        "wheelbase_mm": {
+          "value": 2750,
+          "unit": "mm",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Wheelbase (mm) 2,750 (merged across both columns)"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "unit": "L",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Fuel tank capacity(L) 55 (merged across both columns)"
+        },
+        "tyre_size": {
+          "value": "225/55 R19",
+          "unit": null,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Tires 225/55/R19 (merged across both columns)"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "unit": "in",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Rims 19'' (merged across both columns)"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 18.2,
+          "unit": "km/l",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Average Fuel Consumption 5.5L/100Km for the Hybrid column (converted to km/l as the field requires: 100/5.5)."
+        },
+        "battery_kwh": {
+          "value": 1.8,
+          "unit": "kWh",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Battery Capacity 1.8 Kwh for the Hybrid column."
         }
       },
       "equipment": [
@@ -393,12 +474,17 @@
           "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
           "retrieved_at": "2026-12-11",
           "evidence": "Text | an additional 2 speakers to make the total 8 speakers"
+        },
+        {
+          "value": "تعليق أمامي McPherson وخلفي Multi-link؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Front Suspension Mcpherson; Rear Suspension Multi-link; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
         }
       ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
-        "battery_kwh",
         "body_style",
         "boot_capacity_l",
         "cylinders",
@@ -406,13 +492,9 @@
         "drivetrain",
         "drivetrain_code",
         "electrification",
-        "fuel_consumption_km_per_l",
-        "fuel_tank_l",
         "fuel_type",
         "ground_clearance_mm",
-        "height_mm",
         "kerb_weight_kg",
-        "length_mm",
         "model_year",
         "power_basis",
         "power_ps",
@@ -425,12 +507,17 @@
         "torque_front_nm",
         "torque_rear_nm",
         "transmission_code",
-        "tyre_size",
-        "wheel_size_in",
-        "wheelbase_mm",
-        "width_body_mm",
         "width_with_mirrors_mm"
       ]
+    }
+  ],
+  "merged_from": [
+    {
+      "record": "data/vehicles/mg/hs.json",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+      "variants": 2,
+      "merged_at": "2026-12-13",
+      "reason": "Same model recorded twice. Evidence: identical dimensions 4,670x1,890x1,663 mm, wheelbase 2,750 mm, 55 L tank and 225/55 R19 tyres in both sources; the same two grades Luxury and Hybrid; the same power and torque (170 hp/275 Nm and 221 hp/340 Nm with EDU Gen 3); the brochure file itself is named New-MG-HS and the page is New HS. Owner approved the merge on 2026-12-13."
     }
   ]
 }

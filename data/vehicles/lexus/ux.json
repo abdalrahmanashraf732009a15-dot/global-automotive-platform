@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": " The Lexus Saudi Full Specs page lists one grade, UX 300h AH, with equipment split across the EXTERIOR, INTERIOR & COMFORT, TECHNOLOGY and SAFETY tabs.",
   "variants": [
     {
       "name": "UX 300h Hybrid",
@@ -161,6 +161,12 @@
           "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
           "retrieved_at": "2026-12-10",
           "evidence": "Front Tire Size: 215/60R17"
+        },
+        {
+          "value": "سقف بانورامي بفتح وإمالة كهربائية؛ مصابيح Bi LED أمامية بتبديل تلقائي للضوء العالي وDRL LED وخلفية LED وضباب خلفي؛ مرايا كهربائية قابلة للطي؛ مقاعد جلد صناعي بتعديل كهربائي 8 اتجاهات للسائق والراكب وتدفئة أمامية وطي خلفي 60/40؛ تكييف مزدوج المناطق؛ عجلة قيادة جلدية بتعديل يدوي تلسكوبي؛ شاشة عدادات رقمية 12.3 بوصة وشاشة ترفيه لمس 8 بوصات وLexus Interface 21 ومساعد صوتي؛ Apple CarPlay لاسلكيًا وAndroid Auto سلكيًا وبلوتوث و5 منافذ USB-C وشاحن لاسلكي وتشغيل محرك عن بعد؛ حزمة LSS+3 مع PCS وفرملة طوارئ وACC وLKA وLTA وLDA وRCTA ومساعد الخروج الآمن؛ 8 وسائد هوائية وEPB وحساسات ركن 4 أمامية و4 خلفية ومساعد ركن وكاميرا خلفية وTPMS؛ تعليق أمامي MacPherson وخلفي Trailing Wishbone",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full Specs page, UX 300h AH grade: EXTERIOR, INTERIOR & COMFORT, TECHNOLOGY and SAFETY tabs list these items."
         }
       ]
     }

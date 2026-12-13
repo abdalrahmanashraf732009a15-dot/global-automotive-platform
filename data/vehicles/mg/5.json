@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "فئتا Comfort وLuxury من كتيّب MG مصر (أكتوبر 2025). موقع MG مصر الحالي يعرض New MG5 فقط ولا يعرض هذا الجيل، فالصف يمثل الجيل السابق ومصدره الكتيّب وحده. الكتيّب لا ينشر تعليقًا ولا سعرًا ولا سنة موديل.",
   "variants": [
     {
       "name": "Comfort",
@@ -110,6 +110,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "205/55 R16 205/55 R16 ‫ﻣﻘﺎس اﻹﻃﺎرات‬ Red",
           "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 18.2,
+          "unit": "km/l",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Fuel Consumption 5.5 L@100 KM (published as litres per 100 km; converted to km/l as the field requires: 100/5.5)."
         }
       },
       "unavailable": [],
@@ -129,7 +136,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
-        "fuel_consumption_km_per_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
@@ -138,6 +144,14 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية (2)؛ ESP وABS وEBD وCBC وTCS وVDC وHAZ وHHC وBDW؛ نظام مراقبة ضغط الإطارات TPMS وإيموبليزر وISOFIX خلفي؛ توجيه كهربائي؛ تكييف أوتوماتيكي ومثبت سرعة؛ مقاعد قماش بتعديل يدوي في 4 اتجاهات للسائق والراكب الأمامي؛ عجلة قيادة جلد متعددة الوظائف؛ كمبيوتر رحلات رقمي 3.5 بوصة؛ نوافذ كهربائية أمامية وخلفية؛ مرايا خارجية كهربائية؛ مصابيح هالوجين إسقاطية مع DRL LED وتشغيل أوتوماتيكي للمصابيح؛ شاشة 10 بوصات باللمس مع Apple CarPlay وAndroid Auto و6 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p5 SPECIFICATIONS, COMFORT column: Front Airbags •, Side & Curtain Airbags -, ESP •, ABS+EBD+CBC+TCS+VDC+HAZ+HHC+BDW •, Electric Power Steering •, Speed Sensing Power Steering (3 EPS Modes) -, TPMS •, Electric Park Brake + Auto Hold -, Immobilizer •, Rear ISOFIX •, Halogen Headlights (Projection Type) •, LED Headlights -, Auto Headlamps •, LED DRL -, Electrically Adjustable Mirrors •, Heated Door Mirrors -, Electric Folding Mirrors -, Sunroof -, Rear Parking Sensors -, Rear Parking Camera -, 360 Camera -; right panel: Multifunction Steering Wheel •, Automatic AC •, Keyless Entry -, Keyless Start/Stop -, Cruise Control •, Fabric Seats •, Leather Seats (PVC) -, Heated Front Seat -, 4-Ways Driver Seat Manual •, 4-Ways Passenger Seat Manual •, 6-Ways Driver Electrical -, 4-Ways Passenger Electrical -, Leather Steering Wheel •, 3.5\" Digital Trip Computer •, 3.5\" Virtual Trip Computer -, Electric Front And Rear Windows •, Mobile Mirroring •, 10\" Touch Screen + 6 Speakers •."
+        }
       ]
     },
     {
@@ -236,6 +250,13 @@
           "retrieved_at": "2026-12-10",
           "evidence": "205/55 R16 205/55 R16 ‫ﻣﻘﺎس اﻹﻃﺎرات‬ Red",
           "unit": "in"
+        },
+        "fuel_consumption_km_per_l": {
+          "value": 18.2,
+          "unit": "km/l",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Fuel Consumption 5.5 L@100 KM (published as litres per 100 km; converted to km/l as the field requires: 100/5.5)."
         }
       },
       "unavailable": [],
@@ -255,7 +276,6 @@
         "drivetrain_code",
         "width_with_mirrors_mm",
         "seats",
-        "fuel_consumption_km_per_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
         "model_year",
@@ -264,6 +284,14 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد هوائية أمامية وجانبية وستائرية؛ ESP وABS وEBD وCBC وTCS وVDC وHAZ وHHC وBDW؛ نظام مراقبة ضغط الإطارات TPMS وإيموبليزر وISOFIX خلفي؛ توجيه كهربائي بحساس سرعة بثلاثة أوضاع EPS؛ فرامل يد إلكترونية مع Auto Hold؛ تكييف أوتوماتيكي ومثبت سرعة؛ مقاعد جلد PVC بتدفئة أمامية وتعديل كهربائي في 6 اتجاهات للسائق و4 للراكب الأمامي؛ عجلة قيادة جلد متعددة الوظائف؛ كمبيوتر رحلات افتراضي 3.5 بوصة؛ دخول وتشغيل بدون مفتاح؛ نوافذ كهربائية أمامية وخلفية؛ مرايا خارجية كهربائية بتدفئة وطي كهربائي؛ مصابيح LED أمامية مع DRL LED وتشغيل أوتوماتيكي للمصابيح؛ سقف؛ حساسات ركن خلفية وكاميرا خلفية وكاميرا محيطية 360 درجة؛ شاشة 10 بوصات باللمس مع Apple CarPlay وAndroid Auto و6 سماعات؛ فرش داخلي بيج اختياري",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p5 SPECIFICATIONS, LUXURY column: Side & Curtain Airbags •, Electric Power Steering -, Speed Sensing Power Steering (3 EPS Modes) •, Electric Park Brake + Auto Hold •, LED Headlights •, Auto Headlamps •, LED DRL •, Heated Door Mirrors •, Electric Folding Mirrors •, Sunroof •, Rear Parking Sensors •, Rear Parking Camera •, 360 Camera •; right panel: Keyless Entry •, Keyless Start/Stop •, Fabric Seats -, Leather Seats (PVC) •, Heated Front Seat •, Beige Interior Color O (Optional), 6-Ways Driver Seat Electrical •, 4-Ways Passenger Seat Electrical •, 3.5\" Virtual Trip Computer •, Rims 16 Alloy dual tone."
+        }
       ]
     }
   ],

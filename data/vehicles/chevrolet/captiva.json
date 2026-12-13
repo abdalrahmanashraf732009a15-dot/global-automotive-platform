@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The brochure's specification page carries one column, PREMIER (5 & 7 SEATS), so both variants share the same equipment and differ only in seat count. The brochure does not publish cargo volume, kerb weight or fuel consumption.",
   "variants": [
     {
       "name": "Premier · 5 مقاعد",
@@ -166,6 +166,12 @@
           "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Tire Pressure Monitoring System (TPMS) Exterior Mirrors with LED Turn Signal Indicators"
+        },
+        {
+          "value": "ست وسائد هوائية (أمامية وجانبية وستائر)؛ ABS وEBD وESC وTC؛ فرامل يد إلكترونية مع تثبيت تلقائي وHSA؛ حساسات ركن أمامية وخلفية ورؤية محيطية 360°؛ TPMS وISOFIX وقفل أمان للأبواب الخلفية وقفل توجيه كهربائي ونظام ضد السرقة؛ سقف بانورامي بستارة كهربائية؛ مصابيح LED أمامية أوتوماتيكية وDRL وذيل متسلسل LED ومصابيح ضباب أمامية بتوجيه وخلفية؛ قضبان سقف كروم ومرايا بإشارات LED ومقابض أبواب كروم؛ جنوط 18 بوصة سبائك وسبويلر خلفي ومساحات أمامية أوتوماتيكية وخلفية؛ شاشة لمس 10.4 بوصة مع Apple CarPlay وAndroid Auto و6 سماعات وبلوتوث؛ تكييف أوتوماتيكي وفتحات تكييف خلفية؛ عجلة قيادة متعددة الوظائف ومثبت سرعة وشاشة معلومات 7 بوصات؛ دخول بدون مفتاح وتشغيل بزر؛ مقاعد جلد مثقب ومقعد سائق كهربائي 6 اتجاهات ومقعد خلفي قابل للطي والإمالة",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 1 SPECIFICATIONS column PREMIER (5 & 7 SEATS) lists these safety, exterior and interior items; the same column covers both seat counts."
         }
       ]
     },
@@ -321,6 +327,12 @@
           "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Tire Pressure Monitoring System (TPMS) Exterior Mirrors with LED Turn Signal Indicators"
+        },
+        {
+          "value": "ست وسائد هوائية (أمامية وجانبية وستائر)؛ ABS وEBD وESC وTC؛ فرامل يد إلكترونية مع تثبيت تلقائي وHSA؛ حساسات ركن أمامية وخلفية ورؤية محيطية 360°؛ TPMS وISOFIX وقفل أمان للأبواب الخلفية وقفل توجيه كهربائي ونظام ضد السرقة؛ سقف بانورامي بستارة كهربائية؛ مصابيح LED أمامية أوتوماتيكية وDRL وذيل متسلسل LED ومصابيح ضباب أمامية بتوجيه وخلفية؛ قضبان سقف كروم ومرايا بإشارات LED ومقابض أبواب كروم؛ جنوط 18 بوصة سبائك وسبويلر خلفي ومساحات أمامية أوتوماتيكية وخلفية؛ شاشة لمس 10.4 بوصة مع Apple CarPlay وAndroid Auto و6 سماعات وبلوتوث؛ تكييف أوتوماتيكي وفتحات تكييف خلفية؛ عجلة قيادة متعددة الوظائف ومثبت سرعة وشاشة معلومات 7 بوصات؛ دخول بدون مفتاح وتشغيل بزر؛ مقاعد جلد مثقب ومقعد سائق كهربائي 6 اتجاهات ومقعد خلفي قابل للطي والإمالة",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p. 1 SPECIFICATIONS column PREMIER (5 & 7 SEATS) lists these safety, exterior and interior items; the same column covers both seat counts."
         }
       ]
     }

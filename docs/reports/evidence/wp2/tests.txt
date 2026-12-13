@@ -1,134 +1,142 @@
-
-> global-automotive-platform@0.2.0 test:ingestion /tmp/repo
-> pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts
-
 TAP version 13
 # Subtest: slugs are lower case, hyphenated and trimmed
 ok 1 - slugs are lower case, hyphenated and trimmed
   ---
-  duration_ms: 0.710979
+  duration_ms: 0.55169
   type: 'test'
   ...
 # Subtest: makes are compared with their punctuation removed
 ok 2 - makes are compared with their punctuation removed
   ---
-  duration_ms: 0.140692
+  duration_ms: 0.11418
   type: 'test'
   ...
 # Subtest: the target list is exactly the ten ordered brands
 ok 3 - the target list is exactly the ten ordered brands
   ---
-  duration_ms: 0.516938
+  duration_ms: 0.39594
   type: 'test'
   ...
 # Subtest: years default and parse, and nonsense is refused
 ok 4 - years default and parse, and nonsense is refused
   ---
-  duration_ms: 0.360623
+  duration_ms: 0.27915
   type: 'test'
   ...
 # Subtest: counters start at zero for the three tables the pipeline writes
 ok 5 - counters start at zero for the three tables the pipeline writes
   ---
-  duration_ms: 0.183573
+  duration_ms: 0.14607
   type: 'test'
   ...
 # Subtest: reads the text out of a Flate-compressed PDF it built itself
 ok 6 - reads the text out of a Flate-compressed PDF it built itself
   ---
-  duration_ms: 3.180361
+  duration_ms: 1.664301
   type: 'test'
   ...
 # Subtest: refuses a file that is not a PDF
 ok 7 - refuses a file that is not a PDF
   ---
-  duration_ms: 1.137635
+  duration_ms: 0.25112
   type: 'test'
   ...
 # Subtest: refuses an encrypted PDF instead of guessing at its text
 ok 8 - refuses an encrypted PDF instead of guessing at its text
   ---
-  duration_ms: 1.52048
+  duration_ms: 0.1626
   type: 'test'
   ...
 # Subtest: every registered source has an https url, a licence and its terms
 ok 9 - every registered source has an https url, a licence and its terms
   ---
-  duration_ms: 1.137131
+  duration_ms: 0.55463
   type: 'test'
   ...
 # Subtest: a source is returned by key
 ok 10 - a source is returned by key
   ---
-  duration_ms: 0.140684
+  duration_ms: 0.120811
   type: 'test'
   ...
 # Subtest: an unregistered source is refused, not silently allowed
 ok 11 - an unregistered source is refused, not silently allowed
   ---
-  duration_ms: 0.257786
+  duration_ms: 0.24516
   type: 'test'
   ...
 # Subtest: every source states whether its terms must be recorded as a licence row
 ok 12 - every source states whether its terms must be recorded as a licence row
   ---
-  duration_ms: 0.184702
+  duration_ms: 0.11479
   type: 'test'
   ...
 # Subtest: the guard counts as working only when it raised its own refusal
 ok 13 - the guard counts as working only when it raised its own refusal
   ---
-  duration_ms: 1.166118
+  duration_ms: 0.51828
   type: 'test'
   ...
 # Subtest: any other error is not the guard, and must not read as success
 ok 14 - any other error is not the guard, and must not read as success
   ---
-  duration_ms: 0.117022
+  duration_ms: 0.08519
   type: 'test'
   ...
 # Subtest: a second run that creates nothing still counts as work done
 ok 15 - a second run that creates nothing still counts as work done
   ---
-  duration_ms: 0.59221
+  duration_ms: 0.476411
   type: 'test'
   ...
 # Subtest: the totals add up across every run, not just the last one
 ok 16 - the totals add up across every run, not just the last one
   ---
-  duration_ms: 0.1523
+  duration_ms: 0.12903
   type: 'test'
   ...
 # Subtest: an empty set of manifests reports zero, which the validator refuses
 ok 17 - an empty set of manifests reports zero, which the validator refuses
   ---
-  duration_ms: 0.087241
+  duration_ms: 0.06459
   type: 'test'
   ...
 # Subtest: the validator is database-only unless --offline is passed
 ok 18 - the validator is database-only unless --offline is passed
   ---
-  duration_ms: 0.221757
+  duration_ms: 0.17599
+  type: 'test'
+  ...
+# Subtest: check 14 accepts a source only when it has a url and a licence record
+ok 19 - check 14 accepts a source only when it has a url and a licence record
+  ---
+  duration_ms: 0.13124
+  type: 'test'
+  ...
+# Subtest: a notes string is not a licence record: the seven seeded sources carry a real one
+ok 20 - a notes string is not a licence record: the seven seeded sources carry a real one
+  ---
+  duration_ms: 1.17809
   type: 'test'
   ...
 # Subtest: accepts the licences the project can use
-ok 19 - accepts the licences the project can use
+ok 21 - accepts the licences the project can use
   ---
-  duration_ms: 0.686062
+  duration_ms: 0.50793
   type: 'test'
   ...
 # Subtest: refuses non-commercial, no-derivative and unknown licences
-ok 20 - refuses non-commercial, no-derivative and unknown licences
+ok 22 - refuses non-commercial, no-derivative and unknown licences
   ---
-  duration_ms: 0.114163
+  duration_ms: 0.1464
   type: 'test'
   ...
-1..20
-# tests 20
+1..22
+# tests 22
 # suites 0
-# pass 20
+# pass 22
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 782.540198
+# duration_ms 569.943289

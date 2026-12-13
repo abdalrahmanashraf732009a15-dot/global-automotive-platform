@@ -1,8 +1,12 @@
-American Honda 2023 Civic Type R Specifications & Features (press release, 2022-10-28) | https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features | (null) | - | -
-American Honda 2024 CR-V Specifications and Features (press release, 2023-06-12) | https://hondanews.com/en-US/releases/release-13f25e90cfe47cd58453f1f710054868-2024-honda-cr-v-specifications-features | (null) | - | -
-Ford Europe 2024 Mustang technical specifications (EU) | https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2024/tech-specs/2024_Ford_Mustang_tech_spec_EU.pdf | (null) | - | -
-Honda Europe 2023 Civic Type R press release | https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r | (null) | - | -
-Mazda USA 2024 MX-5 Miata Specification Deck (2024-01-25) | https://filecache.mediaroom.com/mr5mr_mazdausa2/223524/download/2024%20MX-5%20Spec%20Deck.pdf | (null) | - | -
-Mazda USA 2024 Mazda MX-5 Miata: Pricing and Packaging (2024-01-25) | https://news.mazdausa.com/2024-01-25-24MY-2024-Mazda-MX-5-Miata-Pricing-and-Packaging | (null) | - | -
-NHTSA vPIC (Vehicle Product Information Catalog) | https://vpic.nhtsa.dot.gov/api/ | 095e9ea8-87a3-4b5b-bba3-50049417a8e6 | public-domain-us-government | unverified
-Toyota USA 2022 GR86 eBrochure | https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf | (null) | - | -
+# the seeded sources after order 010 §0.6: every one now carries a licence record
+                                          name                                          |                                                                       url                                                                       | has_license_id |    license_type    | verification_status 
+----------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+----------------+--------------------+---------------------
+ American Honda 2023 Civic Type R Specifications & Features (press release, 2022-10-28) | https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features | t              | proprietary-source | unverified
+ American Honda 2024 CR-V Specifications and Features (press release, 2023-06-12)       | https://hondanews.com/en-US/releases/release-13f25e90cfe47cd58453f1f710054868-2024-honda-cr-v-specifications-features                           | t              | proprietary-source | unverified
+ Ford Europe 2024 Mustang technical specifications (EU)                                 | https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2024/tech-specs/2024_Ford_Mustang_tech_spec_EU.pdf                    | t              | proprietary-source | unverified
+ Honda Europe 2023 Civic Type R press release                                           | https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r                                                              | t              | proprietary-source | unverified
+ Mazda USA 2024 MX-5 Miata Specification Deck (2024-01-25)                              | https://filecache.mediaroom.com/mr5mr_mazdausa2/223524/download/2024%20MX-5%20Spec%20Deck.pdf                                                   | t              | proprietary-source | unverified
+ Mazda USA 2024 Mazda MX-5 Miata: Pricing and Packaging (2024-01-25)                    | https://news.mazdausa.com/2024-01-25-24MY-2024-Mazda-MX-5-Miata-Pricing-and-Packaging                                                           | t              | proprietary-source | unverified
+ Toyota USA 2022 GR86 eBrochure                                                         | https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf                                                                 | t              | proprietary-source | unverified
+(7 rows)
+

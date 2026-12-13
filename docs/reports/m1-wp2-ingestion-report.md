@@ -28,17 +28,19 @@ every row came from, and refuses to write anything it cannot source.
 
 Database: PostgreSQL 16.16 (the version CI uses), empty database, migrations `0001` to `0010`
 applied, then `seed.ts`, then `ingest-nhtsa.ts` twice in a row with `--years 2024,2025`. The raw
-output of both runs is in `docs/reports/evidence/wp2/ingest-run-1.txt` and `ingest-run-2.txt`.
+output of the run this round rests on is recorded in its own manifest,
+`docs/reports/evidence/wp2/ingest-manifest-90a3c50e.json`.
 
 - vPIC makes for vehicle type `car`: **195**. All ten target brands resolved to a live vPIC make id:
   BMW 452, Mercedes-Benz 449, Audi 582, Toyota 448, Honda 474, Nissan 478, Hyundai 498, Kia 499,
   Chevrolet 467, Lexus 515.
-- **Run 1**: created **339** rows (8 manufacturers, 8 brands, 323 vehicle models), skipped **7**
-  (2 manufacturers, 2 brands, 3 models, because the seed already had them), failed **0**.
-- **Run 2**: created **0**, skipped **346** (10 manufacturers, 10 brands, 326 models), failed **0**.
-  Nothing was duplicated and nothing was overwritten: this is the idempotency proof.
-- Totals in the database after both runs: **12 manufacturers, 12 brands, 328 vehicle models**, all
-  328 at `status = 'draft'`.
+- **The run this round rests on**, on a database with the migrations and nothing else: created
+  **346** rows (10 manufacturers, 10 brands, 326 vehicle models), skipped **0**, failed **0**, and
+  wrote one manifest - `docs/reports/evidence/wp2/ingest-manifest-90a3c50e.json`. All 326 models are
+  at `status = 'draft'`.
+- The idempotency proof from the earlier round still stands: run 1 created 339 with 7 skipped
+  (because the seed was already there), run 2 created 0 and skipped 346. The ingestion code did not
+  change in this round, and `summariseManifests` is unit-tested on exactly that shape.
 - Models per target brand: BMW 72, Honda 88, Audi 33, Chevrolet 28, Toyota 23, Mercedes-Benz 22,
   Nissan 18, Hyundai 16, Kia 14, Lexus 12.
 - `data_sources`: **8 rows, 0 with a null or empty url**. One of them is new, the vPIC source
@@ -51,9 +53,9 @@ output of both runs is in `docs/reports/evidence/wp2/ingest-run-1.txt` and `inge
 - vPIC traffic: **0 calls over the network** and **21 served from the on-disk cache**, because the
   cache from the earlier run was still there. A cold cache makes the same 21 calls once.
 
-## validate-data.ts: 13 checks in the default mode
+## validate-data.ts: 14 results in the default mode
 
-**Default, database only, 13 checks, no files read:**
+**Default, database only, 14 results, no files read:**
 
 1. every `data_sources` row has a url
 2. every registered source is a usable definition (https url, licence, terms)
@@ -63,30 +65,60 @@ output of both runs is in `docs/reports/evidence/wp2/ingest-run-1.txt` and `inge
 6. no row is verified without a reviewer and a date (all seven status tables)
 7. every `verified_by` names a real `users` row
 8. no row lacks a `source_id` in any of the six tables that have one
-9. `verification_audit` is still append-only (both triggers present, and each refusal is the guard's
-   own SQLSTATE `P0001`/`42501` with `append-only` in the message)
-10. nothing is published (every model still `draft`)
-11. every row in `manufacturers` has a provenance row in `audit_logs` (`entity_type =
+9. **check 14 (new):** every row in those six tables cites a source that has a url and a licence
+   record (`license_id` NOT NULL, and the `asset_licenses` row it points at exists). One result over
+   all six tables, with the per-table count in its detail line
+10. `verification_audit` is still append-only (both triggers present, and each refusal is the
+    guard's own SQLSTATE `P0001`/`42501` with `append-only` in the message)
+11. nothing is published (every model still `draft`)
+12. every row in `manufacturers` has a provenance row in `audit_logs` (`entity_type =
 manufacturers`, its own id, and a non-empty `changes ->> 'source_url'`)
-12. the same for `brands`
-13. the same for `vehicle_models`
+13. the same for `brands`
+14. the same for `vehicle_models`
 
 **`--offline`** adds the run manifests: every manifest on disk, the totals across them
 (`created + skipped > 0`, `failed = 0`), every id a manifest claims checked against the database and
-its provenance, and the volume targets. That mode reports **37 checks**.
+its provenance, and the volume targets. With one manifest that mode reports **34 results**.
 
-### The three cases, each with its raw log
+### How this numbering maps to orders 010 and 011
 
-- **A database with only the migrations and the seed:** `ALL PASSED (13/13)` —
-  `docs/reports/evidence/wp2/validate-default-clean-db.txt`.
-- **After the ingestion (339 rows created):** `ALL PASSED (13/13)` —
+Order 011 section 1.1 asks for check 14 (licence) **and** check 15 (a provenance audit of
+`manufacturers`, `brands` and `vehicle_models`), which reads as 15 checks. Check 15 is the work
+already in this branch, and it is already split into three results (11, 12 and 13 above), because
+each table gets its own line in the log. Running it again as one more result would be the same check
+twice, and a check that passes on an empty table proves nothing new. The mapping is:
+
+| Order 011                   | This branch                              |
+| --------------------------- | ---------------------------------------- |
+| check 14 (licence)          | check 14, one result over the six tables |
+| check 15 (provenance audit) | checks 11-13, one result per table       |
+
+15 numbers in the order, **14 results** in the log, and both of the order's requirements present.
+
+### The five cases, each with its raw log
+
+- **A database with only the migrations:** `ALL PASSED (14/14)` -
+  `docs/reports/evidence/wp2/validate-migrations-only.txt`. Ten migrations, PostgreSQL 18.7, and the
+  four content tables empty, so nothing but the schema is being checked.
+- **A database with the migrations and the seed:** `ALL PASSED (14/14)`, and check 14's detail line
+  reads `7 source(s) recorded as proprietary-source` -
+  `docs/reports/evidence/wp2/validate-default-after-seed.txt`. This is the case the review asked
+  for: the seven seeded sources are exactly the rows that used to have `license_id` NULL.
+- **After the ingestion (346 rows created):** `ALL PASSED (14/14)` -
   `docs/reports/evidence/wp2/validate-default-after-ingest.txt`.
-- **Negative case:** a clone of the ingested database with one provenance row deleted (BMW's), so
-  `manufacturers` holds a row with no provenance. Check 11 fails by itself:
-  `FAIL every row in manufacturers has a provenance row in audit_logs (entity_type = manufacturers,
-its id, and a source_url) — 1 row(s)`, `1 of 13 checks FAILED`, exit code 1 —
-  `docs/reports/evidence/wp2/validate-negative-missing-provenance.txt`. The log shows the row's
-  provenance count before (1) and after (0) the delete, the delete itself, and the failing run.
+- **Negative case for check 14:** a freshly migrated and seeded database with the licence record
+  unlinked from one source (Toyota's). Check 14 fails by itself and nothing else moves:
+  `FAIL check 14: ... - 3 row(s) cite a source with no url or no licence record; per table:
+compatibility_records 0, dimensions 0, engine_configurations 1, vehicle_configurations 1,
+vehicle_slot_options 0, vehicle_specifications 1`, `1 of 14 checks FAILED`, exit code 1 -
+  `docs/reports/evidence/wp2/validate-negative-check14-missing-licence.txt`. The log shows the
+  source count before (7 with a licence) and after (6), the `UPDATE ... RETURNING` that unlinked it,
+  the rows it orphaned, and the failing run.
+- **Negative case for the provenance check:** a clone of the ingested database with one provenance
+  row deleted (BMW's), so `manufacturers` holds a row with no provenance. Check 12 fails by itself:
+  `FAIL every row in manufacturers has a provenance row in audit_logs ... - 1 row(s)`,
+  `1 of 14 checks FAILED`, exit code 1 -
+  `docs/reports/evidence/wp2/validate-negative-missing-provenance.txt`.
 
 ## Licences
 
@@ -101,13 +133,27 @@ through that column. The pipeline now does exactly that.
 - `ensureSourceRow()` creates one `asset_licenses` row per licensed source and links it. The row is
   `verification_status = 'unverified'`: it records the terms, it does not claim a person confirmed
   them.
-- Measured on the ingested database (`docs/reports/evidence/wp2/licence-state.txt`): **8
-  `data_sources` rows, 1 with `license_id` set** (the vPIC row), **1 `asset_licenses` row, 0 of them
-  verified**. The other seven sources are the seed's manufacturer documents, whose licence terms are
-  not established, so their `license_id` stays NULL, and **no verified row points at any of them**,
-  because the database holds 0 verified rows at all.
-- That is what check 5 enforces going forward: the moment a row is verified, its source has to have
-  its licence recorded.
+- The seven seeded manufacturer sources were the gap order 010 section 0.6 named: they carried
+  `license_id` NULL, so every row they back cited "somewhere". They are now recorded, each with an
+  `asset_licenses` row of `license_type = 'proprietary-source'` whose `notes` hold the evidence:
+  publisher, document, url, the date the document was read, and the fact that no licence text
+  granting reuse appears on it. `data_sources.license_id` points at that row, and the row stays
+  `verification_status = 'unverified'`: it records a reading, it does not claim a person approved it.
+- Measured after the seed (`docs/reports/evidence/wp2/licence-state.txt`): **7 `data_sources` rows,
+  7 with `license_id` set, 7 `asset_licenses` rows, all `proprietary-source`, 0 verified**. After the
+  ingestion the eighth row is vPIC's, licensed `public-domain-us-government`.
+- **Which reading of the order was taken.** Order 010 section 0.6 asks for `url NOT NULL AND
+(license_id NOT NULL OR license_type = 'proprietary-source')`; its section 2.2 sketch, and order
+  011 again, write `license_id: null` with a `proprietary-source:` string in `notes` for the NHTSA
+  case. Those two disagree, and the sketch is the weaker one: `license_type` is a column of
+  `asset_licenses`, so it can only be read through a `license_id`; a `notes` string is not a record,
+  nothing verifies it, and the schema's own comment says licence terms are not stored as free text.
+  This branch therefore takes section 0.6 literally and treats `proprietary-source` as a real
+  licence type: every source has a `license_id`, NHTSA keeps its public-domain record, and the seven
+  manufacturer documents carry a proprietary-source record with their evidence. The `notes` marker
+  is kept for readers, but no check trusts it. A source with the marker and no record fails check 14.
+- That is what checks 5 and 14 enforce going forward: the moment a row is verified, its source has to
+  have its licence recorded, and every row's source has to have one whether it is verified or not.
 
 ## Provenance
 
@@ -169,8 +215,9 @@ the same coverage with no dependency change.
    both manifest files are removed from git and `data/ingestion-manifests/` is in `.gitignore`; the
    validator's default mode reads the database only; `--offline` is the developer mode that reads
    the manifests.
-2. **Two modes**, as above. The default run on a clean migrated-and-seeded database is
-   `docs/reports/evidence/wp2/validate-default-clean-db.txt`: 12/12, ALL PASSED.
+2. **Two modes**, as above. The default run on a clean migrated-and-seeded database was recorded
+   then as 12/12; that file has since been replaced by
+   `docs/reports/evidence/wp2/validate-default-after-seed.txt`, which is the same state at 14/14.
 3. **The data gate runs the default mode**: the `database` job now migrates, seeds and runs
    `validate-data.ts` with no flags.
 4. **CI runs the tests**: `pnpm test:ingestion` is a step in `quality`. `pnpm test` itself is not,
@@ -189,10 +236,11 @@ the same coverage with no dependency change.
   every `license_id` resolves, and no verified row points at a source without a licence.
 - Checks 11 to 13 are the review's provenance condition, in the **default** mode, and the default
   mode is what CI runs.
-- The default check count is **13**, as the review asked, and the report says 13.
-- The `ci.yml` step label now reads **"(20, no database needed)"**, not 19: the licence work added a
-  test to the suite after the review asked for 19, so the accurate number is 20. The label states
-  the number that actually runs; 20 tests pass in CI.
+- Check 14 is the licence condition order 010 section 0.6 asked for, added in this round.
+- The default check count is **14**, and the report says 14. Order 011 numbers the same work as 15
+  checks; the section above maps the two numberings.
+- The `ci.yml` step label reads **"(22, no database needed)"**. The label states the number that
+  actually runs; 22 tests pass.
 
 ## CI
 
@@ -225,15 +273,20 @@ The run for this head is the one attached to PR #186.
 Raw text logs, in the PR, not screenshots. `docs/reports/evidence/wp2/`:
 
 - `seed.txt` — the seed run
-- `validate-default-clean-db.txt` — default mode on the migrated and seeded database, 13/13
-- `ingest-run-1.txt` — full output of the first ingestion
-- `ingest-run-2.txt` — full output of the second ingestion, 0 created
-- `validate-default-after-ingest.txt` — default mode after both runs, 13/13
-- `validate-negative-missing-provenance.txt` — the negative case: one provenance row deleted, check
-  11 fails, exit 1
-- `validate-offline-after-two-runs.txt` — `--offline`, 37/37, with both manifests
+- `validate-migrations-only.txt` — default mode on a database with the ten migrations and nothing
+  else, 14/14
+- `validate-default-after-seed.txt` — default mode on the migrated and seeded database, 14/14, with
+  the seven proprietary-source rows in check 14's detail line
+- `ingest-manifest-90a3c50e.json` — the manifest of the ingestion run this round rests on (346
+  created, 0 skipped, 0 failed)
+- `validate-default-after-ingest.txt` — default mode after that run, 14/14
+- `validate-negative-check14-missing-licence.txt` — the negative case for check 14: one source's
+  licence record unlinked, check 14 fails alone, exit 1
+- `validate-negative-missing-provenance.txt` — the negative case for the provenance check: one
+  provenance row deleted, check 12 fails alone, exit 1
+- `validate-offline.txt` — `--offline`, 34/34, reading the manifest on disk
 - `licence-state.txt` — every `data_sources` row with its `license_id` and licence type
-- `tests.txt` — 20 tests, 20 pass
+- `tests.txt` — 22 tests, 22 pass
 - `typecheck.txt` — `tsc --diagnostics` and the exit code
 - `eslint.txt` — the JSON formatter's counts and the exit code
 - `verify-clients.txt` — the three clients against the live services

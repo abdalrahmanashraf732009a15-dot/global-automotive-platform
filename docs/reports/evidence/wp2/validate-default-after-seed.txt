@@ -1,0 +1,38 @@
+e223e6b9c6f724b0c2d53117a63c6f867269aaf7
+
+=== state: migrations + seed, no ingestion
+ vehicle_configurations | data_sources | sources_without_licence | asset_licenses 
+------------------------+--------------+-------------------------+----------------
+                      5 |            7 |                       0 |              7
+(1 row)
+
+                                          name                                          |    license_type    | verification_status | commercial_use_allowed 
+----------------------------------------------------------------------------------------+--------------------+---------------------+------------------------
+ American Honda 2023 Civic Type R Specifications & Features (press release, 2022-10-28) | proprietary-source | unverified          | f
+ American Honda 2024 CR-V Specifications and Features (press release, 2023-06-12)       | proprietary-source | unverified          | f
+ Ford Europe 2024 Mustang technical specifications (EU)                                 | proprietary-source | unverified          | f
+ Honda Europe 2023 Civic Type R press release                                           | proprietary-source | unverified          | f
+ Mazda USA 2024 MX-5 Miata Specification Deck (2024-01-25)                              | proprietary-source | unverified          | f
+ Mazda USA 2024 Mazda MX-5 Miata: Pricing and Packaging (2024-01-25)                    | proprietary-source | unverified          | f
+ Toyota USA 2022 GR86 eBrochure                                                         | proprietary-source | unverified          | f
+(7 rows)
+
+
+mode: database only (no manifests)
+PASS  no data_sources row has a NULL or empty url — 0 row(s)
+PASS  every registered source is a usable definition (url, licence and terms present) — 2 registered
+PASS  every source whose terms require a licence record has license_id set — 0 row(s)
+PASS  every data_sources.license_id resolves to an asset_licenses row — 0 row(s)
+PASS  no verified row points at a source whose licence is not recorded — 0 row(s)
+PASS  no row is verified without a reviewer and a date (all seven tables) — 0 row(s)
+PASS  every verified_by names a real users row (never a free-text string) — 0 row(s)
+PASS  no row lacks a source_id in any of the six tables that have one (compatibility_records, dimensions, engine_configurations, vehicle_configurations, vehicle_slot_options, vehicle_specifications) — 0 row(s)
+PASS  check 14: every row in the six tables with a source_id cites a source that has a url and a licence record — 0 row(s) cite a source with no url or no licence record; per table: compatibility_records 0, dimensions 0, engine_configurations 0, vehicle_configurations 0, vehicle_slot_options 0, vehicle_specifications 0; 7 source(s) recorded as proprietary-source
+PASS  verification_audit is still append-only (both triggers present, UPDATE, DELETE and TRUNCATE refused by the guard itself) — UPDATE: refused by the guard, DELETE: refused by the guard, TRUNCATE: refused by the guard; triggers: trg_verification_audit_no_update_or_delete, trg_verification_audit_no_truncate
+PASS  no ingested model was published on its own (every model is still draft) — 0 row(s)
+PASS  every row in manufacturers has a provenance row in audit_logs (entity_type = manufacturers, its id, and a source_url) — 0 row(s)
+PASS  every row in brands has a provenance row in audit_logs (entity_type = brands, its id, and a source_url) — 0 row(s)
+PASS  every row in vehicle_models has a provenance row in audit_logs (entity_type = vehicle_models, its id, and a source_url) — 0 row(s)
+
+ALL PASSED (14/14 checks)
+exit code: 0

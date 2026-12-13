@@ -1,15 +1,5 @@
-eslint exit=0
-files linted: 12
-errors: 0, warnings: 0
-seed.ts: errors=0 warnings=0
-ingest-nhtsa.test.ts: errors=0 warnings=0
-ingest-nhtsa.ts: errors=0 warnings=0
-nhtsa-client.ts: errors=0 warnings=0
-pdf-parser.test.ts: errors=0 warnings=0
-pdf-parser.ts: errors=0 warnings=0
-source-registry.test.ts: errors=0 warnings=0
-source-registry.ts: errors=0 warnings=0
-validate-data.test.ts: errors=0 warnings=0
-validate-data.ts: errors=0 warnings=0
-wikimedia-client.test.ts: errors=0 warnings=0
-wikimedia-client.ts: errors=0 warnings=0
+
+> global-automotive-platform@0.2.0 lint /tmp/work/repo
+> eslint .
+
+lint exit=0

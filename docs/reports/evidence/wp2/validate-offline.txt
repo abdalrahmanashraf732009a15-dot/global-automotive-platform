@@ -1,15 +1,17 @@
-mode: offline (database + every manifest in /tmp/repo/data/ingestion-manifests)
-PASS  every run manifest on disk is readable and reports its own counts — 2 manifest(s) in /tmp/repo/data/ingestion-manifests
-PASS  the manifests together created or skipped rows (an all-empty set proves nothing) — created 339, skipped 353, failed 0, over 2 run(s)
+e223e6b9c6f724b0c2d53117a63c6f867269aaf7
+
+=== state: migrations + one NHTSA vPIC run; --offline reads every manifest on disk
+manifests on disk: 1
+run 90a3c50e created 346 skipped 0 failed 0
+
+mode: offline (database + every manifest in /tmp/work/repo/data/ingestion-manifests)
+PASS  every run manifest on disk is readable and reports its own counts — 1 manifest(s) in /tmp/work/repo/data/ingestion-manifests
+PASS  the manifests together created or skipped rows (an all-empty set proves nothing) — created 346, skipped 0, failed 0, over 1 run(s)
 PASS  no run recorded a failed row — 0 failed row(s)
-PASS  manufacturer created by run dcc3244b: every id exists, has provenance, and its source has a url — 8 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  brand created by run dcc3244b: every id exists, has provenance, and its source has a url — 8 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  vehicle model created by run dcc3244b: every id exists, has provenance, and its source has a url — 323 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  run dcc3244b cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
-PASS  manufacturer created by run 6cf0a24e: every id exists, has provenance, and its source has a url — none created by this run
-PASS  brand created by run 6cf0a24e: every id exists, has provenance, and its source has a url — none created by this run
-PASS  vehicle model created by run 6cf0a24e: every id exists, has provenance, and its source has a url — none created by this run
-PASS  run 6cf0a24e cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
+PASS  manufacturer created by run 90a3c50e: every id exists, has provenance, and its source has a url — 10 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  brand created by run 90a3c50e: every id exists, has provenance, and its source has a url — 10 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  vehicle model created by run 90a3c50e: every id exists, has provenance, and its source has a url — 326 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  run 90a3c50e cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
 PASS  no data_sources row has a NULL or empty url — 0 row(s)
 PASS  every registered source is a usable definition (url, licence and terms present) — 2 registered
 PASS  every source whose terms require a licence record has license_id set — 0 row(s)
@@ -18,10 +20,11 @@ PASS  no verified row points at a source whose licence is not recorded — 0 row
 PASS  no row is verified without a reviewer and a date (all seven tables) — 0 row(s)
 PASS  every verified_by names a real users row (never a free-text string) — 0 row(s)
 PASS  no row lacks a source_id in any of the six tables that have one (compatibility_records, dimensions, engine_configurations, vehicle_configurations, vehicle_slot_options, vehicle_specifications) — 0 row(s)
+PASS  check 14: every row in the six tables with a source_id cites a source that has a url and a licence record — 0 row(s) cite a source with no url or no licence record; per table: compatibility_records 0, dimensions 0, engine_configurations 0, vehicle_configurations 0, vehicle_slot_options 0, vehicle_specifications 0; 0 source(s) recorded as proprietary-source
 PASS  verification_audit is still append-only (both triggers present, UPDATE, DELETE and TRUNCATE refused by the guard itself) — UPDATE: refused by the guard, DELETE: refused by the guard, TRUNCATE: refused by the guard; triggers: trg_verification_audit_no_update_or_delete, trg_verification_audit_no_truncate
-PASS  at least 10 manufacturers — 12 (needs >= 10)
-PASS  at least 10 brands — 12 (needs >= 10)
-PASS  at least 100 vehicle models — 328 (needs >= 100)
+PASS  at least 10 manufacturers — 10 (needs >= 10)
+PASS  at least 10 brands — 10 (needs >= 10)
+PASS  at least 100 vehicle models — 326 (needs >= 100)
 PASS  brand bmw has at least one model — 72 (needs >= 1)
 PASS  brand mercedes-benz has at least one model — 22 (needs >= 1)
 PASS  brand audi has at least one model — 33 (needs >= 1)
@@ -37,4 +40,5 @@ PASS  every row in manufacturers has a provenance row in audit_logs (entity_type
 PASS  every row in brands has a provenance row in audit_logs (entity_type = brands, its id, and a source_url) — 0 row(s)
 PASS  every row in vehicle_models has a provenance row in audit_logs (entity_type = vehicle_models, its id, and a source_url) — 0 row(s)
 
-ALL PASSED (37/37 checks)
+ALL PASSED (34/34 checks)
+exit code: 0

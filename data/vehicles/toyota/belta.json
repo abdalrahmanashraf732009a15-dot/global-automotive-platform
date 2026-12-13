@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "كتيّب تويوتا مصر بتاريخ نوفمبر 2021 بفئتين ACTIVE وSMART، نفس المحرك 1,462 سم³ و103 حصان و138 نيوتن متر وناقل 4 سرعات. التجهيزات مسجّلة لكل فئة من جدول الكتيّب. لم أتحقق من صفحة طراز حالية على موقع تويوتا مصر لأن قائمة الطرازات لم تُظهر رابطًا قابلًا للفتح، فالصف قائم على الكتيّب وحده، والكتيّب قديم (2021). الكتيّب لا ينشر قاعدة عجلات ولا وزنًا ولا استهلاكًا ولا سنة موديل.",
   "variants": [
     {
       "name": "Active",
@@ -122,10 +122,10 @@
       ],
       "equipment": [
         {
-          "value": "وسادتان هوائيتان وABS وEBD",
+          "value": "وسادتان هوائيتان أماميتان وABS وEBD وإيموبليزر؛ EPS وعمود توجيه قابل للإمالة؛ مصابيح هالوجين أمامية وخلفية بمبة وضبط مستوى يدوي؛ عجلة قيادة متعددة الوظائف؛ نوافذ كهربائية؛ 4 سماعات و2 تويتر مع AM/FM وMP3 وUSB وبلوتوث؛ تكييف يدوي بمخارج خلفية؛ مرآة داخلية يدوية؛ مقاعد قماش؛ حامل أكواب ومخرج 12 فولت أمامي وخلفي؛ ريموت؛ مرايا جانبية كهربائية بإشارات؛ جنوط 15 بوصة بأغطية عجلات",
           "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "ABS + EBD AIR BAGS"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p3 VEHICLE table, ACTIVE column: ABS+EBD, Airbags Driver+Passenger, Antitheft Immobilizer, EPS, Steering Column Tilt, Headlamp Halogen, Rear Lamp Bulb, Headlamp Leveling Manual, Multi Function Steering Wheel, Electric Windows, Audio 4 speakers + 2 twitters, AM/FM+MP3+USB+Bluetooth, Air Conditioner Manual, Rear AC Outlets, Inside Rear View Mirror Manual, Seat Material Fabric, Cup Holder, 12V Socket Front & Rear, Wireless Door Lock With Key, Outside Mirrors With Turn Signal Lamps, Wheel Size 185/65 R15 Wheel Cap."
         }
       ]
     },
@@ -237,10 +237,10 @@
       ],
       "equipment": [
         {
-          "value": "وسادتان هوائيتان وABS وEBD",
+          "value": "وسادتان هوائيتان أماميتان وABS وEBD وإيموبليزر؛ EPS وعمود توجيه قابل للإمالة؛ مصابيح LED أمامية وخلفية بضبط مستوى تلقائي وDRL ومصابيح ضباب LED؛ عجلة قيادة جلد متعددة الوظائف؛ زر تشغيل وإيقاف المحرك ودخول بدون مفتاح؛ نوافذ كهربائية؛ شاشة 7 بوصات باللمس مع Apple CarPlay وAndroid Auto وكاميرا خلفية وشاشة معلومات ملونة؛ 4 سماعات و2 تويتر مع AM/FM وMP3 وUSB وبلوتوث؛ تكييف أوتوماتيكي بمخارج خلفية؛ مرآة داخلية أوتوماتيكية؛ مقاعد جلد بتعديل ارتفاع مقعد السائق؛ حامل نظارات وحاجب شمس خلفي وحامل أكواب ومخرج 12 فولت أمامي وخلفي؛ مثبت سرعة؛ مرايا جانبية كهربائية بإشارات وبضم كهربائي؛ حساسات ركن خلفية؛ ريموت؛ جنوط رياضية 16 بوصة",
           "source_url": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "ABS + EBD AIR BAGS"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p3 VEHICLE table, SMART column: adds LED headlamps, LED rear lamps, Auto headlamp leveling, Daytime Running Light, LED front fog lamps, Start/Stop Engine, 7-inch touch screen, Apple CarPlay & Android Auto, Rear View Camera, colour multi-information display, Automatic air conditioner, Automatic inside mirror, Leather seats, Sunglasses holder, Driver seat up/down adjustment, Rear sunshade, Leather steering wheel, Cruise Control, Keyless Smart Entry, Electric Folding Mirrors, Rear Parking Sensors, 195/55 R16 Sport Rims."
         }
       ]
     }

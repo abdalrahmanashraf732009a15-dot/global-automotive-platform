@@ -751,6 +751,14 @@ export interface VContentLevelViolations {
   vehicle_configuration_id: string | null;
 }
 
+export interface VdvInternalApprovalContext {
+  actor_id: string;
+  backend_pid: number;
+  confidence: number;
+  record_id: string;
+  table_name: string;
+}
+
 export interface Vehicle3dModels {
   created_at: Generated<Timestamp>;
   generation_id: string;
@@ -953,6 +961,7 @@ export interface DB {
   user_vehicles: UserVehicles;
   users: Users;
   v_content_level_violations: VContentLevelViolations;
+  'vdv_internal.approval_context': VdvInternalApprovalContext;
   vehicle_3d_models: Vehicle3dModels;
   vehicle_configurations: VehicleConfigurations;
   vehicle_customization_slots: VehicleCustomizationSlots;

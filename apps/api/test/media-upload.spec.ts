@@ -292,10 +292,10 @@ describe('media upload with licence evidence', () => {
     const adminUser = await p.query<{ id: string }>(
       `SELECT id FROM users WHERE email = 'j4-admin@example.test'`,
     );
-    await p.query(
-      `UPDATE asset_licenses SET verification_status = 'verified', verified_by = $2, verified_at = now() WHERE id = $1`,
-      [licenseId, adminUser.rows[0].id],
-    );
+    await p.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      licenseId,
+      adminUser.rows[0].id,
+    ]);
     await p.query(`UPDATE media_assets SET status = 'published' WHERE id = $1`, [mediaAssetId]);
     await p.query(`UPDATE vehicle_images SET status = 'published' WHERE media_asset_id = $1`, [
       mediaAssetId,

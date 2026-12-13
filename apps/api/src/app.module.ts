@@ -42,6 +42,7 @@ import { MarketplaceModule } from './marketplace/marketplace.module';
 import { MediaModule } from './media/media.module';
 import { PartsModule } from './parts/parts.module';
 import { UsersModule } from './users/users.module';
+import { VdvModule } from './vdv/vdv.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
 
 @Module({})
@@ -71,6 +72,7 @@ export class AppModule {
         AdminModule,
         UsersModule,
         VehiclesModule,
+        VdvModule,
         MediaModule,
         LicensesModule,
         HealthModule,

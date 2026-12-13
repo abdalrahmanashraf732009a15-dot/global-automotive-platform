@@ -52,14 +52,27 @@ The image is NOT public yet. It appears on `/vehicles/:id` only after an admin
 verifies the licence and publishes the rows (SQL below), because the public read
 path drops anything whose licence is not `license_is_approved()`.
 
-## Publishing an uploaded image (admin, via SQL until J5 ships an endpoint)
+## Publishing an uploaded image (authorized admin, via SQL)
+
+Review the evidence and supply a recorded confidence score from 90 to 100, the
+reviewer's user UUID, and the reason. `public.fn_approve_verified` is the only
+supported write path to `verified`. It rejects missing or insufficient confidence;
+a direct write to `verification_status = 'verified'` is not an approval path.
+In `psql`, bind the variables below to the reviewed values and IDs before running
+this transaction. `ON_ERROR_STOP` makes the script stop if approval fails.
 
 ```sql
-UPDATE asset_licenses SET verification_status = 'verified',
-       verified_by = '<admin-user-uuid>', verified_at = now()
- WHERE id = '<licenseId>';
-UPDATE media_assets SET status = 'published' WHERE id = '<mediaAssetId>';
-UPDATE vehicle_images SET status = 'published' WHERE media_asset_id = '<mediaAssetId>';
+\set ON_ERROR_STOP on
+BEGIN;
+SELECT public.fn_approve_verified(
+  'asset_licenses', :'license_id'::uuid, :'confidence'::integer,
+  :'reviewer_id'::uuid, :'reason'
+);
+UPDATE media_assets SET status = 'published'
+  WHERE id = :'media_asset_id'::uuid AND license_id = :'license_id'::uuid;
+UPDATE vehicle_images SET status = 'published'
+  WHERE media_asset_id = :'media_asset_id'::uuid AND license_id = :'license_id'::uuid;
+COMMIT;
 ```
 
 The vehicle's effective `contentLevel` then rises to 2 automatically (the API

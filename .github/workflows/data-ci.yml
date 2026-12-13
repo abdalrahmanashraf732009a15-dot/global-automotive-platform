@@ -1,0 +1,56 @@
+name: Data CI
+
+# Data invariants that a migration alone cannot keep: a source with no URL, a
+# row marked verified with no attribution, and the append-only audit trail. Runs
+# against a throwaway postgres:16 database with every migration and the seed
+# applied, so it checks the data the catalogue actually ships with.
+#
+# Path-scoped on purpose: a change to the data, the migrations, an ingestion or
+# verification script, or the gate itself is what can move these invariants.
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'packages/db/migrations/**'
+      - 'scripts/ingestion/**'
+      - 'scripts/vdv/**'
+      - 'scripts/ci/validate-data.ts'
+  push:
+    branches: [feat/vision-phase-a]
+
+concurrency:
+  group: data-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: vision_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d vision_test" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/vision_test
+    steps:
+      - uses: actions/checkout@v4
+      # The repo pins pnpm 10.9.0 in package.json's packageManager field; the
+      # version is repeated here so the gate cannot drift from the lockfile.
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.9.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # Real script names from package.json: db:migrate:deploy -> @gap/db
+      # migrate:up (node-pg-migrate), db:seed -> @gap/db seed (tsx src/seed.ts).
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: pnpm dlx tsx scripts/ci/validate-data.ts

@@ -1,18 +1,20 @@
 # M1 WP7 — 3D asset optimizer
 
-Status: implemented on `feat/m1-wp7-3d-optimizer`, opened as a draft pull request (#188) against
+Status: implemented on `feat/m1-wp7-3d-optimizer`, draft pull request #188 against
 `feat/vision-phase-a`. No merge, no `main`, no tag, no force push. The source GLBs are only ever
 read.
 
 ## What is in the branch
 
-| file                               | what it is                                                                         |
-| ---------------------------------- | ---------------------------------------------------------------------------------- |
-| `scripts/3d/optimize_glb.py`       | The optimizer: import, Decimate, Draco export, image passthrough, re-import check. |
-| `scripts/3d/README.md`             | Usage, options, the rules it enforces, the measured table, the caveats.            |
-| `scripts/3d/optimize-results.json` | Every measured run, 12 files at two settings, with the post-run re-import check.   |
-| `.github/workflows/3d-ci.yml`      | The smoke test and the four artifact uploads described below.                      |
-| `docs/reports/evidence/wp7/`       | The raw run logs, the `@gltf-transform` re-read log and the sha256 manifest.       |
+| file                                      | what it is                                                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/3d/optimize_glb.py`              | The optimizer: import, Decimate, Draco export, image passthrough, re-import check.                                                         |
+| `scripts/3d/artifacts_summary.py`         | Turns a run's outputs into the record below: sizes, sha256, image share, reduction against what is possible.                               |
+| `scripts/3d/check_target.py`              | Reads that record and fails when a model misses the target.                                                                                |
+| `docs/reports/wp7-artifacts-summary.json` | The committed record of the run named inside it. The reference for every number in this report.                                            |
+| `docs/reports/evidence/wp7/`              | Raw logs: the four default runs, the `--ratio 0.25` run, the Blender 4.2.10 attempt, the `@gltf-transform` re-read, and a sha256 manifest. |
+| `.github/workflows/3d-ci.yml`             | Smoke gate, the four-model run, the artifacts and the target gate.                                                                         |
+| `scripts/3d/README.md`                    | Usage, options, the rules it enforces, the caveats.                                                                                        |
 
 ## The four models: the reviewer's names and the files that exist
 
@@ -28,9 +30,8 @@ names; the four studio vehicles that do exist were used:
 | `test-sports`   | `test_sport_001`    | `test_sport_001.high/medium/low.glb` |
 | `test-suv-02`   | `test_suv_001`      | `test_suv_001.high/medium/low.glb`   |
 
-`StudioViewer.tsx` names the same four (`type ModelId = 'coupe' | 'suv' | 'test_sport_001' |
-'test_suv_001'`). The studio's model registry is `apps/web/public/models/asset_manifest.json`;
-`apps/web/src/data/3d/models.json` does not exist on either branch.
+`StudioViewer.tsx` names the same four. There is no `apps/web/src/data/3d/models.json` on either
+branch; the registry is `apps/web/public/models/asset_manifest.json`.
 
 ## Running it
 
@@ -38,128 +39,149 @@ names; the four studio vehicles that do exist were used:
 blender --background --python scripts/3d/optimize_glb.py -- in.glb out-optimized.glb
 ```
 
-Blender 5.3.1 was used (official tarball, sha256
-`32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe`, run headless). Blender
-4.2.10 LTS was tried first and refused these files at import:
-`Extension EXT_meshopt_compression is not available on this addon version`. The script itself runs
-on Blender 3.6 and newer; 5.2+ is what these particular assets need.
+The numbers below were produced with **Blender 5.3.1** (official tarball, sha256
+`32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe`, headless). **Blender 4.2.10
+LTS fails on these assets**: the import stops with
+`Extension EXT_meshopt_compression is not available on this addon version`. The full attempt,
+including the traceback and the same command succeeding on 5.3.1, is in
+`docs/reports/evidence/wp7/blender-4.2.10-attempt.log`. The script itself runs on Blender 3.6 and
+newer; 5.2+ is the first version that can read `EXT_meshopt_compression`.
 
-## Numbers
+## The criterion: the most reduction possible without touching the images
 
-Default settings, `--ratio 0.5 --draco-level 6`:
+For every file:
 
-| file                        | before (bytes) | after (bytes) |   saved |        triangles |
-| --------------------------- | -------------: | ------------: | ------: | ---------------: |
-| `coupe.high.glb`            |      2,053,300 |     1,412,004 |  31.23% | 36,178 -> 18,085 |
-| `coupe.medium.glb`          |        794,132 |       471,784 |  40.59% |  13,233 -> 6,610 |
-| `coupe.low.glb`             |        360,840 |       179,124 |  50.36% |   5,438 -> 2,716 |
-| `suv.high.glb`              |        564,408 |       391,940 |  30.56% |   7,950 -> 3,975 |
-| `suv.medium.glb`            |        368,960 |       281,204 |  23.78% |   2,921 -> 1,460 |
-| `suv.low.glb`               |        176,004 |       108,076 |  38.59% |   2,084 -> 1,041 |
-| `test_sport_001.high.glb`   |         13,944 |        14,932 |  -7.09% |     1,940 -> 970 |
-| `test_sport_001.medium.glb` |         11,668 |        13,152 | -12.72% |     1,140 -> 570 |
-| `test_sport_001.low.glb`    |         10,360 |        11,900 | -14.86% |       644 -> 322 |
-| `test_suv_001.high.glb`     |         13,904 |        14,928 |  -7.36% |     1,940 -> 970 |
-| `test_suv_001.medium.glb`   |         11,656 |        13,056 | -12.01% |     1,140 -> 570 |
-| `test_suv_001.low.glb`      |         10,352 |        11,904 | -14.99% |       644 -> 322 |
+- `reduction_pct = (1 - size_after / size_before) * 100`
+- `images_size` = the bytes of the embedded images in the source GLB
+- `geometry_size = size_before - images_size` (geometry, JSON and every other non-image byte)
+- `reduction_possible = (geometry_size * 0.5) / size_before * 100`
+- `meets_target = reduction_pct >= reduction_possible * 0.9`
 
-### Verification status of these numbers
+Per model, from `docs/reports/wp7-artifacts-summary.json` (headline LOD `high`; every LOD is under
+each model's `lods` array in the JSON):
+
+| model            | size_before | size_after | reduction_pct | images_size | geometry_size | reduction_possible | needed (90%) | meets_target |
+| ---------------- | ----------: | ---------: | ------------: | ----------: | ------------: | -----------------: | -----------: | :----------: |
+| `coupe`          |   2,053,300 |  1,412,032 |        31.23% |   1,193,530 |       859,770 |             20.94% |       18.85% |     yes      |
+| `suv`            |     564,408 |    391,956 |        30.55% |     340,788 |       223,620 |             19.81% |       17.83% |     yes      |
+| `test_sport_001` |      13,944 |     14,932 |        -7.09% |           0 |        13,944 |              50.0% |       45.00% |    **no**    |
+| `test_suv_001`   |      13,904 |     14,928 |        -7.36% |           0 |        13,904 |              50.0% |       45.00% |    **no**    |
+
+Two of the four meet the target. `coupe` and `suv` clear it comfortably: the file shrinks by about
+31% while the most that was available to win back was about 21%.
+
+The other two cannot reach it, and the reason is arithmetic rather than tuning. `test_sport_001`
+and `test_suv_001` are 10-14 KB files with no textures at all, so `reduction_possible` is 50%: the
+target asks for a 45% smaller file. Their JSON chunk alone is 7.8 KB of a 13.9 KB file, and
+Blender's round trip writes a slightly larger JSON and splits some primitives, so the floor is
+above the target. At `--ratio 0.25` the same two files do get smaller (8.43% and 8.00%) but still
+not by 45%. The target as written cannot be met for them by any Blender-based optimizer that keeps
+the scene graph intact.
+
+The **`Reduction target (per model)`** job in `3d-ci.yml` runs `check_target.py` on the record and
+is therefore red for those two models. That is deliberate: a gate that passes a missed target
+would be worse than no gate. If the criterion should treat the two procedural vehicles as exempt,
+that is a decision for the owner, not for the workflow.
+
+## Numbers, from the logs
+
+Default settings, `--ratio 0.5 --draco-level 6`. Every row is the `optimize_glb:` line the script
+printed; the source is `docs/reports/evidence/wp7/optimize-<model>.log`.
+
+| file                        | before (bytes) | after (bytes) | reduction |        triangles |
+| --------------------------- | -------------: | ------------: | --------: | ---------------: |
+| `coupe.high.glb`            |      2,053,300 |     1,412,004 |    31.23% | 36,178 -> 18,085 |
+| `coupe.medium.glb`          |        794,132 |       471,784 |    40.59% |  13,233 -> 6,610 |
+| `coupe.low.glb`             |        360,840 |       179,124 |    50.36% |   5,438 -> 2,716 |
+| `suv.high.glb`              |        564,408 |       391,940 |    30.56% |   7,950 -> 3,975 |
+| `suv.medium.glb`            |        368,960 |       281,204 |    23.78% |   2,921 -> 1,460 |
+| `suv.low.glb`               |        176,004 |       108,076 |    38.59% |   2,084 -> 1,041 |
+| `test_sport_001.high.glb`   |         13,944 |        14,932 |    -7.09% |     1,940 -> 970 |
+| `test_sport_001.medium.glb` |         11,668 |        13,152 |   -12.72% |     1,140 -> 570 |
+| `test_sport_001.low.glb`    |         10,360 |        11,900 |   -14.86% |       644 -> 322 |
+| `test_suv_001.high.glb`     |         13,904 |        14,928 |    -7.36% |     1,940 -> 970 |
+| `test_suv_001.medium.glb`   |         11,656 |        13,056 |   -12.01% |     1,140 -> 570 |
+| `test_suv_001.low.glb`      |         10,352 |        11,904 |   -14.99% |       644 -> 322 |
+
+Aggressive run, `--ratio 0.25 --draco-level 7`, from
+`docs/reports/evidence/wp7/ratio-0.25.log`:
+
+| file                        | before (bytes) | after (bytes) | reduction |       triangles |
+| --------------------------- | -------------: | ------------: | --------: | --------------: |
+| `coupe.high.glb`            |      2,053,300 |     1,349,860 |    34.26% | 36,178 -> 9,040 |
+| `coupe.medium.glb`          |        794,132 |       440,612 |    44.52% | 13,233 -> 3,301 |
+| `coupe.low.glb`             |        360,840 |       161,196 |    55.33% |  5,438 -> 1,357 |
+| `suv.high.glb`              |        564,408 |       369,348 |    34.56% |  7,950 -> 1,986 |
+| `suv.medium.glb`            |        368,960 |       271,408 |    26.44% |    2,921 -> 730 |
+| `suv.low.glb`               |        176,004 |       100,480 |    42.91% |    2,084 -> 520 |
+| `test_sport_001.high.glb`   |         13,944 |        12,768 |     8.43% |    1,940 -> 484 |
+| `test_sport_001.medium.glb` |         11,668 |        11,896 |    -1.95% |    1,140 -> 284 |
+| `test_sport_001.low.glb`    |         10,360 |        11,140 |    -7.53% |      644 -> 160 |
+| `test_suv_001.high.glb`     |         13,904 |        12,792 |      8.0% |    1,940 -> 484 |
+| `test_suv_001.medium.glb`   |         11,656 |        11,772 |     -1.0% |    1,140 -> 284 |
+| `test_suv_001.low.glb`      |         10,352 |        11,112 |    -7.34% |      644 -> 160 |
+
+## Verification status
 
 - **before**: verified. Those are the files in the repository, unmodified; their sha256 is in
   `docs/reports/evidence/wp7/sha256-manifest.txt`.
-- **after**: measured on Blender 5.3.1. The raw output of every run is in
-  `docs/reports/evidence/wp7/optimize-<model>.log`, one file per model, all three LODs, with the
-  before and after byte counts, the percentage and the triangle counts printed by the script.
-- **checked against the uploaded artifacts**: the workflow on this branch uploads
-  `glb-optimized-coupe`, `glb-optimized-suv`, `glb-optimized-test_sport_001` and
-  `glb-optimized-test_suv_001` (three LODs each), plus `glb-optimized-smoke-coupe` from the smoke
-  job. On the first completed run of that workflow the artifacts were downloaded and compared with
-  the table: ten of the twelve files matched byte for byte, and `coupe.high` came out 28 bytes
-  larger on the runner and `suv.high` 16 bytes larger. A few vertices collapse differently on a
-  different CPU, which is worth at most 0.01 percentage points of saving (`suv.high` 30.55%
-  against 30.56%) and 28 bytes of 1.4 MB. The run id is in the pull request conversation.
-
-The table above stays the reference for the sizes; the artifacts are the files a reviewer can
-open, and the difference between them is that handful of vertices.
-
-## Why the 50% target is not met on most files
-
-The order forbids touching images. On the two Stage 02 vehicles the embedded WebP textures are the
-larger part of the file, and that caps what any geometry work can save:
-`100 * (1 - texture bytes / file size)`.
-
-| file               | texture bytes in source | share of source | best possible saving, textures untouched |
-| ------------------ | ----------------------: | --------------: | ---------------------------------------: |
-| `coupe.high.glb`   |               1,193,530 |           58.1% |                                   41.87% |
-| `coupe.medium.glb` |                 362,528 |           45.7% |                                   54.35% |
-| `coupe.low.glb`    |                 111,462 |           30.9% |                                   69.11% |
-| `suv.high.glb`     |                 340,788 |           60.4% |                                   39.62% |
-| `suv.medium.glb`   |                 253,694 |           68.8% |                                   31.24% |
-| `suv.low.glb`      |                  85,582 |           48.6% |                                   51.37% |
-
-For `coupe.high`, `suv.high` and `suv.medium` the ceiling is under 50%, so the target cannot be
-reached there by any setting while images stay untouched. On the textured files the geometry
-itself shrinks much more than the file does: `coupe.high` loses about 76% of its non-texture
-bytes. At `--ratio 0.25 --draco-level 7` the same four models reach coupe.low 55.33%, coupe.medium
-44.52%, suv.low 42.91%, coupe.high 34.26%, suv.high 34.56%, suv.medium 26.44%.
-
-The two procedural test vehicles (`test_sport_001`, `test_suv_001`) are 10-14 KB files with no
-textures at all, and their source JSON chunk alone is 7.8 KB. Blender's round trip writes a
-slightly larger JSON and splits some primitives, so those six files come out 7-15% larger at
-`--ratio 0.5`. They are already as small as the format allows; that is a property of the assets,
-not a bug in the optimizer.
-
-This is the one decision the owner still has to make: keep images untouched and measure the
-geometry (or set a per-file target), or allow texture work, which the current order forbids.
+- **after**: the artifacts. `docs/reports/wp7-artifacts-summary.json` records `sha256_after` for
+  every LOD of every model, taken from the artifacts of the run named in its `run_id` and
+  `artifacts_url` fields. Download an artifact, run `sha256sum` on a file, and it matches the
+  record; the sizes in the record are the artifact sizes, not a local measurement.
+- The workflow regenerates that same record on every run, uploads it as the `wp7-artifacts-summary`
+  artifact and prints it in the step summary, so a later run's numbers are checkable the same way.
 
 ## Images are not touched
 
 Blender's exporter copies a packed original through unchanged in most cases, but a picture that
-one material uses as colour and another uses as data is split in two, and the copy comes back
-re-encoded as PNG — 642,306 bytes instead of the source's 52,006 on `coupe`. The script's
-passthrough step rewrites every image payload with the byte-identical source bytes and re-reads
-the file to prove it; if any image cannot be matched the run exits 4 rather than ship a re-encoded
-texture. Every run recorded `images_unmapped: 0`, and every output carries only `image/webp`, the
-same as its source. No AVIF or WebP conversion, no resize, no dropped texture.
+one material uses as colour and another uses as data is split in two and the copy comes back
+re-encoded as PNG — 642,306 bytes instead of the source's 52,006 on `coupe`. The passthrough step
+rewrites every image payload with the byte-identical source bytes and re-reads the file to prove
+it; if any image cannot be matched the run exits 4 rather than ship a re-encoded texture. Every run
+recorded `images_unmapped: 0`, and every output carries only `image/webp`, the same as its source.
+No AVIF or WebP conversion, no resize, no dropped texture.
 
 ## Independent re-read of the outputs
 
-The optimized files were re-read outside Blender with `@gltf-transform/core` 4.5.1 and
-`draco3dgltf` 1.5.9 (Node 22.24.0): all twelve parse, the Draco meshes decode, the textures are
-`image/webp`, and the triangle counts match the optimizer's. Log:
-`docs/reports/evidence/wp7/gltf-transform-check.log`. Three rows differ by one to three triangles
-(`coupe.low` 2,703 against 2,716, `coupe.medium` 6,609 against 6,610, `suv.low` 1,038 against
-1,041) because glTF-Transform counts index count / 3 while Blender counts the triangulated
-polygons it wrote; the log carries both readings.
+Outside Blender, with `@gltf-transform/core` 4.5.1 and `draco3dgltf` 1.5.9 on Node 22.24.0: all
+twelve files parse, the Draco meshes decode, the textures are `image/webp`, and the triangle counts
+match the optimizer's. Log: `docs/reports/evidence/wp7/gltf-transform-check.log`. Three rows differ
+by one to three triangles (`coupe.low` 2,703 against 2,716, `coupe.medium` 6,609 against 6,610,
+`suv.low` 1,038 against 1,041) because glTF-Transform counts index count / 3 while Blender counts
+the triangulated polygons it wrote; the log carries both readings.
 
 ## CI
 
 `.github/workflows/3d-ci.yml` runs on `pull_request`, on pushes to `main` and `feat/vision-phase-a`,
-and on demand:
+and on demand. Every `run:` block starts with `set -euo pipefail`.
 
-- **`Optimizer smoke (coupe)`** runs the optimizer on `apps/web/public/models/coupe.high.glb` with
-  `--min-saving 1`, so the job fails unless the output really is smaller than the input, and
-  uploads `glb-optimized-smoke-coupe`.
-- **`Optimize the four studio vehicles`** runs all twelve files in one job and uploads one artifact
-  per model with all three LODs. This job deliberately has no size gate: two of the four vehicles
-  are already smaller than a round trip through Blender can make them, and a gate there would
-  demand a false result. Its step summary prints the before and after numbers.
+- **`Optimizer smoke (coupe)`**: optimizes `coupe.high.glb` with `--min-saving 1`, so the job fails
+  unless the output really is smaller than the input. Uploads `glb-optimized-smoke-coupe`.
+- **`Optimize the four studio vehicles`**: runs all twelve files. A model that fails stops the step,
+  so the job fails; nothing is skipped quietly. Then `artifacts_summary.py` writes the record and
+  `--expect docs/reports/wp7-artifacts-summary.json` refuses any output that is missing or larger
+  than its recorded size (1% plus 64 bytes of slack for a different CPU). Only then are the four
+  artifacts uploaded, each with `if-no-files-found: error`.
+- **`Reduction target (per model)`**: downloads the record and runs `check_target.py`; red while a
+  model misses the target.
 
-Blender is pinned by sha256 and downloaded from the official site with two mirrors behind it; every
-URL is checked against that hash before use, and the tarball is cached between runs. The workflow
-touches nothing else in the repository and needs no dependency install.
+Blender is pinned by sha256 and downloaded from the official site with two mirrors behind it. The
+hash is checked on every path, including a cache hit: the cache only ever stores the tarball, and
+the verify step runs whether it was just downloaded or restored.
 
 ## Deviations
 
-1. **The 50% floor is not met on 11 of 12 files, and on three of them it is arithmetically out of
-   reach** while images stay untouched (see above).
-2. **The two procedural test vehicles grow.** Explained above; they are already compressed.
+1. **The target is met on 2 of 4 models.** Explained above; the two procedural vehicles cannot
+   reach it without changing the criterion or the assets.
+2. **The `Reduction target (per model)` job is red** because of those two models. The artifacts job
+   and the smoke job are green, and the five required checks are unaffected.
 3. **The reviewer's model names do not exist in the repository.** Mapped, not invented, above.
-4. **Blender 5.3.1, not 3.6.** 4.2.10 LTS fails at import on `EXT_meshopt_compression`; 5.2+ is the
-   first version that reads it.
+4. **Blender 5.3.1, not 3.6.** 4.2.10 LTS fails at import on `EXT_meshopt_compression`; the log is
+   in the evidence directory.
 5. **No optimized GLB is committed to `apps/web/public/models/`.** `gen-asset-manifest.mjs`
    regenerates `asset_manifest.json` from that directory in CI and the LOD budget gate reads it, so
-   adding files there would turn the Lint job red. The files travel as CI artifacts instead.
+   adding files there would turn the Lint job red. The files travel as CI artifacts.
 6. **Draco needs a decoder in the app.** `apps/web/src/lib/glb-loader.ts` builds a plain
    `GLTFLoader` with no `DRACOLoader`, so an optimized file cannot be served as-is until the loader
    registers one.

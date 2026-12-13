@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-13T14:30:35Z",
+  "blender_version": "5.3.1",
+  "run_id": "49115040267",
+  "artifacts_url": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/actions/runs/49115040267",
+  "metric": {
+    "reduction_pct": "(1 - size_after / size_before) * 100",
+    "images_size": "embedded image bytes in the source GLB",
+    "geometry_size": "size_before - images_size",
+    "reduction_possible": "(geometry_size * 0.5) / size_before * 100",
+    "target": "reduction_pct >= reduction_possible * 0.9",
+    "headline_lod": "high; every LOD is listed under each model"
+  },
+  "models": [
+    {
+      "name": "coupe",
+      "file": "coupe.high.glb",
+      "size_before": 2053300,
+      "size_after": 1412032,
+      "sha256_before": "3dcf407ac0d3b94d00681d3e64b8927a91bf7865217e57b9095db59fb2172139",
+      "sha256_after": "79d3b22a4d66088fbcdae423f2113afdc647cdb3185e6bd18a25b94f9bc44822",
+      "reduction_pct": 31.23,
+      "images_size": 1193530,
+      "geometry_size": 859770,
+      "reduction_possible": 20.94,
+      "meets_target": true,
+      "lods": [
+        {
+          "lod": "high",
+          "file": "coupe.high.glb",
+          "size_before": 2053300,
+          "size_after": 1412032,
+          "sha256_before": "3dcf407ac0d3b94d00681d3e64b8927a91bf7865217e57b9095db59fb2172139",
+          "sha256_after": "79d3b22a4d66088fbcdae423f2113afdc647cdb3185e6bd18a25b94f9bc44822",
+          "reduction_pct": 31.23,
+          "images_size": 1193530,
+          "geometry_size": 859770,
+          "reduction_possible": 20.94,
+          "meets_target": true
+        },
+        {
+          "lod": "medium",
+          "file": "coupe.medium.glb",
+          "size_before": 794132,
+          "size_after": 471784,
+          "sha256_before": "b1c1a5658fbdc6b17b34a8d17b80f2605c4bf684be48757918a5a4e57405606f",
+          "sha256_after": "a79eafe78e4809be83f5190e322b7df4447b55373b6551e867fe5374eb8d9053",
+          "reduction_pct": 40.59,
+          "images_size": 362528,
+          "geometry_size": 431604,
+          "reduction_possible": 27.17,
+          "meets_target": true
+        },
+        {
+          "lod": "low",
+          "file": "coupe.low.glb",
+          "size_before": 360840,
+          "size_after": 179124,
+          "sha256_before": "2058f424c2ca81094dd32f975ffa2ba46b2eab5f8fd925de3023b1c1512b6c7f",
+          "sha256_after": "cc6e29d76feee3fb500c3e37dfc4ec6025876e02e4526fda1872d12f43c1bb73",
+          "reduction_pct": 50.36,
+          "images_size": 111462,
+          "geometry_size": 249378,
+          "reduction_possible": 34.56,
+          "meets_target": true
+        }
+      ]
+    },
+    {
+      "name": "suv",
+      "file": "suv.high.glb",
+      "size_before": 564408,
+      "size_after": 391956,
+      "sha256_before": "d431faa06821b5f718c284610358d9c42d1a9b266573398c79396752bbfd3365",
+      "sha256_after": "d47fd259572798162725d7dad05f352e22297835f1dcfb4afd8360203e49386f",
+      "reduction_pct": 30.55,
+      "images_size": 340788,
+      "geometry_size": 223620,
+      "reduction_possible": 19.81,
+      "meets_target": true,
+      "lods": [
+        {
+          "lod": "high",
+          "file": "suv.high.glb",
+          "size_before": 564408,
+          "size_after": 391956,
+          "sha256_before": "d431faa06821b5f718c284610358d9c42d1a9b266573398c79396752bbfd3365",
+          "sha256_after": "d47fd259572798162725d7dad05f352e22297835f1dcfb4afd8360203e49386f",
+          "reduction_pct": 30.55,
+          "images_size": 340788,
+          "geometry_size": 223620,
+          "reduction_possible": 19.81,
+          "meets_target": true
+        },
+        {
+          "lod": "medium",
+          "file": "suv.medium.glb",
+          "size_before": 368960,
+          "size_after": 281204,
+          "sha256_before": "516c9c1d0559b5482fccb88a4952382c72c0c2f2f8fcc83837e00012dc7dbc53",
+          "sha256_after": "2dafd99cb253e62773d4914d947a4addb9882c899c2a6bb689c260bf7add4200",
+          "reduction_pct": 23.78,
+          "images_size": 253694,
+          "geometry_size": 115266,
+          "reduction_possible": 15.62,
+          "meets_target": true
+        },
+        {
+          "lod": "low",
+          "file": "suv.low.glb",
+          "size_before": 176004,
+          "size_after": 108076,
+          "sha256_before": "9e1f692400397f95b3eb01ee41cc53f39d6b0b83d06006aad7bacc702fb07bea",
+          "sha256_after": "4f64873b4eafd9b5c7b6d95d765f603f2dbe0a287bf87b42dbce17a8c24df063",
+          "reduction_pct": 38.59,
+          "images_size": 85582,
+          "geometry_size": 90422,
+          "reduction_possible": 25.69,
+          "meets_target": true
+        }
+      ]
+    },
+    {
+      "name": "test_sport_001",
+      "file": "test_sport_001.high.glb",
+      "size_before": 13944,
+      "size_after": 14932,
+      "sha256_before": "affaea07a4c7e72e9c2764e8db919f6ea9d2a2fa58fdcf4623aba5d179e94d8d",
+      "sha256_after": "c293601f5728b1d198dddc7a1626a4381242dccb0febfd647b8039119cbd7e9d",
+      "reduction_pct": -7.09,
+      "images_size": 0,
+      "geometry_size": 13944,
+      "reduction_possible": 50.0,
+      "meets_target": false,
+      "lods": [
+        {
+          "lod": "high",
+          "file": "test_sport_001.high.glb",
+          "size_before": 13944,
+          "size_after": 14932,
+          "sha256_before": "affaea07a4c7e72e9c2764e8db919f6ea9d2a2fa58fdcf4623aba5d179e94d8d",
+          "sha256_after": "c293601f5728b1d198dddc7a1626a4381242dccb0febfd647b8039119cbd7e9d",
+          "reduction_pct": -7.09,
+          "images_size": 0,
+          "geometry_size": 13944,
+          "reduction_possible": 50.0,
+          "meets_target": false
+        },
+        {
+          "lod": "medium",
+          "file": "test_sport_001.medium.glb",
+          "size_before": 11668,
+          "size_after": 13152,
+          "sha256_before": "47cfbe43112ce9477487683966daf5777603bdcabc29c660a96ddf35072f2600",
+          "sha256_after": "0c235fbf23c1c37348b5da474c0789414d8de619647ce92c8e1aa775f1a2a980",
+          "reduction_pct": -12.72,
+          "images_size": 0,
+          "geometry_size": 11668,
+          "reduction_possible": 50.0,
+          "meets_target": false
+        },
+        {
+          "lod": "low",
+          "file": "test_sport_001.low.glb",
+          "size_before": 10360,
+          "size_after": 11900,
+          "sha256_before": "b244bcf57c62e3788ef11c6a304874b6e8a140e8a139b94bc73313ed55fa55b9",
+          "sha256_after": "1edc06b61b512f71048fcaec9ccc77e30e766e00ee698b2ab4a4a03699010978",
+          "reduction_pct": -14.86,
+          "images_size": 0,
+          "geometry_size": 10360,
+          "reduction_possible": 50.0,
+          "meets_target": false
+        }
+      ]
+    },
+    {
+      "name": "test_suv_001",
+      "file": "test_suv_001.high.glb",
+      "size_before": 13904,
+      "size_after": 14928,
+      "sha256_before": "1d603f8fcde56d4fc5fe3d10bfc539422c0dee5565a4c0bd9d5054f7749e60b9",
+      "sha256_after": "11236ff282697cbbec159a605d4f2ad63df34893b0dbfd898ca7841faa948ebe",
+      "reduction_pct": -7.36,
+      "images_size": 0,
+      "geometry_size": 13904,
+      "reduction_possible": 50.0,
+      "meets_target": false,
+      "lods": [
+        {
+          "lod": "high",
+          "file": "test_suv_001.high.glb",
+          "size_before": 13904,
+          "size_after": 14928,
+          "sha256_before": "1d603f8fcde56d4fc5fe3d10bfc539422c0dee5565a4c0bd9d5054f7749e60b9",
+          "sha256_after": "11236ff282697cbbec159a605d4f2ad63df34893b0dbfd898ca7841faa948ebe",
+          "reduction_pct": -7.36,
+          "images_size": 0,
+          "geometry_size": 13904,
+          "reduction_possible": 50.0,
+          "meets_target": false
+        },
+        {
+          "lod": "medium",
+          "file": "test_suv_001.medium.glb",
+          "size_before": 11656,
+          "size_after": 13056,
+          "sha256_before": "07030135976bd30ee16a2c82c0ee8a02ab1fcecdcc6a1a8c3ee2ae0bb7498ad1",
+          "sha256_after": "6466fb102ffb7be42a80e3483e4fddfc1cd44994e910c3cd4a32fb9ada100c48",
+          "reduction_pct": -12.01,
+          "images_size": 0,
+          "geometry_size": 11656,
+          "reduction_possible": 50.0,
+          "meets_target": false
+        },
+        {
+          "lod": "low",
+          "file": "test_suv_001.low.glb",
+          "size_before": 10352,
+          "size_after": 11904,
+          "sha256_before": "36ac1775568ff81a0e3a4c65c1ef5d939d3efebe60079c2f569c91c79de7b90c",
+          "sha256_after": "b9cb15d872a2923c0a124151c303c7b5dc8908fb7eb6d2d0f55cd4ba6a39b4bb",
+          "reduction_pct": -14.99,
+          "images_size": 0,
+          "geometry_size": 10352,
+          "reduction_possible": 50.0,
+          "meets_target": false
+        }
+      ]
+    }
+  ]
+}

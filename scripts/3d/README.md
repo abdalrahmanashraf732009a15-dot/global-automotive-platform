@@ -15,9 +15,11 @@ and then re-imports its own output as a validity check.
   repo are compressed with `EXT_meshopt_compression`, and Blender can only read
   that from **5.2** on. On 3.6-5.1 the import stops with
   `Extension EXT_meshopt_compression is not available on this addon version`.
-  Blender **4.2.10 LTS** was tried first and failed exactly there. The numbers
-  below were measured on **Blender 5.3.1** (official tarball from
-  download.blender.org, run headless on a 1 vCPU box).
+  Blender **4.2.10 LTS** was tried first and failed exactly there; the traceback
+  and the same command succeeding on 5.3.1 are in
+  `docs/reports/evidence/wp7/blender-4.2.10-attempt.log`. The numbers below were
+  measured on **Blender 5.3.1** (official tarball from download.blender.org, run
+  headless on a 1 vCPU box).
 - Nothing else: no `pip`, no add-on to enable, no network.
 
 ## Usage
@@ -136,44 +138,66 @@ each output in `docs/reports/evidence/wp7/sha256-manifest.txt`.
 - `Optimizer smoke (coupe)` optimizes `coupe.high.glb` with `--min-saving 1`, so
   the job fails unless the output really is smaller than the input, and uploads
   `glb-optimized-smoke-coupe`.
-- `Optimize the four studio vehicles` runs all twelve files in one job and uploads
-  one artifact per model (`glb-optimized-coupe`, `glb-optimized-suv`,
-  `glb-optimized-test_sport_001`, `glb-optimized-test_suv_001`), three LODs each.
-  That job has no size gate on purpose: two of the four vehicles are already
-  smaller than a round trip through Blender can make them, so a gate there would
-  demand a false result. Its step summary prints the before and after numbers.
+- `Optimize the four studio vehicles` runs all twelve files. A model that fails
+  stops the step, so the job fails instead of skipping it. `artifacts_summary.py`
+  then writes the run record and `--expect docs/reports/wp7-artifacts-summary.json`
+  refuses any output that is missing or larger than its recorded size. Only then
+  are the four artifacts uploaded (`glb-optimized-coupe`, `glb-optimized-suv`,
+  `glb-optimized-test_sport_001`, `glb-optimized-test_suv_001`, three LODs each),
+  plus the record itself as `wp7-artifacts-summary`.
+- `Reduction target (per model)` runs `check_target.py` on that record. It is red
+  while a model misses the target, which on today's assets means the two
+  procedural vehicles.
 
-Blender is pinned by sha256 and downloaded from the official site with two
-mirrors behind it; every URL is checked against that hash before use, and the
-tarball is cached between runs.
+Every `run:` block starts with `set -euo pipefail`. Blender is pinned by sha256
+and downloaded from the official site with two mirrors behind it; the hash is
+checked on every path, cache hit included.
 
-## Why most files miss a 50% target
+## The criterion: the most reduction possible without touching the images
 
-Two of the four vehicles carry their pictures inside the GLB, and those pictures
-are already WebP:
+Per file:
 
-| file               | texture bytes in source | share of source | best possible saving with textures untouched |
-| ------------------ | ----------------------: | --------------: | -------------------------------------------: |
-| `coupe.high.glb`   |               1,193,530 |           58.1% |                                       41.87% |
-| `coupe.medium.glb` |                 362,528 |           45.7% |                                       54.35% |
-| `coupe.low.glb`    |                 111,462 |           30.9% |                                       69.11% |
-| `suv.high.glb`     |                 340,788 |           60.4% |                                       39.62% |
-| `suv.medium.glb`   |                 253,694 |           68.8% |                                       31.24% |
-| `suv.low.glb`      |                  85,582 |           48.6% |                                       51.37% |
+- `reduction_pct = (1 - size_after / size_before) * 100`
+- `images_size` = the bytes of the embedded images in the source GLB
+- `geometry_size = size_before - images_size`
+- `reduction_possible = (geometry_size * 0.5) / size_before * 100`
+- the target is `reduction_pct >= reduction_possible * 0.9`
+
+`scripts/3d/artifacts_summary.py` computes all of it for a directory of optimized
+files and writes the record in `docs/reports/wp7-artifacts-summary.json`;
+`scripts/3d/check_target.py` turns that record into a pass or a failure.
+
+On the four studio vehicles, at `--ratio 0.5`:
+
+| model            | reduction | possible | needed (90%) | target |
+| ---------------- | --------: | -------: | -----------: | :----- |
+| `coupe`          |    31.23% |   20.94% |       18.85% | met    |
+| `suv`            |    30.55% |   19.81% |       17.83% | met    |
+| `test_sport_001` |    -7.09% |   50.00% |       45.00% | missed |
+| `test_suv_001`   |    -7.36% |   50.00% |       45.00% | missed |
+
+The two procedural test vehicles cannot reach it. They are 10-14 KB files with no
+textures at all, so `reduction_possible` is the full 50%, and the target asks for
+a 45% smaller file while their JSON chunk alone is 7.8 KB of 13.9 KB. Blender's
+round trip writes a slightly larger JSON and splits some primitives, so the floor
+sits above the target. At `--ratio 0.25` they do shrink (8.43% and 8.00%) but not
+by 45%. That is a property of those assets, not of the optimizer.
+
+For the two textured vehicles the pictures are the larger part of the file:
+
+| file               | texture bytes in source | share of source | ceiling with textures untouched |
+| ------------------ | ----------------------: | --------------: | ------------------------------: |
+| `coupe.high.glb`   |               1,193,530 |           58.1% |                          41.87% |
+| `coupe.medium.glb` |                 362,528 |           45.7% |                          54.35% |
+| `coupe.low.glb`    |                 111,462 |           30.9% |                          69.11% |
+| `suv.high.glb`     |                 340,788 |           60.4% |                          39.62% |
+| `suv.medium.glb`   |                 253,694 |           68.8% |                          31.24% |
+| `suv.low.glb`      |                  85,582 |           48.6% |                          51.37% |
 
 `ceiling` is `100 * (1 - texture_bytes / total)`: the most any amount of geometry
-work could ever save on that file while the textures stay untouched. For
-`coupe.high`, `suv.high` and `suv.medium` that ceiling is under 50%, so the
-target is unreachable there by arithmetic, not by tuning. On the textured files
-the geometry itself shrinks far more than the file does: `coupe.high` loses
+work could ever save on that file while the textures stay untouched. On those
+files the geometry itself shrinks far more than the file does: `coupe.high` loses
 about 76% of its non-texture bytes.
-
-The two procedural test vehicles are 10-14 KB files with no textures at all, and
-their source JSON chunk alone is 7.8 KB. Blender's round trip writes a slightly
-larger JSON and splits some primitives, so decimation cannot win those bytes
-back: at `--ratio 0.5` those six files come out 7-15% _larger_, and even at
-`--ratio 0.25` two of them still grow. They are already as small as the format
-allows.
 
 ## What this does not do
 

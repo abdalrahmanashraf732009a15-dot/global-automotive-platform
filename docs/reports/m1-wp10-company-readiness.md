@@ -52,7 +52,7 @@ and a status is a fact about a conversation that happened.
 | Lexus         | pending  | pending  | pending  | yes                      | —             | No outreach recorded yet.               |
 
 The "mark shipped" column is not a right. It says whether `apps/web/src/components/brand-marks.ts`
-carries that marque's vector art today: twelve marks, seven of them on this list. It is in the table
+carries that marque's vector art today: thirteen marks, eight of them on this list. It is in the table
 because the policy in Order 011 §WP9 says logos need explicit permission, and the site already
 carries seven. Finding F2 below is the detail.
 
@@ -100,15 +100,17 @@ changes in one line either way.
 **F2 — "logo not used" is true of the rendering today, not of the codebase.** Order 011 §WP9 records
 `Logo: not used` for Mercedes-Benz. What the repository shows:
 
-- `apps/web/src/components/brand-marks.ts` carries twelve marque marks, Mercedes-Benz among them
+- `apps/web/src/components/brand-marks.ts` carries thirteen marque marks, Mercedes-Benz among them,
+  twelve of the thirteen drawn from Wikimedia Commons
   (`File:Mercedes-Benz Star 2022.svg`), drawn from Wikimedia Commons and recoloured to one ink.
 - The home band draws eight of them: `topMarques(CARS, 8)` at `apps/web/src/app/[locale]/page.tsx:170`
   fills the row from the marques with the most cars. Today those eight are Toyota, Kia, Renault,
   Audi, MG, Volkswagen, Skoda and Hyundai. Mercedes-Benz holds six cars and is not among them, so
   its mark is not drawn on the home page today — but nothing in the code prevents it from being
   drawn, and the mark is in the bundle either way.
-- The same is true for six more companies on the outreach list (BMW, Audi, Toyota, Nissan, Hyundai,
-  Kia, Lexus), none of which has granted a logo right.
+- The same is true for seven more companies on the outreach list (BMW, Audi, Toyota, Nissan, Hyundai,
+  Kia, Lexus), none of which has granted a logo right: eight of the ten companies on the list already
+  ship their mark.
 - The file's own header says "`docs/licenses/images.json` records each file, its page and its
   licence". It does not: `images.json` holds sixteen asset records, none of them a marque mark, and
   `grep -c commons.wikimedia.org docs/licenses/images.json` returns 0.

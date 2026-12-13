@@ -1,0 +1,328 @@
+/**
+ * The ten companies the platform is presented to, and the rights each has given us.
+ *
+ * The three rights are tracked apart because they are given apart. Mercedes-Benz is
+ * the case that proves it: on 2026-12-09 it refused its images and its 3D models, and
+ * the descriptive technical data stayed (Order 011, WP9 `company-licensing.md`,
+ * "Mercedes Case"). One status column cannot hold that, and a single column is what a
+ * company's legal team would read as a claim.
+ *
+ * The rule this file exists to hold: nothing is `approved` without a record. Every
+ * right that is not `pending` has at least one line in `RIGHTS_EVIDENCE` saying where
+ * the decision is and what it says, and `company-registry.test.ts` refuses a registry
+ * where a decided right has no such line. A status with nothing behind it is the one
+ * failure this file cannot allow.
+ *
+ * Order 011 §WP10 fixes the shape of `Company`. Two deliberate differences, both
+ * recorded in `docs/reports/m1-wp10-company-readiness.md`:
+ *
+ * - `id` is the catalogue's own slug (`mercedes-benz`, not `mercedes`): the same slug
+ *   `data/vehicles/<slug>/` and the WP7 candidate directories use, so a row here can
+ *   be joined to the data it is about.
+ * - `RIGHTS_EVIDENCE` and the helpers below are added. The order's shape can say what
+ *   a right is; it cannot say why, and a reviewer has to be able to check the why.
+ */
+
+/** The four states a right can be in. `removed` is for a right that was granted and
+ *  then withdrawn, which is a different thing from one that was never granted. */
+export const RIGHTS_STATUSES = ['pending', 'approved', 'rejected', 'removed'] as const;
+
+export type RightsStatus = (typeof RIGHTS_STATUSES)[number];
+
+export interface Company {
+  id: string;
+  name_en: string;
+  name_ar: string;
+  country: string;
+  website: string;
+  data_rights: RightsStatus;
+  image_rights: RightsStatus;
+  model_3d_rights: RightsStatus;
+  approval_date?: string;
+  notes: string;
+}
+
+/** The three rights, in the order the report's matrix prints them. */
+export const RIGHTS_FIELDS = ['data_rights', 'image_rights', 'model_3d_rights'] as const;
+
+export type RightsField = (typeof RIGHTS_FIELDS)[number];
+
+/**
+ * The ten, all at `pending` except Mercedes-Benz.
+ *
+ * Nine of them have never been contacted: the site has not been presented to anyone
+ * yet, so `contacted`, `approved` and `removed` appear nowhere below. That is the
+ * point of the file — a status is a fact about a conversation that happened, not a
+ * plan, and inventing one here would be the most expensive kind of wrong: a company
+ * would read a permission we never received.
+ */
+export const COMPANIES: readonly Company[] = [
+  {
+    id: 'bmw',
+    name_en: 'BMW',
+    name_ar: 'بي إم دبليو',
+    country: 'Germany',
+    website: 'https://www.bmw.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'mercedes-benz',
+    name_en: 'Mercedes-Benz',
+    name_ar: 'مرسيدس-بنز',
+    country: 'Germany',
+    website: 'https://www.mercedes-benz.com',
+    data_rights: 'approved',
+    image_rights: 'rejected',
+    model_3d_rights: 'rejected',
+    approval_date: '2026-12-09',
+    notes:
+      'Refused image and 3D rights on 2026-12-09; the descriptive data stays. The star mark is ' +
+      'still shipped in apps/web/src/components/brand-marks.ts, so "logo not used" holds only ' +
+      'because the home band draws the top eight marques and Mercedes-Benz is not among them ' +
+      '(WP10 report, finding F2).',
+  },
+  {
+    id: 'audi',
+    name_en: 'Audi',
+    name_ar: 'أودي',
+    country: 'Germany',
+    website: 'https://www.audi.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'toyota',
+    name_en: 'Toyota',
+    name_ar: 'تويوتا',
+    country: 'Japan',
+    website: 'https://global.toyota',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'honda',
+    name_en: 'Honda',
+    name_ar: 'هوندا',
+    country: 'Japan',
+    website: 'https://global.honda',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'nissan',
+    name_en: 'Nissan',
+    name_ar: 'نيسان',
+    country: 'Japan',
+    website: 'https://www.nissan-global.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'hyundai',
+    name_en: 'Hyundai',
+    name_ar: 'هيونداي',
+    country: 'South Korea',
+    website: 'https://www.hyundai.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'kia',
+    name_en: 'Kia',
+    name_ar: 'كيا',
+    country: 'South Korea',
+    website: 'https://www.kia.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'chevrolet',
+    name_en: 'Chevrolet',
+    name_ar: 'شيفروليه',
+    country: 'United States',
+    website: 'https://www.chevrolet.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+  {
+    id: 'lexus',
+    name_en: 'Lexus',
+    name_ar: 'لكزس',
+    country: 'Japan',
+    website: 'https://www.lexus.com',
+    data_rights: 'pending',
+    image_rights: 'pending',
+    model_3d_rights: 'pending',
+    notes: 'No outreach recorded yet.',
+  },
+];
+
+/**
+ * Why a decided right is what it is: one line per source, with the source's own words.
+ *
+ * `source` names either a file in this repository (with the branch or commit when the
+ * file is not on this one) or the order that decided it. `quote` is what that source
+ * says, so a reader can check the reading rather than trust it. A pending right has no
+ * line here on purpose: there is nothing to cite.
+ */
+export type RightsEvidence = {
+  company_id: string;
+  field: RightsField;
+  status: RightsStatus;
+  source: string;
+  quote: string;
+};
+
+export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
+  {
+    company_id: 'mercedes-benz',
+    field: 'data_rights',
+    status: 'approved',
+    source: 'Order 011 §WP10, status matrix (manager, 13 Dec 2026)',
+    quote: '| Mercedes | approved | rejected | rejected | Refused 2026-12-09 |',
+  },
+  {
+    company_id: 'mercedes-benz',
+    field: 'data_rights',
+    status: 'approved',
+    source: 'Order 011 §WP9, `company-licensing.md`, "Mercedes Case"',
+    quote: 'Data: kept ... If refused: remove images/3D, keep data.',
+  },
+  {
+    company_id: 'mercedes-benz',
+    field: 'image_rights',
+    status: 'rejected',
+    source: 'Order 011 §WP9, `company-licensing.md`, "Mercedes Case"',
+    quote: 'Images: not_displayed ... Refused 2026-12-09',
+  },
+  {
+    company_id: 'mercedes-benz',
+    field: 'image_rights',
+    status: 'rejected',
+    source: 'apps/web/src/lib/vehicle-photos.ts',
+    quote:
+      'Every image here is an illustrative render generated with the image tool, not official ' +
+      'manufacturer photography: the project holds no licensed car photographs',
+  },
+  {
+    company_id: 'mercedes-benz',
+    field: 'model_3d_rights',
+    status: 'rejected',
+    source: 'docs/reports/m1-wp7-3d-report.md (branch feat/m1-wp7-3d-optimizer, commit 6235888a)',
+    quote:
+      'Order 011 §2 set the target at nine models, one for each brand the database carries, ' +
+      'after removing Mercedes-Benz (its 3D rights were refused)',
+  },
+];
+
+/** One company by its catalogue slug, or `undefined`. Never a nearest match. */
+export function companyById(id: string): Company | undefined {
+  return COMPANIES.find((company) => company.id === id);
+}
+
+/** The evidence lines behind one right of one company. Empty means nothing to cite. */
+export function evidenceFor(
+  companyId: string,
+  field: RightsField,
+  evidence: readonly RightsEvidence[] = RIGHTS_EVIDENCE,
+): RightsEvidence[] {
+  return evidence.filter((line) => line.company_id === companyId && line.field === field);
+}
+
+/**
+ * Every decided right that has no evidence line, as `"<company>/<field>=<status>"`.
+ *
+ * A right is decided when it is anything but `pending`. This is the list the test
+ * asserts is empty: it is what stops an `approved` from being typed in.
+ */
+export function undecidedWithoutEvidence(
+  companies: readonly Company[] = COMPANIES,
+  evidence: readonly RightsEvidence[] = RIGHTS_EVIDENCE,
+): string[] {
+  const missing: string[] = [];
+  for (const company of companies) {
+    for (const field of RIGHTS_FIELDS) {
+      const status = company[field];
+      if (status === 'pending') continue;
+      const lines = evidenceFor(company.id, field, evidence);
+      if (lines.length === 0) missing.push(`${company.id}/${field}=${status}`);
+    }
+  }
+  return missing;
+}
+
+/**
+ * The evidence lines that cite a status the company row does not carry.
+ *
+ * The other half of the same rule: a quote left behind after a status changed is a
+ * record of a decision that no longer exists, and it reads as support for the new one.
+ */
+export function evidenceOutOfStep(
+  companies: readonly Company[] = COMPANIES,
+  evidence: readonly RightsEvidence[] = RIGHTS_EVIDENCE,
+): string[] {
+  const wrong: string[] = [];
+  for (const line of evidence) {
+    const company = companies.find((row) => row.id === line.company_id);
+    if (!company) {
+      wrong.push(`${line.company_id}/${line.field}: no such company`);
+      continue;
+    }
+    if (company[line.field] !== line.status) {
+      wrong.push(
+        `${line.company_id}/${line.field}: evidence says ${line.status}, row says ${company[line.field]}`,
+      );
+    }
+  }
+  return wrong;
+}
+
+/**
+ * Refuses a registry that breaks either half of the rule. The test calls this; a
+ * future reader can call it from a script before a company deck is built.
+ */
+export function assertRegistryIsHonest(
+  companies: readonly Company[] = COMPANIES,
+  evidence: readonly RightsEvidence[] = RIGHTS_EVIDENCE,
+): void {
+  const missing = undecidedWithoutEvidence(companies, evidence);
+  if (missing.length > 0) {
+    throw new Error(`decided rights with no evidence: ${missing.join(', ')}`);
+  }
+  const outOfStep = evidenceOutOfStep(companies, evidence);
+  if (outOfStep.length > 0) {
+    throw new Error(`evidence that contradicts its row: ${outOfStep.join(', ')}`);
+  }
+}
+
+/** The rights that forbid shipping an asset of that kind for that company. */
+export function refusedRights(
+  companies: readonly Company[] = COMPANIES,
+): { company_id: string; field: RightsField }[] {
+  const refused: { company_id: string; field: RightsField }[] = [];
+  for (const company of companies) {
+    for (const field of RIGHTS_FIELDS) {
+      if (company[field] === 'rejected' || company[field] === 'removed') {
+        refused.push({ company_id: company.id, field });
+      }
+    }
+  }
+  return refused;
+}

@@ -55,6 +55,10 @@ jobs:
       # job red for a reason that has nothing to do with the change under review.
       - name: The ingestion pipeline's own tests (22, no database needed)
         run: pnpm test:ingestion
+      # The company registry refuses an approval with nothing behind it, and the outreach
+      # tracker refuses a touch that has not happened. Both are pure, no database needed.
+      - name: The company registry and outreach tracker's own tests
+        run: pnpm test:company
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both
       # `continue-on-error: true` and `|| true`, so the step was green even when the

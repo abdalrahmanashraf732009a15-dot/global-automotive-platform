@@ -399,13 +399,14 @@ FROM (VALUES
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
 -- W1-W5 are verified for this generation; W6 is verified for a different one; W7 has none.
-INSERT INTO compatibility_records (product_id,generation_id,verification_status) VALUES
- ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','verified');
+-- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields).
+INSERT INTO compatibility_records (product_id,generation_id,verification_status,verified_by,verified_at) VALUES
+ ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
+ ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
+ ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
+ ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
+ ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
+ ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','verified','00000000-0000-0000-0000-000000000001',now());
 
 -- A product-backed option is a 'part' option that also names the product: the CHECK on
 -- customization_options has no product option_type, and it does not forbid product_id.
@@ -496,8 +497,9 @@ FROM (VALUES
 ) AS x(pid, code, num, txt)
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
-INSERT INTO compatibility_records (product_id,generation_id,verification_status)
-SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid, 'verified'
+INSERT INTO compatibility_records (product_id,generation_id,verification_status,verified_by,verified_at)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid, 'verified',
+       '00000000-0000-0000-0000-000000000001'::uuid, now()
 FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000042'::uuid),
              ('80000000-0000-0000-0000-000000000043'::uuid),

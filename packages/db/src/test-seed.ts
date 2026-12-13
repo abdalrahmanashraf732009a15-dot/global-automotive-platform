@@ -52,9 +52,9 @@ try {
   );
   checks.push(['every vehicle has an https source', nosrc[0].n === 0]);
   const unver = await q(
-    `SELECT count(*)::int n FROM vehicle_configurations WHERE verification_status <> 'verified'`,
+    `SELECT count(*)::int n FROM vehicle_configurations WHERE verification_status <> 'unverified'`,
   );
-  checks.push(['every vehicle is marked verified', unver[0].n === 0]);
+  checks.push(['every vehicle is unverified until a check is recorded', unver[0].n === 0]);
   const lvl = await q(
     'SELECT count(*)::int n FROM vehicle_configurations WHERE content_level <> 1',
   );

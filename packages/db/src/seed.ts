@@ -3,7 +3,14 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from './env.js';
 
-/** Seed: exactly 5 vehicles, every one with cited manufacturer sources. See seed/vehicles.json. */
+/**
+ * Seed: exactly 5 vehicles, every one with cited manufacturer sources. See seed/vehicles.json.
+ *
+ * Nothing here is verified. Every row is written at the default level, unverified, because a
+ * source being cited is not a check being made: verification is a recorded act (verified_by,
+ * verified_at, and a row in verification_audit), and this script cannot perform one. Rows that
+ * claimed 'verified' here were the fake verified that migration 0010 demotes.
+ */
 
 interface Src {
   name: string;
@@ -196,7 +203,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const ecId = (
         await one(
           `INSERT INTO engine_configurations (engine_id, name, power_hp, power_kw, torque_nm, max_rpm, emissions_standard, electrification, verification_status, source_id)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified',$9) RETURNING id`,
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'unverified',$9) RETURNING id`,
           [
             engineId,
             `${v.model.name} ${v.modelYear} ${v.market.code}`,
@@ -240,7 +247,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       const vcId = (
         await one(
           `INSERT INTO vehicle_configurations (trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status, source_id)
-         VALUES ($1,$2,$3,$4,true,1,'verified',$5) RETURNING id`,
+         VALUES ($1,$2,$3,$4,true,1,'unverified',$5) RETURNING id`,
           [trimId, ecId, transId, dtId, primarySource],
         )
       ).id;
@@ -254,7 +261,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
             : null);
         await c.query(
           `INSERT INTO dimensions (vehicle_configuration_id, length_mm, width_mm, height_mm, wheelbase_mm, curb_weight_kg, cargo_volume_l, fuel_tank_l, verification_status, source_id)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified',$9)`,
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'unverified',$9)`,
           [
             vcId,
             mm('lengthMm', 'lengthIn'),
@@ -270,14 +277,10 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       }
       for (const s of v.specs) {
         await c.query(
-          `INSERT INTO vehicle_specifications (vehicle_configuration_id, definition_id, value_number, verification_status, source_id) VALUES ($1,$2,$3,'verified',$4)`,
+          `INSERT INTO vehicle_specifications (vehicle_configuration_id, definition_id, value_number, verification_status, source_id) VALUES ($1,$2,$3,'unverified',$4)`,
           [vcId, defIds.get(s.code), s.number, primarySource],
         );
       }
-      await c.query(
-        `UPDATE vehicle_configurations SET verification_status='verified' WHERE id=$1`,
-        [vcId],
-      );
       await c.query(
         `INSERT INTO audit_logs (action, entity_type, entity_id, changes) VALUES ('seed','vehicle_configuration',$1,$2)`,
         [

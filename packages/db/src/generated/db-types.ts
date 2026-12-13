@@ -287,7 +287,7 @@ export interface DataSources {
   notes: string | null;
   retrieved_at: Timestamp | null;
   updated_at: Generated<Timestamp>;
-  url: string | null;
+  url: string;
 }
 
 export interface Dimensions {
@@ -306,6 +306,8 @@ export interface Dimensions {
   updated_at: Generated<Timestamp>;
   vehicle_configuration_id: string;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
   wheelbase_mm: number | null;
   width_mm: number | null;
 }
@@ -332,6 +334,8 @@ export interface EngineConfigurations {
   torque_nm: Numeric | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface Engines {
@@ -787,6 +791,8 @@ export interface VehicleConfigurations {
   trim_id: string;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface VehicleCustomizationSlots {
@@ -831,12 +837,16 @@ export interface VehicleModels {
 
 export interface VehicleSlotOptions {
   created_at: Generated<Timestamp>;
+  id: Generated<string>;
   is_default: Generated<boolean>;
   option_id: string;
   slot_id: string;
   sort_order: Generated<number | null>;
+  source_id: string | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface VehicleSpecifications {
@@ -849,6 +859,38 @@ export interface VehicleSpecifications {
   value_text: string | null;
   vehicle_configuration_id: string;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
+}
+
+export interface VerificationAudit {
+  at: Generated<Timestamp>;
+  confidence_level: number | null;
+  id: Generated<Int8>;
+  /**
+   * The level from this row onward. Newest row wins.
+   */
+  new_status: VerificationStatus;
+  /**
+   * The level this row replaces. NULL only on the first row for a record.
+   */
+  old_status: VerificationStatus | null;
+  /**
+   * Why the level changed, with the sources when the level is verified. A level change with no reason is a defect, not a shorthand.
+   */
+  reason: string | null;
+  /**
+   * Primary key of the record in table_name. The pair is the join key; a polymorphic FK cannot exist in PostgreSQL. vehicle_slot_options is identified by its surrogate id column, added in 0010.
+   */
+  record_id: string;
+  /**
+   * Who recorded the level: a person's name, or a reserved machine actor such as system:seed or system:migration-0010. NULL means the writer did not say who it was, which the report counts.
+   */
+  reviewer: string | null;
+  /**
+   * Physical table the record lives in (e.g. vehicle_configurations). No FK: the trail covers many tables.
+   */
+  table_name: string;
 }
 
 export interface DB {
@@ -918,4 +960,5 @@ export interface DB {
   vehicle_models: VehicleModels;
   vehicle_slot_options: VehicleSlotOptions;
   vehicle_specifications: VehicleSpecifications;
+  verification_audit: VerificationAudit;
 }

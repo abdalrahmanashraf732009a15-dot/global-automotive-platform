@@ -166,7 +166,170 @@
           "evidence": "18-inch aluminum wheels, tire size 235/60 R18"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط ألومنيوم 18 بوصة وإطارات 235/60 R18",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصابيح LED للعالي والواطي مع إضاءة نهارية DRL",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصباح ضباب خلفي LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بإشارات LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقاعد قماش بتعديل يدوي ودعم قطني لمقعد السائق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنجيد أبواب قماش",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة للسائق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تشغيل بزر",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عجلة قيادة يوريثان بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاشة لمس SDA مقاس 12.3 بوصة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عدادات 7 بوصات عالية التباين بإضاءة خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "اختيار وضع القيادة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "3 منافذ طاقة أمامية Type-C",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام صوت Yamaha Premium بـ8 سماعات",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حامل نظارات شمسية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "غطاء صندوق أمتعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تجاوز الفرامل",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إشارة توقف طارئ ESS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HSA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحكم في النزول HDC",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
@@ -326,7 +489,176 @@
           "evidence": "18-inch aluminum wheels, tire size 235/60 R18"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط ألومنيوم 18 بوصة وإطارات 235/60 R18",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصابيح LED للعالي والواطي مع إضاءة نهارية DRL",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصباح ضباب خلفي LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بإشارات LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "قضبان سقف",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقاعد قماش بتعديل يدوي ودعم قطني كهربائي لمقعد السائق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنجيد أبواب قماش",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تشغيل بزر",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاشة لمس SDA ذكية مقاس 12.3 بوصة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عدادات 7 بوصات عالية التباين بإضاءة خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "اختيار وضع القيادة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "3 منافذ طاقة أمامية Type-C",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام صوت Yamaha Premium بـ8 سماعات",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حامل نظارات شمسية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تجاوز الفرامل",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إشارة توقف طارئ ESS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HSA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحكم في النزول HDC",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
@@ -486,7 +818,182 @@
           "evidence": "18-inch aluminum wheels, tire size 235/60 R18"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط ألومنيوم 18 بوصة وإطارات 235/60 R18",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصابيح LED للعالي والواطي مع إضاءة نهارية DRL",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصباح ضباب خلفي LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بإشارات LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "قضبان سقف",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "ملصق S-AWC على باب الصندوق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقاعد قماش بتعديل يدوي ودعم قطني لمقعد السائق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنجيد أبواب قماش",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تشغيل بزر",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاشة لمس SDA ذكية مقاس 12.3 بوصة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عدادات 7 بوصات عالية التباين بإضاءة خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "اختيار وضع القيادة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "3 منافذ طاقة أمامية Type-C",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام صوت Yamaha Premium بـ8 سماعات",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حامل نظارات شمسية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تجاوز الفرامل",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إشارة توقف طارئ ESS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HSA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحكم في النزول HDC",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
@@ -646,7 +1153,212 @@
           "evidence": "18-inch aluminum wheels, tire size 235/60 R18"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط ألومنيوم 18 بوصة وإطارات 235/60 R18",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية وخلفية LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بإشارات LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "قضبان سقف",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "ملصق S-AWC على باب الصندوق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "باب صندوق كهربائي بلمسة وفتح بدون يدين",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سقف بانورامي كهربائي منزلق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تشغيل بدون مفتاح KOS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقاعد جلد صناعي بلمسات سويد رمادي مع تعديل كهربائي 8 اتجاهات للسائق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنجيد أبواب جلد صناعي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تشغيل بزر",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاشة لمس SDA ذكية مقاس 12.3 بوصة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عدادات 12.3 بوصة عالية التباين بإضاءة خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "اختيار وضع القيادة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "5 منافذ طاقة أمامية وخلفية Type-C",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام صوت Yamaha Premium بـ8 سماعات",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حامل نظارات شمسية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عداد سرعة رقمي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إضاءة قراءة خلفية LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاحن لاسلكي للهاتف",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تجاوز الفرامل",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إشارة توقف طارئ ESS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HSA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحكم في النزول HDC",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
@@ -806,7 +1518,284 @@
           "evidence": "20-inch aluminum wheels (two-tone), tire size 255/45 R20"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "مصابيح ضباب أمامية وخلفية LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية قابلة للطي بذاكرة وتدفئة وإشارات LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "قضبان سقف سوداء",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شارة S-AWC على باب الصندوق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "باب صندوق كهربائي بلمسة وفتح بدون يدين",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تشغيل بدون مفتاح KOS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقاعد جلد Semi-aniline بتعديل كهربائي 8 اتجاهات للسائق والراكب مع دعم قطني وذاكرة ومساج وتهوية للمقاعد الأمامية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنجيد أبواب جلد صناعي بلون بني بتطريز",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تشغيل بزر",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة تكيفي ومساعد حفاظ على المسار",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاشة لمس SDA ذكية مقاس 12.3 بوصة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عدادات 12.3 بوصة عالية التباين بإضاءة خلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "اختيار وضع القيادة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي ثلاثي المناطق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "5 منافذ طاقة أمامية وخلفية Type-C",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام صوت Yamaha Ultimate بـ12 سماعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حامل نظارات شمسية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "عداد سرعة رقمي",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إضاءة قراءة خلفية LED",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاحن لاسلكي للهاتف",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "ستارة أبواب الصف الثاني",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مرآة داخلية رقمية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "شاشة عرض أمامية HUD",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنجيد أبواب جلد صناعي بتطريز",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "نظام تجاوز الفرامل",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "إشارة توقف طارئ ESS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HSA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحكم في النزول HDC",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنبيه انتباه السائق",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد الزحام المروري TJA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تخفيف التصادم الأمامي مع كشف المشاة FCM",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "فرملة طوارئ خلفية تلقائية",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "منع مغادرة المسار بالفرملة LDP",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحذير مغادرة المسار LDW",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد تغيير المسار LCA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "مساعد الحفاظ على المسار LKA",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        },
+        {
+          "value": "تحذير النقطة العمياء BSW",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Mitsubishi Saudi Arabia Outlander 2027 page, this grade block (Exterior / Interior / Safety and Comfort)"
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",

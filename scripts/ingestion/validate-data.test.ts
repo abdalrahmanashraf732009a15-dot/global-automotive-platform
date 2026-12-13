@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isAppendOnlyViolation, summariseManifests, type ManifestFile } from './validate-data.js';
+import {
+  isAppendOnlyViolation,
+  parseValidateArgs,
+  summariseManifests,
+  type ManifestFile,
+} from './validate-data.js';
 
 function manifest(runId: string, created: number, skipped: number, failed = 0): ManifestFile {
   return {
@@ -58,4 +63,16 @@ test('the totals add up across every run, not just the last one', () => {
 
 test('an empty set of manifests reports zero, which the validator refuses', () => {
   assert.deepEqual(summariseManifests([]), { runs: 0, created: 0, skipped: 0, failed: 0 });
+});
+
+test('the validator is database-only unless --offline is passed', () => {
+  const defaults = parseValidateArgs([]);
+  assert.equal(defaults.offline, false);
+  assert.match(defaults.manifestsDir, /data[\\/]ingestion-manifests$/);
+
+  const offline = parseValidateArgs(['--offline', '--manifests-dir', '/tmp/somewhere']);
+  assert.equal(offline.offline, true);
+  assert.equal(offline.manifestsDir, '/tmp/somewhere');
+
+  assert.equal(parseValidateArgs(['--manifests-dir']).offline, false);
 });

@@ -20,6 +20,24 @@ export interface CheckResult {
   detail: string;
 }
 
+export interface ValidateOptions {
+  /**
+   * Read the run manifests as well. Off by default: a fresh database has no manifests, and the
+   * manifests a developer generated locally are not in the repository, so the default mode has to
+   * be the database alone. CI runs the default mode.
+   */
+  offline?: boolean;
+  manifestsDir?: string;
+}
+
+export function parseValidateArgs(argv: string[]): Required<ValidateOptions> {
+  const dirIndex = argv.indexOf('--manifests-dir');
+  return {
+    offline: argv.includes('--offline'),
+    manifestsDir: dirIndex >= 0 && argv[dirIndex + 1] ? argv[dirIndex + 1] : DEFAULT_MANIFESTS_DIR,
+  };
+}
+
 export interface ManifestCounts {
   total_created: number;
   total_skipped: number;
@@ -228,66 +246,69 @@ async function checkAppendOnly(db: DbClient): Promise<CheckResult> {
 
 export async function validate(
   db: DbClient,
-  manifestsDir = DEFAULT_MANIFESTS_DIR,
+  options: ValidateOptions = {},
 ): Promise<CheckResult[]> {
+  const { offline = false, manifestsDir = DEFAULT_MANIFESTS_DIR } = options;
   const results: CheckResult[] = [];
-  const manifests = await loadManifests(manifestsDir);
+  const manifests = offline ? await loadManifests(manifestsDir) : [];
   const totals = summariseManifests(manifests);
 
-  results.push({
-    name: 'every run manifest on disk is readable and reports its own counts',
-    passed: manifests.every((m) => typeof m.counts?.total_created === 'number'),
-    detail: `${manifests.length} manifest(s) in ${manifestsDir}`,
-  });
-  results.push({
-    name: 'the manifests together created or skipped rows (an all-empty set proves nothing)',
-    passed: totals.created + totals.skipped > 0,
-    detail: `created ${totals.created}, skipped ${totals.skipped}, failed ${totals.failed}, over ${totals.runs} run(s)`,
-  });
-  results.push({
-    name: 'no run recorded a failed row',
-    passed: totals.failed === 0,
-    detail: `${totals.failed} failed row(s)`,
-  });
-
-  for (const manifest of manifests) {
-    results.push(
-      await checkCreatedIds(
-        db,
-        'manufacturers',
-        'manufacturer',
-        manifest.created?.manufacturers ?? [],
-        manifest.run_id,
-        manifest.source.id,
-      ),
-    );
-    results.push(
-      await checkCreatedIds(
-        db,
-        'brands',
-        'brand',
-        manifest.created?.brands ?? [],
-        manifest.run_id,
-        manifest.source.id,
-      ),
-    );
-    results.push(
-      await checkCreatedIds(
-        db,
-        'vehicle_models',
-        'vehicle model',
-        manifest.created?.models ?? [],
-        manifest.run_id,
-        manifest.source.id,
-      ),
-    );
+  if (offline) {
     results.push({
-      name: `run ${manifest.run_id.slice(0, 8)} cites a registered source with a url`,
-      passed:
-        manifest.source.url.startsWith('https://') &&
-        SOURCES.some((source) => source.key === manifest.source.key),
-      detail: `${manifest.source.key} -> ${manifest.source.url}`,
+      name: 'every run manifest on disk is readable and reports its own counts',
+      passed: manifests.every((m) => typeof m.counts?.total_created === 'number'),
+      detail: `${manifests.length} manifest(s) in ${manifestsDir}`,
     });
+    results.push({
+      name: 'the manifests together created or skipped rows (an all-empty set proves nothing)',
+      passed: totals.created + totals.skipped > 0,
+      detail: `created ${totals.created}, skipped ${totals.skipped}, failed ${totals.failed}, over ${totals.runs} run(s)`,
+    });
+    results.push({
+      name: 'no run recorded a failed row',
+      passed: totals.failed === 0,
+      detail: `${totals.failed} failed row(s)`,
+    });
+
+    for (const manifest of manifests) {
+      results.push(
+        await checkCreatedIds(
+          db,
+          'manufacturers',
+          'manufacturer',
+          manifest.created?.manufacturers ?? [],
+          manifest.run_id,
+          manifest.source.id,
+        ),
+      );
+      results.push(
+        await checkCreatedIds(
+          db,
+          'brands',
+          'brand',
+          manifest.created?.brands ?? [],
+          manifest.run_id,
+          manifest.source.id,
+        ),
+      );
+      results.push(
+        await checkCreatedIds(
+          db,
+          'vehicle_models',
+          'vehicle model',
+          manifest.created?.models ?? [],
+          manifest.run_id,
+          manifest.source.id,
+        ),
+      );
+      results.push({
+        name: `run ${manifest.run_id.slice(0, 8)} cites a registered source with a url`,
+        passed:
+          manifest.source.url.startsWith('https://') &&
+          SOURCES.some((source) => source.key === manifest.source.key),
+        detail: `${manifest.source.key} -> ${manifest.source.url}`,
+      });
+    }
   }
 
   results.push(
@@ -345,35 +366,39 @@ export async function validate(
 
   results.push(await checkAppendOnly(db));
 
-  results.push(
-    await expectAtLeast(
-      db,
-      'at least 10 manufacturers',
-      'SELECT count(*)::int FROM manufacturers',
-      10,
-    ),
-  );
-  results.push(
-    await expectAtLeast(db, 'at least 10 brands', 'SELECT count(*)::int FROM brands', 10),
-  );
-  results.push(
-    await expectAtLeast(
-      db,
-      'at least 100 vehicle models',
-      'SELECT count(*)::int FROM vehicle_models',
-      100,
-    ),
-  );
-  for (const brand of TARGET_BRANDS) {
+  if (offline) {
+    // The volume targets only make sense where an ingestion has run, which is what --offline
+    // means. A fresh database with the seed alone is expected to hold five cars, not a hundred.
     results.push(
       await expectAtLeast(
         db,
-        `brand ${brand.slug} has at least one model`,
-        `SELECT count(*)::int FROM vehicle_models m JOIN brands b ON b.id = m.brand_id WHERE b.slug = $1`,
-        1,
-        [brand.slug],
+        'at least 10 manufacturers',
+        'SELECT count(*)::int FROM manufacturers',
+        10,
       ),
     );
+    results.push(
+      await expectAtLeast(db, 'at least 10 brands', 'SELECT count(*)::int FROM brands', 10),
+    );
+    results.push(
+      await expectAtLeast(
+        db,
+        'at least 100 vehicle models',
+        'SELECT count(*)::int FROM vehicle_models',
+        100,
+      ),
+    );
+    for (const brand of TARGET_BRANDS) {
+      results.push(
+        await expectAtLeast(
+          db,
+          `brand ${brand.slug} has at least one model`,
+          `SELECT count(*)::int FROM vehicle_models m JOIN brands b ON b.id = m.brand_id WHERE b.slug = $1`,
+          1,
+          [brand.slug],
+        ),
+      );
+    }
   }
   results.push(
     await expectZero(
@@ -387,11 +412,15 @@ export async function validate(
 }
 
 export async function main(argv: string[] = process.argv.slice(2)): Promise<number> {
-  const dirIndex = argv.indexOf('--manifests-dir');
-  const manifestsDir = dirIndex >= 0 ? argv[dirIndex + 1] : DEFAULT_MANIFESTS_DIR;
+  const options = parseValidateArgs(argv);
+  process.stdout.write(
+    options.offline
+      ? `mode: offline (database + every manifest in ${options.manifestsDir})\n`
+      : 'mode: database only (no manifests)\n',
+  );
   const db = await openDb();
   try {
-    const results = await validate(db, manifestsDir);
+    const results = await validate(db, options);
     for (const result of results) {
       process.stdout.write(
         `${result.passed ? 'PASS' : 'FAIL'}  ${result.name} — ${result.detail}\n`,

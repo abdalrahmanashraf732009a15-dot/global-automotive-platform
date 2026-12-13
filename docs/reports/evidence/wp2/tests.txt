@@ -1,118 +1,128 @@
+
+> global-automotive-platform@0.2.0 test:ingestion /tmp/repo
+> pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts
+
 TAP version 13
 # Subtest: slugs are lower case, hyphenated and trimmed
 ok 1 - slugs are lower case, hyphenated and trimmed
   ---
-  duration_ms: 0.67936
+  duration_ms: 0.667636
   type: 'test'
   ...
 # Subtest: makes are compared with their punctuation removed
 ok 2 - makes are compared with their punctuation removed
   ---
-  duration_ms: 0.154985
+  duration_ms: 0.162987
   type: 'test'
   ...
 # Subtest: the target list is exactly the ten ordered brands
 ok 3 - the target list is exactly the ten ordered brands
   ---
-  duration_ms: 0.602371
+  duration_ms: 0.514929
   type: 'test'
   ...
 # Subtest: years default and parse, and nonsense is refused
 ok 4 - years default and parse, and nonsense is refused
   ---
-  duration_ms: 0.347285
+  duration_ms: 0.34052
   type: 'test'
   ...
 # Subtest: counters start at zero for the three tables the pipeline writes
 ok 5 - counters start at zero for the three tables the pipeline writes
   ---
-  duration_ms: 0.232348
+  duration_ms: 0.181368
   type: 'test'
   ...
 # Subtest: reads the text out of a Flate-compressed PDF it built itself
 ok 6 - reads the text out of a Flate-compressed PDF it built itself
   ---
-  duration_ms: 5.647842
+  duration_ms: 1.84685
   type: 'test'
   ...
 # Subtest: refuses a file that is not a PDF
 ok 7 - refuses a file that is not a PDF
   ---
-  duration_ms: 0.380731
+  duration_ms: 0.402236
   type: 'test'
   ...
 # Subtest: refuses an encrypted PDF instead of guessing at its text
 ok 8 - refuses an encrypted PDF instead of guessing at its text
   ---
-  duration_ms: 0.227362
+  duration_ms: 0.304731
   type: 'test'
   ...
 # Subtest: every registered source has an https url, a licence and its terms
 ok 9 - every registered source has an https url, a licence and its terms
   ---
-  duration_ms: 0.554037
+  duration_ms: 0.577369
   type: 'test'
   ...
 # Subtest: a source is returned by key
 ok 10 - a source is returned by key
   ---
-  duration_ms: 0.140486
+  duration_ms: 0.17107
   type: 'test'
   ...
 # Subtest: an unregistered source is refused, not silently allowed
 ok 11 - an unregistered source is refused, not silently allowed
   ---
-  duration_ms: 0.270048
+  duration_ms: 0.277297
   type: 'test'
   ...
 # Subtest: the guard counts as working only when it raised its own refusal
 ok 12 - the guard counts as working only when it raised its own refusal
   ---
-  duration_ms: 0.565836
+  duration_ms: 0.623506
   type: 'test'
   ...
 # Subtest: any other error is not the guard, and must not read as success
 ok 13 - any other error is not the guard, and must not read as success
   ---
-  duration_ms: 0.109331
+  duration_ms: 0.102389
   type: 'test'
   ...
 # Subtest: a second run that creates nothing still counts as work done
 ok 14 - a second run that creates nothing still counts as work done
   ---
-  duration_ms: 0.608164
+  duration_ms: 0.658522
   type: 'test'
   ...
 # Subtest: the totals add up across every run, not just the last one
 ok 15 - the totals add up across every run, not just the last one
   ---
-  duration_ms: 0.115566
+  duration_ms: 0.103791
   type: 'test'
   ...
 # Subtest: an empty set of manifests reports zero, which the validator refuses
 ok 16 - an empty set of manifests reports zero, which the validator refuses
   ---
-  duration_ms: 0.140994
+  duration_ms: 0.083855
+  type: 'test'
+  ...
+# Subtest: the validator is database-only unless --offline is passed
+ok 17 - the validator is database-only unless --offline is passed
+  ---
+  duration_ms: 0.237976
   type: 'test'
   ...
 # Subtest: accepts the licences the project can use
-ok 17 - accepts the licences the project can use
+ok 18 - accepts the licences the project can use
   ---
-  duration_ms: 1.448545
+  duration_ms: 0.68499
   type: 'test'
   ...
 # Subtest: refuses non-commercial, no-derivative and unknown licences
-ok 18 - refuses non-commercial, no-derivative and unknown licences
+ok 19 - refuses non-commercial, no-derivative and unknown licences
   ---
-  duration_ms: 0.177303
+  duration_ms: 0.108154
   type: 'test'
   ...
-1..18
-# tests 18
+1..19
+# tests 19
 # suites 0
-# pass 18
+# pass 19
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 734.051077
+# duration_ms 844.97289

@@ -1,14 +1,15 @@
+mode: offline (database + every manifest in /tmp/repo/data/ingestion-manifests)
 PASS  every run manifest on disk is readable and reports its own counts — 2 manifest(s) in /tmp/repo/data/ingestion-manifests
 PASS  the manifests together created or skipped rows (an all-empty set proves nothing) — created 339, skipped 353, failed 0, over 2 run(s)
 PASS  no run recorded a failed row — 0 failed row(s)
-PASS  manufacturer created by run 0c0b7103: every id exists, has provenance, and its source has a url — 8 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  brand created by run 0c0b7103: every id exists, has provenance, and its source has a url — 8 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  vehicle model created by run 0c0b7103: every id exists, has provenance, and its source has a url — 323 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  run 0c0b7103 cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
-PASS  manufacturer created by run a61997d0: every id exists, has provenance, and its source has a url — none created by this run
-PASS  brand created by run a61997d0: every id exists, has provenance, and its source has a url — none created by this run
-PASS  vehicle model created by run a61997d0: every id exists, has provenance, and its source has a url — none created by this run
-PASS  run a61997d0 cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
+PASS  manufacturer created by run abea18b7: every id exists, has provenance, and its source has a url — 8 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  brand created by run abea18b7: every id exists, has provenance, and its source has a url — 8 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  vehicle model created by run abea18b7: every id exists, has provenance, and its source has a url — 323 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  run abea18b7 cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
+PASS  manufacturer created by run 1b2e23f2: every id exists, has provenance, and its source has a url — none created by this run
+PASS  brand created by run 1b2e23f2: every id exists, has provenance, and its source has a url — none created by this run
+PASS  vehicle model created by run 1b2e23f2: every id exists, has provenance, and its source has a url — none created by this run
+PASS  run 1b2e23f2 cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
 PASS  no data_sources row has a NULL or empty url — 0 row(s)
 PASS  every registered source is a usable definition (url, licence and terms present) — 2 registered
 PASS  no row is verified without a reviewer and a date (all seven tables) — 0 row(s)

@@ -42,10 +42,25 @@ Flags for `ingest-nhtsa.ts`:
 | `--dry-run`         | fetch and report, write nothing                                 |
 | `--verify-clients`  | exercise the NHTSA, Commons and PDF clients; no database access |
 
-`validate-data.ts` reads **every** manifest in `data/ingestion-manifests/`, not just the newest one,
-so a second run that creates nothing is a passing run rather than an empty one. It exits non-zero on
-any failed check and prints `ALL PASSED` only when all of them hold. It writes nothing: the
-append-only probe runs inside a transaction that is rolled back.
+`validate-data.ts` has two modes:
+
+- **Default, database only.** The structural invariants: every `data_sources` row has a url, every
+  row in the six tables with a `source_id` has one, no row is `verified` without a reviewer and a
+  date, every `verified_by` names a real `users` row, nothing is published, and `verification_audit`
+  is still append-only. This is the mode CI runs, because it holds on any migrated database and
+  needs no files from anyone's machine.
+- **`--offline`**, for a developer who just ran an ingestion: it also reads **every** manifest in
+  `data/ingestion-manifests/` (not just the newest), sums `total_created + total_skipped +
+total_failed`, requires `created + skipped > 0` so a second no-op run still passes, checks every id
+  a manifest claims against the database and its provenance, and applies the volume targets (10
+  manufacturers, 10 brands, 100+ models, each brand with at least one model).
+
+It exits non-zero on any failed check and prints `ALL PASSED` only when all of them hold. It writes
+nothing: the append-only probe runs inside a transaction that is rolled back.
+
+`data/ingestion-manifests/` is **git-ignored**: a manifest is a record of a run against one
+database, not something the repository should carry, and a committed manifest would make the
+validator expect rows a fresh database does not have.
 
 Type checking and tests are part of the repo's own gates, not a side script:
 
@@ -99,7 +114,7 @@ a hard-coded `DE`/`JP`/`US` per brand would be an unsourced claim in a table tha
 cite it. The four manufacturers the seed created keep the country codes their own cited sources
 gave them.
 
-**Each run writes a manifest to `data/ingestion-manifests/<run_id>.json`**, and the same document
+**Each run writes a manifest to `data/ingestion-manifests/<run_id>.json`** (git-ignored), and the same document
 goes into `audit_logs` as the `ingestion.nhtsa.run` row. The manifest is the run's own record of
 what it created, what it skipped and what it failed, with the vPIC identifiers and the model years
 vPIC actually returned (not the years that were requested). `validate-data.ts` reads all of them,

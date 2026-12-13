@@ -106,9 +106,38 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       );
       defIds.set(d.code, row.id);
     }
+    // Every row this seed creates gets a provenance row, so no manufacturer, brand or model can
+    // exist without a recorded source: validate-data.ts fails on one that has none.
+    const provenance = async (entityType: string, entityId: string, sourceKey: string) => {
+      const source = data.sources[sourceKey];
+      await c.query(
+        `INSERT INTO audit_logs (action, entity_type, entity_id, changes)
+         VALUES ('seed.upsert', $1, $2, $3::jsonb)`,
+        [
+          entityType,
+          entityId,
+          JSON.stringify({
+            source_id: sourceIds.get(sourceKey),
+            source_url: source.url,
+            origin: 'seed',
+            source_key: sourceKey,
+          }),
+        ],
+      );
+    };
     const cache = new Map<string, string>();
-    const once = async (key: string, make: () => Promise<string>) => {
-      if (!cache.has(key)) cache.set(key, await make());
+    const once = async (
+      key: string,
+      make: () => Promise<string>,
+      provenanceFor?: { entityType: string; sourceKey: string },
+    ) => {
+      if (!cache.has(key)) {
+        const id = await make();
+        cache.set(key, id);
+        if (provenanceFor) {
+          await provenance(provenanceFor.entityType, id, provenanceFor.sourceKey);
+        }
+      }
       return cache.get(key)!;
     };
 
@@ -123,6 +152,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
               [v.manufacturer.name, v.manufacturer.slug, v.manufacturer.country],
             )
           ).id,
+        { entityType: 'manufacturers', sourceKey: v.sourceKeys[0] },
       );
       const brandId = await once(
         `brand:${v.brand.slug}`,
@@ -133,6 +163,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
               [manufacturerId, v.brand.name, v.brand.slug],
             )
           ).id,
+        { entityType: 'brands', sourceKey: v.sourceKeys[0] },
       );
       const modelId = (
         await one(
@@ -140,6 +171,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
           [brandId, v.model.name, v.model.slug, v.model.bodyStyle],
         )
       ).id;
+      await provenance('vehicle_models', modelId, v.sourceKeys[0]);
       const genId = (
         await one(
           `INSERT INTO generations (model_id, code, name, start_year) VALUES ($1,$2,$3,$4) RETURNING id`,

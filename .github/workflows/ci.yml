@@ -53,7 +53,7 @@ jobs:
       # workspace package with a `test` script is @gap/api, whose jest suite needs the postgres
       # service and the native build that its own job sets up, so running it here would turn this
       # job red for a reason that has nothing to do with the change under review.
-      - name: The ingestion pipeline's own tests (18, no database needed)
+      - name: The ingestion pipeline's own tests (20, no database needed)
         run: pnpm test:ingestion
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both

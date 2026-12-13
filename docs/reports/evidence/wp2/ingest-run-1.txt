@@ -10,5 +10,5 @@ Chevrolet: 28 model(s) at vPIC make id 467
 Lexus: 12 model(s) at vPIC make id 515
 vPIC calls: 0 over the network, 21 from cache
 {"total_created":339,"total_skipped":7,"total_failed":0,"by_table":{"manufacturers":{"created":8,"skipped":2,"failed":0},"brands":{"created":8,"skipped":2,"failed":0},"vehicle_models":{"created":323,"skipped":3,"failed":0}}}
-run_id: abea18b7-2536-4285-8f4e-32e19bd18b89
-manifest: /tmp/repo/data/ingestion-manifests/abea18b7-2536-4285-8f4e-32e19bd18b89.json
+run_id: dcc3244b-a8ce-4bcf-90d4-a33f7721ec8a
+manifest: /tmp/repo/data/ingestion-manifests/dcc3244b-a8ce-4bcf-90d4-a33f7721ec8a.json

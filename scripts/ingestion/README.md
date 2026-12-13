@@ -44,11 +44,15 @@ Flags for `ingest-nhtsa.ts`:
 
 `validate-data.ts` has two modes:
 
-- **Default, database only.** The structural invariants: every `data_sources` row has a url, every
-  row in the six tables with a `source_id` has one, no row is `verified` without a reviewer and a
-  date, every `verified_by` names a real `users` row, nothing is published, and `verification_audit`
-  is still append-only. This is the mode CI runs, because it holds on any migrated database and
-  needs no files from anyone's machine.
+- **Default, database only: 13 checks, no files read.** Every `data_sources` row has a url; every
+  registered source is a usable definition; every source whose terms require a licence record has
+  `license_id` set; every `license_id` resolves to an `asset_licenses` row; no verified row points
+  at a source whose licence is not recorded; no row is `verified` without a reviewer and a date in
+  any of the seven status tables; every `verified_by` names a real `users` row; no row lacks a
+  `source_id` in the six tables that have one; `verification_audit` is still append-only; nothing is
+  published; and every row in `manufacturers`, `brands` and `vehicle_models` has a provenance row in
+  `audit_logs` (`entity_type` = the table name, its id, and a non-empty `source_url`). This is the
+  mode CI runs, because it holds on any migrated database and needs no files from anyone's machine.
 - **`--offline`**, for a developer who just ran an ingestion: it also reads **every** manifest in
   `data/ingestion-manifests/` (not just the newest), sums `total_created + total_skipped +
 total_failed`, requires `created + skipped > 0` so a second no-op run still passes, checks every id
@@ -79,6 +83,17 @@ pnpm test:ingestion   # node --test on scripts/ingestion/*.test.ts, no database 
 | `pdf-parser.ts`       | Dependency-free text extraction from a cited PDF, with its limits stated.      |
 | `ingest-nhtsa.ts`     | The ingestion itself: ten brands, their models, provenance, run manifest.      |
 | `validate-data.ts`    | The invariants, checked against the live database.                             |
+
+## Licences, and where they are recorded
+
+`data_sources` carries no licence text: the schema's own comment says licence terms are linked
+through `license_id` to `asset_licenses`. The registry therefore states, per source, whether its
+terms must be recorded (`licence.record`). For a source that says yes, `ensureSourceRow()` creates
+one `asset_licenses` row (type, source url and name, commercial use, modification, attribution,
+redistribution, and a note saying where the reading comes from) and links it. The row stays
+`verification_status = 'unverified'`: it records the terms, it does not claim a person confirmed
+them. A source whose licence is not established keeps `license_id` NULL, and the validator refuses
+any _verified_ row that points at such a source.
 
 ## Schema decisions this pipeline had to make
 
@@ -113,6 +128,13 @@ provenance for it, and changes nothing about it: the seed's own cited sources st
 a hard-coded `DE`/`JP`/`US` per brand would be an unsourced claim in a table that has no column to
 cite it. The four manufacturers the seed created keep the country codes their own cited sources
 gave them.
+
+**Provenance is required, not optional.** `manufacturers`, `brands` and `vehicle_models` have no
+`source_id` column, so the only place a row's source can live is `audit_logs`. Both writers record
+it: the ingestion writes one row per created entity (`action = 'ingestion.nhtsa.upsert'`), and
+`seed.ts` now writes one per entity it creates too (`action = 'seed.upsert'`), each with
+`source_id`, `source_url` and the source key. The validator fails on any row in those three tables
+that has no such provenance row.
 
 **Each run writes a manifest to `data/ingestion-manifests/<run_id>.json`** (git-ignored), and the same document
 goes into `audit_logs` as the `ingestion.nhtsa.run` row. The manifest is the run's own record of

@@ -12,7 +12,12 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { DEFAULT_MANIFESTS_DIR, TARGET_BRANDS } from './ingest-nhtsa.js';
-import { SOURCES, openDb, type DbClient } from './source-registry.js';
+import {
+  SOURCES,
+  openDb,
+  sourcesRequiringLicenceRecord,
+  type DbClient,
+} from './source-registry.js';
 
 export interface CheckResult {
   name: string;
@@ -122,6 +127,12 @@ const TABLES_WITH_ATTRIBUTION = [
   'vehicle_specifications',
 ];
 
+/**
+ * The three tables that have no source_id column at all. For these, the only place a row's source
+ * can be recorded is audit_logs, so a row without a provenance row there is a row with no source.
+ */
+const TABLES_WITH_PROVENANCE = ['manufacturers', 'brands', 'vehicle_models'];
+
 /** Every table that has a source_id column, vehicle_slot_options included (0010 added it there). */
 const TABLES_WITH_SOURCE = [
   'compatibility_records',
@@ -138,8 +149,13 @@ async function scalar(db: DbClient, sql: string, values: unknown[] = []): Promis
   return Number(Object.values(row)[0] ?? 0);
 }
 
-async function expectZero(db: DbClient, name: string, sql: string): Promise<CheckResult> {
-  const value = await scalar(db, sql);
+async function expectZero(
+  db: DbClient,
+  name: string,
+  sql: string,
+  values: unknown[] = [],
+): Promise<CheckResult> {
+  const value = await scalar(db, sql, values);
   return { name, passed: value === 0, detail: `${value} row(s)` };
 }
 
@@ -327,6 +343,42 @@ export async function validate(
     detail: `${SOURCES.length} registered`,
   });
 
+  // Licence terms live in asset_licenses and are linked through data_sources.license_id: the
+  // schema says so itself ("Licence terms are NOT stored here as free text").
+  const licensedUrls = sourcesRequiringLicenceRecord();
+  results.push(
+    await expectZero(
+      db,
+      'every source whose terms require a licence record has license_id set',
+      'SELECT count(*)::int FROM data_sources WHERE url = ANY($1::text[]) AND license_id IS NULL',
+      [licensedUrls],
+    ),
+  );
+  results.push(
+    await expectZero(
+      db,
+      'every data_sources.license_id resolves to an asset_licenses row',
+      `SELECT count(*)::int FROM data_sources s
+       WHERE s.license_id IS NOT NULL
+         AND NOT EXISTS (SELECT 1 FROM asset_licenses a WHERE a.id = s.license_id)`,
+    ),
+  );
+  const verifiedSourceSql = TABLES_WITH_SOURCE.map(
+    (table) =>
+      `SELECT source_id FROM ${table}
+       WHERE verification_status = 'verified' AND source_id IS NOT NULL`,
+  ).join(' UNION ALL ');
+  results.push(
+    await expectZero(
+      db,
+      'no verified row points at a source whose licence is not recorded',
+      `WITH verified_sources AS (${verifiedSourceSql})
+       SELECT count(*)::int AS total FROM verified_sources v
+       JOIN data_sources s ON s.id = v.source_id
+       WHERE s.license_id IS NULL`,
+    ),
+  );
+
   const unattributedSql = TABLES_WITH_ATTRIBUTION.map(
     (table) =>
       `SELECT '${table}' AS t, count(*)::int AS n FROM ${table}
@@ -354,15 +406,16 @@ export async function validate(
     detail: `${orphans} row(s)`,
   });
 
-  for (const table of TABLES_WITH_SOURCE) {
-    results.push(
-      await expectZero(
-        db,
-        `no row in ${table} lacks a source_id`,
-        `SELECT count(*)::int FROM ${table} WHERE source_id IS NULL`,
-      ),
-    );
-  }
+  const sourceIdSql = TABLES_WITH_SOURCE.map(
+    (table) => `SELECT '${table}' AS t, count(*)::int AS n FROM ${table} WHERE source_id IS NULL`,
+  ).join(' UNION ALL ');
+  results.push(
+    await expectZero(
+      db,
+      `no row lacks a source_id in any of the six tables that have one (${TABLES_WITH_SOURCE.join(', ')})`,
+      `SELECT coalesce(sum(n), 0)::int AS total FROM (${sourceIdSql}) x`,
+    ),
+  );
 
   results.push(await checkAppendOnly(db));
 
@@ -407,6 +460,24 @@ export async function validate(
       "SELECT count(*)::int FROM vehicle_models WHERE status <> 'draft'",
     ),
   );
+
+  for (const table of TABLES_WITH_PROVENANCE) {
+    results.push(
+      await expectZero(
+        db,
+        `every row in ${table} has a provenance row in audit_logs (entity_type = ${table}, its id, and a source_url)`,
+        `SELECT count(*)::int FROM ${table} t
+         WHERE NOT EXISTS (
+           SELECT 1 FROM audit_logs p
+           WHERE p.entity_type = $1
+             AND p.entity_id = t.id
+             AND p.changes ->> 'source_url' IS NOT NULL
+             AND btrim(p.changes ->> 'source_url') <> ''
+         )`,
+        [table],
+      ),
+    );
+  }
 
   return results;
 }

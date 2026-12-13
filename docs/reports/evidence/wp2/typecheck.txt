@@ -1,15 +1,15 @@
 Files:              143
-Lines:           106623
-Identifiers:      84975
-Symbols:          64212
-Types:             3504
-Instantiations:    2759
-Memory used:    102426K
-I/O read:         0.03s
+Lines:           106802
+Identifiers:      85169
+Symbols:          64355
+Types:             3566
+Instantiations:    2804
+Memory used:    102415K
+I/O read:         0.02s
 I/O write:        0.00s
-Parse time:       0.77s
-Bind time:        0.39s
-Check time:       0.45s
+Parse time:       0.76s
+Bind time:        0.38s
+Check time:       0.47s
 Emit time:        0.00s
 Total time:       1.61s
 tsc exit code: 0

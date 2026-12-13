@@ -184,6 +184,7 @@ async function recordProvenance(
   entityId: string,
   runId: string,
   sourceId: string,
+  sourceUrl: string,
   details: Record<string, unknown>,
 ): Promise<void> {
   await db.query(
@@ -192,7 +193,13 @@ async function recordProvenance(
     [
       entityType,
       entityId,
-      JSON.stringify({ run_id: runId, source_id: sourceId, origin: 'created', ...details }),
+      JSON.stringify({
+        run_id: runId,
+        source_id: sourceId,
+        source_url: sourceUrl,
+        origin: 'created',
+        ...details,
+      }),
     ],
   );
 }
@@ -232,6 +239,7 @@ async function ingest(
     manifest.source.id = await ensureSourceRow(db, 'nhtsa-vpic');
   }
   const sourceId = manifest.source.id;
+  const sourceUrl = manifest.source.url;
 
   for (const brand of TARGET_BRANDS) {
     const make = byNormalized.get(normalizeMake(brand.vpicMake));
@@ -277,7 +285,7 @@ async function ingest(
     if (manufacturerCreated) {
       bump(manifest.counts, 'manufacturers', 'created');
       manifest.created.manufacturers.push(manufacturerId);
-      await recordProvenance(db, 'manufacturer', manufacturerId, runId, sourceId, {
+      await recordProvenance(db, 'manufacturers', manufacturerId, runId, sourceId, sourceUrl, {
         vpic_make_id: make.makeId,
         vpic_make_name: make.makeName,
         endpoint: 'GetMakesForVehicleType/car',
@@ -291,7 +299,7 @@ async function ingest(
     if (brandCreated) {
       bump(manifest.counts, 'brands', 'created');
       manifest.created.brands.push(brandId);
-      await recordProvenance(db, 'brand', brandId, runId, sourceId, {
+      await recordProvenance(db, 'brands', brandId, runId, sourceId, sourceUrl, {
         vpic_make_id: make.makeId,
         vpic_make_name: make.makeName,
         endpoint: 'GetMakesForVehicleType/car',
@@ -306,7 +314,7 @@ async function ingest(
       if (created) {
         bump(manifest.counts, 'vehicle_models', 'created');
         manifest.created.models.push(modelId);
-        await recordProvenance(db, 'vehicle_model', modelId, runId, sourceId, {
+        await recordProvenance(db, 'vehicle_models', modelId, runId, sourceId, sourceUrl, {
           vpic_make_id: make.makeId,
           vpic_make_name: model.makeName,
           vpic_model_name: model.modelName,

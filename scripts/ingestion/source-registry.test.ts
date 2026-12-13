@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SOURCES, getSource } from './source-registry.js';
+import { SOURCES, getSource, sourcesRequiringLicenceRecord } from './source-registry.js';
 
 test('every registered source has an https url, a licence and its terms', () => {
   assert.ok(SOURCES.length > 0);
@@ -17,4 +17,15 @@ test('a source is returned by key', () => {
 
 test('an unregistered source is refused, not silently allowed', () => {
   assert.throws(() => getSource('some-scraper'), /unknown source/);
+});
+
+test('every source states whether its terms must be recorded as a licence row', () => {
+  for (const source of SOURCES) {
+    assert.equal(typeof source.licence.record, 'boolean', source.key);
+    assert.ok(source.licence.licenseType.length > 0, source.key);
+    assert.ok(source.licence.recordNotes.length > 0, source.key);
+  }
+  const requiring = sourcesRequiringLicenceRecord();
+  assert.ok(requiring.includes('https://vpic.nhtsa.dot.gov/api/'));
+  assert.ok(!requiring.includes('https://commons.wikimedia.org/w/api.php'));
 });

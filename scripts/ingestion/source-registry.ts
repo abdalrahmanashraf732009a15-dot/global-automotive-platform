@@ -9,6 +9,23 @@
 import { createRequire } from 'node:module';
 import { databaseUrl } from '../../packages/db/src/env.js';
 
+export interface SourceLicence {
+  /**
+   * True when the source's terms have to be recorded as an `asset_licenses` row and linked from
+   * `data_sources.license_id`. The schema says so itself: "Licence terms are NOT stored here as
+   * free text: link asset_licenses through license_id".
+   */
+  record: boolean;
+  /** Written into asset_licenses.license_type when record is true. */
+  licenseType: string;
+  commercialUseAllowed: boolean;
+  modificationAllowed: boolean | null;
+  attributionRequired: boolean | null;
+  redistributionAllowed: boolean | null;
+  /** What the licence row says about where this reading of the terms comes from. */
+  recordNotes: string;
+}
+
 export interface SourceDefinition {
   key: string;
   name: string;
@@ -17,6 +34,7 @@ export interface SourceDefinition {
   license: string;
   terms: string;
   notes: string;
+  licence: SourceLicence;
 }
 
 export const SOURCES: readonly SourceDefinition[] = [
@@ -31,6 +49,17 @@ export const SOURCES: readonly SourceDefinition[] = [
     notes:
       'Source of makes and models only: the make identifier, the make name, the model name and the ' +
       'model year the row was published for. It carries no dimensions, no prices and no trims.',
+    licence: {
+      record: true,
+      licenseType: 'public-domain-us-government',
+      commercialUseAllowed: true,
+      modificationAllowed: true,
+      attributionRequired: false,
+      redistributionAllowed: true,
+      recordNotes:
+        'Public domain as a U.S. Government work, 17 U.S.C. 105. Recorded from the terms above, ' +
+        'not from a signed agreement: the row stays unverified until a person confirms it.',
+    },
   },
   {
     key: 'wikimedia-commons',
@@ -43,8 +72,24 @@ export const SOURCES: readonly SourceDefinition[] = [
     notes:
       'Metadata only. This pipeline never copies an image into the database: an image needs an ' +
       'asset_licenses row that a person verified, and that is not ingestion work.',
+    licence: {
+      record: false,
+      licenseType: 'per-file',
+      commercialUseAllowed: true,
+      modificationAllowed: null,
+      attributionRequired: true,
+      redistributionAllowed: null,
+      recordNotes:
+        'The licence is per file, so it is recorded on the file that is actually used, not on the ' +
+        'API. Nothing from Commons is written to the database by this pipeline.',
+    },
   },
 ];
+
+/** The urls whose terms must be recorded before anything may point at them. */
+export function sourcesRequiringLicenceRecord(): string[] {
+  return SOURCES.filter((source) => source.licence.record).map((source) => source.url);
+}
 
 export function getSource(key: string): SourceDefinition {
   const found = SOURCES.find((s) => s.key === key);
@@ -83,18 +128,62 @@ export async function openDb(connectionString: string = databaseUrl): Promise<Db
   return client;
 }
 
-/** Returns the data_sources id for a registered key, creating the row once if it is not there. */
+/**
+ * Returns the data_sources id for a registered key, creating the row once if it is not there, and
+ * linking its licence row when the source's terms require one.
+ */
 export async function ensureSourceRow(db: DbClient, key: string): Promise<string> {
   const source = getSource(key);
-  const existing = await db.query('SELECT id FROM data_sources WHERE url = $1', [source.url]);
-  const found = existing.rows[0];
-  if (found) {
-    return found.id as string;
+  const existing = await db.query('SELECT id, license_id FROM data_sources WHERE url = $1', [
+    source.url,
+  ]);
+  let id = existing.rows[0]?.id as string | undefined;
+  if (!id) {
+    const inserted = await db.query(
+      `INSERT INTO data_sources (name, url, retrieved_at, notes) VALUES ($1, $2, current_date, $3)
+       RETURNING id`,
+      [source.name, source.url, `${source.license}. ${source.notes}`],
+    );
+    id = inserted.rows[0].id as string;
   }
-  const inserted = await db.query(
-    `INSERT INTO data_sources (name, url, retrieved_at, notes) VALUES ($1, $2, current_date, $3)
-     RETURNING id`,
-    [source.name, source.url, `${source.license}. ${source.notes}`],
+  if (source.licence.record && !existing.rows[0]?.license_id) {
+    await linkLicenceRow(db, id, source);
+  }
+  return id;
+}
+
+/** Records the source's terms as an asset_licenses row and points data_sources.license_id at it. */
+async function linkLicenceRow(
+  db: DbClient,
+  sourceId: string,
+  source: SourceDefinition,
+): Promise<void> {
+  const found = await db.query(
+    'SELECT id FROM asset_licenses WHERE source_url = $1 AND license_type = $2',
+    [source.url, source.licence.licenseType],
   );
-  return inserted.rows[0].id as string;
+  let licenceId = found.rows[0]?.id as string | undefined;
+  if (!licenceId) {
+    const created = await db.query(
+      `INSERT INTO asset_licenses
+         (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+          attribution_required, redistribution_allowed, notes)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+      [
+        source.licence.licenseType,
+        source.url,
+        source.name,
+        source.licence.commercialUseAllowed,
+        source.licence.modificationAllowed,
+        source.licence.attributionRequired,
+        source.licence.redistributionAllowed,
+        `${source.licence.recordNotes} ${source.license}`,
+      ],
+    );
+    licenceId = created.rows[0].id as string;
+  }
+  await db.query('UPDATE data_sources SET license_id = $1, updated_at = now() WHERE id = $2', [
+    licenceId,
+    sourceId,
+  ]);
 }

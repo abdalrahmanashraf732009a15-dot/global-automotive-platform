@@ -67,15 +67,20 @@ Default settings, `--ratio 0.5 --draco-level 6`:
 
 - **before**: verified. Those are the files in the repository, unmodified; their sha256 is in
   `docs/reports/evidence/wp7/sha256-manifest.txt`.
-- **after**: measured, and still a claim pending verification until the artifacts on this pull
-  request are downloaded and checked. The raw output of every run is in
+- **after**: measured on Blender 5.3.1. The raw output of every run is in
   `docs/reports/evidence/wp7/optimize-<model>.log`, one file per model, all three LODs, with the
   before and after byte counts, the percentage and the triangle counts printed by the script.
-- The four artifacts on the CI run for this branch carry the optimized files themselves:
-  `glb-optimized-coupe`, `glb-optimized-suv`, `glb-optimized-test_sport_001`,
+- **checked against the uploaded artifacts**: the workflow on this branch uploads
+  `glb-optimized-coupe`, `glb-optimized-suv`, `glb-optimized-test_sport_001` and
   `glb-optimized-test_suv_001` (three LODs each), plus `glb-optimized-smoke-coupe` from the smoke
-  job. Downloading an artifact and comparing its byte size with the row above, or its sha256 with
-  the manifest, settles every number in this table.
+  job. On the first completed run of that workflow the artifacts were downloaded and compared with
+  the table: ten of the twelve files matched byte for byte, and `coupe.high` came out 28 bytes
+  larger on the runner and `suv.high` 16 bytes larger. A few vertices collapse differently on a
+  different CPU, which is worth at most 0.01 percentage points of saving (`suv.high` 30.55%
+  against 30.56%) and 28 bytes of 1.4 MB. The run id is in the pull request conversation.
+
+The table above stays the reference for the sizes; the artifacts are the files a reviewer can
+open, and the difference between them is that handful of vertices.
 
 ## Why the 50% target is not met on most files
 

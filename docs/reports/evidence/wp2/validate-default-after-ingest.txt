@@ -1,6 +1,12 @@
-e223e6b9c6f724b0c2d53117a63c6f867269aaf7
+31fb870dc66a675c5a2f7ab680f401dc9a3b9e3a
 
-=== state: migrations + one NHTSA vPIC run (data/ingestion-manifests)
+=== server
+                                                                version                                                                
+---------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit
+(1 row)
+
+=== state: migrations + two NHTSA vPIC runs
  manufacturers | brands | vehicle_models | data_sources | sources_without_licence 
 ---------------+--------+----------------+--------------+-------------------------
             10 |     10 |            326 |            1 |                       0

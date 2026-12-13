@@ -18,6 +18,6 @@ apps/web/public/real-device/app.js
 # reformatted by prettier.
 apps/web/src/data/cars-pass.json
 
-# The ingestion run manifest is a raw artifact copied out of a run: it is kept
-# byte-identical to what the script wrote, so it is not reformatted by prettier.
-docs/reports/evidence/wp2/ingest-manifest-90a3c50e.json
+# The ingestion run manifests are raw artifacts copied out of runs: they are kept
+# byte-identical to what the script wrote, so they are not reformatted by prettier.
+docs/reports/evidence/wp2/ingest-manifest-*.json

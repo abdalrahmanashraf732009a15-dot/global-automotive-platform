@@ -26,21 +26,25 @@ every row came from, and refuses to write anything it cannot source.
 
 ## The two runs, and their numbers
 
-Database: PostgreSQL 16.16 (the version CI uses), empty database, migrations `0001` to `0010`
-applied, then `seed.ts`, then `ingest-nhtsa.ts` twice in a row with `--years 2024,2025`. The raw
-output of the run this round rests on is recorded in its own manifest,
-`docs/reports/evidence/wp2/ingest-manifest-90a3c50e.json`.
+Database: PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1, the version the CI database job runs),
+migrations `0001` to `0010` applied, then `ingest-nhtsa.ts` twice in a row with `--years 2024,2025`.
+Every log in this round states the server version it was taken on, and every one of them says 16.16.
 
 - vPIC makes for vehicle type `car`: **195**. All ten target brands resolved to a live vPIC make id:
   BMW 452, Mercedes-Benz 449, Audi 582, Toyota 448, Honda 474, Nissan 478, Hyundai 498, Kia 499,
   Chevrolet 467, Lexus 515.
-- **The run this round rests on**, on a database with the migrations and nothing else: created
-  **346** rows (10 manufacturers, 10 brands, 326 vehicle models), skipped **0**, failed **0**, and
-  wrote one manifest - `docs/reports/evidence/wp2/ingest-manifest-90a3c50e.json`. All 326 models are
-  at `status = 'draft'`.
-- The idempotency proof from the earlier round still stands: run 1 created 339 with 7 skipped
-  (because the seed was already there), run 2 created 0 and skipped 346. The ingestion code did not
-  change in this round, and `summariseManifests` is unit-tested on exactly that shape.
+- **Two consecutive runs on a clean database** (migrations only, no seed), each with its own raw
+  log: run 1 created **346** rows (10 manufacturers, 10 brands, 326 vehicle models), skipped 0,
+  failed 0 - `docs/reports/evidence/wp2/ingest-run-1.txt`. Run 2, on the state run 1 left, created
+  **0** rows and skipped all 346, failed 0 - `docs/reports/evidence/wp2/ingest-run-2.txt`.
+  **Second run: 0 new rows.** The two manifests are in the evidence directory too
+  (`ingest-manifest-clean-run1-97df1cb7.json`, `ingest-manifest-clean-run2-f2cce316.json`).
+- **The same pair on a seeded database** reproduces the earlier round's 339: run 1 created **339**
+  and skipped **7** (the seed already had 2 manufacturers, 2 brands and 3 models), run 2 created
+  **0** and skipped 346 - `ingest-seeded-run-1.txt` and `ingest-seeded-run-2.txt`, with manifests
+  `ingest-manifest-seeded-run1-f858f273.json` and `ingest-manifest-seeded-run2-cad6100a.json`.
+  That is where the 339 figure comes from: it is the seeded case, not the clean one.
+- All 326 models are at `status = 'draft'` after either pair.
 - Models per target brand: BMW 72, Honda 88, Audi 33, Chevrolet 28, Toyota 23, Mercedes-Benz 22,
   Nissan 18, Hyundai 16, Kia 14, Lexus 12.
 - `data_sources`: **8 rows, 0 with a null or empty url**. One of them is new, the vPIC source
@@ -98,8 +102,8 @@ twice, and a check that passes on an empty table proves nothing new. The mapping
 ### The five cases, each with its raw log
 
 - **A database with only the migrations:** `ALL PASSED (14/14)` -
-  `docs/reports/evidence/wp2/validate-migrations-only.txt`. Ten migrations, PostgreSQL 18.7, and the
-  four content tables empty, so nothing but the schema is being checked.
+  `docs/reports/evidence/wp2/validate-migrations-only.txt`. Ten migrations, PostgreSQL 16.16, and
+  the four content tables empty, so nothing but the schema is being checked.
 - **A database with the migrations and the seed:** `ALL PASSED (14/14)`, and check 14's detail line
   reads `7 source(s) recorded as proprietary-source` -
   `docs/reports/evidence/wp2/validate-default-after-seed.txt`. This is the case the review asked
@@ -277,14 +281,19 @@ Raw text logs, in the PR, not screenshots. `docs/reports/evidence/wp2/`:
   else, 14/14
 - `validate-default-after-seed.txt` — default mode on the migrated and seeded database, 14/14, with
   the seven proprietary-source rows in check 14's detail line
-- `ingest-manifest-90a3c50e.json` — the manifest of the ingestion run this round rests on (346
-  created, 0 skipped, 0 failed)
-- `validate-default-after-ingest.txt` — default mode after that run, 14/14
+- `ingest-run-1.txt` and `ingest-run-2.txt` — the two consecutive runs on a clean database: 346
+  created then 0 created, 346 skipped, with the row counts before and after each run
+- `ingest-seeded-run-1.txt` and `ingest-seeded-run-2.txt` — the same pair on a seeded database:
+  339 created (7 skipped) then 0 created (346 skipped)
+- `ingest-manifest-clean-run1-97df1cb7.json`, `ingest-manifest-clean-run2-f2cce316.json`,
+  `ingest-manifest-seeded-run1-f858f273.json`, `ingest-manifest-seeded-run2-cad6100a.json` — the four
+  manifests, copied out of the runs byte for byte
+- `validate-default-after-ingest.txt` — default mode after both runs, 14/14
 - `validate-negative-check14-missing-licence.txt` — the negative case for check 14: one source's
   licence record unlinked, check 14 fails alone, exit 1
 - `validate-negative-missing-provenance.txt` — the negative case for the provenance check: one
   provenance row deleted, check 12 fails alone, exit 1
-- `validate-offline.txt` — `--offline`, 34/34, reading the manifest on disk
+- `validate-offline.txt` — `--offline`, 38/38, reading both manifests on disk
 - `licence-state.txt` — every `data_sources` row with its `license_id` and licence type
 - `tests.txt` — 22 tests, 22 pass
 - `typecheck.txt` — `tsc --diagnostics` and the exit code

@@ -1,4 +1,10 @@
-# the seeded sources after order 010 §0.6: every one now carries a licence record
+# the seeded sources after order 010 section 0.6: every one now carries a licence record
+=== server
+                                                                version                                                                
+---------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit
+(1 row)
+
                                           name                                          |                                                                       url                                                                       | has_license_id |    license_type    | verification_status 
 ----------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+----------------+--------------------+---------------------
  American Honda 2023 Civic Type R Specifications & Features (press release, 2022-10-28) | https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features | t              | proprietary-source | unverified

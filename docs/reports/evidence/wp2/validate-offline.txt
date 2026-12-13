@@ -1,17 +1,28 @@
-e223e6b9c6f724b0c2d53117a63c6f867269aaf7
+31fb870dc66a675c5a2f7ab680f401dc9a3b9e3a
 
-=== state: migrations + one NHTSA vPIC run; --offline reads every manifest on disk
-manifests on disk: 1
-run 90a3c50e created 346 skipped 0 failed 0
+=== server
+                                                                version                                                                
+---------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit
+(1 row)
+
+=== --offline reads every manifest on disk (the two runs against this database)
+manifests on disk: 2
+run 97df1cb7 created 346 skipped 0 failed 0
+run f2cce316 created 0 skipped 346 failed 0
 
 mode: offline (database + every manifest in /tmp/work/repo/data/ingestion-manifests)
-PASS  every run manifest on disk is readable and reports its own counts — 1 manifest(s) in /tmp/work/repo/data/ingestion-manifests
-PASS  the manifests together created or skipped rows (an all-empty set proves nothing) — created 346, skipped 0, failed 0, over 1 run(s)
+PASS  every run manifest on disk is readable and reports its own counts — 2 manifest(s) in /tmp/work/repo/data/ingestion-manifests
+PASS  the manifests together created or skipped rows (an all-empty set proves nothing) — created 346, skipped 346, failed 0, over 2 run(s)
 PASS  no run recorded a failed row — 0 failed row(s)
-PASS  manufacturer created by run 90a3c50e: every id exists, has provenance, and its source has a url — 10 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  brand created by run 90a3c50e: every id exists, has provenance, and its source has a url — 10 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  vehicle model created by run 90a3c50e: every id exists, has provenance, and its source has a url — 326 checked, 0 missing, 0 without a usable source, 0 without provenance
-PASS  run 90a3c50e cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
+PASS  manufacturer created by run 97df1cb7: every id exists, has provenance, and its source has a url — 10 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  brand created by run 97df1cb7: every id exists, has provenance, and its source has a url — 10 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  vehicle model created by run 97df1cb7: every id exists, has provenance, and its source has a url — 326 checked, 0 missing, 0 without a usable source, 0 without provenance
+PASS  run 97df1cb7 cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
+PASS  manufacturer created by run f2cce316: every id exists, has provenance, and its source has a url — none created by this run
+PASS  brand created by run f2cce316: every id exists, has provenance, and its source has a url — none created by this run
+PASS  vehicle model created by run f2cce316: every id exists, has provenance, and its source has a url — none created by this run
+PASS  run f2cce316 cites a registered source with a url — nhtsa-vpic -> https://vpic.nhtsa.dot.gov/api/
 PASS  no data_sources row has a NULL or empty url — 0 row(s)
 PASS  every registered source is a usable definition (url, licence and terms present) — 2 registered
 PASS  every source whose terms require a licence record has license_id set — 0 row(s)
@@ -40,5 +51,5 @@ PASS  every row in manufacturers has a provenance row in audit_logs (entity_type
 PASS  every row in brands has a provenance row in audit_logs (entity_type = brands, its id, and a source_url) — 0 row(s)
 PASS  every row in vehicle_models has a provenance row in audit_logs (entity_type = vehicle_models, its id, and a source_url) — 0 row(s)
 
-ALL PASSED (34/34 checks)
+ALL PASSED (38/38 checks)
 exit code: 0

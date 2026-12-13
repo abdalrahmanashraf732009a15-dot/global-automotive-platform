@@ -184,6 +184,14 @@
         "price_max",
         "price_currency",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "شاشة 12.3 بوصة، Apple CarPlay وAndroid Auto، تشغيل بلا مفتاح، عجلة متعددة الوظائف. بدون مراقبة النقطة العمياء (No)",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        }
       ]
     },
     {
@@ -352,6 +360,212 @@
         "price_max",
         "price_currency",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مانع تشغيل المحرك",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مرايا خارجية كهربائية",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "قضبان سقف",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "الجنوط 17\" Alloy Dual Color",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "الوسائد الهوائية 6 وسائد",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "عجلة قيادة متعددة الوظائف",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "فتحات تكييف خلفية",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "منافذ USB",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "دخول بدون مفتاح",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "حساس مطر",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "ألوان المقصورة Black × Red",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مقاعد خلفية قابلة للطي 60/40",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "ABS وEBD",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "أوضاع القيادة 2",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "عادم رياضي مزدوج",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "فتحة سقف كهربائية",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "نظام ثبات ESP",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "المصابيح الأمامية LED",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "شاشة معلومات لمس 12.3 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "زر تشغيل وإيقاف المحرك",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مقاعد جلد",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "حساس إضاءة",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "ربط الهاتف Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مرايا قابلة للطي كهربائيًا",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "لوحة عدادات رقمية Virtual 7 Inch",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        }
       ]
     }
   ],

@@ -147,94 +147,238 @@
       },
       "equipment": [
         {
-          "value": "12.3-inch infotainment touchscreen with Apple CarPlay and Android Auto",
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
           "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Technology | Infotainment Touch Screen | 12.3 Inch | 12.3 Inch"
-        },
-        {
-          "value": "12.3-inch virtual instrument cluster",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Technology | Virtual Cockpit | Virtual 12.3 Inch | Virtual 12.3 Inch"
-        },
-        {
-          "value": "Panoramic glass sunroof",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Electrical Sunroof | Panoramic | Panoramic"
-        },
-        {
-          "value": "Electrically operated tailgate",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Adjustable Power Tailgate | Yes | Yes"
-        },
-        {
-          "value": "Six airbags",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | Airbags | 6 | 6"
-        },
-        {
-          "value": "ABS with EBD and ESP",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | ABS + EBD | Yes | Yes; ESP | Yes | Yes"
-        },
-        {
-          "value": "Six-way power adjustable driver seat",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | 6 Ways Power Adjustable Driver Seats | Yes | Yes"
-        },
-        {
-          "value": "LED headlamps and tail lamps",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | Headlights | LED; LED Tail Lights | Yes"
-        },
-        {
-          "value": "Tyre pressure monitoring system",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | TPMS | Yes"
-        },
-        {
-          "value": "Rear parking camera only, no 360 camera",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | Rear Parking Camera | Yes; 360 View Camera | No"
-        },
-        {
-          "value": "Standard cruise control",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Cruise Control | Adaptive | Yes"
-        },
-        {
-          "value": "Dual-zone automatic air conditioning",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | Dual Zone Automatic AC | Yes"
-        },
-        {
-          "value": "19-inch alloy wheels, 225/55 R19 tyres",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | Rims | 19 Alloy; Tires | 225/55 R19"
-        },
-        {
-          "value": "Average fuel consumption 7.6 L/100 km (manufacturer)",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | Average Fuel Consumption | 7.6 L/100 KM"
-        },
-        {
-          "value": "تعليق أمامي McPherson وخلفي Multi-link؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
-          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
           "retrieved_at": "2026-12-13",
-          "evidence": "Front Suspension Mcpherson; Rear Suspension Multi-link; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مانع تشغيل المحرك",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مرايا خارجية كهربائية",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "قضبان سقف",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "الجنوط 19 بوصة سبائك",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "الوسائد الهوائية 6 وسائد",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "عجلة قيادة متعددة الوظائف",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "فتحات تكييف خلفية",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مقاعد خلفية قابلة للضبط",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مسند ذراع خلفي بحامل أكواب وجيب تخزين",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "منافذ USB",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "دخول بدون مفتاح",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "حساس مطر",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "ألوان المقصورة أسود وبني",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مقاعد خلفية قابلة للطي 60/40",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "ABS وEBD",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "محدد سرعة نشط",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "باب صندوق كهربائي",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "عادم رياضي مزدوج",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "فتحة سقف كهربائية بانورامية",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "نظام ثبات ESP",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مصابيح ضباب",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "المصابيح الأمامية LED",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "شاشة معلومات لمس 12.3 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "زر تشغيل وإيقاف المحرك",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مقاعد جلد",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "حساس إضاءة",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "ربط الهاتف Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
+        },
+        {
+          "value": "لوحة عدادات رقمية رقمية 12.3 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG Egypt model page compare panel for this grade"
         }
       ],
       "unavailable": [],

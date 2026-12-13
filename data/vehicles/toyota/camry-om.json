@@ -95,6 +95,12 @@
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "24.47 كجم-قوة·م في الكتيّب"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure cover: 2026 (Camry 2.5 spec sheet 2026)"
         }
       },
       "unavailable": [],
@@ -114,7 +120,6 @@
         "fuel_type",
         "ground_clearance_mm",
         "kerb_weight_kg",
-        "model_year",
         "power_ps",
         "price_currency",
         "price_max",
@@ -128,10 +133,238 @@
       ],
       "equipment": [
         {
-          "value": "LED أمامي ونهاري",
+          "value": "هوائي مدمج في الزجاج الخلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "· Headlamps: LED + Daytime Running Lights (LED) · Door Coutrsey Lamp: LED (Front Doors ONLY)"
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مصابيح أمامية LED مع إضاءة نهارية LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مصباح توقف علوي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مساحات متقطعة بمؤقت",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مرايا خارجية كهربائية بإشارات انعطاف وقابلة للطي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "زجاج أمامي أخضر مصفح عازل للصوت",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "شاشة صوتية 8 بوصات مع 6 سماعات وبلوتوث وUSB وAndroid Auto وApple CarPlay",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمجاري خلفية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "تحكم آلي في الإضاءة مع إطفاء تلقائي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مصباح ضباب أمامي LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "صندوق قفازات بإضاءة LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مرآة داخلية نهاري/ليلي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "دخول بدون مفتاح وتشغيل بزر",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات TFT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "أقفال أبواب كهربائية (بدون قفل تلقائي)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مقعد سائق كهربائي 8 اتجاهات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "نوافذ كهربائية بحماية من الانحشار",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 وقابل للطي مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "تنجيد قماش",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "عجلة قيادة يوريثان 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "حواجب شمس بمرايا وإضاءة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "عمود قيادة بميل وتلسكوبي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "شواحن USB أمامية (2) وخلفية (2)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية والستائرية أمامًا وخلفًا",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "EBD",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "BA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HAC مع فرامل الثبات (Brake Hold)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "حساسات ركن أمامية (2) وخلفية (4)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 DELUX — Exterior / Interior / Safety lists"
         }
       ]
     },
@@ -216,6 +449,12 @@
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "24.47 كجم-قوة·م في الكتيّب"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure cover: 2026 (Camry 2.5 spec sheet 2026)"
         }
       },
       "unavailable": [],
@@ -235,7 +474,6 @@
         "fuel_type",
         "ground_clearance_mm",
         "kerb_weight_kg",
-        "model_year",
         "power_ps",
         "price_currency",
         "price_max",
@@ -249,10 +487,280 @@
       ],
       "equipment": [
         {
-          "value": "LED أمامي ونهاري",
+          "value": "هوائي مدمج في الزجاج الخلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "· Headlamps: LED + Daytime Running Lights (LED) · Door Coutrsey Lamp: LED (Front Doors ONLY)"
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مصابيح أمامية LED مع إضاءة نهارية LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مصباح توقف علوي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مساحات متقطعة بمؤقت",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مرايا خارجية كهربائية بإشارات انعطاف وقابلة للطي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "زجاج أمامي أخضر مصفح عازل للصوت",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "حلية للشبك الأمامي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "شاشة صوتية 8 بوصات مع 6 سماعات وبلوتوث وUSB وAndroid Auto وApple CarPlay",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بتحكم مستقل للسائق والراكب وبمجاري خلفية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "تحكم آلي في الإضاءة مع إطفاء تلقائي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مصباح ضباب أمامي LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "صندوق قفازات بإضاءة LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مرآة داخلية إلكترونية (Electrochromic)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "دخول ذكي وتشغيل بزر",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات TFT",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "كاميرا خلفية بخطوط ثابتة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "أقفال أبواب كهربائية (بدون قفل تلقائي)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مقعد سائق كهربائي 8 اتجاهات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "نوافذ كهربائية بحماية من الانحشار",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 وقابل للطي مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مصباح شخصي خلفي LED مع بقعة إضاءة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "إضاءة ترحيبية LED في الأبواب الأمامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "تنجيد قماش ومساند أبواب جلد صناعي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "عجلة قيادة جلد 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مقبض ناقل حركة جلد",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "حواجب شمس بمرايا وإضاءة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "عمود قيادة بميل وتلسكوبي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "شواحن USB أمامية (2) وخلفية (2)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "فتحة سقف زجاجية بميل وانزلاق",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية والستائرية أمامًا وخلفًا",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "EBD",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "BA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HAC مع فرامل الثبات (Brake Hold)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "حساسات ركن أمامية (4) وخلفية (4)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 PREMIUM — In addition to the above"
         }
       ]
     },
@@ -337,6 +845,12 @@
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "24.47 كجم-قوة·م في الكتيّب"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure cover: 2026 (Camry 2.5 spec sheet 2026)"
         }
       },
       "unavailable": [],
@@ -356,7 +870,6 @@
         "fuel_type",
         "ground_clearance_mm",
         "kerb_weight_kg",
-        "model_year",
         "power_ps",
         "price_currency",
         "price_max",
@@ -370,10 +883,316 @@
       ],
       "equipment": [
         {
-          "value": "LED أمامي ونهاري",
+          "value": "هوائي زعنفة قرش",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "· Headlamps: LED + Daytime Running Lights (LED) · Door Coutrsey Lamp: LED (Front Doors ONLY)"
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مصابيح أمامية LED متعددة العيون",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مصباح توقف علوي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مساحات متقطعة بمؤقت",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مرايا خارجية كهربائية بإشارات انعطاف وقابلة للطي مع تنبيه النقطة العمياء (BSM) وSEA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "زجاج أمامي أخضر مصفح عازل للصوت",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "شبك أمامي بلمسة لامعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "سبويلر صندوق خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "شاشة ملاحة 12.3 بوصة مع 6 سماعات وبلوتوث وUSB وAndroid Auto وApple CarPlay",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بتحكم مستقل للسائق والراكب وبمجاري خلفية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "تكييف للمقاعد للسائق والراكب",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "تحكم آلي في الإضاءة مع إطفاء تلقائي وإضاءة عالية آلية (AHB)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مثبت سرعة رادار ديناميكي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "Toyota Safety Sense 3: نظام ما قبل التصادم ومساعد تتبع المسار (LTA)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مصباح ضباب أمامي LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "صندوق قفازات بإضاءة LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مرآة داخلية إلكترونية (Electrochromic)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "دخول ذكي وتشغيل بزر",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "تشغيل المحرك عن بعد",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "شاشة معلومات 12.3 بوصة كاملة الرسوميات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "كاميرا خلفية بخطوط ديناميكية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "أقفال أبواب كهربائية (بدون قفل تلقائي)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مقعد سائق كهربائي 8 اتجاهات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مقعد راكب كهربائي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "نوافذ كهربائية بحماية من الانحشار",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "ستارة خلفية كهربائية بمفتاح صعود/هبوط",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 وقابل للطي مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مصباح شخصي خلفي LED مع بقعة إضاءة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "إضاءة ترحيبية LED في الأبواب الأمامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "تنجيد جلد ومساند أبواب جلد صناعي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "عجلة قيادة جلد 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مقبض ناقل حركة جلد",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "حواجب شمس بمرايا وإضاءة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "عمود قيادة كهربائي بميل وتلسكوبي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "شواحن USB أمامية (2) وخلفية (2)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "فتحة سقف بانورامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية والستائرية أمامًا وخلفًا",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "EBD",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "BA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HAC مع فرامل الثبات (Brake Hold)",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "حساسات ركن أمامية (4) وخلفية (4)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/Camry-2-5-SPEC.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "CAMRY 2.5 LUXURY — In addition to the above"
         }
       ]
     }

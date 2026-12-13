@@ -110,70 +110,166 @@
       },
       "equipment": [
         {
-          "value": "Projector type halogen headlamps",
+          "value": "مصدات أمامية وخلفية بلون الهيكل",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Projector type halogen headlamps — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "LED rear combination lamps",
+          "value": "شبك أمامي أسود",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "LED rear combination lamps — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "8 inch display audio with 4 speakers",
+          "value": "مصابيح أمامية هالوجين إسقاطية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "8 inch display audio with 4 speakers — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "Fabric seat material",
+          "value": "مصباح ضباب خلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Fabric seat material — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "Cruise control",
+          "value": "مرايا خارجية كهربائية بلون الهيكل مع إشارات انعطاف",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Cruise control — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "Airbags: driver, front passenger and front side",
+          "value": "مقابض أبواب خارجية بلون الهيكل",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Airbags: driver, front passenger and front side — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "ABS, EBD and BA",
+          "value": "مصابيح خلفية LED مجمعة",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ABS, EBD and BA — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "Vehicle stability control",
+          "value": "دخول بدون مفتاح مع إنذار",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Vehicle stability control — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "Tyre pressure monitoring system",
+          "value": "مكيف وتدفئة مع مجرى تبريد خلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Tyre pressure monitoring system — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "ISOFIX and top tether",
+          "value": "نظام صوتي بشاشة 8 بوصات و4 سماعات",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "ISOFIX and top tether — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         },
         {
-          "value": "Rear parking sensors",
+          "value": "ضبط عمودي لمقعد السائق",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Rear parking sensors — Corolla 1.6 XLi SPL standard equipment"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "عجلة قيادة كهربائية بميل وتلسكوبي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "شاشة معلومات متعددة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "تنجيد مقاعد قماش",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "نوافذ وأقفال أبواب كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "عجلة قيادة يوريثان بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "مفارش أرضية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "منفذ USB-C",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "ABS وEBD وBA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "حساسات ركن خلفية (4 قطع)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 1.6 XLi SPL — Technical / Exterior / Interior / Safety lists"
         }
       ],
       "unavailable": [],
@@ -299,58 +395,178 @@
       },
       "equipment": [
         {
-          "value": "Dynamic Force 2.0L engine",
+          "value": "مصدات أمامية وخلفية بلون الهيكل",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Dynamic Force 2.0L engine — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "Power 168 HP / torque 20.39 kg-m",
+          "value": "شبك أسود بحلية كروم علوية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Power 168 HP / torque 20.39 kg-m — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "Direct Shift CVT",
+          "value": "مصابيح أمامية هالوجين إسقاطية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Direct Shift CVT — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "205/55 R16 alloy wheels",
+          "value": "مصابيح تحديد LED",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "205/55 R16 alloy wheels — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "LED clearance lamp",
+          "value": "مصباح ضباب خلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "LED clearance lamp — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "Black front grille with chrome upper garnish",
+          "value": "مرايا خارجية كهربائية بلون الهيكل مع إشارات انعطاف",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Black front grille with chrome upper garnish — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "Audio system with 6 speakers",
+          "value": "مقابض أبواب خارجية بلون الهيكل",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Audio system with 6 speakers — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "Sport drive mode",
+          "value": "مصابيح خلفية LED مجمعة",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Sport drive mode — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         },
         {
-          "value": "USB-C port",
+          "value": "دخول بدون مفتاح مع إنذار",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "USB-C port — In addition to Corolla 1.6 XLi SPL"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "مكيف وتدفئة مع مجرى تبريد خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "نظام صوتي بشاشة 8 بوصات و6 سماعات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "ضبط عمودي لمقعد السائق",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "عجلة قيادة كهربائية بميل وتلسكوبي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "شاشة معلومات متعددة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "تنجيد مقاعد قماش",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "نوافذ وأقفال أبواب كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "عجلة قيادة يوريثان بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "مفارش أرضية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "منفذ USB-C",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "وضع قيادة Sport",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "ABS وEBD وBA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "حساسات ركن خلفية (4 قطع)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi SPL — In addition to COROLLA 1.6 XLi SPL"
         }
       ],
       "unavailable": [],
@@ -476,22 +692,190 @@
       },
       "equipment": [
         {
-          "value": "Moonroof",
+          "value": "مصدات أمامية وخلفية بلون الهيكل",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Moonroof — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
         },
         {
-          "value": "Smart entry and push button start",
+          "value": "شبك أسود بحلية كروم علوية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Smart entry and push button start — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
         },
         {
-          "value": "USB charger in console box",
+          "value": "مصابيح أمامية هالوجين إسقاطية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "USB charger in console box — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مصابيح تحديد LED",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مرايا خارجية كهربائية بلون الهيكل مع إشارات انعطاف",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مقابض أبواب خارجية بلون الهيكل",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "فتحة سقف",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "دخول ذكي وتشغيل بزر",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مكيف وتدفئة مع مجرى تبريد خلفي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "نظام صوتي بشاشة 8 بوصات و6 سماعات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "ضبط عمودي لمقعد السائق",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "عجلة قيادة كهربائية بميل وتلسكوبي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "شاشة معلومات متعددة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "تنجيد مقاعد قماش",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "نوافذ وأقفال أبواب كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "عجلة قيادة يوريثان بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "مفارش أرضية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "منفذ USB-C",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "شاحن USB في صندوق الكونسول",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "وضع قيادة Sport",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "ABS وEBD وBA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "حساسات ركن خلفية (4 قطع)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 XLi S.SPL — In addition to the above"
         }
       ],
       "unavailable": [],
@@ -617,88 +1001,220 @@
       },
       "equipment": [
         {
-          "value": "225/45 R17 alloy wheels",
+          "value": "مصدات أمامية وخلفية بلون الهيكل",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "225/45 R17 alloy wheels — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "LED projector headlamps with integrated daytime running lights",
+          "value": "شبك أسود بحلية كروم علوية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "LED projector headlamps with integrated daytime running lights — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Chrome outside door handles",
+          "value": "مصابيح أمامية LED إسقاطية مع إضاءة نهارية مدمجة",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Chrome outside door handles — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Satin chrome inside door handles",
+          "value": "مصابيح تحديد LED",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Satin chrome inside door handles — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Auto air conditioner",
+          "value": "مصباح ضباب خلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Auto air conditioner — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "50 litre fuel tank",
+          "value": "مصابيح ضباب أمامية LED",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "50 litre fuel tank — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Rear suspension double wishbone",
+          "value": "تعديل يدوي لمستوى المصابيح الأمامية",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Rear suspension double wishbone — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "LED front fog lamps",
+          "value": "مرايا خارجية كهربائية بلون الهيكل مع إشارات انعطاف وقابلة للطي كهربائيًا",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "LED front fog lamps — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "4.2 inch TFT multi information display",
+          "value": "مقابض أبواب خارجية كروم",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "4.2 inch TFT multi information display — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Power retractable outer mirrors",
+          "value": "مقابض أبواب داخلية كروم ساتان",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Power retractable outer mirrors — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Superior fabric seat material",
+          "value": "مصابيح خلفية LED مجمعة",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Superior fabric seat material — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Leather steering wheel",
+          "value": "فتحة سقف",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Leather steering wheel — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "Front sensors",
+          "value": "دخول ذكي وتشغيل بزر",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Front sensors — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         },
         {
-          "value": "60:40 split fold rear seat",
+          "value": "مكيف أوتوماتيكي مع مجرى تبريد خلفي",
           "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
-          "retrieved_at": "2026-12-11",
-          "evidence": "60:40 split fold rear seat — In addition to the above"
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "نظام صوتي بشاشة 8 بوصات و6 سماعات",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "ضبط عمودي لمقعد السائق",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "عجلة قيادة جلد بمفاتيح تحكم",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "شاشة معلومات TFT مقاس 4.2 بوصة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "عدادات بحلقات كروم ساتان",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "تنجيد مقاعد قماش فاخر",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 وقابل للطي",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "نوافذ وأقفال أبواب كهربائية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "مفارش أرضية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "منفذ USB-C",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "شاحن USB في صندوق الكونسول",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "وضع قيادة Sport",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية الأمامية",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "ABS وEBD وBA",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "VSC",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "ESS",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "حساسات ركن خلفية (4 قطع)*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX وTop Tether",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "حقيبة سلامة*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
+        },
+        {
+          "value": "حساسات ركن أمامية*",
+          "source_url": "https://www.toyotaoman.com/wp-content/uploads/2026/01/2026-Corolla.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "COROLLA 2.0 GLi LIMITED — In addition to the above"
         }
       ],
       "unavailable": [],

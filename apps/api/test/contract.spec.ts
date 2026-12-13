@@ -209,6 +209,10 @@ describe('API contract vs docs/api/openapi.json', () => {
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
 
+    // WP4: the Arabic-aware catalogue search.
+    const found = await request(http).get('/search?q=toyota').expect(200);
+    check('GET', '/search', 200, found.body);
+
     // Stage 04 criterion 3: the studio's named camera views, interior included.
     const presets = await request(http)
       .get(`/studio/models/${presetModelId}/camera-presets`)
@@ -400,6 +404,7 @@ describe('API contract vs docs/api/openapi.json', () => {
 
     // vehicles
     fail('GET', '/vehicles', 400, await request(http).get('/vehicles?take=-5'));
+    fail('GET', '/search', 400, await request(http).get('/search'));
     fail('GET', '/vehicles/{id}', 400, await request(http).get('/vehicles/not-a-uuid'));
     fail('GET', '/vehicles/{id}', 404, await request(http).get(`/vehicles/${NIL}`));
 

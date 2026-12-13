@@ -2,7 +2,9 @@
 module.exports = {
   rootDir: '.',
   testEnvironment: 'node',
-  testRegex: 'test/.*\\.spec\\.ts$',
+  // test/ holds the integration suites; src/**/*.spec.ts holds the pure unit
+  // tests that need no database (the Arabic folding rules, for instance).
+  testRegex: '(test|src)/.*\\.spec\\.ts$',
   transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: 'tsconfig.json', diagnostics: true }] },
   globalSetup: '<rootDir>/test/global-setup.ts',
   globalTeardown: '<rootDir>/test/global-teardown.ts',

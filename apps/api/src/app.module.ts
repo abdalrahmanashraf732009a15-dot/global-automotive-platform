@@ -41,6 +41,7 @@ import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
 import { MediaModule } from './media/media.module';
 import { PartsModule } from './parts/parts.module';
+import { SearchModule } from './search/search.module';
 import { UsersModule } from './users/users.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
 
@@ -79,6 +80,7 @@ export class AppModule {
         CommunityModule,
         BuildsModule,
         StudioModule,
+        SearchModule,
       ],
     };
   }

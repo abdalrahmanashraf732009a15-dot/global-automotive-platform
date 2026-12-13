@@ -15,6 +15,12 @@
       "retrieved_at": "2026-12-11",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/MG7-Brochure-Jul-25-Amended.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
   "variants": [
@@ -157,6 +163,12 @@
           "source_url": "https://www.mgmotor.com.eg/model/mg7/",
           "retrieved_at": "2026-12-11",
           "evidence": "Max Torque (N.m) 300 @ 1500-4000"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Contactcars lists the car as 'MG 7 2027'; the manufacturer page and the brochure state no model year."
         }
       },
       "unavailable": [],
@@ -169,7 +181,6 @@
         "electrification",
         "engine_description",
         "fuel_consumption_km_per_l",
-        "model_year",
         "power_ps",
         "price_currency",
         "price_max",
@@ -178,6 +189,14 @@
         "torque_rear_nm",
         "transmission_code",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد أمامية وجانبية (4)؛ ESP وABS وEBD وCBC وARP وHDC وHAZ؛ TPMS وإيموبليزر وISOFIX خلفي؛ فرامل يد إلكترونية مع Auto Hold؛ مثبت سرعة ومحدد سرعة؛ كاميرا محيطية 360 درجة برؤية الهيكل الشفاف وحساسات ركن خلفية؛ مصابيح LED أمامية وDRL LED وLED خلفية بشريط كامل ومصابيح ضباب أمامية وخلفية وتشغيل أوتوماتيكي للمصابيح؛ أبواب بدون إطار؛ مرايا كهربائية قابلة للطي؛ دخول وتشغيل بدون مفتاح؛ مقاعد جلد بتعديل كهربائي 6/4؛ عجلة قيادة جلد متعددة الوظائف بمبدلات سرعة؛ شاشة ثلاثية 30 بوصة (12.3 + 10.25) مع Apple CarPlay وAndroid Auto و4 منافذ USB؛ تكييف أوتوماتيكي مزدوج المناطق بمخارج خلفية؛ إضاءة محيطة؛ سقف بانورامي؛ زر Super Sport؛ ناقل إلكتروني؛ مسند ذراع وحامل أكواب أمامي وخلفي؛ طي 60/40؛ مكابح رياضية حمراء؛ جنوط 19 بوصة؛ ضمان 6 سنوات أو 150,000 كم",
+          "source_url": "https://www.mgmotor.com.eg/model/mg7/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page compare panel (MG7 - Luxury): 360 View Camera Yes, Infotainment 12.3 Inch, Virtual Cockpit 10.25 Inch, Frameless Doors, Panoramic Sunroof, Leather Seats Yes, Airbags 4, Cruise Control Yes, Active Speed Limiter Yes, Average Fuel Consumption 6.2 L/100 KM, Dual Zone AC Yes, Paddle Shifters Yes, Super Sport Button Yes, Driving Modes Yes, Dual Sport Exhaust Yes, Fog Lights Yes, Power Folding Mirrors Yes, USB Yes, 60/40 Yes, Rims 19 Alloy, Tires 245/40 R19. Brochure p5 Luxury column adds red sport brake calipers, 30-inch wrap-around triple screen, electronic gear shifter, front/rear arm rest and cupholders, 6 years/150,000 km warranty."
+        }
       ]
     },
     {
@@ -319,6 +338,12 @@
           "source_url": "https://www.mgmotor.com.eg/model/mg7/",
           "retrieved_at": "2026-12-11",
           "evidence": "Max Torque (N.m) 300 @ 1500-4000"
+        },
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Contactcars lists the car as 'MG 7 2027'; the manufacturer page and the brochure state no model year."
         }
       },
       "unavailable": [],
@@ -331,7 +356,6 @@
         "electrification",
         "engine_description",
         "fuel_consumption_km_per_l",
-        "model_year",
         "power_ps",
         "price_currency",
         "price_max",
@@ -340,10 +364,18 @@
         "torque_rear_nm",
         "transmission_code",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "وسائد أمامية وجانبية وستائرية (6)؛ ESP وABS وEBD وCBC وARP وHDC وHAZ؛ TPMS وإيموبليزر وISOFIX خلفي؛ فرامل يد إلكترونية مع Auto Hold؛ ADAS يشمل ACC وFCA وAEB وLDW وELK وSLR وUDW؛ كاميرا 360 برؤية الهيكل الشفاف وحساسات ركن خلفية وحساس مطر؛ مصابيح LED أمامية وDRL LED وLED خلفية بشريط كامل ومصابيح ضباب أمامية وخلفية؛ أبواب بدون إطار؛ مرايا كهربائية قابلة للطي ومرآة بتعتيم ذاتي؛ دخول وتشغيل بدون مفتاح؛ مقاعد جلد بتعديل كهربائي 6 اتجاهات للسائق بذاكرة و4 للراكب؛ عجلة قيادة جلد بمبدلات سرعة؛ شاشة ثلاثية 30 بوصة (12.3 + 10.25) مع CarPlay وAndroid Auto وإسقاط لاسلكي وأوامر صوتية و4 منافذ USB؛ HUD بالواقع المعزز؛ شاحن لاسلكي؛ 9 سماعات Bose؛ تكييف أوتوماتيكي مزدوج المناطق بمخارج خلفية؛ إضاءة محيطة؛ سقف بانورامي؛ زر Super Sport؛ ناقل إلكتروني؛ باب شنطة كهربائي وجناح خلفي كهربائي؛ مسند ذراع وحامل أكواب؛ طي 60/40؛ مكابح رياضية حمراء؛ جنوط 19 بوصة؛ ضمان 6 سنوات أو 150,000 كم",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/MG7-Brochure-Jul-25-Amended.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure p5 Trophy column: Curtain Airbags, ADAS, ACC, FCA, SLR, UDW, AEB, LDW, ELK, Power Liftgate, Active Rear Electric Spoiler, Rain Sensor, Auto Dimming Mirror, Wireless Charger, AR HUD, Driver Memory Seat, Bose 9 Speakers, Active Voice Commands, Wireless Mobile Projection; Cruise Control and Speed Limiter are marked absent because ACC replaces them. The page compare panel covers the Luxury grade only."
+        }
       ]
     }
   ],
-  "catalog_note": "صفحة MG مصر تعرض فئتي LUXURY وTROPHY بنفس المحرك (1.5 تيربو، 185 حصانًا، 300 نيوتن متر عند 1,500–4,000 د/د، ناقل مزدوج القابض 7 سرعات) وتختلفان في الوسائد (4 مقابل 6). القوة والعزم وناقل الحركة من صفحة الوكيل؛ الأبعاد والوزن والصندوق والاستهلاك والسرعة القصوى من Contactcars وتتوافق مع أبعاد الوكيل.",
+  "catalog_note": "فئتا LUXURY وTROPHY بنفس المحرك (1.5 تيربو، 185 حصانًا، 300 نيوتن متر عند 1,500–4,000 د/د، ناقل 7WDCT) وأبعاد 4,884×1,889×1,447 مم وقاعدة 2,778 مم ووزن 1,570 كجم وخزان 65 لترًا وإطار 245/40 R19. التجهيزات: Luxury من لوحة المقارنة في الصفحة، وTrophy من عمود الكتيّب لأن لوحة الصفحة تغطي Luxury فقط؛ Trophy فيها ACC بدل مثبت السرعة العادي ومحدد السرعة. سنة الموديل 2027 من مرجع السوق Contactcars لأن الصفحة والكتيّب لا يذكران سنة. الاستهلاك 6.2 لتر/100 كم منشور في الصفحة والكتيّب. لا المصدران ينشران سعة الصندوق.",
   "history": [
     {
       "date": "2026-12-12",

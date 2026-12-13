@@ -60,8 +60,10 @@ INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256
  ('10000000-0000-0000-0000-000000000002','k/model.glb','model/gltf-binary',1,repeat('b',64)),
  ('10000000-0000-0000-0000-000000000003','k/photo.jpg','image/jpeg',1,repeat('c',64));
 -- approved licence
-INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, verification_status, verified_by, verified_at, evidence_media_asset_id)
- VALUES ('20000000-0000-0000-0000-000000000001','TEST-LICENSE','https://example.test/l','Test source',true,'verified','00000000-0000-0000-0000-000000000001',now(),'10000000-0000-0000-0000-000000000001');
+INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id)
+ VALUES ('20000000-0000-0000-0000-000000000001','TEST-LICENSE','https://example.test/l','Test source',true,'10000000-0000-0000-0000-000000000001');
+SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000001',90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture');
 -- unverified licence
 INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
  VALUES ('20000000-0000-0000-0000-000000000002','TEST-LICENSE','https://example.test/l2','Unverified source',true);
@@ -182,8 +184,9 @@ SELECT expect_reject_msg('content_level 3 rejected without published 3D model + 
 -- ---------- 3. licences ----------
 SELECT expect_reject('asset_licenses: commercial_use_allowed NULL',
  $$INSERT INTO asset_licenses (license_type,source_url,source_name) VALUES ('x','https://e.test','s')$$);
-SELECT expect_reject('asset_licenses: verified without evidence',
- $$INSERT INTO asset_licenses (license_type,source_url,source_name,commercial_use_allowed,verification_status) VALUES ('x','https://e.test','s',true,'verified')$$);
+SELECT expect_reject_msg('asset_licenses: verified without evidence',
+ $$SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000002',90,
+     '00000000-0000-0000-0000-000000000001','constraint-test fixture')$$, 'ck_license_verified_fields');
 SELECT expect_reject('asset_licenses: attribution required without text',
  $$INSERT INTO asset_licenses (license_type,source_url,source_name,commercial_use_allowed,attribution_required) VALUES ('x','https://e.test','s',true,true)$$);
 SELECT expect_reject('published image without license_id (CHECK)',
@@ -400,13 +403,15 @@ JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
 -- W1-W5 are verified for this generation; W6 is verified for a different one; W7 has none.
 -- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields).
-INSERT INTO compatibility_records (product_id,generation_id,verification_status,verified_by,verified_at) VALUES
- ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
- ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
- ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
- ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
- ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','verified','00000000-0000-0000-0000-000000000001',now()),
- ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','verified','00000000-0000-0000-0000-000000000001',now());
+INSERT INTO compatibility_records (product_id,generation_id) VALUES
+ ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004'),
+ ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004'),
+ ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004'),
+ ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004'),
+ ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004'),
+ ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001');
+SELECT fn_approve_verified('compatibility_records', id, 90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture') FROM compatibility_records;
 
 -- A product-backed option is a 'part' option that also names the product: the CHECK on
 -- customization_options has no product option_type, and it does not forbid product_id.
@@ -497,9 +502,8 @@ FROM (VALUES
 ) AS x(pid, code, num, txt)
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
-INSERT INTO compatibility_records (product_id,generation_id,verification_status,verified_by,verified_at)
-SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid, 'verified',
-       '00000000-0000-0000-0000-000000000001'::uuid, now()
+INSERT INTO compatibility_records (product_id,generation_id)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid
 FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000042'::uuid),
              ('80000000-0000-0000-0000-000000000043'::uuid),
@@ -509,6 +513,10 @@ FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000047'::uuid),
              ('80000000-0000-0000-0000-000000000048'::uuid),
              ('80000000-0000-0000-0000-000000000049'::uuid)) AS x(pid);
+SELECT fn_approve_verified('compatibility_records', id, 90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture')
+FROM compatibility_records WHERE verification_status = 'unverified'
+  AND generation_id = '30000000-0000-0000-0000-000000000004';
 
 INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id)
 SELECT x.oid, '60000000-0000-0000-0000-000000000004'::uuid, x.code, x.name, 'part',

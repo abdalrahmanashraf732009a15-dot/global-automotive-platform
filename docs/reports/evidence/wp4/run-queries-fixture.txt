@@ -1,0 +1,97 @@
+# The same 20 queries against the labelled fixture database (gap_fixture)
+# fixture: the same migrations and seed plus test-only rows (five brands with Arabic
+# translation rows, one Arabic transmission name, two published parts); nothing of it
+# is in the seed, a migration or the site. Script: the appendix of the report.
+# command: npx tsx scripts/search/run-queries.ts --database-url $FIXTURE_URL
+
+server: PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+file:   /tmp/wp4repo/scripts/search/test-queries.sql
+runs:   5 timed runs per query after one warm-up
+
+1. سيارة — 5 row(s), median 14.78 ms, max 18.89 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+2. عربية — 5 row(s), median 13.06 ms, max 13.16 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+3. مركبة — 5 row(s), median 13.13 ms, max 13.30 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+4. car — 5 row(s), median 12.69 ms, max 13.05 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+5. BMW — 2 row(s), median 13.55 ms, max 14.76 ms
+     brand: BMW (BMW AG) — score 0.95
+     model: 3 Series (BMW) — score 0.85
+6. بي ام دبليو — 2 row(s), median 13.91 ms, max 14.08 ms
+     brand: BMW (BMW AG) — score 1
+     model: 3 Series (BMW) — score 0.85
+7. مرسيدس — 2 row(s), median 15.35 ms, max 16.94 ms
+     brand: Mercedes-Benz (Mercedes-Benz Group AG) — score 0.95
+     model: C-Class (Mercedes-Benz) — score 0.85
+8. Mercedes — 2 row(s), median 14.50 ms, max 14.72 ms
+     brand: Mercedes-Benz (Mercedes-Benz Group AG) — score 0.95
+     model: C-Class (Mercedes-Benz) — score 0.85
+9. تويوتا — 3 row(s), median 14.05 ms, max 14.54 ms
+     brand: Toyota (Toyota Motor Corporation) — score 0.95
+     vehicle: Toyota GR86 (2022 · GR86) — score 0.95
+     model: GR86 (Toyota) — score 0.9
+10. Toyota — 3 row(s), median 13.75 ms, max 13.77 ms
+     brand: Toyota (Toyota Motor Corporation) — score 0.95
+     vehicle: Toyota GR86 (2022 · GR86) — score 0.95
+     model: GR86 (Toyota) — score 0.9
+11. هيونداي — 2 row(s), median 14.20 ms, max 14.31 ms
+     brand: Hyundai (Hyundai Motor Company) — score 1
+     model: Elantra (Hyundai) — score 0.85
+12. Hyundai — 2 row(s), median 13.38 ms, max 13.59 ms
+     brand: Hyundai (Hyundai Motor Company) — score 0.95
+     model: Elantra (Hyundai) — score 0.85
+13. نيسان — 2 row(s), median 14.54 ms, max 14.69 ms
+     brand: Nissan (Nissan Motor Co., Ltd.) — score 1
+     model: Sunny (Nissan) — score 0.85
+14. Nissan — 2 row(s), median 13.29 ms, max 15.09 ms
+     brand: Nissan (Nissan Motor Co., Ltd.) — score 0.95
+     model: Sunny (Nissan) — score 0.85
+15. شيفروليه — 2 row(s), median 15.53 ms, max 18.32 ms
+     brand: Chevrolet (General Motors) — score 1
+     model: Optra (Chevrolet) — score 0.85
+16. Chevrolet — 2 row(s), median 14.77 ms, max 15.42 ms
+     brand: Chevrolet (General Motors) — score 0.95
+     model: Optra (Chevrolet) — score 0.85
+17. فتيس — 1 row(s), median 16.52 ms, max 17.60 ms
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.9
+18. ناقل حركة — 1 row(s), median 21.48 ms, max 31.07 ms
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.9
+19. transmission — 1 row(s), median 15.95 ms, max 16.09 ms
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.9
+20. قطع غيار — 2 row(s), median 14.72 ms, max 16.43 ms
+     part: Brake pads (Filters) — score 0.4
+     part: Oil filter (Filters) — score 0.4
+
+summary
+ 1. سيارة        rows=  5 median=14.78ms max=18.89ms
+ 2. عربية        rows=  5 median=13.06ms max=13.16ms
+ 3. مركبة        rows=  5 median=13.13ms max=13.30ms
+ 4. car          rows=  5 median=12.69ms max=13.05ms
+ 5. BMW          rows=  2 median=13.55ms max=14.76ms
+ 6. بي ام دبليو  rows=  2 median=13.91ms max=14.08ms
+ 7. مرسيدس       rows=  2 median=15.35ms max=16.94ms
+ 8. Mercedes     rows=  2 median=14.50ms max=14.72ms
+ 9. تويوتا       rows=  3 median=14.05ms max=14.54ms
+10. Toyota       rows=  3 median=13.75ms max=13.77ms
+11. هيونداي      rows=  2 median=14.20ms max=14.31ms
+12. Hyundai      rows=  2 median=13.38ms max=13.59ms
+13. نيسان        rows=  2 median=14.54ms max=14.69ms
+14. Nissan       rows=  2 median=13.29ms max=15.09ms
+15. شيفروليه     rows=  2 median=15.53ms max=18.32ms
+16. Chevrolet    rows=  2 median=14.77ms max=15.42ms
+17. فتيس         rows=  1 median=16.52ms max=17.60ms
+18. ناقل حركة    rows=  1 median=21.48ms max=31.07ms
+19. transmission rows=  1 median=15.95ms max=16.09ms
+20. قطع غيار     rows=  2 median=14.72ms max=16.43ms
+
+slowest median 21.48 ms, slowest single run 31.07 ms (budget 200 ms)

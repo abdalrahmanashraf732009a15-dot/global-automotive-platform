@@ -356,7 +356,11 @@ DROP INDEX IF EXISTS ix_search_vehicle_models_doc;
 DROP INDEX IF EXISTS ix_search_brands_doc;
 DROP FUNCTION IF EXISTS search_match_rank(text, text);
 DROP FUNCTION IF EXISTS search_normalize(text);
--- The extensions go last and only after everything that calls into them is
--- dropped, so a rollback leaves the schema exactly as 0010 left it.
-DROP EXTENSION IF EXISTS unaccent;
-DROP EXTENSION IF EXISTS pg_trgm;
+-- The extensions go last, and CASCADE because they are shared objects, not
+-- objects this migration owns: anything that started using unaccent or pg_trgm
+-- after 0011 belongs to that later change and goes with the extension rather
+-- than leaving the rollback half-done. Dropped after every function and index
+-- above, so on a database that has only this migration nothing is left to
+-- cascade to.
+DROP EXTENSION IF EXISTS unaccent CASCADE;
+DROP EXTENSION IF EXISTS pg_trgm CASCADE;

@@ -39,6 +39,23 @@ everything. A bare "سيارة"/"car" carries the vehicle concept and returns th
 catalogue at a score below any named match; "قطع غيار"/"parts" does the same for
 published parts.
 
+## Reproducing the tables
+
+The 20 queries are a runnable file, not a table in a document:
+
+- `scripts/search/test-queries.sql` — raw SQL, one block per query, with the terms
+  and category words the API sends for it. `psql "$DATABASE_URL" -f scripts/search/test-queries.sql`
+  runs all twenty and prints every row.
+- `scripts/search/run-queries.ts` — reads that file, runs each query once to warm
+  up and then five times, and prints the rows, the median, the slowest run and a
+  summary: `npx tsx scripts/search/run-queries.ts --database-url "$DATABASE_URL"`.
+
+The raw outputs of both runs are in this pull request as evidence:
+`docs/reports/evidence/wp4/run-queries-seed.txt` and
+`docs/reports/evidence/wp4/run-queries-fixture.txt`. The database checks are in
+`docs/reports/evidence/wp4/db-checks.txt`, the API suite and its coverage table in
+`docs/reports/evidence/wp4/api-tests-coverage.txt`.
+
 ## The 20 queries, on the seeded catalogue (migrations 0001–0011 + `pnpm db:seed`)
 
 Real numbers from the running API, not estimates: each query ran 5 times after
@@ -124,6 +141,11 @@ indexes are in place for the growth path; `EXPLAIN` on the seeded database
 chooses a sequential scan on each of these tables, and the report says so rather
 than claiming an index it does not use.
 
+Measured at the SQL level with `scripts/search/run-queries.ts` (same 20 queries,
+one warm-up plus five timed runs each, driver round trip included): slowest
+median 14.00 ms and slowest single run 15.54 ms on the seeded catalogue,
+21.48 ms and 31.07 ms on the fixture database.
+
 ## Checks run locally, and their output
 
 | Check                                                | Result                                                                                                                        |
@@ -168,21 +190,26 @@ are red on this branch by the reviewer's instruction and were not touched.
    The order puts `arabic-normalizer.spec.ts` in `src/search/`, and the old
    pattern only ran `test/`. The change widens which files are tests; it does not
    change the coverage gate.
-7. **`packages/db/src/test-rollback.ts`: the function fingerprint is ordered by
+7. **The Down Migration drops the extensions with `CASCADE`.** They are shared
+   objects, not objects this migration owns, so anything that started using
+   `unaccent` or `pg_trgm` after 0011 goes with them instead of leaving the
+   rollback half-done. Every function and index above is dropped first, so on a
+   database that holds only this migration there is nothing left to cascade to.
+8. **`packages/db/src/test-rollback.ts`: the function fingerprint is ordered by
    name and then by argument types.** `unaccent` ships two overloads, so
    `ORDER BY proname` left them in catalogue order and the same schema produced
    two different fingerprints — the rollback test failed for that reason alone
    once the extension existed. The assertion is unchanged and no stricter or
    looser.
-8. **One function per index expression, no helper chain.** The first shape of
+9. **One function per index expression, no helper chain.** The first shape of
    0011 had `search_brand_doc()` calling `search_normalize()`; `pg_dump` records
    no dependency between two function bodies, so `pg_restore` replayed the index
    before `search_normalize` existed and the backup/restore test failed. The
    indexes now call `search_normalize` directly, which is a dependency the dump
    does record.
-9. **`search_catalog` reads vehicles and models exactly as `GET /vehicles` does**
-   (no `status` filter), so search cannot hide a car the catalogue lists. Parts
-   are read only when `status='published'`, since no parts route serves drafts.
+10. **`search_catalog` reads vehicles and models exactly as `GET /vehicles` does**
+    (no `status` filter), so search cannot hide a car the catalogue lists. Parts
+    are read only when `status='published'`, since no parts route serves drafts.
 
 ## Not done, and why
 

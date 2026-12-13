@@ -1,0 +1,84 @@
+# The 20 WP4 queries, run with scripts/search/run-queries.ts
+# database: migrations 0001-0011 + pnpm db:seed (five cars: Toyota GR86, Honda Civic Type R, Honda CR-V, Mazda MX-5, Ford Mustang)
+# command: npx tsx scripts/search/run-queries.ts --database-url $DATABASE_URL
+
+server: PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+file:   /tmp/wp4repo/scripts/search/test-queries.sql
+runs:   5 timed runs per query after one warm-up
+
+1. سيارة — 5 row(s), median 12.77 ms, max 15.54 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+2. عربية — 5 row(s), median 12.52 ms, max 13.49 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+3. مركبة — 5 row(s), median 12.71 ms, max 12.80 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+4. car — 5 row(s), median 11.99 ms, max 12.38 ms
+     vehicle: Ford Mustang (2024 · GT) — score 0.4
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.4
+     vehicle: Honda Civic Type R (2023 · Touring) — score 0.4
+5. BMW — 0 row(s), median 12.42 ms, max 12.83 ms
+     (no rows)
+6. بي ام دبليو — 0 row(s), median 13.11 ms, max 14.32 ms
+     (no rows)
+7. مرسيدس — 0 row(s), median 13.58 ms, max 13.61 ms
+     (no rows)
+8. Mercedes — 0 row(s), median 13.29 ms, max 14.23 ms
+     (no rows)
+9. تويوتا — 3 row(s), median 13.72 ms, max 14.33 ms
+     brand: Toyota (Toyota Motor Corporation) — score 0.95
+     vehicle: Toyota GR86 (2022 · GR86) — score 0.95
+     model: GR86 (Toyota) — score 0.9
+10. Toyota — 3 row(s), median 13.08 ms, max 13.11 ms
+     brand: Toyota (Toyota Motor Corporation) — score 0.95
+     vehicle: Toyota GR86 (2022 · GR86) — score 0.95
+     model: GR86 (Toyota) — score 0.9
+11. هيونداي — 0 row(s), median 12.64 ms, max 12.67 ms
+     (no rows)
+12. Hyundai — 0 row(s), median 12.33 ms, max 12.35 ms
+     (no rows)
+13. نيسان — 0 row(s), median 12.85 ms, max 12.92 ms
+     (no rows)
+14. Nissan — 0 row(s), median 12.10 ms, max 12.16 ms
+     (no rows)
+15. شيفروليه — 0 row(s), median 13.18 ms, max 14.51 ms
+     (no rows)
+16. Chevrolet — 0 row(s), median 12.53 ms, max 12.82 ms
+     (no rows)
+17. فتيس — 1 row(s), median 13.98 ms, max 14.14 ms
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.9
+18. ناقل حركة — 1 row(s), median 14.00 ms, max 14.70 ms
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.9
+19. transmission — 1 row(s), median 13.86 ms, max 14.55 ms
+     vehicle: Honda CR-V (2024 · LX AWD (1.5L turbo petrol)) — score 0.9
+20. قطع غيار — 0 row(s), median 13.12 ms, max 13.27 ms
+     (no rows)
+
+summary
+ 1. سيارة        rows=  5 median=12.77ms max=15.54ms
+ 2. عربية        rows=  5 median=12.52ms max=13.49ms
+ 3. مركبة        rows=  5 median=12.71ms max=12.80ms
+ 4. car          rows=  5 median=11.99ms max=12.38ms
+ 5. BMW          rows=  0 median=12.42ms max=12.83ms
+ 6. بي ام دبليو  rows=  0 median=13.11ms max=14.32ms
+ 7. مرسيدس       rows=  0 median=13.58ms max=13.61ms
+ 8. Mercedes     rows=  0 median=13.29ms max=14.23ms
+ 9. تويوتا       rows=  3 median=13.72ms max=14.33ms
+10. Toyota       rows=  3 median=13.08ms max=13.11ms
+11. هيونداي      rows=  0 median=12.64ms max=12.67ms
+12. Hyundai      rows=  0 median=12.33ms max=12.35ms
+13. نيسان        rows=  0 median=12.85ms max=12.92ms
+14. Nissan       rows=  0 median=12.10ms max=12.16ms
+15. شيفروليه     rows=  0 median=13.18ms max=14.51ms
+16. Chevrolet    rows=  0 median=12.53ms max=12.82ms
+17. فتيس         rows=  1 median=13.98ms max=14.14ms
+18. ناقل حركة    rows=  1 median=14.00ms max=14.70ms
+19. transmission rows=  1 median=13.86ms max=14.55ms
+20. قطع غيار     rows=  0 median=13.12ms max=13.27ms
+
+slowest median 14.00 ms, slowest single run 15.54 ms (budget 200 ms)

@@ -15,11 +15,17 @@
       "retrieved_at": "2026-12-11",
       "publisher": "المصنّع / الوكيل الرسمي",
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    },
+    {
+      "url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+      "retrieved_at": "2026-12-13",
+      "publisher": "Mansour MG Automotive",
+      "publisher_type": "official Egypt market brochure linked from the model page"
     }
   ],
   "variants": [
     {
-      "name": "Luxury",
+      "name": "Trophy RWD",
       "fields": {
         "power_hp": {
           "value": 295,
@@ -156,12 +162,18 @@
           "retrieved_at": "2026-12-11",
           "evidence": "Kerb weight (kg) 2160",
           "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 1026,
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Specifications: Trunk Capacity 3rd row Folded 1,026 L.",
+          "unit": "L"
         }
       },
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
-        "boot_capacity_l",
         "displacement_l",
         "drivetrain_code",
         "electrification",
@@ -177,8 +189,74 @@
         "torque_rear_nm",
         "transmission_code",
         "width_with_mirrors_mm"
+      ],
+      "equipment": [
+        {
+          "value": "ست وسائد هوائية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: Front Airbags, Side Airbags and Curtain Airbags are marked for the Trophy RWD column."
+        },
+        {
+          "value": "ADAS: ACC وFCA وRCA وFCTA وRCTA وAEB مع رصد المشاة وLDW وLCA وELK وBSD",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: Adaptive Cruise Control, Front/Rear Collision Assist, Front/Rear Cross Traffic Alert, AEB with Pedestrian Detection, LDW, Lane Change Assist with ALCA, ELK and Blind Spot Detector are marked."
+        },
+        {
+          "value": "ESP وABS وEBD وCBC وARP وHDC وTPMS وEPB مع Auto Hold وISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: ESP, Brakes System (ABS + EBD + CBC + ARP + HDC + HAZ), TPMS, Electric Parking Brake + Auto Hold and Rear ISOFIX are marked."
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم وإيموبليزر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Safety: Frameless Auto dimming inner Rear View Mirror and Engine Immobilizer are marked."
+        },
+        {
+          "value": "تكييف أوتوماتيكي ثلاثي المناطق ومقاعد جلد بتدفئة وتهوية ومساج ومقعد سائق بذاكرة ودعم قطني",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Interior: Triple Zone Automatic AC, Premium Leather Seats, Ventilated/Heated Seats, Front Massage Seats, Driver Memory Seat with welcome function and Lumbar Support, 8-Way Power Adjustable Driver and Passenger Seats."
+        },
+        {
+          "value": "12 سماعة Bose وشاحن لاسلكي وApple CarPlay وAndroid Auto لاسلكيًا و5 منافذ USB",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Interior: Premium 12 Speakers Bose Audio System, Wireless Charger, Wireless Mobile Mirroring (Apple CarPlay + Android Auto) and 5 USB."
+        },
+        {
+          "value": "سقف بانورامي قابل للفتح وزجاج معزول مزدوج وزجاج خصوصية وباب شنطة كهربائي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Interior and Exterior: Adjustable full Panoramic Sunroof, Acoustic (Double) Laminated Glass, Side and Rear Privacy Glass, Smart Power Liftgate."
+        },
+        {
+          "value": "مصابيح LED أمامية ونهارية وخلفية ومصابيح ضباب وإضاءة داخلية متعددة الألوان",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Exterior and Interior: LED Headlights, LED DRL, Full LED Bar Tail Lights, Front & Rear Fog Lamps, Multi Color Ambient Lights."
+        },
+        {
+          "value": "مرايا قابلة للطي كهربائيًا بذاكرة وكاميرا 360 بالهيكل الشفاف",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure Exterior: Outside Power Foldable Mirrors with Memory Function and 360 View Camera with Transparent Chassis."
+        }
       ]
     }
   ],
-  "catalog_note": "صفحة MG مصر تعرض فئة واحدة PHEV: 295 حصانًا، 390 نيوتن متر، ناقل DHT، مدى 1,000 كم، ارتفاع 1,778 مم وإطارات 245/50 R20، وزن 2,160 كجم. مرجع Contactcars كان يذكر 1,786 مم و255/45 R20 وeCVT ومدى 1,100 كم، فاعتمدت صفحة الوكيل. المقاعد 7 والخلوص 200 مم من Contactcars."
+  "catalog_note": "The brochure lists a single column headed Trophy RWD. Where the page and the brochure disagree the page figure is kept and both are named: the page's spec table gives Range 1,000 km while the page's own text and the brochure give a combined NEDC range of 1,100 km plus 100 km electric-only; the page's Technology table gives a 12.3-inch infotainment screen while the brochure lists a 25-inch dual floating screen; the recorded tyre size 245/50 R20 comes from the page and the brochure lists 255/45 R20. The drivetrain is recorded as rear-wheel drive on the strength of the brochure's trim name Trophy RWD; the page publishes no drivetrain row.",
+  "field_status": {
+    "range_electric_and_combined": {
+      "status": "published_values",
+      "electric_range_km": 100,
+      "combined_range_nedc_km": 1100,
+      "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/09/MG-RX9-Final-V2.pdf",
+      "retrieved_at": "2026-12-13",
+      "evidence": "Brochure Specifications: Electrice Only Range 100 Km and Combined Range (NEDC) 1,100 Km. The model page's spec table gives Range 1,000 km while the page's own body text says a combined range of up to 1,100 km."
+    }
+  }
 }

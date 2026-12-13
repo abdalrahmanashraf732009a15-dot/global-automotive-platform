@@ -25,3 +25,4 @@ apps/web/test-results/
 # Run manifests from scripts/ingestion: a record of one run against one database, never
 # a repository artifact. The validator reads them only with --offline.
 data/ingestion-manifests/
+

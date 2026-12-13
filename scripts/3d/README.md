@@ -11,11 +11,12 @@ and then re-imports its own output as a validity check.
 
 ## Requirements
 
-- Blender. The script itself runs on 3.6 and newer, but the assets in this repo
-  are compressed with `EXT_meshopt_compression`, which Blender can only read
-  from 5.2 on. On 3.6-5.1 the import stops with
+- Blender. The script itself runs on **3.6 and newer**, but the assets in this
+  repo are compressed with `EXT_meshopt_compression`, and Blender can only read
+  that from **5.2** on. On 3.6-5.1 the import stops with
   `Extension EXT_meshopt_compression is not available on this addon version`.
-  The numbers below were measured on **Blender 5.3.1** (official tarball from
+  Blender **4.2.10 LTS** was tried first and failed exactly there. The numbers
+  below were measured on **Blender 5.3.1** (official tarball from
   download.blender.org, run headless on a 1 vCPU box).
 - Nothing else: no `pip`, no add-on to enable, no network.
 
@@ -78,6 +79,14 @@ matched back to its source bytes.
   as they were imported, which the studio's `asset_manifest.json` relies on for
   roles and anchors.
 
+## The four models
+
+The four studio vehicles are `coupe`, `suv`, `test_sport_001` and `test_suv_001`
+(`StudioViewer.tsx`, `apps/web/public/models/asset_manifest.json`), each at three
+LODs. There is no `apps/web/src/data/3d/models.json` in this repository and no
+model id named `test-coupe`, `test-suv`, `test-sports` or `test-suv-02`; those
+names are mapped to the four files above, and no file was invented to match them.
+
 ## Measured results (Blender 5.3.1)
 
 Default run, `--ratio 0.5 --draco-level 6`:
@@ -115,7 +124,26 @@ Aggressive run, `--ratio 0.25 --draco-level 7`:
 | `test_suv_001.low.glb`      |       10,352 |      11,112 | -7.34% |      644 -> 160 |
 
 The full records, including the per-file image counts and the post-run
-re-import check, are in `scripts/3d/optimize-results.json`.
+re-import check, are in `scripts/3d/optimize-results.json`. The raw output of
+every run is in `docs/reports/evidence/wp7/`, with the sha256 of each source and
+each output in `docs/reports/evidence/wp7/sha256-manifest.txt`.
+
+## CI and artifacts
+
+`.github/workflows/3d-ci.yml` runs on pull requests, on pushes to `main` and
+`feat/vision-phase-a`, and on demand:
+
+- `Optimizer smoke (coupe)` optimizes `coupe.high.glb` with `--min-saving 1`, so
+  the job fails unless the output really is smaller than the input, and uploads
+  `glb-optimized-smoke-coupe`.
+- `Optimize <model> (three LODs)` runs the four vehicles and uploads one artifact
+  per model (`glb-optimized-coupe`, `glb-optimized-suv`,
+  `glb-optimized-test_sport_001`, `glb-optimized-test_suv_001`), three LODs each.
+  That job has no size gate on purpose: two of the four vehicles are already
+  smaller than a round trip through Blender can make them, so a gate there would
+  demand a false result. Its step summary prints the before and after numbers.
+
+Blender is pinned by URL and sha256 in that workflow and cached between runs.
 
 ## Why most files miss a 50% target
 

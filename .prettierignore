@@ -17,3 +17,7 @@ apps/web/public/real-device/app.js
 # data owner froze: its sha256 is cited in the review report, so it is not
 # reformatted by prettier.
 apps/web/src/data/cars-pass.json
+
+# The ingestion run manifests are raw artifacts copied out of runs: they are kept
+# byte-identical to what the script wrote, so they are not reformatted by prettier.
+docs/reports/evidence/wp2/ingest-manifest-*.json

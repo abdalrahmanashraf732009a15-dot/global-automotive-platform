@@ -49,6 +49,12 @@ jobs:
       # tokens passed every hosted job. Same command the local gate uses.
       - name: The design tokens still clear their measured contrast pairs (25 pairings)
         run: pnpm check:contrast
+      # The ingestion pipeline's own tests. `pnpm test` is not used here on purpose: the only
+      # workspace package with a `test` script is @gap/api, whose jest suite needs the postgres
+      # service and the native build that its own job sets up, so running it here would turn this
+      # job red for a reason that has nothing to do with the change under review.
+      - name: The ingestion pipeline's own tests (22, no database needed)
+        run: pnpm test:ingestion
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both
       # `continue-on-error: true` and `|| true`, so the step was green even when the
@@ -126,6 +132,12 @@ jobs:
       - run: pnpm --filter @gap/db test:mutations
       - run: pnpm db:rollback:test
       - run: pnpm --filter @gap/db test:seed
+      # The ingestion invariants, against the database this job builds. Default mode on purpose:
+      # it reads the database, never the run manifests, which are git-ignored.
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - name: Data ingestion invariants (database only, no manifests)
+        run: pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-data.ts
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
       # empty database, compare schema and every table's content.
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16

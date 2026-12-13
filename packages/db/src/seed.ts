@@ -12,9 +12,27 @@ import { databaseUrl } from './env.js';
  * claimed 'verified' here were the fake verified that migration 0010 demotes.
  */
 
+/**
+ * A source this seed cites, with the licence reading that goes with it.
+ *
+ * Every one of these is a manufacturer's own document: no licence grants reuse, so each carries
+ * an `asset_licenses` row of type `proprietary-source` with the reading recorded as evidence, and
+ * `data_sources.license_id` points at it. Order 010 §0.6 refuses a source that has neither a
+ * licence nor a recorded proprietary source; a notes string alone is not a record.
+ */
 interface Src {
   name: string;
   url: string;
+  licence: {
+    licenseType: string;
+    publisher: string;
+    commercialUseAllowed: boolean;
+    modificationAllowed: boolean;
+    attributionRequired: boolean;
+    redistributionAllowed: boolean;
+    /** What was read, where, and when: the evidence behind the licence type. */
+    evidence: string;
+  };
 }
 interface Veh {
   key: string;
@@ -87,13 +105,33 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
 
     const sourceIds = new Map<string, string>();
     for (const [key, s] of Object.entries(data.sources)) {
+      const licence = await one(
+        `INSERT INTO asset_licenses
+           (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+            attribution_required, attribution_text, redistribution_allowed, notes)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+        [
+          s.licence.licenseType,
+          s.url,
+          s.name,
+          s.licence.commercialUseAllowed,
+          s.licence.modificationAllowed,
+          s.licence.attributionRequired,
+          // ck_license_attribution_text refuses attribution_required without the text to print.
+          `${s.licence.publisher} — ${s.name}`,
+          s.licence.redistributionAllowed,
+          s.licence.evidence,
+        ],
+      );
       const row = await one(
-        `INSERT INTO data_sources (name, url, retrieved_at, notes) VALUES ($1,$2,$3,$4) RETURNING id`,
+        `INSERT INTO data_sources (name, url, retrieved_at, notes, license_id)
+         VALUES ($1,$2,$3,$4,$5) RETURNING id`,
         [
           s.name,
           s.url,
           data.retrievedAt,
-          'Manufacturer document. Only factual numbers are copied; no text, images or logos are reused.',
+          `proprietary-source: ${s.licence.publisher}. Manufacturer document. Only factual numbers are copied; no text, images or logos are reused.`,
+          licence.id,
         ],
       );
       sourceIds.set(key, row.id);
@@ -106,9 +144,38 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       );
       defIds.set(d.code, row.id);
     }
+    // Every row this seed creates gets a provenance row, so no manufacturer, brand or model can
+    // exist without a recorded source: validate-data.ts fails on one that has none.
+    const provenance = async (entityType: string, entityId: string, sourceKey: string) => {
+      const source = data.sources[sourceKey];
+      await c.query(
+        `INSERT INTO audit_logs (action, entity_type, entity_id, changes)
+         VALUES ('seed.upsert', $1, $2, $3::jsonb)`,
+        [
+          entityType,
+          entityId,
+          JSON.stringify({
+            source_id: sourceIds.get(sourceKey),
+            source_url: source.url,
+            origin: 'seed',
+            source_key: sourceKey,
+          }),
+        ],
+      );
+    };
     const cache = new Map<string, string>();
-    const once = async (key: string, make: () => Promise<string>) => {
-      if (!cache.has(key)) cache.set(key, await make());
+    const once = async (
+      key: string,
+      make: () => Promise<string>,
+      provenanceFor?: { entityType: string; sourceKey: string },
+    ) => {
+      if (!cache.has(key)) {
+        const id = await make();
+        cache.set(key, id);
+        if (provenanceFor) {
+          await provenance(provenanceFor.entityType, id, provenanceFor.sourceKey);
+        }
+      }
       return cache.get(key)!;
     };
 
@@ -123,6 +190,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
               [v.manufacturer.name, v.manufacturer.slug, v.manufacturer.country],
             )
           ).id,
+        { entityType: 'manufacturers', sourceKey: v.sourceKeys[0] },
       );
       const brandId = await once(
         `brand:${v.brand.slug}`,
@@ -133,6 +201,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
               [manufacturerId, v.brand.name, v.brand.slug],
             )
           ).id,
+        { entityType: 'brands', sourceKey: v.sourceKeys[0] },
       );
       const modelId = (
         await one(
@@ -140,6 +209,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
           [brandId, v.model.name, v.model.slug, v.model.bodyStyle],
         )
       ).id;
+      await provenance('vehicle_models', modelId, v.sourceKeys[0]);
       const genId = (
         await one(
           `INSERT INTO generations (model_id, code, name, start_year) VALUES ($1,$2,$3,$4) RETURNING id`,

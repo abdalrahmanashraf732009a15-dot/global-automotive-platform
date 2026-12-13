@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "فئتا XLE وLIMITED من صفحة الوكيل السعودي مع التجهيزات الكاملة لكل فئة والضمان 3 سنوات أو 100,000 كم. الاستهلاك المنشور 21.1 و20.6 كم/لتر.",
   "variants": [
     {
       "name": "XLE",
@@ -141,6 +141,20 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "XLE: halogen headlamps, halogen front fog lamps, LED rear lamps, remote keyless entry, power side mirrors with turn signal, rear spoiler, fabric seats, driver seat vertical adjuster, manual air conditioning, urethane steering wheel/shift lever/arm rest, steering wheel controls, multi information display, power windows (auto driver only), front USB port, sun visors with vanity mirrors, 7-inch display audio with Apple CarPlay, USB port, 4 speakers, drive mode select (PWR), rear camera, rear parking sensors, driver and front passenger airbags, HAC, ABS, VSC, TPWS, engine immobilizer, tonneau cover.",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Raize full specs page, XLE block."
+        },
+        {
+          "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+        }
       ]
     },
     {
@@ -270,6 +284,20 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "LIMITED: LED headlamps with auto control and sequential turn signals, LED DRL, halogen front fog lamps, LED rear lamps, TURBO emblem, remote keyless entry, power side mirrors with turn signal, rear spoiler, front floor interior illumination, fabric seats, driver seat vertical adjuster, manual air conditioning, leather steering wheel/shift lever/arm rest, steering wheel controls, multi information display, power windows (auto driver only), front USB port, sun visors with vanity mirrors, 8-inch connected display audio with Apple CarPlay, USB port, 4 speakers, drive mode select (PWR), rear camera, front and rear parking sensors, driver and front passenger airbags, HAC, ABS, VSC, TPWS, engine immobilizer, tonneau cover.",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Raize full specs page, LIMITED block."
+        },
+        {
+          "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+        }
       ]
     }
   ],

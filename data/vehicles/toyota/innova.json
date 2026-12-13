@@ -144,10 +144,202 @@
       ],
       "equipment": [
         {
-          "value": "مصابيح LED أمامية وخلفية",
+          "value": "ناقل CVT",
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlights"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول بدون مفتاح بريموت",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقابض أبواب بلون الهيكل",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "زر تشغيل المحرك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد سائق بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة يوريثان",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "أزرار تحكم في عجلة القيادة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أمامي أوتوماتيكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف خلفي أوتوماتيكي بارد فقط",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 4.2 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منفذا USB خلفيان للشحن",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منفذا USB أماميان (Type A وC)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "اختيار وضع القيادة ECO وNORMAL",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "EBD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مساعد فرملة BA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام ثبات VSC",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إشارة فرملة طارئة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -281,10 +473,202 @@
       ],
       "equipment": [
         {
-          "value": "مصابيح LED أمامية وخلفية",
+          "value": "ناقل CVT",
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlights"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول بدون مفتاح بريموت",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقابض أبواب بلون الهيكل",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "زر تشغيل المحرك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد سائق بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة يوريثان",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "أزرار تحكم في عجلة القيادة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أمامي أوتوماتيكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف خلفي أوتوماتيكي بارد فقط",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 4.2 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منفذا USB خلفيان للشحن",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منفذا USB أماميان (Type A وC)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "اختيار وضع القيادة ECO وNORMAL وPOWER",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "EBD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مساعد فرملة BA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام ثبات VSC",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إشارة فرملة طارئة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -418,10 +802,268 @@
       ],
       "equipment": [
         {
-          "value": "مصابيح LED أمامية وخلفية وضباب أمامية",
+          "value": "ناقل CVT",
           "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlights"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا بطيّ تلقائي مع إضاءة ترحيبية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقابض أبواب خارجية كروم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حلية باب الصندوق",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شبك أمامي كروم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "أقواس عجلات سوداء",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سبويلر خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش فاخرة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد سائق بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "زر تشغيل المحرك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة بميل وتلسكوبي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "أزرار تحكم في عجلة القيادة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقبض ناقل حركة جلد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أمامي أوتوماتيكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف خلفي أوتوماتيكي بارد فقط",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة لكل الأبواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 4.2 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد كابتن مع طاولة جانبية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "غطاء تخزين أرضي في الصندوق",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منفذا USB أماميان (Type A وC)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "اختيار وضع القيادة ECO وNORMAL وPOWER",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تعديل يدوي لمستوى المصابيح",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "EBD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مساعد فرملة BA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام ثبات VSC",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إشارة فرملة طارئة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     }

@@ -135,8 +135,116 @@
         {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مع هالوجين",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش مع مقعد سائق كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي مع مجرى تبريد خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -261,8 +369,158 @@
         {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تعديل يدوي لمستوى المصابيح",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش مع مقعد سائق كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا خلفية مع خطوط إرشاد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرملة مساعدة للركن PKSB",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فتحة سقف كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاحن لاسلكي للهواتف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -387,8 +645,200 @@
         {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تعديل يدوي لمستوى المصابيح",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد جلد فاخر مع مقعدين كهربائيين للسائق والراكب الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تهوية المقعد الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 12.3 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة مع نظام صوت وملاحة وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تشغيل المحرك عن بعد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Toyota Safety Sense 3.0",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مساعد الخروج الآمن SEA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرملة مساعدة للركن PKSB",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا خلفية مع خطوط إرشاد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاحن لاسلكي للهواتف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ستارة خلفية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -511,10 +961,130 @@
       ],
       "equipment": [
         {
+          "value": "ناقل E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مع هالوجين",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش مع مقعد سائق كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي مع مجرى تبريد خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -637,10 +1207,148 @@
       ],
       "equipment": [
         {
+          "value": "ناقل E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مع هالوجين",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش مع مقعد سائق كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي مع مجرى تبريد خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فتحة سقف كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -763,10 +1471,172 @@
       ],
       "equipment": [
         {
+          "value": "ناقل E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تعديل يدوي لمستوى المصابيح",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد قماش مع مقعد سائق كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا خلفية مع خطوط إرشاد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرملة مساعدة للركن PKSB",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاحن لاسلكي للهواتف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -889,10 +1759,166 @@
       ],
       "equipment": [
         {
+          "value": "ناقل E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تعديل يدوي لمستوى المصابيح",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل يدوي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 مع مسند ذراع وحامل أكواب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا خلفية مع خطوط إرشاد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرملة مساعدة للركن PKSB",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاحن لاسلكي للهواتف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     },
@@ -1015,10 +2041,226 @@
       ],
       "equipment": [
         {
+          "value": "ناقل E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamp"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تعديل يدوي لمستوى المصابيح",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا جانبية بلون الهيكل بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقاعد جلد فاخر بلون بني مع مقعدين كهربائيين وذاكرة لمقعد السائق",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد بأزرار صوت وهاتف وأوامر صوتية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف المقود",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عمود قيادة تلسكوبي بتعديل كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أوتوماتيكي ثلاثي المناطق مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تهوية المقعد الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 12.3 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقعد خلفي منقسم مع مسند ذراع وحامل أكواب وتحكم باللمس",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرآة داخلية بكاميرا",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ستارة جانبية للمقعد الخلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة JBL 12.3 بوصة مع ملاحة وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB (3 أمامية و2 خلفية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "9 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تشغيل المحرك عن بعد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Toyota Safety Sense 3.0",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرملة مساعدة للركن PKSB",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مساعد الخروج الآمن SEA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي وتشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاحن لاسلكي للهواتف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ستارة خلفية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة عرض أمامية HUD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/camry-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     }

@@ -161,16 +161,232 @@
       ],
       "equipment": [
         {
-          "value": "جنوط سبائك 17 بوصة",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Tire Size: 205/50R17"
+          "value": "جنوط 17 بوصة سبائك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         },
         {
-          "value": "مصابيح خلفية LED",
-          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Rear LED combination lamp: available"
+          "value": "مصابيح أمامية LED",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح ضباب أمامية هالوجين",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إشارات انعطاف أمامية متتابعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا خارجية بلون الهيكل بإشارات انعطاف وطيّ كهربائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مرايا قابلة للطيّ التلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حلية كروم لمصابيح الضباب",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مصابيح خلفية LED مجمعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "قضبان سقف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "تنجيد مقاعد قماش وجلد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مقبض ناقل حركة جلد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "أزرار تحكم في عجلة القيادة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "عجلة قيادة قابلة للضبط بميل وتلسكوبي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نوافذ وأقفال أبواب كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مكيف أمامي أوتوماتيكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Manual Rear A/C Cooling Only",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حواجب شمس بمرآة مضيئة (الراكب فقط)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام صوتي بشاشة لمس 8 بوصات مع منفذ USB-A",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "منافذ USB-A (واحد أمامي واثنان خلفيان)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "دخول ذكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "زر تشغيل وإيقاف المحرك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "اختيار وضع القيادة NOR وECO وPWR",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة معلومات 7 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "ABS",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مساعد صعود المرتفعات HAC",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام ثبات VSC",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "نظام تحكم في الجر TRC",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "إشارة توقف طارئ ESS",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "شاشة كاميرا خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "وسائد هوائية أمامية للسائق والراكب والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
+        },
+        {
+          "value": "مانع تشغيل وإنذار ضد السرقة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/veloz/veloz-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia specs page for this grade (Exterior / Interior / Audio / Safety lists)"
         }
       ]
     }

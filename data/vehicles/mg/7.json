@@ -12,10 +12,10 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": "مرجع السوق للمحركات: https://www.mg-sa.com/models/mg-7/",
+  "catalog_note": "Four grades from the Saudi brochure v1.7 (STD, DEL, COM, LUX). The current dealer page https://www.mg-sa.com/models/mg-7/ is marketing only: it advertises the 2.0 turbo and does not list grades, and it neither confirms nor denies the 1.5T grades STD and DEL, whose only source is the brochure.",
   "variants": [
     {
-      "name": "1.5 Turbo",
+      "name": "STD",
       "fields": {
         "power_hp": {
           "value": 185,
@@ -98,7 +98,7 @@
           "unit": "L"
         },
         "tyre_size": {
-          "value": "225/50R18",
+          "value": "225/50 R18",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
           "retrieved_at": "2026-12-12",
           "evidence": "Tires 225/50 R18؛ Alloy Wheels 18\" (فئتا STD وDEL في الكتيّب السعودي v1.7)"
@@ -139,21 +139,501 @@
       ],
       "equipment": [
         {
-          "value": "شاشة 12.3 بوصة",
+          "value": "TCS وVDC وHAZ وHHC وBDW وARP وTPMS",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LARGE, HIGH-DEFINITION 12.3-INCH TOUCH SCREEN INFOTAINMENT"
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
         },
         {
-          "value": "TPMS",
+          "value": "قفل أطفال وISOFIX",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فرامل انتظار كهربائية EPB مع Auto Hold",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ABS وEBD وCBC وESP",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد هوائية أمامية للسائق والراكب",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح LED أمامية بتحكم آلي وإضاءة نهارية DRL ووظيفة Follow Me Home",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصباح ضباب أمامي وخلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرايا جانبية كهربائية بإشارات انعطاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مسخّن زجاج خلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة مع بلوتوث وراديو DAB وApple CarPlay وAndroid Auto",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة عدادات رقمية 10.25 بوصة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع فتحات خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "4 منافذ USB-C",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دخول ذكي وزر تشغيل وإيقاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاحن 12V في الصف الأول",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة متعددة الوظائف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "محدد سرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "4 سماعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقاعد قماش",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد راكب يدوي 4 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مثبت سرعة عادي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
         }
       ]
     },
     {
-      "name": "2.0 Turbo",
+      "name": "DEL",
+      "fields": {
+        "power_hp": {
+          "value": 185,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●"
+        },
+        "torque_nm": {
+          "value": 300,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●"
+        },
+        "transmission": {
+          "value": "مزدوج القابض، 7 سرعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 7DCT 9AT Active Rollover Protection (ARP) ● ● ● ● Electric Tail Wing - - - ●"
+        },
+        "drivetrain": {
+          "value": "أمامي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+        },
+        "length_mm": {
+          "value": 4884,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1889,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1447,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2778,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2778 Front Seats (Heated) - - - ●",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1570,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb weight (kg) 1570 Kg 1650 Kg All Windows with Anti-punch (One shot Up & Down) ● ● ● ●",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity (L) 65 L Auto-dimming Inner Rear View Mirror - - - ● Rime Grey ● ● ● ●",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/40 R19",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 225/50 R18؛ Alloy Wheels 18\" (فئتا STD وDEL في الكتيّب السعودي v1.7)"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 225/50 R18؛ Alloy Wheels 18\" (فئتا STD وDEL في الكتيّب السعودي v1.7)"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "TCS وVDC وHAZ وHHC وBDW وARP وTPMS",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "قفل أطفال وISOFIX",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فرامل انتظار كهربائية EPB مع Auto Hold",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ABS وEBD وCBC وESP",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد هوائية أمامية للسائق والراكب",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح LED أمامية بتحكم آلي وإضاءة نهارية DRL ووظيفة Follow Me Home",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصباح ضباب أمامي وخلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرايا جانبية كهربائية بإشارات انعطاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مسخّن زجاج خلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة مع بلوتوث وراديو DAB وApple CarPlay وAndroid Auto",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة عدادات رقمية 10.25 بوصة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع فتحات خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "4 منافذ USB-C",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دخول ذكي وزر تشغيل وإيقاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاحن 12V في الصف الأول",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة متعددة الوظائف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "محدد سرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقاعد جلد",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد راكب كهربائي 4 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دعم قطني لمقعد السائق",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد جانبية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرايا بطيّ آلي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فتح وغلق النوافذ والسقف من المفتاح",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فتحة سقف بانورامية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ملاقط فرامل حمراء",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "إضاءة محيطية LED",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "زر Super Sport",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقابض تغيير السرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مثبت سرعة عادي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        }
+      ]
+    },
+    {
+      "name": "COM",
       "fields": {
         "power_hp": {
           "value": 261,
@@ -236,7 +716,7 @@
           "unit": "L"
         },
         "tyre_size": {
-          "value": "245/40R19",
+          "value": "245/40 R19",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
           "retrieved_at": "2026-12-12",
           "evidence": "Tires 245/40 R19؛ Alloy Wheels 19\" (فئتا COM وLUX في الكتيّب السعودي v1.7)"
@@ -277,16 +757,622 @@
       ],
       "equipment": [
         {
-          "value": "شاشة 12.3 بوصة",
+          "value": "TCS وVDC وHAZ وHHC وBDW وARP وTPMS",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LARGE, HIGH-DEFINITION 12.3-INCH TOUCH SCREEN INFOTAINMENT"
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
         },
         {
-          "value": "TPMS",
+          "value": "قفل أطفال وISOFIX",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فرامل انتظار كهربائية EPB مع Auto Hold",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ABS وEBD وCBC وESP",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد هوائية أمامية للسائق والراكب",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح LED أمامية بتحكم آلي وإضاءة نهارية DRL ووظيفة Follow Me Home",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصباح ضباب أمامي وخلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرايا جانبية كهربائية بإشارات انعطاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مسخّن زجاج خلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة مع بلوتوث وراديو DAB وApple CarPlay وAndroid Auto",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة عدادات رقمية 10.25 بوصة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع فتحات خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "4 منافذ USB-C",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دخول ذكي وزر تشغيل وإيقاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاحن 12V في الصف الأول",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة متعددة الوظائف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "محدد سرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقاعد جلد",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد راكب يدوي 4 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دعم قطني لمقعد السائق",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد جانبية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فتح وغلق النوافذ والسقف من المفتاح",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ملاقط فرامل حمراء",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "زر Super Sport",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقابض تغيير السرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاحن لاسلكي للهاتف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مثبت سرعة عادي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        }
+      ]
+    },
+    {
+      "name": "LUX",
+      "fields": {
+        "power_hp": {
+          "value": 261,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Power Output (HP) 185 Hp 261 Hp Brake Disc Wiping (BDW) ● ● ● ● Power Tailgate - - - ●"
+        },
+        "torque_nm": {
+          "value": 405,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum Torque (Nm) 300 Nm 405 Nm Emergency Braking Hazard Warning Lights Control (HAZ) ● ● ● ● Outside rear mirrors with indicators ● ● ● ●"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 9 سرعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission 7DCT 9AT Active Rollover Protection (ARP) ● ● ● ● Electric Tail Wing - - - ●"
+        },
+        "drivetrain": {
+          "value": "أمامي",
           "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "Powertrain FWD Tyre Pressure Monitoring System (TPMS) ● ● ● ● Rear Defogger ● ● ● ●"
+        },
+        "length_mm": {
+          "value": 4884,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1889,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1447,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Dimensions (mm) LxWxH 4884*1889*1447 Electric adjustable passenger's seat - 4 ways - ● - ●",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2778,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2778 Front Seats (Heated) - - - ●",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1650,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Kerb weight (kg) 1570 Kg 1650 Kg All Windows with Anti-punch (One shot Up & Down) ● ● ● ●",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 65,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel tank capacity (L) 65 L Auto-dimming Inner Rear View Mirror - - - ● Rime Grey ● ● ● ●",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "245/40 R19",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 245/40 R19؛ Alloy Wheels 19\" (فئتا COM وLUX في الكتيّب السعودي v1.7)"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-12",
+          "evidence": "Tires 245/40 R19؛ Alloy Wheels 19\" (فئتا COM وLUX في الكتيّب السعودي v1.7)"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "TCS وVDC وHAZ وHHC وBDW وARP وTPMS",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "قفل أطفال وISOFIX",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فرامل انتظار كهربائية EPB مع Auto Hold",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ABS وEBD وCBC وESP",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد هوائية أمامية للسائق والراكب",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح LED أمامية بتحكم آلي وإضاءة نهارية DRL ووظيفة Follow Me Home",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مصباح ضباب أمامي وخلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرايا جانبية كهربائية بإشارات انعطاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مسخّن زجاج خلفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة مع بلوتوث وراديو DAB وApple CarPlay وAndroid Auto",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاشة عدادات رقمية 10.25 بوصة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع فتحات خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "4 منافذ USB-C",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "نوافذ كهربائية بلمسة واحدة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دخول ذكي وزر تشغيل وإيقاف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاحن 12V في الصف الأول",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة متعددة الوظائف",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "محدد سرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "نظام صوت Bose بـ9 سماعات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقاعد جلد فاخر",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "عجلة قيادة Nappa جلد",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ذاكرة لمقعد السائق والمرايا الجانبية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "تدفئة مقاعد أمامية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقعد راكب كهربائي 4 اتجاهات",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "دعم قطني لمقعد السائق",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "وسائد جانبية وستائرية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مرايا بطيّ آلي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فتح وغلق النوافذ والسقف من المفتاح",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "فتحة سقف بانورامية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "ملاقط فرامل حمراء",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "إضاءة محيطية LED",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "زر Super Sport",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مقابض تغيير السرعة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "نظام ملاحة",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "حساسات مطر",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "تحكم ذكي في المصابيح العالية",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مثبت سرعة تكيفي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "تحذير التصادم الأمامي FCW",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "تحذير مغادرة المسار LDW",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "مساعد الحفاظ على المسار LKA وELK",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "باب صندوق كهربائي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
+        },
+        {
+          "value": "جناح خلفي كهربائي",
+          "source_url": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "MG 7 Saudi brochure v1.7 — specification table, GRADE columns STD / DEL / COM / LUX"
         }
       ]
     }

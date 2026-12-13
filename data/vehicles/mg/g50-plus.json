@@ -135,6 +135,12 @@
           "source_url": "https://www.mgmotor.com.eg/model/g50-plus/",
           "retrieved_at": "2026-12-11",
           "evidence": "Max Torque (N.m) 285"
+        },
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.contactcars.com/en/new-cars/mg-g50_plus/f2d1787e9169",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Contactcars lists the car as 'MG G50 Plus 2026'; the manufacturer page states no model year."
         }
       },
       "unavailable": [],
@@ -153,14 +159,21 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
         "price_min",
         "price_max",
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "4 وسائد هوائية؛ ESP وABS وEBD؛ فرامل يد إلكترونية مع Auto Hold؛ TPMS وإيموبليزر وISOFIX خلفي؛ حساسات ركن خلفية وكاميرا خلفية؛ مصابيح LED أمامية وخلفية وDRL LED؛ حساس مطر وحساس ضوء؛ قضبان سقف ومرايا كهربائية قابلة للطي؛ دخول وتشغيل بدون مفتاح؛ مقاعد جلد بتدفئة أمامية وتعديل كهربائي 6 اتجاهات للسائق و4 للراكب؛ عجلة قيادة جلد متعددة الوظائف ومثبت سرعة؛ كمبيوتر رحلات افتراضي 7 بوصات؛ شاشة 12.3 بوصة مع Apple CarPlay وAndroid Auto ومنفذ USB؛ تكييف أوتوماتيكي بمخارج خلفية؛ طي المقاعد الخلفية 60/40؛ وضعا قيادة؛ فرش داخلي بني/أسود؛ جنوط 17 بوصة بلونين",
+          "source_url": "https://www.mgmotor.com.eg/model/g50-plus/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Page compare panel (G50 Plus - Luxury): Airbags 4, ESP Yes, ABS+EBD Yes, Electric Park Brake + Auto Hold Yes, TPMS Yes, Engine Immobilizer Yes, Rear ISOFIX Yes, Rear Parking Sensors Yes, Rear Parking Camera Yes, 360 View Camera No, Headlights LED, LED Tail Lights Yes, LED DRL Yes, Fog Lights No, Rain Sensor Yes, Light Sensor Yes, Roof Rails Yes, Power Folding Mirrors Yes, Keyless Entry Yes, Keyless Start/Stop Yes, Heated Front Seats Yes, 6 Ways Power Driver Seat Yes, 4 Ways Power Passenger Seat Yes, Leather Seats Yes, Leather Steering Wheel Yes, Cruise Control Yes, Virtual Cockpit 7 Inch, Infotainment 12.3 Inch, Mobile Mirroring Yes, USB Yes, Rear AC Vents Yes, 60/40 Split Folding Rear Seats Yes, Driving Modes 2, Electrical Sunroof No, Wireless Charger No, Interior Colors Brown/Black, Rims 17 Alloy Dual Color."
+        }
       ]
     }
   ],
-  "catalog_note": "صفحة MG مصر تعرض فئة واحدة LUXURY: 1.5 تيربو، 170 حصانًا، 285 نيوتن متر، ناقل 7WDCT، 4,825×1,825×1,800 مم، قاعدة 2,800 مم، خزان 50 لترًا. الأرقام متوافقة مع مرجع Contactcars السابق؛ اعتمد مصدر الوكيل وأُضيف اسم الفئة."
+  "catalog_note": "صفحة MG مصر تعرض فئة واحدة LUXURY: 1.5 تيربو، 170 حصانًا، 285 نيوتن متر، ناقل 7WDCT، 4,825×1,825×1,800 مم، قاعدة 2,800 مم، خزان 50 لترًا، إطار 215/55 R17 على جنوط 17 بوصة بلونين، و7 مقاعد. التجهيزات من لوحة المقارنة في الصفحة. سنة الموديل 2026 والدفع الأمامي من مرجع السوق Contactcars لأن صفحة الوكيل لا تذكر أيًّا منهما. الصفحة لا تنشر سعة صندوق ولا استهلاكًا ولا ضمانًا ولا سعرًا."
 }

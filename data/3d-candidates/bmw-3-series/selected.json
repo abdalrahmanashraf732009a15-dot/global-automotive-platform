@@ -1,0 +1,76 @@
+{
+  "brand": "bmw",
+  "model": "3-series",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/bmw-3-series-touring-e46-2001-478330312c3d46fd94999c3133ce0366",
+    "title": "BMW 3 Series touring (E46) 2001",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 1194461,
+    "thumbnail": "https://media.sketchfab.com/models/478330312c3d46fd94999c3133ce0366/thumbnails/cb05c18aa66b415e8265eb24702e6870/dc92be38ac7e46ed8972e9da17e89f61.jpeg",
+    "uid": "478330312c3d46fd94999c3133ce0366",
+    "author": "Luquita",
+    "vertexCount": 613755,
+    "materialCount": 19,
+    "textureCount": 0,
+    "likeCount": 312,
+    "viewCount": 29572,
+    "downloadCount": 7255,
+    "publishedAt": "2023-08-15T19:17:33.799472",
+    "tags": ["bmw", "wagon", "touring"],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": [
+        "desirefx.me_005_interior_0",
+        "desirefx.me_006_interior_0",
+        "desirefx.me_051_interior_0",
+        "desirefx.me_005_interior_0",
+        "desirefx.me_006_interior_0",
+        "desirefx.me_051_interior_0",
+        "interior"
+      ],
+      "checkedAt": "2026-12-13T16:49:45Z"
+    },
+    "fetchedAt": "2026-12-13T16:46:56Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 38212972
+  },
+  "title": "BMW 3 Series touring (E46) 2001",
+  "url": "https://sketchfab.com/3d-models/bmw-3-series-touring-e46-2001-478330312c3d46fd94999c3133ce0366",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 1194461,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 7,
+  "candidatesRefused": 5,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "5 of 12 candidates refused before scoring"
+  ]
+}

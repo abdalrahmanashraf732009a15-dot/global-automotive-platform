@@ -1,0 +1,292 @@
+{
+  "brand": "toyota",
+  "model": "land-cruiser-300",
+  "generatedAt": "2026-12-13T16:50:12Z",
+  "queries": ["toyota land cruiser 300"],
+  "sourceNotes": {
+    "sketchfab": "6 downloadable models for \"toyota land cruiser 300\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/toyota-land-cruiser-300-30b7566b8752430a97c770df0744f82c",
+      "title": "Toyota Land Cruiser 300",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 689713,
+      "thumbnail": "https://media.sketchfab.com/models/30b7566b8752430a97c770df0744f82c/thumbnails/dc54eeb69ab84c6ca997158df0075ff5/be55c10e61fc42289540b5aa46d1280a.jpeg",
+      "uid": "30b7566b8752430a97c770df0744f82c",
+      "author": "ZapupaNekra",
+      "vertexCount": 404297,
+      "materialCount": 3,
+      "textureCount": 0,
+      "likeCount": 17,
+      "viewCount": 615,
+      "downloadCount": 249,
+      "publishedAt": "2026-05-08T04:40:51.219510",
+      "tags": ["suv", "offroad", "toyota", "car", "free", "gameready", "lc300"],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": [
+          "mesh.025_lc300ken_interior_0",
+          "mesh.033_lc300ken_interior2_0",
+          "mesh.037_lc300ken_steer_0",
+          "mesh.040_lc300ken_steer_0",
+          "mesh.041_lc300ken_steer_0",
+          "mesh.042_lc300ken_steer_0",
+          "mesh.043_lc300ken_steer_0",
+          "mesh.044_lc300ken_steer_0",
+          "mesh.056_lc300ken_seats_0",
+          "mesh.056_lc300ken_seats2_0",
+          "mesh.057_lc300ken_seats_0",
+          "mesh.057_lc300ken_seats1_0"
+        ],
+        "checkedAt": "2026-12-13T16:50:12Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:03Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 32063228
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2022--toyota--land--cruiser-300-vx-1b085c709c304ace8017a9bb0c26ad48",
+      "title": "2022_ Toyota_ Land_ Cruiser_300_VX",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 408529,
+      "thumbnail": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+      "uid": "1b085c709c304ace8017a9bb0c26ad48",
+      "author": "rexrain studio",
+      "vertexCount": 237524,
+      "materialCount": 17,
+      "textureCount": 29,
+      "likeCount": 8,
+      "viewCount": 725,
+      "downloadCount": 115,
+      "publishedAt": "2025-09-22T18:54:46.280898",
+      "tags": [
+        "to",
+        "well",
+        "and",
+        "is",
+        "land",
+        "drive",
+        "materials",
+        "4wd",
+        "from",
+        "than",
+        "toyota",
+        "ever",
+        "a",
+        "its",
+        "rides",
+        "quality",
+        "tonne",
+        "thats",
+        "better",
+        "refined",
+        "has",
+        "also",
+        "been",
+        "sophisticated",
+        "pros",
+        "cons",
+        "capable",
+        "amusing",
+        "character",
+        "of",
+        "2022",
+        "surprisingly",
+        "hugely",
+        "impressively",
+        "cruiser_300",
+        "wwwchasingcarscomau"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:03Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2022-toyota-land-cruiser-300-vxr-20a84c1cf9834e9cbaf1da82827c600e",
+      "title": "2022_toyota_land_cruiser_300_vx.r",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 408529,
+      "thumbnail": "https://media.sketchfab.com/models/20a84c1cf9834e9cbaf1da82827c600e/thumbnails/7364364d30944ea2a995ca22ef6d6778/67c2ff46e21b492085324987ec4bd8ad.jpeg",
+      "uid": "20a84c1cf9834e9cbaf1da82827c600e",
+      "author": "007",
+      "vertexCount": 237524,
+      "materialCount": 18,
+      "textureCount": 29,
+      "likeCount": 4,
+      "viewCount": 239,
+      "downloadCount": 101,
+      "publishedAt": "2026-08-25T07:02:25.182683",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:03Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2022-toyota-land-cruiser-300-vxr-4bdf91eb400746e597b0be07ed193bfa",
+      "title": "2022-toyota-land-cruiser-300-vxr",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 408529,
+      "thumbnail": "https://media.sketchfab.com/models/4bdf91eb400746e597b0be07ed193bfa/thumbnails/f171a9b906004fd38a75f6db3a909902/f3a6bee2820f49bab108ea1cc5d49103.jpeg",
+      "uid": "4bdf91eb400746e597b0be07ed193bfa",
+      "author": "007",
+      "vertexCount": 237524,
+      "materialCount": 18,
+      "textureCount": 16,
+      "likeCount": 3,
+      "viewCount": 99,
+      "downloadCount": 42,
+      "publishedAt": "2026-08-25T06:08:49.402468",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:03Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/300-land-cruiser-60b30561361645bc9e16a8f299ce8f28",
+      "title": "300 land cruiser",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1093327,
+      "thumbnail": "https://media.sketchfab.com/models/60b30561361645bc9e16a8f299ce8f28/thumbnails/e110db5390134399a6399a19bd4b7ec4/5a8c66e103334fa2abf9d1a11bbe793c.jpeg",
+      "uid": "60b30561361645bc9e16a8f299ce8f28",
+      "author": "YOYO",
+      "vertexCount": 575383,
+      "materialCount": 40,
+      "textureCount": 1,
+      "likeCount": 8,
+      "viewCount": 1010,
+      "downloadCount": 316,
+      "publishedAt": "2025-02-16T14:56:24.793245",
+      "tags": ["300", "prado", "vehicle", "car", "toyota-land-cruiser"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:03Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/toyota-b9896db53df445d8a497d1fd296694f3",
+      "title": "TOYOTA",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 214693,
+      "thumbnail": "https://media.sketchfab.com/models/b9896db53df445d8a497d1fd296694f3/thumbnails/8b850893453b4e04bc176d79deee5d93/3cc969a0287144b6afae1c29135de4ac.jpeg",
+      "uid": "b9896db53df445d8a497d1fd296694f3",
+      "author": "Hita",
+      "vertexCount": 125365,
+      "materialCount": 61,
+      "textureCount": 0,
+      "likeCount": 2,
+      "viewCount": 31,
+      "downloadCount": 13,
+      "publishedAt": "2026-10-18T15:19:55.046739",
+      "tags": ["mashina", "avtomobil"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:03Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    }
+  ]
+}

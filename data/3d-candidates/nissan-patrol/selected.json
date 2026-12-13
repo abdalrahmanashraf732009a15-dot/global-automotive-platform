@@ -1,0 +1,68 @@
+{
+  "brand": "nissan",
+  "model": "patrol",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/nissan-patrol-y60-5door-1987-4ef6c9e18aae4278badedeeb7a710d95",
+    "title": "Nissan Patrol (Y60) 5door 1987",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 1187593,
+    "thumbnail": "https://media.sketchfab.com/models/4ef6c9e18aae4278badedeeb7a710d95/thumbnails/7b4e89eb4ece4eb3ad6cd9d2a693cb0f/74d9b8e081e848e1b4f7041d638bc97e.jpeg",
+    "uid": "4ef6c9e18aae4278badedeeb7a710d95",
+    "author": "Nieve5677",
+    "vertexCount": 665166,
+    "materialCount": 19,
+    "textureCount": 0,
+    "likeCount": 32,
+    "viewCount": 2777,
+    "downloadCount": 557,
+    "publishedAt": "2025-04-09T18:28:41.309395",
+    "tags": [],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": ["interior"],
+      "checkedAt": "2026-12-13T16:50:37Z"
+    },
+    "fetchedAt": "2026-12-13T16:47:02Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 36338560
+  },
+  "title": "Nissan Patrol (Y60) 5door 1987",
+  "url": "https://sketchfab.com/3d-models/nissan-patrol-y60-5door-1987-4ef6c9e18aae4278badedeeb7a710d95",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 1187593,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 13,
+  "candidatesRefused": 0,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "0 of 13 candidates refused before scoring"
+  ]
+}

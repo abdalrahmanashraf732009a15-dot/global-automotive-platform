@@ -1,0 +1,527 @@
+{
+  "brand": "mitsubishi",
+  "model": "outlander",
+  "generatedAt": "2026-12-13T16:49:50Z",
+  "queries": ["mitsubishi outlander"],
+  "sourceNotes": {
+    "sketchfab": "12 downloadable models for \"mitsubishi outlander\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2026-mitsubishi-outlander-es-6347047d7187409aa85df73559f5298e",
+      "title": "2026 Mitsubishi Outlander ES",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 964944,
+      "thumbnail": "https://media.sketchfab.com/models/6347047d7187409aa85df73559f5298e/thumbnails/29917fcc632d4dc6ab3fcb32bd777646/f731b16c6415458fb1f8fdd205b31942.jpeg",
+      "uid": "6347047d7187409aa85df73559f5298e",
+      "author": "twr422",
+      "vertexCount": 537875,
+      "materialCount": 71,
+      "textureCount": 10,
+      "likeCount": 27,
+      "viewCount": 1328,
+      "downloadCount": 492,
+      "publishedAt": "2026-10-11T01:42:12.185051",
+      "tags": ["detailed", "mitsubishi", "outlander", "pbr", "car", "mitsubishi-outlander"],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": [
+          "int_1st row seat R_382",
+          "int_1sr row seat_body R_383",
+          "int_1sr row seat_body 2_384",
+          "int_1sr row seat_body plastic_385",
+          "int_1sr row seat_body rail_386",
+          "int_1sr row seat_body 1_387",
+          "int_1st row seat R_upholstery_388",
+          "int_1st row seat R_detail_432",
+          "int_1sr row seat_side panel R_433",
+          "int_1sr row seat_ lock button R_434",
+          "int_1sr row seat_ lock R_435",
+          "int_1sr row seat_inner panel R_436"
+        ],
+        "checkedAt": "2026-12-13T16:49:50Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 38077020
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-outlander-gt-e58605ccf0ef4592aff37141a1ad8b65",
+      "title": "Mitsubishi Outlander GT",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1637947,
+      "thumbnail": "https://media.sketchfab.com/models/e58605ccf0ef4592aff37141a1ad8b65/thumbnails/0f9b77f3a6d64198b11bfe0e385a7fd0/30aa12a25bd94f20aa229f0d0b24993f.jpeg",
+      "uid": "e58605ccf0ef4592aff37141a1ad8b65",
+      "author": "Nieve5677",
+      "vertexCount": 838698,
+      "materialCount": 17,
+      "textureCount": 0,
+      "likeCount": 16,
+      "viewCount": 2278,
+      "downloadCount": 379,
+      "publishedAt": "2025-04-09T18:54:37.358666",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-outlander-2022-bc2dabd5a1454c9f967bdf680102352c",
+      "title": "Mitsubishi Outlander 2022",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 439380,
+      "thumbnail": "https://media.sketchfab.com/models/bc2dabd5a1454c9f967bdf680102352c/thumbnails/8b1859bebb944e9098582027b15b1949/bcc8a43ff1324e3aa77bde1c73a58b55.jpeg",
+      "uid": "bc2dabd5a1454c9f967bdf680102352c",
+      "author": "Nieve5677",
+      "vertexCount": 226730,
+      "materialCount": 1,
+      "textureCount": 0,
+      "likeCount": 15,
+      "viewCount": 870,
+      "downloadCount": 273,
+      "publishedAt": "2026-02-19T16:49:06.772327",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-outlander-823386be43d2411cb0f2341167288e22",
+      "title": "Mitsubishi Outlander",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 5509138,
+      "thumbnail": "https://media.sketchfab.com/models/823386be43d2411cb0f2341167288e22/thumbnails/52cba52973a444a2ab7a3e3f42ba4553/e6f3aa5aeaa2462aaffc2747f4ce3534.jpeg",
+      "uid": "823386be43d2411cb0f2341167288e22",
+      "author": "Nieve5677",
+      "vertexCount": 762030,
+      "materialCount": 19,
+      "textureCount": 0,
+      "likeCount": 5,
+      "viewCount": 75,
+      "downloadCount": 28,
+      "publishedAt": "2026-11-24T14:22:28.726351",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/photoscanned-mitsubishi-outlander-sport-2f4d9919de26421cacd998d8275bfa2a",
+      "title": "Photoscanned Mitsubishi Outlander Sport",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 57289,
+      "thumbnail": "https://media.sketchfab.com/models/2f4d9919de26421cacd998d8275bfa2a/thumbnails/0be2fafa4d4e4eb3b5d9107a0f3c2d31/d06171a361114df59cd746359206cfd8.jpeg",
+      "uid": "2f4d9919de26421cacd998d8275bfa2a",
+      "author": "Spiicy",
+      "vertexCount": 28799,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 5,
+      "viewCount": 274,
+      "downloadCount": 84,
+      "publishedAt": "2026-04-11T18:42:49.083016",
+      "tags": [
+        "suv",
+        "family",
+        "boring",
+        "mitsubishi",
+        "crossover",
+        "FWD",
+        "outlander",
+        "photoscan",
+        "photogrammetry"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 56,
+        "breakdown": {
+          "interior": 0,
+          "realism": 11,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/citroen-c-crosser-2007-2012-49b544e337da4b9a9829b40c4b70c877",
+      "title": "Citroen C-Crosser 2007-2012",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 134256,
+      "thumbnail": "https://media.sketchfab.com/models/49b544e337da4b9a9829b40c4b70c877/thumbnails/e71b273e9e66430797afe75b526ad6d1/079e1519e5d54b0b84a0410e1d8f20a2.jpeg",
+      "uid": "49b544e337da4b9a9829b40c4b70c877",
+      "author": "Merc_TV",
+      "vertexCount": 75428,
+      "materialCount": 15,
+      "textureCount": 0,
+      "likeCount": 8,
+      "viewCount": 594,
+      "downloadCount": 177,
+      "publishedAt": "2025-07-30T09:44:18.604178",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-outlander-phev-8bf276131f444d828f86033dbef23497",
+      "title": "Mitsubishi Outlander PHEV",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 2723141,
+      "thumbnail": "https://media.sketchfab.com/models/8bf276131f444d828f86033dbef23497/thumbnails/f5dbea90a6754884b601613040263722/7e6c5e129ae5433f971e2561e9659c2b.jpeg",
+      "uid": "8bf276131f444d828f86033dbef23497",
+      "author": "Nieve5677",
+      "vertexCount": 807929,
+      "materialCount": 22,
+      "textureCount": 0,
+      "likeCount": 4,
+      "viewCount": 40,
+      "downloadCount": 29,
+      "publishedAt": "2026-11-24T14:41:03.024547",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2015-mitsubishi-outlander-sport-adced06d7c614f04a62779e2b0cf549b",
+      "title": "2015 Mitsubishi Outlander Sport",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 4999,
+      "thumbnail": "https://media.sketchfab.com/models/adced06d7c614f04a62779e2b0cf549b/thumbnails/27cae00756c74b68bfc76b3c2df9c807/1024x576.jpeg",
+      "uid": "adced06d7c614f04a62779e2b0cf549b",
+      "author": "frankhurtado",
+      "vertexCount": 2513,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 5,
+      "viewCount": 1311,
+      "downloadCount": 206,
+      "publishedAt": "2017-04-01T23:38:14.696799",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-outlander-2006-06c6e42e5c804f7ca7d25ad4f5bf2b2b",
+      "title": "Mitsubishi outlander 2006",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1684656,
+      "thumbnail": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+      "uid": "06c6e42e5c804f7ca7d25ad4f5bf2b2b",
+      "author": "jerrmerr31",
+      "vertexCount": 837655,
+      "materialCount": 1,
+      "textureCount": 0,
+      "likeCount": 1,
+      "viewCount": 215,
+      "downloadCount": 43,
+      "publishedAt": "2025-10-04T05:20:10.132237",
+      "tags": ["AI", "createdwithai", "meshy"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/rusty-brake-discs-photoscan-a12fa47fc1d747dc8880245724efeaa7",
+      "title": "Rusty Brake Discs Photoscan",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 287650,
+      "thumbnail": "https://media.sketchfab.com/models/a12fa47fc1d747dc8880245724efeaa7/thumbnails/ea2ce475ba6f422b96b97de68363c8a0/7273cb823db64ee58af9cb3cd3fc7356.jpeg",
+      "uid": "a12fa47fc1d747dc8880245724efeaa7",
+      "author": "RobenSikk",
+      "vertexCount": 144072,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 1,
+      "viewCount": 189,
+      "downloadCount": 71,
+      "publishedAt": "2023-05-02T12:55:16.188137",
+      "tags": ["rust", "brake", "photoscan", "scan"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-airtrek-9fed558f184445d6873e0e21469535b2",
+      "title": "Mitsubishi Airtrek",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1499044,
+      "thumbnail": "https://media.sketchfab.com/models/9fed558f184445d6873e0e21469535b2/thumbnails/aff3a96f365545b6943886a8c5b803a1/e0c4f549d3b94101b14132e078c0fc5e.jpeg",
+      "uid": "9fed558f184445d6873e0e21469535b2",
+      "author": "teenlin3",
+      "vertexCount": 749470,
+      "materialCount": 1,
+      "textureCount": 4,
+      "likeCount": 0,
+      "viewCount": 73,
+      "downloadCount": 27,
+      "publishedAt": "2026-08-03T06:41:12.614015",
+      "tags": [
+        "Game-ready",
+        "3D Model,",
+        "outlander",
+        "low-poly",
+        "ai-generated",
+        "all-wheel-drive",
+        "early-2000s",
+        "minimalist-3d",
+        "urban-crossover",
+        "hunyuan-ai",
+        "vehicle-assets",
+        "mitsubishi-airtrek",
+        "crossover-suv",
+        "jdm-wagon",
+        "active-sports-gear"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mitsubishi-outlander-2016-d20cf86913754f7f900948778278057a",
+      "title": "Mitsubishi Outlander 2016",
+      "license": "CC-BY-SA",
+      "licenseLabel": "CC Attribution-ShareAlike",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 2162330,
+      "thumbnail": "https://media.sketchfab.com/models/d20cf86913754f7f900948778278057a/thumbnails/4f53c000cbe24109a72c515153832ef2/f9639cd955d54d8e966db3878fbf0bed.jpeg",
+      "uid": "d20cf86913754f7f900948778278057a",
+      "author": "lazercar",
+      "vertexCount": 1094616,
+      "materialCount": 19,
+      "textureCount": 1,
+      "likeCount": 7,
+      "viewCount": 1714,
+      "downloadCount": 225,
+      "publishedAt": "2018-08-24T19:02:08.920876",
+      "tags": [
+        "modern",
+        "lights",
+        "fanart",
+        "wheels",
+        "mitsubishi",
+        "downloadable",
+        "2016",
+        "download_model",
+        "good_topoligy",
+        "oulander",
+        "fake_interior",
+        "blender3d",
+        "car",
+        "cycles",
+        "interior"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": [],
+        "checkedAt": "2026-12-13T16:48:38Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 75588896
+    }
+  ]
+}

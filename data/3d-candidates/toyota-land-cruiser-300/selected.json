@@ -1,0 +1,81 @@
+{
+  "brand": "toyota",
+  "model": "land-cruiser-300",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/toyota-land-cruiser-300-30b7566b8752430a97c770df0744f82c",
+    "title": "Toyota Land Cruiser 300",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 689713,
+    "thumbnail": "https://media.sketchfab.com/models/30b7566b8752430a97c770df0744f82c/thumbnails/dc54eeb69ab84c6ca997158df0075ff5/be55c10e61fc42289540b5aa46d1280a.jpeg",
+    "uid": "30b7566b8752430a97c770df0744f82c",
+    "author": "ZapupaNekra",
+    "vertexCount": 404297,
+    "materialCount": 3,
+    "textureCount": 0,
+    "likeCount": 17,
+    "viewCount": 615,
+    "downloadCount": 249,
+    "publishedAt": "2026-05-08T04:40:51.219510",
+    "tags": ["suv", "offroad", "toyota", "car", "free", "gameready", "lc300"],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": [
+        "mesh.025_lc300ken_interior_0",
+        "mesh.033_lc300ken_interior2_0",
+        "mesh.037_lc300ken_steer_0",
+        "mesh.040_lc300ken_steer_0",
+        "mesh.041_lc300ken_steer_0",
+        "mesh.042_lc300ken_steer_0",
+        "mesh.043_lc300ken_steer_0",
+        "mesh.044_lc300ken_steer_0",
+        "mesh.056_lc300ken_seats_0",
+        "mesh.056_lc300ken_seats2_0",
+        "mesh.057_lc300ken_seats_0",
+        "mesh.057_lc300ken_seats1_0"
+      ],
+      "checkedAt": "2026-12-13T16:50:12Z"
+    },
+    "fetchedAt": "2026-12-13T16:47:03Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 32063228
+  },
+  "title": "Toyota Land Cruiser 300",
+  "url": "https://sketchfab.com/3d-models/toyota-land-cruiser-300-30b7566b8752430a97c770df0744f82c",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 689713,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 5,
+  "candidatesRefused": 1,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "1 of 6 candidates refused before scoring"
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "brand": "nissan",
+  "model": "patrol",
+  "generatedAt": "2026-12-13T16:50:37Z",
+  "queries": ["nissan patrol"],
+  "sourceNotes": {
+    "sketchfab": "13 downloadable models for \"nissan patrol\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-nismo-80162fe6fadd4650a2a6c38fca3662a0",
+      "title": "Nissan Patrol Nismo",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 5684,
+      "thumbnail": "https://media.sketchfab.com/models/80162fe6fadd4650a2a6c38fca3662a0/thumbnails/6ef291259f3a4c32956baa94172e5334/710ff55a9d9644839e8757ac990d474b.jpeg",
+      "uid": "80162fe6fadd4650a2a6c38fca3662a0",
+      "author": "radekstepan",
+      "vertexCount": 3388,
+      "materialCount": 2,
+      "textureCount": null,
+      "likeCount": 71,
+      "viewCount": 8268,
+      "downloadCount": 2436,
+      "publishedAt": "2016-08-15T12:05:08.157872",
+      "tags": ["nissan", "suv", "patrol", "Nismo", "mobile", "racing", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-safari-2c3f0d73b2854ad99527bf700aaff54a",
+      "title": "Nissan Patrol Safari",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 290813,
+      "thumbnail": "https://media.sketchfab.com/models/2c3f0d73b2854ad99527bf700aaff54a/thumbnails/4ec935ea0568480eb2d5e4e2f5d4d026/5d4b70479c464d9daa109d07d0f9176b.jpeg",
+      "uid": "2c3f0d73b2854ad99527bf700aaff54a",
+      "author": "DR1KING100K",
+      "vertexCount": 171675,
+      "materialCount": 90,
+      "textureCount": 2,
+      "likeCount": 57,
+      "viewCount": 2229,
+      "downloadCount": 549,
+      "publishedAt": "2025-12-11T03:11:36.595546",
+      "tags": ["vehicles", "cars"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-vtc-2019-d36a29d57bba4eb1a09077030e7dafa3",
+      "title": "Nissan Patrol VTC 2019",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 547077,
+      "thumbnail": "https://media.sketchfab.com/models/d36a29d57bba4eb1a09077030e7dafa3/thumbnails/830801a6845d48b19c12e848c12c5857/4f5ffd96ef7d481b977c92fcbded9349.jpeg",
+      "uid": "d36a29d57bba4eb1a09077030e7dafa3",
+      "author": "DR1KING100K",
+      "vertexCount": 287705,
+      "materialCount": 35,
+      "textureCount": 19,
+      "likeCount": 29,
+      "viewCount": 1650,
+      "downloadCount": 491,
+      "publishedAt": "2025-11-16T12:24:05.343683",
+      "tags": ["vehicles", "cars"],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": [
+          "Object-192.013_Gauge_0",
+          "Object-192.026_Gauge_0",
+          "STEER_HR",
+          "steeringwheel001",
+          "steeringwheel001_SUB0",
+          "steeringwheel001_SUB0_spec_0",
+          "steeringwheel001_SUB1",
+          "steeringwheel001_SUB1_bla88ck_0",
+          "steeringwheel001_SUB2",
+          "steeringwheel001_SUB2_dinghyblack_0",
+          "safari_gauge",
+          "safari_gauge_SPARKGAUGE_0"
+        ],
+        "checkedAt": "2026-12-13T16:50:23Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 19351676
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-vtc-super-safari-2019-d8b24fd4586041ddad77d93b2ff7f6f5",
+      "title": "Nissan Patrol VTC SUPER SAFARI 2019",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 666906,
+      "thumbnail": "https://media.sketchfab.com/models/d8b24fd4586041ddad77d93b2ff7f6f5/thumbnails/fef1c007392a4584a972b997e1b29b6b/da598df1dd794a6f838536afa886b268.jpeg",
+      "uid": "d8b24fd4586041ddad77d93b2ff7f6f5",
+      "author": "DR1KING100K",
+      "vertexCount": 350276,
+      "materialCount": 34,
+      "textureCount": 16,
+      "likeCount": 27,
+      "viewCount": 1367,
+      "downloadCount": 320,
+      "publishedAt": "2025-12-10T14:35:33.689281",
+      "tags": ["vehicles", "cars"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-y60-2443ad8459e144edb02b063510b1a6be",
+      "title": "Nissan Patrol Y60",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 101103,
+      "thumbnail": "https://media.sketchfab.com/models/2443ad8459e144edb02b063510b1a6be/thumbnails/a60a03695e84415fbaa473df655dbf7f/66e32910151a45059976814b472b6094.jpeg",
+      "uid": "2443ad8459e144edb02b063510b1a6be",
+      "author": "シRuletăシ",
+      "vertexCount": 58016,
+      "materialCount": 15,
+      "textureCount": 3,
+      "likeCount": 25,
+      "viewCount": 1161,
+      "downloadCount": 358,
+      "publishedAt": "2025-12-31T10:18:01.169204",
+      "tags": [
+        "nissan",
+        "japan",
+        "suv",
+        "offroad",
+        "patrol",
+        "japanesecar",
+        "car",
+        "japanese",
+        "y60",
+        "nissanpatrol",
+        "nissanpatroly60",
+        "japanesesuv"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 61,
+        "breakdown": {
+          "interior": 0,
+          "realism": 16,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-extreme-708ab81564854000af146e79282375be",
+      "title": "Nissan Patrol EXTREME",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 51893,
+      "thumbnail": "https://media.sketchfab.com/models/708ab81564854000af146e79282375be/thumbnails/444cd7bc4512424c9a8566abe3eb4846/39659f62d00d4354b19c68231f416893.jpeg",
+      "uid": "708ab81564854000af146e79282375be",
+      "author": "CursedCrown",
+      "vertexCount": 31406,
+      "materialCount": 23,
+      "textureCount": 21,
+      "likeCount": 46,
+      "viewCount": 2083,
+      "downloadCount": 582,
+      "publishedAt": "2025-04-14T15:18:46.067885",
+      "tags": [
+        "nissan",
+        "up",
+        "pickup",
+        "pick",
+        "offroad",
+        "extreme",
+        "yellow",
+        "patrol",
+        "y60",
+        "ultrapatcher"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 56,
+        "breakdown": {
+          "interior": 0,
+          "realism": 11,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-super-safari-sdc-performancetm-ee30651d805d4327adef9692de98472e",
+      "title": "Nissan Super Safari SDC PERFORMANCE™️",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1148911,
+      "thumbnail": "https://media.sketchfab.com/models/ee30651d805d4327adef9692de98472e/thumbnails/b419a2f4c4b348159e41253cc4d72eb5/53f7aed4b635436ba15478341e388968.jpeg",
+      "uid": "ee30651d805d4327adef9692de98472e",
+      "author": "SDC PERFORMANCE™️",
+      "vertexCount": 599151,
+      "materialCount": 28,
+      "textureCount": 3,
+      "likeCount": 452,
+      "viewCount": 17742,
+      "downloadCount": 4801,
+      "publishedAt": "2023-04-19T10:09:07.488034",
+      "tags": [
+        "body",
+        "wheel",
+        "rim",
+        "nissan",
+        "tire",
+        "suv",
+        "4x4",
+        "detail",
+        "realtime",
+        "drag",
+        "fast",
+        "supercar",
+        "ultra",
+        "brake",
+        "v8",
+        "carbon",
+        "engine",
+        "v6",
+        "tuning",
+        "patrol",
+        "wide",
+        "hypercar",
+        "GTR",
+        "sdc",
+        "tubo",
+        "blender",
+        "texture",
+        "free",
+        "download",
+        "race",
+        "black",
+        "racin"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": [],
+        "checkedAt": "2026-12-13T16:49:54Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 43244876
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-nismo-a322bbc8904c4717b6c04224b88647db",
+      "title": "Nissan Patrol Nismo",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 5680,
+      "thumbnail": "https://media.sketchfab.com/models/a322bbc8904c4717b6c04224b88647db/thumbnails/96a1a5289af2417da0a3721787b4fbda/8b651182739643e399e4197f5216d3e4.jpeg",
+      "uid": "a322bbc8904c4717b6c04224b88647db",
+      "author": "506609",
+      "vertexCount": 4283,
+      "materialCount": 2,
+      "textureCount": 10,
+      "likeCount": 25,
+      "viewCount": 1534,
+      "downloadCount": 299,
+      "publishedAt": "2022-09-01T08:21:40.604403",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-y61-4e18fae2b5114603a980976650da3e4b",
+      "title": "nissan patrol y61",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 2069145,
+      "thumbnail": "https://media.sketchfab.com/models/4e18fae2b5114603a980976650da3e4b/thumbnails/00bd0d2c0db34886a5d17729fb346d22/d85abd7943944fbd8130b40d1513baec.jpeg",
+      "uid": "4e18fae2b5114603a980976650da3e4b",
+      "author": "Belmihoub",
+      "vertexCount": 1228298,
+      "materialCount": 31,
+      "textureCount": 2,
+      "likeCount": 12,
+      "viewCount": 212,
+      "downloadCount": 85,
+      "publishedAt": "2026-11-16T13:02:23.542872",
+      "tags": [
+        "police",
+        "vehicles",
+        "nissan",
+        "patrol",
+        "utility",
+        "sport",
+        "algerian",
+        "2026",
+        "y61"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-y60-5door-1987-4ef6c9e18aae4278badedeeb7a710d95",
+      "title": "Nissan Patrol (Y60) 5door 1987",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 1187593,
+      "thumbnail": "https://media.sketchfab.com/models/4ef6c9e18aae4278badedeeb7a710d95/thumbnails/7b4e89eb4ece4eb3ad6cd9d2a693cb0f/74d9b8e081e848e1b4f7041d638bc97e.jpeg",
+      "uid": "4ef6c9e18aae4278badedeeb7a710d95",
+      "author": "Nieve5677",
+      "vertexCount": 665166,
+      "materialCount": 19,
+      "textureCount": 0,
+      "likeCount": 32,
+      "viewCount": 2777,
+      "downloadCount": 557,
+      "publishedAt": "2025-04-09T18:28:41.309395",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": ["interior"],
+        "checkedAt": "2026-12-13T16:50:37Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 36338560
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-mk3-1989-290e9e8d7d154fedaa60dabf4fbb66ab",
+      "title": "Nissan Patrol (Mk3) 1989",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1300579,
+      "thumbnail": "https://media.sketchfab.com/models/290e9e8d7d154fedaa60dabf4fbb66ab/thumbnails/e494f8b9e64c4ae5a7f828b5129fe481/041c0d8eb1d641e0ad2e93206ddd70b8.jpeg",
+      "uid": "290e9e8d7d154fedaa60dabf4fbb66ab",
+      "author": "Nieve5677",
+      "vertexCount": 710614,
+      "materialCount": 16,
+      "textureCount": 0,
+      "likeCount": 22,
+      "viewCount": 592,
+      "downloadCount": 192,
+      "publishedAt": "2025-04-09T18:42:10.302513",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/nissan-patrol-778f16ce7b7940e4a89c10a4d0e903d6",
+      "title": "Nissan Patrol",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 2160,
+      "thumbnail": "https://media.sketchfab.com/models/778f16ce7b7940e4a89c10a4d0e903d6/thumbnails/7b90cae5adc34c93a9ebbe01d59b0e11/125a3df93f35418381974db91239366a.jpeg",
+      "uid": "778f16ce7b7940e4a89c10a4d0e903d6",
+      "author": "Superfamicom",
+      "vertexCount": 1206,
+      "materialCount": 5,
+      "textureCount": 4,
+      "likeCount": 9,
+      "viewCount": 3569,
+      "downloadCount": 195,
+      "publishedAt": "2024-05-29T15:37:41.120880",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/patrol-d1e61073fd8b47c5b178f5a6f924b3f4",
+      "title": "Patrol",
+      "license": "CC-BY-SA",
+      "licenseLabel": "CC Attribution-ShareAlike",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1482808,
+      "thumbnail": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+      "uid": "d1e61073fd8b47c5b178f5a6f924b3f4",
+      "author": "Raiderguy145",
+      "vertexCount": 767890,
+      "materialCount": 18,
+      "textureCount": 0,
+      "likeCount": 3,
+      "viewCount": 270,
+      "downloadCount": 74,
+      "publishedAt": "2023-10-03T03:49:09.261476",
+      "tags": ["nissan", "rocks", "mud", "4x4", "dirt", "offroad", "patrol", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:02Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    }
+  ]
+}

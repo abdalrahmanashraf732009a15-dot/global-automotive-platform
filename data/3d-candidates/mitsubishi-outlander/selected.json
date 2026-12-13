@@ -1,0 +1,81 @@
+{
+  "brand": "mitsubishi",
+  "model": "outlander",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/2026-mitsubishi-outlander-es-6347047d7187409aa85df73559f5298e",
+    "title": "2026 Mitsubishi Outlander ES",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 964944,
+    "thumbnail": "https://media.sketchfab.com/models/6347047d7187409aa85df73559f5298e/thumbnails/29917fcc632d4dc6ab3fcb32bd777646/f731b16c6415458fb1f8fdd205b31942.jpeg",
+    "uid": "6347047d7187409aa85df73559f5298e",
+    "author": "twr422",
+    "vertexCount": 537875,
+    "materialCount": 71,
+    "textureCount": 10,
+    "likeCount": 27,
+    "viewCount": 1328,
+    "downloadCount": 492,
+    "publishedAt": "2026-10-11T01:42:12.185051",
+    "tags": ["detailed", "mitsubishi", "outlander", "pbr", "car", "mitsubishi-outlander"],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": [
+        "int_1st row seat R_382",
+        "int_1sr row seat_body R_383",
+        "int_1sr row seat_body 2_384",
+        "int_1sr row seat_body plastic_385",
+        "int_1sr row seat_body rail_386",
+        "int_1sr row seat_body 1_387",
+        "int_1st row seat R_upholstery_388",
+        "int_1st row seat R_detail_432",
+        "int_1sr row seat_side panel R_433",
+        "int_1sr row seat_ lock button R_434",
+        "int_1sr row seat_ lock R_435",
+        "int_1sr row seat_inner panel R_436"
+      ],
+      "checkedAt": "2026-12-13T16:49:50Z"
+    },
+    "fetchedAt": "2026-12-13T16:47:01Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 38077020
+  },
+  "title": "2026 Mitsubishi Outlander ES",
+  "url": "https://sketchfab.com/3d-models/2026-mitsubishi-outlander-es-6347047d7187409aa85df73559f5298e",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 964944,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 10,
+  "candidatesRefused": 2,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "2 of 12 candidates refused before scoring"
+  ]
+}

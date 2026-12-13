@@ -1,0 +1,362 @@
+{
+  "brand": "chery",
+  "model": "tiggo-7-pro",
+  "generatedAt": "2026-12-13T16:50:49Z",
+  "queries": ["chery tiggo 7"],
+  "sourceNotes": {
+    "sketchfab": "8 downloadable models for \"chery tiggo 7\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-in-snow-646178bea58d4cc5ba258f1c4ae540b4",
+      "title": "Chery Tiggo in snow",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1781730,
+      "thumbnail": "https://media.sketchfab.com/models/646178bea58d4cc5ba258f1c4ae540b4/thumbnails/ea4e0d4f78ee47859eb9c60c40bd30da/364a184741e647c7b4cf5888e3a8bfe2.jpeg",
+      "uid": "646178bea58d4cc5ba258f1c4ae540b4",
+      "author": "Neo_minigan",
+      "vertexCount": 920700,
+      "materialCount": 2,
+      "textureCount": 2,
+      "likeCount": 60,
+      "viewCount": 5283,
+      "downloadCount": 1079,
+      "publishedAt": "2022-01-04T07:13:20.583997",
+      "tags": [
+        "in",
+        "pro",
+        "winter",
+        "4",
+        "8",
+        "7",
+        "snow",
+        "russian",
+        "russia",
+        "reference",
+        "moscow",
+        "nature",
+        "Ru",
+        "rus",
+        "neo_minigan",
+        "neominigan",
+        "chery",
+        "photoscan",
+        "photogrammetry",
+        "vehicle",
+        "model",
+        "car",
+        "free",
+        "insnow",
+        "tiggo"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": [],
+        "checkedAt": "2026-12-13T16:47:44Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 59131824
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-7-pro-2026-5257c2750cc84f8b97beeaaf7d5d43ca",
+      "title": "CHERY TIGGO 7 PRO 2026",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 407268,
+      "thumbnail": "https://media.sketchfab.com/models/5257c2750cc84f8b97beeaaf7d5d43ca/thumbnails/2c45e3fc5b874f93ae993e31ca79ebef/f02ca53c146f47bb8b77e178e90f551d.jpeg",
+      "uid": "5257c2750cc84f8b97beeaaf7d5d43ca",
+      "author": "GARAGISTA",
+      "vertexCount": 234217,
+      "materialCount": 16,
+      "textureCount": 0,
+      "likeCount": 15,
+      "viewCount": 796,
+      "downloadCount": 248,
+      "publishedAt": "2026-10-30T03:37:46.763394",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": [],
+        "checkedAt": "2026-12-13T16:50:49Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 42502684
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-7-high-energy-8692e25707a64ec094adeb2763ca2f94",
+      "title": "CHERY TIGGO  7 HIGH ENERGY",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 327289,
+      "thumbnail": "https://media.sketchfab.com/models/8692e25707a64ec094adeb2763ca2f94/thumbnails/851d0abaf5b34cfab9e4da3154b644dd/f1321bb5ccea4a8aa243c35c50f596d8.jpeg",
+      "uid": "8692e25707a64ec094adeb2763ca2f94",
+      "author": "GARAGISTA",
+      "vertexCount": 188018,
+      "materialCount": 24,
+      "textureCount": 0,
+      "likeCount": 10,
+      "viewCount": 126,
+      "downloadCount": 73,
+      "publishedAt": "2026-11-04T02:19:19.703961",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-7-pro-2022-128458f37a254a32aa65e98dfad56946",
+      "title": "CHERY TIGGO 7 PRO 2022",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 228079,
+      "thumbnail": "https://media.sketchfab.com/models/128458f37a254a32aa65e98dfad56946/thumbnails/fd2ac3f8962e4a87809b0f9429429530/4d1254f6ca214c63b5acb6559516eb72.jpeg",
+      "uid": "128458f37a254a32aa65e98dfad56946",
+      "author": "GARAGISTA",
+      "vertexCount": 133356,
+      "materialCount": 13,
+      "textureCount": 0,
+      "likeCount": 8,
+      "viewCount": 172,
+      "downloadCount": 119,
+      "publishedAt": "2026-11-01T20:38:46.560776",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-7-2016-a5df5f7ca8f24017a2e7dea56b6347f5",
+      "title": "CHERY TIGGO 7 2016",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 374453,
+      "thumbnail": "https://media.sketchfab.com/models/a5df5f7ca8f24017a2e7dea56b6347f5/thumbnails/b778530f9b094a3db62f4418ebd13fc7/4fc6af1f45d0415391cf1becf1debb9d.jpeg",
+      "uid": "a5df5f7ca8f24017a2e7dea56b6347f5",
+      "author": "GARAGISTA",
+      "vertexCount": 223805,
+      "materialCount": 22,
+      "textureCount": 0,
+      "likeCount": 4,
+      "viewCount": 93,
+      "downloadCount": 37,
+      "publishedAt": "2026-11-02T21:31:12.977214",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-7-vl8-6919021528c94b649f6c84342af06cb9",
+      "title": "Chery Tiggo 7+ (VL8)",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 233166,
+      "thumbnail": "https://media.sketchfab.com/models/6919021528c94b649f6c84342af06cb9/thumbnails/b7ef64fff41f4d43b5334ed983a23eeb/923caebc9a0f42e98218154ac9c04c7a.jpeg",
+      "uid": "6919021528c94b649f6c84342af06cb9",
+      "author": "zapkolenko07",
+      "vertexCount": 133433,
+      "materialCount": 15,
+      "textureCount": 0,
+      "likeCount": 1,
+      "viewCount": 47,
+      "downloadCount": 20,
+      "publishedAt": "2026-10-05T14:26:21.710813",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2023-chery-tiggo-7-pro-290t-cobalt-design-db7a4897c2f94d458a67200b45a15c18",
+      "title": "2023 Chery Tiggo 7 Pro 290T Cobalt Design",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 375628,
+      "thumbnail": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+      "uid": "db7a4897c2f94d458a67200b45a15c18",
+      "author": "Cobalt Design",
+      "vertexCount": 214254,
+      "materialCount": 21,
+      "textureCount": 11,
+      "likeCount": 1,
+      "viewCount": 183,
+      "downloadCount": 63,
+      "publishedAt": "2026-07-22T14:23:57.662699",
+      "tags": ["suv", "chery", "tiggo"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chery-tiggo-7-pro-black-e7611694c7a644ce8e642317f30710db",
+      "title": "Chery Tiggo 7 Pro Black",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 557518,
+      "thumbnail": "https://media.sketchfab.com/models/e7611694c7a644ce8e642317f30710db/thumbnails/290b53e2d58e4489977a85c0f183f2d1/0067312f518d452ebc38de5c1d61a8e5.jpeg",
+      "uid": "e7611694c7a644ce8e642317f30710db",
+      "author": "WarlordX",
+      "vertexCount": 278568,
+      "materialCount": 1,
+      "textureCount": 4,
+      "likeCount": 0,
+      "viewCount": 918,
+      "downloadCount": 78,
+      "publishedAt": "2026-02-16T10:59:27.170028",
+      "tags": [
+        "d",
+        "pro",
+        "suv",
+        "motor",
+        "auto",
+        "AI",
+        "chery",
+        "vehicle",
+        "car",
+        "black",
+        "tiggo",
+        "createdwithai",
+        "meshy"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": [],
+        "checkedAt": "2026-12-13T16:50:41Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:58Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 33492084
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "brand": "chevrolet",
+  "model": "tahoe",
+  "generatedAt": "2026-12-13T16:47:47Z",
+  "queries": ["chevrolet tahoe"],
+  "sourceNotes": {
+    "sketchfab": "12 downloadable models for \"chevrolet tahoe\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chevrolet-tahoe-2007-a11d407e141b4a88b2a424060075e357",
+      "title": "Chevrolet Tahoe 2007",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 140989,
+      "thumbnail": "https://media.sketchfab.com/models/a11d407e141b4a88b2a424060075e357/thumbnails/570fee23ce464b328ba02f79f107c31e/8759dd58a5304a1499c14adef21f15cb.jpeg",
+      "uid": "a11d407e141b4a88b2a424060075e357",
+      "author": "David_Holiday",
+      "vertexCount": 78459,
+      "materialCount": 10,
+      "textureCount": 0,
+      "likeCount": 63,
+      "viewCount": 5069,
+      "downloadCount": 1537,
+      "publishedAt": "2021-02-02T14:28:57.020821",
+      "tags": ["police", "truck", "nissan", "bmw", "suv", "chevrolet", "4x4"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/1995-chevrolet-tahoe-df1db9833bbd4cf0905aa42d619997c5",
+      "title": "1995 Chevrolet Tahoe",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1088,
+      "thumbnail": "https://media.sketchfab.com/models/df1db9833bbd4cf0905aa42d619997c5/thumbnails/55bd31f9aca143489398713769b4ef0f/bbdf3b56c0564883a65dd3875ccbd08c.jpeg",
+      "uid": "df1db9833bbd4cf0905aa42d619997c5",
+      "author": "ImperialBlue3D",
+      "vertexCount": 562,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 47,
+      "viewCount": 1780,
+      "downloadCount": 393,
+      "publishedAt": "2023-09-06T20:52:59.873690",
+      "tags": [
+        "chevrolet",
+        "prop",
+        "gameprop",
+        "playstation",
+        "ps1",
+        "tahoe",
+        "lowpoly",
+        "gameasset",
+        "car"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/ps1-low-poly-2021-chevrolet-tahoe-z71-c63ed07ceac642b8ab2f360fe6ff016f",
+      "title": "Ps1 Low-poly 2021 Chevrolet Tahoe z71",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1550,
+      "thumbnail": "https://media.sketchfab.com/models/c63ed07ceac642b8ab2f360fe6ff016f/thumbnails/6b49afe38bfc425d9125001231db16a9/601eb1d931e943338fc844bf18b4aa54.jpeg",
+      "uid": "c63ed07ceac642b8ab2f360fe6ff016f",
+      "author": "LolAndPop!",
+      "vertexCount": 787,
+      "materialCount": 3,
+      "textureCount": 1,
+      "likeCount": 93,
+      "viewCount": 7591,
+      "downloadCount": 1535,
+      "publishedAt": "2023-12-21T18:17:31.266161",
+      "tags": [
+        "truck",
+        "suv",
+        "chevrolet",
+        "chevy",
+        "ps1",
+        "tahoe",
+        "low-poly",
+        "vehicle",
+        "lowpoly",
+        "car",
+        "suv-vehicle",
+        "ps1-graphics",
+        "suv-car",
+        "z71",
+        "ps1-style",
+        "chevy-tahoe"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chevrolet-tahoe-2007-fbi-de359a090c5e41c6876ec4e3faef5364",
+      "title": "Chevrolet Tahoe 2007-FBI",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 130462,
+      "thumbnail": "https://media.sketchfab.com/models/de359a090c5e41c6876ec4e3faef5364/thumbnails/46374ba3811c465187c51a6d5685cc30/5f3d96c06ba54bfabd73ecbc74d553c7.jpeg",
+      "uid": "de359a090c5e41c6876ec4e3faef5364",
+      "author": "David_Holiday",
+      "vertexCount": 78940,
+      "materialCount": 11,
+      "textureCount": 2,
+      "likeCount": 10,
+      "viewCount": 1549,
+      "downloadCount": 281,
+      "publishedAt": "2021-03-31T02:18:22.987313",
+      "tags": ["omega", "intruder"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chevrolet-tahoe-suv-39b86984238941b0b6a46da6a8c31907",
+      "title": "Chevrolet Tahoe Suv",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 112500,
+      "thumbnail": "https://media.sketchfab.com/models/39b86984238941b0b6a46da6a8c31907/thumbnails/8693aa2e46e74d8aa82da76937f407a5/8bb26bd925794fb19074ef1b8a2f8300.jpeg",
+      "uid": "39b86984238941b0b6a46da6a8c31907",
+      "author": "maznalamri80",
+      "vertexCount": 67929,
+      "materialCount": 21,
+      "textureCount": 0,
+      "likeCount": 18,
+      "viewCount": 1965,
+      "downloadCount": 449,
+      "publishedAt": "2023-02-21T11:00:33.189189",
+      "tags": ["chevrolet", "caprice", "tahoe"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 61,
+        "breakdown": {
+          "interior": 0,
+          "realism": 16,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2021-chevrolet-tahoe-rst-police-c18bbb58fafa41f18b168f3a2d980850",
+      "title": "2021 Chevrolet Tahoe RST-Police",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 306530,
+      "thumbnail": "https://media.sketchfab.com/models/c18bbb58fafa41f18b168f3a2d980850/thumbnails/15d81a0c03cd408ea5e37b970a13a4f6/1642b93fd84a47508690b6b424cfc47a.jpeg",
+      "uid": "c18bbb58fafa41f18b168f3a2d980850",
+      "author": "David_Holiday",
+      "vertexCount": 174755,
+      "materialCount": 30,
+      "textureCount": 1,
+      "likeCount": 78,
+      "viewCount": 5164,
+      "downloadCount": 1806,
+      "publishedAt": "2021-05-05T14:22:45.551273",
+      "tags": ["suv", "omega", "intruder"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/tahoe-chevrolet-1dd78851ba384230a8d21385be473f3b",
+      "title": "tahoe, chevrolet",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 167955,
+      "thumbnail": "https://media.sketchfab.com/models/1dd78851ba384230a8d21385be473f3b/thumbnails/c4541195ccbb47a6af15d6def8b6ff5b/586f2f7f01dc4f5c87fa51a606187010.jpeg",
+      "uid": "1dd78851ba384230a8d21385be473f3b",
+      "author": "🫪",
+      "vertexCount": 96558,
+      "materialCount": 40,
+      "textureCount": 21,
+      "likeCount": 23,
+      "viewCount": 440,
+      "downloadCount": 184,
+      "publishedAt": "2026-11-22T09:11:28.709061",
+      "tags": ["chevrolet", "tahoe"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2021-unmarked-chevrolet-tahoe-z71-premier-unit-298b079768eb47948421a40a3311868b",
+      "title": "2021 Unmarked Chevrolet Tahoe Z71 Premier Unit",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 746426,
+      "thumbnail": "https://media.sketchfab.com/models/298b079768eb47948421a40a3311868b/thumbnails/9b47fd8e03064b42aba9d4e801626aaf/7533a78d1ba44633a3fdc797b1a78eb2.jpeg",
+      "uid": "298b079768eb47948421a40a3311868b",
+      "author": "Emmanual Robinson, Jr.",
+      "vertexCount": 410738,
+      "materialCount": 69,
+      "textureCount": 20,
+      "likeCount": 46,
+      "viewCount": 4567,
+      "downloadCount": 1162,
+      "publishedAt": "2023-04-28T11:52:35.236301",
+      "tags": ["chevrolet", "unit", "tahoe", "premier", "2021", "unmarked", "z71"],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": ["Interior"],
+        "checkedAt": "2026-12-13T16:47:47Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 35551324
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chevrolet-tahoe-police-1905b0a10836428ea58fdd19e44cf7f6",
+      "title": "Chevrolet Tahoe Police",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 34880,
+      "thumbnail": "https://media.sketchfab.com/models/1905b0a10836428ea58fdd19e44cf7f6/thumbnails/ad90a74e9c054ccfbf4a066fc4baa76a/b136cfe09c07424e868054a4afd8b064.jpeg",
+      "uid": "1905b0a10836428ea58fdd19e44cf7f6",
+      "author": "Racing Carz U3D",
+      "vertexCount": 20292,
+      "materialCount": 16,
+      "textureCount": 7,
+      "likeCount": 14,
+      "viewCount": 977,
+      "downloadCount": 253,
+      "publishedAt": "2025-09-11T14:56:51.094065",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 56,
+        "breakdown": {
+          "interior": 0,
+          "realism": 11,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2010-chevrolet-tahoe-8248b851dc9646bb8e2da175846d28d0",
+      "title": "2010 Chevrolet Tahoe",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 630268,
+      "thumbnail": "https://media.sketchfab.com/models/8248b851dc9646bb8e2da175846d28d0/thumbnails/191cd2f60139496d9d0bbb7965d4b5f7/677c03218d6f4a20b2bf5d09553f7aed.jpeg",
+      "uid": "8248b851dc9646bb8e2da175846d28d0",
+      "author": "Nieve5677",
+      "vertexCount": 320217,
+      "materialCount": 16,
+      "textureCount": 0,
+      "likeCount": 13,
+      "viewCount": 406,
+      "downloadCount": 117,
+      "publishedAt": "2025-04-01T20:38:08.765908",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/chevrolet-tahoe-4x4-85bf071f6d27412e8e48c9d4b480f215",
+      "title": "Chevrolet Tahoe 4x4",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 43971,
+      "thumbnail": "https://media.sketchfab.com/models/85bf071f6d27412e8e48c9d4b480f215/thumbnails/45b7676c6d9840a586b3d904dcd065be/ee394fc589fc4907806778a6919ccb4b.jpeg",
+      "uid": "85bf071f6d27412e8e48c9d4b480f215",
+      "author": "Racing Carz U3D",
+      "vertexCount": 26653,
+      "materialCount": 15,
+      "textureCount": 6,
+      "likeCount": 13,
+      "viewCount": 428,
+      "downloadCount": 175,
+      "publishedAt": "2025-09-11T14:45:19.169478",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 56,
+        "breakdown": {
+          "interior": 0,
+          "realism": 11,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2021-police-chevrolet-tahoe-sc-so-unit-4-a22087b46ad446508a480b050001d4fa",
+      "title": "2021 Police Chevrolet Tahoe SC-SO UNIT 4",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 306530,
+      "thumbnail": "https://media.sketchfab.com/models/a22087b46ad446508a480b050001d4fa/thumbnails/986b04050c994d1da229fdf191c33eb4/7f256b6d62b7492081db71cf7b6a3ec7.jpeg",
+      "uid": "a22087b46ad446508a480b050001d4fa",
+      "author": "Emmanual Robinson, Jr.",
+      "vertexCount": 174755,
+      "materialCount": 30,
+      "textureCount": 1,
+      "likeCount": 52,
+      "viewCount": 2888,
+      "downloadCount": 730,
+      "publishedAt": "2023-04-12T13:10:13.651010",
+      "tags": ["unit", "agressive", "2021", "sc-so"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:59Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    }
+  ]
+}

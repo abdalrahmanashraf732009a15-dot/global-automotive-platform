@@ -1,0 +1,77 @@
+{
+  "brand": "mg",
+  "model": "zs",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/mg-astor-zs-373b2ab7a9ae421a8ff6844b989683f1",
+    "title": "Mg Astor Zs",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 587084,
+    "thumbnail": "https://media.sketchfab.com/models/373b2ab7a9ae421a8ff6844b989683f1/thumbnails/86a90ecb89ff4f13b72b280a29e7edc1/ffcee31b382f43318db52c88c448de8c.jpeg",
+    "uid": "373b2ab7a9ae421a8ff6844b989683f1",
+    "author": "MattDoesBlender",
+    "vertexCount": 340013,
+    "materialCount": 41,
+    "textureCount": 7,
+    "likeCount": 2,
+    "viewCount": 567,
+    "downloadCount": 124,
+    "publishedAt": "2025-05-27T12:12:09.187503",
+    "tags": [],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": [
+        "astor_seats_R_86",
+        "astor_seat_FR_87",
+        "astor_seat_FL_88",
+        "astor_steer_111",
+        "astor_decals_gauges2_130",
+        "astor_decals_gauges1_131",
+        "vivace_interior",
+        "etk800_gauges_screen"
+      ],
+      "checkedAt": "2026-12-13T16:48:17Z"
+    },
+    "fetchedAt": "2026-12-13T16:47:01Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 33455300
+  },
+  "title": "Mg Astor Zs",
+  "url": "https://sketchfab.com/3d-models/mg-astor-zs-373b2ab7a9ae421a8ff6844b989683f1",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 587084,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 3,
+  "candidatesRefused": 0,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "0 of 3 candidates refused before scoring"
+  ]
+}

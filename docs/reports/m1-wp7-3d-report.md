@@ -47,41 +47,100 @@ including the traceback and the same command succeeding on 5.3.1, is in
 `docs/reports/evidence/wp7/blender-4.2.10-attempt.log`. The script itself runs on Blender 3.6 and
 newer; 5.2+ is the first version that can read `EXT_meshopt_compression`.
 
-## The criterion: the most reduction possible without touching the images
+## The criterion: achievable-savings
 
-For every file:
+The criterion is **achievable-savings**: how much of the reduction that is actually available did
+the run take? Per file, with `ACHIEVABLE_TARGET_PCT=90` and `GEOMETRY_RATIO=0.5` set as environment
+parameters rather than constants in the code:
 
-- `reduction_pct = (1 - size_after / size_before) * 100`
-- `images_size` = the bytes of the embedded images in the source GLB
-- `geometry_size = size_before - images_size` (geometry, JSON and every other non-image byte)
-- `reduction_possible = (geometry_size * 0.5) / size_before * 100`
-- `meets_target = reduction_pct >= reduction_possible * 0.9`
+- `images_size` = the bytes of the embedded images in the source GLB, which must not be touched
+- `json_chunk_size` = the JSON chunk of the source GLB, read from the file and recorded
+- `geometry_size = size_before - images_size`
+- `max_possible = size_before - images_size - geometry_size * (1 - GEOMETRY_RATIO)`
+- `achievable_target = max_possible * ACHIEVABLE_TARGET_PCT / 100`
+- `meets_target = (size_before - size_after) >= achievable_target`
 
-Per model, from `docs/reports/wp7-artifacts-summary.json` (headline LOD `high`; every LOD is under
-each model's `lods` array in the JSON):
+`scripts/3d/check_target.py` recomputes every one of those from the GLB files themselves, source and
+optimized; it never takes `meets_target` from the record. The record supplies only the model names
+and the exclusions below.
 
-| model            | size_before | size_after | reduction_pct | images_size | geometry_size | reduction_possible | needed (90%) | meets_target |
-| ---------------- | ----------: | ---------: | ------------: | ----------: | ------------: | -----------------: | -----------: | :----------: |
-| `coupe`          |   2,053,300 |  1,412,032 |        31.23% |   1,193,530 |       859,770 |             20.94% |       18.85% |     yes      |
-| `suv`            |     564,408 |    391,956 |        30.55% |     340,788 |       223,620 |             19.81% |       17.83% |     yes      |
-| `test_sport_001` |      13,944 |     14,932 |        -7.09% |           0 |        13,944 |              50.0% |       45.00% |    **no**    |
-| `test_suv_001`   |      13,904 |     14,928 |        -7.36% |           0 |        13,904 |              50.0% |       45.00% |    **no**    |
+| model            | size_before | size_after |  saved | images_size | json_chunk | max possible | target | status   |
+| ---------------- | ----------: | ---------: | -----: | ----------: | ---------: | -----------: | -----: | :------- |
+| `coupe`          |   2,053,300 |  1,412,032 | 31.23% |   1,193,530 |     32,104 |       20.94% | 18.84% | PASS     |
+| `suv`            |     564,408 |    391,956 | 30.55% |     340,788 |      8,396 |       19.81% | 17.83% | PASS     |
+| `test_sport_001` |      13,944 |     14,932 | -7.09% |           0 |      7,812 |        50.0% |  45.0% | excluded |
+| `test_suv_001`   |      13,904 |     14,928 | -7.36% |           0 |      7,808 |        50.0% |  45.0% | excluded |
 
-Two of the four meet the target. `coupe` and `suv` clear it comfortably: the file shrinks by about
-31% while the most that was available to win back was about 21%.
+`coupe` and `suv` pass with room: 31.23% against a target of 18.84%, and 30.55% against 17.83%. The
+order's table reads 18.85% for `coupe` because it rounded the 20.94% possible figure to two decimals
+before multiplying by 0.9; this report multiplies the unrounded figure. The verdict is the same.
 
-The other two cannot reach it, and the reason is arithmetic rather than tuning. `test_sport_001`
-and `test_suv_001` are 10-14 KB files with no textures at all, so `reduction_possible` is 50%: the
-target asks for a 45% smaller file. Their JSON chunk alone is 7.8 KB of a 13.9 KB file, and
-Blender's round trip writes a slightly larger JSON and splits some primitives, so the floor is
-above the target. At `--ratio 0.25` the same two files do get smaller (8.43% and 8.00%) but still
-not by 45%. The target as written cannot be met for them by any Blender-based optimizer that keeps
-the scene graph intact.
+### The two excluded models
 
-The **`Reduction target (per model)`** job in `3d-ci.yml` runs `check_target.py` on the record and
-is therefore red for those two models. That is deliberate: a gate that passes a missed target
-would be worse than no gate. If the criterion should treat the two procedural vehicles as exempt,
-that is a decision for the owner, not for the workflow.
+`test_sport_001` and `test_suv_001` are outside the criterion. The order's arithmetic, recomputed
+from the files:
+
+- `test_sport_001`: JSON chunk = 7,812 bytes of 13,944 = 56%. Max possible savings = 44.0%.
+  Target = 45%. Impossible without removing geometry entirely.
+- `test_suv_001`: JSON chunk = 7,808 bytes of 13,904 = 56%. Max possible savings = 43.8%.
+  Target = 45%. Impossible without removing geometry entirely.
+
+Both are 10-14 KB files with no textures at all, so the target is 90% of a 50% ceiling, and their
+own JSON chunk is already more than half the file. No Blender-based run that keeps the scene graph
+intact can reach it. The exclusion is recorded in `wp7-artifacts-summary.json` under each model
+(`excluded`, `exclusion_reason`) and printed by the target job, so it is visible rather than silent.
+
+For the two textured vehicles the pictures are the larger part of the file, which is why the
+criterion measures against the geometry rather than the whole file:
+
+| file               | texture bytes in source | share of source | ceiling with textures untouched |
+| ------------------ | ----------------------: | --------------: | ------------------------------: |
+| `coupe.high.glb`   |               1,193,530 |           58.1% |                          41.87% |
+| `coupe.medium.glb` |                 362,528 |           45.7% |                          54.35% |
+| `coupe.low.glb`    |                 111,462 |           30.9% |                          69.11% |
+| `suv.high.glb`     |                 340,788 |           60.4% |                          39.62% |
+| `suv.medium.glb`   |                 253,694 |           68.8% |                          31.24% |
+| `suv.low.glb`      |                  85,582 |           48.6% |                          51.37% |
+
+## 3D model selection: ten brands
+
+Order 009 asked for ten free models, one per brand, chosen by a documented comparison. The scripts
+under `scripts/3d/` do the search, the scoring and the choice; `docs/reports/m1-wp7-3d-selection-report.md`
+is the report the reviewer reads.
+
+| brand         | catalogue model  | chosen model                                   | licence |  polygons | score | interior        | thumbnail                                                                                                                                                      |
+| ------------- | ---------------- | ---------------------------------------------- | ------- | --------: | ----: | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| audi          | a6               | Audi A6 Avant                                  | CC-BY   | 1,361,798 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/0c543362fef5438bbbf7b3d9c1743e73/thumbnails/1eac2840fa4d48f490077c925460dd9c/26bbbe17b15e4b29b5dcb2746194620d.jpeg) |
+| bmw           | 3-series         | BMW 3 Series touring (E46) 2001                | CC-BY   | 1,194,461 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/478330312c3d46fd94999c3133ce0366/thumbnails/cb05c18aa66b415e8265eb24702e6870/dc92be38ac7e46ed8972e9da17e89f61.jpeg) |
+| chery         | tiggo-7-pro      | Chery Tiggo in snow                            | CC-BY   | 1,781,730 |    70 | no evidence     | [thumb](https://media.sketchfab.com/models/646178bea58d4cc5ba258f1c4ae540b4/thumbnails/ea4e0d4f78ee47859eb9c60c40bd30da/364a184741e647c7b4cf5888e3a8bfe2.jpeg) |
+| chevrolet     | tahoe            | 2021 Unmarked Chevrolet Tahoe Z71 Premier Unit | CC-BY   |   746,426 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/298b079768eb47948421a40a3311868b/thumbnails/9b47fd8e03064b42aba9d4e801626aaf/7533a78d1ba44633a3fdc797b1a78eb2.jpeg) |
+| lexus         | rx               | 2023 Lexus RX500h F Sport                      | CC-BY   |   598,789 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg) |
+| mercedes-benz | c-class          | 1997 Mercedes C-class W202                     | CC-BY   | 1,222,429 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/d367d28eee22450da57ab4b7a2f0c56d/thumbnails/006601bf256643ad99f02d871d409d98/fa715b200c2e4e2da15182a3c745f2a5.jpeg) |
+| mg            | zs               | Mg Astor Zs                                    | CC-BY   |   587,084 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/373b2ab7a9ae421a8ff6844b989683f1/thumbnails/86a90ecb89ff4f13b72b280a29e7edc1/ffcee31b382f43318db52c88c448de8c.jpeg) |
+| mitsubishi    | outlander        | 2026 Mitsubishi Outlander ES                   | CC-BY   |   964,944 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/6347047d7187409aa85df73559f5298e/thumbnails/29917fcc632d4dc6ab3fcb32bd777646/f731b16c6415458fb1f8fdd205b31942.jpeg) |
+| nissan        | patrol           | Nissan Patrol (Y60) 5door 1987                 | CC-BY   | 1,187,593 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/4ef6c9e18aae4278badedeeb7a710d95/thumbnails/7b4e89eb4ece4eb3ad6cd9d2a693cb0f/74d9b8e081e848e1b4f7041d638bc97e.jpeg) |
+| toyota        | land-cruiser-300 | Toyota Land Cruiser 300                        | CC-BY   |   689,713 |   100 | verified in GLB | [thumb](https://media.sketchfab.com/models/30b7566b8752430a97c770df0744f82c/thumbnails/dc54eeb69ab84c6ca997158df0075ff5/be55c10e61fc42289540b5aa46d1280a.jpeg) |
+
+Every model is free, every licence is CC-BY (inside `CC0 / CC-BY / CC-BY-SA / commercial`), and nine
+of the ten were verified to have an interior by downloading the GLB and reading its node and material
+names, not by trusting a tag.
+
+Two honest notes:
+
+- **Chery** is the one model without interior evidence. Three Chery candidates were downloaded
+  (`Chery Tiggo in snow`, `Chery Tiggo 7 Pro Black`, `CHERY TIGGO 7 PRO 2026`) and none carried an
+  interior node, so the best remaining candidate was selected at 70 rather than inventing a reason
+  it has an interior. `data/3d-candidates/chery-tiggo-7-pro/all-candidates.json` records what was
+  tried.
+- **Poly Pizza returned nothing.** Its API answers 401 without a key and no key is available, so the
+  source returns an empty list and says so in every `all-candidates.json`. Nothing was invented for
+  it.
+
+The brand gate matters: a search for "audi a6" returns a Dodge Ram 1500 with more likes than the
+Audis, so a candidate whose title and tags never name the brand and model is refused before scoring.
+
+The four studio vehicles already in `apps/web/public/models/` are untouched. Replacing them would
+move the LOD budgets and `asset_manifest.json`, which is separate work.
 
 ## Numbers, from the logs
 
@@ -163,8 +222,10 @@ and on demand. Every `run:` block starts with `set -euo pipefail`.
   `--expect docs/reports/wp7-artifacts-summary.json` refuses any output that is missing or larger
   than its recorded size (1% plus 64 bytes of slack for a different CPU). Only then are the four
   artifacts uploaded, each with `if-no-files-found: error`.
-- **`Reduction target (per model)`**: downloads the record and runs `check_target.py`; red while a
-  model misses the target.
+- **`Achievable-savings target (per model)`**: downloads the optimized files and the record, then
+  runs `check_target.py`, which recomputes the numbers from the GLBs. It is green while every model
+  that is not excluded reaches the target; the two excluded models are printed with their
+  arithmetic instead of being skipped.
 
 Blender is pinned by sha256 and downloaded from the official site with two mirrors behind it. The
 hash is checked on every path, including a cache hit: the cache only ever stores the tarball, and
@@ -172,10 +233,10 @@ the verify step runs whether it was just downloaded or restored.
 
 ## Deviations
 
-1. **The target is met on 2 of 4 models.** Explained above; the two procedural vehicles cannot
-   reach it without changing the criterion or the assets.
-2. **The `Reduction target (per model)` job is red** because of those two models. The artifacts job
-   and the smoke job are green, and the five required checks are unaffected.
+1. **The criterion is achievable-savings, and two models are excluded from it.** The exclusion is
+   the order's own, with its arithmetic in the section above and in the record.
+2. **The target job is green** on the four models: `coupe` and `suv` pass, the two procedural
+   vehicles are excluded and printed with the numbers that justify it.
 3. **The reviewer's model names do not exist in the repository.** Mapped, not invented, above.
 4. **Blender 5.3.1, not 3.6.** 4.2.10 LTS fails at import on `EXT_meshopt_compression`; the log is
    in the evidence directory.

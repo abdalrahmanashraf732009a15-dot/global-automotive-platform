@@ -1,0 +1,499 @@
+{
+  "brand": "audi",
+  "model": "a6",
+  "generatedAt": "2026-12-13T16:47:26Z",
+  "queries": ["audi a6"],
+  "sourceNotes": {
+    "sketchfab": "12 downloadable models for \"audi a6\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/dodge-ram-1500-5b3898052ca64641ab1857a638551039",
+      "title": "Dodge Ram 1500",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 521760,
+      "thumbnail": "https://media.sketchfab.com/models/5b3898052ca64641ab1857a638551039/thumbnails/6338137cc717430bb591c3a1ffa739cc/99e476ffc3614a30b30ec4862512ddc4.jpeg",
+      "uid": "5b3898052ca64641ab1857a638551039",
+      "author": "David_Holiday",
+      "vertexCount": 283089,
+      "materialCount": 55,
+      "textureCount": 0,
+      "likeCount": 72,
+      "viewCount": 14339,
+      "downloadCount": 1774,
+      "publishedAt": "2020-10-27T17:05:56.884806",
+      "tags": ["truck", "4x4", "texas", "carboy", "4x4offroad"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-55-tfsi-quattro-c8-04925f2cea0c4090a58d13d88e3f16d9",
+      "title": "Audi A6 55 TFSI Quattro (C8)",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 147395,
+      "thumbnail": "https://media.sketchfab.com/models/04925f2cea0c4090a58d13d88e3f16d9/thumbnails/a7f4553ec1954c939ff3c99aa4d6ab99/967778baa94449fcb72bc19ee3013bd5.jpeg",
+      "uid": "04925f2cea0c4090a58d13d88e3f16d9",
+      "author": "Mona x Supercars",
+      "vertexCount": 85237,
+      "materialCount": 9,
+      "textureCount": 5,
+      "likeCount": 88,
+      "viewCount": 4890,
+      "downloadCount": 1544,
+      "publishedAt": "2023-08-24T23:14:00.239433",
+      "tags": ["unity", "unity3d"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-e33a82193aec408cb65c61a027b71150",
+      "title": "Audi A6",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1316486,
+      "thumbnail": "https://media.sketchfab.com/models/e33a82193aec408cb65c61a027b71150/thumbnails/a8d79ffd17274856ba5e92c51ea486fd/653c570d0f6e460b848f416103e0ec13.jpeg",
+      "uid": "e33a82193aec408cb65c61a027b71150",
+      "author": "Nieve5677",
+      "vertexCount": 665460,
+      "materialCount": 16,
+      "textureCount": 0,
+      "likeCount": 12,
+      "viewCount": 568,
+      "downloadCount": 144,
+      "publishedAt": "2025-03-31T07:42:36.949184",
+      "tags": ["sedan", "audi", "german", "germany", "citycar", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-avant-0c543362fef5438bbbf7b3d9c1743e73",
+      "title": "Audi A6 Avant",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 1361798,
+      "thumbnail": "https://media.sketchfab.com/models/0c543362fef5438bbbf7b3d9c1743e73/thumbnails/1eac2840fa4d48f490077c925460dd9c/26bbbe17b15e4b29b5dcb2746194620d.jpeg",
+      "uid": "0c543362fef5438bbbf7b3d9c1743e73",
+      "author": "Nieve5677",
+      "vertexCount": 688098,
+      "materialCount": 18,
+      "textureCount": 0,
+      "likeCount": 14,
+      "viewCount": 992,
+      "downloadCount": 272,
+      "publishedAt": "2025-03-31T07:43:45.852881",
+      "tags": ["audi", "german", "wagon", "germany", "citycar", "car"],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": ["interior.070"],
+        "checkedAt": "2026-12-13T16:47:26Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 46071924
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2011-audi-a6-83be21e3c816418bb4f21be68f61c70c",
+      "title": "2011 Audi A6",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1217212,
+      "thumbnail": "https://media.sketchfab.com/models/83be21e3c816418bb4f21be68f61c70c/thumbnails/8732501f02aa4b538ba185e68f5b266a/c119d137d0c2429b965e501364062f87.jpeg",
+      "uid": "83be21e3c816418bb4f21be68f61c70c",
+      "author": "Nieve5677",
+      "vertexCount": 624133,
+      "materialCount": 17,
+      "textureCount": 0,
+      "likeCount": 13,
+      "viewCount": 637,
+      "downloadCount": 155,
+      "publishedAt": "2025-03-31T07:43:09.773517",
+      "tags": ["sedan", "audi", "german", "germany", "citycar", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-2019-45903ad838ec4566be29320df1516ef3",
+      "title": "Audi A6 2019",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1277840,
+      "thumbnail": "https://media.sketchfab.com/models/45903ad838ec4566be29320df1516ef3/thumbnails/a28ea150ec884b1a9664c490ab9212dc/930b7b26679d4a2da338b7148346ef2c.jpeg",
+      "uid": "45903ad838ec4566be29320df1516ef3",
+      "author": "Nieve5677",
+      "vertexCount": 679844,
+      "materialCount": 19,
+      "textureCount": 0,
+      "likeCount": 11,
+      "viewCount": 175,
+      "downloadCount": 102,
+      "publishedAt": "2026-07-01T16:37:37.076037",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-c6-b0a2cfd08cc94383bf09708ef35de086",
+      "title": "Audi A6 C6",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 78224,
+      "thumbnail": "https://media.sketchfab.com/models/b0a2cfd08cc94383bf09708ef35de086/thumbnails/556b897d75714680a3dbefb971562a20/78f57d40ef764e40a154874134928ad7.jpeg",
+      "uid": "b0a2cfd08cc94383bf09708ef35de086",
+      "author": "シRuletăシ",
+      "vertexCount": 48641,
+      "materialCount": 37,
+      "textureCount": 17,
+      "likeCount": 10,
+      "viewCount": 738,
+      "downloadCount": 206,
+      "publishedAt": "2026-02-01T18:16:03.440318",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 61,
+        "breakdown": {
+          "interior": 0,
+          "realism": 16,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2006-audi-a6-4f9673a399984da4ba00a9c47d91f32a",
+      "title": "2006 Audi A6",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 310220,
+      "thumbnail": "https://media.sketchfab.com/models/4f9673a399984da4ba00a9c47d91f32a/thumbnails/3bbac253f74e4bc38d6e3c207353617d/e60ba3ce03124e36ab35549466ece417.jpeg",
+      "uid": "4f9673a399984da4ba00a9c47d91f32a",
+      "author": "Res1n",
+      "vertexCount": 161504,
+      "materialCount": 25,
+      "textureCount": 2,
+      "likeCount": 7,
+      "viewCount": 951,
+      "downloadCount": 265,
+      "publishedAt": "2025-08-31T07:53:24.021796",
+      "tags": [
+        "2006",
+        "audi",
+        "textures",
+        "transport",
+        "obj",
+        "germany",
+        "v6",
+        "A6",
+        "c6",
+        "fullhd",
+        "mashina",
+        "2027",
+        "3d",
+        "blender",
+        "vehicle",
+        "pbr",
+        "technology",
+        "car",
+        "free",
+        "blue",
+        "sketchfab",
+        "2026",
+        "audia6",
+        "2028",
+        "resinnnn",
+        "res1n",
+        "42l",
+        "bespaltno"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2021-audi-a6-40-tfsi-quattro-c8-34fff93ddf704f5b98751561b245fc8d",
+      "title": "2021 Audi A6 40 TFSI Quattro (C8)",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 147395,
+      "thumbnail": "https://media.sketchfab.com/models/34fff93ddf704f5b98751561b245fc8d/thumbnails/64a6038628e442489d1635720ab3dca7/b89cd5a73f7d46c5ac731863c4e02fda.jpeg",
+      "uid": "34fff93ddf704f5b98751561b245fc8d",
+      "author": "DisneyCars",
+      "vertexCount": 85237,
+      "materialCount": 9,
+      "textureCount": 5,
+      "likeCount": 32,
+      "viewCount": 1470,
+      "downloadCount": 471,
+      "publishedAt": "2024-07-09T21:35:34.100557",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-c6-2004-2012-5203b45dbdb642d7a7e8e184cda5cb43",
+      "title": "Audi A6 C6 2004-2012",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 523649,
+      "thumbnail": "https://media.sketchfab.com/models/5203b45dbdb642d7a7e8e184cda5cb43/thumbnails/ad85e3a06b7a49b2a01ae361e3fc7703/03b494b0fb8e49448e1c116fe9bec5bd.jpeg",
+      "uid": "5203b45dbdb642d7a7e8e184cda5cb43",
+      "author": "Merc_TV",
+      "vertexCount": 302264,
+      "materialCount": 34,
+      "textureCount": 26,
+      "likeCount": 10,
+      "viewCount": 2132,
+      "downloadCount": 301,
+      "publishedAt": "2025-02-18T07:33:56.284923",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2000-audi-a6-537653e5a14c4af0b4845a9156f25bfd",
+      "title": "2000 Audi A6",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1227,
+      "thumbnail": "https://media.sketchfab.com/models/537653e5a14c4af0b4845a9156f25bfd/thumbnails/d42ef60c739d4f71a2cbcde629e26131/89070625af3d42ee88370273367ad3eb.jpeg",
+      "uid": "537653e5a14c4af0b4845a9156f25bfd",
+      "author": "zairiq-zairiq-123-pixar-cars-bfdi",
+      "vertexCount": 668,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 6,
+      "viewCount": 83,
+      "downloadCount": 44,
+      "publishedAt": "2026-09-11T16:55:38.944754",
+      "tags": ["suv", "audi", "a5", "wagon", "2000", "vehicle", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/audi-a6-0835e70a467a40bd812e58c8ee96cc81",
+      "title": "Audi A6",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 861906,
+      "thumbnail": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
+      "uid": "0835e70a467a40bd812e58c8ee96cc81",
+      "author": "Marcy_BeamNG_Lover",
+      "vertexCount": 164469,
+      "materialCount": 41,
+      "textureCount": 0,
+      "likeCount": 3,
+      "viewCount": 525,
+      "downloadCount": 46,
+      "publishedAt": "2025-07-10T00:08:39.630171",
+      "tags": ["audi", "A6", "beamng", "softbody", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:57Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    }
+  ]
+}

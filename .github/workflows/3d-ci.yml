@@ -13,6 +13,9 @@ env:
   BLENDER_TARBALL: blender-5.3.1-linux-x64.tar.xz
   BLENDER_VERSION: 5.3.1
   BLENDER_SHA256: 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
+  # achievable-savings: the share of the reduction that is actually available.
+  ACHIEVABLE_TARGET_PCT: '90'
+  GEOMETRY_RATIO: '0.5'
   # Every URL is checked against the pinned sha256, so a mirror can only ever
   # supply the exact bytes or be rejected.
   BLENDER_URLS: >-
@@ -231,12 +234,18 @@ jobs:
           retention-days: 30
 
   target:
-    name: Reduction target (per model)
+    name: Achievable-savings target (per model)
     runs-on: ubuntu-24.04
     needs: models
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - name: Download the optimized files
+        uses: actions/download-artifact@v4
+        with:
+          pattern: glb-optimized-*
+          path: ${{ runner.temp }}/artifacts
 
       - name: Download the run record
         uses: actions/download-artifact@v4
@@ -244,12 +253,21 @@ jobs:
           name: wp7-artifacts-summary
           path: ${{ runner.temp }}/record
 
-      - name: Every model reaches 90% of the reduction that is possible
+      - name: Flatten the artifacts into one directory
         run: |
           set -euo pipefail
-          # The target is per model, and a model that misses it fails this job.
-          # Two of the four vehicles are 10-14 KB files whose JSON chunk alone is
-          # larger than the size the target asks for; the report explains the
-          # arithmetic. The job is meant to stay red until the target or the
-          # assets change.
-          python3 scripts/3d/check_target.py "$RUNNER_TEMP/record/wp7-artifacts-summary.json"
+          mkdir -p "$RUNNER_TEMP/glbs"
+          find "$RUNNER_TEMP/artifacts" -name '*-optimized.glb' -exec cp {} "$RUNNER_TEMP/glbs/" \;
+          ls -l "$RUNNER_TEMP/glbs"
+
+      - name: Every model reaches the achievable-savings target
+        run: |
+          set -euo pipefail
+          # check_target.py recomputes size_before, size_after and the JSON chunk from the GLB
+          # files themselves; the record only supplies the model names and the two exclusions
+          # the order granted, with the arithmetic that justifies them.
+          python3 scripts/3d/check_target.py \
+            --record "$RUNNER_TEMP/record/wp7-artifacts-summary.json" \
+            --source-dir apps/web/public/models \
+            --optimized-dir "$RUNNER_TEMP/glbs" | tee "$RUNNER_TEMP/target.txt"
+          cat "$RUNNER_TEMP/target.txt" >> "$GITHUB_STEP_SUMMARY"

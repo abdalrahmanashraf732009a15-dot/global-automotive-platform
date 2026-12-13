@@ -153,6 +153,101 @@ Every `run:` block starts with `set -euo pipefail`. Blender is pinned by sha256
 and downloaded from the official site with two mirrors behind it; the hash is
 checked on every path, cache hit included.
 
+## The criterion: achievable-savings
+
+`scripts/3d/artifacts_summary.py` writes the run record and
+`scripts/3d/check_target.py` gates on it. Per file, with two parameters that come
+from the environment rather than from constants in the code:
+
+```bash
+ACHIEVABLE_TARGET_PCT=90 GEOMETRY_RATIO=0.5
+```
+
+- `images_size` = the embedded images in the source GLB, which must not be touched
+- `json_chunk_size` = the source GLB's JSON chunk, read from the file and recorded
+- `geometry_size = size_before - images_size`
+- `max_possible = size_before - images_size - geometry_size * (1 - GEOMETRY_RATIO)`
+- `achievable_target = max_possible * ACHIEVABLE_TARGET_PCT / 100`
+- the model passes when `(size_before - size_after) >= achievable_target`
+
+`check_target.py` recomputes all of it from the GLB files themselves, source and
+optimized, and never takes the verdict from the record.
+
+At the default parameters, on the four studio vehicles:
+
+| model            |  saved | max possible | target | status   |
+| ---------------- | -----: | -----------: | -----: | :------- |
+| `coupe`          | 31.23% |       20.94% | 18.84% | pass     |
+| `suv`            | 30.55% |       19.81% | 17.83% | pass     |
+| `test_sport_001` | -7.09% |       50.00% | 45.00% | excluded |
+| `test_suv_001`   | -7.36% |       50.00% | 45.00% | excluded |
+
+The two procedural vehicles are excluded, with the arithmetic recorded next to
+them: their JSON chunk is 7,812 bytes of 13,944 (56%), so the most any run could
+save is 44.0% against a 45% target. Impossible without removing geometry
+entirely.
+
+For the textured vehicles the pictures are the larger part of the file:
+
+| file               | texture bytes in source | share of source | ceiling with textures untouched |
+| ------------------ | ----------------------: | --------------: | ------------------------------: |
+| `coupe.high.glb`   |               1,193,530 |           58.1% |                          41.87% |
+| `coupe.medium.glb` |                 362,528 |           45.7% |                          54.35% |
+| `coupe.low.glb`    |                 111,462 |           30.9% |                          69.11% |
+| `suv.high.glb`     |                 340,788 |           60.4% |                          39.62% |
+| `suv.medium.glb`   |                 253,694 |           68.8% |                          31.24% |
+| `suv.low.glb`      |                  85,582 |           48.6% |                          51.37% |
+
+`ceiling` is `100 * (1 - texture_bytes / total)`. On those files the geometry
+itself shrinks far more than the file does: `coupe.high` loses about 76% of its
+non-texture bytes.
+
+## Choosing models from the free platforms
+
+Four scripts, no dependencies, run with `node --experimental-strip-types`:
+
+| script              | what it does                                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `search-models.ts`  | Searches Sketchfab (one query per allowed licence) and Poly Pizza; writes `data/3d-candidates/<brand>-<model>/all-candidates.json`.                          |
+| `compare-models.ts` | Scores five criteria, weights interior 30, realism 25, licence 20, price 15, materials 10; refuses an unknown or view-only licence and any price above zero. |
+| `select-best.ts`    | Picks the best model per brand, writes `selected.json`, and rewrites `docs/reports/m1-wp7-3d-selection-report.md`.                                           |
+| `licenses-check.ts` | The allowed list (`CC0`, `CC-BY`, `CC-BY-SA`, `COMMERCIAL`) and a check that every `selected.json` is inside it.                                             |
+
+```bash
+node --experimental-strip-types scripts/3d/search-models.ts --brand bmw --model 3-series
+node --experimental-strip-types scripts/3d/select-best.ts
+node --experimental-strip-types scripts/3d/licenses-check.ts
+```
+
+A search is anonymous. Checking whether a model really has an interior downloads
+its GLB and reads the node and material names, and that needs an account token in
+`SKETCHFAB_TOKEN`; the token is only read there, never written to a file and never
+printed. Poly Pizza needs an API key in `POLY_PIZZA_API_KEY`; without one it
+returns an empty list and the reason is recorded in every candidate file.
+
+## CI and artifacts
+
+`.github/workflows/3d-ci.yml` runs on pull requests, on pushes to `main` and
+`feat/vision-phase-a`, and on demand:
+
+- `Optimizer smoke (coupe)` optimizes `coupe.high.glb` with `--min-saving 1`, so
+  the job fails unless the output really is smaller than the input, and uploads
+  `glb-optimized-smoke-coupe`.
+- `Optimize the four studio vehicles` runs all twelve files. A model that fails
+  stops the step, so the job fails instead of skipping it. `artifacts_summary.py`
+  then writes the run record and `--expect docs/reports/wp7-artifacts-summary.json`
+  refuses any output that is missing or larger than its recorded size. Only then
+  are the four artifacts uploaded (`glb-optimized-coupe`, `glb-optimized-suv`,
+  `glb-optimized-test_sport_001`, `glb-optimized-test_suv_001`, three LODs each),
+  plus the record itself as `wp7-artifacts-summary`.
+- `Reduction target (per model)` runs `check_target.py` on that record. It is red
+  while a model misses the target, which on today's assets means the two
+  procedural vehicles.
+
+Every `run:` block starts with `set -euo pipefail`. Blender is pinned by sha256
+and downloaded from the official site with two mirrors behind it; the hash is
+checked on every path, cache hit included.
+
 ## The criterion: the most reduction possible without touching the images
 
 Per file:

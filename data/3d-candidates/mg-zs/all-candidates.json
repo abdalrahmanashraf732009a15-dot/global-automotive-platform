@@ -1,0 +1,147 @@
+{
+  "brand": "mg",
+  "model": "zs",
+  "generatedAt": "2026-12-13T16:48:17Z",
+  "queries": ["mg zs"],
+  "sourceNotes": {
+    "sketchfab": "3 downloadable models for \"mg zs\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/3d-scanned-mg-zs-2017-free-312b4d32457c40e098304077c6a95ec8",
+      "title": "3D Scanned MG ZS (2017) [Free]",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 129878,
+      "thumbnail": "https://media.sketchfab.com/models/312b4d32457c40e098304077c6a95ec8/thumbnails/f549378b592742babc58595813a84ff6/d228be78c97141b1976bf0eafc2bd1c9.jpeg",
+      "uid": "312b4d32457c40e098304077c6a95ec8",
+      "author": "agent",
+      "vertexCount": 65153,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 4,
+      "viewCount": 332,
+      "downloadCount": 121,
+      "publishedAt": "2026-04-09T20:01:12.123196",
+      "tags": [
+        "vehicles",
+        "cars",
+        "Scans",
+        "photoscan",
+        "photogrammetry",
+        "vehicle",
+        "scan",
+        "car",
+        "free"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 65,
+        "breakdown": {
+          "interior": 0,
+          "realism": 20,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mg-zs-series-2-3-phase-charger-6e58b43abe184759838d4ac6fd7df411",
+      "title": "MG ZS series 2 - 3 phase charger",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 283550,
+      "thumbnail": "https://media.sketchfab.com/models/6e58b43abe184759838d4ac6fd7df411/thumbnails/202462b6692c4ae4a28247fc3f50b1f1/51dd4ca7f0d6460c9c096debcb03cfaa.jpeg",
+      "uid": "6e58b43abe184759838d4ac6fd7df411",
+      "author": "solarute01",
+      "vertexCount": 142117,
+      "materialCount": 1,
+      "textureCount": 2,
+      "likeCount": 1,
+      "viewCount": 89,
+      "downloadCount": 42,
+      "publishedAt": "2025-12-14T01:52:37.926839",
+      "tags": ["realityscan-mobile"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/mg-astor-zs-373b2ab7a9ae421a8ff6844b989683f1",
+      "title": "Mg Astor Zs",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 587084,
+      "thumbnail": "https://media.sketchfab.com/models/373b2ab7a9ae421a8ff6844b989683f1/thumbnails/86a90ecb89ff4f13b72b280a29e7edc1/ffcee31b382f43318db52c88c448de8c.jpeg",
+      "uid": "373b2ab7a9ae421a8ff6844b989683f1",
+      "author": "MattDoesBlender",
+      "vertexCount": 340013,
+      "materialCount": 41,
+      "textureCount": 7,
+      "likeCount": 2,
+      "viewCount": 567,
+      "downloadCount": 124,
+      "publishedAt": "2025-05-27T12:12:09.187503",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": [
+          "astor_seats_R_86",
+          "astor_seat_FR_87",
+          "astor_seat_FL_88",
+          "astor_steer_111",
+          "astor_decals_gauges2_130",
+          "astor_decals_gauges1_131",
+          "vivace_interior",
+          "etk800_gauges_screen"
+        ],
+        "checkedAt": "2026-12-13T16:48:17Z"
+      },
+      "fetchedAt": "2026-12-13T16:47:01Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 33455300
+    }
+  ]
+}

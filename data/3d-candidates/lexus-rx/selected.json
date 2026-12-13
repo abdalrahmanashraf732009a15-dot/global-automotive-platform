@@ -1,0 +1,76 @@
+{
+  "brand": "lexus",
+  "model": "rx",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/2023-lexus-rx500h-f-sport-8a3267c9972e4b638a3d5cc7e049211b",
+    "title": "2023 Lexus RX500h F Sport",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 598789,
+    "thumbnail": "https://media.sketchfab.com/models/8a3267c9972e4b638a3d5cc7e049211b/thumbnails/b660bd8e12344e658916f57244fe3714/72a29ba9043d4cd4aaa912aa8d2dc6c7.jpeg",
+    "uid": "8a3267c9972e4b638a3d5cc7e049211b",
+    "author": "tonielpro520",
+    "vertexCount": 356709,
+    "materialCount": 69,
+    "textureCount": 5,
+    "likeCount": 22,
+    "viewCount": 1350,
+    "downloadCount": 470,
+    "publishedAt": "2026-03-10T18:19:59.533805",
+    "tags": ["lexus", "g", "f", "rx", "car", "free", "sport", "2023", "500h", "rx500", "rx500h"],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": [
+        "M_2023_Lexus_RX500h_F_Sport_INTERIORBLACK",
+        "M_2023_Lexus_RX500h_F_Sport_V_COMMON_SEATS_FABRIC",
+        "M_2023_Lexus_RX500h_F_Sport_V_COMMON_SEATS_SUEDE_A",
+        "M_2023_Lexus_RX500h_F_Sport_V_FSP_SEATS_LOGO",
+        "M_2023_Lexus_RX500h_F_Sport_V_FSP_SEATS_PERF",
+        "M_2023_Lexus_RX500h_F_Sport_V_FSP_SEATS_SUEDE",
+        "M_2023_Lexus_RX500h_F_Sport_V_STD_SEATS_LTHR_A"
+      ],
+      "checkedAt": "2026-12-13T16:47:59Z"
+    },
+    "fetchedAt": "2026-12-13T16:46:59Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 63956840
+  },
+  "title": "2023 Lexus RX500h F Sport",
+  "url": "https://sketchfab.com/3d-models/2023-lexus-rx500h-f-sport-8a3267c9972e4b638a3d5cc7e049211b",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 598789,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 11,
+  "candidatesRefused": 1,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "1 of 12 candidates refused before scoring"
+  ]
+}

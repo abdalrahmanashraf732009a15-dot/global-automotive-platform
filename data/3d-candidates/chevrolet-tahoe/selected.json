@@ -1,0 +1,68 @@
+{
+  "brand": "chevrolet",
+  "model": "tahoe",
+  "selected": {
+    "source": "sketchfab",
+    "url": "https://sketchfab.com/3d-models/2021-unmarked-chevrolet-tahoe-z71-premier-unit-298b079768eb47948421a40a3311868b",
+    "title": "2021 Unmarked Chevrolet Tahoe Z71 Premier Unit",
+    "license": "CC-BY",
+    "licenseLabel": "CC Attribution",
+    "price": 0,
+    "hasInterior": true,
+    "hasMaterials": true,
+    "polygons": 746426,
+    "thumbnail": "https://media.sketchfab.com/models/298b079768eb47948421a40a3311868b/thumbnails/9b47fd8e03064b42aba9d4e801626aaf/7533a78d1ba44633a3fdc797b1a78eb2.jpeg",
+    "uid": "298b079768eb47948421a40a3311868b",
+    "author": "Emmanual Robinson, Jr.",
+    "vertexCount": 410738,
+    "materialCount": 69,
+    "textureCount": 20,
+    "likeCount": 46,
+    "viewCount": 4567,
+    "downloadCount": 1162,
+    "publishedAt": "2023-04-28T11:52:35.236301",
+    "tags": ["chevrolet", "unit", "tahoe", "premier", "2021", "unmarked", "z71"],
+    "interiorEvidence": {
+      "source": "glb-node-names",
+      "matches": ["Interior"],
+      "checkedAt": "2026-12-13T16:47:47Z"
+    },
+    "fetchedAt": "2026-12-13T16:46:59Z",
+    "score": {
+      "total": 70,
+      "breakdown": {
+        "interior": 0,
+        "realism": 25,
+        "license": 20,
+        "price": 15,
+        "materials": 10
+      },
+      "refused": null
+    },
+    "glbBytes": 35551324
+  },
+  "title": "2021 Unmarked Chevrolet Tahoe Z71 Premier Unit",
+  "url": "https://sketchfab.com/3d-models/2021-unmarked-chevrolet-tahoe-z71-premier-unit-298b079768eb47948421a40a3311868b",
+  "license": "CC-BY",
+  "price": 0,
+  "polygons": 746426,
+  "hasInterior": true,
+  "score": 100,
+  "breakdown": {
+    "interior": 30,
+    "realism": 25,
+    "license": 20,
+    "price": 15,
+    "materials": 10
+  },
+  "targetScore": 70,
+  "targetMet": true,
+  "candidatesConsidered": 12,
+  "candidatesRefused": 0,
+  "generatedAt": "2026-12-13T16:50:50Z",
+  "notes": [
+    "weights: interior 30, realism 25, licence 20, price 15, materials 10",
+    "interior evidence: glb-node-names",
+    "0 of 12 candidates refused before scoring"
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "brand": "bmw",
+  "model": "3-series",
+  "generatedAt": "2026-12-13T16:49:45Z",
+  "queries": ["bmw 3 series"],
+  "sourceNotes": {
+    "sketchfab": "12 downloadable models for \"bmw 3 series\", enriched with /v3/models detail",
+    "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing"
+  },
+  "candidates": [
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-touring-e46-2001-478330312c3d46fd94999c3133ce0366",
+      "title": "BMW 3 Series touring (E46) 2001",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 1194461,
+      "thumbnail": "https://media.sketchfab.com/models/478330312c3d46fd94999c3133ce0366/thumbnails/cb05c18aa66b415e8265eb24702e6870/dc92be38ac7e46ed8972e9da17e89f61.jpeg",
+      "uid": "478330312c3d46fd94999c3133ce0366",
+      "author": "Luquita",
+      "vertexCount": 613755,
+      "materialCount": 19,
+      "textureCount": 0,
+      "likeCount": 312,
+      "viewCount": 29572,
+      "downloadCount": 7255,
+      "publishedAt": "2023-08-15T19:17:33.799472",
+      "tags": ["bmw", "wagon", "touring"],
+      "interiorEvidence": {
+        "source": "glb-node-names",
+        "matches": [
+          "desirefx.me_005_interior_0",
+          "desirefx.me_006_interior_0",
+          "desirefx.me_051_interior_0",
+          "desirefx.me_005_interior_0",
+          "desirefx.me_006_interior_0",
+          "desirefx.me_051_interior_0",
+          "interior"
+        ],
+        "checkedAt": "2026-12-13T16:49:45Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 100,
+        "breakdown": {
+          "interior": 30,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 38212972
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-e36-street-13d0a12ecda04317b96ce1e618300412",
+      "title": "BMW 3-Series e36 [Street]",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 408536,
+      "thumbnail": "https://media.sketchfab.com/models/13d0a12ecda04317b96ce1e618300412/thumbnails/a4c0b461361f412298f146d2ed16c1cc/f32eb7dc1ece4f41a4d7d79e83b52b47.jpeg",
+      "uid": "13d0a12ecda04317b96ce1e618300412",
+      "author": "Black Snow",
+      "vertexCount": 225892,
+      "materialCount": 57,
+      "textureCount": 19,
+      "likeCount": 239,
+      "viewCount": 17495,
+      "downloadCount": 4457,
+      "publishedAt": "2024-03-15T19:08:33.535688",
+      "tags": [
+        "blend",
+        "bmw",
+        "cars",
+        "sedan",
+        "transport",
+        "sportcar",
+        "germany",
+        "jdm",
+        "Stance",
+        "e36",
+        "nemes",
+        "vehicle",
+        "car",
+        "free",
+        "street",
+        "3-series"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-m3-coupe-e30-stance-style-e622086e10a947739c3de39c51abacb2",
+      "title": "BMW M3 Coupe (E30) [stance style]",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": true,
+      "hasMaterials": true,
+      "polygons": 295351,
+      "thumbnail": "https://media.sketchfab.com/models/e622086e10a947739c3de39c51abacb2/thumbnails/74d1fc70f94742e8ad3a3bd40a5e432c/6a7088b49c174b5d9c1454b35f51d89b.jpeg",
+      "uid": "e622086e10a947739c3de39c51abacb2",
+      "author": "Myedsu",
+      "vertexCount": 155532,
+      "materialCount": 78,
+      "textureCount": 9,
+      "likeCount": 294,
+      "viewCount": 12791,
+      "downloadCount": 3634,
+      "publishedAt": "2023-04-07T11:30:14.802607",
+      "tags": [
+        "style",
+        "bmw",
+        "transport",
+        "e30",
+        "germany",
+        "coupe",
+        "tuning",
+        "Stance",
+        "vehicle",
+        "car",
+        "lexyc16"
+      ],
+      "interiorEvidence": {
+        "source": "metadata",
+        "matches": ["interior"]
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 98,
+        "breakdown": {
+          "interior": 30,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422",
+      "title": "[FREE] BMW M3 E30",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 117261,
+      "thumbnail": "https://media.sketchfab.com/models/ac3c7013434e403e8faff87948caf422/thumbnails/6b70554c8b284da0b8a10fd36f810c75/65175527384045c09edaa186086bba2f.jpeg",
+      "uid": "ac3c7013434e403e8faff87948caf422",
+      "author": "Martin Trafas",
+      "vertexCount": 64095,
+      "materialCount": 15,
+      "textureCount": 25,
+      "likeCount": 1890,
+      "viewCount": 190630,
+      "downloadCount": 65858,
+      "publishedAt": "2023-05-15T10:58:48.753218",
+      "tags": ["bmw", "vintage", "sports", "m3", "e30", "classic", "blender", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 61,
+        "breakdown": {
+          "interior": 0,
+          "realism": 16,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-m3-e30-6d67d12a2abe4e119842f65e46fa2f67",
+      "title": "BMW M3 E30",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 460874,
+      "thumbnail": "https://media.sketchfab.com/models/6d67d12a2abe4e119842f65e46fa2f67/thumbnails/b83117cc4ad34b278ff5eba9297ce49e/bdaf1205a5f84ddda720d61f50500e78.jpeg",
+      "uid": "6d67d12a2abe4e119842f65e46fa2f67",
+      "author": "Artem P",
+      "vertexCount": 251861,
+      "materialCount": 34,
+      "textureCount": 13,
+      "likeCount": 156,
+      "viewCount": 23146,
+      "downloadCount": 5123,
+      "publishedAt": "2018-08-13T16:18:18.313772",
+      "tags": ["bmw", "sedan", "m3", "e30", "photoshop", "blender", "car", "sport"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 68,
+        "breakdown": {
+          "interior": 0,
+          "realism": 23,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/low-poly-car-bmw-e30-1985-white-9dea494b447e442fafbddfc7eccbf158",
+      "title": "Low Poly Car - BMW E30 1985 White",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 13076,
+      "thumbnail": "https://media.sketchfab.com/models/9dea494b447e442fafbddfc7eccbf158/thumbnails/413f1d1bc7d9401da961f8a1c6e3a388/e5e678a84fec4a8ab8e2a6094394b31e.jpeg",
+      "uid": "9dea494b447e442fafbddfc7eccbf158",
+      "author": "ROH3D",
+      "vertexCount": 6993,
+      "materialCount": 3,
+      "textureCount": 9,
+      "likeCount": 815,
+      "viewCount": 37843,
+      "downloadCount": 12549,
+      "publishedAt": "2022-01-15T05:59:37.655819",
+      "tags": [
+        "vehicles",
+        "bmw",
+        "cars",
+        "drive",
+        "sedan",
+        "sports",
+        "compact",
+        "classic",
+        "hatchback",
+        "Old Car",
+        "classic-car",
+        "1985",
+        "vehicle",
+        "racing",
+        "car",
+        "sport",
+        "race",
+        "bmw-e30",
+        "bmw-car"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 51,
+        "breakdown": {
+          "interior": 0,
+          "realism": 6,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-320i-e90-low-polly-28f0bc2f0083417a8e521150529034d6",
+      "title": "BMW 320i E90 Low Polly",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 13445,
+      "thumbnail": "https://media.sketchfab.com/models/28f0bc2f0083417a8e521150529034d6/thumbnails/40d4606a15844c328d1732a11e53d927/2f78f24558b34f51be9cde3f95555e68.jpeg",
+      "uid": "28f0bc2f0083417a8e521150529034d6",
+      "author": "rifdanzz",
+      "vertexCount": 9123,
+      "materialCount": 11,
+      "textureCount": 1,
+      "likeCount": 57,
+      "viewCount": 11644,
+      "downloadCount": 2755,
+      "publishedAt": "2020-06-13T08:22:45.276917",
+      "tags": [
+        "vehicles",
+        "bmw",
+        "cars",
+        "sedan",
+        "german",
+        "germany",
+        "vehicle",
+        "lowpoly",
+        "car"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 51,
+        "breakdown": {
+          "interior": 0,
+          "realism": 6,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2014-bmw-3-series-f31-71746440f98d48ca9ea41ceeaa3504c7",
+      "title": "2014 BMW 3 Series (F31)",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 939652,
+      "thumbnail": "https://media.sketchfab.com/models/71746440f98d48ca9ea41ceeaa3504c7/thumbnails/1b129bdd4be541c9b017d756f99c1eaf/3346fc41d54f4d4796bbbb3e1d6660a7.jpeg",
+      "uid": "71746440f98d48ca9ea41ceeaa3504c7",
+      "author": "DisneyCars",
+      "vertexCount": 503672,
+      "materialCount": 23,
+      "textureCount": 5,
+      "likeCount": 53,
+      "viewCount": 4950,
+      "downloadCount": 1074,
+      "publishedAt": "2024-07-11T02:50:26.782091",
+      "tags": [],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/2001-bmw-3-series-e46-24a2b709937f4629b9fd2a7afa54e609",
+      "title": "2001 BMW 3-Series (E46)",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1302,
+      "thumbnail": "https://media.sketchfab.com/models/24a2b709937f4629b9fd2a7afa54e609/thumbnails/7a89f0cf845c4285b1594006c4511067/26f58002753644289b3cb3d8eec42c9c.jpeg",
+      "uid": "24a2b709937f4629b9fd2a7afa54e609",
+      "author": "ImperialBlue3D",
+      "vertexCount": 658,
+      "materialCount": 1,
+      "textureCount": 1,
+      "likeCount": 14,
+      "viewCount": 860,
+      "downloadCount": 117,
+      "publishedAt": "2024-09-11T20:42:20.891162",
+      "tags": [
+        "bmw",
+        "sedan",
+        "traffic",
+        "psx",
+        "ps1",
+        "gt1",
+        "gt2",
+        "e46",
+        "game",
+        "lowpoly",
+        "gameasset",
+        "car",
+        "gameready",
+        "3-series",
+        "propcar"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": [],
+        "checkedAt": "2026-12-13T16:47:27Z"
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 47,
+        "breakdown": {
+          "interior": 0,
+          "realism": 2,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      },
+      "glbBytes": 182220
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-convertible-2013-25410dafa274419695bac0391333c32e",
+      "title": "bmw 3-series convertible (2013)",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 624927,
+      "thumbnail": "https://media.sketchfab.com/models/25410dafa274419695bac0391333c32e/thumbnails/f2791b77734c419a85ad8d595699b115/32d617e813d14975a8f11562ffe96752.jpeg",
+      "uid": "25410dafa274419695bac0391333c32e",
+      "author": "Arveles",
+      "vertexCount": 315631,
+      "materialCount": 13,
+      "textureCount": 0,
+      "likeCount": 7,
+      "viewCount": 679,
+      "downloadCount": 75,
+      "publishedAt": "2020-05-22T00:40:23.801803",
+      "tags": ["bmw", "cyberpunk", "cyberpunk-2077", "bmw-3", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-e36-touring-34cbf0494ce64181aebc8383ecce40c5",
+      "title": "BMW 3 Series E36 Touring",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 1102371,
+      "thumbnail": "https://media.sketchfab.com/models/34cbf0494ce64181aebc8383ecce40c5/thumbnails/ae1ab17ccb8b4dce9253fbe803107483/9f8fd7cc15b341a1a133c9ec25efae71.jpeg",
+      "uid": "34cbf0494ce64181aebc8383ecce40c5",
+      "author": "Nieve5677",
+      "vertexCount": 567643,
+      "materialCount": 19,
+      "textureCount": 0,
+      "likeCount": 18,
+      "viewCount": 1075,
+      "downloadCount": 269,
+      "publishedAt": "2025-04-01T09:01:50.865936",
+      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-e21-6deb3e56fab04f1badb7e2dbd614caaa",
+      "title": "BMW 3 Series E21",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": true,
+      "polygons": 720702,
+      "thumbnail": "https://media.sketchfab.com/models/6deb3e56fab04f1badb7e2dbd614caaa/thumbnails/2bea1caaabe149e79174ef72d4249d99/67936f90c892455a85ec48c103f741f9.jpeg",
+      "uid": "6deb3e56fab04f1badb7e2dbd614caaa",
+      "author": "Nieve5677",
+      "vertexCount": 376211,
+      "materialCount": 17,
+      "textureCount": 0,
+      "likeCount": 13,
+      "viewCount": 556,
+      "downloadCount": 203,
+      "publishedAt": "2025-04-01T08:59:38.563709",
+      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T16:46:56Z",
+      "score": {
+        "total": 70,
+        "breakdown": {
+          "interior": 0,
+          "realism": 25,
+          "license": 20,
+          "price": 15,
+          "materials": 10
+        },
+        "refused": null
+      }
+    }
+  ]
+}

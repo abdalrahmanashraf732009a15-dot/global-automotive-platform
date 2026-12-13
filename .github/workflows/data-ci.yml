@@ -16,6 +16,9 @@ on:
       - 'scripts/ingestion/**'
       - 'scripts/vdv/**'
       - 'scripts/ci/validate-data.ts'
+      # The raw logs of this workflow's runs live here; a change to them re-runs
+      # the gate, so a reviewer never reads a log that no run of the head backs.
+      - 'docs/reports/evidence/wp8/**'
   push:
     branches: [feat/vision-phase-a]
 

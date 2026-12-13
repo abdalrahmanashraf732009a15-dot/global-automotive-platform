@@ -162,16 +162,340 @@
       ],
       "equipment": [
         {
-          "value": "مصابيح LED",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Headlights : LED"
+          "value": "مقابض تغيير السرعة خلف المقود",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
         },
         {
-          "value": "جنوط 19 بوصة",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Front Tire Size : 235/55R19"
+          "value": "أوضاع القيادة NORMAL/ECO/SPORT/CUSTOM",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام التوجيه توجيه كهربائي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الفرامل ABS وEBD ومساعد فرامل",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الثبات VSC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام التحكم في الجر TRC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "التحكم الإلكتروني في الفرامل",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نوع السقف فتحة سقف",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تشغيل السقف فتح وإغلاق كهربائي بميل وانزلاق",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "المصابيح الأمامية LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام المصابيح إضاءة عالية آلية (AHB)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة نهارية DRL",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "المصابيح الخلفية LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساحات حساسة للمطر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مرايا قابلة للطي كهربائيًا",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مرايا جانبية ذاتية التعتيم جهة السائق فقط",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة ترحيبية في الأبواب الأبواب الأمامية فقط (شعار ليكسس)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "باب الصندوق كهربائي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مناطق التكييف 2-منطقة للسائق & الراكب الأمامي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تنجيد المقاعد جلد صناعي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط مقعد السائق كهربائي 8 اتجاهات",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط مقعد الراكب كهربائي 8 اتجاهات",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط عمود القيادة كهربائي بميل وتلسكوبي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "خامة عجلة القيادة جلد صناعي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مفاتيح عجلة القيادة مفاتيح مخفية تعمل باللمس",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تطعيمات المقصورة فاخر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة محيطية لون واحد",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "لوحة العدادات رقمية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مقاس لوحة العدادات بالبوصة 12.3",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام المعلومات Lexus Interface Ver. 24",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام ملاحة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد صوتي ذكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مقاس شاشة المعلومات بالبوصة 14",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاشة لمس",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "Apple CarPlay سلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "Android Auto سلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "بلوتوث",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "منافذ USB-C (5)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الصوت Lexus فاخر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "عدد السماعات 10",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "صوت محيطي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حزمة السلامة LSS+ 4",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 10",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام ما قبل التصادم PCS",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "فرملة الطوارئ",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مثبت سرعة تكيفي ACC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تحذير مغادرة المسار LDA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد الخروج الآمن SEA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حساسات الركن أمامية 4 وخلفية 4",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد الركن",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
         }
       ]
     },
@@ -323,16 +647,376 @@
       ],
       "equipment": [
         {
-          "value": "مصابيح LED",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Headlights : LED"
+          "value": "مقابض تغيير السرعة خلف المقود",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
         },
         {
-          "value": "جنوط 19 بوصة",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Front Tire Size : 235/55R19"
+          "value": "أوضاع القيادة NORMAL/ECO/SPORT/CUSTOM",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام التوجيه توجيه كهربائي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الفرامل ABS وEBD ومساعد فرامل",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الثبات VSC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام التحكم في الجر TRC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "التحكم الإلكتروني في الفرامل",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حزمة خارجية حزمة خارجية مطفية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نوع السقف فتحة سقف",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تشغيل السقف فتح وإغلاق كهربائي بميل وانزلاق",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "المصابيح الأمامية LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام المصابيح إضاءة عالية آلية (AHB)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة نهارية DRL",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "المصابيح الخلفية LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساحات حساسة للمطر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مرايا قابلة للطي كهربائيًا",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مرايا جانبية ذاتية التعتيم جهة السائق فقط",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة ترحيبية في الأبواب Front (شعار ليكسس) +الأبواب الخلفية (شعار ليكسس)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "باب الصندوق كهربائي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مناطق التكييف 2-منطقة للسائق & الراكب الأمامي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تنجيد المقاعد جلد صناعي بتثقيب",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط مقعد السائق كهربائي 8 اتجاهات مع دعم قطني",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط مقعد الراكب كهربائي 8 اتجاهات مع دعم قطني",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تهوية المقاعد المقاعد الأمامية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تدفئة المقاعد المقاعد الأمامية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ذاكرة المقاعد السائق فقط",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط عمود القيادة كهربائي بميل وتلسكوبي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "خامة عجلة القيادة جلد صناعي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مفاتيح عجلة القيادة مفاتيح مخفية تعمل باللمس",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تطعيمات المقصورة فاخر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة محيطية 64 ألوان",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "لوحة العدادات رقمية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مقاس لوحة العدادات بالبوصة 12.3",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاشة عرض أمامية HUD",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام المعلومات Lexus Interface Ver. 24",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام ملاحة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد صوتي ذكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مقاس شاشة المعلومات بالبوصة 14",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاشة لمس",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "Apple CarPlay سلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "Android Auto سلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "بلوتوث",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "منافذ USB-C (5)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الصوت Mark Levinson",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "عدد السماعات 17",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "صوت محيطي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حزمة السلامة LSS+ 4",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 10",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام ما قبل التصادم PCS",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "فرملة الطوارئ",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مثبت سرعة تكيفي ACC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تحذير مغادرة المسار LDA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد الخروج الآمن SEA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حساسات الركن أمامية 6 وخلفية 6",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد ركن ذكي متقدم",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
         }
       ]
     },
@@ -484,16 +1168,376 @@
       ],
       "equipment": [
         {
-          "value": "مصابيح LED",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Headlights : LED"
+          "value": "مقابض تغيير السرعة خلف المقود",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
         },
         {
-          "value": "جنوط 19 بوصة",
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "Front Tire Size : 235/55R19"
+          "value": "أوضاع القيادة NORMAL/ECO/SPORT/CUSTOM",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام التوجيه توجيه كهربائي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الفرامل ABS وEBD ومساعد فرامل",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الثبات VSC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام التحكم في الجر TRC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "التحكم الإلكتروني في الفرامل",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حزمة خارجية حزمة خارجية مطفية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نوع السقف فتحة سقف",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تشغيل السقف فتح وإغلاق كهربائي بميل وانزلاق",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "المصابيح الأمامية LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام المصابيح إضاءة عالية آلية (AHB)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة نهارية DRL",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "المصابيح الخلفية LED",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساحات حساسة للمطر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مرايا قابلة للطي كهربائيًا",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مرايا جانبية ذاتية التعتيم جهة السائق فقط",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة ترحيبية في الأبواب Front (شعار ليكسس) +الأبواب الخلفية (شعار ليكسس)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "باب الصندوق كهربائي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مناطق التكييف 2-منطقة للسائق & الراكب الأمامي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تنجيد المقاعد جلد صناعي بتثقيب",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط مقعد السائق كهربائي 8 اتجاهات مع دعم قطني",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط مقعد الراكب كهربائي 8 اتجاهات مع دعم قطني",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تهوية المقاعد المقاعد الأمامية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تدفئة المقاعد المقاعد الأمامية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ذاكرة المقاعد السائق فقط",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "ضبط عمود القيادة كهربائي بميل وتلسكوبي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "خامة عجلة القيادة جلد صناعي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مفاتيح عجلة القيادة مفاتيح مخفية تعمل باللمس",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تطعيمات المقصورة فاخر",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "إضاءة محيطية 64 ألوان",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "لوحة العدادات رقمية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مقاس لوحة العدادات بالبوصة 12.3",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاشة عرض أمامية HUD",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام المعلومات Lexus Interface Ver. 24",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام ملاحة",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد صوتي ذكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مقاس شاشة المعلومات بالبوصة 14",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاشة لمس",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "Apple CarPlay سلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "Android Auto سلكي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "بلوتوث",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "منافذ USB-C (5)",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام الصوت Mark Levinson",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "عدد السماعات 17",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "صوت محيطي",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حزمة السلامة LSS+ 4",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 10",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "نظام ما قبل التصادم PCS",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "فرملة الطوارئ",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مثبت سرعة تكيفي ACC",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تحذير مغادرة المسار LDA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد الخروج الآمن SEA",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "فرامل انتظار كهربائية",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "حساسات الركن أمامية 6 وخلفية 6",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مساعد ركن ذكي متقدم",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.lexus.com.sa/en/vehicles/es/full-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Lexus Saudi Arabia full-specs table for this grade (Exterior / Interior & Comfort / Technology / Safety)"
         }
       ]
     }

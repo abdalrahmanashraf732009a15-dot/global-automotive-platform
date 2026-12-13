@@ -208,6 +208,72 @@ async function checkCreatedIds(
   };
 }
 
+/**
+ * Check 14 (order 010 §0.6, §2.1). Pointing at a `data_sources` row proves a source exists, not
+ * that the source is usable: seven seeded manufacturer sources carried `license_id` NULL, so every
+ * row they back cited "somewhere" and nothing said where. This check reads the source behind each
+ * row and requires a url and a licence record.
+ *
+ * The order's second branch, `license_type = 'proprietary-source'`, names a column of
+ * `asset_licenses`, not of `data_sources`, so it is satisfied the way a real licence is: the source
+ * carries a licence row of that type and `license_id` points at it. A notes string alone is
+ * deliberately not enough. Order 010 §2.2 sketched `license_id: null` with a `proprietary-source:`
+ * note for the NHTSA case; §0.6 asks for a real licence id, and the schema says licence terms are
+ * not stored as free text (COMMENT ON TABLE data_sources), so the note was dropped as proof and
+ * kept only as a human-readable marker beside the licence row.
+ */
+export interface SourceLicenceState {
+  url: string | null;
+  license_id: string | null;
+  licenceRowExists: boolean;
+}
+
+export type SourceLicenceProblem = 'no url' | 'no licence record' | 'licence row missing';
+
+/** Null when the source is usable as provenance; otherwise what is missing. */
+export function sourceLicenceProblem(state: SourceLicenceState): SourceLicenceProblem | null {
+  if ((state.url ?? '').trim() === '') return 'no url';
+  if (!state.license_id) return 'no licence record';
+  if (!state.licenceRowExists) return 'licence row missing';
+  return null;
+}
+
+async function checkSourceLicences(db: DbClient): Promise<CheckResult> {
+  const name =
+    'check 14: every row in the six tables with a source_id cites a source that has a url and a licence record';
+  const perTable: string[] = [];
+  let bad = 0;
+  for (const table of TABLES_WITH_SOURCE) {
+    const row =
+      (
+        await db.query(
+          `SELECT count(*)::int AS n
+           FROM ${table} t
+           JOIN data_sources ds ON ds.id = t.source_id
+           LEFT JOIN asset_licenses al ON al.id = ds.license_id
+           WHERE ds.url IS NULL OR btrim(ds.url) = '' OR ds.license_id IS NULL OR al.id IS NULL`,
+        )
+      ).rows[0] ?? {};
+    const n = Number(row.n ?? 0);
+    bad += n;
+    perTable.push(`${table} ${n}`);
+  }
+  const proprietary = Number(
+    (
+      await db.query(
+        `SELECT count(*)::int AS n FROM data_sources ds
+         JOIN asset_licenses al ON al.id = ds.license_id
+         WHERE al.license_type = 'proprietary-source'`,
+      )
+    ).rows[0]?.n ?? 0,
+  );
+  return {
+    name,
+    passed: bad === 0,
+    detail: `${bad} row(s) cite a source with no url or no licence record; per table: ${perTable.join(', ')}; ${proprietary} source(s) recorded as proprietary-source`,
+  };
+}
+
 async function checkAppendOnly(db: DbClient): Promise<CheckResult> {
   const name =
     'verification_audit is still append-only (both triggers present, UPDATE, DELETE and TRUNCATE refused by the guard itself)';
@@ -416,6 +482,8 @@ export async function validate(
       `SELECT coalesce(sum(n), 0)::int AS total FROM (${sourceIdSql}) x`,
     ),
   );
+
+  results.push(await checkSourceLicences(db));
 
   results.push(await checkAppendOnly(db));
 

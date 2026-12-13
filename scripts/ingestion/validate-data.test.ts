@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import {
   isAppendOnlyViolation,
   parseValidateArgs,
+  sourceLicenceProblem,
   summariseManifests,
   type ManifestFile,
 } from './validate-data.js';
@@ -75,4 +77,77 @@ test('the validator is database-only unless --offline is passed', () => {
   assert.equal(offline.manifestsDir, '/tmp/somewhere');
 
   assert.equal(parseValidateArgs(['--manifests-dir']).offline, false);
+});
+
+test('check 14 accepts a source only when it has a url and a licence record', () => {
+  assert.equal(
+    sourceLicenceProblem({
+      url: 'https://example.test/doc.pdf',
+      license_id: 'l-1',
+      licenceRowExists: true,
+    }),
+    null,
+  );
+  assert.equal(
+    sourceLicenceProblem({ url: null, license_id: 'l-1', licenceRowExists: true }),
+    'no url',
+  );
+  assert.equal(
+    sourceLicenceProblem({ url: '   ', license_id: 'l-1', licenceRowExists: true }),
+    'no url',
+  );
+  assert.equal(
+    sourceLicenceProblem({
+      url: 'https://example.test/doc.pdf',
+      license_id: null,
+      licenceRowExists: false,
+    }),
+    'no licence record',
+  );
+  assert.equal(
+    sourceLicenceProblem({
+      url: 'https://example.test/doc.pdf',
+      license_id: 'l-1',
+      licenceRowExists: false,
+    }),
+    'licence row missing',
+  );
+});
+
+test('a notes string is not a licence record: the seven seeded sources carry a real one', () => {
+  const data = JSON.parse(
+    readFileSync(new URL('../../packages/db/seed/vehicles.json', import.meta.url), 'utf8'),
+  ) as {
+    sources: Record<
+      string,
+      {
+        url: string;
+        licence: {
+          licenseType: string;
+          publisher: string;
+          commercialUseAllowed: boolean;
+          evidence: string;
+        };
+      }
+    >;
+    vehicles: { key: string; sourceKeys: string[] }[];
+  };
+  const keys = Object.keys(data.sources);
+  assert.equal(keys.length, 7);
+  for (const key of keys) {
+    const source = data.sources[key];
+    assert.equal(source.licence.licenseType, 'proprietary-source', key);
+    assert.equal(source.licence.commercialUseAllowed, false, key);
+    assert.ok(source.licence.publisher.length > 0, key);
+    // The evidence has to name the publisher and the document it was read from, or it is a label.
+    assert.ok(source.licence.evidence.includes(source.licence.publisher), key);
+    assert.ok(source.licence.evidence.includes(source.url), key);
+    assert.match(source.licence.evidence, /Read \d{4}-\d{2}-\d{2}/, key);
+  }
+  for (const vehicle of data.vehicles) {
+    assert.ok(vehicle.sourceKeys.length > 0, vehicle.key);
+    for (const sourceKey of vehicle.sourceKeys) {
+      assert.ok(sourceKey in data.sources, `${vehicle.key} cites unknown source ${sourceKey}`);
+    }
+  }
 });

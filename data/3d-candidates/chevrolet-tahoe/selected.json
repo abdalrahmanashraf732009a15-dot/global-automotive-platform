@@ -24,10 +24,7 @@
     "likeCount": 23,
     "viewCount": 442,
     "publishedAt": "2026-11-22T09:11:28.709061",
-    "tags": [
-      "chevrolet",
-      "tahoe"
-    ],
+    "tags": ["chevrolet", "tahoe"],
     "interiorEvidence": {
       "source": "glb-node-names",
       "matches": [

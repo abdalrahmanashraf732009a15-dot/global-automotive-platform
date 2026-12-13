@@ -2,9 +2,7 @@
   "brand": "nissan",
   "model": "patrol",
   "generatedAt": "2026-12-13T21:08:52Z",
-  "queries": [
-    "nissan patrol"
-  ],
+  "queries": ["nissan patrol"],
   "sourceNotes": {
     "sketchfab": "25 downloadable models for \"nissan patrol\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -35,15 +33,7 @@
       "likeCount": 71,
       "viewCount": 8272,
       "publishedAt": "2016-08-15T12:05:08.157872",
-      "tags": [
-        "nissan",
-        "suv",
-        "patrol",
-        "nismo",
-        "mobile",
-        "racing",
-        "car"
-      ],
+      "tags": ["nissan", "suv", "patrol", "nismo", "mobile", "racing", "car"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -94,10 +84,7 @@
       "likeCount": 57,
       "viewCount": 2229,
       "publishedAt": "2025-12-11T03:11:36.595546",
-      "tags": [
-        "vehicles",
-        "cars"
-      ],
+      "tags": ["vehicles", "cars"],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -166,10 +153,7 @@
       "likeCount": 29,
       "viewCount": 1651,
       "publishedAt": "2025-11-16T12:24:05.343683",
-      "tags": [
-        "vehicles",
-        "cars"
-      ],
+      "tags": ["vehicles", "cars"],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -238,10 +222,7 @@
       "likeCount": 27,
       "viewCount": 1369,
       "publishedAt": "2025-12-10T14:35:33.689281",
-      "tags": [
-        "vehicles",
-        "cars"
-      ],
+      "tags": ["vehicles", "cars"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -970,14 +951,7 @@
       "likeCount": 149,
       "viewCount": 5918,
       "publishedAt": "2021-02-03T21:13:12.781494",
-      "tags": [
-        "police",
-        "truck",
-        "nissan",
-        "bmw",
-        "ford",
-        "suv"
-      ],
+      "tags": ["police", "truck", "nissan", "bmw", "ford", "suv"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1073,10 +1047,7 @@
       ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": [
-          "interior",
-          "dashboard"
-        ]
+        "matches": ["interior", "dashboard"]
       },
       "fetchedAt": "2026-12-13T21:06:44Z",
       "score": 35,
@@ -1228,9 +1199,7 @@
       "likeCount": 10,
       "viewCount": 568,
       "publishedAt": "2022-09-15T10:21:15.619040",
-      "tags": [
-        "ford-car"
-      ],
+      "tags": ["ford-car"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1424,16 +1393,7 @@
       "likeCount": 3,
       "viewCount": 270,
       "publishedAt": "2023-10-03T03:49:09.261476",
-      "tags": [
-        "nissan",
-        "rocks",
-        "mud",
-        "4x4",
-        "dirt",
-        "offroad",
-        "patrol",
-        "car"
-      ],
+      "tags": ["nissan", "rocks", "mud", "4x4", "dirt", "offroad", "patrol", "car"],
       "interiorEvidence": {
         "source": "none",
         "matches": []

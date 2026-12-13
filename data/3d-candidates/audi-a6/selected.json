@@ -28,9 +28,7 @@
     "tags": [],
     "interiorEvidence": {
       "source": "glb-node-names",
-      "matches": [
-        "interior"
-      ],
+      "matches": ["interior"],
       "checkedAt": "2026-12-13T21:09:27Z"
     },
     "fetchedAt": "2026-12-13T21:06:17Z",

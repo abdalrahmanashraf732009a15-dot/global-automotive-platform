@@ -2,10 +2,7 @@
   "brand": "toyota",
   "model": "land-cruiser-300",
   "generatedAt": "2026-12-13T21:07:22Z",
-  "queries": [
-    "toyota land cruiser 300",
-    "toyota land cruiser 300 2023"
-  ],
+  "queries": ["toyota land cruiser 300", "toyota land cruiser 300 2023"],
   "sourceNotes": {
     "sketchfab": "4 downloadable models for \"toyota land cruiser 300 2023\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -36,15 +33,7 @@
       "likeCount": 17,
       "viewCount": 616,
       "publishedAt": "2026-05-08T04:40:51.219510",
-      "tags": [
-        "suv",
-        "offroad",
-        "toyota",
-        "car",
-        "free",
-        "gameready",
-        "lc300"
-      ],
+      "tags": ["suv", "offroad", "toyota", "car", "free", "gameready", "lc300"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -309,13 +298,7 @@
       "likeCount": 8,
       "viewCount": 1010,
       "publishedAt": "2025-02-16T14:56:24.793245",
-      "tags": [
-        "300",
-        "prado",
-        "vehicle",
-        "car",
-        "toyota-land-cruiser"
-      ],
+      "tags": ["300", "prado", "vehicle", "car", "toyota-land-cruiser"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -367,10 +350,7 @@
       "viewCount": 31,
       "downloadCount": 13,
       "publishedAt": "2026-10-18T15:19:55.046739",
-      "tags": [
-        "mashina",
-        "avtomobil"
-      ],
+      "tags": ["mashina", "avtomobil"],
       "interiorEvidence": {
         "source": "none",
         "matches": []

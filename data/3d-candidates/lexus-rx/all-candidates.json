@@ -2,10 +2,7 @@
   "brand": "lexus",
   "model": "rx",
   "generatedAt": "2026-12-13T21:07:33Z",
-  "queries": [
-    "lexus rx",
-    "lexus rx 2023"
-  ],
+  "queries": ["lexus rx", "lexus rx 2023"],
   "sourceNotes": {
     "sketchfab": "3 downloadable models for \"lexus rx 2023\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -298,16 +295,7 @@
       "likeCount": 21,
       "viewCount": 1824,
       "publishedAt": "2026-01-07T15:38:19.613725",
-      "tags": [
-        "lexus",
-        "h",
-        "450",
-        "rx",
-        "car",
-        "free",
-        "2023",
-        "rx450h"
-      ],
+      "tags": ["lexus", "h", "450", "rx", "car", "free", "2023", "rx450h"],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -370,19 +358,7 @@
       "likeCount": 22,
       "viewCount": 1351,
       "publishedAt": "2026-03-10T18:19:59.533805",
-      "tags": [
-        "lexus",
-        "g",
-        "f",
-        "rx",
-        "car",
-        "free",
-        "sport",
-        "2023",
-        "500h",
-        "rx500",
-        "rx500h"
-      ],
+      "tags": ["lexus", "g", "f", "rx", "car", "free", "sport", "2023", "500h", "rx500", "rx500h"],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -563,10 +539,7 @@
       "likeCount": 17,
       "viewCount": 96,
       "publishedAt": "2026-11-30T01:48:02.776944",
-      "tags": [
-        "poggers",
-        "pepegaedition"
-      ],
+      "tags": ["poggers", "pepegaedition"],
       "interiorEvidence": {
         "source": "none",
         "matches": []

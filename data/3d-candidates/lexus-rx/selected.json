@@ -25,19 +25,7 @@
     "likeCount": 22,
     "viewCount": 1351,
     "publishedAt": "2026-03-10T18:19:59.533805",
-    "tags": [
-      "lexus",
-      "g",
-      "f",
-      "rx",
-      "car",
-      "free",
-      "sport",
-      "2023",
-      "500h",
-      "rx500",
-      "rx500h"
-    ],
+    "tags": ["lexus", "g", "f", "rx", "car", "free", "sport", "2023", "500h", "rx500", "rx500h"],
     "interiorEvidence": {
       "source": "glb-node-names",
       "matches": [

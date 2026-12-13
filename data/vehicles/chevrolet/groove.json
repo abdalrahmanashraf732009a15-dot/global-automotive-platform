@@ -12,7 +12,7 @@
       "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": "The Chevrolet Arabia page publishes a trim comparison for LT and RS without dimensions or tyre size; cargo is published as a maximum of 1,120 L and fuel tank as 45 L for both trims. Features per trim come from the trim cards on the overview page and the Specs comparison tabs.",
   "variants": [
     {
       "name": "LT",
@@ -61,6 +61,13 @@
           "retrieved_at": "2026-12-12",
           "evidence": "LT: 16-inch alloy wheels",
           "unit": "in"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Specs, Performance: Fuel tank capacity: 45L for both trims.",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -82,7 +89,6 @@
         "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -103,6 +109,18 @@
           "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
           "retrieved_at": "2026-12-10",
           "evidence": "10.25\" infotainment touchscreen § with Apple CarPlay® § & Android Auto™ §"
+        },
+        {
+          "value": "وسادتان أماميتان؛ كاميرا خلفية وحساسات ركن خلفية؛ مثبت سرعة؛ شاشة 10.25 بوصة مع Apple CarPlay وAndroid Auto؛ 4 سماعات؛ شاشة معلومات 3.5 بوصة؛ مقعد سائق يدوي 4 اتجاهات؛ مصابيح هالوجين تعمل تلقائيًا مع DRL LED؛ مصابيح ضباب خلفية؛ منفذا USB (Type-A وType-C)",
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Specs comparison and trim card for the LT trim on the Chevrolet Arabia Groove page."
+        },
+        {
+          "value": "تعليق أمامي McPherson",
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Specs, Performance: Suspension: McPherson Strut."
         }
       ]
     },
@@ -153,6 +171,13 @@
           "retrieved_at": "2026-12-12",
           "evidence": "RS: 17-inch alloy wheels",
           "unit": "in"
+        },
+        "fuel_tank_l": {
+          "value": 45,
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Specs, Performance: Fuel tank capacity: 45L for both trims.",
+          "unit": "L"
         }
       },
       "unavailable": [],
@@ -174,7 +199,6 @@
         "width_with_mirrors_mm",
         "height_mm",
         "wheelbase_mm",
-        "fuel_tank_l",
         "seats",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
@@ -188,6 +212,20 @@
         "tyre_size",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "ست وسائد هوائية (أمامية وجانبية وستائر)؛ كاميرا خلفية وحساسات ركن خلفية؛ مثبت سرعة تكيفي مع مساعد انعطاف؛ AEB وTJA وLKA مع تحذير مغادرة المسار وتحذير تصادم أمامي وتحكم تلقائي بالضوء العالي؛ شاشة 10.25 بوصة مع Apple CarPlay وAndroid Auto؛ 6 سماعات؛ شاشة معلومات 7 بوصة؛ مقعد سائق كهربائي 6 اتجاهات؛ مقاعد جلد صناعي أسود بخياطة حمراء؛ سقف بانورامي وسقف أسود بلونين؛ جنوط 17 بوصة بلونين؛ مصابيح هالوجين تعمل تلقائيًا مع DRL LED؛ مصابيح ضباب خلفية؛ منفذا USB أماميان ومنفذ شحن في مسند الذراع",
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Specs comparison and trim card for the RS trim on the Chevrolet Arabia Groove page."
+        },
+        {
+          "value": "تعليق أمامي McPherson",
+          "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Specs, Performance: Suspension: McPherson Strut."
+        }
       ]
     }
   ],
@@ -203,5 +241,15 @@
       "superseded_variants": 2,
       "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
     }
-  ]
+  ],
+  "field_status": {
+    "maximum_cargo_l": {
+      "status": "published_value",
+      "value": 1120,
+      "unit": "L",
+      "source_url": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+      "retrieved_at": "2026-12-13",
+      "evidence": "Specs, Interior: 'Up to 1,120L of available maximum cargo space'; the page does not publish a seats-up figure."
+    }
+  }
 }

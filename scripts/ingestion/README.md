@@ -42,8 +42,17 @@ Flags for `ingest-nhtsa.ts`:
 | `--dry-run`         | fetch and report, write nothing                                 |
 | `--verify-clients`  | exercise the NHTSA, Commons and PDF clients; no database access |
 
-`validate-data.ts` exits non-zero on any failed check and prints `ALL PASSED` only when all of them
-hold. It writes nothing: the append-only probe runs inside a transaction that is rolled back.
+`validate-data.ts` reads **every** manifest in `data/ingestion-manifests/`, not just the newest one,
+so a second run that creates nothing is a passing run rather than an empty one. It exits non-zero on
+any failed check and prints `ALL PASSED` only when all of them hold. It writes nothing: the
+append-only probe runs inside a transaction that is rolled back.
+
+Type checking and tests are part of the repo's own gates, not a side script:
+
+```bash
+pnpm typecheck        # includes: tsc -p scripts/ingestion/tsconfig.json
+pnpm test:ingestion   # node --test on scripts/ingestion/*.test.ts, no database needed
+```
 
 ## Files
 
@@ -84,6 +93,17 @@ presentation layer can title-case for display later.
 **Rows the pipeline did not create are adopted, not overwritten.** When a slug already exists (the
 seed's `Toyota`, `Honda`, `GR86`, `Civic Type R`, `CR-V`), the run counts it as adopted, writes no
 provenance for it, and changes nothing about it: the seed's own cited sources stay its sources.
+
+**A manufacturer's `country_code` is left `NULL`.** vPIC does not publish a manufacturer country, and
+a hard-coded `DE`/`JP`/`US` per brand would be an unsourced claim in a table that has no column to
+cite it. The four manufacturers the seed created keep the country codes their own cited sources
+gave them.
+
+**Each run writes a manifest to `data/ingestion-manifests/<run_id>.json`**, and the same document
+goes into `audit_logs` as the `ingestion.nhtsa.run` row. The manifest is the run's own record of
+what it created, what it skipped and what it failed, with the vPIC identifiers and the model years
+vPIC actually returned (not the years that were requested). `validate-data.ts` reads all of them,
+which is how a second, no-op run is proved idempotent instead of looking empty.
 
 ## Re-runs
 

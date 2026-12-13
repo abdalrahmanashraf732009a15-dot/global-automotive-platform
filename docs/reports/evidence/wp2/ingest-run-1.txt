@@ -1,0 +1,14 @@
+BMW: 72 model(s) at vPIC make id 452
+Mercedes-Benz: 22 model(s) at vPIC make id 449
+Audi: 33 model(s) at vPIC make id 582
+Toyota: 23 model(s) at vPIC make id 448
+Honda: 88 model(s) at vPIC make id 474
+Nissan: 18 model(s) at vPIC make id 478
+Hyundai: 16 model(s) at vPIC make id 498
+Kia: 14 model(s) at vPIC make id 499
+Chevrolet: 28 model(s) at vPIC make id 467
+Lexus: 12 model(s) at vPIC make id 515
+vPIC calls: 0 over the network, 21 from cache
+{"total_created":339,"total_skipped":7,"total_failed":0,"by_table":{"manufacturers":{"created":8,"skipped":2,"failed":0},"brands":{"created":8,"skipped":2,"failed":0},"vehicle_models":{"created":323,"skipped":3,"failed":0}}}
+run_id: 0c0b7103-ef49-4a0f-b4ce-341b5071483e
+manifest: /tmp/repo/data/ingestion-manifests/0c0b7103-ef49-4a0f-b4ce-341b5071483e.json

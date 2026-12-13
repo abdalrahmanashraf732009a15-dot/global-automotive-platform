@@ -10,59 +10,86 @@
  * What it writes, and what it refuses to write:
  * - manufacturers, brands and vehicle_models, resolved by slug so a re-run adds nothing;
  * - one data_sources row for vPIC, through the registry, with its licence and its url;
- * - provenance for every row it creates, in audit_logs, keyed to a run manifest, because the
- *   schema has no source_id on those three tables (see README);
+ * - provenance for every row it creates, in audit_logs, keyed to the run id, because the schema
+ *   has no source_id on those three tables (see README);
+ * - a run manifest on disk, data/ingestion-manifests/<run_id>.json, holding exactly what the run
+ *   created, skipped and failed, so validate-data.ts can read every run, not just the last one;
  * - nothing at verification_status = 'verified'. It never touches that column at all, and
  *   validate-data.ts proves no verified row exists without a reviewer and a date;
- * - no body_style, no segment, no dimensions, no prices: vPIC does not carry them, and a guess
- *   in a data foundation is worse than a null.
+ * - no body_style, no segment, no dimensions, no prices, no country code: vPIC does not carry
+ *   them, and a guess in a data foundation is worse than a null.
  */
 import { randomUUID } from 'node:crypto';
-import { NhtsaClient, type Model } from './nhtsa-client.js';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { NhtsaClient } from './nhtsa-client.js';
 import { buildProbePdf, parsePdf } from './pdf-parser.js';
-import { ensureSourceRow, openDb, type DbClient, type DbRow } from './source-registry.js';
+import { ensureSourceRow, getSource, openDb, type DbClient } from './source-registry.js';
 import { WikimediaClient } from './wikimedia-client.js';
 
 export interface TargetBrand {
   name: string;
   slug: string;
-  countryCode: string;
   /** The make name as vPIC spells it, checked against the live make list before any write. */
   vpicMake: string;
 }
 
 export const TARGET_BRANDS: readonly TargetBrand[] = [
-  { name: 'BMW', slug: 'bmw', countryCode: 'DE', vpicMake: 'BMW' },
-  { name: 'Mercedes-Benz', slug: 'mercedes-benz', countryCode: 'DE', vpicMake: 'MERCEDES-BENZ' },
-  { name: 'Audi', slug: 'audi', countryCode: 'DE', vpicMake: 'AUDI' },
-  { name: 'Toyota', slug: 'toyota', countryCode: 'JP', vpicMake: 'TOYOTA' },
-  { name: 'Honda', slug: 'honda', countryCode: 'JP', vpicMake: 'HONDA' },
-  { name: 'Nissan', slug: 'nissan', countryCode: 'JP', vpicMake: 'NISSAN' },
-  { name: 'Hyundai', slug: 'hyundai', countryCode: 'KR', vpicMake: 'HYUNDAI' },
-  { name: 'Kia', slug: 'kia', countryCode: 'KR', vpicMake: 'KIA' },
-  { name: 'Chevrolet', slug: 'chevrolet', countryCode: 'US', vpicMake: 'CHEVROLET' },
-  { name: 'Lexus', slug: 'lexus', countryCode: 'JP', vpicMake: 'LEXUS' },
+  { name: 'BMW', slug: 'bmw', vpicMake: 'BMW' },
+  { name: 'Mercedes-Benz', slug: 'mercedes-benz', vpicMake: 'MERCEDES-BENZ' },
+  { name: 'Audi', slug: 'audi', vpicMake: 'AUDI' },
+  { name: 'Toyota', slug: 'toyota', vpicMake: 'TOYOTA' },
+  { name: 'Honda', slug: 'honda', vpicMake: 'HONDA' },
+  { name: 'Nissan', slug: 'nissan', vpicMake: 'NISSAN' },
+  { name: 'Hyundai', slug: 'hyundai', vpicMake: 'HYUNDAI' },
+  { name: 'Kia', slug: 'kia', vpicMake: 'KIA' },
+  { name: 'Chevrolet', slug: 'chevrolet', vpicMake: 'CHEVROLET' },
+  { name: 'Lexus', slug: 'lexus', vpicMake: 'LEXUS' },
 ];
 
 export const DEFAULT_YEARS = [2024, 2025];
 
-interface RunCounts {
-  manufacturersCreated: number;
-  manufacturersAdopted: number;
-  brandsCreated: number;
-  brandsAdopted: number;
-  modelsCreated: number;
-  modelsAdopted: number;
+export const DEFAULT_MANIFESTS_DIR = fileURLToPath(
+  new URL('../../data/ingestion-manifests', import.meta.url),
+);
+
+export interface TableCounts {
+  created: number;
+  skipped: number;
+  failed: number;
 }
 
-interface RunManifest {
+export interface ManifestCounts {
+  total_created: number;
+  total_skipped: number;
+  total_failed: number;
+  by_table: Record<string, TableCounts>;
+}
+
+export interface ManifestEntities {
+  manufacturers: string[];
+  brands: string[];
+  models: string[];
+}
+
+export interface ManifestFailure {
+  entity: string;
+  key: string;
+  error: string;
+}
+
+export interface RunManifest {
   run_id: string;
-  source_id: string;
-  years: number[];
-  counts: RunCounts;
-  created: { manufacturers: string[]; brands: string[]; models: string[] };
-  adopted: { manufacturers: string[]; brands: string[]; models: string[] };
-  makes: { brand: string; vpic_make: string; vpic_make_id: number }[];
+  started_at: string;
+  finished_at: string;
+  source: { key: string; id: string; url: string };
+  years_requested: number[];
+  makes: { brand: string; vpic_make_name: string; vpic_make_id: number }[];
+  counts: ManifestCounts;
+  created: ManifestEntities;
+  skipped: ManifestEntities;
+  failed: ManifestFailure[];
 }
 
 export function slugify(value: string): string {
@@ -72,15 +99,41 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-function normalizeMake(value: string): string {
+export function normalizeMake(value: string): string {
   return value.toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
 
+export function emptyCounts(): ManifestCounts {
+  return {
+    total_created: 0,
+    total_skipped: 0,
+    total_failed: 0,
+    by_table: {
+      manufacturers: { created: 0, skipped: 0, failed: 0 },
+      brands: { created: 0, skipped: 0, failed: 0 },
+      vehicle_models: { created: 0, skipped: 0, failed: 0 },
+    },
+  };
+}
+
+function bump(counts: ManifestCounts, table: string, kind: keyof TableCounts): void {
+  const row = counts.by_table[table];
+  if (!row) {
+    throw new Error(`no counter for table ${table}`);
+  }
+  row[kind] += 1;
+  counts.total_created += kind === 'created' ? 1 : 0;
+  counts.total_skipped += kind === 'skipped' ? 1 : 0;
+  counts.total_failed += kind === 'failed' ? 1 : 0;
+}
+
 async function upsertManufacturer(db: DbClient, brand: TargetBrand): Promise<[string, boolean]> {
+  // country_code is left NULL: vPIC does not publish a manufacturer country, and a hard-coded
+  // "DE"/"JP"/"US" per brand would be an unsourced claim in a table that has no column to cite it.
   const inserted = await db.query(
-    `INSERT INTO manufacturers (name, slug, country_code) VALUES ($1, $2, $3)
+    `INSERT INTO manufacturers (name, slug) VALUES ($1, $2)
      ON CONFLICT (slug) DO NOTHING RETURNING id`,
-    [brand.name, brand.slug, brand.countryCode],
+    [brand.name, brand.slug],
   );
   if (inserted.rows[0]) {
     return [inserted.rows[0].id as string, true];
@@ -144,32 +197,41 @@ async function recordProvenance(
   );
 }
 
-async function ingest(db: DbClient, years: number[], dryRun: boolean): Promise<RunManifest> {
+interface FoundModel {
+  modelName: string;
+  makeName: string;
+  years: number[];
+}
+
+async function ingest(
+  db: DbClient,
+  years: number[],
+  dryRun: boolean,
+  manifestsDir: string,
+): Promise<RunManifest> {
   const client = new NhtsaClient();
-  const runId = randomUUID();
-  const counts: RunCounts = {
-    manufacturersCreated: 0,
-    manufacturersAdopted: 0,
-    brandsCreated: 0,
-    brandsAdopted: 0,
-    modelsCreated: 0,
-    modelsAdopted: 0,
-  };
+  const source = getSource('nhtsa-vpic');
   const manifest: RunManifest = {
-    run_id: runId,
-    source_id: '',
-    years,
-    counts,
-    created: { manufacturers: [], brands: [], models: [] },
-    adopted: { manufacturers: [], brands: [], models: [] },
+    run_id: randomUUID(),
+    started_at: new Date().toISOString(),
+    finished_at: '',
+    source: { key: source.key, id: dryRun ? 'dry-run' : '', url: source.url },
+    years_requested: years,
     makes: [],
+    counts: emptyCounts(),
+    created: { manufacturers: [], brands: [], models: [] },
+    skipped: { manufacturers: [], brands: [], models: [] },
+    failed: [],
   };
+  const runId = manifest.run_id;
 
   const makes = await client.makesForVehicleType('car');
   const byNormalized = new Map(makes.map((make) => [normalizeMake(make.makeName), make]));
 
-  const sourceId = dryRun ? 'dry-run' : await ensureSourceRow(db, 'nhtsa-vpic');
-  manifest.source_id = sourceId;
+  if (!dryRun) {
+    manifest.source.id = await ensureSourceRow(db, 'nhtsa-vpic');
+  }
+  const sourceId = manifest.source.id;
 
   for (const brand of TARGET_BRANDS) {
     const make = byNormalized.get(normalizeMake(brand.vpicMake));
@@ -178,28 +240,42 @@ async function ingest(db: DbClient, years: number[], dryRun: boolean): Promise<R
         `vPIC has no make "${brand.vpicMake}" in the car list: refusing to invent a mapping`,
       );
     }
-    manifest.makes.push({ brand: brand.name, vpic_make: make.makeName, vpic_make_id: make.makeId });
+    manifest.makes.push({
+      brand: brand.name,
+      vpic_make_name: make.makeName,
+      vpic_make_id: make.makeId,
+    });
 
-    const modelsBySlug = new Map<string, Model>();
+    // The years a model was actually returned for, not the years that were asked for.
+    const modelsBySlug = new Map<string, FoundModel>();
     for (const year of years) {
       for (const model of await client.modelsForMakeYear(make.makeName, year)) {
         const slug = `${brand.slug}-${slugify(model.modelName)}`;
-        if (!modelsBySlug.has(slug)) {
-          modelsBySlug.set(slug, model);
+        const found = modelsBySlug.get(slug);
+        if (found) {
+          if (!found.years.includes(model.modelYear)) {
+            found.years.push(model.modelYear);
+          }
+        } else {
+          modelsBySlug.set(slug, {
+            modelName: model.modelName,
+            makeName: model.makeName,
+            years: [model.modelYear],
+          });
         }
       }
     }
+
     if (dryRun) {
       process.stdout.write(
         `${brand.name}: ${modelsBySlug.size} model(s) at vPIC make id ${make.makeId}\n`,
       );
-      counts.modelsCreated += modelsBySlug.size;
       continue;
     }
 
     const [manufacturerId, manufacturerCreated] = await upsertManufacturer(db, brand);
     if (manufacturerCreated) {
-      counts.manufacturersCreated += 1;
+      bump(manifest.counts, 'manufacturers', 'created');
       manifest.created.manufacturers.push(manufacturerId);
       await recordProvenance(db, 'manufacturer', manufacturerId, runId, sourceId, {
         vpic_make_id: make.makeId,
@@ -207,13 +283,13 @@ async function ingest(db: DbClient, years: number[], dryRun: boolean): Promise<R
         endpoint: 'GetMakesForVehicleType/car',
       });
     } else {
-      counts.manufacturersAdopted += 1;
-      manifest.adopted.manufacturers.push(manufacturerId);
+      bump(manifest.counts, 'manufacturers', 'skipped');
+      manifest.skipped.manufacturers.push(manufacturerId);
     }
 
     const [brandId, brandCreated] = await upsertBrand(db, manufacturerId, brand);
     if (brandCreated) {
-      counts.brandsCreated += 1;
+      bump(manifest.counts, 'brands', 'created');
       manifest.created.brands.push(brandId);
       await recordProvenance(db, 'brand', brandId, runId, sourceId, {
         vpic_make_id: make.makeId,
@@ -221,25 +297,26 @@ async function ingest(db: DbClient, years: number[], dryRun: boolean): Promise<R
         endpoint: 'GetMakesForVehicleType/car',
       });
     } else {
-      counts.brandsAdopted += 1;
-      manifest.adopted.brands.push(brandId);
+      bump(manifest.counts, 'brands', 'skipped');
+      manifest.skipped.brands.push(brandId);
     }
 
     for (const [slug, model] of modelsBySlug) {
       const [modelId, created] = await upsertModel(db, brandId, model.modelName, slug);
       if (created) {
-        counts.modelsCreated += 1;
+        bump(manifest.counts, 'vehicle_models', 'created');
         manifest.created.models.push(modelId);
         await recordProvenance(db, 'vehicle_model', modelId, runId, sourceId, {
           vpic_make_id: make.makeId,
-          vpic_make_name: make.makeName,
+          vpic_make_name: model.makeName,
           vpic_model_name: model.modelName,
-          model_years: years,
+          model_years_returned: model.years,
+          years_requested: years,
           endpoint: 'GetModelsForMakeYear',
         });
       } else {
-        counts.modelsAdopted += 1;
-        manifest.adopted.models.push(modelId);
+        bump(manifest.counts, 'vehicle_models', 'skipped');
+        manifest.skipped.models.push(modelId);
       }
     }
     process.stdout.write(
@@ -247,11 +324,18 @@ async function ingest(db: DbClient, years: number[], dryRun: boolean): Promise<R
     );
   }
 
+  manifest.finished_at = new Date().toISOString();
   if (!dryRun) {
     await db.query(
       `INSERT INTO audit_logs (action, entity_type, entity_id, changes)
        VALUES ('ingestion.nhtsa.run', 'ingestion_run', $1, $2::jsonb)`,
       [runId, JSON.stringify(manifest)],
+    );
+    await mkdir(manifestsDir, { recursive: true });
+    await writeFile(
+      join(manifestsDir, `${runId}.json`),
+      `${JSON.stringify(manifest, null, 2)}\n`,
+      'utf8',
     );
   }
   process.stderr.write(
@@ -288,7 +372,7 @@ async function verifyClients(): Promise<void> {
   }
 }
 
-function parseYears(raw: string | undefined): number[] {
+export function parseYears(raw: string | undefined): number[] {
   if (!raw) {
     return DEFAULT_YEARS;
   }
@@ -307,6 +391,8 @@ export async function main(argv: string[]): Promise<number> {
   const dryRun = argv.includes('--dry-run');
   const yearsIndex = argv.indexOf('--years');
   const years = parseYears(yearsIndex >= 0 ? argv[yearsIndex + 1] : undefined);
+  const dirIndex = argv.indexOf('--manifests-dir');
+  const manifestsDir = dirIndex >= 0 ? argv[dirIndex + 1] : DEFAULT_MANIFESTS_DIR;
 
   if (verifyOnly) {
     await verifyClients();
@@ -316,7 +402,7 @@ export async function main(argv: string[]): Promise<number> {
   const db = await openDb();
   try {
     await db.query('BEGIN');
-    const manifest = await ingest(db, years, dryRun);
+    const manifest = await ingest(db, years, dryRun, manifestsDir);
     if (dryRun) {
       await db.query('ROLLBACK');
       process.stdout.write('dry run: nothing was written\n');
@@ -324,6 +410,7 @@ export async function main(argv: string[]): Promise<number> {
       await db.query('COMMIT');
       process.stdout.write(`${JSON.stringify(manifest.counts)}\n`);
       process.stdout.write(`run_id: ${manifest.run_id}\n`);
+      process.stdout.write(`manifest: ${join(manifestsDir, `${manifest.run_id}.json`)}\n`);
     }
     return 0;
   } catch (error) {
@@ -345,5 +432,3 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     },
   );
 }
-
-export type { DbRow };

@@ -1,25 +1,98 @@
 /**
- * Proves the invariants the ingestion is supposed to hold, against the live database.
+ * Proves the invariants the ingestion is supposed to hold, against the live database and against
+ * every run manifest on disk.
  *
- * Usage: tsx scripts/ingestion/validate-data.ts
+ * Usage: tsx scripts/ingestion/validate-data.ts [--manifests-dir DIR]
  *
- * It exits non-zero on the first failed check, prints every check it ran, and ends with
- * "ALL PASSED" only when all of them hold. It writes nothing: the append-only probe runs inside a
- * transaction that is rolled back.
+ * It reads every manifest in data/ingestion-manifests (not just the newest one), so a second run
+ * that creates nothing is a passing run, not an empty one. It exits non-zero on the first failed
+ * check, prints every check it ran, and ends with "ALL PASSED" only when all of them hold. It
+ * writes nothing: the append-only probe runs inside a transaction that is rolled back.
  */
-import { TARGET_BRANDS } from './ingest-nhtsa.js';
+import { readFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { DEFAULT_MANIFESTS_DIR, TARGET_BRANDS } from './ingest-nhtsa.js';
 import { SOURCES, openDb, type DbClient } from './source-registry.js';
 
-interface CheckResult {
+export interface CheckResult {
   name: string;
   passed: boolean;
   detail: string;
 }
 
+export interface ManifestCounts {
+  total_created: number;
+  total_skipped: number;
+  total_failed: number;
+}
+
+export interface ManifestFile {
+  run_id: string;
+  started_at: string;
+  finished_at: string;
+  source: { key: string; id: string; url: string };
+  years_requested: number[];
+  counts: ManifestCounts;
+  created: { manufacturers: string[]; brands: string[]; models: string[] };
+  skipped: { manufacturers: string[]; brands: string[]; models: string[] };
+  failed: { entity: string; key: string; error: string }[];
+}
+
+export interface ManifestTotals {
+  runs: number;
+  created: number;
+  skipped: number;
+  failed: number;
+}
+
+/** Reads every manifest in the directory, oldest first. A missing directory is an empty set. */
+export async function loadManifests(dir: string): Promise<ManifestFile[]> {
+  let names: string[];
+  try {
+    names = await readdir(dir);
+  } catch {
+    return [];
+  }
+  const manifests: ManifestFile[] = [];
+  for (const name of names.filter((entry) => entry.endsWith('.json')).sort()) {
+    const parsed = JSON.parse(await readFile(join(dir, name), 'utf8')) as ManifestFile;
+    manifests.push(parsed);
+  }
+  return manifests.sort((a, b) => a.started_at.localeCompare(b.started_at));
+}
+
+export function summariseManifests(manifests: ManifestFile[]): ManifestTotals {
+  return manifests.reduce<ManifestTotals>(
+    (totals, manifest) => ({
+      runs: totals.runs + 1,
+      created: totals.created + Number(manifest.counts?.total_created ?? 0),
+      skipped: totals.skipped + Number(manifest.counts?.total_skipped ?? 0),
+      failed: totals.failed + Number(manifest.counts?.total_failed ?? 0),
+    }),
+    { runs: 0, created: 0, skipped: 0, failed: 0 },
+  );
+}
+
+/**
+ * True only for the append-only guard's own refusal: a raised exception (P0001) or a permission
+ * error (42501) whose message names the guard. Any other error is a different failure and must not
+ * be counted as the guard working.
+ */
+export function isAppendOnlyViolation(error: unknown): boolean {
+  const candidate = error as { code?: unknown; message?: unknown } | null;
+  const code = typeof candidate?.code === 'string' ? candidate.code : '';
+  const message = typeof candidate?.message === 'string' ? candidate.message : '';
+  return (code === 'P0001' || code === '42501') && message.includes('append-only');
+}
+
+const APPEND_ONLY_TRIGGERS = [
+  'trg_verification_audit_no_update_or_delete',
+  'trg_verification_audit_no_truncate',
+];
+
 /**
  * The seven tables that carry verification_status. Since 0010 every one of them also carries
- * verified_by and verified_at, so a verified row can always be attributed and this check can read
- * the answer from the row itself.
+ * verified_by and verified_at, so a verified row can always be attributed.
  */
 const TABLES_WITH_ATTRIBUTION = [
   'asset_licenses',
@@ -31,11 +104,13 @@ const TABLES_WITH_ATTRIBUTION = [
   'vehicle_specifications',
 ];
 
+/** Every table that has a source_id column, vehicle_slot_options included (0010 added it there). */
 const TABLES_WITH_SOURCE = [
   'compatibility_records',
   'dimensions',
   'engine_configurations',
   'vehicle_configurations',
+  'vehicle_slot_options',
   'vehicle_specifications',
 ];
 
@@ -61,44 +136,61 @@ async function expectAtLeast(
   return { name, passed: value >= minimum, detail: `${value} (needs >= ${minimum})` };
 }
 
-async function checkManifestEntities(
+async function checkCreatedIds(
   db: DbClient,
-  entityType: string,
   table: string,
-  key: 'manufacturers' | 'brands' | 'models',
+  entityLabel: string,
+  ids: string[],
+  runId: string,
+  sourceId: string,
 ): Promise<CheckResult> {
+  const name = `${entityLabel} created by run ${runId.slice(0, 8)}: every id exists, has provenance, and its source has a url`;
+  if (ids.length === 0) {
+    return { name, passed: true, detail: 'none created by this run' };
+  }
   const sql = `
-    WITH manifest AS (
-      SELECT changes FROM audit_logs WHERE action = 'ingestion.nhtsa.run'
-      ORDER BY created_at DESC LIMIT 1
-    ), created AS (
-      SELECT jsonb_array_elements_text(changes -> 'created' -> '${key}')::uuid AS id,
-             changes ->> 'run_id' AS run_id,
-             changes ->> 'source_id' AS source_id
-      FROM manifest
-    )
     SELECT count(*)::int AS total,
            count(*) FILTER (WHERE t.id IS NULL)::int AS missing_row,
-           count(*) FILTER (WHERE s.id IS NULL OR s.url IS NULL OR btrim(s.url) = '')::int AS bad_source,
+           count(*) FILTER (
+             WHERE NOT EXISTS (
+               SELECT 1 FROM data_sources s
+               WHERE s.id = $3::uuid AND s.url IS NOT NULL AND btrim(s.url) <> ''
+             )
+           )::int AS bad_source,
            count(*) FILTER (WHERE p.entity_id IS NULL)::int AS missing_provenance
-    FROM created c
+    FROM unnest($1::uuid[]) AS c(id)
     LEFT JOIN ${table} t ON t.id = c.id
-    LEFT JOIN data_sources s ON s.id = c.source_id::uuid
-    LEFT JOIN audit_logs p ON p.entity_id = c.id AND p.action = 'ingestion.nhtsa.upsert'
-      AND p.changes ->> 'run_id' = c.run_id`;
-  const row = (await db.query(sql)).rows[0] ?? {};
+    LEFT JOIN audit_logs p ON p.entity_id = c.id
+      AND p.action = 'ingestion.nhtsa.upsert' AND p.changes ->> 'run_id' = $2`;
+  const row = (await db.query(sql, [ids, runId, sourceId])).rows[0] ?? {};
   const total = Number(row.total ?? 0);
   const missingRow = Number(row.missing_row ?? 0);
   const badSource = Number(row.bad_source ?? 0);
   const missingProvenance = Number(row.missing_provenance ?? 0);
   return {
-    name: `every ingested ${entityType} the last run created exists, has provenance, and its source has a url`,
-    passed: total > 0 && missingRow === 0 && badSource === 0 && missingProvenance === 0,
+    name,
+    passed: missingRow === 0 && badSource === 0 && missingProvenance === 0,
     detail: `${total} checked, ${missingRow} missing, ${badSource} without a usable source, ${missingProvenance} without provenance`,
   };
 }
 
 async function checkAppendOnly(db: DbClient): Promise<CheckResult> {
+  const name =
+    'verification_audit is still append-only (both triggers present, UPDATE, DELETE and TRUNCATE refused by the guard itself)';
+  const triggers = await db.query(
+    'SELECT tgname FROM pg_trigger WHERE tgname = ANY($1::text[]) AND NOT tgisinternal',
+    [APPEND_ONLY_TRIGGERS],
+  );
+  const found = triggers.rows.map((row) => String(row.tgname));
+  const missing = APPEND_ONLY_TRIGGERS.filter((trigger) => !found.includes(trigger));
+  if (missing.length > 0) {
+    return {
+      name,
+      passed: false,
+      detail: `missing trigger(s): ${missing.join(', ')} (found: ${found.join(', ') || 'none'})`,
+    };
+  }
+
   const attempts: string[] = [];
   let passed = true;
   await db.query('BEGIN');
@@ -118,23 +210,85 @@ async function checkAppendOnly(db: DbClient): Promise<CheckResult> {
         passed = false;
         attempts.push(`${statement.split(' ')[0]}: allowed (wrong)`);
       } catch (error) {
-        attempts.push(`${statement.split(' ')[0]}: refused`);
-        void error;
+        if (isAppendOnlyViolation(error)) {
+          attempts.push(`${statement.split(' ')[0]}: refused by the guard`);
+        } else {
+          passed = false;
+          const message = error instanceof Error ? error.message : String(error);
+          attempts.push(`${statement.split(' ')[0]}: failed for another reason: ${message}`);
+        }
       }
       await db.query('ROLLBACK TO SAVEPOINT probe');
     }
   } finally {
     await db.query('ROLLBACK');
   }
-  return {
-    name: 'verification_audit is still append-only (UPDATE, DELETE and TRUNCATE refused)',
-    passed,
-    detail: attempts.join(', '),
-  };
+  return { name, passed, detail: `${attempts.join(', ')}; triggers: ${found.join(', ')}` };
 }
 
-export async function validate(db: DbClient): Promise<CheckResult[]> {
+export async function validate(
+  db: DbClient,
+  manifestsDir = DEFAULT_MANIFESTS_DIR,
+): Promise<CheckResult[]> {
   const results: CheckResult[] = [];
+  const manifests = await loadManifests(manifestsDir);
+  const totals = summariseManifests(manifests);
+
+  results.push({
+    name: 'every run manifest on disk is readable and reports its own counts',
+    passed: manifests.every((m) => typeof m.counts?.total_created === 'number'),
+    detail: `${manifests.length} manifest(s) in ${manifestsDir}`,
+  });
+  results.push({
+    name: 'the manifests together created or skipped rows (an all-empty set proves nothing)',
+    passed: totals.created + totals.skipped > 0,
+    detail: `created ${totals.created}, skipped ${totals.skipped}, failed ${totals.failed}, over ${totals.runs} run(s)`,
+  });
+  results.push({
+    name: 'no run recorded a failed row',
+    passed: totals.failed === 0,
+    detail: `${totals.failed} failed row(s)`,
+  });
+
+  for (const manifest of manifests) {
+    results.push(
+      await checkCreatedIds(
+        db,
+        'manufacturers',
+        'manufacturer',
+        manifest.created?.manufacturers ?? [],
+        manifest.run_id,
+        manifest.source.id,
+      ),
+    );
+    results.push(
+      await checkCreatedIds(
+        db,
+        'brands',
+        'brand',
+        manifest.created?.brands ?? [],
+        manifest.run_id,
+        manifest.source.id,
+      ),
+    );
+    results.push(
+      await checkCreatedIds(
+        db,
+        'vehicle_models',
+        'vehicle model',
+        manifest.created?.models ?? [],
+        manifest.run_id,
+        manifest.source.id,
+      ),
+    );
+    results.push({
+      name: `run ${manifest.run_id.slice(0, 8)} cites a registered source with a url`,
+      passed:
+        manifest.source.url.startsWith('https://') &&
+        SOURCES.some((source) => source.key === manifest.source.key),
+      detail: `${manifest.source.key} -> ${manifest.source.url}`,
+    });
+  }
 
   results.push(
     await expectZero(
@@ -146,22 +300,19 @@ export async function validate(db: DbClient): Promise<CheckResult[]> {
   results.push({
     name: 'every registered source is a usable definition (url, licence and terms present)',
     passed: SOURCES.every(
-      (s) => s.url.startsWith('https://') && s.license.length > 0 && s.terms.length > 0,
+      (source) =>
+        source.url.startsWith('https://') && source.license.length > 0 && source.terms.length > 0,
     ),
     detail: `${SOURCES.length} registered`,
   });
 
-  results.push(await checkManifestEntities(db, 'manufacturer', 'manufacturers', 'manufacturers'));
-  results.push(await checkManifestEntities(db, 'brand', 'brands', 'brands'));
-  results.push(await checkManifestEntities(db, 'vehicle model', 'vehicle_models', 'models'));
-
-  const unverifiedSql = TABLES_WITH_ATTRIBUTION.map(
+  const unattributedSql = TABLES_WITH_ATTRIBUTION.map(
     (table) =>
       `SELECT '${table}' AS t, count(*)::int AS n FROM ${table}
        WHERE verification_status = 'verified' AND (verified_by IS NULL OR verified_at IS NULL)`,
   ).join(' UNION ALL ');
   const unattributed = await db.query(
-    `SELECT coalesce(sum(n), 0)::int AS total FROM (${unverifiedSql}) x`,
+    `SELECT coalesce(sum(n), 0)::int AS total FROM (${unattributedSql}) x`,
   );
   const unattributedTotal = Number((unattributed.rows[0] ?? {}).total ?? 0);
   results.push({
@@ -235,10 +386,12 @@ export async function validate(db: DbClient): Promise<CheckResult[]> {
   return results;
 }
 
-export async function main(): Promise<number> {
+export async function main(argv: string[] = process.argv.slice(2)): Promise<number> {
+  const dirIndex = argv.indexOf('--manifests-dir');
+  const manifestsDir = dirIndex >= 0 ? argv[dirIndex + 1] : DEFAULT_MANIFESTS_DIR;
   const db = await openDb();
   try {
-    const results = await validate(db);
+    const results = await validate(db, manifestsDir);
     for (const result of results) {
       process.stdout.write(
         `${result.passed ? 'PASS' : 'FAIL'}  ${result.name} — ${result.detail}\n`,

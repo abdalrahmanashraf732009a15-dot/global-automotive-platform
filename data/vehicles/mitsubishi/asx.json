@@ -18,7 +18,7 @@
       "note": "The page shows the same price (86,836 SAR) for the FWD ML and 4WD ML grades, so price is not recorded."
     }
   },
-  "catalog_note": "Three grades re-read on 2026-12-11. No dimensions are published in the grade tables.",
+  "catalog_note": "Three grades re-read on 2026-12-11. No dimensions are published in the grade tables. Equipment per trim comes from the Full specifications panel on the Mitsubishi Saudi ASX page; the page publishes no exterior dimensions or cargo volume.",
   "variants": [
     {
       "name": "ASX FWD ML 2026MY",
@@ -131,7 +131,14 @@
           "evidence": "18'' Alloy wheel (Two Tone) & Tire Size 225/55R18"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط 18 بوصة سبائك بلونين وإطار 225/55 R18؛ مرايا بلون الهيكل قابلة للطي كهربائيًا بإشارات LED؛ دخول بدون مفتاح وسقف بانورامي وقضبان سقف؛ مقاعد قماش فاخرة بيج؛ مقبض ناقل جلد ومقابض تغيير السرعة ومسند ذراع خلفي بحامل أكواب؛ DRL LED ومصابيح ضباب أمامية وخلفية؛ حساسات ركن خلفية وسبويلر خلفي؛ نوافذ بلمسة واحدة للسائق؛ عجلة قيادة جلدية بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة؛ تكييف أوتوماتيكي؛ شاشة SDA لمس 8 بوصات مع Apple CarPlay وAndroid Auto؛ مسند ذراع أمامي بمساحة و12 فولت؛ منفذا USB أماميان ومنفذا USB-C خلفيان و6 سماعات؛ وسائد جانبية للسائق والراكب وABS وكاميرا خلفية وASC وTPMS ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full specifications, ASX FWD ML 2026MY on the Mitsubishi Saudi ASX page lists these items for this trim."
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
@@ -268,7 +275,14 @@
           "evidence": "16'' Steel wheel & Tire Size 215/65R16"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط 16 بوصة فولاذ وإطار 215/65 R16؛ مرايا كهربائية؛ مقاعد قماش سوداء؛ DRL LED ومصابيح ضباب أمامية وخلفية؛ حساسات ركن خلفية وسبويلر خلفي؛ نوافذ بلمسة واحدة للسائق؛ عجلة قيادة جلدية بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة؛ تكييف أوتوماتيكي؛ شاشة SDA لمس 8 بوصات مع Apple CarPlay وAndroid Auto؛ مسند ذراع أمامي بمساحة و12 فولت؛ منفذا USB أماميان ومنفذا USB-C خلفيان و6 سماعات؛ وسائد جانبية للسائق والراكب وABS وكاميرا خلفية وASC وTPMS ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full specifications, ASX 4WD ML 2026MY on the Mitsubishi Saudi ASX page lists these items for this trim."
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",
@@ -405,7 +419,14 @@
           "evidence": "18'' Alloy wheel (Two Tone) & Tire Size 225/55R18"
         }
       },
-      "equipment": [],
+      "equipment": [
+        {
+          "value": "جنوط 18 بوصة سبائك بلونين وإطار 225/55 R18؛ مرايا بلون الهيكل قابلة للطي كهربائيًا بإشارات LED؛ دخول بدون مفتاح وسقف بانورامي وقضبان سقف؛ مقاعد جلد مع تعديل كهربائي لمقعد السائق؛ مقبض ناقل جلد ومقابض تغيير السرعة ومسند ذراع خلفي بحامل أكواب؛ DRL LED ومصابيح ضباب أمامية وخلفية؛ حساسات ركن خلفية وسبويلر خلفي؛ نوافذ بلمسة واحدة للسائق؛ عجلة قيادة جلدية بأزرار صوت وهاتف وأوامر صوتية ومثبت سرعة؛ تكييف أوتوماتيكي؛ شاشة SDA لمس 8 بوصات مع Apple CarPlay وAndroid Auto؛ مسند ذراع أمامي بمساحة و12 فولت؛ منفذا USB أماميان ومنفذا USB-C خلفيان و6 سماعات؛ وسائد جانبية للسائق والراكب وABS وكاميرا خلفية وASC وTPMS ومثبت سرعة",
+          "source_url": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Full specifications, ASX 4WD HL 2026MY on the Mitsubishi Saudi ASX page lists these items for this trim."
+        }
+      ],
       "unavailable": [],
       "not_recorded": [
         "acceleration_0_100_kph_s",

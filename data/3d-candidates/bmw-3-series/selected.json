@@ -89,15 +89,15 @@
     "0 unknown generation (year not stated)"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T21:10:09.790Z",
+  "selectedAt": "2026-12-13T21:11:13.648Z",
   "targetScore": 70,
   "targetMet": true,
   "candidatesConsidered": 12,
-  "candidatesRejected": 16,
+  "candidatesRejected": 17,
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
     "render: no studio or render wording",
-    "16 of 28 candidates rejected before scoring"
+    "17 of 29 candidates rejected before scoring"
   ]
 }

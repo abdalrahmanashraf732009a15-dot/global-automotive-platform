@@ -1,16 +1,18 @@
 {
   "brand": "chevrolet",
   "model": "tahoe",
-  "generatedAt": "2026-12-13T21:09:37Z",
+  "generatedAt": "2026-12-13T21:11:01Z",
   "queries": [
     "chevrolet tahoe",
     "chevrolet tahoe 2022",
     "chevrolet tahoe interior",
     "chevrolet tahoe z71",
-    "chevrolet tahoe 2021"
+    "chevrolet tahoe 2021",
+    "chevrolet tahoe 2023",
+    "tahoe rst 2022"
   ],
   "sourceNotes": {
-    "sketchfab": "5 downloadable models for \"chevrolet tahoe 2021\", enriched with /v3/models detail",
+    "sketchfab": "0 downloadable models for \"tahoe rst 2022\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
     "turbosquid": "no TurboSquid API key: searched for registration only, and selection stays on the free sources",
     "cgtrader": "no CGTrader OAuth credentials: searched for registration only, and selection stays on the free sources"
@@ -1060,5 +1062,5 @@
       "modelYearSource": "tags"
     }
   ],
-  "scoredAt": "2026-12-13T21:10:09.792Z"
+  "scoredAt": "2026-12-13T21:11:13.649Z"
 }

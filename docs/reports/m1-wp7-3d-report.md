@@ -138,10 +138,27 @@ unknown licences are refused before scoring, as is any price above zero.
 
 Two things a reviewer should see rather than infer:
 
-- **Three selections have no stated model year** (BMW, Chevrolet, Kia). Their authors publish no year
-  in the model name, tags or description, so generation match scores zero and the model still clears
-  70 on everything else. They are not claimed as current-generation: if the order's filter is read as
-  "a stated model year within 10 years", those three become gaps and the count is **6 of 9**.
+- **Accepted without a stated model year: BMW, Chevrolet and Kia.** Their authors publish no year in
+  the model name, tags or description, so generation match scores zero and each still clears 70 on
+  everything else. **6 of 9 match the order's filter literally; 3 need the reviewer's decision.** They
+  are not presented as current-generation.
+
+  A second, organised pass was run on those three brands before writing this: extra Sketchfab queries
+  (`bmw 330i 2021`, `bmw g20 2022`, `chevrolet tahoe 2023`, `tahoe rst 2022`, `kia sportage 2023`,
+  `kia sportage gt line 2022`, plus `... interior` variants) and a GLB download of every candidate
+  that carried a stated year. No candidate for those three brands has both a stated year inside 10
+  years and a score of 70 or more:
+
+  | brand     | best candidate with a stated year | year | why it does not clear 70                                          |
+  | --------- | --------------------------------- | ---: | ----------------------------------------------------------------- |
+  | BMW       | BMW 3 Series MK7 (G20) 2018       | 2018 | no interior node in the GLB: 60                                   |
+  | BMW       | 2021 BMW M430i Coupe              | 2021 | no interior node in the GLB: 61                                   |
+  | Chevrolet | 2021 Unmarked Chevrolet Tahoe Z71 | 2021 | interior found, but 51 of 76 primitives carry no UVs: mesh defect |
+  | Kia       | 2026 Kia Sportage                 | 2026 | no interior node in the GLB: 67, below the 70 minimum             |
+
+  So the choice is the reviewer's: keep the three unknown-year models (9 of 9 on score, 6 of 9 on the
+  literal filter), or drop them and record BMW, Chevrolet and Kia as gaps (6 of 9, M2 debt).
+
 - **Every interior above was verified by downloading the GLB** and reading its node and material
   names. A metadata claim alone scores nothing, which is why several candidates that name an interior
   in their title sit at 72 rather than 97.

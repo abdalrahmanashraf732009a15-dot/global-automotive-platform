@@ -1,10 +1,16 @@
 {
   "brand": "bmw",
   "model": "3-series",
-  "generatedAt": "2026-12-13T21:08:29Z",
-  "queries": ["bmw 3 series", "bmw 3 series 2023", "bmw 3 series interior"],
+  "generatedAt": "2026-12-13T21:10:58Z",
+  "queries": [
+    "bmw 3 series",
+    "bmw 3 series 2023",
+    "bmw 3 series interior",
+    "bmw 330i 2021",
+    "bmw g20 2022"
+  ],
   "sourceNotes": {
-    "sketchfab": "7 downloadable models for \"bmw 3 series interior\", enriched with /v3/models detail",
+    "sketchfab": "0 downloadable models for \"bmw g20 2022\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
     "turbosquid": "no TurboSquid API key: searched for registration only, and selection stays on the free sources",
     "cgtrader": "no CGTrader OAuth credentials: searched for registration only, and selection stays on the free sources"
@@ -1493,7 +1499,70 @@
       ],
       "rejected": false,
       "rejectionReason": null
+    },
+    {
+      "source": "sketchfab",
+      "url": "https://sketchfab.com/3d-models/none-e0b76d9753fc4f458248c96c79021fdb",
+      "title": "2006 BMW 330i",
+      "license": "CC-BY",
+      "licenseLabel": "CC Attribution",
+      "price": 0,
+      "hasInterior": false,
+      "hasMaterials": false,
+      "polygons": 293127,
+      "thumbnail": "https://media.sketchfab.com/models/e0b76d9753fc4f458248c96c79021fdb/thumbnails/b32da4aca6194edba34ff81c958da1c5/1d4e1bf74b7a44478544ac74af11e68c.jpeg",
+      "modelYear": 2006,
+      "modelYearSource": "title",
+      "hasWatermark": false,
+      "hasMeshDefects": false,
+      "isStudioRender": false,
+      "studioEvidence": "no studio or render wording",
+      "uid": "e0b76d9753fc4f458248c96c79021fdb",
+      "author": "tonielpro520",
+      "vertexCount": 156499,
+      "materialCount": 0,
+      "textureCount": 0,
+      "likeCount": 26,
+      "viewCount": 885,
+      "publishedAt": "2026-04-29T17:17:29.178695",
+      "tags": [
+        "bmw",
+        "2006",
+        "i",
+        "m",
+        "b",
+        "33",
+        "30",
+        "0",
+        "3",
+        "w",
+        "330",
+        "car",
+        "free",
+        "330i",
+        "30i",
+        "0i"
+      ],
+      "interiorEvidence": {
+        "source": "none",
+        "matches": []
+      },
+      "fetchedAt": "2026-12-13T21:10:57Z",
+      "score": 0,
+      "scoreRaw": 0,
+      "scoreBreakdown": {
+        "interior": 0,
+        "realism": 0,
+        "license": 0,
+        "free": 0,
+        "materials": 0,
+        "renderQuality": 0,
+        "generationMatch": 0
+      },
+      "scoreReasons": [],
+      "rejected": true,
+      "rejectionReason": "not a 3-series: the title and tags never name it"
     }
   ],
-  "scoredAt": "2026-12-13T21:10:09.790Z"
+  "scoredAt": "2026-12-13T21:11:13.647Z"
 }

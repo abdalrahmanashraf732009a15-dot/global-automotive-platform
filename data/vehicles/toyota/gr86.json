@@ -134,10 +134,154 @@
       ],
       "equipment": [
         {
+          "value": "محرك 2.4 لتر، 4 أسطوانات، 228 حصانًا عند 7,000 د/د و250 نيوتن متر عند 3,700 د/د",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "ناقل أوتوماتيكي 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "إطارات 215/40 R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "جنوط 18 بوصة سبائك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "استهلاك 13.4 كم/لتر بحسب الوكيل",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "كاميرا خلفية مع حساسات ركن خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamps"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مرايا جانبية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مقاعد رياضية بجلد وألتراسويد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "تدفئة للسائق والراكب الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "عجلة قيادة جلد 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "تنجيد أبواب ولوحة عدادات بألتراسويد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "شاشة لمس 8 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "نظام صوت 6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والركبة والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "EyeSight",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مثبت سرعة تكيفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "تحذير مغادرة المسار",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "إضاءة أمامية تكيفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مراقبة النقطة العمياء",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "دخول ذكي مع تشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "ضمان 3 سنوات أو 100,000 كم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 AT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
         }
       ]
     },
@@ -261,10 +405,166 @@
       ],
       "equipment": [
         {
+          "value": "محرك 2.4 لتر، 4 أسطوانات، 228 حصانًا عند 7,000 د/د و250 نيوتن متر عند 3,700 د/د",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "ناقل يدوي 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "ممتصات صدمات ZF Sachs",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "ملاقط فرامل حمراء Brembo",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "إطارات 215/40 R18",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "جنوط 18 بوصة سبائك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "استهلاك 12.2 كم/لتر بحسب الوكيل",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "كاميرا خلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
           "value": "مصابيح أمامية LED",
           "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
-          "retrieved_at": "2026-12-10",
-          "evidence": "LED Headlamps"
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مرايا جانبية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مقاعد رياضية بجلد وألتراسويد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "تدفئة للسائق والراكب الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "عجلة قيادة جلد 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "تنجيد أبواب ولوحة عدادات بألتراسويد",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "شاشة لمس 8 بوصات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "Apple CarPlay",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "نظام صوت 6 سماعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والركبة والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "EyeSight",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مثبت سرعة تكيفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "تحذير مغادرة المسار",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "إضاءة أمامية تكيفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "مراقبة النقطة العمياء",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "دخول ذكي مع تشغيل وإيقاف بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "نظام قيادة متكامل بثلاثة أوضاع",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
+        },
+        {
+          "value": "ضمان 3 سنوات أو 100,000 كم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia GR86 2026 specs — GR86 RS MT: Exterior / Interior / Audio & Infotainment / Convenience & Safety lists"
         }
       ]
     }

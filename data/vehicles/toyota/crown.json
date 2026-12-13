@@ -130,6 +130,188 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "محرك 2.5 لتر هجين، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ناقل E-CVT",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "إطارات 225/55 R19",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "جنوط 19 بوصة سبائك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "استهلاك 25.5 كم/لتر بحسب الوكيل",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مقاعد جلد فاخر كهربائية قابلة للضبط مع تهوية للسائق والراكب الأمامي وذاكرة لمقعد السائق",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شاشة معلومات 12.3 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مقعد خلفي منقسم 40:20:40 قابل للضبط مع مسند ذراع وحامل أكواب وتحكم باللمس",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "4 أوضاع قيادة (Normal وSport وEco وCustom)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مصابيح LED أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مرايا جانبية كهربائية بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "عجلة قيادة جلد 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مكيف أوتوماتيكي مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "إضاءة أرضية أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة بنظام ملاحة وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "نظام صوت JBL بـ11 سماعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "Toyota Safety Sense 3.0 (PCS وDRCC وLTA وLDA وAHS)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM مع تنبيه المرور الخلفي RCTA ومساعد الخروج الآمن SEA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "دخول ذكي وتشغيل بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "كاميرا محيطية بانورامية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شواحن USB مزدوجة أمامًا وخلفًا ومنفذ بيانات في الكونسول الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ستارة خلفية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "نظام اتصال طوارئ E-Call (غير مفعّل حاليًا لأسباب تنظيمية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ضمان 3 سنوات أو 100,000 كم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Premium: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        }
       ]
     },
     {
@@ -254,6 +436,230 @@
         "price_currency",
         "ground_clearance_mm",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "محرك 2.4 لتر تيربو هجين، 4 أسطوانات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "دفع كلي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ناقل أوتوماتيكي 6 سرعات",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "إطارات 225/45 R21",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "جنوط 21 بوصة سبائك",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "استهلاك 18 كم/لتر بحسب الوكيل",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ملاقط فرامل حمراء",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مقاعد جلد فاخر كهربائية قابلة للضبط مع تهوية للسائق والراكب الأمامي وذاكرة لمقعد السائق",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شاشة عدادات رقمية 12.3 بوصة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مقابض تغيير سرعة خلف عجلة القيادة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مقعد خلفي منقسم قابل للضبط مع مسند ذراع وحامل أكواب وتحكم باللمس",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "غالق أبواب ذكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "باب صندوق خلفي كهربائي بمستشعر رفس",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شاشة عرض أمامية HUD",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شاحن لاسلكي عمودي للهواتف",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "5 أوضاع قيادة (Normal وSport وEco وCustom وRear Comfort)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مصابيح LED أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مرايا جانبية كهربائية بإشارات انعطاف وطيّ تلقائي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "عجلة قيادة جلد 3 أذرع بمفاتيح تحكم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مكيف أوتوماتيكي مع مجرى خلفي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "إضاءة أرضية أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شاشة لمس 12.3 بوصة بنظام ملاحة وبلوتوث",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "Apple CarPlay لاسلكي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "نظام صوت JBL بـ11 سماعة",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "وسائد هوائية للسائق والراكب الأمامي والجانبية والستائرية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "Toyota Safety Sense 3.0 (PCS وDRCC وLTA وLDA وAHS)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM مع تنبيه المرور الخلفي RCTA ومساعد الخروج الآمن SEA",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "دخول ذكي وتشغيل بزر",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "كاميرا محيطية بانورامية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "سقف بانورامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "شواحن USB مزدوجة أمامًا وخلفًا ومنفذ بيانات في الكونسول الأمامي",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Brake Hold",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ستارة خلفية كهربائية",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "نظام اتصال طوارئ E-Call (غير مفعّل حاليًا لأسباب تنظيمية)",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        },
+        {
+          "value": "ضمان 3 سنوات أو 100,000 كم",
+          "source_url": "https://www.toyota.com.sa/en/vehicles/crown/crown-specs",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Toyota Saudi Arabia Crown 2027 specs — Majesta: Exterior / Interior / Audio & Entertainment / Safety & Convenience lists"
+        }
       ]
     }
   ],

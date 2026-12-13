@@ -12,7 +12,7 @@
    "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
   }
  ],
- "catalog_note": "رسم للهيكل العام؛ لا يحدد معدات الفئة. لم أدرج إصدار GR Sport إن ظهر في المصدر لاختلاف الواجهة.",
+ "catalog_note": "تسع فئات من صفحة الوكيل السعودي مع التجهيزات الكاملة لكل فئة. GXR1 وGXR2 بجنوط 18 بوصة، والباقي 20 بوصة؛ الارتفاع 1,905 مم لـGXR1 و1,945 للبقية. GXR-S HEV MAX هجين 3.5 لتر بقوة 457 حصانًا وعزم 790 نيوتن متر وخزان 98 لترًا واستهلاك 11.7 كم/لتر. الضمان 3 سنوات أو 100,000 كم. ملحقات الوكيل الاستهلاكية غير مدرجة.",
  "variants": [
   {
    "name": "GXR1",
@@ -160,118 +160,16 @@
    ],
    "equipment": [
     {
-     "value": "Rear Spoiler: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Spoiler: Available"
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ مصابيح ضباب أمامية LED؛ مصابيح ضباب أمامية بإطار أسود؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية بلون الهيكل بإشارات؛ مرايا بضم كهربائي؛ مقابض أبواب بلون الهيكل؛ عتب جانبي بغطاء بلون الهيكل؛ خطاف سحب مع حلقة؛ سبويلر خلفي؛ مقاعد قماش عالي الجودة؛ مقعد سائق كهربائي؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 8 بوصات؛ Apple CarPlay؛ 6 سماعات؛ دخول ذكي على الأبواب الأمامية؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ اختيار 3 أوضاع قيادة؛ مثبت سرعة؛ كاميرا خلفية؛ مرآة داخلية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مانع للسرقة (إيموبليزر)؛ نظام مراقبة ضغط الإطارات TPMS",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR1 block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
     },
     {
-     "value": "Center Lock Switch on Passenger Door: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Center Lock Switch on Passenger Door: Available"
-    },
-    {
-     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
-    },
-    {
-     "value": "Rear Seat Arm Rest With Cup Holder: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
-    },
-    {
-     "value": "Apple CarPlay: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Apple CarPlay: Available"
-    },
-    {
-     "value": "Digital Audio Broadcasting (DAB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Digital Audio Broadcasting (DAB): Available"
-    },
-    {
-     "value": "Engine Start/Stop Button: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Start/Stop Button: Available"
-    },
-    {
-     "value": "Engine Auto Stop/Start System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Auto Stop/Start System: Available"
-    },
-    {
-     "value": "Cruise Control: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cruise Control: Available"
-    },
-    {
-     "value": "Parking Support Brake (PKSB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Parking Support Brake (PKSB): Available"
-    },
-    {
-     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
-    },
-    {
-     "value": "Cool Box: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cool Box: Available"
-    },
-    {
-     "value": "VSC + ATRC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "VSC + ATRC: Available"
-    },
-    {
-     "value": "ABS, BA: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "ABS, BA: Available"
-    },
-    {
-     "value": "TSC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "TSC: Available"
-    },
-    {
-     "value": "Tire Pressure Monitoring System (TPMS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
-    },
-    {
-     "value": "Floor Mat: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Floor Mat: Available"
-    },
-    {
-     "value": "Premium Horn: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Premium Horn: Available"
-    },
-    {
-     "value": "Safety Pack: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Pack: Available"
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
     }
    ]
   },
@@ -421,142 +319,16 @@
    ],
    "equipment": [
     {
-     "value": "Headlamp Cleaner: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Headlamp Cleaner: Available"
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ مصابيح ضباب أمامية LED؛ مصابيح ضباب أمامية بإطار أسود؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية بلون الهيكل بإشارات؛ مرايا بضم تلقائي كهربائي؛ مقابض أبواب بلون الهيكل؛ عتب جانبي بغطاء بلون الهيكل؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف سوداء؛ مقاعد قماش عالي الجودة؛ مقعد سائق كهربائي؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد؛ أزرار على عجلة القيادة؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ إضاءة أرضية أمامية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة؛ نظام ملاحة؛ Apple CarPlay؛ 6 سماعات؛ منفذا USB للشحن في الصف الخلفي؛ سقف فتحة؛ دخول ذكي على الأبواب الأمامية؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ مثبت سرعة؛ كاميرا محيطية بأربع كاميرات؛ مرآة داخلية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ نظام مراقبة ضغط الإطارات TPMS",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR2 block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
     },
     {
-     "value": "Rear Spoiler: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Spoiler: Available"
-    },
-    {
-     "value": "Center Lock Switch on Passenger Door: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Center Lock Switch on Passenger Door: Available"
-    },
-    {
-     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
-    },
-    {
-     "value": "Rear Seat Arm Rest With Cup Holder: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
-    },
-    {
-     "value": "Navigation System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Navigation System: Available"
-    },
-    {
-     "value": "Apple CarPlay: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Apple CarPlay: Available"
-    },
-    {
-     "value": "Digital Audio Broadcasting (DAB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Digital Audio Broadcasting (DAB): Available"
-    },
-    {
-     "value": "Moon Roof: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Moon Roof: Available"
-    },
-    {
-     "value": "Engine Start/Stop Button: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Start/Stop Button: Available"
-    },
-    {
-     "value": "Engine Auto Stop/Start System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Auto Stop/Start System: Available"
-    },
-    {
-     "value": "Remote Engine Starter: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Remote Engine Starter: Available"
-    },
-    {
-     "value": "Cruise Control: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cruise Control: Available"
-    },
-    {
-     "value": "Parking Support Brake (PKSB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Parking Support Brake (PKSB): Available"
-    },
-    {
-     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
-    },
-    {
-     "value": "Cool Box: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cool Box: Available"
-    },
-    {
-     "value": "VSC + ATRC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "VSC + ATRC: Available"
-    },
-    {
-     "value": "ABS, BA: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "ABS, BA: Available"
-    },
-    {
-     "value": "TSC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "TSC: Available"
-    },
-    {
-     "value": "Tire Pressure Monitoring System (TPMS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
-    },
-    {
-     "value": "Floor Mat: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Floor Mat: Available"
-    },
-    {
-     "value": "Premium Horn: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Premium Horn: Available"
-    },
-    {
-     "value": "Safety Pack: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Pack: Available"
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
     }
    ]
   },
@@ -706,208 +478,16 @@
    ],
    "equipment": [
     {
-     "value": "Headlamp Cleaner: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Headlamp Cleaner: Available"
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ مصابيح ضباب أمامية LED؛ مصابيح ضباب أمامية بلمسة كروم؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية بلون الهيكل بإشارات؛ مرايا بضم تلقائي كهربائي؛ مقابض أبواب بلون الهيكل؛ حليات جانبية كروم؛ عتب جانبي بغطاء بلون الهيكل؛ واقي عتب كروم على المصد الخلفي؛ لمسة كروم على المصد الخلفي؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف فضية مدمجة؛ مقاعد قماش عالي الجودة؛ مقعد سائق كهربائي؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ إضاءة أرضية أمامية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة؛ نظام ملاحة؛ Apple CarPlay؛ 6 سماعات؛ منافذ USB للصفوف الثلاثة؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ كاميرا محيطية بأربع كاميرات؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ شاحن هاتف لاسلكي؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ إضاءة على الأبواب الأمامية بشعار Land Cruiser؛ باب خلفي كهربائي؛ إضاءة تحت غطاء المحرك؛ إضاءة للباب الخلفي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ منفاخ إطارات مدمج",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR3 block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
     },
     {
-     "value": "Rear Spoiler: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Spoiler: Available"
-    },
-    {
-     "value": "Center Lock Switch on Passenger Door: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Center Lock Switch on Passenger Door: Available"
-    },
-    {
-     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
-    },
-    {
-     "value": "Rear Seat Arm Rest With Cup Holder: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
-    },
-    {
-     "value": "Navigation System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Navigation System: Available"
-    },
-    {
-     "value": "Apple CarPlay: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Apple CarPlay: Available"
-    },
-    {
-     "value": "Digital Audio Broadcasting (DAB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Digital Audio Broadcasting (DAB): Available"
-    },
-    {
-     "value": "Moon Roof: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Moon Roof: Available"
-    },
-    {
-     "value": "Engine Start/Stop Button: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Start/Stop Button: Available"
-    },
-    {
-     "value": "Engine Auto Stop/Start System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Auto Stop/Start System: Available"
-    },
-    {
-     "value": "Remote Engine Starter: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Remote Engine Starter: Available"
-    },
-    {
-     "value": "Cruise Control: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cruise Control: Available"
-    },
-    {
-     "value": "Toyota Safety Sense (TSS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Toyota Safety Sense (TSS): Available"
-    },
-    {
-     "value": "Adaptive Cruise Control (ACC): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Adaptive Cruise Control (ACC): Available"
-    },
-    {
-     "value": "Pre Collision System (PCS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Pre Collision System (PCS): Available"
-    },
-    {
-     "value": "- Lane Departure Alert (LDA): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "- Lane Departure Alert (LDA): Available"
-    },
-    {
-     "value": "- Automatic High Beam (AHB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "- Automatic High Beam (AHB): Available"
-    },
-    {
-     "value": "Parking Support Brake (PKSB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Parking Support Brake (PKSB): Available"
-    },
-    {
-     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
-    },
-    {
-     "value": "Cool Box: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cool Box: Available"
-    },
-    {
-     "value": "Crawl Control: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Crawl Control: Available"
-    },
-    {
-     "value": "Turn Assist: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Turn Assist: Available"
-    },
-    {
-     "value": "Tonneau Cover: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tonneau Cover: Available"
-    },
-    {
-     "value": "Under Bonnet Light: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Under Bonnet Light: Available"
-    },
-    {
-     "value": "LED Back Door Lamp \"Tailgate Lamp\": Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "LED Back Door Lamp \"Tailgate Lamp\": Available"
-    },
-    {
-     "value": "VSC + ATRC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "VSC + ATRC: Available"
-    },
-    {
-     "value": "ABS, BA: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "ABS, BA: Available"
-    },
-    {
-     "value": "TSC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "TSC: Available"
-    },
-    {
-     "value": "Powered Back Door: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Powered Back Door: Available"
-    },
-    {
-     "value": "Tire Pressure Monitoring System (TPMS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
-    },
-    {
-     "value": "Floor Mat: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Floor Mat: Available"
-    },
-    {
-     "value": "Premium Horn: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Premium Horn: Available"
-    },
-    {
-     "value": "Safety Pack: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Pack: Available"
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
     }
    ]
   },
@@ -1057,220 +637,16 @@
    ],
    "equipment": [
     {
-     "value": "Headlamp Cleaner: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Headlamp Cleaner: Available"
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ مصابيح ضباب أمامية LED؛ مصابيح ضباب أمامية بلمسة كروم؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية بلون الهيكل بإشارات؛ مرايا بضم تلقائي كهربائي؛ مقابض أبواب بلون الهيكل؛ حليات جانبية كروم؛ واقي عتب كروم على المصد الخلفي؛ لمسة كروم على المصد الخلفي؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف فضية مدمجة؛ مقاعد جلد؛ مقاعد أمامية كهربائية للسائق والراكب؛ تهوية المقاعد الأمامية؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد وخشب؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ مقبض ناقل حركة جلد؛ تشطيبات خشبية داخلية؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ إضاءة أرضية أمامية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة؛ نظام ملاحة؛ Apple CarPlay؛ 6 سماعات؛ منافذ USB للصفوف الثلاثة؛ نظام ترفيه للمقاعد الخلفية بشاشتين وسماعتين؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ كاميرا محيطية بأربع كاميرات؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ شاحن هاتف لاسلكي؛ إضاءة على الأبواب الأمامية بشعار Land Cruiser؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ اختيار وضع التضاريس؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ باب خلفي كهربائي؛ إضاءة تحت غطاء المحرك؛ إضاءة للباب الخلفي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ منفاخ إطارات مدمج",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR4 block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
     },
     {
-     "value": "Rear Spoiler: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Spoiler: Available"
-    },
-    {
-     "value": "Leather Shift Knob: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Leather Shift Knob: Available"
-    },
-    {
-     "value": "Wooden Interior: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Wooden Interior: Available"
-    },
-    {
-     "value": "Center Lock Switch on Passenger Door: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Center Lock Switch on Passenger Door: Available"
-    },
-    {
-     "value": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Adjustable Sun Visor with Illuminated Vanity Mirror: Available"
-    },
-    {
-     "value": "Rear Seat Arm Rest With Cup Holder: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Rear Seat Arm Rest With Cup Holder: Available"
-    },
-    {
-     "value": "Navigation System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Navigation System: Available"
-    },
-    {
-     "value": "Apple CarPlay: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Apple CarPlay: Available"
-    },
-    {
-     "value": "Digital Audio Broadcasting (DAB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Digital Audio Broadcasting (DAB): Available"
-    },
-    {
-     "value": "Moon Roof: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Moon Roof: Available"
-    },
-    {
-     "value": "Engine Start/Stop Button: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Start/Stop Button: Available"
-    },
-    {
-     "value": "Engine Auto Stop/Start System: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Engine Auto Stop/Start System: Available"
-    },
-    {
-     "value": "Remote Engine Starter: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Remote Engine Starter: Available"
-    },
-    {
-     "value": "Cruise Control: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cruise Control: Available"
-    },
-    {
-     "value": "Toyota Safety Sense (TSS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Toyota Safety Sense (TSS): Available"
-    },
-    {
-     "value": "Adaptive Cruise Control (ACC): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Adaptive Cruise Control (ACC): Available"
-    },
-    {
-     "value": "Pre Collision System (PCS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Pre Collision System (PCS): Available"
-    },
-    {
-     "value": "- Lane Departure Alert (LDA): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "- Lane Departure Alert (LDA): Available"
-    },
-    {
-     "value": "- Automatic High Beam (AHB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "- Automatic High Beam (AHB): Available"
-    },
-    {
-     "value": "Parking Support Brake (PKSB): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Parking Support Brake (PKSB): Available"
-    },
-    {
-     "value": "Mirrors with Electro Chromic (EC) Feature: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Mirrors with Electro Chromic (EC) Feature: Available"
-    },
-    {
-     "value": "Cool Box: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Cool Box: Available"
-    },
-    {
-     "value": "Crawl Control: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Crawl Control: Available"
-    },
-    {
-     "value": "Turn Assist: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Turn Assist: Available"
-    },
-    {
-     "value": "Multi-Terrain Select: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Multi-Terrain Select: Available"
-    },
-    {
-     "value": "Under Bonnet Light: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Under Bonnet Light: Available"
-    },
-    {
-     "value": "LED Back Door Lamp \"Tailgate Lamp\": Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "LED Back Door Lamp \"Tailgate Lamp\": Available"
-    },
-    {
-     "value": "VSC + ATRC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "VSC + ATRC: Available"
-    },
-    {
-     "value": "ABS, BA: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "ABS, BA: Available"
-    },
-    {
-     "value": "TSC: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "TSC: Available"
-    },
-    {
-     "value": "Powered Back Door: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Powered Back Door: Available"
-    },
-    {
-     "value": "Tire Pressure Monitoring System (TPMS): Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Tire Pressure Monitoring System (TPMS): Available"
-    },
-    {
-     "value": "Floor Mat: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Floor Mat: Available"
-    },
-    {
-     "value": "Premium Horn: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Premium Horn: Available"
-    },
-    {
-     "value": "Safety Pack: Available",
-     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-     "retrieved_at": "2026-12-11",
-     "evidence": "Safety Pack: Available"
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
     }
    ]
   },
@@ -1390,6 +766,20 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ مصابيح ضباب أمامية LED؛ مصابيح ضباب أمامية بلمسة كروم؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية بلون الهيكل بإشارات؛ مرايا بضم تلقائي كهربائي؛ مقابض أبواب بلون الهيكل؛ حليات جانبية كروم؛ واقي عتب كروم على المصد الخلفي؛ لمسة كروم على المصد الخلفي؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف فضية مدمجة؛ مقاعد جلد؛ مقاعد أمامية كهربائية للسائق والراكب؛ تهوية المقاعد الأمامية؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد وخشب؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ مقبض ناقل حركة جلد؛ تشطيبات خشبية داخلية؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ إضاءة أرضية أمامية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة؛ نظام ملاحة؛ Apple CarPlay؛ 6 سماعات؛ منافذ USB للصفوف الثلاثة؛ نظام ترفيه للمقاعد الخلفية بشاشتين وسماعتين؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ كاميرا محيطية بأربع كاميرات؛ مراقبة النقطة العمياء BSM؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ شاحن هاتف لاسلكي؛ إضاءة على الأبواب الأمامية بشعار LC؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ اختيار وضع التضاريس؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ باب خلفي كهربائي؛ إضاءة تحت غطاء المحرك؛ إضاءة للباب الخلفي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ سبويلر خلفي بضوء فرامل؛ منفاخ إطارات مدمج",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR-S block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
+    },
+    {
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+    }
    ]
   },
   {
@@ -1508,6 +898,20 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ إضاءة نهارية في الشبك الأمامي؛ مصابيح ضباب أمامية LED؛ حزمة هيكل Modellista؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية كروم بإشارات؛ مرايا بضم تلقائي كهربائي؛ إشارات تتابعية في المرايا الجانبية؛ مقابض أبواب بلون الهيكل؛ حليات جانبية كروم؛ واقي عتب كروم على المصد الخلفي؛ خطاف سحب؛ سبويلر خلفي بضوء فرامل؛ قضبان سقف فضية مدمجة؛ إضاءة للباب الخلفي بلونين؛ مقاعد جلد؛ مقاعد أمامية كهربائية للسائق والراكب؛ تهوية المقاعد الأمامية؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد وخشب؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ مقبض ناقل حركة جلد؛ تشطيبات خشبية داخلية؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ إضاءة أرضية أمامية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة؛ نظام ملاحة؛ Apple CarPlay؛ 6 سماعات؛ منافذ USB للصفوف الثلاثة؛ نظام ترفيه للمقاعد الخلفية بشاشتين وسماعتين؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ كاميرا محيطية بأربع كاميرات؛ مراقبة النقطة العمياء BSM؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ شاحن هاتف لاسلكي؛ إضاءة على الأبواب الأمامية بشعار Land Cruiser؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ اختيار وضع التضاريس؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ باب خلفي كهربائي؛ إضاءة تحت غطاء المحرك؛ إضاءة للباب الخلفي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ منفاخ إطارات مدمج",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR-J block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
+    },
+    {
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+    }
    ]
   },
   {
@@ -1626,6 +1030,20 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ أقفال تفاضلية أمامية ومركزية وخلفية؛ مصابيح LED إسقاطية بضبط مستوى تلقائي؛ إضاءة نهارية LED؛ إشارات تتابعية أمامية؛ مصابيح ضباب أمامية بلمسة كروم؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية كروم بإشارات؛ مرايا بضم تلقائي كهربائي؛ مرايا جانبية تنزل مع الرجوع للخلف؛ إضاءة أرضية من المرايا الجانبية؛ إطار نوافذ كروم؛ مقابض أبواب بلون الهيكل؛ حليات جانبية كروم بلون الهيكل؛ عتب جانبي بغطاء ملون وإضاءة أرضية؛ واقي عتب كروم على المصد الخلفي؛ لمسات كروم على المصدين الأمامي والخلفي؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف فضية مدمجة؛ مقاعد جلد فاخر؛ مقاعد أمامية كهربائية بذاكرة للسائق؛ تهوية للصفين الأول والثاني وتدفئة أمامية؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية كاملة 12.3 بوصة؛ عجلة قيادة جلد وخشب؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ عجلة قيادة كهربائية التعديل (إمالة وتلسكوب) بذاكرة؛ مقبض ناقل حركة جلد؛ تشطيبات خشبية داخلية؛ تكييف أوتوماتيكي أمامي وخلفي بأربع مناطق مستقلة؛ إضاءة أرضية أمامية وخلفية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة (EMV)؛ نظام ملاحة؛ Apple CarPlay؛ نظام صوت JBL بـ14 سماعة؛ منافذ USB للصفوف الثلاثة؛ منافذ HDMI أمامية وخلفية؛ نظام ترفيه للمقاعد الخلفية بشاشتين وسماعتين؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ مساعد تتبع الحارة LTA؛ نظام ضوء عالٍ تكيفي AHS؛ تحذير المرور الخلفي RCTA؛ كشف المشاة خلف السيارة RCD؛ مراقبة النقطة العمياء BSM؛ مساعد الخروج الآمن SEA؛ فرملة دعم الركن PKSB؛ كاميرا محيطية بأربع كاميرات؛ غسّال الكاميرا الخلفية؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ حساس مطر؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ شاحن هاتف لاسلكي؛ حساسات ركن أمامية وخلفية؛ إضاءة تنبيه على الأبواب الأمامية والخلفية؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ اختيار وضع التضاريس؛ شاشة مراقبة التضاريس؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ إضاءة تحت غطاء المحرك؛ إضاءة للباب الخلفي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ طيّ كهربائي لمقاعد الصف الثالث؛ باب خلفي كهربائي؛ وسائد أمامية ورُكب وجانبية للصفين الأول والثاني وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ منفاخ إطارات مدمج",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, VX block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
+    },
+    {
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+    }
    ]
   },
   {
@@ -1744,6 +1162,20 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وتفاضلي خلفي محدود الانزلاق LSD؛ مصابيح LED إسقاطية بضبط مستوى تلقائي؛ إضاءة نهارية LED؛ إشارات تتابعية أمامية وخلفية؛ مصابيح ضباب أمامية LED؛ مصابيح ضباب أمامية بلمسة كروم؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية كروم بإشارات؛ مرايا بضم تلقائي كهربائي؛ مرايا جانبية تنزل مع الرجوع للخلف؛ إضاءة أرضية من المرايا الجانبية؛ إطار نوافذ كروم؛ مقابض أبواب بلمسة كروم؛ حليات جانبية كروم بلون الهيكل؛ عتب جانبي مضيء بطلاء معدني وإضاءة ترحيب أرضية؛ واقي عتب كروم على المصد الخلفي؛ لمسات كروم على المصدين الأمامي والخلفي؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف فضية مدمجة؛ مقاعد جلد فاخر؛ مقاعد أمامية كهربائية بذاكرة للسائق؛ نظام دخول وخروج سهل كهربائي؛ تهوية وتدفئة لمقاعد الصفين الأول والثاني؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية كاملة 12.3 بوصة؛ عجلة قيادة جلد وخشب؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ عجلة قيادة كهربائية التعديل (إمالة وتلسكوب) بذاكرة؛ مقبض ناقل حركة جلد؛ تشطيبات خشبية داخلية؛ تكييف أوتوماتيكي أمامي وخلفي بأربع مناطق مستقلة؛ إضاءة أرضية أمامية وخلفية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة (EMV)؛ نظام ملاحة؛ Apple CarPlay؛ نظام صوت JBL بـ14 سماعة؛ منافذ USB للصفوف الثلاثة؛ منافذ HDMI أمامية وخلفية؛ نظام ترفيه للمقاعد الخلفية بشاشتين وسماعتين؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 5 أوضاع قيادة مع تخصيص؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ مساعد تتبع الحارة LTA؛ نظام ضوء عالٍ تكيفي AHS؛ تحذير المرور الخلفي RCTA؛ كشف المشاة خلف السيارة RCD؛ مراقبة النقطة العمياء BSM؛ مساعد الخروج الآمن SEA؛ فرملة دعم الركن PKSB؛ تعليق متغير التخميد AVS؛ شاشة عرض على الزجاج HUD؛ كاميرا محيطية بأربع كاميرات؛ غسّال الكاميرا الخلفية؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ حساس مطر؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ شاحن هاتف لاسلكي؛ حساسات ركن أمامية وخلفية؛ إضاءة تنبيه على الأبواب الأمامية والخلفية؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ اختيار وضع التضاريس؛ شاشة مراقبة التضاريس؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ إضاءة تحت غطاء المحرك؛ إضاءة للباب الخلفي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ طيّ كهربائي لمقاعد الصف الثالث؛ باب خلفي كهربائي بحساس ركلة؛ وسائد أمامية ورُكب وجانبية للصفين الأول والثاني وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ منفاخ إطارات مدمج",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, VX-R block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
+    },
+    {
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+    }
    ]
   },
   {
@@ -1862,6 +1294,20 @@
     "wheel_size_in",
     "ground_clearance_mm",
     "battery_kwh"
+   ],
+   "equipment": [
+    {
+     "value": "دفع رباعي دائم مع علبة نقل عالي/منخفض؛ قفل تفاضلي مركزي وخلفي؛ مصابيح LED أمامية بضبط مستوى يدوي؛ إضاءة نهارية LED؛ مصابيح ضباب أمامية LED؛ غسّال مصابيح؛ شبك أمامي بلون كروم وفضي؛ مرايا خارجية كهربائية بلون الهيكل بإشارات؛ مرايا بضم تلقائي كهربائي؛ مقابض أبواب بلون الهيكل؛ حليات جانبية كروم داكن؛ واقي عتب كروم على المصد الخلفي؛ خطاف سحب؛ سبويلر خلفي؛ قضبان سقف فضية مدمجة؛ مقاعد جلد؛ مقاعد أمامية كهربائية للسائق والراكب؛ تهوية المقاعد الأمامية؛ ألواح عتب مضيئة للأبواب الأمامية والخلفية؛ عدادات رقمية 7 بوصات؛ عجلة قيادة جلد وخشب؛ أزرار على عجلة القيادة بمفتاح أوامر صوتية؛ مقبض ناقل حركة جلد؛ تشطيبات خشبية داخلية؛ تكييف أمامي أوتوماتيكي بتحكم مستقل؛ تكييف خلفي أوتوماتيكي (تبريد فقط)؛ إضاءة أرضية أمامية؛ مفتاح قفل مركزي على باب الراكب؛ شماسة قابلة للتعديل بمرآة مضيئة؛ مسند ذراع خلفي بحامل أكواب؛ شاشة وسائط مدمجة 12.3 بوصة؛ نظام ملاحة؛ Apple CarPlay؛ 6 سماعات؛ منافذ USB للصفوف الثلاثة؛ نظام ترفيه للمقاعد الخلفية بشاشتين وسماعتين؛ سقف فتحة؛ دخول ذكي على كل الأبواب؛ زر تشغيل وإيقاف المحرك؛ إيقاف وتشغيل المحرك تلقائيًا؛ تشغيل المحرك عن بعد؛ اختيار 3 أوضاع قيادة؛ حزمة Toyota Safety Sense؛ مثبت سرعة تكيفي ACC؛ نظام ما قبل التصادم PCS؛ تحذير مغادرة الحارة LDA؛ ضوء عالٍ أوتوماتيكي AHB؛ كاميرا محيطية بأربع كاميرات؛ مراقبة النقطة العمياء BSM؛ مرآة داخلية وخارجية بتعتيم إلكتروني؛ صندوق تبريد؛ مخرج كهرباء 220 فولت؛ فرملة دعم الركن PKSB؛ حساسات ركن أمامية وخلفية؛ شاحن هاتف لاسلكي؛ نظام الزحف Crawl Control؛ مساعد الدوران Turn Assist؛ اختيار وضع التضاريس؛ مساعدة الصعود والنزول HAC/DAC؛ نظام مانع للسرقة (إيموبليزر وإنذار)؛ باب خلفي كهربائي؛ VSC وA-TRC؛ ABS وBA؛ مساعدة صعود المرتفعات HAC؛ تحكم في الجر TSC؛ وسائد أمامية ورُكب وجانبية وستائرية؛ نظام مراقبة ضغط الإطارات TPMS؛ سبويلر خلفي بضوء فرامل",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Toyota Saudi Arabia Land Cruiser full specs page, GXR-S HEV MAX block: feature list under Exterior, Interior, Audio & Entertainment and Safety & Convenience, translated to Arabic and consolidated into one item, replacing the earlier per-item 'X: Available' rows read from the full-specs tab. Dealer-installed consumables (floor mats, prayer mat, owner manual, fire extinguisher, fuel sticker, safety pack, premium horn, separate tire inflator, DVR) are excluded."
+    },
+    {
+     "value": "ضمان 3 سنوات أو 100,000 كم أيهما أقرب",
+     "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+     "retrieved_at": "2026-12-13",
+     "evidence": "Page footnote: 3 Gregorian Years or 100,000 KM, whichever comes first."
+    }
    ]
   }
  ],

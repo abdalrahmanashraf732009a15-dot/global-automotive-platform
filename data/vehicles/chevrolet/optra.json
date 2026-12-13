@@ -18,7 +18,7 @@
       "publisher_type": "official market owner manual"
     }
   ],
-  "catalog_note": null,
+  "catalog_note": " The brochure specification table gives two columns, LS and LT, with the same mechanical data and a different equipment list.",
   "variants": [
     {
       "name": "LS",
@@ -165,6 +165,14 @@
         "price_max",
         "price_currency",
         "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "وسادتا هوائية أماميتان؛ ABS وEBD وESC وTC وHHC وHBA وHAZ؛ TPMS وISOFIX؛ نظام ضد السرقة وإيموبليزر؛ كاميرا خلفية وحساسات ركن خلفية؛ شاشة لمس 8 بوصات مع Android Auto وApple CarPlay ومنفذي USB أمامي وخلفي؛ شاشة عدادات TFT 3.5 بوصة؛ عجلة قيادة متعددة الوظائف؛ مقاعد بتعديل يدوي 4 اتجاهات؛ مسند ذراع أمامي وحاملات أكواب؛ زجاج خصوصية خلفي ومصابيح خلفية LED وضباب خلفي وفتحة عادم مزخرفة وهوائي زعنفة؛ مرايا وعجلة قيادة كهربائية؛ نوافذ تُفتح عن بعد",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure SPECIFICATIONS table, LS column, lists these items."
+        }
       ]
     },
     {
@@ -319,6 +327,12 @@
           "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
           "retrieved_at": "2026-12-10",
           "evidence": "LED Daytime Running Light LED ‫ﻛﺸﺎﻓﺎت اﻹﺿﺎءة اﻟﻨﻬﺎرﻳﺔ ﺑﺘﻘﻨﻴﺔ اﻟـ‬"
+        },
+        {
+          "value": "وسادتا هوائية أماميتان؛ ABS وEBD وESC وTC وHHC وHBA وHAZ؛ TPMS وISOFIX؛ نظام ضد السرقة وإيموبليزر؛ كاميرا خلفية وحساسات ركن خلفية؛ شاشة لمس 8 بوصات مع Android Auto وApple CarPlay ومنفذي USB أمامي وخلفي؛ شاشة عدادات TFT 3.5 بوصة؛ عجلة قيادة متعددة الوظائف؛ مقاعد بتعديل يدوي 4 اتجاهات؛ مسند ذراع أمامي وحاملات أكواب؛ زجاج خصوصية خلفي ومصابيح خلفية LED وضباب خلفي وفتحة عادم مزخرفة وهوائي زعنفة؛ مرايا وعجلة قيادة كهربائية؛ نوافذ تُفتح عن بعد؛ إضاءة نهارية LED ومصابيح ضباب أمامية بتوجيه؛ مقاعد قماش رمادي وأسود بلونين؛ مقاعد خلفية قابلة للطي 60/40؛ تكييف إلكتروني",
+          "source_url": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+          "retrieved_at": "2026-12-13",
+          "evidence": "Brochure SPECIFICATIONS table, LT column, lists these items."
         }
       ]
     }

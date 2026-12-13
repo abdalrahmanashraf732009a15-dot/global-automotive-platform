@@ -780,6 +780,141 @@
         ]
       }
     },
+    "/vdv/configurations/{id}": {
+      "get": {
+        "operationId": "VdvController_getStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vdv"
+        ]
+      }
+    },
+    "/vdv/configurations/{id}/audit": {
+      "get": {
+        "operationId": "VdvController_getAudit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerificationAuditEntry"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vdv"
+        ]
+      }
+    },
     "/media": {
       "post": {
         "operationId": "MediaController_upload",
@@ -1937,6 +2072,124 @@
           "drivetrain",
           "sources",
           "media"
+        ]
+      },
+      "VerificationStatusResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "in_review",
+              "verified",
+              "rejected",
+              "deprecated"
+            ]
+          },
+          "verified_by": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "latest_audit": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VerificationAuditEntry"
+              },
+              {
+                "type": "object",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ],
+            "description": "Latest audit entry, if any"
+          }
+        },
+        "required": [
+          "id",
+          "verification_status",
+          "verified_by",
+          "verified_at",
+          "latest_audit"
+        ]
+      },
+      "VerificationAuditEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Audit sequence ID, serialized as text"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "record_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "old_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "in_review",
+              "verified",
+              "rejected",
+              "deprecated",
+              null
+            ],
+            "nullable": true
+          },
+          "new_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "in_review",
+              "verified",
+              "rejected",
+              "deprecated"
+            ]
+          },
+          "confidence_level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          },
+          "reviewer": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "table_name",
+          "record_id",
+          "old_status",
+          "new_status",
+          "confidence_level",
+          "reviewer",
+          "reason",
+          "at"
         ]
       },
       "MediaUploadResponse": {

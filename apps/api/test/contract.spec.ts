@@ -209,6 +209,16 @@ describe('API contract vs docs/api/openapi.json', () => {
     const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
 
+    const absent = randomUUID();
+    for (const suffix of ['', '/audit']) {
+      const vdvPath = `/vdv/configurations/{id}${suffix}`;
+      const read = (id: string) => request(http).get(`/vdv/configurations/${id}${suffix}`);
+      check('GET', vdvPath, 200, (await read(vid).set(bearer(userTok)).expect(200)).body);
+      check('GET', vdvPath, 401, (await read(vid).expect(401)).body);
+      check('GET', vdvPath, 400, (await read('not-a-uuid').set(bearer(userTok)).expect(400)).body);
+      check('GET', vdvPath, 404, (await read(absent).set(bearer(userTok)).expect(404)).body);
+    }
+
     // Stage 04 criterion 3: the studio's named camera views, interior included.
     const presets = await request(http)
       .get(`/studio/models/${presetModelId}/camera-presets`)

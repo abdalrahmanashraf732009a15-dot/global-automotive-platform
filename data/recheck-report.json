@@ -774,7 +774,7 @@
       "score": 0,
       "modelYear": null,
       "filterState": "rejected",
-      "rejectionReason": "image watermark: watermark \"HUM3D\" detected in thumbnail via OCR (plate reads \"um3d\")",
+      "rejectionReason": "image watermark: watermark 'UM3D' detected via OCR (plate reads \"um3d\"; log: docs/reports/evidence/wp7/ocr-bmw-hum3d.log)",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/d66ebd8f1a3e4b4f93ce7d6c210c8125.jpg",
       "imageVerdict": "rejected:watermark",
       "selectedByPipeline": false,

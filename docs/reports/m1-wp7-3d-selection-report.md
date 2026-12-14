@@ -89,3 +89,15 @@ M2 expansion brands: **Mazda, Subaru, Volvo**, on the same rules.
 - **Mesh defects** — missing positions or broken indices always refuse; more than a quarter of primitives without normals or more than half without UVs refuse.
 - **Generation** — a year stated in the model's own name, or else in its tags: five years or newer full, five to ten half, older than ten refuses.
 - **Clay** — saturation under 2.0, or saturation under 3.0 with a colour spread under 5.0.
+
+### Clay rule: documented edge case
+
+The saturation threshold is **2.0 and it stays there**. No threshold was moved to change a
+model's verdict: the images are measured first and the rule is applied to the measurements
+afterwards.
+
+The band between **3.0 and 5.0** is an edge case, not a decision point: a preview there is
+neither clearly clay nor clearly a coloured render, so it is recorded as measured and left to
+the reviewer rather than rounded into a verdict. The Hyundai Tucson preview sits at 1.92,
+below the fixed threshold; the Lexus RX500h at 26.94 and the Honda at 71.79 are nowhere near
+the boundary.

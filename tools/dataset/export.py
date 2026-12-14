@@ -5,15 +5,89 @@ Reads data/vehicles/**/*.json; writes data/export/ and data/COVERAGE.md.
 """
 import csv
 import json
+import os
+import re
+import subprocess
 import sys
+import time
+import zipfile
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import FIELDS, RETRIEVED_AT, format_dataset  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def build_epoch() -> int:
+    """The timestamp the export stamps into the workbook.
+
+    Reproducible builds read SOURCE_DATE_EPOCH; when it is not set the commit time of the
+    working tree is used, so two runs on the same checkout produce the same bytes and a
+    rebuild after a commit produces a different, still deterministic, file.
+    """
+    from_env = os.environ.get("SOURCE_DATE_EPOCH")
+    if from_env:
+        try:
+            return int(from_env)
+        except ValueError:
+            raise SystemExit(f"SOURCE_DATE_EPOCH must be an integer, got {from_env!r}")
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%ct"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        raise SystemExit(
+            "no SOURCE_DATE_EPOCH and no git history: refusing to stamp the export with the wall clock"
+        )
+    value = out.stdout.strip()
+    if not value.isdigit():
+        raise SystemExit(f"git log did not return a commit timestamp: {value!r}")
+    return int(value)
+
+
+BUILD_EPOCH = build_epoch()
+
+
+def normalise_zip(path: Path, epoch: int) -> None:
+    """Rewrite an xlsx so its zip container is byte-identical between runs.
+
+    openpyxl stamps every entry with the current time, so the same content produced two
+    different files. The entries keep their order and bytes; only the timestamps and the
+    fixed attributes are replaced, which is what a reproducible archive needs.
+    """
+    stamp = time.gmtime(epoch)[:6]
+    iso = datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with zipfile.ZipFile(path) as src:
+        entries = [(info, src.read(info.filename)) for info in src.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as dst:
+        for info, data in entries:
+            if info.filename == "docProps/core.xml":
+                # openpyxl stamps dcterms:modified with the wall clock while saving, which
+                # would defeat the fixed properties; pin it to the build epoch as well.
+                text = data.decode("utf-8")
+                text = re.sub(
+                    r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
+                    rf"\g<1>{iso}\g<2>",
+                    text,
+                )
+                text = re.sub(
+                    r"(<dcterms:created[^>]*>)[^<]*(</dcterms:created>)",
+                    rf"\g<1>{iso}\g<2>",
+                    text,
+                )
+                data = text.encode("utf-8")
+            fixed = zipfile.ZipInfo(info.filename, date_time=stamp)
+            fixed.compress_type = zipfile.ZIP_DEFLATED
+            fixed.external_attr = 0o644 << 16
+            fixed.create_system = 0
+            dst.writestr(fixed, data)
 files = sorted((ROOT / "data" / "vehicles").glob("*/*.json"))
 models = [json.loads(f.read_text(encoding="utf-8")) for f in files]
 
@@ -170,12 +244,14 @@ try:
     from openpyxl.utils import get_column_letter
 
     wb = Workbook()
-    # fixed document properties, so the workbook does not carry a build timestamp in its
-    # metadata; the zip entry timestamps still differ, so the file is not byte-identical
+    # fixed document properties and a normalised zip container, so two runs on the same
+    # checkout produce byte-identical files
     wb.properties.creator = "tools/dataset/export.py"
     wb.properties.lastModifiedBy = "tools/dataset/export.py"
-    wb.properties.created = datetime(2026, 12, 4)
-    wb.properties.modified = datetime(2026, 12, 4)
+    # Built from SOURCE_DATE_EPOCH (or the commit time), so the workbook carries a stable
+    # timestamp instead of the moment it happened to be built.
+    wb.properties.created = datetime.fromtimestamp(BUILD_EPOCH, tz=timezone.utc).replace(tzinfo=None)
+    wb.properties.modified = datetime.fromtimestamp(BUILD_EPOCH, tz=timezone.utc).replace(tzinfo=None)
     ws = wb.active
     ws.title = "Read me"
     for row in [
@@ -231,6 +307,7 @@ try:
     sheet("Fields", ["make", "model", "market", "variant", "field", "value", "unit", "source_url", "retrieved_at", "evidence"], frows, {"variant": 40, "source_url": 60, "evidence": 70})
     sheet("Coverage", ["field", "variants_with_value", "variants_total", "percent"], [[k, have[k], nv, round(have[k] / nv * 100)] for k in FIELDS])
     wb.save(out / "dataset.xlsx")
+    normalise_zip(out / "dataset.xlsx", BUILD_EPOCH)
 except ImportError:
     pass
 

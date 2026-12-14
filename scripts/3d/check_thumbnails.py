@@ -245,7 +245,8 @@ def judge(url: str, status: int, raw: bytes, metrics: dict, text: str) -> tuple[
     if plate:
         return (
             "rejected:watermark",
-            f'watermark "HUM3D" detected in thumbnail via OCR (plate reads "{plate}")',
+            "watermark 'UM3D' detected via OCR "
+            f'(plate reads "{plate}"; log: docs/reports/evidence/wp7/ocr-bmw-hum3d.log)',
         )
     if metrics["mean"] < 55:
         return "rejected:too dark", f"mean brightness {metrics['mean']} of 255"

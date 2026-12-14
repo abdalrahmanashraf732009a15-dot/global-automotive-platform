@@ -35,6 +35,12 @@ jobs:
           node apps/web/scripts/gen-asset-manifest.mjs
           pnpm exec prettier --write apps/web/public/models/asset_manifest.json
           git diff --exit-code apps/web/public/models/asset_manifest.json
+      - name: A demo-grade 3D model is never published (order 015 B.3)
+        run: bash scripts/lint-demo-grade.sh
+      - name: The same rule as a test, so a skipped shell lint still fails here
+        run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
+      - name: The export is byte-identical between two runs (order 015 B.1)
+        run: python3 tools/dataset/test_export_deterministic.py
       - run: pnpm check:bidi
       - run: pnpm check:phase
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)

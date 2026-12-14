@@ -1,0 +1,35 @@
+{
+  "note": "The WP7 selections and where each may be used. Order 014 decided three models; order 015 B.3 requires a lint that refuses a demo-grade model marked as published.",
+  "models": [
+    {
+      "brand": "honda",
+      "model": "civic",
+      "uid": "84a92c8e57344dfc8ac175438267f51c",
+      "title": "2023 Honda civic type r",
+      "year": 2023,
+      "license": "CC-BY",
+      "grade": "catalog-grade",
+      "use": "published"
+    },
+    {
+      "brand": "lexus",
+      "model": "rx",
+      "uid": "8a3267c9972e4b638a3d5cc7e049211b",
+      "title": "2023 Lexus RX500h F Sport",
+      "year": 2023,
+      "license": "CC-BY",
+      "grade": "demo-grade",
+      "use": "internal-demo"
+    },
+    {
+      "brand": "nissan",
+      "model": "patrol",
+      "uid": "d36a29d57bba4eb1a09077030e7dafa3",
+      "title": "Nissan Patrol VTC 2019",
+      "year": 2019,
+      "license": "CC-BY",
+      "grade": "demo-grade",
+      "use": "internal-demo"
+    }
+  ]
+}

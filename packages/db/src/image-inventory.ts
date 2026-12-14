@@ -40,6 +40,8 @@ export function licenceFamily(type: string | null | undefined): string | null {
   if (/^cc-by([-. ]?\d+(\.\d+)?)?$/.test(t)) return 'CC-BY';
   if (['pexels license', 'pexels licence', 'pexels'].includes(t)) return 'Pexels License';
   if (['unsplash license', 'unsplash licence', 'unsplash'].includes(t)) return 'Unsplash License';
+  if (['owner-generated', 'owner generated'].includes(t)) return 'OWNER-GENERATED';
+  if (['project-generated', 'project generated'].includes(t)) return 'PROJECT-GENERATED';
   return null;
 }
 

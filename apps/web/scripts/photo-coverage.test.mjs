@@ -72,7 +72,7 @@ function jpegSize(file) {
   return null;
 }
 
-test('no picture is displayed without a licence of the four', () => {
+test('every displayed picture carries a licence, a verifier and a reason naming it', () => {
   const displayed = registry.assets.filter((a) => a.display_status === 'displayed');
   for (const entry of displayed) {
     assert.ok(licenceFamily(entry.licence), `${entry.id}: displayed under ${entry.licence}`);
@@ -83,19 +83,31 @@ test('no picture is displayed without a licence of the four', () => {
       `${entry.id}: the reason does not name the licence`,
     );
   }
-  assert.equal(
-    displayed.length,
-    0,
-    `expected no displayed picture (order 018); found ${displayed.map((a) => a.id).join(', ')}`,
+  /* Only pictures made for this project may be displayed today; every
+     third-party picture is withheld until a licence of the four is recorded. */
+  const expected = [
+    'img-home-hero-render-v7',
+    'img-vehicle-ai-renders',
+    'studio-stage-hero',
+    'studio-wheel-images',
+  ].sort();
+  assert.deepEqual(
+    displayed.map((a) => a.id).sort(),
+    expected,
+    'the displayed set changed: a picture was added or removed without its record',
   );
+  assert.equal(isDisplayed('cars-pass-images'), false, 'the catalogue pictures have no recorded source');
 });
 
-test('every car in the seed data draws the placeholder, not a photograph', () => {
-  const showing = seed.vehicles
-    .filter((v) => vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
+test('every car in the seed data still resolves through the project-generated record', () => {
+  /* The five seed cars are the ones with a project-generated render, so they keep
+     their picture; a car outside that record gets nothing. */
+  const missing = seed.vehicles
+    .filter((v) => !vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
     .map((v) => `${v.brand.name} ${v.model.name} ${v.modelYear}`);
-  assert.deepEqual(showing, [], `cars still showing a photograph: ${showing.join(', ')}`);
-  assert.equal(isDisplayed('img-vehicle-ai-renders'), false);
+  assert.deepEqual(missing, [], `cars without a photograph: ${missing.join(', ')}`);
+  assert.equal(isDisplayed('img-vehicle-ai-renders'), true, 'the five renders are project-generated');
+  assert.equal(isDisplayed('cars-pass-images'), false, 'the 54 catalogue pictures have no recorded source');
 });
 
 test('the picture files stay on disk at their declared size, ready for a licence', () => {
@@ -121,9 +133,10 @@ test('no photograph file sits in the folder unclaimed', () => {
 });
 
 test('the lookup folds case and spacing, and never guesses', () => {
-  assert.equal(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }), null);
-  assert.equal(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }), null);
+  assert.ok(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }));
+  assert.ok(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }));
   assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }), null);
+  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'GR86', year: 1999 }), null);
   assert.equal(vehiclePhoto(null), null);
 });
 
@@ -136,6 +149,8 @@ test('only the four licence families open the gate', () => {
   assert.equal(licenceFamily('Unsplash License'), 'Unsplash License');
   assert.equal(licenceFamily('CC-BY-SA-4.0'), null);
   assert.equal(licenceFamily('CC-BY-NC-4.0'), null);
+  assert.equal(licenceFamily('OWNER-GENERATED'), 'OWNER-GENERATED');
+  assert.equal(licenceFamily('PROJECT-GENERATED'), 'PROJECT-GENERATED');
   assert.equal(licenceFamily('project_generated'), null);
   assert.equal(licenceFamily('UNKNOWN'), null);
   assert.equal(licenceFamily(null), null);

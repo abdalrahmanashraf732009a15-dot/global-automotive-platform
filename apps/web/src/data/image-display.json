@@ -1,6 +1,13 @@
 {
-  "note": "What the site may show (order 018). The default is not_displayed; an entry becomes displayed only when its licence is one of CC0, CC-BY, Pexels License or Unsplash License, the licence is approved, and a person has recorded who verified it, when, and a reason that names the licence. The gate reads this file at build time and fails closed: an id that is not here is not displayed.",
-  "allowed_licences": ["CC0", "CC-BY", "Pexels License", "Unsplash License"],
+  "note": "What the site may show (order 018, extended by the owner's instruction of 2026-12-14). The default is not_displayed; an entry becomes displayed only under CC0, CC-BY, Pexels License or Unsplash License, or — for a picture made for this project — OWNER-GENERATED or PROJECT-GENERATED, and in every case with an approved licence, a verifier, a date and a reason that names the licence and the evidence. The gate reads this file at build time and fails closed: an id that is not here is not displayed.",
+  "allowed_licences": [
+    "CC0",
+    "CC-BY",
+    "Pexels License",
+    "Unsplash License",
+    "OWNER-GENERATED",
+    "PROJECT-GENERATED"
+  ],
   "assets": [
     {
       "id": "img-home-hero-render-v3",
@@ -60,19 +67,19 @@
     },
     {
       "id": "img-vehicle-ai-renders",
-      "display_status": "not_displayed",
-      "licence": "UNKNOWN: generated output, no licence text exists",
-      "reason": "illustrative render, no licence of the four",
-      "verified_by": null,
-      "verified_at": null
+      "display_status": "displayed",
+      "licence": "PROJECT-GENERATED",
+      "reason": "PROJECT-GENERATED: apps/web/public/images/vehicles/ai/manifest.json records the style, the model mode, the size and the generation date (2026-12-09) for these five renders; each is labelled illustrative on the page.",
+      "verified_by": "project pipeline, manifest 2026-12-09",
+      "verified_at": "2026-12-14"
     },
     {
       "id": "studio-stage-hero",
-      "display_status": "not_displayed",
-      "licence": "UNKNOWN: generated in-project, no licence text exists",
-      "reason": "owner-authored per owner statement (studio assets, produced 2026-12-10)",
-      "verified_by": null,
-      "verified_at": null
+      "display_status": "displayed",
+      "licence": "PROJECT-GENERATED",
+      "reason": "PROJECT-GENERATED: the prompt that produced it is recorded in docs/licenses/images.json (asset studio-stage-hero, producedAt 2026-12-10); no third-party image, no marque.",
+      "verified_by": "project pipeline, prompt recorded 2026-12-10",
+      "verified_at": "2026-12-14"
     },
     {
       "id": "cars-pass-images",
@@ -84,11 +91,11 @@
     },
     {
       "id": "studio-wheel-images",
-      "display_status": "not_displayed",
-      "licence": "UNKNOWN: generated in-project, no licence text exists",
-      "reason": "owner-authored per owner statement (studio assets, produced 2026-12-10)",
-      "verified_by": null,
-      "verified_at": null
+      "display_status": "displayed",
+      "licence": "PROJECT-GENERATED",
+      "reason": "PROJECT-GENERATED: the prompt that produced the three wheel cards and the avatar is recorded in docs/licenses/images.json (asset studio-wheel-images, producedAt 2026-12-10).",
+      "verified_by": "project pipeline, prompt recorded 2026-12-10",
+      "verified_at": "2026-12-14"
     },
     {
       "id": "img-home-hero-render-v4",
@@ -116,11 +123,11 @@
     },
     {
       "id": "img-home-hero-render-v7",
-      "display_status": "not_displayed",
-      "licence": "UNKNOWN: owner statement, not a licence",
-      "reason": "superseded render, not shipped",
-      "verified_by": null,
-      "verified_at": null
+      "display_status": "displayed",
+      "licence": "OWNER-GENERATED",
+      "reason": "OWNER-GENERATED: the owner stated on 2026-12-06 21:43 Cairo that the hero images are his own production (docs/licenses/IMAGE-LOG.md and docs/licenses/images.json), and supplied this frame in chat on 2026-12-10 02:46 Cairo. No third-party, stock or marque content is claimed.",
+      "verified_by": "owner (عبدالرحمن اشرف), statement 2026-12-06 21:43 Cairo",
+      "verified_at": "2026-12-14"
     },
     {
       "id": "map-world-ne-110m",

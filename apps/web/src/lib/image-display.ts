@@ -16,7 +16,18 @@ import registry from '../data/image-display.json' with { type: 'json' };
  * page, the row and the record cannot drift apart without a check failing.
  */
 
-export const DISPLAYABLE_LICENCES = ['CC0', 'CC-BY', 'Pexels License', 'Unsplash License'] as const;
+export const DISPLAYABLE_LICENCES = [
+  'CC0',
+  'CC-BY',
+  'Pexels License',
+  'Unsplash License',
+  /* A picture made for this project by its owner or its own pipeline (owner
+     instruction 2026-12-14). It still needs a verifier, a date and a reason that
+     names the evidence — the prompt, the manifest or the statement — so the
+     class cannot be claimed without one. */
+  'OWNER-GENERATED',
+  'PROJECT-GENERATED',
+] as const;
 
 /** The picture groups the pages ask about, by the id their record carries. */
 export const ASSET_CARS = 'cars-pass-images';
@@ -45,6 +56,8 @@ export function licenceFamily(type: string | null | undefined): DisplayableLicen
   if (/^cc-by([-. ]?\d+(\.\d+)?)?$/.test(t)) return 'CC-BY';
   if (['pexels license', 'pexels licence', 'pexels'].includes(t)) return 'Pexels License';
   if (['unsplash license', 'unsplash licence', 'unsplash'].includes(t)) return 'Unsplash License';
+  if (['owner-generated', 'owner generated'].includes(t)) return 'OWNER-GENERATED';
+  if (['project-generated', 'project generated'].includes(t)) return 'PROJECT-GENERATED';
   return null;
 }
 

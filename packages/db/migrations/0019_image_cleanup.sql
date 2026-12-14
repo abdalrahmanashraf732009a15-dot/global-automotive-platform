@@ -27,6 +27,8 @@ LANGUAGE sql IMMUTABLE AS $$
     WHEN lower(btrim(p_type)) ~ '^cc-by([-. ]?[0-9]+(\.[0-9]+)?)?$' THEN 'CC-BY'
     WHEN lower(btrim(p_type)) IN ('pexels license', 'pexels licence', 'pexels') THEN 'Pexels License'
     WHEN lower(btrim(p_type)) IN ('unsplash license', 'unsplash licence', 'unsplash') THEN 'Unsplash License'
+    WHEN lower(btrim(p_type)) IN ('owner-generated', 'owner generated') THEN 'OWNER-GENERATED'
+    WHEN lower(btrim(p_type)) IN ('project-generated', 'project generated') THEN 'PROJECT-GENERATED'
     ELSE NULL
   END
 $$;
@@ -89,7 +91,7 @@ BEGIN
 
   v_family := public.image_licence_family(v_type);
   IF v_family IS NULL THEN
-    RAISE EXCEPTION 'media asset %: licence type % is not one of CC0, CC-BY, Pexels License, Unsplash License', NEW.id, v_type
+    RAISE EXCEPTION 'media asset %: licence type % is not CC0, CC-BY, Pexels License, Unsplash License, OWNER-GENERATED or PROJECT-GENERATED', NEW.id, v_type
       USING ERRCODE = 'check_violation';
   END IF;
 

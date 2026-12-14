@@ -29,7 +29,14 @@ import {
 } from '../../packages/db/src/image-inventory.ts';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
-const ALLOWED = ['CC0', 'CC-BY', 'Pexels License', 'Unsplash License'] as const;
+const ALLOWED = [
+  'CC0',
+  'CC-BY',
+  'Pexels License',
+  'Unsplash License',
+  'OWNER-GENERATED',
+  'PROJECT-GENERATED',
+] as const;
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg']);
 /* The asset files a licence record is expected to cover; code and JSON are not
    assets, which is the same line `tools/licenses/check-licenses.mjs` draws. */

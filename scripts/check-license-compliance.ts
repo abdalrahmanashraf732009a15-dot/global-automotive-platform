@@ -22,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('../', import.meta.url).pathname;
-const FOUR = ['CC0', 'CC-BY', 'Pexels License', 'Unsplash License'];
+const FOUR = ['CC0', 'CC-BY', 'Pexels License', 'Unsplash License', 'OWNER-GENERATED', 'PROJECT-GENERATED'];
 
 function family(type: string | null | undefined): string | null {
   if (!type) return null;
@@ -31,6 +31,8 @@ function family(type: string | null | undefined): string | null {
   if (/^cc-by([-. ]?\d+(\.\d+)?)?$/.test(t)) return 'CC-BY';
   if (['pexels license', 'pexels licence', 'pexels'].includes(t)) return 'Pexels License';
   if (['unsplash license', 'unsplash licence', 'unsplash'].includes(t)) return 'Unsplash License';
+  if (['owner-generated', 'owner generated'].includes(t)) return 'OWNER-GENERATED';
+  if (['project-generated', 'project generated'].includes(t)) return 'PROJECT-GENERATED';
   return null;
 }
 

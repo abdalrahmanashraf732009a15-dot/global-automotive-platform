@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
+import { CONSTRAINT_TESTS_EXPECTED } from './constraint-test-count.js';
 
 /**
  * Runs the constraint tests (packages/db/tests/constraint_tests.sql) on an empty
@@ -12,9 +13,10 @@ import { createScratchDb } from './scratch-db.js';
  * rows in the SQL this number was counted from, and the CI database job prints the
  * count it actually got, so the number is checked by a run and not by hand. The job's
  * own name still says 87; the name is a required-check name and renaming it would
- * invalidate the required check, so the count lives here and the name is left alone.
+ * invalidate the required check, so the count lives in constraint-test-count.ts and
+ * the name is left alone.
  */
-const EXPECTED = 100;
+const EXPECTED = CONSTRAINT_TESTS_EXPECTED;
 const db = await createScratchDb('gap_constraints');
 let failed = true;
 try {

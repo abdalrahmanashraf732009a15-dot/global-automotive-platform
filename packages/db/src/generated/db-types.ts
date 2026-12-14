@@ -252,6 +252,17 @@ export interface ContentLevels {
   updated_at: Generated<Timestamp>;
 }
 
+export interface Currencies {
+  code: string;
+  /**
+   * Digits after the decimal point for this currency, for formatting and for rounding a conversion.
+   */
+  decimal_places: Generated<number>;
+  name_ar: string;
+  name_en: string;
+  symbol: string;
+}
+
 export interface CustomizationCategories {
   area: string;
   code: string;
@@ -350,6 +361,21 @@ export interface Engines {
   manufacturer_id: string | null;
   name: string | null;
   updated_at: Generated<Timestamp>;
+}
+
+export interface ExchangeRates {
+  base_code: string;
+  fetched_at: Generated<Timestamp>;
+  id: Generated<Int8>;
+  quote_code: string;
+  /**
+   * Units of quote_code per one unit of base_code, as the source published it. Never derived in SQL.
+   */
+  rate: Numeric;
+  /**
+   * Where the quote came from, e.g. open.er-api.com. manual means a person entered it.
+   */
+  source: Generated<string>;
 }
 
 export interface Favorites {
@@ -919,6 +945,7 @@ export interface DB {
   competition_entries: CompetitionEntries;
   competitions: Competitions;
   content_levels: ContentLevels;
+  currencies: Currencies;
   customization_categories: CustomizationCategories;
   customization_options: CustomizationOptions;
   data_sources: DataSources;
@@ -926,6 +953,7 @@ export interface DB {
   drivetrains: Drivetrains;
   engine_configurations: EngineConfigurations;
   engines: Engines;
+  exchange_rates: ExchangeRates;
   favorites: Favorites;
   follows: Follows;
   generations: Generations;

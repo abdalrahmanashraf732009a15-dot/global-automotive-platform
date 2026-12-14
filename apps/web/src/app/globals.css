@@ -2100,6 +2100,12 @@ svg {
 
 /* A photograph in any slot covers its box without stretching, whatever the slot's
    own aspect ratio is. */
+/* The photo slot wraps its image in <picture> so the 1680 px step is offered only
+   to wide screens. display:contents keeps the img in its parent's layout box
+   exactly as it was before the wrapper existed. */
+.vphoto-picture {
+  display: contents;
+}
 .vphoto-img {
   display: block;
   width: 100%;

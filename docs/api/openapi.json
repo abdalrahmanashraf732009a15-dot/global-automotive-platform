@@ -1387,6 +1387,97 @@
           "search"
         ]
       }
+    },
+    "/currencies": {
+      "get": {
+        "operationId": "CurrencyController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "currencies"
+        ]
+      }
+    },
+    "/currencies/convert": {
+      "get": {
+        "operationId": "CurrencyController_convert",
+        "parameters": [
+          {
+            "name": "amount",
+            "required": true,
+            "in": "query",
+            "description": "Amount in the source currency",
+            "schema": {
+              "example": 100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "from",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "EGP",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "SAR",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "currencies"
+        ]
+      }
     }
   },
   "info": {
@@ -2692,6 +2783,100 @@
           "total",
           "tookMs",
           "items"
+        ]
+      },
+      "CurrencyItem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "EGP"
+          },
+          "nameEn": {
+            "type": "string",
+            "example": "Egyptian Pound"
+          },
+          "nameAr": {
+            "type": "string",
+            "example": "جنيه مصري"
+          },
+          "symbol": {
+            "type": "string",
+            "example": "ج.م"
+          },
+          "decimalPlaces": {
+            "type": "number",
+            "example": 2,
+            "description": "Digits after the decimal point"
+          }
+        },
+        "required": [
+          "code",
+          "nameEn",
+          "nameAr",
+          "symbol",
+          "decimalPlaces"
+        ]
+      },
+      "CurrencyList": {
+        "type": "object",
+        "properties": {
+          "currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CurrencyItem"
+            }
+          }
+        },
+        "required": [
+          "currencies"
+        ]
+      },
+      "ConversionResult": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "example": 6.93,
+            "description": "The converted amount, rounded to the target currency decimal places"
+          },
+          "originalAmount": {
+            "type": "number",
+            "example": 100,
+            "description": "The amount as it was given"
+          },
+          "from": {
+            "type": "string",
+            "example": "EGP"
+          },
+          "to": {
+            "type": "string",
+            "example": "SAR"
+          },
+          "rate": {
+            "type": "number",
+            "example": 0.069321,
+            "description": "Units of `to` per one unit of `from`"
+          },
+          "rateFetchedAt": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-14T00:02:31.000Z",
+            "description": "When the source published the rate. Null when from and to are the same."
+          },
+          "rateSource": {
+            "type": "string",
+            "nullable": true,
+            "example": "open.er-api.com",
+            "description": "Where the rate came from. Null when from and to are the same."
+          }
+        },
+        "required": [
+          "amount",
+          "originalAmount",
+          "from",
+          "to",
+          "rate"
         ]
       }
     }

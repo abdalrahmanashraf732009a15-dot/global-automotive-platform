@@ -238,7 +238,7 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'data_rights',
     status: 'allowed',
-    source: 'docs/architecture/company-licensing.md',
+    source: 'docs/architecture/company-rights-status.md',
     quote:
       'Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.',
   },

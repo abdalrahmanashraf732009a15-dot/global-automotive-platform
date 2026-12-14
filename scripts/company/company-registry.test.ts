@@ -202,10 +202,22 @@ test('every evidence quote is in the file it is attributed to, character for cha
   }
 });
 
-test('the two documents the rights record rests on are in the repository', () => {
-  for (const path of ['docs/architecture/company-licensing.md', 'docs/legal/nominative-use.md']) {
-    assert.ok(sourceText(path).length > 0, path);
+test('the documents the rights record rests on are in the repository and say what they must', () => {
+  // Content, not length: a file that exists and is empty, or one that lost the case it
+  // documents, has to fail rather than pass on byte count.
+  const status = sourceText('docs/architecture/company-rights-status.md');
+  assert.match(status, /Mercedes/, 'the decided case is missing from company-rights-status.md');
+  assert.match(status, /\ballowed\b/, 'the state the case turns on is missing');
+  assert.match(status, /\brejected\b/, 'the refusals are missing');
+  for (const state of RIGHTS_STATUSES) {
+    assert.match(status, new RegExp(`\\b${state}\\b`), `the state ${state} is not named`);
   }
+
+  // WP9 owns company-licensing.md and its four rights classes; WP10 must not replace it.
+  const licensing = sourceText('docs/architecture/company-licensing.md');
+  assert.match(licensing, /Mercedes-Benz/, 'company-licensing.md lost its Mercedes-Benz case');
+
+  assert.ok(sourceText('docs/legal/nominative-use.md').includes('nominative'));
 });
 
 test('a quote that drifted from its source is refused', () => {

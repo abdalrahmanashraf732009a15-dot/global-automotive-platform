@@ -5,6 +5,13 @@ machine-readable copy is `RIGHTS_EVIDENCE` in `scripts/company/company-registry.
 at this file, and `company-registry.test.ts` fails if a quote here and a quote there stop matching
 character for character.
 
+Two documents stand behind the record, and both are cited:
+
+- `docs/architecture/company-licensing.md` (WP9) — the four rights classes and the general policy: what
+  data, images, 3D models, names and logos each need.
+- `docs/architecture/company-rights-status.md` (WP10) — the five states the registry records, why
+  `allowed` is one of them, and the Mercedes-Benz case in the registry's own words.
+
 ## Mercedes-Benz
 
 Data: allowed (descriptive data, no copyright).
@@ -26,8 +33,9 @@ images and 3D models — and says nothing about the descriptive data, which stay
 manufacturer publishes carry no licence to refuse.
 
 It is not a licence, and the refusal is not a statement that the data is licensed: `data_rights` is
-`allowed`, not `approved`, for exactly that reason. `docs/architecture/company-licensing.md` writes
-out the difference.
+`allowed`, not `approved`, for exactly that reason. `docs/architecture/company-rights-status.md` writes
+out the difference, and `docs/architecture/company-licensing.md` §5 carries the same case in WP9's
+words, which call the data position `approved` — the one place the two documents differ.
 
 ### Provenance
 

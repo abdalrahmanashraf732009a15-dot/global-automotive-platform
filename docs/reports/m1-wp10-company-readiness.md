@@ -1,27 +1,27 @@
 # M1 WP10 — Company Readiness
 
 **Base:** `578468a5` on `feat/vision-phase-a`, which carries WP2's merge, WP8's (`c55ecc51`) and WP9's
-(`578468a5`). The branch was rebased onto it; the one conflict was `company-licensing.md`, which both
-WPs wrote, and WP10's version wins as Order 015 §0.3 says.
+(`578468a5`). The branch was rebased onto it. `company-licensing.md` is WP9's and stays exactly as
+phase-a has it; WP10's own content lives in `docs/architecture/company-rights-status.md`, per Order 017.
 **Branch:** `feat/m1-wp10-company-readiness`. No merge, no `main`, no tag.
 **Orders:** 011 §WP10, amended by 013 §C and 015 §0.3 / §قرار 4–6.
 
 ## What was built
 
-| file                                        |     lines | what it does                                                                                                             |
-| ------------------------------------------- | --------: | ------------------------------------------------------------------------------------------------------------------------ |
-| `scripts/company/company-registry.ts`       |       362 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.            |
-| `scripts/company/outreach-tracker.ts`       |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.       |
-| `scripts/company/company-registry.test.ts`  |       219 | 18 tests: the ten brands, the rights states, the outreach state, the contact log, and the two evidence rules.            |
-| `scripts/company/outreach-tracker.test.ts`  |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                |
-| `scripts/company/tsconfig.json`             |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                         |
-| `docs/architecture/company-licensing.md`    |        79 | The rights record in words: the strategy, the five states, the Mercedes-Benz case, and the order lines behind it.        |
-| `docs/legal/nominative-use.md`              |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops. |
-| `docs/reports/RIGHTS_EVIDENCE.md`           |        43 | One section per decided company with the record each decision rests on — for Mercedes-Benz, the email.                   |
-| `docs/reports/contact-log.json`             |        35 | What went out on 2026-12-08 and what came back: the 37 requests, the recipients, and the one reply.                      |
-| `docs/reports/m1-wp10-company-readiness.md` | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                   |
+| file                                         |     lines | what it does                                                                                                             |
+| -------------------------------------------- | --------: | ------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/company/company-registry.ts`        |       362 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.            |
+| `scripts/company/outreach-tracker.ts`        |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.       |
+| `scripts/company/company-registry.test.ts`   |       219 | 18 tests: the ten brands, the rights states, the outreach state, the contact log, and the two evidence rules.            |
+| `scripts/company/outreach-tracker.test.ts`   |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                |
+| `scripts/company/tsconfig.json`              |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                         |
+| `docs/architecture/company-rights-status.md` |        78 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, and the matrix.           |
+| `docs/legal/nominative-use.md`               |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops. |
+| `docs/reports/RIGHTS_EVIDENCE.md`            |        51 | One section per decided company with the record each decision rests on — for Mercedes-Benz, the email.                   |
+| `docs/reports/contact-log.json`              |        35 | What went out on 2026-12-08 and what came back: the 37 requests, the recipients, and the one reply.                      |
+| `docs/reports/m1-wp10-company-readiness.md`  | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                   |
 
-Three files outside those change with it, and one data file:
+Five files outside those change with it, and one data file:
 
 - `package.json` adds `test:company`, extends `typecheck` to the new tsconfig, and extends `test` to
   run it — all three, the way `scripts/ingestion` is wired.
@@ -30,6 +30,10 @@ Three files outside those change with it, and one data file:
   `nominative_reference` (Order 013 §C.5 F2).
 - `data/vehicles/mercedes-benz/c-class.json` records `terms_of_use.position` as
   `not-applicable-descriptive-data`, with `data/export/*` regenerated from it (Order 013 §C.5 F1).
+- `docs/architecture/data-dictionary.md` (WP9's file) had no pointer to the licensing documents; Order
+  017 §6 asks for one, and it now points at `company-licensing.md` for the four classes and at
+  `company-rights-status.md` for the states. `decisions.md` D8 and `3d-pipeline.md` already pointed at
+  `company-licensing.md`, so they were left alone.
 
 `axe.mjs`, `bundle-budget.json` and the three red jobs are not touched.
 
@@ -88,19 +92,23 @@ The count above is the intersection of the file's 13 keys with the registry's te
 
 Every line below is quoted in the file it names, and the test checks that character for character.
 
-| Right  | Status   | Source                                   | The source's words                                                                                                                       |
-| ------ | -------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| data   | allowed  | `docs/architecture/company-licensing.md` | `Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.`                                              |
-| images | rejected | `docs/reports/RIGHTS_EVIDENCE.md`        | `Images: rejected — see email from Niklas Fischer (Contract Manager Licensing, Mercedes-Benz Customer Solutions), 2026-12-09 08:26 UTC.` |
-| images | rejected | `docs/legal/nominative-use.md`           | `No manufacturer photography is shown on the site.`                                                                                      |
-| 3D     | rejected | `docs/reports/RIGHTS_EVIDENCE.md`        | `3D: rejected — same email.`                                                                                                             |
+| Right  | Status   | Source                                       | The source's words                                                                                                                       |
+| ------ | -------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| data   | allowed  | `docs/architecture/company-rights-status.md` | `Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.`                                              |
+| images | rejected | `docs/reports/RIGHTS_EVIDENCE.md`            | `Images: rejected — see email from Niklas Fischer (Contract Manager Licensing, Mercedes-Benz Customer Solutions), 2026-12-09 08:26 UTC.` |
+| images | rejected | `docs/legal/nominative-use.md`               | `No manufacturer photography is shown on the site.`                                                                                      |
+| 3D     | rejected | `docs/reports/RIGHTS_EVIDENCE.md`            | `3D: rejected — same email.`                                                                                                             |
 
 The refusal rests on the email, not on the project's own policy document: `RIGHTS_EVIDENCE.md` names
 the sender, his role, his organisation and the date, and carries the sentence the refusal rests on.
 
 ## Findings
 
-**F1 — the data right is `allowed`, not `approved`.** The earlier revision had `data_rights:
+**F1 — the data right is `allowed`, not `approved`.** `docs/architecture/company-licensing.md` (WP9)
+records the same case and calls the data position `approved`; that file was written before Order 013
+§C.5 drew the distinction, and Order 017 keeps it as WP9 wrote it. The two documents agree on the
+decision and differ on one word, which `company-rights-status.md` says out loud rather than leaving a
+reader to find it. The earlier revision had `data_rights:
 'approved'`, resting on the order rather than on any grant, while the repository's own provenance
 record said `terms_of_use: "unverified"`. Order 013 §C.5 settles it the way the evidence points: the
 values are descriptive facts, no licence applies, so the right is `allowed` — a state that exists

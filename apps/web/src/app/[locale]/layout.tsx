@@ -142,7 +142,19 @@ export default async function LocaleLayout({
             into the document head, so it is in place before the first paint. */}
         {locale === 'ar' ? (
           <style precedence="font-arabic">
-            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}`}
+            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}
+/* The face that stands in for Noto Kufi Arabic while the 140 kB file loads, with
+   the same box. Noto Kufi's own vertical metrics are ascent 1282, descent -615
+   and line gap 0 at unitsPerEm 1000, so one line of it is 1.897 em tall; the
+   system sans it falls back to is about 1.15 em. The swap therefore grew every
+   line box in the Arabic car page at once and moved the whole body: Lighthouse
+   measured a single shift of 0.191 on div.car-body, 5 of 5 readings. The
+   overrides make the substitute occupy the box the real face will occupy, so the
+   swap no longer changes any height, and size-adjust (x-height 536/1000 against
+   Arial's 1062/2048) keeps the line breaks where they will be. The face is
+   listed right after Noto Kufi in the three Arabic stacks in tokens.css and
+   globals.css; it is never shown once the real font has arrived. */}
+@font-face{font-family:'Noto Kufi Arabic Fallback';src:local('Arial'),local('Segoe UI'),local('Roboto'),local('Noto Sans Arabic');size-adjust:103.4%;ascent-override:128.2%;descent-override:61.5%;line-gap-override:0%;}`}
           </style>
         ) : null}
         <NextIntlClientProvider messages={clientMessages}>

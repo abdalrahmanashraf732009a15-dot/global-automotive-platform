@@ -121,8 +121,9 @@
 
   /* ---- Type ---- */
   --gap-font-ui: 'Inter', system-ui, sans-serif;
-  --gap-font-display: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
-  --gap-font-ar: 'Noto Kufi Arabic', 'Inter', sans-serif;
+  --gap-font-display:
+    'Barlow Condensed', 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', sans-serif;
+  --gap-font-ar: 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', 'Inter', sans-serif;
   --gap-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --gap-text-xs: 12px;

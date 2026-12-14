@@ -38,9 +38,13 @@ export type VehiclePhotoInfo = {
  *  photograph rather than to another car's picture. */
 export type VehicleIdentity = { make: string; model: string; year: number | null };
 
-const DIR = '/images/vehicles/ai';
-const W = 1400;
-const H = 788;
+/* The 840 px derivatives written by tools/images/make-840.py, not the 1,400 px
+   sources: a card draws this picture about 300 px wide and the car page about
+   420 px, and the source was 116 kB against the derivative's 45 kB. The source
+   stays in the repository untouched, and `manifest.json` still describes it. */
+const DIR = '/images/vehicles/ai/840';
+const W = 840;
+const H = 473;
 
 /** `Civic Type R` and `civic type r` are the same car, so the key folds both. */
 function keyOf(v: VehicleIdentity): string {

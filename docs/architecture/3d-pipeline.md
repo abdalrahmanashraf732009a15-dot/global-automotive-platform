@@ -211,3 +211,30 @@ neither branch can merge with a policy that contradicts this one.
 - `scripts/3d/optimize-results.json` — per-file bytes before and after, image counts, re-import check.
 - `docs/reports/evidence/wp7/` — raw run logs and `sha256-manifest.txt` for every source and output.
 - `.github/workflows/3d-ci.yml` — the smoke run, the twelve-file run and the per-model target gate.
+
+## Order 016 — the licence lists, restated
+
+Order 016 (14 December 2026) restates the licence rule for 3D models and applies the same reasoning
+to images (§1 above already refuses the same licences, from `scripts/3d/licenses-check.ts`). The
+lists, in the order's own terms:
+
+### Allowed Licenses (3D Models)
+
+- CC0
+- CC-BY (with attribution)
+- commercial (paid)
+
+### Rejected Licenses (3D Models)
+
+- CC-BY-SA (decimation = derivative = SA)
+- CC-BY-NC (non-commercial)
+- CC-BY-ND (no derivatives)
+- view-only
+- free-for-personal-use-only
+- unknown
+
+### Note on CC-BY-SA
+
+Same reason as images: decimation creates a derivative, and CC-BY-SA requires the derivative to be
+licensed under SA. Every model is decimated to a level-of-detail budget before it is served, so a
+CC-BY-SA model reaches the whole site through the decimated file and forces the site to be SA.

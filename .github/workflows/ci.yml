@@ -55,6 +55,9 @@ jobs:
       # job red for a reason that has nothing to do with the change under review.
       - name: The ingestion pipeline's own tests (22, no database needed)
         run: pnpm test:ingestion
+      # WP16: the image licence gate and the header parsers. No network, no database.
+      - name: The image pipeline's own tests (licence gate, image header parsers)
+        run: pnpm test:images
       # Order 018: CC-BY-SA is refused everywhere. The policy's own tests cover the refused
       # classes, the two scopes, the asset-file gate, and the agreement with the WP16 image
       # validator, so a policy that drifts from either one fails here.

@@ -104,15 +104,21 @@ test('the gate refuses a record whose type is not on the allow-list', () => {
 });
 
 /**
- * Compatibility with the image sourcing pipeline (WP16, branch feat/m2-wp16-image-pipeline, commit
- * af27ef13: scripts/images/license-validator.ts). That validator works on the display names the
- * stock sources report and allows CC0, CC-BY, Pexels and Unsplash. Every media type this policy
- * allows that WP16 could ever see must be one of those; the three project types (PROJECT-GENERATED,
- * OWNER-GENERATED, PUBLIC-DOMAIN) never come from a stock source, and PUBLIC-DOMAIN is not on
- * WP16's list on purpose - widening it is the owner's call. Neither list may allow a refused class.
+ * Compatibility with the image sourcing pipeline (WP16: scripts/images/license-validator.ts, on
+ * feat/vision-phase-a since PR #194). That validator works on the display names the stock sources
+ * report and allows CC0, CC-BY, Pexels, Unsplash and public domain. Every media type this policy
+ * allows that WP16 could ever see must be one of those; the two project types
+ * (PROJECT-GENERATED, OWNER-GENERATED) never come from a stock source. Neither list may allow a
+ * refused class, and public domain is one type in both lists, kept apart from CC0 (Order 022).
  */
 test('the policy agrees with the WP16 image validator about what is refused', () => {
-  const wp16Allowed = new Set(['cc0', 'cc-by', 'pexels license', 'unsplash license']);
+  const wp16Allowed = new Set([
+    'cc0',
+    'cc-by',
+    'pexels license',
+    'unsplash license',
+    'public domain',
+  ]);
   const wp16Rejected = new Set([
     'cc-by-sa',
     'cc-by-nc',
@@ -131,12 +137,13 @@ test('the policy agrees with the WP16 image validator about what is refused', ()
     if (normalized.startsWith('CC-BY')) return 'cc-by';
     if (normalized.startsWith('PEXELS')) return 'pexels license';
     if (normalized.startsWith('UNSPLASH')) return 'unsplash license';
+    if (normalized.startsWith('PUBLIC-DOMAIN')) return 'public domain';
     return normalized.toLowerCase();
   };
   for (const type of allowedFor('media')) {
     const key = wp16Key(type);
     assert.equal(wp16Rejected.has(key), false, `${type} is rejected by WP16 and allowed here`);
-    if (!['project-generated', 'owner-generated', 'public-domain'].includes(key)) {
+    if (!['project-generated', 'owner-generated'].includes(key)) {
       assert.equal(
         wp16Allowed.has(key),
         true,
@@ -146,4 +153,8 @@ test('the policy agrees with the WP16 image validator about what is refused', ()
   }
   assert.equal(checkLicenseType('CC-BY-SA-4.0').ok, false);
   assert.equal(wp16Rejected.has('cc-by-sa'), true);
+  // public domain is allowed by both, as its own key, and is not merged into CC0
+  assert.equal(wp16Allowed.has('public domain'), true);
+  assert.equal(wp16Key('PUBLIC-DOMAIN'), 'public domain');
+  assert.notEqual(wp16Key('PUBLIC-DOMAIN'), wp16Key('CC0-1.0'));
 });

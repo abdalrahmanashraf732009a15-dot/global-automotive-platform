@@ -21,7 +21,18 @@ export async function generateMetadata({
   /* The studio is experimental and stays out of the index until it passes the
      owner's launch conditions (licensed 3D assets, fitment rules, E2E in both
      locales, visual review, owner sign-off). */
-  return { description: t('description'), robots: { index: false, follow: false } };
+  return {
+    description: t('description'),
+    robots: { index: false, follow: false },
+    /* A subpage answers for itself: without this the page inherited the locale
+       root's canonical (`/ar`), so every studio URL declared itself a duplicate
+       of the home page. The hreflang pair travels with the canonical for the
+       same reason. */
+    alternates: {
+      canonical: `/${locale}/studio`,
+      languages: { ar: '/ar/studio', en: '/en/studio' },
+    },
+  };
 }
 
 /* Every mark on the studio screen is drawn here from one 24x24 grid: the
@@ -345,10 +356,10 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     the visitor sees first. */}
                 {stageShown ? (
                   <img
-                    src="/models/stage-hero.webp"
+                    src="/models/stage-hero-840.webp"
                     alt={t('launch.posterAlt')}
-                    width={2000}
-                    height={1500}
+                    width={840}
+                    height={630}
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"

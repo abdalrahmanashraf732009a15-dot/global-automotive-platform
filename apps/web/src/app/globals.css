@@ -5811,7 +5811,7 @@ body:has(.hero) .top .inner {
   .hero-copy h1 {
     width: 400px;
     margin: 19px 0 0;
-    font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
+    font-family: 'Space Grotesk', 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', sans-serif;
     font-size: 48.5px;
     line-height: 1.01;
     letter-spacing: -0.008em;

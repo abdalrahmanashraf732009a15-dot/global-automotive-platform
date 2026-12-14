@@ -165,23 +165,6 @@
       "ownershipConfirmation": "Received directly from the owner in chat on 2026-12-06, earlier the same day: he stated that he made the mockup the card pictures are cut from. No legal verification, no external document."
     },
     {
-      "id": "img-home-hero-generated-candidates",
-      "title": "Generated hero candidates (REJECTED, never shipped)",
-      "author": "Generated with an image model at the assistant's request; not the owner's work",
-      "sourceUrl": null,
-      "license": "UNKNOWN: machine-generated candidates; no licence text exists",
-      "commercialUseAllowed": "UNKNOWN",
-      "attributionRequired": false,
-      "retrievedAt": "2026-12-06",
-      "changes": "Six wide candidates (A, B, C, D, G, H at 1916x821), one 16:9 candidate (E, 1672x941) and one 2560x1098 upscale of G were produced on 2026-12-06 while the owner's file was missing. The owner then supplied his own pair and asked for those. All candidates were REJECTED: none is in the repository and none is referenced. They are recorded here only so the decision is not repeated.",
-      "logoCheck": "NOT CHECKED: not shipped.",
-      "approvalStatus": "REJECTED BY THE OWNER, NOT APPROVED, NOT SHIPPED",
-      "type": "image",
-      "files": [],
-      "source": "Machine-generated candidates, produced while the owner's own file was missing. Superseded by his own pair.",
-      "ownershipConfirmation": "None. The owner rejected these and supplied his own images instead."
-    },
-    {
       "id": "img-design-reference-crops",
       "title": "Vehicle pictures cropped out of the owner's VISION reference PDF, kept as the design source of record",
       "author": "Project owner (the reference design PDF he supplied; crops made in this repo)",
@@ -210,7 +193,7 @@
       "retrievedAt": "2026-12-09",
       "changes": "Generated at 16:9 and delivered at 1400x788 JPEG (quality 82). Labelled as illustrative on every page that shows them, because they are not manufacturer photography and the project holds none.",
       "logoCheck": "NOT CHECKED: the renders leave the badge area smooth so no emblem is invented, but no legal review has taken place.",
-      "approvalStatus": "GENERATED IN-PROJECT; NOT LEGALLY VERIFIED; LABELLED AS ILLUSTRATIVE",
+      "approvalStatus": "AI-GENERATED, NOT DISPLAYED (order 022, 2026-12-14)",
       "type": "image",
       "files": [
         "apps/web/public/images/vehicles/ai/ford-mustang-gt-2024-173c0245.jpg",
@@ -219,7 +202,8 @@
         "apps/web/public/images/vehicles/ai/mazda-mx5-2024-7d606552.jpg",
         "apps/web/public/images/vehicles/ai/toyota-gr86-2022-060ed78d.jpg"
       ],
-      "source": "Owner decision 2026-12-09: generate one consistent studio render per catalogue car instead of borrowing photographs."
+      "source": "Owner decision 2026-12-09: generate one consistent studio render per catalogue car instead of borrowing photographs.",
+      "displayDecision": "AI-generated, pending owner decision (8 decisions)"
     },
     {
       "id": "studio-stage-hero",
@@ -415,7 +399,8 @@
         "apps/web/public/images/hero/hero-ltr-mobile-780.webp",
         "apps/web/public/images/hero/hero-rtl-mobile-780.jpg",
         "apps/web/public/images/hero/hero-rtl-mobile-780.webp"
-      ]
+      ],
+      "displayDecision": "owner-authored per owner statement 2026-12-06"
     },
     {
       "id": "map-world-ne-110m",
@@ -430,7 +415,10 @@
         "height": 500
       },
       "producedAt": "2026-12-10",
-      "files": ["apps/web/public/images/maps/world-ne-110m.svg"]
+      "files": ["apps/web/public/images/maps/world-ne-110m.svg"],
+      "license": "PUBLIC-DOMAIN",
+      "approvalStatus": "PUBLIC DOMAIN (Natural Earth)",
+      "displayDecision": "Natural Earth, public domain"
     }
   ]
 }

@@ -257,7 +257,9 @@ export default async function Page({
                   equirectangular, so a pin is just its market's latitude and
                   longitude. Only the markets this catalogue documents get one. */}
               <div className="mapwrap" aria-hidden="true">
-                <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                {isDisplayed('map-world-ne-110m') ? (
+                  <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                ) : null}
                 {markets.map((m) => {
                   const pin = PINS[m];
                   if (!pin) return null;

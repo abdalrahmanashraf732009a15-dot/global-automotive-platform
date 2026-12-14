@@ -27,6 +27,9 @@ export const DISPLAYABLE_LICENCES = [
      class cannot be claimed without one. */
   'OWNER-GENERATED',
   'PROJECT-GENERATED',
+  /* A public-domain work, such as the Natural Earth map: its own type, not a
+     CC0 dedication the source never made (order 022). */
+  'PUBLIC-DOMAIN',
 ] as const;
 
 /** The picture groups the pages ask about, by the id their record carries. */
@@ -58,6 +61,8 @@ export function licenceFamily(type: string | null | undefined): DisplayableLicen
   if (['unsplash license', 'unsplash licence', 'unsplash'].includes(t)) return 'Unsplash License';
   if (['owner-generated', 'owner generated'].includes(t)) return 'OWNER-GENERATED';
   if (['project-generated', 'project generated'].includes(t)) return 'PROJECT-GENERATED';
+  if (['public-domain', 'public domain', 'public-domain-us-government'].includes(t))
+    return 'PUBLIC-DOMAIN';
   return null;
 }
 

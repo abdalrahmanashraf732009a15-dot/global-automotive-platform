@@ -29,6 +29,7 @@ LANGUAGE sql IMMUTABLE AS $$
     WHEN lower(btrim(p_type)) IN ('unsplash license', 'unsplash licence', 'unsplash') THEN 'Unsplash License'
     WHEN lower(btrim(p_type)) IN ('owner-generated', 'owner generated') THEN 'OWNER-GENERATED'
     WHEN lower(btrim(p_type)) IN ('project-generated', 'project generated') THEN 'PROJECT-GENERATED'
+    WHEN lower(btrim(p_type)) IN ('public-domain', 'public domain', 'public-domain-us-government') THEN 'PUBLIC-DOMAIN'
     ELSE NULL
   END
 $$;
@@ -91,7 +92,7 @@ BEGIN
 
   v_family := public.image_licence_family(v_type);
   IF v_family IS NULL THEN
-    RAISE EXCEPTION 'media asset %: licence type % is not CC0, CC-BY, Pexels License, Unsplash License, OWNER-GENERATED or PROJECT-GENERATED', NEW.id, v_type
+    RAISE EXCEPTION 'media asset %: licence type % is not CC0, CC-BY, Pexels License, Unsplash License, OWNER-GENERATED, PROJECT-GENERATED or PUBLIC-DOMAIN', NEW.id, v_type
       USING ERRCODE = 'check_violation';
   END IF;
 
@@ -124,7 +125,7 @@ SET status = 'archived',
 WHERE status <> 'archived'
   AND (
     storage_key ~ '^img-home-hero-(render-)?v[1-6]([-.]|$)'
-    OR storage_key IN ('img-home-section-cards', 'img-home-hero-generated-candidates', 'img-design-reference-crops')
+    OR storage_key IN ('img-home-section-cards', 'img-design-reference-crops')
     OR storage_key LIKE '/images/sections/%'
     OR storage_key LIKE '/images/vehicles/design-reference/%'
   );

@@ -36,6 +36,7 @@ const ALLOWED = [
   'Unsplash License',
   'OWNER-GENERATED',
   'PROJECT-GENERATED',
+  'PUBLIC-DOMAIN',
 ] as const;
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg']);
 /* The asset files a licence record is expected to cover; code and JSON are not

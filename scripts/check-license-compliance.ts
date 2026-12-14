@@ -29,6 +29,7 @@ const FOUR = [
   'Unsplash License',
   'OWNER-GENERATED',
   'PROJECT-GENERATED',
+  'PUBLIC-DOMAIN',
 ];
 
 function family(type: string | null | undefined): string | null {
@@ -40,6 +41,8 @@ function family(type: string | null | undefined): string | null {
   if (['unsplash license', 'unsplash licence', 'unsplash'].includes(t)) return 'Unsplash License';
   if (['owner-generated', 'owner generated'].includes(t)) return 'OWNER-GENERATED';
   if (['project-generated', 'project generated'].includes(t)) return 'PROJECT-GENERATED';
+  if (['public-domain', 'public domain', 'public-domain-us-government'].includes(t))
+    return 'PUBLIC-DOMAIN';
   return null;
 }
 

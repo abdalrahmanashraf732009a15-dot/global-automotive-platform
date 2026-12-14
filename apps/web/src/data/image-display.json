@@ -6,7 +6,8 @@
     "Pexels License",
     "Unsplash License",
     "OWNER-GENERATED",
-    "PROJECT-GENERATED"
+    "PROJECT-GENERATED",
+    "PUBLIC-DOMAIN"
   ],
   "assets": [
     {
@@ -50,14 +51,6 @@
       "verified_at": null
     },
     {
-      "id": "img-home-hero-generated-candidates",
-      "display_status": "not_displayed",
-      "licence": "UNKNOWN: generated, rejected by the owner",
-      "reason": "rejected by the owner, not shipped",
-      "verified_by": null,
-      "verified_at": null
-    },
-    {
       "id": "img-design-reference-crops",
       "display_status": "not_displayed",
       "licence": "UNKNOWN: crops of the owner reference PDF, not a licence",
@@ -67,11 +60,11 @@
     },
     {
       "id": "img-vehicle-ai-renders",
-      "display_status": "displayed",
-      "licence": "PROJECT-GENERATED",
-      "reason": "PROJECT-GENERATED: apps/web/public/images/vehicles/ai/manifest.json records the style, the model mode, the size and the generation date (2026-12-09) for these five renders; each is labelled illustrative on the page.",
-      "verified_by": "project pipeline, manifest 2026-12-09",
-      "verified_at": "2026-12-14"
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: generated output, no licence text exists",
+      "reason": "AI-generated, pending owner decision (8 decisions)",
+      "verified_by": null,
+      "verified_at": null
     },
     {
       "id": "studio-stage-hero",
@@ -125,17 +118,17 @@
       "id": "img-home-hero-render-v7",
       "display_status": "displayed",
       "licence": "OWNER-GENERATED",
-      "reason": "OWNER-GENERATED: the owner stated on 2026-12-06 21:43 Cairo that the hero images are his own production (docs/licenses/IMAGE-LOG.md and docs/licenses/images.json), and supplied this frame in chat on 2026-12-10 02:46 Cairo. No third-party, stock or marque content is claimed.",
+      "reason": "OWNER-GENERATED: owner-authored per owner statement 2026-12-06 (the hero images are the owner's own production; frame supplied 2026-12-10 02:46 Cairo)",
       "verified_by": "owner (عبدالرحمن اشرف), statement 2026-12-06 21:43 Cairo",
       "verified_at": "2026-12-14"
     },
     {
       "id": "map-world-ne-110m",
-      "display_status": "not_displayed",
-      "licence": "public-domain-us-government",
-      "reason": "data visualisation, outside the four-licence rule",
-      "verified_by": null,
-      "verified_at": null
+      "display_status": "displayed",
+      "licence": "PUBLIC-DOMAIN",
+      "reason": "PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json)",
+      "verified_by": "project record, Natural Earth terms",
+      "verified_at": "2026-12-14"
     }
   ]
 }

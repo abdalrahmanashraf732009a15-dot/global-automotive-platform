@@ -30,6 +30,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      # Order 018/022: the image inventory. No database in this job, so the audit
+      # reads the repository side and reports the database as not read; a displayed
+      # picture outside the allowed licences, or a file with no record, fails.
+      - run: pnpm audit:licenses
       - name: The 3D asset manifest still matches the GLBs on disk
         run: |
           node apps/web/scripts/gen-asset-manifest.mjs

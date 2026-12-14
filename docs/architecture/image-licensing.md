@@ -132,9 +132,11 @@ problem.
 ## 9. The display gate and the inventory (order 018, 2026-12-14)
 
 A picture is displayed only under **CC0, CC-BY, Pexels License or Unsplash License**, or — for a
-picture made for this project — **OWNER-GENERATED** or **PROJECT-GENERATED** (owner instruction,
-2026-12-14), on a licence that `license_is_approved()` accepts, with `display_verified_by`,
-`display_verified_at` and a `display_reason` that names the licence and the evidence behind it. Everything else is `not_displayed`, and
+picture made for this project — **OWNER-GENERATED** or **PROJECT-GENERATED**, or as
+**PUBLIC-DOMAIN** (owner instruction, 2026-12-14), on a licence that `license_is_approved()`
+accepts, with `display_verified_by`, `display_verified_at` and a `display_reason` that names the
+licence and the evidence behind it. AI-generated pictures are not on the list: they wait for the
+owner's decision. Everything else is `not_displayed`, and
 `not_displayed` is the column default: a row that says nothing is not shown.
 
 The rule is enforced in three places, so the page, the row and the record cannot drift apart
@@ -148,27 +150,26 @@ without a check failing:
 
 ### What happened to each asset
 
-| Asset record                         | Files                   | Licence on record                                                                                  | Action (0019)                                                                                                                            |
-| ------------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `img-home-hero-render-v1` … `-v6`    | 12 each (the hero pair) | owner statement, not a licence                                                                     | `archived`, `not_displayed`                                                                                                              |
-| `img-home-hero-render-v7`            | 12                      | OWNER-GENERATED — the owner's statement of 2026-12-06 21:43 Cairo, frame supplied 2026-12-10 02:46 | **displayed** (2026-12-14); the hero band shows it again                                                                                 |
-| `img-home-hero`                      | 12                      | owner statement, not a licence                                                                     | `not_displayed`; same note                                                                                                               |
-| `img-home-section-cards`             | 5                       | owner statement, not a licence                                                                     | `archived`, `not_displayed`                                                                                                              |
-| `img-home-hero-generated-candidates` | 0                       | rejected by the owner                                                                              | `archived`, `not_displayed`                                                                                                              |
-| `img-design-reference-crops`         | 0 (20 deleted)          | crops of the owner's reference PDF                                                                 | `archived`, `not_displayed`; the files were deleted on 2026-12-14 (no consumer in `apps/` or `packages/`), the record kept               |
-| `studio-stage-hero`                  | 1                       | PROJECT-GENERATED — prompt recorded in `docs/licenses/images.json`, produced 2026-12-10            | **displayed** (2026-12-14)                                                                                                               |
-| `studio-wheel-images`                | 4                       | PROJECT-GENERATED — prompt recorded, produced 2026-12-10                                           | **displayed** (2026-12-14)                                                                                                               |
-| `cars-pass-images`                   | 54                      | **none — source unknown**                                                                          | `not_displayed`, reason "source unknown, pending owner confirmation"; see [the investigation](../reports/54-car-images-investigation.md) |
-| `img-vehicle-ai-renders`             | 5                       | PROJECT-GENERATED — `apps/web/public/images/vehicles/ai/manifest.json`, 2026-12-09                 | **displayed** (2026-12-14)                                                                                                               |
+| Asset record                         | Files                   | Licence on record                                                                       | Action (0019)                                                                                                                            |
+| ------------------------------------ | ----------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `img-home-hero-render-v1` … `-v6`    | 12 each (the hero pair) | owner statement, not a licence                                                          | `archived`, `not_displayed`                                                                                                              |
+| `img-home-hero-render-v7`            | 12                      | OWNER-GENERATED — owner-authored per owner statement 2026-12-06                         | **displayed** (2026-12-14)                                                                                                               |
+| `img-home-hero`                      | 12                      | owner statement, not a licence                                                          | `not_displayed`; same note                                                                                                               |
+| `img-home-section-cards`             | 5                       | owner statement, not a licence                                                          | `archived`, `not_displayed`                                                                                                              |
+| `img-home-hero-generated-candidates` | 0                       | rejected by the owner                                                                   | `archived`, `not_displayed`                                                                                                              |
+| `img-design-reference-crops`         | 0 (20 deleted)          | crops of the owner's reference PDF                                                      | `archived`, `not_displayed`; the files were deleted on 2026-12-14 (no consumer in `apps/` or `packages/`), the record kept               |
+| `studio-stage-hero`                  | 1                       | PROJECT-GENERATED — prompt recorded in `docs/licenses/images.json`, produced 2026-12-10 | **displayed** (2026-12-14)                                                                                                               |
+| `studio-wheel-images`                | 4                       | PROJECT-GENERATED — prompt recorded, produced 2026-12-10                                | **displayed** (2026-12-14)                                                                                                               |
+| `cars-pass-images`                   | 54                      | **none — source unknown**                                                               | `not_displayed`, reason "source unknown, pending owner confirmation"; see [the investigation](../reports/54-car-images-investigation.md) |
+| `img-vehicle-ai-renders`             | 5                       | PROJECT-GENERATED, but AI-generated                                                     | `not_displayed` — "AI-generated, pending owner decision (8 decisions)" (order 022)                                                       |
+| `map-world-ne-110m`                  | 1                       | PUBLIC-DOMAIN — Natural Earth 110m                                                      | **displayed** (2026-12-14)                                                                                                               |
 
 Result: **no catalogue picture is displayed.** Every car card and every car page draws its own
-placeholder, and the 54 files wait for a source and a licence. The four pictures made for the
-project — the hero frame, the studio stage, the three wheel cards and the five illustrative
-renders — are displayed again on the evidence recorded above, so the approved home band and the
-studio look as they did. A third-party picture comes back only when its record does: an approved
-licence of the four, an approver, a date and a reason that names the licence. The rollback
-(`-- Down Migration` in 0019) drops the columns and the guard and restores each archived row to
-the status it held before, which it records in the note it wrote.
+placeholder, and the 54 files wait for a source and a licence. Displayed today: the hero frame
+(OWNER-GENERATED), the studio stage and the three wheel cards (PROJECT-GENERATED), and the
+Natural Earth map (PUBLIC-DOMAIN). The five AI renders are withheld until the owner decides. The
+rollback (`-- Down Migration` in 0019) drops the columns and the guard and restores each archived
+row to the status it held before, which it records in the note it wrote.
 
 ## Evidence
 

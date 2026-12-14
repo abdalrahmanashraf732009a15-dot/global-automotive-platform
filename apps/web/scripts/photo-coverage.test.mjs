@@ -90,7 +90,7 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
      third-party picture is withheld until a licence of the four is recorded. */
   const expected = [
     'img-home-hero-render-v7',
-    'img-vehicle-ai-renders',
+    'map-world-ne-110m',
     'studio-stage-hero',
     'studio-wheel-images',
   ].sort();
@@ -106,17 +106,17 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
   );
 });
 
-test('every car in the seed data still resolves through the project-generated record', () => {
-  /* The five seed cars are the ones with a project-generated render, so they keep
-     their picture; a car outside that record gets nothing. */
-  const missing = seed.vehicles
-    .filter((v) => !vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
+test('every car in the seed data draws the placeholder, not a photograph', () => {
+  /* The five illustrative renders are AI-generated and withheld until the owner
+     decides (order 022), so no car in the seed data shows a picture. */
+  const showing = seed.vehicles
+    .filter((v) => vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
     .map((v) => `${v.brand.name} ${v.model.name} ${v.modelYear}`);
-  assert.deepEqual(missing, [], `cars without a photograph: ${missing.join(', ')}`);
+  assert.deepEqual(showing, [], `cars still showing a photograph: ${showing.join(', ')}`);
   assert.equal(
     isDisplayed('img-vehicle-ai-renders'),
-    true,
-    'the five renders are project-generated',
+    false,
+    'AI renders wait for the owner decision',
   );
   assert.equal(
     isDisplayed('cars-pass-images'),
@@ -148,10 +148,9 @@ test('no photograph file sits in the folder unclaimed', () => {
 });
 
 test('the lookup folds case and spacing, and never guesses', () => {
-  assert.ok(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }));
-  assert.ok(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }));
+  assert.equal(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }), null);
+  assert.equal(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }), null);
   assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }), null);
-  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'GR86', year: 1999 }), null);
   assert.equal(vehiclePhoto(null), null);
 });
 

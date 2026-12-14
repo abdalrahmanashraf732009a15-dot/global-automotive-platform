@@ -126,25 +126,6 @@ export default async function LocaleLayout({
             sit in the global stylesheet, where an English page still fetched its
             140 kB for one word in the language switcher. React moves this style
             into the document head, so it is in place before the first paint. */}
-        {/* The two faces that set the first paint. Preloaded so they are in hand
-            before the first layout, which is what keeps the fallback from ever
-            being swapped in the middle of a paint. */}
-        <link
-          rel="preload"
-          href="/fonts/BarlowCondensed-700.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin=""
-        />
-        {locale === 'ar' ? (
-          <link
-            rel="preload"
-            href="/fonts/NotoKufiArabic.woff2"
-            as="font"
-            type="font/woff2"
-            crossOrigin=""
-          />
-        ) : null}
         {locale === 'ar' ? (
           <style precedence="font-arabic">
             {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}

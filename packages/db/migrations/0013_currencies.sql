@@ -32,8 +32,11 @@
 --
 -- Measured before writing this file, on the schema as it stands at 0012:
 --   vehicle_configurations.price_currency is char(3), nullable (0006).
---   10 exchange rates: the largest rate is 3.750000 (USD -> SAR), the smallest
---   0.067889 (EGP -> AED), so numeric(15, 6) holds all of them exactly.
+--   10 exchange rates: the largest rate is 0.979333 (SAR -> AED), the smallest
+--   0.017086 (EGP -> EUR), so numeric(15, 6) holds all of them exactly. (An earlier
+--   draft of this comment said 3.750000 for USD -> SAR: that is a rate this table
+--   does not hold, and the seeded set never contains it. The numbers above are read
+--   from the INSERT below.)
 -- ---------------------------------------------------------------------------
 
 CREATE TABLE currencies (

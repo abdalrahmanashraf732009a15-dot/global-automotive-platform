@@ -7,7 +7,7 @@ Stage 02: technical foundation and proof. **Status: NOT APPROVED.** Only the own
 | Area                                 | Where                              | Check command                           | Result                                                                      |
 | ------------------------------------ | ---------------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
 | Database schema v1.3.1 as migrations | `packages/db/migrations`           | `pnpm db:rollback:test`                 | down to 0 tables and up again, same fingerprint                             |
-| 51 constraint tests                  | `packages/db/tests`                | `pnpm test:db`                          | 51/51 passed                                                                |
+| 87 constraint tests                  | `packages/db/tests`                | `pnpm test:db`                          | 87/87 passed                                                                |
 | Seed: 5 vehicles with source links   | `packages/db/seed/vehicles.json`   | `pnpm --filter @gap/db test:seed`       | 7 checks passed                                                             |
 | API (NestJS)                         | `apps/api`                         | `pnpm --filter @gap/api test`           | coverage gate 80%                                                           |
 | Web app (Arabic RTL + English)       | `apps/web`                         | `pnpm --filter @gap/web build`          | Home, Cars, Car detail, /studio                                             |

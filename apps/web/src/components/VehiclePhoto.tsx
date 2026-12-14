@@ -76,9 +76,12 @@ export function VehiclePhoto({
       <span className="vphoto-mark" aria-hidden="true">
         <BrandMark />
       </span>
+      {/* The make and the model are two runs of one line, so the space between
+          them is in the markup: without it the placeholder read "MAZDAMX-5
+          Miata" on every card, in both languages, wherever a car has no
+          approved picture yet. */}
       <span className="vphoto-name">
-        <b>{make}</b>
-        <i>{model}</i>
+        <b>{make}</b> <i>{model}</i>
       </span>
       <span className="vphoto-note">{missingLabel}</span>
     </span>

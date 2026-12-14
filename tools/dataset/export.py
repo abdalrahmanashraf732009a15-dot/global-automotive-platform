@@ -20,32 +20,26 @@ from common import FIELDS, RETRIEVED_AT, format_dataset  # noqa
 ROOT = Path(__file__).resolve().parents[2]
 
 
-# What the workbook is built from. The stamp is the commit time of the last change to the
-# data itself, never the commit that happens to carry the workbook: a pull request is checked
-# out as a merge commit whose timestamp is the moment of the push, so reading `HEAD` would
-# stamp the same data differently on every run. Reading the data's history keeps the stamp
-# fixed for a given dataset, and the wall clock never reaches the file.
-SOURCE_PATHS = ["data/vehicles"]
+# The stamp is a number recorded in the repository, not a clock and not a git lookup.
+# `docs/reports/epoch.txt` holds the commit time of the data the workbook is built from. A git
+# lookup cannot be used: CI checks a pull request out as a merge commit and path-limited
+# history walks differently there, so the same data came out stamped 2026-12-07 in CI and
+# 2026-12-10 locally. A recorded number is the same everywhere and changes only when someone
+# changes the data and updates the file with it.
+EPOCH_FILE = Path(__file__).resolve().parents[2] / "docs" / "reports" / "epoch.txt"
 
 
 def build_epoch() -> int:
-    """The commit timestamp the export stamps into the workbook (order 023 B.1).
+    """The timestamp the export stamps into the workbook (order 023 B.1).
 
-    No environment override: the stamp is the commit time of the last change to the dataset
-    sources, so the same sources always produce the same bytes. With no git history the epoch
-    is 1970-01-01T00:00:00+00:00 rather than "now".
+    Read from `docs/reports/epoch.txt`. No environment override and no clock: the same
+    checkout always produces the same bytes. A missing or malformed file falls back to
+    1970-01-01T00:00:00+00:00 rather than "now".
     """
     try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%ct", "--", *SOURCE_PATHS],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError):
+        value = EPOCH_FILE.read_text().strip()
+    except OSError:
         return 0
-    value = out.stdout.strip()
     return int(value) if value.isdigit() else 0
 
 

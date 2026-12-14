@@ -25,10 +25,7 @@
     "likeCount": 29,
     "viewCount": 1651,
     "publishedAt": "2025-11-16T12:24:05.343683",
-    "tags": [
-      "vehicles",
-      "cars"
-    ],
+    "tags": ["vehicles", "cars"],
     "interiorEvidence": {
       "source": "glb-node-names",
       "matches": [

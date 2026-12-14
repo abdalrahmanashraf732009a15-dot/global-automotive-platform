@@ -2,13 +2,7 @@
   "brand": "audi",
   "model": "a6",
   "generatedAt": "2026-12-13T21:09:27Z",
-  "queries": [
-    "audi a6",
-    "audi a6 2023",
-    "audi a6 interior",
-    "audi a6 c8",
-    "audi a6 sedan 2020"
-  ],
+  "queries": ["audi a6", "audi a6 2023", "audi a6 interior", "audi a6 c8", "audi a6 sedan 2020"],
   "sourceNotes": {
     "sketchfab": "0 downloadable models for \"audi a6 sedan 2020\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -39,13 +33,7 @@
       "likeCount": 72,
       "viewCount": 14339,
       "publishedAt": "2020-10-27T17:05:56.884806",
-      "tags": [
-        "truck",
-        "4x4",
-        "texas",
-        "carboy",
-        "4x4offroad"
-      ],
+      "tags": ["truck", "4x4", "texas", "carboy", "4x4offroad"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -109,10 +97,7 @@
       "likeCount": 88,
       "viewCount": 4890,
       "publishedAt": "2023-08-24T23:14:00.239433",
-      "tags": [
-        "unity",
-        "unity3d"
-      ],
+      "tags": ["unity", "unity3d"],
       "interiorEvidence": {
         "source": "none",
         "matches": [],
@@ -179,19 +164,10 @@
       "likeCount": 12,
       "viewCount": 568,
       "publishedAt": "2025-03-31T07:42:36.949184",
-      "tags": [
-        "sedan",
-        "audi",
-        "german",
-        "germany",
-        "citycar",
-        "car"
-      ],
+      "tags": ["sedan", "audi", "german", "germany", "citycar", "car"],
       "interiorEvidence": {
         "source": "glb-node-names",
-        "matches": [
-          "interior.072"
-        ],
+        "matches": ["interior.072"],
         "checkedAt": "2026-12-13T21:09:22Z"
       },
       "fetchedAt": "2026-12-13T21:06:17Z",
@@ -255,19 +231,10 @@
       "likeCount": 14,
       "viewCount": 993,
       "publishedAt": "2025-03-31T07:43:45.852881",
-      "tags": [
-        "audi",
-        "german",
-        "wagon",
-        "germany",
-        "citycar",
-        "car"
-      ],
+      "tags": ["audi", "german", "wagon", "germany", "citycar", "car"],
       "interiorEvidence": {
         "source": "glb-node-names",
-        "matches": [
-          "interior.070"
-        ],
+        "matches": ["interior.070"],
         "checkedAt": "2026-12-13T21:09:25Z"
       },
       "fetchedAt": "2026-12-13T21:06:17Z",
@@ -332,14 +299,7 @@
       "likeCount": 13,
       "viewCount": 637,
       "publishedAt": "2025-03-31T07:43:09.773517",
-      "tags": [
-        "sedan",
-        "audi",
-        "german",
-        "germany",
-        "citycar",
-        "car"
-      ],
+      "tags": ["sedan", "audi", "german", "germany", "citycar", "car"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -407,9 +367,7 @@
       "tags": [],
       "interiorEvidence": {
         "source": "glb-node-names",
-        "matches": [
-          "interior"
-        ],
+        "matches": ["interior"],
         "checkedAt": "2026-12-13T21:09:27Z"
       },
       "fetchedAt": "2026-12-13T21:06:17Z",
@@ -771,15 +729,7 @@
       "likeCount": 6,
       "viewCount": 83,
       "publishedAt": "2026-09-11T16:55:38.944754",
-      "tags": [
-        "suv",
-        "audi",
-        "a5",
-        "wagon",
-        "2000",
-        "vehicle",
-        "car"
-      ],
+      "tags": ["suv", "audi", "a5", "wagon", "2000", "vehicle", "car"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -843,13 +793,7 @@
       "likeCount": 3,
       "viewCount": 525,
       "publishedAt": "2025-07-10T00:08:39.630171",
-      "tags": [
-        "audi",
-        "a6",
-        "beamng",
-        "softbody",
-        "car"
-      ],
+      "tags": ["audi", "a6", "beamng", "softbody", "car"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -985,10 +929,7 @@
       "tags": [],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": [
-          "interior",
-          "steering wheel"
-        ]
+        "matches": ["interior", "steering wheel"]
       },
       "fetchedAt": "2026-12-13T21:06:17Z",
       "score": 0,
@@ -1203,9 +1144,7 @@
       ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": [
-          "interior"
-        ]
+        "matches": ["interior"]
       },
       "fetchedAt": "2026-12-13T21:06:17Z",
       "score": 0,
@@ -1266,16 +1205,7 @@
       "likeCount": 3,
       "viewCount": 691,
       "publishedAt": "2023-11-05T23:52:09.207758",
-      "tags": [
-        "audi",
-        "german",
-        "avant",
-        "a6",
-        "3d-printing",
-        "station-wagon",
-        "noai",
-        "audi-a6"
-      ],
+      "tags": ["audi", "german", "avant", "a6", "3d-printing", "station-wagon", "noai", "audi-a6"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1339,18 +1269,7 @@
       "likeCount": 3,
       "viewCount": 1048,
       "publishedAt": "2023-10-24T15:25:26.534278",
-      "tags": [
-        "audi",
-        "bay",
-        "engine",
-        "a6",
-        "enginebay",
-        "c5",
-        "scan",
-        "3dscan",
-        "car",
-        "a6c5"
-      ],
+      "tags": ["audi", "bay", "engine", "a6", "enginebay", "c5", "scan", "3dscan", "car", "a6c5"],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1680,13 +1599,7 @@
       "likeCount": 12,
       "viewCount": 576,
       "publishedAt": "2024-06-28T19:21:10.833494",
-      "tags": [
-        "custom",
-        "a6",
-        "s6",
-        "bodykit",
-        "free"
-      ],
+      "tags": ["custom", "a6", "s6", "bodykit", "free"],
       "interiorEvidence": {
         "source": "none",
         "matches": []

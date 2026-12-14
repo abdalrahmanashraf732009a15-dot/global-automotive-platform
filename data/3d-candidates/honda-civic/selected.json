@@ -62,11 +62,14 @@
       "bytes": 163249,
       "ocrText": "PM\n\nal\n\nON\n\n————___\n\ni\n\na\n\n~«é\n\nq\n\nee\n\n—\n\na—— 7 Sa BZ y TA | ”\ny | - |\nne ——— a \" / 7\n\\ rm —— ail ! y\nee | J =\n\n~~\n\nos\n\nx\n\naa",
       "verdict": "valid:studio",
+      "verdictStrictClay": "valid:studio",
+      "strictClayNote": "",
       "notes": "uniform background, textured subject",
-      "checkedAt": "2026-12-13T22:21:36Z",
+      "checkedAt": "2026-12-14T06:58:33Z",
       "mean": 162.24,
       "std": 60.41,
       "saturation": 71.79,
+      "colorStd": 65.18,
       "cornerUniform": true,
       "edgeMean": 5.75,
       "width": 1920,
@@ -101,7 +104,7 @@
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T22:24:20.019Z",
+  "selectedAt": "2026-12-14T07:00:43.556Z",
   "targetScore": 70,
   "targetMet": true,
   "candidatesConsidered": 15,
@@ -109,7 +112,8 @@
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
-    "render: no studio or render wording",
+    "render quality: valid:studio (uniform background, textured subject)",
+    "preview image: docs/reports/evidence/wp7/thumbs/84a92c8e57344dfc8ac175438267f51c.jpg",
     "10 of 25 candidates rejected before scoring"
   ]
 }

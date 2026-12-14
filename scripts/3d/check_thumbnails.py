@@ -60,17 +60,42 @@ def fetch(url: str) -> tuple[int, bytes]:
         return 0, b""
 
 
-def _tesseract(path: Path, psm: str) -> str:
+class OcrUnavailable(RuntimeError):
+    """Raised when the OCR engine cannot be used.
+
+    Watermark detection depends on OCR. If tesseract is missing or broken, the audit
+    must stop instead of quietly returning no text: an empty OCR result would look
+    exactly like a clean image and would let a watermarked model through.
+    """
+
+
+def require_ocr() -> str:
     try:
-        out = subprocess.run(
-            ["tesseract", str(path), "stdout", "--psm", psm],
-            capture_output=True,
-            text=True,
-            timeout=90,
+        out = subprocess.run(["tesseract", "--version"], capture_output=True, text=True, timeout=30)
+    except (FileNotFoundError, OSError) as exc:
+        raise OcrUnavailable(
+            "tesseract is not installed or not on PATH; the thumbnail audit cannot run. "
+            "Install tesseract-ocr before running scripts/3d/check_thumbnails.py."
+        ) from exc
+    if out.returncode != 0:
+        raise OcrUnavailable(
+            f"`tesseract --version` exited {out.returncode}: {(out.stderr or '').strip()[:200]}"
         )
-        return out.stdout.strip()
-    except Exception:  # noqa: BLE001
-        return ""
+    return out.stdout.splitlines()[0] if out.stdout else "tesseract"
+
+
+def _tesseract(path: Path, psm: str) -> str:
+    out = subprocess.run(
+        ["tesseract", str(path), "stdout", "--psm", psm],
+        capture_output=True,
+        text=True,
+        timeout=90,
+    )
+    if out.returncode != 0:
+        raise OcrUnavailable(
+            f"tesseract exited {out.returncode} on {path.name}: {(out.stderr or '').strip()[:200]}"
+        )
+    return out.stdout.strip()
 
 
 def ocr(path: Path) -> str:
@@ -95,6 +120,16 @@ def ocr(path: Path) -> str:
         with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp2:
             band.save(tmp2.name, "PNG")
             parts.append(_tesseract(Path(tmp2.name), "11"))
+        # Number plate: a small, stylised string in the lower left of most car renders.
+        # It needs its own crop at a modest scale - upscaling it further blurs the
+        # letterforms and tesseract reads nothing at all.
+        plate = rgb.crop((int(rgb.width * 0.05), int(rgb.height * 0.58),
+                          int(rgb.width * 0.42), int(rgb.height * 0.86)))
+        plate = plate.resize((plate.width * 2, plate.height * 2))
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp3:
+            plate.save(tmp3.name, "PNG")
+            parts.append(_tesseract(Path(tmp3.name), "6"))
+            parts.append(_tesseract(Path(tmp3.name), "7"))
     return " ".join(part for part in parts if part).strip()
 
 
@@ -105,6 +140,10 @@ def classify(image: Image.Image) -> dict:
     mean, std = stat.mean[0], stat.stddev[0]
     hsv = rgb.convert("HSV")
     sat = ImageStat.Stat(hsv).mean[1]
+    # Colour spread: how far the three channels vary on their own, which separates a
+    # grey clay render (all three nearly constant) from a textured grey car.
+    channel_stds = [ImageStat.Stat(rgb.getchannel(channel)).stddev[0] for channel in (0, 1, 2)]
+    color_std = sum(channel_stds) / len(channel_stds)
 
     # Background uniformity: the four corner patches.
     w, h = rgb.size
@@ -127,11 +166,63 @@ def classify(image: Image.Image) -> dict:
         "mean": round(mean, 2),
         "std": round(std, 2),
         "saturation": round(sat, 2),
+        "colorStd": round(color_std, 2),
         "cornerUniform": corner_uniform,
         "edgeMean": round(edge_mean, 2),
         "width": w,
         "height": h,
     }
+
+
+def _edit_distance_at_most_one(a: str, b: str) -> bool:
+    """True when a and b differ by at most one insertion, deletion or substitution."""
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(1 for x, y in zip(a, b) if x != y) <= 1
+    short, long = (a, b) if len(a) < len(b) else (b, a)
+    i = j = 0
+    skipped = False
+    while i < len(short) and j < len(long):
+        if short[i] == long[j]:
+            i += 1
+            j += 1
+            continue
+        if skipped:
+            return False
+        skipped = True
+        j += 1
+    return True
+
+
+def plate_watermark(text: str) -> str | None:
+    """Look for the HUM3D plate in what OCR read.
+
+    A stylised plate is not read perfectly: on the BMW 3-series sedan the plate OCRs as
+    "HUN3D" or "WH3D" depending on the crop, one character away from "HUM3D". A token
+    of four to six characters one edit away from "hum3d" counts, and so does any token
+    containing "humster".
+    """
+    for raw in text.split():
+        token = "".join(ch for ch in raw.lower() if ch.isalnum())
+        if not token:
+            continue
+        if "humster" in token:
+            return token
+        if 4 <= len(token) <= 6 and _edit_distance_at_most_one(token, "hum3d"):
+            return token
+    return None
+
+
+def strict_clay(metrics: dict) -> tuple[bool, str]:
+    """Order 013 B.4: saturation under 2.0 is clay, or under 3.0 with colour spread under 5."""
+    sat = metrics.get("saturation", 100)
+    color_std = metrics.get("colorStd", 100)
+    if sat < 2.0:
+        return True, f"strict clay rule: saturation {sat} is under 2.0"
+    if sat < 3.0 and color_std < 5.0:
+        return True, f"strict clay rule: saturation {sat} under 3.0 and colour spread {color_std} under 5.0"
+    return False, ""
 
 
 def judge(url: str, status: int, raw: bytes, metrics: dict, text: str) -> tuple[str, str]:
@@ -150,6 +241,12 @@ def judge(url: str, status: int, raw: bytes, metrics: dict, text: str) -> tuple[
     for term in WATERMARK_TERMS:
         if term in lowered:
             return "rejected:watermark", f'OCR read "{term}" on the image'
+    plate = plate_watermark(text)
+    if plate:
+        return (
+            "rejected:watermark",
+            f'watermark "HUM3D" detected in thumbnail via OCR (plate reads "{plate}")',
+        )
     if metrics["mean"] < 55:
         return "rejected:too dark", f"mean brightness {metrics['mean']} of 255"
     if metrics["saturation"] < 18 and metrics["std"] < 40:
@@ -165,6 +262,9 @@ def main() -> int:
     ap.add_argument("--thumbs", default="docs/reports/evidence/wp7/thumbs")
     ap.add_argument("--only", default="", help="comma separated brand dirs")
     args = ap.parse_args()
+
+    engine = require_ocr()
+    print(f"ocr engine: {engine}")
 
     root = Path(args.root)
     thumbs = Path(args.thumbs)
@@ -200,12 +300,19 @@ def main() -> int:
                     verdict, note = judge(url, status, raw, metrics, text)
             else:
                 verdict, note = "rejected:no image", f"the image URL answered {status or 'no response'}"
+            strict_is_clay, strict_note = strict_clay(metrics) if metrics else (False, "")
+            if verdict.startswith("valid") and strict_is_clay:
+                strict_verdict = "rejected:clay"
+            else:
+                strict_verdict = verdict
             cand["thumbnailCheck"] = {
                 "url": url,
                 "httpStatus": status,
                 "bytes": len(raw),
                 "ocrText": text[:400],
                 "verdict": verdict,
+                "verdictStrictClay": strict_verdict,
+                "strictClayNote": strict_note,
                 "notes": note,
                 "checkedAt": now,
                 **metrics,
@@ -246,6 +353,7 @@ def main() -> int:
                 if not term:
                     continue
                 check["verdict"] = "rejected:watermark"
+                check["verdictStrictClay"] = "rejected:watermark"
                 check["notes"] = (
                     f"the same author's other previews read \"{term}\" by OCR; "
                     "this preview carries the same vendor plate"

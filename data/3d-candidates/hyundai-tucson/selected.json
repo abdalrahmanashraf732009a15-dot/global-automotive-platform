@@ -71,13 +71,16 @@
       "url": "https://media.sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8/thumbnails/01351b0d74c84a928b275574ae9bbfc3/031164eea5c24cd88ec2d5abb0bc07bd.jpeg",
       "httpStatus": 200,
       "bytes": 62100,
-      "ocrText": "di :",
+      "ocrText": "di : i\n\\\n\\ »\n“=",
       "verdict": "valid:studio",
+      "verdictStrictClay": "rejected:clay",
+      "strictClayNote": "strict clay rule: saturation 1.92 is under 2.0",
       "notes": "uniform background, textured subject",
-      "checkedAt": "2026-12-13T22:21:36Z",
+      "checkedAt": "2026-12-14T06:57:32Z",
       "mean": 208.58,
       "std": 44.01,
       "saturation": 1.92,
+      "colorStd": 44.03,
       "cornerUniform": true,
       "edgeMean": 1.88,
       "width": 1920,
@@ -112,7 +115,7 @@
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-13T22:24:20.026Z",
+  "selectedAt": "2026-12-14T07:00:43.559Z",
   "targetScore": 70,
   "targetMet": true,
   "candidatesConsidered": 8,
@@ -120,7 +123,8 @@
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
-    "render: no studio or render wording",
+    "render quality: valid:studio (uniform background, textured subject)",
+    "preview image: docs/reports/evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg",
     "14 of 22 candidates rejected before scoring"
   ]
 }

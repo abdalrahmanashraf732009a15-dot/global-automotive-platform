@@ -281,7 +281,8 @@ export function main(argv: string[]): number {
       notes: [
         `weights: interior ${WEIGHTS.interior}, realism ${WEIGHTS.realism}, licence ${WEIGHTS.license}, free ${WEIGHTS.free}, materials ${WEIGHTS.materials}, render quality ${WEIGHTS.renderQuality}, generation ${WEIGHTS.generationMatch} (${WEIGHT_TOTAL} -> 100)`,
         `interior evidence: ${best.candidate.interiorEvidence.source}`,
-        `render: ${best.candidate.studioEvidence ?? 'not a studio render'}`,
+        `render quality: ${best.candidate.thumbnailCheck?.verdict ?? 'no image check'} (${best.candidate.thumbnailCheck?.notes ?? 'not checked'})`,
+        `preview image: docs/reports/evidence/wp7/thumbs/${best.candidate.uid}.jpg`,
         `${rejected.length} of ${record.candidates.length} candidates rejected before scoring`,
       ],
     };

@@ -1,7 +1,7 @@
 {
   "brand": "chevrolet",
   "model": "tahoe",
-  "scoredAt": "2026-12-13T22:24:20.014Z",
+  "scoredAt": "2026-12-14T07:00:43.549Z",
   "rejected": [
     {
       "uid": "61befedd07774fb8ada78f6da3733149",
@@ -101,15 +101,6 @@
       "score": 0,
       "reason": "image clay: nearly greyscale (saturation 2.02)",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/ba06d54e197e447c9770fdd039ce9dc3.jpg"
-    },
-    {
-      "uid": "eb9942834dae45a6a80bb35f1643f1ff",
-      "title": "Chevrolet Tahoe Police Patrol Car",
-      "author": "Nieve5677",
-      "license": "CC-BY",
-      "score": 0,
-      "reason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
-      "thumbnail": "docs/reports/evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg"
     },
     {
       "uid": "7311ddf49f79406686a60b569bfbf710",

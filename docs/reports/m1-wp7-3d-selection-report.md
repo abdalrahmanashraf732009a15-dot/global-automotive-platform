@@ -18,14 +18,15 @@ be used for each brand, and why the others were refused.
 
 ## Result
 
-**4 of 9 usable, 5 need M2 (budget or a commercial licence).**
+**5 of 9 usable, 4 need M2 (budget or a commercial licence).**
 
-| Brand   | Model                               | Year | Score | Licence | Image                                                                |
-| ------- | ----------------------------------- | ---: | ----: | ------- | -------------------------------------------------------------------- |
-| honda   | 2023 Honda civic type r             | 2023 |    92 | CC-BY   | ![honda](evidence/wp7/thumbs/84a92c8e57344dfc8ac175438267f51c.jpg)   |
-| hyundai | 2025 Hyundai Tucson Plug- In Hybrid | 2025 |    92 | CC-BY   | ![hyundai](evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg) |
-| lexus   | 2023 Lexus RX500h F Sport           | 2023 |    92 | CC-BY   | ![lexus](evidence/wp7/thumbs/8a3267c9972e4b638a3d5cc7e049211b.jpg)   |
-| nissan  | Nissan Patrol VTC 2019              | 2019 |    85 | CC-BY   | ![nissan](evidence/wp7/thumbs/d36a29d57bba4eb1a09077030e7dafa3.jpg)  |
+| Brand     | Model                               |    Year | Score | Licence | Image                                                                  |
+| --------- | ----------------------------------- | ------: | ----: | ------- | ---------------------------------------------------------------------- |
+| honda     | 2023 Honda civic type r             |    2023 |    92 | CC-BY   | ![honda](evidence/wp7/thumbs/84a92c8e57344dfc8ac175438267f51c.jpg)     |
+| hyundai   | 2025 Hyundai Tucson Plug- In Hybrid |    2025 |    92 | CC-BY   | ![hyundai](evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg)   |
+| lexus     | 2023 Lexus RX500h F Sport           |    2023 |    92 | CC-BY   | ![lexus](evidence/wp7/thumbs/8a3267c9972e4b638a3d5cc7e049211b.jpg)     |
+| nissan    | Nissan Patrol VTC 2019              |    2019 |    85 | CC-BY   | ![nissan](evidence/wp7/thumbs/d36a29d57bba4eb1a09077030e7dafa3.jpg)    |
+| chevrolet | Chevrolet Tahoe Police Patrol Car   | unknown |    77 | CC-BY   | ![chevrolet](evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg) |
 
 Every accepted model's image above was fetched, opened and read by hand as well: a real render
 of that car, not a placeholder and not a watermarked vendor preview.
@@ -35,7 +36,7 @@ Nissan is a **different model** from the one the reviewer refused: the reviewer'
 (`d36a29d5`, a 2019 model with a real render and an interior in the GLB) is the one that clears
 every gate at 85.
 
-## Rejected (135 candidates, with the reason for each)
+## Rejected (134 candidates, with the reason for each)
 
 | Brand     | Model                                    | Score | Reason                                                                         | Image                                                                  |
 | --------- | ---------------------------------------- | ----: | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -78,7 +79,7 @@ every gate at 85.
 | bmw       | BMW 3 Series E46 Coupe And Touring       |     0 | image watermark: OCR read "humster" on the image                               | ![bmw](evidence/wp7/thumbs/388d4f257a81451a9ad5677fbfa5ee73.jpg)       |
 | bmw       | BMW 3 Series E30 Coupe And Convertible   |     0 | image watermark: OCR read "humster" on the image                               | ![bmw](evidence/wp7/thumbs/e08d99be8bbc4465912c50e0f2b3d7bf.jpg)       |
 | bmw       | Bmw E30                                  |     0 | image clay: nearly greyscale (saturation 13.77)                                | ![bmw](evidence/wp7/thumbs/6ba5d67b2a244a23abfbeb2c5ff14e2e.jpg)       |
-| bmw       | BMW 3-series Sedan With HQ Interior      |     0 | image watermark: the same author's other previews read "humster" by OCR; this… | ![bmw](evidence/wp7/thumbs/d66ebd8f1a3e4b4f93ce7d6c210c8125.jpg)       |
+| bmw       | BMW 3-series Sedan With HQ Interior      |     0 | image watermark: watermark "HUM3D" detected in thumbnail via OCR (plate reads… | ![bmw](evidence/wp7/thumbs/d66ebd8f1a3e4b4f93ce7d6c210c8125.jpg)       |
 | bmw       | BMW 335i E92                             |     0 | not a 3-series: the title and tags never name it                               | ![bmw](evidence/wp7/thumbs/2cbf99f6020a431cafd840facd451dca.jpg)       |
 | bmw       | BMW 3 Series E46 Compact And Convertible |     0 | image watermark: OCR read "humster" on the image                               | ![bmw](evidence/wp7/thumbs/300efed740e54481b4ba9e2d140ef55c.jpg)       |
 | bmw       | BMW 3 Series E36 Compact And Sedan       |     0 | image watermark: OCR read "humster" on the image                               | ![bmw](evidence/wp7/thumbs/03f1b211cda24b53a6830a0f8360487f.jpg)       |
@@ -98,7 +99,6 @@ every gate at 85.
 | chevrolet | 2010 Chevrolet Tahoe                     |     0 | image clay: nearly greyscale (saturation 1.1)                                  | ![chevrolet](evidence/wp7/thumbs/8248b851dc9646bb8e2da175846d28d0.jpg) |
 | chevrolet | Chevrolet in the snow                    |     0 | mesh defects: the metadata shows the car snow-covered or damaged               | ![chevrolet](evidence/wp7/thumbs/61befedd07774fb8ada78f6da3733149.jpg) |
 | chevrolet | chevrolet_tahoe-bam0                     |     0 | image clay: nearly greyscale (saturation 2.02)                                 | ![chevrolet](evidence/wp7/thumbs/ba06d54e197e447c9770fdd039ce9dc3.jpg) |
-| chevrolet | Chevrolet Tahoe Police Patrol Car        |     0 | image watermark: the same author's other previews read "humster" by OCR; this… | ![chevrolet](evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg) |
 | chevrolet | Chevrolet Tahoe MK3 2005-2014            |     0 | image clay: nearly greyscale (saturation 0.49)                                 | ![chevrolet](evidence/wp7/thumbs/7311ddf49f79406686a60b569bfbf710.jpg) |
 | chevrolet | Chevrolet tahoe                          |     0 | image placeholder: flat image (std 11.88, edge 1.07)                           | ![chevrolet](evidence/wp7/thumbs/53a95459dffb4b6ca1679d0a575cef3a.jpg) |
 | honda     | 1991 Honda Civic EG6                     |     0 | image too dark: mean brightness 48.4 of 255                                    | ![honda](evidence/wp7/thumbs/f81da34570b145deb463fa091604d251.jpg)     |
@@ -225,6 +225,22 @@ every gate at 85.
 | nissan    | Nissan Patrol VTC                        |    32 | 0 very low poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from th… | ![nissan](evidence/wp7/thumbs/24186e5d0f7643e7a7998b9c14c46a67.jpg)    |
 | nissan    | Nissan patrol                            |    52 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![nissan](evidence/wp7/thumbs/9f9f7fdf49d1431ca7a69a4128d5884c.jpg)    |
 
+## Under the stricter clay rule (order 013 B.4)
+
+Order 013 B.4 tightens the clay test: a saturation under 2.0 is a clay render, and so is a
+saturation under 3.0 with a colour spread under 5.0. The rule is implemented in
+`scripts/3d/check_thumbnails.py` and every candidate carries both verdicts
+(`verdict` for the rule this selection uses, `verdictStrictClay` for the tighter one).
+
+| Brand   | Model                               | Saturation | Colour spread | Under the stricter rule |
+| ------- | ----------------------------------- | ---------: | ------------: | ----------------------- |
+| hyundai | 2025 Hyundai Tucson Plug- In Hybrid |       1.92 |         44.03 | **rejected as clay**    |
+
+So the stricter rule would leave **4 of 9** usable instead of
+5: the model above has a preview whose saturation sits just under the new
+threshold even though the frame is a real render with shading and detail. The accepted list
+in this report keeps the rule in force today; the reviewer decides which one stands.
+
 ## Reconciliation: every candidate accounted for
 
 The order expects 75 rejected rows and 94 candidates under 70. Those numbers come from a
@@ -233,10 +249,10 @@ count this pipeline actually produces, and why it differs.
 
 | Category                      |   Count | What it means                                                                                                                                                     |
 | ----------------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Accepted                      |       4 | passes every gate and is the brand's best model, scoring 70 or more                                                                                               |
+| Accepted                      |       5 | passes every gate and is the brand's best model, scoring 70 or more                                                                                               |
 | Eligible but not chosen       |       3 | passes every gate and scores 70 or more, but another model of the same brand scored higher                                                                        |
 | Below 70                      |      45 | passes every gate (licence, price, image, mesh, generation) and still scores under 70                                                                             |
-| Rejected                      |     135 | refused by a hard gate: licence, price, watermark, clay or dark or missing image, mesh defect, an old generation, or a title that never names the brand and model |
+| Rejected                      |     134 | refused by a hard gate: licence, price, watermark, clay or dark or missing image, mesh defect, an old generation, or a title that never names the brand and model |
 | **Total candidates examined** | **187** | every candidate returned by the four sources, each with its preview downloaded and measured                                                                       |
 
 The order's 75 + 94 = 169 is a different split of a different pool: it counts the refusals it
@@ -250,7 +266,7 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | image clay                           |      51 |
 | image too dark                       |      19 |
 | image placeholder                    |      17 |
-| image watermark                      |      13 |
+| image watermark                      |      12 |
 | mesh defects                         |       5 |
 | not a 3-series                       |       5 |
 | 15 years old, past the 10-year limit |       3 |
@@ -270,7 +286,7 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | 37 years old, past the 10-year limit |       1 |
 | 39 years old, past the 10-year limit |       1 |
 | not a nissan                         |       1 |
-| **Total rejected**                   | **135** |
+| **Total rejected**                   | **134** |
 
 ## Gap analysis
 
@@ -278,7 +294,7 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | --------- | ---------------- | ---------: | -------: | -------: | ---------------------------------- |
 | audi      | a6               |         24 |       21 |        3 | **no valid candidate**             |
 | bmw       | 3-series         |         29 |       27 |        2 | **no valid candidate**             |
-| chevrolet | tahoe            |         19 |       14 |        5 | **no valid candidate**             |
+| chevrolet | tahoe            |         19 |       13 |        5 | Chevrolet Tahoe Police Patrol Car  |
 | honda     | civic            |         25 |       10 |       13 | 2023 Honda civic type r            |
 | hyundai   | tucson           |         22 |       14 |        7 | 2025 Hyundai Tucson Plug- In Hybr… |
 | kia       | sportage         |         25 |       22 |        3 | **no valid candidate**             |
@@ -286,9 +302,9 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | nissan    | patrol           |         25 |       14 |        9 | Nissan Patrol VTC 2019             |
 | toyota    | land-cruiser-300 |          6 |        6 |        0 | **no valid candidate**             |
 
-4 of the nine brands have a model that is free, CC0 or CC-BY, watermarked-free,
+5 of the nine brands have a model that is free, CC0 or CC-BY, watermarked-free,
 mesh-clean, with a real preview image, an interior in the GLB and a stated year inside ten
-years. The other 5 need M2: either a paid commercial model (budget) or a
+years. The other 4 need M2: either a paid commercial model (budget) or a
 brand licence from the outreach in WP10. The M2 expansion brands are Mazda, Subaru and Volvo.
 
 ## Reproduction

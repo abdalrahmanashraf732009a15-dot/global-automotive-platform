@@ -167,6 +167,35 @@ def main() -> int:
             f"{img(c['uid'], brand)} |"
         )
     add("")
+    strict_rejected = [
+        (brand, item)
+        for brand, item in accepted
+        if (item["selected"].get("thumbnailCheck") or {}).get("verdictStrictClay", "").startswith("rejected")
+    ]
+    add("## Under the stricter clay rule (order 013 B.4)")
+    add("")
+    add("Order 013 B.4 tightens the clay test: a saturation under 2.0 is a clay render, and so is a")
+    add("saturation under 3.0 with a colour spread under 5.0. The rule is implemented in")
+    add("`scripts/3d/check_thumbnails.py` and every candidate carries both verdicts")
+    add("(`verdict` for the rule this selection uses, `verdictStrictClay` for the tighter one).")
+    add("")
+    if strict_rejected:
+        add("| Brand | Model | Saturation | Colour spread | Under the stricter rule |")
+        add("| --- | --- | ---: | ---: | --- |")
+        for brand, item in strict_rejected:
+            check = item["selected"].get("thumbnailCheck") or {}
+            add(
+                f"| {brand} | {cell(item['title'], 40)} | {check.get('saturation')} | "
+                f"{check.get('colorStd')} | **rejected as clay** |"
+            )
+        add("")
+        add(f"So the stricter rule would leave **{len(accepted) - len(strict_rejected)} of 9** usable instead of")
+        add(f"{len(accepted)}: the model above has a preview whose saturation sits just under the new")
+        add("threshold even though the frame is a real render with shading and detail. The accepted list")
+        add("in this report keeps the rule in force today; the reviewer decides which one stands.")
+    else:
+        add("No accepted model fails the stricter rule, so both rules give the same list.")
+    add("")
     add("## Reconciliation: every candidate accounted for")
     add("")
     add("The order expects 75 rejected rows and 94 candidates under 70. Those numbers come from a")

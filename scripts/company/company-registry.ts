@@ -89,8 +89,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
   {
     id: 'mercedes-benz',
@@ -102,11 +101,9 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'rejected',
     model_3d_rights: 'rejected',
     outreach_status: 'rejected',
-    outreach_date: '2026-12-08',
-    response_date: '2026-12-09',
     approval_date: '2026-12-09',
     notes:
-      'Niklas Fischer (Contract Manager Licensing) declined on 2026-12-09 08:26 UTC. Ref: the email recorded in docs/reports/contact-log.json. The descriptive data stays; the star mark is still shipped in apps/web/src/components/brand-marks.ts and is not drawn today (WP10 report, F2).',
+      'Refused its images and its 3D models; the descriptive data stays, allowed because it is fact and carries no licence. The message itself is not in hand: docs/reports/RIGHTS_EVIDENCE.md marks the two refusals awaiting_source and contact-log.json holds the empty slot for it. The star mark is still shipped in apps/web/src/components/brand-marks.ts and is not drawn today (WP10 report, F2).',
   },
   {
     id: 'audi',
@@ -118,8 +115,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
   {
     id: 'toyota',
@@ -131,8 +127,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08 (two emails: press and licensing).',
+    notes: 'Permission requests sent; the dates and the messages are awaiting the reviewer.',
   },
   {
     id: 'honda',
@@ -144,8 +139,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
   {
     id: 'nissan',
@@ -157,8 +151,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
   {
     id: 'hyundai',
@@ -170,8 +163,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
   {
     id: 'kia',
@@ -183,8 +175,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
   {
     id: 'chevrolet',
@@ -196,8 +187,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08 to GM (Chevrolet/Cadillac).',
+    notes:
+      'Permission request sent to GM (Chevrolet/Cadillac); the date and the message are awaiting the reviewer.',
   },
   {
     id: 'lexus',
@@ -209,8 +200,7 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    outreach_date: '2026-12-08',
-    notes: 'Permission request sent 2026-12-08.',
+    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
   },
 ];
 
@@ -229,8 +219,16 @@ export type RightsEvidence = {
   company_id: string;
   field: RightsField;
   status: RightsStatus;
-  source: string;
-  quote: string;
+  /** A path in this repository. Absent when the record itself is still missing. */
+  source?: string;
+  /** Copied from `source` character for character. Absent for the same reason. */
+  quote?: string;
+  /** Set when the status is recorded but the record behind it has not been supplied.
+   *  A status with a marker is a status waiting for its proof, and it says so out
+   *  loud instead of borrowing a sentence from somewhere else. */
+  awaiting_source?: true;
+  /** What has to arrive, when `awaiting_source` is set. */
+  missing?: string;
 };
 
 export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
@@ -246,9 +244,9 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'image_rights',
     status: 'rejected',
-    source: 'docs/reports/RIGHTS_EVIDENCE.md',
-    quote:
-      'Images: rejected — see email from Niklas Fischer (Contract Manager Licensing, Mercedes-Benz Customer Solutions), 2026-12-09 08:26 UTC.',
+    awaiting_source: true,
+    missing:
+      "the company's email refusing the images: sender name and role, organisation, subject, date and time with its timezone, and the body",
   },
   {
     company_id: 'mercedes-benz',
@@ -261,10 +259,18 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'model_3d_rights',
     status: 'rejected',
-    source: 'docs/reports/RIGHTS_EVIDENCE.md',
-    quote: '3D: rejected — same email.',
+    awaiting_source: true,
+    missing: 'the same email: one refusal covered the images and the 3D models',
   },
 ];
+
+/** The evidence lines that are waiting for their record. A list, not a failure: the
+ *  status is real and its proof is not here yet. */
+export function awaitingSource(
+  evidence: readonly RightsEvidence[] = RIGHTS_EVIDENCE,
+): RightsEvidence[] {
+  return evidence.filter((line) => line.awaiting_source === true);
+}
 
 /** One company by its catalogue slug, or `undefined`. Never a nearest match. */
 export function companyById(id: string): Company | undefined {

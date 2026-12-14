@@ -12,6 +12,7 @@ import {
   companyById,
   evidenceFor,
   evidenceOutOfStep,
+  awaitingSource,
   refusedRights,
   undecidedWithoutEvidence,
 } from './company-registry.js';
@@ -58,9 +59,10 @@ test('no evidence line outlives the status it was written for', () => {
 
 test('every evidence line names a source and quotes it', () => {
   for (const line of RIGHTS_EVIDENCE) {
-    assert.ok(line.source.trim().length > 0, `${line.company_id}/${line.field}`);
-    assert.ok(line.quote.trim().length > 0, `${line.company_id}/${line.field}`);
     assert.notEqual(line.status, 'pending', `${line.company_id}/${line.field} cites nothing`);
+    if (line.awaiting_source) continue;
+    assert.ok((line.source ?? '').trim().length > 0, `${line.company_id}/${line.field}`);
+    assert.ok((line.quote ?? '').trim().length > 0, `${line.company_id}/${line.field}`);
   }
 });
 
@@ -127,56 +129,39 @@ test('an unknown id resolves to nothing rather than to a neighbour', () => {
   assert.equal(companyById(''), undefined);
 });
 
-test('all ten were contacted on 2026-12-08, and only Mercedes-Benz answered', () => {
+test('all ten are recorded as contacted, and only Mercedes-Benz as answered', () => {
   for (const company of COMPANIES) {
     assert.equal(
       company.outreach_status,
       company.id === 'mercedes-benz' ? 'rejected' : 'contacted',
     );
-    assert.equal(company.outreach_date, '2026-12-08', company.id);
-    if (company.id === 'mercedes-benz') {
-      assert.equal(company.response_date, '2026-12-09');
-    } else {
-      assert.equal(company.response_date, undefined, company.id);
-    }
+    // No date is recorded: the messages themselves are not in hand, and a date
+    // without its message is a claim this project does not make (Order 019 §6).
+    assert.equal(company.outreach_date, undefined, company.id);
+    assert.equal(company.response_date, undefined, company.id);
   }
 });
 
-test('the contact log agrees with the registry about who was written to and who answered', () => {
+test('the contact log is an empty slot, not a record it cannot back', () => {
   const log = JSON.parse(sourceText('docs/reports/contact-log.json')) as {
-    sent_at: string;
-    total_sent: number;
-    recipients: Record<string, string[]>;
-    responses: { company: string; date: string; decision: string; role: string }[];
-    pending: number;
-    rejected: number;
-    approved: number;
+    status: string;
+    sent_at: string | null;
+    total_sent: number | null;
+    recipients: unknown[];
+    responses: unknown[];
+    pending_source: { what: string[]; why: string; blocked_values: string[] };
   };
-  assert.equal(log.sent_at, '2026-12-08');
-  assert.equal(log.total_sent, 37);
-
-  // The log names companies the way a person writes them; the registry uses slugs.
-  const loggedIds = new Set(
-    Object.keys(log.recipients).map((name) =>
-      name.startsWith('GM ') ? 'chevrolet' : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    ),
-  );
-  for (const company of COMPANIES) {
-    assert.ok(loggedIds.has(company.id), `${company.id} is not in the contact log`);
-    assert.equal(company.outreach_date, log.sent_at, company.id);
-  }
-
-  assert.equal(log.responses.length, 1);
-  const answer = log.responses[0];
-  assert.match(answer.company, /^Mercedes-Benz/);
-  const mercedes = companyById('mercedes-benz');
-  assert.ok(mercedes);
-  assert.equal(answer.date.slice(0, 10), mercedes.response_date);
-  assert.equal(answer.decision, mercedes.outreach_status);
-  assert.equal(answer.role, 'Contract Manager Licensing');
-  assert.equal(log.pending, 9);
-  assert.equal(log.rejected, 1);
-  assert.equal(log.approved, 0);
+  assert.equal(log.status, 'awaiting-reviewer-source');
+  assert.equal(log.sent_at, null);
+  assert.equal(log.total_sent, null);
+  assert.deepEqual(log.recipients, []);
+  assert.deepEqual(log.responses, []);
+  assert.ok(log.pending_source.what.length >= 2);
+  assert.ok(log.pending_source.blocked_values.length >= 2);
+  // Nothing in the file may read as a fact about a message nobody has seen.
+  const text = sourceText('docs/reports/contact-log.json');
+  assert.equal(/\d{4}-\d{2}-\d{2}/.test(text), false, 'the log carries a date');
+  assert.equal(/\b37\b/.test(text), false, 'the log carries the number of requests');
 });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -189,6 +174,9 @@ function sourceText(path: string): string {
 test('every evidence quote is in the file it is attributed to, character for character', () => {
   for (const line of RIGHTS_EVIDENCE) {
     const where = `${line.company_id}/${line.field}`;
+    if (line.awaiting_source) continue; // covered by its own test below
+    assert.ok(line.source, `${where}: no source and no awaiting_source marker`);
+    assert.ok(line.quote, `${where}: no quote and no awaiting_source marker`);
     let text: string;
     try {
       text = sourceText(line.source);
@@ -198,6 +186,30 @@ test('every evidence quote is in the file it is attributed to, character for cha
     assert.ok(
       text.includes(line.quote),
       `${where}: the quote is not in ${line.source} — ${JSON.stringify(line.quote)}`,
+    );
+  }
+});
+
+test('a status waiting for its record says what is missing and quotes nothing', () => {
+  const waiting = awaitingSource();
+  assert.deepEqual(waiting.map((line) => `${line.company_id}/${line.field}`).sort(), [
+    'mercedes-benz/image_rights',
+    'mercedes-benz/model_3d_rights',
+  ]);
+  for (const line of waiting) {
+    assert.ok(
+      (line.missing ?? '').trim().length > 20,
+      `${line.company_id}/${line.field}: no missing`,
+    );
+    assert.equal(
+      line.quote,
+      undefined,
+      `${line.company_id}/${line.field}: quotes without a source`,
+    );
+    assert.equal(
+      line.source,
+      undefined,
+      `${line.company_id}/${line.field}: cites without a source`,
     );
   }
 });
@@ -225,7 +237,7 @@ test('a quote that drifted from its source is refused', () => {
     line.field === 'data_rights' ? { ...line, quote: `${line.quote} (approved)` } : line,
   );
   const line = drifted.find((candidate) => candidate.field === 'data_rights');
-  assert.ok(line);
+  assert.ok(line?.source && line.quote);
   const text = sourceText(line.source);
   assert.equal(text.includes(line.quote), false);
 });

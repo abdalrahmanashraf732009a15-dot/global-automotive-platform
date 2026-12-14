@@ -29,21 +29,21 @@ The whole case, in the words the registry quotes:
 
 > Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.
 
-> Mercedes-Benz images: rejected on 2026-12-09
+> Mercedes-Benz images: rejected
 
 > after removing Mercedes-Benz (its 3D rights were refused)
 
 The third sentence is quoted from `docs/reports/m1-wp7-3d-report.md` on branch
 `feat/m1-wp7-3d-optimizer`, commit `6235888a`, where the WP7 selection was rebuilt on the nine brands
-the database carries. The image refusal rests on the email itself, recorded in
-`docs/reports/RIGHTS_EVIDENCE.md` and `docs/reports/contact-log.json`.
+the database carries. The image and 3D refusals are recorded as the company's state, and the message
+they rest on has not been supplied: `docs/reports/RIGHTS_EVIDENCE.md` marks both `awaiting_source` and
+`docs/reports/contact-log.json` holds the empty slot for it. Nothing about that message is written
+down anywhere in this repository until it arrives.
 
-Order 011 §WP10 recorded this row as `data approved`. Order 013 §C.5 replaced that word with `allowed`,
-for the reason above: the data is descriptive, nothing was licensed, and the owner's 2026-12-09 decision
-covered the images and the 3D model, not a grant of data rights from the company. The order's original
-row, kept so the change is visible:
-
-> | Mercedes | approved | rejected | rejected | Refused 2026-12-09 |
+Order 011 §WP10 recorded this row with the data position as `approved`. Order 013 §C.5 replaced that
+word with `allowed`, for the reason above: the data is descriptive, nothing was licensed, and the
+decision behind the refusals covered the images and the 3D model, not a grant of data rights from the
+company.
 
 ### The wording differs from `company-licensing.md`, and this is why
 
@@ -70,6 +70,15 @@ a company's grant, and using it here is what the distinction exists to prevent.
 
 The dates, the senders and the one reply are in `docs/reports/contact-log.json`; the report's own matrix
 carries the dates column.
+
+## The contact log
+
+`docs/reports/contact-log.json` is where the messages go: one record per request sent and per answer
+received, with the sender, the date and the message id. It is empty today, and it says so — `status:
+awaiting-reviewer-source`, with a `pending_source` block naming exactly what has to arrive. It is empty
+because the messages themselves have not been supplied, not because nothing was sent.
+`scripts/company/company-registry.ts` records the outreach state each company is in, and the registry
+is the only place that state lives until the messages land.
 
 ## What this file is not
 

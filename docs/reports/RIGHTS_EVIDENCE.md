@@ -14,38 +14,32 @@ Two documents stand behind the record, and both are cited:
 
 ## Mercedes-Benz
 
-Data: allowed (descriptive data, no copyright).
+**Data: allowed.** Descriptive data, no licence applies. This is the project's own reading of what the
+data is, recorded in `company-rights-status.md`; it is not a company's grant, which is why the state is
+`allowed` and not `approved`.
 
-Images: rejected — see email from Niklas Fischer (Contract Manager Licensing, Mercedes-Benz Customer Solutions), 2026-12-09 08:26 UTC.
+**Images: rejected — awaiting the reviewer's email.** **3D: rejected — awaiting the reviewer's email.**
 
-3D: rejected — same email.
+The refusal is recorded as the state of the company in the registry. The message it rests on has not
+been supplied: no sender name, no role, no organisation, no subject, no date and no body is reproduced
+here, because none of them is in hand. Until the email arrives, these two lines carry a status and no
+quotation, and the registry marks them the same way (`awaiting_source` in `RIGHTS_EVIDENCE`).
 
-Quote: "We are unable to support the request... Project not aligned with our licensing strategy and positioning" (Niklas Fischer, 2026-12-09).
+### What has to arrive
 
-The `...` inside the quotation is the order's elision, not this file's: the message's full text was
-not in hand when this record was written, and the sentence above is the part the order carries. The
-message itself, its subject line and the recipient list are in `docs/reports/contact-log.json`.
+The email itself, with its headers: sender name and role, organisation, subject, date and time with
+its timezone, and the body. `docs/reports/contact-log.json` holds the empty slot for it. When it lands,
+this section gets the quotation, the registry's two lines get a `source` and a `quote`, and the
+`awaiting_source` marker comes off.
 
-### What the email is, and what it is not
+### What the missing email does not change
 
-It is the company's answer to the permission request sent on 2026-12-08. It decides two rights —
-images and 3D models — and says nothing about the descriptive data, which stays because facts the
-manufacturer publishes carry no licence to refuse.
-
-It is not a licence, and the refusal is not a statement that the data is licensed: `data_rights` is
-`allowed`, not `approved`, for exactly that reason. `docs/architecture/company-rights-status.md` writes
-out the difference, and `docs/architecture/company-licensing.md` §5 carries the same case in WP9's
-words, which call the data position `approved` — the one place the two documents differ.
-
-### Provenance
-
-The email is recorded here from Order 015 §0.3 and §قرار 6 (manager, 14 Dec 2026). This branch has no
-mailbox, no send log and no message-id: the sender, his role, the organisation, the date and the
-decision sentence are as the order states them, and the full message body was not in hand. If the
-original message is ever attached, this section gets the message-id and the body, and the quote stops
-being an elided one.
+`data_rights` stays `allowed` either way: a refusal of images and 3D says nothing about descriptive
+data. And a company that has refused images and 3D keeps its data and its name, which is the policy in
+`company-licensing.md` §4 and in `company-rights-status.md`.
 
 ## The other nine
 
-No answer has been recorded. Their permission requests went out on 2026-12-08 (Order 015 §0.3), which
-is why every one of them is `contacted` with an `outreach_date` and none has a `response_date`.
+No answer has been recorded, and none is claimed. The permission requests themselves are not in
+`contact-log.json` yet, for the same reason: the reviewer has not supplied the messages, and Order 019 §6
+does not accept the manager's order as the source for one.

@@ -81,7 +81,7 @@ def load() -> tuple[list[dict], dict]:
 def classify(rows: list[dict], decisions: dict) -> dict:
     accepted = {item["uid"]: item for item in decisions["accepted"]}
     rejected_by_decision = {item["uid"]: item for item in decisions["rejectedByDecision"]}
-    excluded = {item["uid"]: item for item in decisions["excludedByDecision"]}
+    excluded = {item["uid"]: item for item in decisions.get("excludedByDecision", [])}
 
     counts = {
         "total": len(rows),

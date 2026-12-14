@@ -34,15 +34,12 @@
       "brand": "hyundai",
       "title": "2025 Hyundai Tucson Plug- In Hybrid",
       "reason": "placeholder: the supervisor's review of the preview found Sketchfab's default frame - flat grey, no ground plane, no reflections (order 014). The pipeline's own measurements are recorded next to it: saturation 1.92 of 255, which is a clay render under order 013 B.4 as well."
-    }
-  ],
-  "excludedByDecision": [
+    },
     {
       "uid": "eb9942834dae45a6a80bb35f1643f1ff",
       "brand": "chevrolet",
       "title": "Chevrolet Tahoe Police Patrol Car",
-      "score": 77,
-      "reason": "accepted by the pipeline at 77: a real studio preview (mean brightness 165.95, spread 69.63, saturation 7.74) and an interior in the GLB. Held back by the supervisor's three-model cap (order 014) - not a filter rejection and not a quality failure."
+      "reason": "police vehicle: a Chevrolet Tahoe Police Patrol is not appropriate for a consumer catalog (supervisor decision, order 014). The pipeline had scored it 77 on a real studio preview with an interior in the GLB; the refusal is a subject decision, not a quality one."
     }
   ]
 }

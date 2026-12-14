@@ -18,20 +18,12 @@ a stated 2023 model year, CC-BY, free and mesh-clean. The other two are demo-gra
 renders with real interiors, but their shading is flat enough that they belong in an internal
 demo and not on the site.
 
-## Rejected by decision (1)
+## Rejected by decision (2)
 
-| Brand   | Model                              | Score | Reason                                                                                                                             | Image                                                                |
-| ------- | ---------------------------------- | ----: | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Hyundai | 2025 Hyundai Tucson Plug- In Hybr… |    92 | placeholder: the supervisor's review of the preview found Sketchfab's default frame - flat grey, no ground plane, no reflections … | ![hyundai](evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg) |
-
-## Accepted by the pipeline, held back by the three-model cap (1)
-
-This one is neither a filter rejection nor a quality failure, so it gets its own heading
-instead of a reason it does not have.
-
-| Brand     | Model                             | Score | What happened                                                                                                                      | Image                                                                  |
-| --------- | --------------------------------- | ----: | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Chevrolet | Chevrolet Tahoe Police Patrol Car |    77 | accepted by the pipeline at 77: a real studio preview (mean brightness 165.95, spread 69.63, saturation 7.74) and an interior in … | ![chevrolet](evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg) |
+| Brand     | Model                              | Score | Reason                                                                                                                             | Image                                                                  |
+| --------- | ---------------------------------- | ----: | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Hyundai   | 2025 Hyundai Tucson Plug- In Hybr… |    92 | placeholder: the supervisor's review of the preview found Sketchfab's default frame - flat grey, no ground plane, no reflections … | ![hyundai](evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg)   |
+| Chevrolet | Chevrolet Tahoe Police Patrol Car  |    77 | police vehicle: a Chevrolet Tahoe Police Patrol is not appropriate for a consumer catalog (supervisor decision, order 014). The p… | ![chevrolet](evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg) |
 
 ## Recheck over all candidates (order 014)
 
@@ -41,8 +33,8 @@ instead of a reason it does not have.
 | Bucket                                         |   Count |
 | ---------------------------------------------- | ------: |
 | Accepted                                       |       3 |
-| Rejected by decision                           |       1 |
-| Accepted by the pipeline, excluded by decision |       1 |
+| Rejected by decision                           |       2 |
+| Accepted by the pipeline, excluded by decision |       0 |
 | Rejected by the filter                         |     132 |
 | Below 70                                       |      47 |
 | Eligible and above 70, not chosen              |       3 |
@@ -57,7 +49,7 @@ instead of a reason it does not have.
 | Nissan    |         25 |                 14 |        9 |        1 | -        | accepted           |
 | Hyundai   |         22 |                 14 |        7 |        0 | rejected | rejected           |
 | Kia       |         25 |                 22 |        3 |        0 | -        | no valid candidate |
-| Chevrolet |         19 |                 13 |        5 |        0 | excluded | rejected           |
+| Chevrolet |         19 |                 13 |        5 |        0 | rejected | rejected           |
 | Lexus     |         12 |                  5 |        5 |        1 | -        | accepted           |
 
 ## Gap analysis

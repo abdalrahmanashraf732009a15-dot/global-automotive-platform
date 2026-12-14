@@ -2,8 +2,8 @@
   "counts": {
     "total": 187,
     "accepted": 3,
-    "rejectedByDecision": 1,
-    "excludedByDecision": 1,
+    "rejectedByDecision": 2,
+    "excludedByDecision": 0,
     "rejectedByFilter": 132,
     "below70": 47,
     "eligibleNotChosen": 3
@@ -77,8 +77,8 @@
       "rejectedByFilter": 13,
       "below70": 5,
       "eligibleNotChosen": 0,
-      "rejectedByDecision": 0,
-      "excludedByDecision": 1,
+      "rejectedByDecision": 1,
+      "excludedByDecision": 0,
       "accepted": []
     },
     "lexus": {
@@ -1178,8 +1178,8 @@
       "thumbnail": "docs/reports/evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg",
       "imageVerdict": "valid:studio",
       "selectedByPipeline": true,
-      "final": "excluded-by-decision",
-      "decisionReason": "accepted by the pipeline at 77: a real studio preview (mean brightness 165.95, spread 69.63, saturation 7.74) and an interior in the GLB. Held back by the supervisor's three-model cap (order 014) - not a filter rejection and not a quality failure."
+      "final": "rejected-by-decision",
+      "decisionReason": "police vehicle: a Chevrolet Tahoe Police Patrol is not appropriate for a consumer catalog (supervisor decision, order 014). The pipeline had scored it 77 on a real studio preview with an interior in the GLB; the refusal is a subject decision, not a quality one."
     },
     {
       "brand": "chevrolet",

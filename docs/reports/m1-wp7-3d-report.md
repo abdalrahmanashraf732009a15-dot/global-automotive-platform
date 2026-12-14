@@ -104,43 +104,52 @@ criterion measures against the geometry rather than the whole file:
 
 ## 3D model selection: the nine brands in the database
 
-Order 011 §2 set the target at nine models, one for each brand the database carries, after removing
-Mercedes-Benz (its 3D rights were refused): BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet,
-Lexus. The reviewer then refused the first selection because three chosen models had Sketchfab's grey
-placeholder as their preview and a metadata heuristic still scored it as a render. The selection was
-rebuilt around the image itself:
+The target is nine models, one for each brand the database carries, after removing
+Mercedes-Benz (its 3D rights were refused): BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia,
+Chevrolet, Lexus. The reviewer refused two earlier selections; the supervisor's order 014 is
+the final decision, and it rests on the preview image rather than on metadata:
 
-- `scripts/3d/check_thumbnails.py` downloads every candidate's preview, opens it, measures it (size,
-  brightness, spread, saturation, corner uniformity, edge energy) and runs OCR over the frame and its
-  bottom band. Placeholder, watermark, clay render, a frame too dark to judge and a missing image all
-  refuse the model.
-- Render quality is read from that image only: a studio render earns the full 10, a clean render 5,
-  and nothing else scores.
-- Interior is only counted when the downloaded GLB carries interior node or material names.
-- Generation is a stated model year: five years or newer full, five to ten half, older than ten
-  refuses, a year that appears only in a tag scores nothing.
+- `scripts/3d/check_thumbnails.py` downloads every candidate's preview, measures it and runs
+  OCR over the frame, its bottom band and the number plate. Placeholder, watermark, clay,
+  too dark and no image all refuse the model. OCR is mandatory: `require_ocr()` stops the run
+  when tesseract is missing.
+- Render quality is read from that image only: a studio render earns 10, a clean render 5.
+- Interior counts only when the downloaded GLB carries interior node or material names.
+- Generation is a stated model year: five years or newer full, five to ten half, older than
+  ten refuses.
+- `scripts/3d/recheck.py` re-runs the filter over all 187 candidates and writes
+  `data/recheck-report.json`; the counts below are printed by that program.
 
-**Result: 4 of 9 usable, 5 need M2 (budget or a commercial licence).**
+**Accepted (3).** Honda Civic Type R 2023 is catalog-grade and may be published. Lexus
+RX500h and Nissan Patrol VTC 2019 are demo-grade: real renders with real interiors, but their
+shading keeps them in an internal demo.
 
-| Brand   | Model                               | Year | Score | Licence |
-| ------- | ----------------------------------- | ---: | ----: | ------- |
-| Honda   | 2023 Honda civic type r             | 2023 |    92 | CC-BY   |
-| Hyundai | 2025 Hyundai Tucson Plug- In Hybrid | 2025 |    92 | CC-BY   |
-| Lexus   | 2023 Lexus RX500h F Sport           | 2023 |    92 | CC-BY   |
-| Nissan  | Nissan Patrol VTC 2019              | 2019 |    85 | CC-BY   |
+| Brand  | Model                     | Year | Score | Grade                           |
+| ------ | ------------------------- | ---: | ----: | ------------------------------- |
+| Honda  | 2023 Honda civic type r   | 2023 |    92 | catalog-grade (published)       |
+| Lexus  | 2023 Lexus RX500h F Sport | 2023 |    92 | demo-grade (internal demo only) |
+| Nissan | Nissan Patrol VTC 2019    | 2019 |    85 | demo-grade (internal demo only) |
 
-BMW, Audi, Toyota, Kia and Chevrolet have no model that clears every gate once the image is evidence:
+**Rejected (2).**
 
-| Brand     | Why nothing was selected                                                                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BMW       | the only model with a real preview and an interior (BMW 3-series Sedan With HQ Interior) carries a HUM3D plate; the six previews by the same author read "humster" by OCR |
-| Audi      | the A6 2019 preview is a flat clay frame (spread 8.2, edge energy 1.5); the 2021 C8 has no interior node                                                                  |
-| Toyota    | every Land Cruiser 300 preview is Sketchfab's default placeholder or a clay render                                                                                        |
-| Kia       | the Sportage previews are placeholders or clay; the 2026 model has no interior node                                                                                       |
-| Chevrolet | the Tahoe previews are too dark to judge (mean brightness 22 of 255) or carry UV defects                                                                                  |
+| Model                              | Reason                                                           |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| Hyundai Tucson PHEV 2025           | Sketchfab default preview (flat gray, no ground, no reflections) |
+| Chevrolet Tahoe Police Patrol 2021 | Police vehicle — not appropriate for consumer catalog            |
 
-Full tables, with every refused candidate and every candidate that scores under 70, are in
-`docs/reports/m1-wp7-3d-selection-report.md`, and the preview image of each is committed under
+The Chevrolet is a subject decision, not a quality one: the pipeline scored it 77 on a real
+studio preview with an interior in the GLB, and its author states no model year.
+
+**Recheck over all 187 candidates** (`python3 scripts/3d/recheck.py`): 3 accepted, 2 rejected
+by decision, 132 rejected by the filter, 47 below 70, 3 eligible and above 70 but not chosen.
+The buckets add up to 187.
+
+**Gap: 8 of 9 need M2.** One catalog-grade model against a target of nine; the other eight
+need a paid commercial model (budget) or a brand licence from the outreach in WP10. The M2
+expansion brands are Mazda, Subaru and Volvo.
+
+Full tables with every candidate and its preview image are in
+`docs/reports/m1-wp7-3d-selection-report.md`; the images are committed under
 `docs/reports/evidence/wp7/thumbs/`.
 
 ## Numbers, from the logs

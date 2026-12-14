@@ -81,7 +81,7 @@ def main() -> int:
     add("renders with real interiors, but their shading is flat enough that they belong in an internal")
     add("demo and not on the site.")
     add("")
-    add("## Rejected by decision (1)")
+    add(f"## Rejected by decision ({len(decisions['rejectedByDecision'])})")
     add("")
     add("| Brand | Model | Score | Reason | Image |")
     add("| --- | --- | ---: | --- | --- |")
@@ -92,20 +92,18 @@ def main() -> int:
             f"{cell(item['reason'], 130)} | {img(item['uid'], item['brand'])} |"
         )
     add("")
-    add("## Accepted by the pipeline, held back by the three-model cap (1)")
-    add("")
-    add("This one is neither a filter rejection nor a quality failure, so it gets its own heading")
-    add("instead of a reason it does not have.")
-    add("")
-    add("| Brand | Model | Score | What happened | Image |")
-    add("| --- | --- | ---: | --- | --- |")
-    for item in decisions["excludedByDecision"]:
-        row = rows[item["uid"]]
-        add(
-            f"| {BRAND_LABEL[item['brand']]} | {cell(row['title'], 34)} | {row['score']} | "
-            f"{cell(item['reason'], 130)} | {img(item['uid'], item['brand'])} |"
-        )
-    add("")
+    if decisions.get("excludedByDecision"):
+        add("## Accepted by the pipeline, held back by a decision")
+        add("")
+        add("| Brand | Model | Score | What happened | Image |")
+        add("| --- | --- | ---: | --- | --- |")
+        for item in decisions["excludedByDecision"]:
+            row = rows[item["uid"]]
+            add(
+                f"| {BRAND_LABEL[item['brand']]} | {cell(row['title'], 34)} | {row['score']} | "
+                f"{cell(item['reason'], 130)} | {img(item['uid'], item['brand'])} |"
+            )
+        add("")
     add("## Recheck over all candidates (order 014)")
     add("")
     add("`scripts/3d/recheck.py` re-runs the filter over every candidate and writes")

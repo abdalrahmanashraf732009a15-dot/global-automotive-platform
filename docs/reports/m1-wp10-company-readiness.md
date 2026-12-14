@@ -1,7 +1,8 @@
 # M1 WP10 — Company Readiness
 
-**Base:** `1fc76717` on `feat/vision-phase-a` (WP2's merge), with WP8's merge (`c55ecc51`) picked up
-by the rebase this round.
+**Base:** `578468a5` on `feat/vision-phase-a`, which carries WP2's merge, WP8's (`c55ecc51`) and WP9's
+(`578468a5`). The branch was rebased onto it; the one conflict was `company-licensing.md`, which both
+WPs wrote, and WP10's version wins as Order 015 §0.3 says.
 **Branch:** `feat/m1-wp10-company-readiness`. No merge, no `main`, no tag.
 **Orders:** 011 §WP10, amended by 013 §C and 015 §0.3 / §قرار 4–6.
 

@@ -15,6 +15,12 @@ this file's own sentences, so a drift fails the build rather than being noticed 
 4. If a company refuses: remove the images and the 3D model, keep the descriptive data.
 5. Outreach runs in one order: presentation, demo, request, then approval or removal.
 
+## The four classes
+
+The rest of the documentation refers to four rights classes. They are the three rights below plus the
+name and the mark: data, images, 3D models, and names and logos. The first three are the registry's
+three fields; the fourth is the use `docs/legal/nominative-use.md` records.
+
 ## The three rights, tracked apart
 
 A company can grant one right and refuse another, so the registry carries three: `data_rights`,

@@ -161,6 +161,8 @@ describe('API contract vs docs/api/openapi.json', () => {
   }, 120_000);
 
   afterAll(async () => {
+    await db.query(`DELETE FROM contact_messages WHERE email LIKE '%@j7.test'`);
+    await db.query(`DELETE FROM user_accounts WHERE email LIKE '%@j7.test'`);
     await db.query('DELETE FROM build_configurations WHERE saved_build_id = ANY($1::uuid[])', [
       buildIds,
     ]);
@@ -356,6 +358,37 @@ describe('API contract vs docs/api/openapi.json', () => {
       .send({ reason: 'contract test revoke' })
       .expect(200);
     check('PATCH', '/media/{id}/licence/revoke', 200, licenceRevoke.body);
+
+    // WP15 (0014): the contact form writes a row with no account, and the account
+    // identity table is read back through the admin-only route.
+    const contact = await request(http)
+      .post('/contact')
+      .set('X-Forwarded-For', '10.9.8.21')
+      .send({
+        name: 'Contract sender',
+        email: 'contract-sender@j7.test',
+        subject: 'Contract',
+        body: 'Contract test message.',
+      })
+      .expect(201);
+    check('POST', '/contact', 201, contact.body);
+    const contactRead = await request(http)
+      .get(`/contact/${contact.body.id}`)
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/contact/{id}', 200, contactRead.body);
+
+    const account = await request(http)
+      .post('/accounts')
+      .set(bearer(adminTok))
+      .send({ email: 'contract-account@j7.test', phone: '+201117960001' })
+      .expect(201);
+    check('POST', '/accounts', 201, account.body);
+    const accountRead = await request(http)
+      .get(`/accounts/${account.body.id}`)
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/accounts/{id}', 200, accountRead.body);
   }, 120_000);
 
   it('every documented error response is produced by the real API with the documented shape', async () => {
@@ -603,6 +636,91 @@ describe('API contract vs docs/api/openapi.json', () => {
       '/currencies/convert',
       404,
       await request(http).get('/currencies/convert?amount=100&from=EGP&to=GBP'),
+    );
+    // WP15 contact + accounts: validation, the per-client limit, the admin-only
+    // reads, and the duplicate identifier the table itself refuses.
+    fail(
+      'POST',
+      '/contact',
+      400,
+      await request(http)
+        .post('/contact')
+        .set('X-Forwarded-For', '10.7.5.1')
+        .send({ email: 'not-an-address' }),
+    );
+    let limitedContact: request.Response | undefined;
+    for (let i = 0; i < 8; i++) {
+      limitedContact = await request(http)
+        .post('/contact')
+        .set('X-Forwarded-For', '10.7.5.2')
+        .send({ name: 'Rate', email: 'rate@j7.test', body: 'contract rate limit case' });
+      if (limitedContact.status === 429) break;
+    }
+    fail('POST', '/contact', 429, limitedContact as request.Response);
+    fail(
+      'GET',
+      '/contact/{id}',
+      400,
+      await request(http).get('/contact/not-a-uuid').set(bearer(adminTok)),
+    );
+    fail('GET', '/contact/{id}', 401, await request(http).get(`/contact/${NIL}`));
+    fail(
+      'GET',
+      '/contact/{id}',
+      403,
+      await request(http).get(`/contact/${NIL}`).set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/contact/{id}',
+      404,
+      await request(http).get(`/contact/${NIL}`).set(bearer(adminTok)),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      400,
+      await request(http).post('/accounts').set(bearer(adminTok)).send({}),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      401,
+      await request(http).post('/accounts').send({ email: 'anon@j7.test' }),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      403,
+      await request(http).post('/accounts').set(bearer(plainTok)).send({ email: 'anon@j7.test' }),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      409,
+      await request(http)
+        .post('/accounts')
+        .set(bearer(adminTok))
+        .send({ email: 'contract-account@j7.test' }),
+    );
+    fail(
+      'GET',
+      '/accounts/{id}',
+      400,
+      await request(http).get('/accounts/x').set(bearer(adminTok)),
+    );
+    fail('GET', '/accounts/{id}', 401, await request(http).get(`/accounts/${NIL}`));
+    fail(
+      'GET',
+      '/accounts/{id}',
+      403,
+      await request(http).get(`/accounts/${NIL}`).set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/accounts/{id}',
+      404,
+      await request(http).get(`/accounts/${NIL}`).set(bearer(adminTok)),
     );
   }, 120_000);
 

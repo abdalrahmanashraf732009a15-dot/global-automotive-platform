@@ -2,8 +2,8 @@
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
 -- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
--- inserted directly by the partial-index test below. This file has 99 such calls, so 100
--- rows: grepping for the three helpers finds 99 calls and not 100 rows.
+-- inserted directly by the partial-index test below. This file has 122 such calls, so 123
+-- rows: grepping for the three helpers finds 122 calls and not 123 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -623,5 +623,105 @@ SELECT expect_accept('0013: a configuration priced in a currency the table holds
  $$UPDATE vehicle_configurations
    SET price_type='list_price', price_amount=1000, price_currency='EGP'
    WHERE id='30000000-0000-0000-0000-00000000000c'$$);
+-- ---------------------------------------------------------------------------
+-- 0014 - contact_messages and user_accounts (M2 WP15).
+--
+-- The rules under test are the ones that decide whether a message gets lost and
+-- whether two people can end up sharing one account identity. Every reject case
+-- names the constraint it expects, so a reject for the wrong reason fails.
+-- ---------------------------------------------------------------------------
+
+-- A message with no subject is a complete message: the form asks for a subject
+-- but does not require one.
+SELECT expect_accept('0014: a contact message with name, email and body is accepted',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed Ashraf','ahmed@example.test','The 2021 Toyota Corolla page shows no price.')$$);
+
+SELECT expect_reject_msg('0014: a contact message with a blank name is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('   ','ahmed@example.test','body text')$$,
+ 'contact_messages_name_not_blank');
+
+SELECT expect_reject_msg('0014: a contact message with an upper-case email is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed','Ahmed@Example.test','body text')$$,
+ 'contact_messages_email_lower');
+
+SELECT expect_reject_msg('0014: a contact message with an address that is not an email is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed','ahmed.example.test','body text')$$,
+ 'contact_messages_email_shape');
+
+SELECT expect_reject_msg('0014: a contact message with a whitespace-only body is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed','ahmed@example.test','   ')$$,
+ 'contact_messages_body_not_blank');
+
+SELECT expect_reject_msg('0014: a contact message with an unknown status is refused',
+ $$INSERT INTO contact_messages (name, email, body, status) VALUES ('Ahmed','ahmed@example.test','body text','done')$$,
+ 'contact_messages_status_known');
+
+SELECT expect_reject_msg('0014: a contact message marked handled with no handler is refused',
+ $$INSERT INTO contact_messages (name, email, body, handled_at) VALUES ('Ahmed','ahmed@example.test','body text', now())$$,
+ 'contact_messages_handled_pair');
+
+SELECT expect_reject_msg('0014: a contact message naming a handler with no time is refused',
+ $$INSERT INTO contact_messages (name, email, body, handled_by) VALUES ('Ahmed','ahmed@example.test','body text','00000000-0000-0000-0000-000000000001')$$,
+ 'contact_messages_handled_pair');
+
+SELECT expect_reject_msg('0014: a closed contact message with no handler is refused',
+ $$INSERT INTO contact_messages (name, email, body, status) VALUES ('Ahmed','ahmed@example.test','body text','closed')$$,
+ 'contact_messages_closed_is_handled');
+
+SELECT expect_reject_msg('0014: a contact message handled by an account that does not exist is refused',
+ $$INSERT INTO contact_messages (name, email, body, status, handled_at, handled_by) VALUES ('Ahmed','ahmed@example.test','body text','closed', now(), '00000000-0000-0000-0000-0000000000ff')$$,
+ 'contact_messages_handled_by_fkey');
+
+SELECT expect_accept('0014: a closed contact message with a time and a real handler is accepted',
+ $$INSERT INTO contact_messages (name, email, body, status, handled_at, handled_by) VALUES ('Mona','mona@example.test','Please correct the torque figure.','closed', now(), '00000000-0000-0000-0000-000000000001')$$);
+
+-- Only "closed" requires a handler: a message someone has started on but not
+-- finished is a real state, and the rule must not forbid it.
+SELECT expect_accept('0014: a contact message in progress with no handler is accepted',
+ $$INSERT INTO contact_messages (name, email, body, status) VALUES ('Sara','sara@example.test','Is there an Arabic PDF of the catalogue?','in_progress')$$);
+
+-- user_accounts: the identity pair.
+SELECT expect_accept('0014: an account with an email address only is accepted',
+ $$INSERT INTO user_accounts (email) VALUES ('account-email@example.test')$$);
+
+SELECT expect_accept('0014: an account with a phone number only is accepted',
+ $$INSERT INTO user_accounts (phone) VALUES ('+201117968700')$$);
+
+SELECT expect_accept('0014: an account with both an email address and a phone number is accepted',
+ $$INSERT INTO user_accounts (email, phone) VALUES ('account-both@example.test','+201117968701')$$);
+
+SELECT expect_reject_msg('0014: an account with neither an email address nor a phone number is refused',
+ $$INSERT INTO user_accounts (status) VALUES ('active')$$,
+ 'user_accounts_identity_present');
+
+SELECT expect_reject_msg('0014: a phone number without the leading plus is refused',
+ $$INSERT INTO user_accounts (phone) VALUES ('201117968702')$$,
+ 'user_accounts_phone_e164');
+
+SELECT expect_reject_msg('0014: a phone number with letters in it is refused',
+ $$INSERT INTO user_accounts (phone) VALUES ('+20111796o702')$$,
+ 'user_accounts_phone_e164');
+
+SELECT expect_reject_msg('0014: an account with an upper-case email address is refused',
+ $$INSERT INTO user_accounts (email) VALUES ('Account@Example.test')$$,
+ 'user_accounts_email_lower');
+
+SELECT expect_reject_msg('0014: an account with an address that is not an email is refused',
+ $$INSERT INTO user_accounts (email) VALUES ('account.example.test')$$,
+ 'user_accounts_email_shape');
+
+SELECT expect_reject_msg('0014: a second account with the same email address is refused',
+ $$INSERT INTO user_accounts (email) VALUES ('account-email@example.test')$$,
+ 'ux_user_accounts_email');
+
+SELECT expect_reject_msg('0014: a second account with the same phone number is refused',
+ $$INSERT INTO user_accounts (phone) VALUES ('+201117968700')$$,
+ 'ux_user_accounts_phone');
+
+-- status reuses the account_status enum users.status uses, so a value invented
+-- for this table alone cannot enter.
+SELECT expect_reject_msg('0014: an account status outside account_status is refused',
+ $$INSERT INTO user_accounts (email, status) VALUES ('account-status@example.test','verified')$$,
+ 'account_status');
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

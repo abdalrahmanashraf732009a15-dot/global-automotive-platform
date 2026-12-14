@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { CONSTRAINT_TESTS_EXPECTED } from './constraint-test-count.js';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 import { CONSTRAINT_TESTS_EXPECTED } from './constraint-test-count.js';

@@ -640,11 +640,11 @@
     },
     "contact": {
       "title": "Contact",
-      "lead": "The official channel available today is the project issue tracker. No support mailbox is published yet, and an invented one will not be.",
+      "lead": "The form below is the channel today: it records your message so it can be answered. No support mailbox is published yet, and an invented one will not be.",
       "sections": [
         {
           "h": "Report a problem or a suggestion",
-          "p": "Open an issue in the project tracker and name the page, the language and what you expected to see."
+          "p": "Send it from the form, or open an issue in the project tracker. Name the page, the language and what you expected to see."
         },
         {
           "h": "Report a security vulnerability",
@@ -654,7 +654,20 @@
           "h": "Correct a data point",
           "p": "If a catalogue value disagrees with the manufacturer document, send the document link and the page. The number is corrected from its source, never guessed."
         }
-      ]
+      ],
+      "form": {
+        "h": "Write to us",
+        "lede": "Your name, an address we can reply to, and the message. Everything in this form is stored so the message can be answered.",
+        "name": "Your name",
+        "email": "Your email",
+        "subject": "Subject (optional)",
+        "message": "Message",
+        "send": "Send message",
+        "sending": "Sending…",
+        "sent": "Thank you. Your message is stored and will be answered at the address you gave.",
+        "failed": "The message was not sent. Please try again, or open an issue in the tracker.",
+        "limited": "Too many messages from this connection just now. Wait a minute and try again."
+      }
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -662,7 +675,7 @@
       "sections": [
         {
           "h": "What we collect",
-          "p": "There are no user accounts, no sign-up, no analytics, no trackers and no advertising. No email address, name or phone number is requested from a visitor."
+          "p": "There are no user accounts, no sign-up, no analytics, no trackers and no advertising. The one place a visitor is asked for anything is the contact form: it asks for a name, an email address and the message, and stores them so the message can be answered. Nothing else is collected."
         },
         {
           "h": "Cookies",

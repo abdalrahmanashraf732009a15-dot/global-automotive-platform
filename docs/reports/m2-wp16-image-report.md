@@ -1,7 +1,14 @@
 # M2 WP16: Image Sourcing Pipeline
 
 **Base:** `c55ecc51dd0afc9e4bd9bc9a8cad1c01f17b7521` on `feat/vision-phase-a`. The branch
-`feat/m2-wp16-image-pipeline` starts there. No merge, no push to `main`, no force push, no tag.
+`feat/m2-wp16-image-pipeline` started there. No merge to `main`, no push to `main`, no force push, no
+tag.
+
+**Base moved while this branch was open.** WP9 was merged into `feat/vision-phase-a` at 10:19 EET
+(commit `578468a5`), and it created `docs/architecture/image-licensing.md` and
+`docs/architecture/3d-pipeline.md`. This branch was updated by merging `578468a5` in, and those two
+files are now WP9's pages with Order 016's sections appended, not the shorter pages this branch
+first carried. Nothing else in the merge touched the pipeline code.
 
 **Order:** 016, Part B (WP16 changes) and Part C (licensing documents).
 

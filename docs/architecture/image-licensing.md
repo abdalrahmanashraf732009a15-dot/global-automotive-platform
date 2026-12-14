@@ -1,10 +1,150 @@
-# Image licensing
+# Image licensing — what an image needs before it can ship
 
-Order 016 (14 December 2026) fixes which licences an image may be stored under. This page is the
-rule the pipeline enforces; the code that enforces it is `scripts/images/license-validator.ts` and
-its tests are `scripts/images/tests/license-validator.test.ts`.
+An image on VISION is either backed by a licence record that a person verified, or it is not
+shown. There is no third state, and there is no "probably fine".
 
-## Allowed Licenses (Images)
+## 1. The gate
+
+`pnpm check:licenses` (`tools/licenses/check-licenses.mjs`) runs in the `quality` CI job and fails
+the build when any asset file under `apps/web/public` or `packages/ui` — `.glb .gltf .bin .hdr .exr
+.png .jpg .jpeg .webp .svg .gif .avif .woff .woff2 .ttf .otf .mp4 .webm` — is not listed in one of
+the tables under `docs/licenses/` (`images.json`, `3d-models.json`, `fonts.json`). It also fails in
+the other direction: a path listed in a table but missing on disk is an error.
+
+That gate is why this document can talk about a policy instead of a clean-up: an image cannot reach
+the public directory without a record, and the record is reviewed in the same pull request as the
+file.
+
+## 2. Sources — allowed and refused
+
+| Source                                                                      | Verdict                        | Conditions                                                                                                                                                                                |
+| --------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The owner's own production                                                  | allowed                        | his statement is recorded with its date and quoted in the record; the record says plainly that a statement is not a proven licence and commercial use stays UNKNOWN until he closes it    |
+| A render generated for this project                                         | allowed                        | only for original, fictional cars, and only with the illustrative label on every page that shows it; never presented as a photograph or as a real model                                   |
+| An explicit licence on a file (CC0, CC-BY, or a written commercial licence) | allowed                        | the licence, the author, the source URL and the retrieval date are recorded per file; CC-BY needs attribution rendered and the modification noted                                         |
+| A press kit with a written licence per image                                | allowed                        | the written terms are recorded like any other licence, per image, not per site                                                                                                            |
+| Public-domain data and maps (Natural Earth, U.S. Government works)          | allowed                        | recorded with the retrieval date, as `map-world-ne-110m` is                                                                                                                               |
+| **Google Images**                                                           | **refused**                    | no licence, no author, no terms; a search result is not a source                                                                                                                          |
+| **Pinterest**                                                               | **refused**                    | same, and the pin is usually a re-upload of someone else's work                                                                                                                           |
+| Anything without a licence                                                  | **refused**                    | an unclear licence is a refusal, not a low-confidence acceptance                                                                                                                          |
+| CC BY-SA photographs in the published version                               | **refused**                    | share-alike would spread to the platform; such records were removed from the preview and the originals kept outside the public path                                                       |
+| AI-generated images of a real brand's model                                 | **refused**                    | a generated picture that resembles a real car may not stand in for it, even labelled illustrative; real-brand cards without a licensed, rights-reviewed photo get the neutral placeholder |
+| Logos and trademarks                                                        | **refused without permission** | no marque mark is used on a card, a page or a render unless the permission is recorded                                                                                                    |
+
+`scripts/ingestion/README.md` states the same rule for the ingestion side: _Google Images, Pinterest
+and anything without a licence are out of scope._ No image is copied into the database by the
+pipeline at all, because an image needs an `asset_licenses` row that a person verified.
+
+## 3. The fields every image record must carry
+
+The order lists five required fields per image. The schema stores them in two places — the licence
+record and the asset row that points at it — and one of the five has no home on the licence table.
+This is the real mapping, column by column:
+
+| Required field | Where it lives                                                                                                                                                       | Type and rule                                                                                                                                                                |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source_url`   | `asset_licenses.source_url` (also `sourceUrl` in `docs/licenses/*.json`)                                                                                             | `varchar(500)`, **NOT NULL** — a licence with no URL cannot be checked                                                                                                       |
+| `license_type` | `asset_licenses.license_type`                                                                                                                                        | `varchar(60)`, **NOT NULL** — the licence's own name, e.g. `CC-BY-4.0`, `public-domain-us-government`                                                                        |
+| `attribution`  | `asset_licenses.attribution_required` + `attribution_text`                                                                                                           | `attribution_text` is required whenever `attribution_required` is true (`ck_license_attribution_text`); the rendered credit is the text the page shows                       |
+| `retrieved_at` | **not on `asset_licenses`** — `data_sources.retrieved_at` (`date`), and `retrievedAt` in the JSON tables                                                             | the date the licence and the file were read. The licence table has no such column, so a licence recorded outside a `data_sources` row keeps its date only in the JSON record |
+| `license_id`   | the FK on the asset row: `vehicle_images.license_id`, `media_assets.license_id`, `product_images.license_id`, `assets_3d.license_id`, `vehicle_3d_models.license_id` | `uuid`, nullable — and a **published** row is refused unless it resolves to an approved licence (see §5)                                                                     |
+
+Two more fields are mandatory in practice even though the order does not list them:
+
+- `commercial_use_allowed` — `boolean NOT NULL`. Every licence record has to say yes or no; there is
+  no default and no "unknown" value. Unknown rights are stored as `NULL` on the optional columns,
+  never guessed.
+- `evidence_media_asset_id` — the stored copy of the licence page or the permission. It is part of
+  what makes a licence _approved_, below.
+
+The JSON tables under `docs/licenses/` carry the same fields plus what a reviewer needs to see:
+`author`, `changes`, `logoCheck`, `approvalStatus`, `files`, and for generated images the `prompt`.
+`approvalStatus` is not decoration: the studio page derives its placeholder badge from
+`isApprovedForProduction()`, so a model or an image marked "spike only, NOT approved" cannot be
+presented as production content by forgetting to flip a constant.
+
+## 4. What "approved" means for a licence
+
+`license_is_approved(lid)` returns true only when **all** of these hold on the `asset_licenses` row:
+
+```
+verification_status = 'verified'
+commercial_use_allowed IS TRUE
+verified_by IS NOT NULL
+verified_at IS NOT NULL
+evidence_media_asset_id IS NOT NULL
+```
+
+So a licence row with the right `license_type` and a plausible `source_url` is still not approved
+until a person has verified it, attached the evidence and recorded who and when. This is the same
+verification flow as the catalogue: see [verification-flow.md](verification-flow.md).
+
+## 5. What blocks an image in the database
+
+| Trigger                                                                                                                             | Rule                                                                                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `trg_media_license_guard`, `trg_vimg_license_guard`, `trg_pimg_license_guard`, `trg_asset3d_license_guard`, `trg_v3d_license_guard` | a row with `status = 'published'` is refused unless `license_is_approved(license_id)`                                                                                                                                             |
+| `trg_license_revocation_guard`                                                                                                      | an approved licence cannot lose approval while published content still uses it; unpublish the content first                                                                                                                       |
+| `trg_vcfg_level_guard`                                                                                                              | `content_level >= 2` needs at least one published `vehicle_images` row with an approved licence for the trim or its production year; `content_level >= 3` also needs a published `vehicle_3d_models` row with an approved licence |
+
+The practical consequence: deleting or downgrading a licence is not a quiet edit. It is refused
+while anything published depends on it, which is the correct order of operations for a rights
+problem.
+
+## 6. Where the records live
+
+- `docs/licenses/images.json` — the machine-readable record for every image under
+  `apps/web/public/images` and `apps/web/public/cars`, one entry per asset, with the fields above.
+- `docs/licenses/IMAGE-LOG.md` — the human log: the file, its size, where it is used, its rights
+  status. It also records what was deleted and why, so a removal is auditable.
+- `docs/licenses/3d-models.json` and `docs/licenses/fonts.json` — the same shape for models and
+  fonts, with the OFL text stored for every font.
+- The database: `asset_licenses` rows for licences that back database content, and `license_id` on
+  the asset rows that use them.
+
+## 7. Current state, honestly
+
+- The 54 catalogue images in `apps/web/public/cars` are **generated illustrations** supplied with a
+  catalogue pass, recorded as such (`cars-pass-images`, `kind: generated-image`) with the note that
+  the page must not present them as photographs. A car with no file gets the neutral placeholder
+  tile; `car-photos.ts` returns `null` rather than inventing a picture.
+- The home hero is an owner-supplied render, recorded with the date, the file names and the
+  modifications, with `logoCheck` stated per version.
+- The earlier hero photograph and the rejected generated candidates are recorded as
+  superseded/rejected, not deleted from the record, so the decision cannot be repeated by accident.
+- Brand marks in the owner's own images are recorded as **UNKNOWN, not reviewed**. That is the one
+  open item only he can close: either he confirms the marks are his to show, or the images need
+  re-cropping.
+
+## 8. Gaps this document records rather than hides
+
+1. **`retrieved_at` has no column on `asset_licenses`.** The date a licence was read is kept in the
+   JSON record (and on `data_sources.retrieved_at` when a source row exists). A licence recorded
+   straight into the database without a `data_sources` row loses that date. Adding the column is a
+   migration, not a documentation fix.
+2. **The upstream licence text is not stored** for the two CC-BY models: the record has the URL, the
+   date and a sentence about where the terms came from, but no copy of the `license.txt`. If the
+   source page changes or the model is taken down, the record cannot prove what the terms were. The
+   fonts already do this properly (the OFL text is stored per font); the images should follow.
+3. **`brand_logo_rights` is never set to true** on any licence row. Until a permission is recorded
+   there, the answer for a marque mark is no, which is the intended default.
+
+## Evidence
+
+- `tools/licenses/check-licenses.mjs` — the gate, and its output format.
+- `docs/licenses/images.json` — every image record, including the rejected and superseded ones.
+- `docs/reports/ASSET-RIGHTS-AUDIT.md` — the read-only audit that found gaps 1–3 and the logo-check
+  limitation (textures inspected, geometry not).
+- `apps/api/src/licenses/licenses.service.ts` — the API read of licence state.
+
+## Order 016 — the licence allow-list for sourced images
+
+Order 016 (14 December 2026) fixes the allow-list for images found by the sourcing pipeline. The
+code is `scripts/images/license-validator.ts`; its tests are
+`scripts/images/tests/license-validator.test.ts` and run in the `quality` CI job as
+`pnpm test:images`.
+
+### Allowed Licenses (Images)
 
 | License          | Commercial | Modification | Attribution      |
 | ---------------- | ---------- | ------------ | ---------------- |
@@ -13,7 +153,7 @@ its tests are `scripts/images/tests/license-validator.test.ts`.
 | Pexels License   | ✅         | ✅           | ❌ (recommended) |
 | Unsplash License | ✅         | ✅           | ❌ (recommended) |
 
-## Rejected Licenses (Images)
+### Rejected Licenses (Images)
 
 | License   | Reason                                              |
 | --------- | --------------------------------------------------- |
@@ -23,57 +163,27 @@ its tests are `scripts/images/tests/license-validator.test.ts`.
 | unknown   | Unknown terms                                       |
 | copyright | Protected                                           |
 
-`CC-BY-NC-SA` and `CC-BY-NC-ND` are refused as well, on the two grounds their names state.
+`CC-BY-NC-SA` and `CC-BY-NC-ND` are refused on the two grounds their names state.
 
-## Why CC-BY-SA is rejected
+### Why CC-BY-SA is rejected
 
 Any modification (crop, resize, compression) creates a derivative.
 CC-BY-SA requires derivatives to be licensed under SA.
 This forces the entire site to be SA, which is impossible for a commercial project.
 
-The rule is stronger for images than it is for 3D models, not weaker: a car photo on a listing page
-is served at several widths and in more than one container, and every one of those is a derivative.
-A licence that reaches the whole site through one cropped thumbnail cannot be accepted at all.
+A car photograph on a listing page is served at several widths, and every one of them is a
+derivative, so a CC-BY-SA image cannot be accepted at all. §2 of this page already refused CC-BY-SA
+photographs in the published version; Order 016 makes that a rule of the pipeline rather than a
+clean-up of the preview.
 
-## What the gate does, in order
+### What the gate adds to §2
 
-1. The source's licence name is resolved to a key (`CC BY 4.0` → `cc-by`, `CC BY-SA 4.0` →
-   `cc-by-sa`). Anything it cannot resolve is `unknown`, and `unknown` is refused: an unrecognised
-   licence is not a permissive one.
-2. A licence on the rejected list is refused with a reason that names the licence.
-3. A licence not on the allowed list is refused as unknown.
-4. Search results are filtered on the metadata the source already returned, before any file is
-   fetched, so a refused image is never downloaded.
-5. A stored image keeps its source page URL, the author as the source reports it, the licence name,
-   the pixel size and the SHA-256 of the exact bytes. `attributionLine()` produces the footer line
-   for a CC-BY image and returns null for the licences that ask for no credit.
-
-## Rules that sit next to the licence gate
-
-- No format conversion. The bytes that arrive are the bytes that are stored, because converting a
-  file makes a derivative and the licence decides what may be derived. `downloader.ts` verifies the
-  container instead of converting it.
-- No Google Images, no Pinterest, no screenshot of another site's photo. Those have no licence we
-  can name, so they are `unknown` and refused.
-- Public domain is not on the allow-list. It is a copyright status rather than a licence, and
-  widening the allow-list is the owner's decision, not the pipeline's. Commons results marked
-  "Public domain" are refused today (11 of them in the WP16 sample).
-- One image, one record. The same photograph found twice is one row with two source references, not
-  two rows.
-
-## Where it is enforced
-
-| Place                                            | What it checks                                         |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| `scripts/images/license-validator.ts`            | The allowed and rejected lists above                   |
-| `scripts/images/wikimedia-client.ts`             | Filters Commons results before download                |
-| `scripts/images/pexels-client.ts`                | Every result is Pexels License                         |
-| `scripts/images/unsplash-client.ts`              | Every result is Unsplash License                       |
-| `scripts/images/tests/license-validator.test.ts` | The gate, the refusal reasons, the attribution answers |
-| CI `quality` job, step `pnpm test:images`        | The tests above run on every pull request              |
-
-## Not covered by this page
-
-The licence gate says whether an image may be stored. It does not say whether a given photograph is
-the right car, the right generation or the right market, and it does not replace the per-row source
-record the catalogue requires.
+- Public domain is **not** on the allow-list. It is a copyright status rather than a licence, and
+  widening the list is the owner's decision. Commons results marked "Public domain" are refused
+  today (11 of 675 in the WP16 sample).
+- The source's licence name is resolved to a key before the lookup (`CC BY 4.0` → `cc-by`,
+  `CC BY-SA 4.0` → `cc-by-sa`), and anything it cannot resolve is `unknown`, which is refused.
+- The filter runs on the search metadata, before any file is fetched, so a refused image is never
+  downloaded.
+- `attributionLine()` produces the footer credit for a CC-BY image and returns null for the
+  licences that ask for none.

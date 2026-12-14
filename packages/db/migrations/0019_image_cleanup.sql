@@ -125,7 +125,7 @@ SET status = 'archived',
 WHERE status <> 'archived'
   AND (
     storage_key ~ '^img-home-hero-(render-)?v[1-6]([-.]|$)'
-    OR storage_key IN ('img-home-section-cards', 'img-design-reference-crops')
+    OR storage_key IN ('img-home-section-cards', 'img-home-hero-generated-candidates', 'img-design-reference-crops')
     OR storage_key LIKE '/images/sections/%'
     OR storage_key LIKE '/images/vehicles/design-reference/%'
   );

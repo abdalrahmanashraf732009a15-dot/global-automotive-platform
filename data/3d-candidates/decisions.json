@@ -1,0 +1,48 @@
+{
+  "order": "014",
+  "decidedAt": "2026-12-14T09:19:00+02:00",
+  "note": "The supervisor's decisions on top of the pipeline result. The pipeline's own numbers stay in data/recheck-report.json; this file only records what the supervisor decided and why.",
+  "accepted": [
+    {
+      "uid": "84a92c8e57344dfc8ac175438267f51c",
+      "brand": "honda",
+      "title": "2023 Honda civic type r",
+      "grade": "catalog-grade",
+      "use": "published",
+      "reason": "a real studio render of the car, an interior in the GLB, a stated 2023 model year, CC-BY, free, mesh clean"
+    },
+    {
+      "uid": "8a3267c9972e4b638a3d5cc7e049211b",
+      "brand": "lexus",
+      "title": "2023 Lexus RX500h F Sport",
+      "grade": "demo-grade",
+      "use": "internal demo only, not published",
+      "reason": "a real render with an interior in the GLB and a stated 2023 model year; the render is serviceable but not catalog quality"
+    },
+    {
+      "uid": "d36a29d57bba4eb1a09077030e7dafa3",
+      "brand": "nissan",
+      "title": "Nissan Patrol VTC 2019",
+      "grade": "demo-grade",
+      "use": "internal demo only, not published",
+      "reason": "a real render with an interior in the GLB and a stated 2019 model year; flat shading and no reflections, so demo only"
+    }
+  ],
+  "rejectedByDecision": [
+    {
+      "uid": "d475600c7ede4ff1ad2c2e7315c869b8",
+      "brand": "hyundai",
+      "title": "2025 Hyundai Tucson Plug- In Hybrid",
+      "reason": "placeholder: the supervisor's review of the preview found Sketchfab's default frame - flat grey, no ground plane, no reflections (order 014). The pipeline's own measurements are recorded next to it: saturation 1.92 of 255, which is a clay render under order 013 B.4 as well."
+    }
+  ],
+  "excludedByDecision": [
+    {
+      "uid": "eb9942834dae45a6a80bb35f1643f1ff",
+      "brand": "chevrolet",
+      "title": "Chevrolet Tahoe Police Patrol Car",
+      "score": 77,
+      "reason": "accepted by the pipeline at 77: a real studio preview (mean brightness 165.95, spread 69.63, saturation 7.74) and an interior in the GLB. Held back by the supervisor's three-model cap (order 014) - not a filter rejection and not a quality failure."
+    }
+  ]
+}

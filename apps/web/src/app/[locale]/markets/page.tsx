@@ -6,6 +6,7 @@ import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { carPhoto } from '@/lib/car-photos';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 
 /* The same 54-record catalogue the grid, the compare board and the car pages read,
    so a market here holds the same cars a visitor sees on Explore Cars. */
@@ -358,7 +359,8 @@ export default async function Page({
                   <li key={v.id}>
                     <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                       <VehiclePhoto
-                        photo={v.photo}
+                        assetId={ASSET_CARS}
+                        photo={isDisplayed(ASSET_CARS) ? v.photo : null}
                         alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
                         make={v.make}
                         model={v.model}

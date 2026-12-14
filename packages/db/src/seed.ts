@@ -92,6 +92,8 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
   };
   const c = new pg.Client({ connectionString: url });
   await c.connect();
+  const mediaBefore = (await c.query<{ n: number }>('SELECT count(*)::int AS n FROM media_assets'))
+    .rows[0].n;
   try {
     await c.query('BEGIN');
     const existing = await c.query('SELECT count(*)::int AS n FROM vehicle_configurations');
@@ -362,6 +364,16 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
             conversions: conv,
           }),
         ],
+      );
+    }
+    /* The seed ships no pictures (order 018): every catalogue picture is
+       withheld until its licence record allows display, and a seed that wrote
+       one would put a picture on a page without that record. Counted inside the
+       transaction, so a picture from anywhere else is not blamed on the seed. */
+    const pictures = await c.query<{ n: number }>('SELECT count(*)::int AS n FROM media_assets');
+    if (pictures.rows[0].n !== mediaBefore) {
+      throw new Error(
+        `seed inserted ${pictures.rows[0].n - mediaBefore} media asset(s); the seed ships no pictures (order 018)`,
       );
     }
     await c.query('COMMIT');

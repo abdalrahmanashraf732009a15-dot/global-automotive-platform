@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 
 export type CompareKey =
   | 'year'
@@ -188,7 +189,8 @@ export function CompareBoard({
           <li className="cmp-card" key={c.id}>
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
-                photo={c.photo ?? vehiclePhoto(c)}
+                assetId={ASSET_VEHICLE_RENDERS}
+                photo={isDisplayed(ASSET_VEHICLE_RENDERS) ? (c.photo ?? vehiclePhoto(c)) : null}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}
                 model={c.model}

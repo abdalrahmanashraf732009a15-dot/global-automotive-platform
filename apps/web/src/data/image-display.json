@@ -1,0 +1,134 @@
+{
+  "note": "What the site may show (order 018). The default is not_displayed; an entry becomes displayed only when its licence is one of CC0, CC-BY, Pexels License or Unsplash License, the licence is approved, and a person has recorded who verified it, when, and a reason that names the licence. The gate reads this file at build time and fails closed: an id that is not here is not displayed.",
+  "allowed_licences": ["CC0", "CC-BY", "Pexels License", "Unsplash License"],
+  "assets": [
+    {
+      "id": "img-home-hero-render-v3",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-render-v2-superseded",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-render-v1",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "owner-authored per owner statement 2026-12-06",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-section-cards",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "owner-authored per owner statement 2026-12-06",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-generated-candidates",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: generated, rejected by the owner",
+      "reason": "rejected by the owner, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-design-reference-crops",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: crops of the owner reference PDF, not a licence",
+      "reason": "design reference, never shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-vehicle-ai-renders",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: generated output, no licence text exists",
+      "reason": "illustrative render, no licence of the four",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "studio-stage-hero",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: generated in-project, no licence text exists",
+      "reason": "owner-authored per owner statement (studio assets, produced 2026-12-10)",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "cars-pass-images",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN",
+      "reason": "source unknown, pending owner confirmation",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "studio-wheel-images",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: generated in-project, no licence text exists",
+      "reason": "owner-authored per owner statement (studio assets, produced 2026-12-10)",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-render-v4",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-render-v5",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-render-v6",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "img-home-hero-render-v7",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: owner statement, not a licence",
+      "reason": "superseded render, not shipped",
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "id": "map-world-ne-110m",
+      "display_status": "not_displayed",
+      "licence": "public-domain-us-government",
+      "reason": "data visualisation, outside the four-licence rule",
+      "verified_by": null,
+      "verified_at": null
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "generated_at": "2026-12-14T08:36:39.733Z",
+  "rule": {
+    "allowed_licences": [
+      "CC0",
+      "CC-BY",
+      "Pexels License",
+      "Unsplash License"
+    ],
+    "displayed_requires": [
+      "licence of the four",
+      "approved licence",
+      "display_verified_by",
+      "display_verified_at",
+      "display_reason naming the licence"
+    ]
+  },
+  "database": {
+    "available": true,
+    "reason": null,
+    "schema": "0019",
+    "assets": 24,
+    "displayed": 0,
+    "not_displayed": 24,
+    "by_licence": {
+      "no licence row": 24
+    },
+    "rows": [
+      {
+        "id": "c6156b11-2492-4ed2-8237-d7b60d87df61",
+        "storage_key": "/cars/car-audi-a3-sedan-35-tfsi-2025-de-4b61d47a.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "36a4d352-6bbf-4088-95c0-c6a60fca8b47",
+        "storage_key": "/cars/car-audi-a5-sedan-2026-de-cc793134.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "9281825d-78ba-447c-950a-990ae21f3e7b",
+        "storage_key": "/cars/car-audi-a6-sedan-2026-de-860a703c.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "eeb6f011-cc43-4047-88c9-22f342241826",
+        "storage_key": "/cars/car-audi-q3-35-tfsi-2025-de-96de182f.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "c5366587-88b5-43d5-b645-624ea9c8029a",
+        "storage_key": "/cars/car-audi-q5-2026-de-9a843416.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "19f92d74-e991-4498-87d4-7a5a364fb04e",
+        "storage_key": "/cars/car-audi-q7-2026-de-3f82d630.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "664ce1b5-d482-4542-80be-396a3d3cf860",
+        "storage_key": "/cars/car-audi-q8-2026-de-f39d959f.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "cce5e4a1-3810-4b8b-bbd5-ae0c5b13e750",
+        "storage_key": "/cars/car-bmw-3-series-320i-2025-eg-3064abae.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "e19861e1-3139-4e99-bd9b-f01febf7bf32",
+        "storage_key": "/cars/car-bmw-3-series-330i-2025-eg-03acb43e.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "ce239887-a317-4067-912a-7e3275db781b",
+        "storage_key": "/cars/car-exeed-vx-comfort-eg-0badf097.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "60e875c1-31f4-4821-990e-67aad3f1895d",
+        "storage_key": "/cars/car-exeed-vx-luxury-eg-0badf097.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "8cddd9d5-f21a-4788-a28b-0a5d73641efb",
+        "storage_key": "/cars/car-kia-ev5-air-eg-49f0320c.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "f4e5e453-bb96-4254-a678-c4422309ed55",
+        "storage_key": "/cars/car-mercedes-benz-c-class-c-180-2026-eg-2caa7bd6.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "de828fbc-d1e0-4915-bd44-d40554bc1ea3",
+        "storage_key": "/cars/car-mg-cyberster-eg-7d6f069b.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "f35962d0-3dcf-45b7-924e-0c7b3884d8e0",
+        "storage_key": "/cars/car-mg-gt-eg-e880a189.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "39c4e61d-e21f-43df-a6b0-a67971cd2c3d",
+        "storage_key": "/cars/car-mg-hs-eg-f995a51c.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "01aab354-f8d2-44aa-bb3e-6ad06a4d085c",
+        "storage_key": "/cars/car-mg-mg7-luxury-2025-eg-013e993c.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "fcbc4ce1-662f-471a-bd15-9c389b77c30b",
+        "storage_key": "/cars/car-mg-one-eg-62193a63.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "fab36123-043b-4ef8-880a-90e5267a374a",
+        "storage_key": "/cars/car-mg-rx5-plus-eg-2f239009.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "91d9e14b-0810-4f64-a677-287d8db0fb07",
+        "storage_key": "/cars/car-mitsubishi-xpander-hl-2026-sa-f14adb74.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "d27e59d5-46c3-460f-a33a-8e489cab8494",
+        "storage_key": "/cars/car-nissan-sunny-mid-2025-eg-aec2517f.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "86323696-5966-4aa0-a801-c673be0ebac2",
+        "storage_key": "/cars/car-renault-duster-eg-1db66150.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "27d2f948-1f55-4624-adf2-f0f73a3c18cb",
+        "storage_key": "/cars/car-renault-megane-1-6-eg-5c20e6d5.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "44325096-0d6f-4126-8815-33351ed2b5c4",
+        "storage_key": "/cars/car-renault-taliant-eg-7899a9dd.jpg",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      }
+    ]
+  },
+  "repository": {
+    "records": 34,
+    "record_files": 115,
+    "files_on_disk": 110,
+    "images_on_disk": 84,
+    "orphans": {
+      "records_without_files": [
+        "images.json:img-home-hero-generated-candidates",
+        "images.json:img-design-reference-crops"
+      ],
+      "files_without_records": []
+    }
+  },
+  "findings": []
+}

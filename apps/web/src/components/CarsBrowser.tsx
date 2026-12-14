@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import type { CarPhotoInfo } from '@/lib/car-photos';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
@@ -519,7 +520,8 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                     <li className="vehcard" key={v.id}>
                       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
                         <VehiclePhoto
-                          photo={v.photo ?? null}
+                          assetId={ASSET_CARS}
+                          photo={isDisplayed(ASSET_CARS) ? (v.photo ?? null) : null}
                           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
                           make={v.make}
                           model={v.model}

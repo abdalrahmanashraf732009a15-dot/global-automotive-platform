@@ -9,6 +9,7 @@ import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 
 /* A car page can be reached from the catalogue band, whose rows carry their own
@@ -381,7 +382,8 @@ export default async function Car({ params }: P) {
         <figure className="car-gallery">
           <div className="car-gallery-main">
             <VehiclePhoto
-              photo={car.photo}
+              assetId={ASSET_CARS}
+              photo={isDisplayed(ASSET_CARS) ? car.photo : null}
               alt={car.alt}
               make={car.make}
               model={car.model}
@@ -464,6 +466,7 @@ export default async function Car({ params }: P) {
                 <Link className="car-sim-row" href={`/${locale}/cars/${x.id}`}>
                   <span className="car-sim-thumb">
                     <VehiclePhoto
+                      assetId={ASSET_CARS}
                       photo={carPhoto(x.image)}
                       alt={`${x.make} ${x.model}`}
                       make={x.make}

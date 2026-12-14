@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { VehiclePhoto } from './VehiclePhoto';
 
 /**
@@ -150,7 +151,8 @@ export function FeaturedVehicles({
                   aria-label={v.name}
                 >
                   <VehiclePhoto
-                    photo={v.photo}
+                    assetId={ASSET_CARS}
+                    photo={isDisplayed(ASSET_CARS) ? v.photo : null}
                     alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}
                     model={v.name.split(' ').slice(1).join(' ')}

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
+import { isDisplayed } from '@/lib/image-display';
 import { BrandMark } from './BrandMark';
 
 /**
@@ -37,6 +38,7 @@ import { BrandMark } from './BrandMark';
  */
 export function VehiclePhoto({
   photo,
+  assetId,
   alt,
   make,
   model,
@@ -45,6 +47,8 @@ export function VehiclePhoto({
   priority = false,
 }: {
   photo?: VehiclePhotoInfo | null;
+  /** The licence record the picture belongs to; a picture it does not cover is not shown. */
+  assetId: string;
   alt: string;
   make: string;
   model: string;
@@ -54,16 +58,20 @@ export function VehiclePhoto({
   priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  /* Belt and braces: the resolvers already withhold a picture whose record is not
+     displayed, and the slot refuses one too, so no caller can slip a picture past
+     the rule by passing it in directly. */
+  const shown = isDisplayed(assetId) ? photo : null;
 
-  if (photo && !failed) {
+  if (shown && !failed) {
     return (
       <img
         className={`vphoto-img ${className}`.trim()}
-        src={photo.src}
-        alt={photo.alt || alt}
-        width={photo.width}
-        height={photo.height}
-        style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+        src={shown.src}
+        alt={shown.alt || alt}
+        width={shown.width}
+        height={shown.height}
+        style={shown.objectPosition ? { objectPosition: shown.objectPosition } : undefined}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"

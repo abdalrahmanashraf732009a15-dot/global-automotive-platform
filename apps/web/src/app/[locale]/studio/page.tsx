@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
+import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/image-display';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
 import { StageFullscreen } from '@/components/StageFullscreen';
@@ -167,6 +168,13 @@ function Icon({
   );
 }
 
+/* The stage render and the wheel thumbnails are generated pictures with no
+   licence text, so their records say not_displayed (order 018). The stage keeps
+   its room, the wheel cards keep their names and prices; only the pictures wait
+   for a licence record. */
+const stageShown = isDisplayed(ASSET_STUDIO_STAGE);
+const wheelsShown = isDisplayed(ASSET_STUDIO_WHEELS);
+
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -328,12 +336,14 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   the build's matte blue paint on the lit platform, so the car, the
                   ring and the floor are one image and nothing can drift apart. */}
               <div className="studio-hero">
-                <img
-                  src="/models/stage-hero.webp"
-                  alt={t('launch.posterAlt')}
-                  width={2000}
-                  height={1500}
-                />
+                {stageShown ? (
+                  <img
+                    src="/models/stage-hero.webp"
+                    alt={t('launch.posterAlt')}
+                    width={2000}
+                    height={1500}
+                  />
+                ) : null}
               </div>
               <div className="studio-stage-foot">
                 <p className="studio-stage-note">{demo('stageNote')}</p>
@@ -401,13 +411,15 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     }[]
                   ).map((w) => (
                     <li key={w.name} className={w.on ? 'on' : ''}>
-                      <img
-                        className="studio-wheel"
-                        src={`/studio/${w.image}`}
-                        alt=""
-                        width={96}
-                        height={96}
-                      />
+                      {wheelsShown ? (
+                        <img
+                          className="studio-wheel"
+                          src={`/studio/${w.image}`}
+                          alt=""
+                          width={96}
+                          height={96}
+                        />
+                      ) : null}
                       <b>{w.name}</b>
                       <span>{w.material}</span>
                       <span className="studio-wheel-price" dir="ltr">

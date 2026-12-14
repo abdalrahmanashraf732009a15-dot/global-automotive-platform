@@ -129,6 +129,44 @@ problem.
 3. **`brand_logo_rights` is never set to true** on any licence row. Until a permission is recorded
    there, the answer for a marque mark is no, which is the intended default.
 
+## 9. The display gate and the inventory (order 018, 2026-12-14)
+
+A picture is displayed only under **CC0, CC-BY, Pexels License or Unsplash License**, on a
+licence that `license_is_approved()` accepts, with `display_verified_by`, `display_verified_at`
+and a `display_reason` that names the licence. Everything else is `not_displayed`, and
+`not_displayed` is the column default: a row that says nothing is not shown.
+
+The rule is enforced in three places, so the page, the row and the record cannot drift apart
+without a check failing:
+
+| Where                                                                                                                              | What it does                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `media_assets.display_status` (migration 0019)                                                                                     | `ck_media_display_status`, `ck_media_display_evidence` and `trg_media_display_guard` refuse a row marked `displayed` without the licence, the approver, the date and a reason naming the licence. `image_licence_family()` maps `CC0-1.0` and `CC-BY-4.0` to their families and returns NULL for `CC-BY-SA` and the NC variants.                               |
+| `apps/web/src/data/image-display.json` + `apps/web/src/lib/image-display.ts`                                                       | The page reads the registry at build time and fails closed: an id that is not in the registry is not displayed, and an entry needs all of the same evidence before `isDisplayed()` returns true. `VehiclePhoto`, `car-photos.ts`, `vehicle-photos.ts`, `FeaturedVehicles`, `CompareBoard`, the car pages, the studio page and the home hero all go through it. |
+| `scripts/check-license-compliance.ts` (`pnpm check:image-licences`) and `scripts/images/audit-licenses.ts` (`pnpm audit:licenses`) | The first compares the registry with the records; the second inventories the database and the repository, reports orphans in both directions, and exits 1 on any displayed picture outside the four. Its full output is `docs/reports/image-inventory.json`.                                                                                                   |
+
+### What happened to each asset
+
+| Asset record                         | Files                   | Licence on record                     | Action (0019)                                                                                                                            |
+| ------------------------------------ | ----------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `img-home-hero-render-v1` … `-v6`    | 12 each (the hero pair) | owner statement, not a licence        | `archived`, `not_displayed`                                                                                                              |
+| `img-home-hero-render-v7`            | 12                      | owner statement, not a licence        | `not_displayed`; note: owner-authored per owner statement 2026-12-06                                                                     |
+| `img-home-hero`                      | 12                      | owner statement, not a licence        | `not_displayed`; same note                                                                                                               |
+| `img-home-section-cards`             | 5                       | owner statement, not a licence        | `archived`, `not_displayed`                                                                                                              |
+| `img-home-hero-generated-candidates` | 0                       | rejected by the owner                 | `archived`, `not_displayed`                                                                                                              |
+| `img-design-reference-crops`         | 0 (20 deleted)          | crops of the owner's reference PDF    | `archived`, `not_displayed`; the files were deleted on 2026-12-14 (no consumer in `apps/` or `packages/`), the record kept               |
+| `studio-stage-hero`                  | 1                       | generated in-project, no licence text | `not_displayed`; note: owner-authored, produced 2026-12-10                                                                               |
+| `studio-wheel-images`                | 4                       | generated in-project, no licence text | `not_displayed`; same note                                                                                                               |
+| `cars-pass-images`                   | 54                      | **none — source unknown**             | `not_displayed`, reason "source unknown, pending owner confirmation"; see [the investigation](../reports/54-car-images-investigation.md) |
+| `img-vehicle-ai-renders`             | 5                       | generated, no licence text            | `not_displayed`                                                                                                                          |
+
+Result: **0 pictures displayed**. Every catalogue card, the home hero band, the studio stage and
+the wheel cards draw their own placeholder; the copy, the layout and the data stay. A picture
+comes back only when its record does: an approved licence of the four, an approver, a date and a
+reason that names the licence. The rollback (`-- Down Migration` in 0019) drops the columns and
+the guard and restores each archived row to the status it held before, which it records in the
+note it wrote.
+
 ## Evidence
 
 - `tools/licenses/check-licenses.mjs` — the gate, and its output format.

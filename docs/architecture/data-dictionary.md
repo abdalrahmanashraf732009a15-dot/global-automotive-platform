@@ -11,6 +11,14 @@ it produces:
 - **Read from:** `information_schema` and `pg_catalog` (`pg_class`, `pg_attribute`,
   `pg_constraint`, `pg_indexes`, `pg_trigger`, `pg_proc`, `pg_enum`).
 
+## Rights, and where they are written down
+
+This file describes the schema. It does not decide what the project is allowed to do with a company's
+data, pictures or models: `asset_licenses` holds the licence rows, and the policy is in two documents —
+[company-licensing.md](company-licensing.md) for the four rights classes and what each one needs, and
+[company-rights-status.md](company-rights-status.md) for the five states the company registry records
+and the one decided case.
+
 ## Counts, and where the order's numbers differ
 
 | Object                                 | Order M1 says | This schema | Difference                                                                       |

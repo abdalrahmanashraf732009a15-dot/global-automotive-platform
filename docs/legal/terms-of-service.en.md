@@ -37,7 +37,9 @@ and no password-reset flow, and it asks no visitor for a name, email address or 
 accounts that exist are internal staff and administrator accounts used to publish and moderate
 catalogue data.
 
-If public accounts are introduced, these terms are updated before the feature runs, not after.
+The site does show a public sign-in page at `/sign-in`, and its fields are disabled: the page says
+on itself that accounts are not open. If public accounts are introduced, these terms are updated
+before the feature runs, not after.
 
 ## 4. Catalogue data, sources and accuracy
 

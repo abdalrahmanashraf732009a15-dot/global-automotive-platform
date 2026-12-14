@@ -37,8 +37,8 @@ browser.
   a page load does not call another domain.
 - **No browser storage for tracking.** The site writes nothing to `localStorage` or
   `sessionStorage`; the compare board keeps its selection in the page and its URL only.
-- **No consent banner today**, because every cookie listed above is strictly necessary to deliver a
-  sign-in the person asked for, and nothing else is set.
+- **No consent banner today**, because every cookie listed above does one job the person asked for —
+  a sign-in they started, or a language they chose — and nothing else is set.
 
 ## 4. If that changes
 

@@ -16,8 +16,9 @@ capability is planned but not running, it says so instead of describing it as if
 ## 2. What a visitor's use of the site stores
 
 **The site asks a visitor for nothing and stores nothing that identifies them.** There is no
-registration form, no contact form, no newsletter, no comment box and no upload for visitors. The
-site sets no cookie for a visitor (see the [cookie policy](cookie-policy.en.md)).
+registration form, no contact form, no newsletter, no comment box and no upload for visitors. The only
+cookie a visitor can receive is the language one, and only after switching language (see the
+[cookie policy](cookie-policy.en.md)).
 
 Three things exist at the infrastructure level, and they are the whole list:
 
@@ -33,7 +34,8 @@ not run analytics, pixels, heatmaps, A/B tools or session recording.
 ## 3. Account data (staff and administrators only)
 
 The only accounts that exist today are internal ones used to publish and moderate catalogue data.
-For each of them the database holds:
+The public sign-in page at `/sign-in` says on itself that accounts are not open, and its fields are
+disabled. For each internal account the database holds:
 
 - the **email address**, used as the sign-in identifier;
 - a **password hash** (Argon2); the password itself is never stored;
@@ -67,8 +69,8 @@ no personal data today. Each one is switched on, with a policy update, only when
 
 ## 5. Cookies
 
-Two first-party cookies exist, and both belong to a staff sign-in. The
-[cookie policy](cookie-policy.en.md) lists them, their lifetime and their flags.
+Three first-party cookies exist: two belong to a staff sign-in, and one remembers a language you
+chose. The [cookie policy](cookie-policy.en.md) lists them, their lifetime and their flags.
 
 ## 6. Third parties
 

@@ -45,8 +45,8 @@ in one language only. The check runs in the `quality` CI job as `pnpm check:lega
    `ACCOUNT_RETENTION`, `AUDIT_RETENTION` are filled** from the deployment that actually runs, not
    from an assumption about it.
 6. **The published copy is updated from these drafts**, not alongside them: `/privacy` today says
-   one cookie is used, and the code sets two (`gap_access` and `gap_rt`). That sentence is corrected
-   in the same change that publishes the cookie policy.
+   one cookie is used, and the site sets three (`gap_access`, `gap_rt` and the language cookie
+   `NEXT_LOCALE`). That sentence is corrected in the same change that publishes the cookie policy.
 
 ## Placeholders, and who fills them
 
@@ -90,7 +90,9 @@ document must not change the product it describes.
 2. **No private contact channel exists**; `/contact` points at the public issue tracker.
 3. **No mail transport exists**, so a deletion request cannot be acknowledged by email and a
    password reset cannot be sent. Any account feature needs both first.
-4. **`/privacy` understates the cookies**: the published copy says one cookie, the code sets two.
+4. **`/privacy` understates the cookies**: the published copy says one cookie. The site sets two
+   session cookies for a staff sign-in and a `NEXT_LOCALE` session cookie when a visitor switches
+   language, so the copy needs all three before the cookie policy is published.
 5. **The privacy policy's retention rows are placeholders** until the owner states the periods; the
    audit trail is append-only by design, so a deletion cannot reach it.
 

@@ -26,7 +26,7 @@ import {
   databaseInventory,
   licenceFamily,
   type DbAsset,
-} from '../../packages/db/src/image-inventory.ts';
+} from '../../packages/db/src/image-inventory';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const ALLOWED = [

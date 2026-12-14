@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
@@ -98,25 +99,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   /* Only the namespaces a client component actually reads are handed to the
-     browser. The pages are server components and take their strings from
-     getTranslations, so shipping the whole message file would be payload the
-     client never used. */
-  const clientMessages = {
-    cars: (messages as Record<string, unknown>).cars,
-    ui: (messages as Record<string, unknown>).ui,
-    admin: (messages as Record<string, unknown>).admin,
-    states: (messages as Record<string, unknown>).states,
-    /* The workshops directory filters in the browser, so its own strings have
-       to reach it; the rest of `pages` stays on the server. */
-    pages: {
-      workshops: ((messages as Record<string, unknown>).pages as Record<string, unknown>)
-        ?.workshops,
-      dealers: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.dealers,
-      /* The sign-in card switches between its two tabs in the browser, so its
-         strings have to reach the client too. */
-      signIn: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.signIn,
-    },
-  };
+     browser (see i18n/client-messages.ts for the list and for why it is a list a
+     test can read). The rest of `pages` stays on the server: those pages take their
+     strings from getTranslations. */
+  const clientMessages = pickClientMessages(messages as Record<string, unknown>);
   const m = messages as unknown as Messages;
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';

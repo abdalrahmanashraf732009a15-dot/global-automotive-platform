@@ -30,7 +30,7 @@ test('the registry holds exactly the 10 target brands', () => {
   }
 });
 
-test('every right is one of the four states', () => {
+test('every right is one of the five states', () => {
   for (const company of COMPANIES) {
     for (const field of RIGHTS_FIELDS) {
       assert.ok(RIGHTS_STATUSES.includes(company[field]), `${company.id}/${field}`);
@@ -146,21 +146,22 @@ test('all ten were contacted on 2026-12-08, and only Mercedes-Benz answered', ()
 
 type LogMessage = { time: string; company: string; address: string; company_id: string | null };
 type LogReply = {
-  company_id: string;
   from: string;
-  from_name: string;
+  name: string;
   role: string;
-  received: string;
-  subject: string;
+  company: string;
+  date: string;
   decision: string;
+  subject: string;
+  gmail_id: string;
   body: string;
+  body_full: string;
 };
 type ContactLog = {
   sent_at: string;
-  timezone: string;
   total_sent: number;
-  in_scope_messages: number;
-  out_of_scope_messages: number;
+  target_list: { count: number; messages: number; recipients: LogMessage[] };
+  outside_target_list: { count: number; messages: number; companies: string[] };
   messages: LogMessage[];
   responses: LogReply[];
   pending: number;
@@ -175,53 +176,53 @@ function readLog(): ContactLog {
 test('the contact log holds all 37 messages, with the split the order states', () => {
   const log = readLog();
   assert.equal(log.sent_at, '2026-12-08');
-  assert.equal(log.timezone, 'Africa/Cairo');
   assert.equal(log.total_sent, 37);
-  assert.equal(log.messages.length, 37);
 
-  const inScope = log.messages.filter((message) => message.company_id !== null);
-  const outOfScope = log.messages.filter((message) => message.company_id === null);
-  assert.equal(inScope.length, 11);
-  assert.equal(outOfScope.length, 26);
-  assert.equal(inScope.length, log.in_scope_messages);
-  assert.equal(outOfScope.length, log.out_of_scope_messages);
-  assert.equal(inScope.length + outOfScope.length, log.total_sent);
+  assert.equal(log.target_list.count, 10);
+  assert.equal(log.target_list.messages, 11);
+  assert.equal(log.target_list.recipients.length, 11);
+  assert.equal(log.outside_target_list.count, 26);
+  assert.equal(log.outside_target_list.messages, 26);
+  assert.equal(log.outside_target_list.companies.length, 26);
+  assert.equal(log.target_list.messages + log.outside_target_list.messages, log.total_sent);
 
-  for (const message of log.messages) {
-    assert.match(message.time, /^\d{2}:\d{2}:\d{2}$/, message.company);
-    assert.ok(message.address.includes('@'), `${message.company}: ${message.address}`);
-    assert.ok(message.company.length > 0);
-  }
-
-  // Every company in the registry has at least one message, and Toyota has two.
+  // Every company in the registry appears in the target list, and Toyota twice.
   for (const company of COMPANIES) {
-    const rows = inScope.filter((message) => message.company_id === company.id);
-    assert.ok(rows.length > 0, `${company.id} has no message in the log`);
+    const rows = log.target_list.recipients.filter((row) => row.company_id === company.id);
+    assert.ok(rows.length > 0, `${company.id} has no message in the target list`);
   }
-  const toyota = inScope.filter((message) => message.company_id === 'toyota');
-  assert.deepEqual(
-    toyota.map((message) => `${message.time} ${message.address}`),
-    ['14:46:30 brand@toyota.com', '22:29:24 customer.care@toyotaegypt.com.eg'],
-  );
-  const bmw = inScope.find((message) => message.company_id === 'bmw');
-  assert.ok(bmw);
-  assert.equal(bmw.time, '14:32:37');
+  const toyota = log.target_list.recipients
+    .filter((row) => row.company_id === 'toyota')
+    .map((row) => `${row.time} ${row.address}`);
+  assert.deepEqual(toyota, [
+    '14:46:30 brand@toyota.com',
+    '22:29:24 customer.care@toyotaegypt.com.eg',
+  ]);
+
+  for (const row of log.target_list.recipients) {
+    assert.match(row.time, /^\d{2}:\d{2}:\d{2}$/, row.company);
+    assert.ok(row.address.includes('@'), `${row.company}: ${row.address}`);
+  }
+  // The 37-row record is kept alongside the summary.
+  assert.equal(log.messages.length, 37);
 });
 
-test('the contact log holds the one reply with its headers and its counts', () => {
+test('the contact log holds the one reply, and it is a refusal', () => {
   const log = readLog();
   assert.equal(log.responses.length, 1);
   const answer = log.responses[0];
-  assert.equal(answer.company_id, 'mercedes-benz');
   assert.equal(answer.from, 'niklas.fischer@mercedes-benz.com');
-  assert.equal(answer.from_name, 'Niklas Fischer');
+  assert.equal(answer.name, 'Niklas Fischer');
   assert.equal(answer.role, 'Contract Manager Licensing');
-  assert.equal(answer.received, '2026-12-09T06:26:25Z');
+  assert.equal(answer.company, 'Mercedes-Benz Customer Solutions GmbH');
+  assert.equal(answer.date, '2026-12-09T06:26:25Z');
+  assert.equal(answer.gmail_id, '1a2597b67d01ff38');
   assert.match(
     answer.subject,
     /^AW: Permission request: Mercedes-Benz 3D models, images and trademarks/,
   );
   assert.equal(answer.decision, 'rejected');
+  assert.notEqual(answer.decision, 'approved');
   assert.equal(log.pending, 9);
   assert.equal(log.rejected, 1);
   assert.equal(log.approved, 0);
@@ -229,7 +230,7 @@ test('the contact log holds the one reply with its headers and its counts', () =
 
 test('the reply is quoted in the evidence file in full, word for word', () => {
   const log = readLog();
-  const body = log.responses[0].body;
+  const body = log.responses[0].body_full;
   const evidence = sourceText('docs/reports/RIGHTS_EVIDENCE.md');
 
   // The whole body, as the blockquote the evidence file carries.
@@ -299,6 +300,21 @@ test('nothing is waiting for a record, and a waiting line must still say what is
   };
   assert.ok((waiting.missing ?? '').trim().length > 0);
   assert.equal('quote' in waiting, false);
+});
+
+test('no record cites the wrong source: no order 015, no waiting marker left in the data', () => {
+  const files = [
+    'scripts/company/company-registry.ts',
+    'docs/reports/RIGHTS_EVIDENCE.md',
+    'docs/reports/contact-log.json',
+    'docs/architecture/company-rights-status.md',
+  ];
+  for (const path of files) {
+    const text = sourceText(path);
+    assert.equal(text.includes('per order 015'), false, `${path} still cites order 015`);
+    assert.equal(text.includes('Order 015'), false, `${path} still cites order 015`);
+  }
+  assert.deepEqual(awaitingSource(), [], 'a decided right is still marked awaiting_source');
 });
 
 test('the documents the rights record rests on are in the repository and say what they must', () => {

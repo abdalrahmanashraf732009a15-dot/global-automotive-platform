@@ -42,7 +42,8 @@ export interface Company {
   data_rights: RightsStatus;
   image_rights: RightsStatus;
   model_3d_rights: RightsStatus;
-  /** The permission request went out on 2026-12-08 to all ten (Order 015 §0.3). */
+  /** The permission request went out on 2026-12-08 to all ten; the record is
+   *  `docs/reports/contact-log.json`. */
   outreach_status: OutreachStatus;
   outreach_date?: string;
   /** The day the company answered, when one did. */
@@ -70,13 +71,13 @@ export const RIGHTS_FIELDS = ['data_rights', 'image_rights', 'model_3d_rights'] 
 export type RightsField = (typeof RIGHTS_FIELDS)[number];
 
 /**
- * The ten, all at `pending` except Mercedes-Benz.
+ * The ten, all at `pending` on the rights except Mercedes-Benz.
  *
- * Nine of them have never been contacted: the site has not been presented to anyone
- * yet, so `contacted`, `approved` and `removed` appear nowhere below. That is the
- * point of the file — a status is a fact about a conversation that happened, not a
- * plan, and inventing one here would be the most expensive kind of wrong: a company
- * would read a permission we never received.
+ * Every one of them was written to on 2026-12-08 and carries `outreach_status:
+ * 'contacted'`; one answered. A status here is a fact about a conversation that
+ * happened, not a plan: the rights stay `pending` until a company says something
+ * about them, and inventing an answer is the most expensive kind of wrong, because a
+ * company would read a permission we never received.
  */
 export const COMPANIES: readonly Company[] = [
   {
@@ -248,15 +249,15 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     status: 'allowed',
     source: 'docs/architecture/company-rights-status.md',
     quote:
-      'Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.',
+      "Mercedes data: allowed — the manager's decision, Orders 010/014 (14 Dec 2026): descriptive data, no licence applies.",
   },
   {
     company_id: 'mercedes-benz',
     field: 'image_rights',
     status: 'rejected',
-    source: 'docs/reports/RIGHTS_EVIDENCE.md',
+    source: 'docs/reports/contact-log.json',
     quote:
-      'Images: rejected — see the email below from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC.',
+      'Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.',
   },
   {
     company_id: 'mercedes-benz',
@@ -269,8 +270,9 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'model_3d_rights',
     status: 'rejected',
-    source: 'docs/reports/RIGHTS_EVIDENCE.md',
-    quote: '3D: rejected — the same email.',
+    source: 'docs/reports/contact-log.json',
+    quote:
+      'Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.',
   },
 ];
 

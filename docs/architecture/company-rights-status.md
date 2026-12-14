@@ -27,7 +27,10 @@ the WP10 report recorded the data right as `approved` with nothing but the proje
 
 The whole case, in the words the registry quotes:
 
-> Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.
+> Mercedes data: allowed — the manager's decision, Orders 010/014 (14 Dec 2026): descriptive data, no licence applies.
+
+The data decision is the project's own, taken in Orders 010/014; it is not a company's grant and not
+anything the reply below says. The reply decides the images and the 3D models only.
 
 > Mercedes-Benz images: rejected
 

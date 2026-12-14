@@ -6,18 +6,18 @@
 
 ## What was built
 
-| file                                         |     lines | what it does                                                                                                                           |
-| -------------------------------------------- | --------: | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/company/company-registry.ts`        |       368 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.                          |
-| `scripts/company/outreach-tracker.ts`        |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.                     |
-| `scripts/company/company-registry.test.ts`   |       330 | 21 tests: the ten brands, the rights states, the outreach dates, the 37-message log, the reply quoted in full, and the evidence rules. |
-| `scripts/company/outreach-tracker.test.ts`   |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                              |
-| `scripts/company/tsconfig.json`              |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                                       |
-| `docs/architecture/company-rights-status.md` |        86 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, the contact log, the matrix.            |
-| `docs/legal/nominative-use.md`               |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops.               |
-| `docs/reports/RIGHTS_EVIDENCE.md`            |        76 | One section per decided company with the record each decision rests on, and the email the refusal rests on.                            |
-| `docs/reports/contact-log.json`              |       292 | The batch: every recipient and address, the 11 + 26 split, the reply with its body, and the counts.                                    |
-| `docs/reports/m1-wp10-company-readiness.md`  | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                                 |
+| file                                         |     lines | what it does                                                                                                                         |
+| -------------------------------------------- | --------: | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `scripts/company/company-registry.ts`        |       368 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.                        |
+| `scripts/company/outreach-tracker.ts`        |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.                   |
+| `scripts/company/company-registry.test.ts`   |       346 | 22 tests: the ten brands, the five states, the outreach dates, the 37-message log, the reply quoted in full, and the evidence rules. |
+| `scripts/company/outreach-tracker.test.ts`   |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                            |
+| `scripts/company/tsconfig.json`              |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                                     |
+| `docs/architecture/company-rights-status.md` |        86 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, the contact log, the matrix.          |
+| `docs/legal/nominative-use.md`               |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops.             |
+| `docs/reports/RIGHTS_EVIDENCE.md`            |        77 | One section per decided company with the record each decision rests on, and the email the refusal rests on.                          |
+| `docs/reports/contact-log.json`              |       394 | The batch: every recipient and address, the 11 + 26 split, the reply with its body, and the counts.                                  |
+| `docs/reports/m1-wp10-company-readiness.md`  | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                               |
 
 **`docs/architecture/company-licensing.md` is WP9's and is not touched by this branch.** It is phase-a's
 file, unchanged, 116 lines, with its four rights classes.
@@ -46,8 +46,10 @@ Customer Solutions GmbH — refusing the request.
 - `docs/reports/contact-log.json` holds all 37 messages with the time of each in Cairo and the address
   it went to — 11 to the ten companies here (Toyota twice: 14:46:30 to `brand@toyota.com` and 22:29:24
   to `customer.care@toyotaegypt.com.eg`; BMW at 14:32:37 with `mediapool@bmw.de` in copy) and 26 to the
-  groups outside the registry — plus the reply in full and the counts 9 pending / 1 rejected / 0
-  approved.
+  groups outside the registry — under `target_list` and `outside_target_list`, plus the reply with its
+  Gmail id `1a2597b67d01ff38` and the counts 9 pending / 1 rejected / 0 approved. The reply's `body`
+  there is the governing sentence, as Order 022 §1 asks; `body_full` keeps the whole reply and
+  `RIGHTS_EVIDENCE.md` quotes it in full.
 - `docs/reports/RIGHTS_EVIDENCE.md` holds the reply in full, including the paragraph that keeps the
   inquiry "on file", with the sentence that says plainly that this is a refusal and that the courtesy
   grants nothing.
@@ -194,4 +196,4 @@ bundle-budget gate (`14 breach(es)`, `/[locale] 122 kB` against `114 kB`, identi
 `axe` / Lighthouse, and `admin-e2e`.
 
 Locally, before the push: `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and `pnpm test:company`
-(32 tests: 21 in `company-registry.test.ts`, 11 in `outreach-tracker.test.ts`) all pass.
+(33 tests: 22 in `company-registry.test.ts`, 11 in `outreach-tracker.test.ts`) all pass.

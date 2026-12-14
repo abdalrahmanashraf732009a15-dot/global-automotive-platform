@@ -14,12 +14,13 @@ Two documents stand behind the record, and both are cited:
 
 ## Mercedes-Benz
 
-**Data: allowed.** Descriptive data, no licence applies. This is the project's own reading of what the
-data is, recorded in `company-rights-status.md`; it is not a company's grant, which is why the state is
-`allowed` and not `approved`. The reply below says nothing about data, so it neither grants nor refuses
-it.
+**Data: allowed.** The manager's decision, Orders 010/014 (14 Dec 2026): descriptive data, no licence
+applies. It is the project's own decision, recorded in `company-rights-status.md`, and it is not a
+company's grant — which is why the state is `allowed` and not `approved`. The email below does not
+mention data at all, so it neither grants nor refuses it; the data claim rests on the order and on
+nothing in this file's email section.
 
-Images: rejected — see the email below from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC.
+Images: rejected — the email from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC, recorded in `docs/reports/contact-log.json` (Gmail id `1a2597b67d01ff38`).
 
 3D: rejected — the same email.
 
@@ -65,10 +66,10 @@ nothing about data. `data_rights` stays `allowed` on the project's own reading, 
 
 ### Where the record comes from
 
-The reviewer's messages on the i2i channel, 14 Dec 2026. This branch has no mailbox and no message-id,
-so the sender, the role, the organisation, the date and the body are as the reviewer states them and
-none of it was checked against a mail store. The batch — 37 messages with their times and addresses — is
-in `docs/reports/contact-log.json`.
+`docs/reports/contact-log.json`: the reply's headers, its id and its body, and the 37 messages that went
+out with their times and addresses. The reviewer supplied both on the i2i channel on 14 Dec 2026, and
+this branch has no mailbox of its own to check them against — the files say so where they hold the
+record. Nothing here cites this file as its own source.
 
 ## The other nine
 

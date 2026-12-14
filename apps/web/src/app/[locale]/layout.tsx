@@ -154,7 +154,7 @@ export default async function LocaleLayout({
    Arial's 1062/2048) keeps the line breaks where they will be. The face is
    listed right after Noto Kufi in the three Arabic stacks in tokens.css and
    globals.css; it is never shown once the real font has arrived. */}
-@font-face{font-family:'Noto Kufi Arabic Fallback';src:local('Arial'),local('Segoe UI'),local('Roboto'),local('Noto Sans Arabic');size-adjust:103.4%;ascent-override:128.2%;descent-override:61.5%;line-gap-override:0%;}`}
+@font-face{font-family:'Noto Kufi Arabic Fallback';src:local('Arial'),local('Liberation Sans'),local('Helvetica'),local('DejaVu Sans'),local('Roboto'),local('Noto Sans Arabic'),local('Segoe UI');size-adjust:103.4%;ascent-override:128.2%;descent-override:61.5%;line-gap-override:0%;}`}
           </style>
         ) : null}
         <NextIntlClientProvider messages={clientMessages}>

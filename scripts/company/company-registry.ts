@@ -42,9 +42,27 @@ export interface Company {
   data_rights: RightsStatus;
   image_rights: RightsStatus;
   model_3d_rights: RightsStatus;
+  /** The permission request went out on 2026-12-08 to all ten (Order 015 §0.3). */
+  outreach_status: OutreachStatus;
+  outreach_date?: string;
+  /** The day the company answered, when one did. */
+  response_date?: string;
   approval_date?: string;
   notes: string;
 }
+
+/** Where the conversation stands. Separate from the rights: a company can be contacted
+ *  and answer nothing, and one can answer with a refusal that decides two of three
+ *  rights. `rejected` here means the company answered, not that every right is refused. */
+export const OUTREACH_STATUSES = [
+  'pending',
+  'contacted',
+  'rejected',
+  'approved',
+  'removed',
+] as const;
+
+export type OutreachStatus = (typeof OUTREACH_STATUSES)[number];
 
 /** The three rights, in the order the report's matrix prints them. */
 export const RIGHTS_FIELDS = ['data_rights', 'image_rights', 'model_3d_rights'] as const;
@@ -70,7 +88,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
   {
     id: 'mercedes-benz',
@@ -81,13 +101,12 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'allowed',
     image_rights: 'rejected',
     model_3d_rights: 'rejected',
+    outreach_status: 'rejected',
+    outreach_date: '2026-12-08',
+    response_date: '2026-12-09',
     approval_date: '2026-12-09',
     notes:
-      'Refused image and 3D rights on 2026-12-09; the descriptive data stays, allowed because it is ' +
-      'fact and carries no licence. The star mark is ' +
-      'still shipped in apps/web/src/components/brand-marks.ts, so "logo not used" holds only ' +
-      'because the home band draws the top eight marques and Mercedes-Benz is not among them ' +
-      '(WP10 report, finding F2).',
+      'Niklas Fischer (Contract Manager Licensing) declined on 2026-12-09 08:26 UTC. Ref: the email recorded in docs/reports/contact-log.json. The descriptive data stays; the star mark is still shipped in apps/web/src/components/brand-marks.ts and is not drawn today (WP10 report, F2).',
   },
   {
     id: 'audi',
@@ -98,7 +117,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
   {
     id: 'toyota',
@@ -109,7 +130,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08 (two emails: press and licensing).',
   },
   {
     id: 'honda',
@@ -120,7 +143,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
   {
     id: 'nissan',
@@ -131,7 +156,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
   {
     id: 'hyundai',
@@ -142,7 +169,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
   {
     id: 'kia',
@@ -153,7 +182,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
   {
     id: 'chevrolet',
@@ -164,7 +195,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08 to GM (Chevrolet/Cadillac).',
   },
   {
     id: 'lexus',
@@ -175,7 +208,9 @@ export const COMPANIES: readonly Company[] = [
     data_rights: 'pending',
     image_rights: 'pending',
     model_3d_rights: 'pending',
-    notes: 'No outreach recorded yet.',
+    outreach_status: 'contacted',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08.',
   },
 ];
 
@@ -211,8 +246,9 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'image_rights',
     status: 'rejected',
-    source: 'docs/architecture/company-licensing.md',
-    quote: 'Mercedes-Benz images: rejected on 2026-12-09',
+    source: 'docs/reports/RIGHTS_EVIDENCE.md',
+    quote:
+      'Images: rejected — see email from Niklas Fischer (Contract Manager Licensing, Mercedes-Benz Customer Solutions), 2026-12-09 08:26 UTC.',
   },
   {
     company_id: 'mercedes-benz',
@@ -225,8 +261,8 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'model_3d_rights',
     status: 'rejected',
-    source: 'docs/architecture/company-licensing.md',
-    quote: 'after removing Mercedes-Benz (its 3D rights were refused)',
+    source: 'docs/reports/RIGHTS_EVIDENCE.md',
+    quote: '3D: rejected — same email.',
   },
 ];
 

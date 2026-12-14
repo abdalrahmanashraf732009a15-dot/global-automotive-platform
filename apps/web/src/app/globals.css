@@ -28,6 +28,27 @@
   font-style: normal;
   font-display: swap;
 }
+/* The face that stands in for Barlow Condensed 700 until the 22 kB file lands.
+ * A face declared with local() only is not a usable substitute here: Chrome on
+ * Linux does not resolve those names, so the browser drew the text in whatever
+ * sans-serif it had and every line box changed when the real face arrived
+ * (Lighthouse: one shift of 0.191 on div.car-body, 5 of 5 readings). This face
+ * is a real file the browser can load, and the overrides make it occupy the box
+ * Barlow Condensed will occupy: Barlow's own metrics are ascent 1000, descent
+ * -200, line gap 0 at unitsPerEm 1000. size-adjust matches the average advance
+ * of the Latin alphabet (Barlow 0.4374 em against Inter 0.6063 em), which is
+ * what keeps a heading on the same number of lines. */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: url('/fonts/Inter.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 72.2%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
 /* Noto Kufi Arabic is not declared here. It is a 140 kB file, and a browser with
  * an Arabic glyph to draw will fetch a declared face that covers it even when the
  * element's own stack never names it: the English home page paid that download

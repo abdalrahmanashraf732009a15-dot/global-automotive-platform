@@ -41,7 +41,10 @@ export async function resolve(specifier, context, next) {
 const { vehiclePhoto, allVehiclePhotos } = await import('../src/lib/vehicle-photos.ts');
 const { isDisplayed, licenceFamily } = await import('../src/lib/image-display.ts');
 const registry = JSON.parse(
-  readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/data/image-display.json'), 'utf8'),
+  readFileSync(
+    path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/data/image-display.json'),
+    'utf8',
+  ),
 );
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -96,7 +99,11 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
     expected,
     'the displayed set changed: a picture was added or removed without its record',
   );
-  assert.equal(isDisplayed('cars-pass-images'), false, 'the catalogue pictures have no recorded source');
+  assert.equal(
+    isDisplayed('cars-pass-images'),
+    false,
+    'the catalogue pictures have no recorded source',
+  );
 });
 
 test('every car in the seed data still resolves through the project-generated record', () => {
@@ -106,8 +113,16 @@ test('every car in the seed data still resolves through the project-generated re
     .filter((v) => !vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
     .map((v) => `${v.brand.name} ${v.model.name} ${v.modelYear}`);
   assert.deepEqual(missing, [], `cars without a photograph: ${missing.join(', ')}`);
-  assert.equal(isDisplayed('img-vehicle-ai-renders'), true, 'the five renders are project-generated');
-  assert.equal(isDisplayed('cars-pass-images'), false, 'the 54 catalogue pictures have no recorded source');
+  assert.equal(
+    isDisplayed('img-vehicle-ai-renders'),
+    true,
+    'the five renders are project-generated',
+  );
+  assert.equal(
+    isDisplayed('cars-pass-images'),
+    false,
+    'the 54 catalogue pictures have no recorded source',
+  );
 });
 
 test('the picture files stay on disk at their declared size, ready for a licence', () => {

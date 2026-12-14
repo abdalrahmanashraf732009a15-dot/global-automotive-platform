@@ -22,7 +22,14 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('../', import.meta.url).pathname;
-const FOUR = ['CC0', 'CC-BY', 'Pexels License', 'Unsplash License', 'OWNER-GENERATED', 'PROJECT-GENERATED'];
+const FOUR = [
+  'CC0',
+  'CC-BY',
+  'Pexels License',
+  'Unsplash License',
+  'OWNER-GENERATED',
+  'PROJECT-GENERATED',
+];
 
 function family(type: string | null | undefined): string | null {
   if (!type) return null;

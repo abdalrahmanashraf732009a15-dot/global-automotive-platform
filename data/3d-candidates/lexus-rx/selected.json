@@ -25,7 +25,19 @@
     "likeCount": 22,
     "viewCount": 1351,
     "publishedAt": "2026-03-10T18:19:59.533805",
-    "tags": ["lexus", "g", "f", "rx", "car", "free", "sport", "2023", "500h", "rx500", "rx500h"],
+    "tags": [
+      "lexus",
+      "g",
+      "f",
+      "rx",
+      "car",
+      "free",
+      "sport",
+      "2023",
+      "500h",
+      "rx500",
+      "rx500h"
+    ],
     "interiorEvidence": {
       "source": "glb-node-names",
       "matches": [
@@ -73,7 +85,7 @@
       "verdictStrictClay": "valid:studio",
       "strictClayNote": "",
       "notes": "uniform background, textured subject",
-      "checkedAt": "2026-12-14T06:56:32Z",
+      "checkedAt": "2026-12-14T07:05:24Z",
       "mean": 192.59,
       "std": 53.34,
       "saturation": 26.94,
@@ -112,16 +124,16 @@
     "+15 current generation"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-14T07:00:43.565Z",
+  "selectedAt": "2026-12-14T07:06:37.698Z",
   "targetScore": 70,
   "targetMet": true,
-  "candidatesConsidered": 5,
-  "candidatesRejected": 7,
+  "candidatesConsidered": 7,
+  "candidatesRejected": 5,
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
     "render quality: valid:studio (uniform background, textured subject)",
     "preview image: docs/reports/evidence/wp7/thumbs/8a3267c9972e4b638a3d5cc7e049211b.jpg",
-    "7 of 12 candidates rejected before scoring"
+    "5 of 12 candidates rejected before scoring"
   ]
 }

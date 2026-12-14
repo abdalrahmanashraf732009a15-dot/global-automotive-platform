@@ -40,7 +40,11 @@
       "likeCount": 312,
       "viewCount": 29581,
       "publishedAt": "2023-08-15T19:17:33.799472",
-      "tags": ["bmw", "wagon", "touring"],
+      "tags": [
+        "bmw",
+        "wagon",
+        "touring"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -70,7 +74,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 101.46,
         "std": 47.04,
         "saturation": 11.58,
@@ -152,7 +156,7 @@
         "verdictStrictClay": "valid:clean",
         "strictClayNote": "",
         "notes": "real image, mixed background",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 153.29,
         "std": 73.07,
         "saturation": 66.32,
@@ -201,7 +205,9 @@
       ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior"]
+        "matches": [
+          "interior"
+        ]
       },
       "fetchedAt": "2026-12-13T21:06:12Z",
       "score": 0,
@@ -228,7 +234,7 @@
         "verdictStrictClay": "valid:clean",
         "strictClayNote": "",
         "notes": "real image, mixed background",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 94.68,
         "std": 42.29,
         "saturation": 36.85,
@@ -262,7 +268,16 @@
       "likeCount": 1890,
       "viewCount": 190694,
       "publishedAt": "2023-05-15T10:58:48.753218",
-      "tags": ["bmw", "vintage", "sports", "m3", "e30", "classic", "blender", "car"],
+      "tags": [
+        "bmw",
+        "vintage",
+        "sports",
+        "m3",
+        "e30",
+        "classic",
+        "blender",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -292,7 +307,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 62.47,
         "std": 35.09,
         "saturation": 48.66,
@@ -326,7 +341,16 @@
       "likeCount": 156,
       "viewCount": 23149,
       "publishedAt": "2018-08-13T16:18:18.313772",
-      "tags": ["bmw", "sedan", "m3", "e30", "photoshop", "blender", "car", "sport"],
+      "tags": [
+        "bmw",
+        "sedan",
+        "m3",
+        "e30",
+        "photoshop",
+        "blender",
+        "car",
+        "sport"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -356,7 +380,7 @@
         "verdictStrictClay": "rejected:too dark",
         "strictClayNote": "",
         "notes": "mean brightness 53.97 of 255",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 53.97,
         "std": 24.45,
         "saturation": 68.59,
@@ -441,7 +465,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 202.82,
         "std": 45.73,
         "saturation": 2.66,
@@ -515,7 +539,7 @@
         "verdictStrictClay": "rejected:too dark",
         "strictClayNote": "",
         "notes": "mean brightness 43.63 of 255",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 43.63,
         "std": 38.35,
         "saturation": 3.87,
@@ -580,7 +604,7 @@
         "verdictStrictClay": "rejected:too dark",
         "strictClayNote": "",
         "notes": "mean brightness 30.78 of 255",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 30.78,
         "std": 72.31,
         "saturation": 3.88,
@@ -634,7 +658,9 @@
       ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior"]
+        "matches": [
+          "interior"
+        ]
       },
       "fetchedAt": "2026-12-13T21:06:12Z",
       "score": 0,
@@ -661,7 +687,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 64.87,
         "std": 50.63,
         "saturation": 4.52,
@@ -696,7 +722,13 @@
       "likeCount": 7,
       "viewCount": 679,
       "publishedAt": "2020-05-22T00:40:23.801803",
-      "tags": ["bmw", "cyberpunk", "cyberpunk-2077", "bmw-3", "car"],
+      "tags": [
+        "bmw",
+        "cyberpunk",
+        "cyberpunk-2077",
+        "bmw-3",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -726,7 +758,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 0.51 is under 2.0",
         "notes": "nearly greyscale (saturation 0.51)",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 217.79,
         "std": 15.94,
         "saturation": 0.51,
@@ -760,7 +792,13 @@
       "likeCount": 18,
       "viewCount": 687,
       "publishedAt": "2025-04-01T09:00:36.383718",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -790,7 +828,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "strict clay rule: saturation 1.17 is under 2.0",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 216.22,
         "std": 21.9,
         "saturation": 1.17,
@@ -824,7 +862,13 @@
       "likeCount": 18,
       "viewCount": 1076,
       "publishedAt": "2025-04-01T09:01:50.865936",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -854,7 +898,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 1.26 is under 2.0",
         "notes": "nearly greyscale (saturation 1.26)",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 216.67,
         "std": 20.91,
         "saturation": 1.26,
@@ -888,7 +932,13 @@
       "likeCount": 13,
       "viewCount": 556,
       "publishedAt": "2025-04-01T08:59:38.563709",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -918,7 +968,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "strict clay rule: saturation 1.05 is under 2.0",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 216.3,
         "std": 21.53,
         "saturation": 1.05,
@@ -993,7 +1043,7 @@
         "verdictStrictClay": "rejected:too dark",
         "strictClayNote": "",
         "notes": "mean brightness 50.22 of 255",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 50.22,
         "std": 39,
         "saturation": 27.16,
@@ -1027,7 +1077,11 @@
       "likeCount": 58,
       "viewCount": 1573,
       "publishedAt": "2023-07-25T04:17:00.433164",
-      "tags": ["germany", "vehicle", "car"],
+      "tags": [
+        "germany",
+        "vehicle",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1057,7 +1111,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 8.16)",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 73.71,
         "std": 32.5,
         "saturation": 8.16,
@@ -1091,7 +1145,13 @@
       "likeCount": 22,
       "viewCount": 1014,
       "publishedAt": "2025-04-01T09:03:20.834351",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1121,7 +1181,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "strict clay rule: saturation 1.62 is under 2.0",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 215.95,
         "std": 21.44,
         "saturation": 1.62,
@@ -1155,7 +1215,13 @@
       "likeCount": 21,
       "viewCount": 954,
       "publishedAt": "2025-04-01T09:00:49.154857",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1185,7 +1251,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "strict clay rule: saturation 1.68 is under 2.0",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 213.7,
         "std": 27.65,
         "saturation": 1.68,
@@ -1219,7 +1285,14 @@
       "likeCount": 19,
       "viewCount": 2947,
       "publishedAt": "2023-09-20T03:40:59.178510",
-      "tags": ["bmw", "m3", "automotive", "drift", "free3dmodel", "moderncar"],
+      "tags": [
+        "bmw",
+        "m3",
+        "automotive",
+        "drift",
+        "free3dmodel",
+        "moderncar"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1249,7 +1322,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 13.77)",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 132.88,
         "std": 22.89,
         "saturation": 13.77,
@@ -1322,7 +1395,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "",
         "notes": "watermark \"HUM3D\" detected in thumbnail via OCR (plate reads \"um3d\")",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 207.5,
         "std": 48.39,
         "saturation": 4.03,
@@ -1356,7 +1429,12 @@
       "likeCount": 30,
       "viewCount": 2835,
       "publishedAt": "2025-07-18T14:29:15.836927",
-      "tags": ["bmw", "e92", "e9x", "335i"],
+      "tags": [
+        "bmw",
+        "e92",
+        "e9x",
+        "335i"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1386,7 +1464,7 @@
         "verdictStrictClay": "valid:clean",
         "strictClayNote": "",
         "notes": "real image, mixed background",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 117.18,
         "std": 81.53,
         "saturation": 45.3,
@@ -1460,7 +1538,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 1.93 is under 2.0",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 209.75,
         "std": 42.25,
         "saturation": 1.93,
@@ -1494,7 +1572,13 @@
       "likeCount": 16,
       "viewCount": 1069,
       "publishedAt": "2025-04-01T09:02:35.540469",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1524,7 +1608,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "strict clay rule: saturation 1.52 is under 2.0",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 215.54,
         "std": 23.21,
         "saturation": 1.52,
@@ -1558,7 +1642,13 @@
       "likeCount": 15,
       "viewCount": 771,
       "publishedAt": "2025-04-01T09:01:09.478080",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1588,7 +1678,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "strict clay rule: saturation 1.65 is under 2.0",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 215.84,
         "std": 22.16,
         "saturation": 1.65,
@@ -1622,7 +1712,13 @@
       "likeCount": 14,
       "viewCount": 2405,
       "publishedAt": "2025-04-01T09:03:52.264193",
-      "tags": ["bmw", "german", "germany", "citycar", "car"],
+      "tags": [
+        "bmw",
+        "german",
+        "germany",
+        "citycar",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1652,7 +1748,7 @@
         "verdictStrictClay": "rejected:placeholder",
         "strictClayNote": "strict clay rule: saturation 0.0 is under 2.0",
         "notes": "Sketchfab's default thumbnail for a model with no preview",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 178.22,
         "std": 14.1,
         "saturation": 0,
@@ -1714,7 +1810,9 @@
       ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior"]
+        "matches": [
+          "interior"
+        ]
       },
       "fetchedAt": "2026-12-13T21:08:15Z",
       "modelYearSource": "none",
@@ -1741,7 +1839,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 8.03)",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 59.2,
         "std": 36.54,
         "saturation": 8.03,
@@ -1779,7 +1877,10 @@
       "tags": [],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior", "steering wheel"]
+        "matches": [
+          "interior",
+          "steering wheel"
+        ]
       },
       "fetchedAt": "2026-12-13T21:08:15Z",
       "modelYearSource": "title",
@@ -1806,7 +1907,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 206.99,
         "std": 42.19,
         "saturation": 3.27,
@@ -1841,7 +1942,19 @@
       "likeCount": 11,
       "viewCount": 147,
       "publishedAt": "2026-01-05T16:11:13.609920",
-      "tags": ["bmw", "4", "i", "m", "0", "3", "2021", "car", "free", "interior", "m430i"],
+      "tags": [
+        "bmw",
+        "4",
+        "i",
+        "m",
+        "0",
+        "3",
+        "2021",
+        "car",
+        "free",
+        "interior",
+        "m430i"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": [],
@@ -1874,7 +1987,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 0.89 is under 2.0",
         "notes": "nearly greyscale (saturation 0.89)",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 226,
         "std": 14.95,
         "saturation": 0.89,
@@ -1925,7 +2038,9 @@
       ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior"]
+        "matches": [
+          "interior"
+        ]
       },
       "fetchedAt": "2026-12-13T21:08:15Z",
       "modelYearSource": "none",
@@ -1959,7 +2074,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 0.75 is under 2.0",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 226.78,
         "std": 69.54,
         "saturation": 0.75,
@@ -2041,7 +2156,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:55:43Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 201.36,
         "std": 40.85,
         "saturation": 5.03,
@@ -2053,5 +2168,5 @@
       }
     }
   ],
-  "scoredAt": "2026-12-14T07:00:43.543Z"
+  "scoredAt": "2026-12-14T07:06:37.680Z"
 }

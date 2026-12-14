@@ -2,7 +2,10 @@
   "brand": "lexus",
   "model": "rx",
   "generatedAt": "2026-12-13T21:07:33Z",
-  "queries": ["lexus rx", "lexus rx 2023"],
+  "queries": [
+    "lexus rx",
+    "lexus rx 2023"
+  ],
   "sourceNotes": {
     "sketchfab": "3 downloadable models for \"lexus rx 2023\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -64,7 +67,7 @@
         "verdictStrictClay": "rejected:watermark",
         "strictClayNote": "",
         "notes": "OCR read \"humster\" on the image",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 211.27,
         "std": 33.41,
         "saturation": 8.81,
@@ -149,7 +152,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 171.81,
         "std": 77.26,
         "saturation": 42.83,
@@ -189,31 +192,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 0,
-      "scoreRaw": 0,
+      "score": 52,
+      "scoreRaw": 52,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 0,
-        "license": 0,
-        "free": 0,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
         "materials": 0,
-        "renderQuality": 0,
+        "renderQuality": 10,
         "generationMatch": 0
       },
-      "scoreReasons": [],
-      "rejected": true,
-      "rejectionReason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "scoreReasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
       "modelYearSource": "none",
       "thumbnailCheck": {
         "url": "https://media.sketchfab.com/models/492460160e724a0b950d084e8665c36c/thumbnails/74f186025da24b199f0294ac4663d542/9ec764b0eddb4799a2962b71fa2d8f72.jpeg",
         "httpStatus": 200,
         "bytes": 197788,
         "ocrText": "=,\n\nva\n\n| aw\n\nAl\n\n=>\n\na\n\nA\n\nveo\n\nShe\n\nws\n\nhaa\n\nwe\n\nANS\n\n* Ey\n\nig\n\nao\n\nSRN\n\nA\n\nA\n\namy.\n\n<S\n\nos)\n\n4\n\ni\n\nsik)\n\nBRS RSS\n\nSS\n\n.\n\nYS\n\naS\n\nSSS\n\ncS\n\nSS\n\ns\n\ntd\n\n<~s:\n\na\n\nBs\n\n04 oan fas\nmij \\. \\\n, / = 4 y, i} Ve all —_\n— kf — y —_—_\nson —— hp W a\nSZ ad\na a\nA 5 *\nP ES\n== = a any\n2 = “sf ee)\nAy’ a A a ]\nLn ih a Meera eae > Aa =\npar A ae es y\nSan cd , Yi\nSS aaa Se\nLia Pg\n‘SORSSaSa § OLS\n“OSS Oe:\nNe WSS PP an p",
-        "verdict": "rejected:watermark",
-        "verdictStrictClay": "rejected:watermark",
+        "verdict": "valid:studio",
+        "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
-        "notes": "the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 146.24,
         "std": 81.48,
         "saturation": 9.12,
@@ -221,8 +230,7 @@
         "cornerUniform": true,
         "edgeMean": 8.02,
         "width": 1920,
-        "height": 1080,
-        "watermarkAuthor": "Nieve5677"
+        "height": 1080
       }
     },
     {
@@ -279,7 +287,7 @@
         "verdictStrictClay": "rejected:placeholder",
         "strictClayNote": "strict clay rule: saturation 0.0 is under 2.0",
         "notes": "Sketchfab's default thumbnail for a model with no preview",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 178.22,
         "std": 14.1,
         "saturation": 0,
@@ -344,7 +352,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 2.42)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 219.31,
         "std": 16.57,
         "saturation": 2.42,
@@ -379,7 +387,16 @@
       "likeCount": 21,
       "viewCount": 1824,
       "publishedAt": "2026-01-07T15:38:19.613725",
-      "tags": ["lexus", "h", "450", "rx", "car", "free", "2023", "rx450h"],
+      "tags": [
+        "lexus",
+        "h",
+        "450",
+        "rx",
+        "car",
+        "free",
+        "2023",
+        "rx450h"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -426,7 +443,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 196.04,
         "std": 50.97,
         "saturation": 3.76,
@@ -461,7 +478,19 @@
       "likeCount": 22,
       "viewCount": 1351,
       "publishedAt": "2026-03-10T18:19:59.533805",
-      "tags": ["lexus", "g", "f", "rx", "car", "free", "sport", "2023", "500h", "rx500", "rx500h"],
+      "tags": [
+        "lexus",
+        "g",
+        "f",
+        "rx",
+        "car",
+        "free",
+        "sport",
+        "2023",
+        "500h",
+        "rx500",
+        "rx500h"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -509,7 +538,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 192.59,
         "std": 53.34,
         "saturation": 26.94,
@@ -549,31 +578,37 @@
         "matches": []
       },
       "fetchedAt": "2026-12-13T21:06:28Z",
-      "score": 0,
-      "scoreRaw": 0,
+      "score": 52,
+      "scoreRaw": 52,
       "scoreBreakdown": {
         "interior": 0,
-        "realism": 0,
-        "license": 0,
-        "free": 0,
+        "realism": 20,
+        "license": 12,
+        "free": 10,
         "materials": 0,
-        "renderQuality": 0,
+        "renderQuality": 10,
         "generationMatch": 0
       },
-      "scoreReasons": [],
-      "rejected": true,
-      "rejectionReason": "image watermark: the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
+      "scoreReasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "rejected": false,
+      "rejectionReason": null,
       "modelYearSource": "none",
       "thumbnailCheck": {
         "url": "https://media.sketchfab.com/models/355b521097834003ba85e5a42ac28320/thumbnails/ff576fb2aacf426d90eee96827144e1a/0fc24b7192264c4da16445d0aec51d05.jpeg",
         "httpStatus": 200,
         "bytes": 148030,
         "ocrText": "—\n\n(£\n\n—@\n\n(it 4\n\na\n\ngl\n\neA\n\n7s\n\nrn\n\nLZ\n\na , A £ é\n| y\n~<a |\ns 7 =\n(4 ‘Z é ¥\n| ela ae Mn\nRSA LZ\n| Oy 7\n\n“ar\n\na) \\ y\na\n> x",
-        "verdict": "rejected:watermark",
-        "verdictStrictClay": "rejected:watermark",
+        "verdict": "valid:studio",
+        "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
-        "notes": "the same author's other previews read \"humster\" by OCR; this preview carries the same vendor plate",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "notes": "uniform background, textured subject",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 160.15,
         "std": 75.4,
         "saturation": 29.08,
@@ -581,8 +616,7 @@
         "cornerUniform": true,
         "edgeMean": 4.95,
         "width": 1920,
-        "height": 1080,
-        "watermarkAuthor": "Nieve5677"
+        "height": 1080
       }
     },
     {
@@ -654,7 +688,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 0.79 is under 2.0",
         "notes": "nearly greyscale (saturation 0.79)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 227.06,
         "std": 15.27,
         "saturation": 0.79,
@@ -688,7 +722,10 @@
       "likeCount": 17,
       "viewCount": 96,
       "publishedAt": "2026-11-30T01:48:02.776944",
-      "tags": ["poggers", "pepegaedition"],
+      "tags": [
+        "poggers",
+        "pepegaedition"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -718,7 +755,7 @@
         "verdictStrictClay": "rejected:too dark",
         "strictClayNote": "",
         "notes": "mean brightness 44.92 of 255",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 44.92,
         "std": 37.16,
         "saturation": 15.07,
@@ -804,7 +841,7 @@
         "verdictStrictClay": "valid:studio",
         "strictClayNote": "",
         "notes": "uniform background, textured subject",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 203.8,
         "std": 48.58,
         "saturation": 13.72,
@@ -916,7 +953,7 @@
         "verdictStrictClay": "valid:clean",
         "strictClayNote": "",
         "notes": "real image, mixed background",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T07:05:24Z",
         "mean": 124.11,
         "std": 61.4,
         "saturation": 62.46,
@@ -928,5 +965,5 @@
       }
     }
   ],
-  "scoredAt": "2026-12-14T07:00:43.562Z"
+  "scoredAt": "2026-12-14T07:06:37.697Z"
 }

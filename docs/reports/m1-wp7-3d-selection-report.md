@@ -36,7 +36,7 @@ Nissan is a **different model** from the one the reviewer refused: the reviewer'
 (`d36a29d5`, a 2019 model with a real render and an interior in the GLB) is the one that clears
 every gate at 85.
 
-## Rejected (134 candidates, with the reason for each)
+## Rejected (132 candidates, with the reason for each)
 
 | Brand     | Model                                    | Score | Reason                                                                         | Image                                                                  |
 | --------- | ---------------------------------------- | ----: | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -148,10 +148,8 @@ every gate at 85.
 | kia       | KIA Sportage 2022                        |     0 | image clay: nearly greyscale (saturation 0.45)                                 | ![kia](evidence/wp7/thumbs/74252f7f48db47ea91104af017cf9d18.jpg)       |
 | kia       | Kia Sportage GT Line 2022                |     0 | image clay: nearly greyscale (saturation 0.42)                                 | ![kia](evidence/wp7/thumbs/b044e974d471493dbe6a20e59e83c304.jpg)       |
 | lexus     | 2010 Lexus RX                            |     0 | image watermark: OCR read "humster" on the image                               | ![lexus](evidence/wp7/thumbs/5adac240037e4daabfe4145fc034d727.jpg)     |
-| lexus     | Lexus RX                                 |     0 | image watermark: the same author's other previews read "humster" by OCR; this… | ![lexus](evidence/wp7/thumbs/492460160e724a0b950d084e8665c36c.jpg)     |
 | lexus     | Lexus RX 2020                            |     0 | image placeholder: Sketchfab's default thumbnail for a model with no preview   | ![lexus](evidence/wp7/thumbs/cf95f6cf76cf49d7bf660a4c96b05dbd.jpg)     |
 | lexus     | Lexus RX 350 MK2 2003-2008               |     0 | image clay: nearly greyscale (saturation 2.42)                                 | ![lexus](evidence/wp7/thumbs/3c232be56b1b44e2aa6000a0f626680c.jpg)     |
-| lexus     | Lexus RX                                 |     0 | image watermark: the same author's other previews read "humster" by OCR; this… | ![lexus](evidence/wp7/thumbs/355b521097834003ba85e5a42ac28320.jpg)     |
 | lexus     | 2023 Lexus RX500h F Sport                |     0 | image clay: nearly greyscale (saturation 0.79)                                 | ![lexus](evidence/wp7/thumbs/098b5ef4fa324173be107396cd4d2266.jpg)     |
 | lexus     | NFS Prostreet Java Cars Set 2            |     0 | image too dark: mean brightness 44.92 of 255                                   | ![lexus](evidence/wp7/thumbs/22988559e1f94b08a5a71fe1edb5623d.jpg)     |
 | nissan    | Nissan Patrol Nismo                      |     0 | image too dark: mean brightness 44.51 of 255                                   | ![nissan](evidence/wp7/thumbs/80162fe6fadd4650a2a6c38fca3662a0.jpg)    |
@@ -175,7 +173,7 @@ every gate at 85.
 | toyota    | 300 land cruiser                         |     0 | image clay: nearly greyscale (saturation 2.88)                                 | ![toyota](evidence/wp7/thumbs/60b30561361645bc9e16a8f299ce8f28.jpg)    |
 | toyota    | TOYOTA                                   |     0 | image placeholder: flat image (std 9.26, edge 1.17)                            | ![toyota](evidence/wp7/thumbs/b9896db53df445d8a497d1fd296694f3.jpg)    |
 
-## Below 70 (45 candidates that pass every gate but score too low)
+## Below 70 (47 candidates that pass every gate but score too low)
 
 | Brand     | Model                                    | Score | Why it falls short                                                                         | Image                                                                  |
 | --------- | ---------------------------------------- | ----: | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -213,6 +211,8 @@ every gate at 85.
 | kia       | Kia Sportage HQ Interior                 |    52 | 0 interior: claimed in metadata only, not verified in the GLB, +20 high poly, +12.0 CC-BY… | ![kia](evidence/wp7/thumbs/1f4ecb159d6f4d4884e1e4856f3c70a4.jpg)       |
 | kia       | Kia Sportage 2026                        |    67 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![kia](evidence/wp7/thumbs/330cfc0ad1cd41c1bcf54aaf421bb601.jpg)       |
 | lexus     | Lexus RX 350 + rigged (+ rigged driver … |    52 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![lexus](evidence/wp7/thumbs/6b9a1994b2dd445c8248270c81eead6b.jpg)     |
+| lexus     | Lexus RX                                 |    52 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![lexus](evidence/wp7/thumbs/492460160e724a0b950d084e8665c36c.jpg)     |
+| lexus     | Lexus RX                                 |    52 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![lexus](evidence/wp7/thumbs/355b521097834003ba85e5a42ac28320.jpg)     |
 | lexus     | Low Poly Mazda RX-7 FD3S                 |    32 | 0 very low poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from th… | ![lexus](evidence/wp7/thumbs/334faf3f1312478f8aa35ffa666ce1e9.jpg)     |
 | lexus     | NFS Most Wanted Java Mod Blacklist (Bet… |    27 | 0 very low poly, +12.0 CC-BY (attribution required), +10 free, +5.0 clean render (from th… | ![lexus](evidence/wp7/thumbs/f10f83f126204edca523a9afc3968e57.jpg)     |
 | nissan    | Nissan Patrol VTC SUPER SAFARI 2019      |    60 | +20 high poly, +12.0 CC-BY (attribution required), +10 free, +10 studio render (from the … | ![nissan](evidence/wp7/thumbs/d8b24fd4586041ddad77d93b2ff7f6f5.jpg)    |
@@ -251,8 +251,8 @@ count this pipeline actually produces, and why it differs.
 | ----------------------------- | ------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Accepted                      |       5 | passes every gate and is the brand's best model, scoring 70 or more                                                                                               |
 | Eligible but not chosen       |       3 | passes every gate and scores 70 or more, but another model of the same brand scored higher                                                                        |
-| Below 70                      |      45 | passes every gate (licence, price, image, mesh, generation) and still scores under 70                                                                             |
-| Rejected                      |     134 | refused by a hard gate: licence, price, watermark, clay or dark or missing image, mesh defect, an old generation, or a title that never names the brand and model |
+| Below 70                      |      47 | passes every gate (licence, price, image, mesh, generation) and still scores under 70                                                                             |
+| Rejected                      |     132 | refused by a hard gate: licence, price, watermark, clay or dark or missing image, mesh defect, an old generation, or a title that never names the brand and model |
 | **Total candidates examined** | **187** | every candidate returned by the four sources, each with its preview downloaded and measured                                                                       |
 
 The order's 75 + 94 = 169 is a different split of a different pool: it counts the refusals it
@@ -266,7 +266,7 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | image clay                           |      51 |
 | image too dark                       |      19 |
 | image placeholder                    |      17 |
-| image watermark                      |      12 |
+| image watermark                      |      10 |
 | mesh defects                         |       5 |
 | not a 3-series                       |       5 |
 | 15 years old, past the 10-year limit |       3 |
@@ -286,7 +286,7 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | 37 years old, past the 10-year limit |       1 |
 | 39 years old, past the 10-year limit |       1 |
 | not a nissan                         |       1 |
-| **Total rejected**                   | **134** |
+| **Total rejected**                   | **132** |
 
 ## Gap analysis
 
@@ -298,7 +298,7 @@ and every row of them is reproducible from `data/3d-candidates/*/all-candidates.
 | honda     | civic            |         25 |       10 |       13 | 2023 Honda civic type r            |
 | hyundai   | tucson           |         22 |       14 |        7 | 2025 Hyundai Tucson Plug- In Hybr… |
 | kia       | sportage         |         25 |       22 |        3 | **no valid candidate**             |
-| lexus     | rx               |         12 |        7 |        3 | 2023 Lexus RX500h F Sport          |
+| lexus     | rx               |         12 |        5 |        5 | 2023 Lexus RX500h F Sport          |
 | nissan    | patrol           |         25 |       14 |        9 | Nissan Patrol VTC 2019             |
 | toyota    | land-cruiser-300 |          6 |        6 |        0 | **no valid candidate**             |
 

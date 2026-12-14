@@ -2,7 +2,11 @@
   "brand": "kia",
   "model": "sportage",
   "generatedAt": "2026-12-13T21:11:04Z",
-  "queries": ["kia sportage", "kia sportage 2023", "kia sportage gt line 2022"],
+  "queries": [
+    "kia sportage",
+    "kia sportage 2023",
+    "kia sportage gt line 2022"
+  ],
   "sourceNotes": {
     "sketchfab": "2 downloadable models for \"kia sportage gt line 2022\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -33,7 +37,13 @@
       "likeCount": 105,
       "viewCount": 9858,
       "publishedAt": "2025-08-18T10:43:15.334788",
-      "tags": ["suv", "kia", "vehicle", "car", "sportage"],
+      "tags": [
+        "suv",
+        "kia",
+        "vehicle",
+        "car",
+        "sportage"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -98,7 +108,14 @@
       "likeCount": 38,
       "viewCount": 5925,
       "publishedAt": "2016-10-02T17:09:16.041204",
-      "tags": ["kia", "farhad", "guli", "batifa", "batufa", "sport"],
+      "tags": [
+        "kia",
+        "farhad",
+        "guli",
+        "batifa",
+        "batufa",
+        "sport"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -163,7 +180,13 @@
       "likeCount": 16,
       "viewCount": 1439,
       "publishedAt": "2026-01-10T12:13:04.325534",
-      "tags": ["kia", "2018", "car", "free", "sportage"],
+      "tags": [
+        "kia",
+        "2018",
+        "car",
+        "free",
+        "sportage"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -228,7 +251,13 @@
       "likeCount": 16,
       "viewCount": 1471,
       "publishedAt": "2026-08-10T13:40:58.622511",
-      "tags": ["kia", "car", "free", "sportage", "2026"],
+      "tags": [
+        "kia",
+        "car",
+        "free",
+        "sportage",
+        "2026"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": [],
@@ -295,7 +324,13 @@
       "likeCount": 53,
       "viewCount": 12444,
       "publishedAt": "2022-09-20T18:02:05.810092",
-      "tags": ["kia", "vehicle", "car", "sportage", "xnova360"],
+      "tags": [
+        "kia",
+        "vehicle",
+        "car",
+        "sportage",
+        "xnova360"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -494,7 +529,12 @@
       "likeCount": 30,
       "viewCount": 4160,
       "publishedAt": "2022-04-30T12:10:35.997359",
-      "tags": ["kia", "blender3dmodel", "k5", "optima"],
+      "tags": [
+        "kia",
+        "blender3dmodel",
+        "k5",
+        "optima"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -705,7 +745,9 @@
       "tags": [],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior"]
+        "matches": [
+          "interior"
+        ]
       },
       "fetchedAt": "2026-12-13T21:06:40Z",
       "score": 52,
@@ -838,7 +880,12 @@
       "likeCount": 34,
       "viewCount": 3842,
       "publishedAt": "2022-05-11T12:45:15.970381",
-      "tags": ["hyundai", "blender3dmodel", "tucson", "ix35"],
+      "tags": [
+        "hyundai",
+        "blender3dmodel",
+        "tucson",
+        "ix35"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1558,7 +1605,9 @@
       "likeCount": 4,
       "viewCount": 64,
       "publishedAt": "2025-12-25T10:23:50.263409",
-      "tags": ["kia-sportage"],
+      "tags": [
+        "kia-sportage"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1733,5 +1782,5 @@
       }
     }
   ],
-  "scoredAt": "2026-12-14T07:00:43.560Z"
+  "scoredAt": "2026-12-14T07:06:37.696Z"
 }

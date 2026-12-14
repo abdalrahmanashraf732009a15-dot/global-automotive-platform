@@ -2,7 +2,9 @@
   "brand": "honda",
   "model": "civic",
   "generatedAt": "2026-12-13T21:07:47Z",
-  "queries": ["honda civic"],
+  "queries": [
+    "honda civic"
+  ],
   "sourceNotes": {
     "sketchfab": "25 downloadable models for \"honda civic\", enriched with /v3/models detail",
     "poly-pizza": "no POLY_PIZZA_API_KEY set: the API answers 401 without a key, so this source returned nothing",
@@ -34,7 +36,15 @@
       "viewCount": 16316,
       "downloadCount": 4952,
       "publishedAt": "2020-08-06T11:19:52.765646",
-      "tags": ["sedan", "roads", "honda", "Civic", "hondacivic", "vehicle", "car"],
+      "tags": [
+        "sedan",
+        "roads",
+        "honda",
+        "Civic",
+        "hondacivic",
+        "vehicle",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -183,7 +193,13 @@
       "viewCount": 17258,
       "downloadCount": 3248,
       "publishedAt": "2022-08-13T09:04:53.873507",
-      "tags": ["cars", "sportscar", "honda", "Civic", "racecar"],
+      "tags": [
+        "cars",
+        "sportscar",
+        "honda",
+        "Civic",
+        "racecar"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -345,7 +361,13 @@
       "likeCount": 90,
       "viewCount": 4830,
       "publishedAt": "2024-08-20T17:59:59.683529",
-      "tags": ["modified", "2024", "blender", "blender3d", "honda-civic-type-r"],
+      "tags": [
+        "modified",
+        "2024",
+        "blender",
+        "blender3d",
+        "honda-civic-type-r"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -492,7 +514,10 @@
       "likeCount": 17,
       "viewCount": 215,
       "publishedAt": "2026-12-11T13:25:14.452012",
-      "tags": ["honda", "civic"],
+      "tags": [
+        "honda",
+        "civic"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -562,7 +587,13 @@
       "likeCount": 18,
       "viewCount": 1660,
       "publishedAt": "2023-10-03T12:02:40.474620",
-      "tags": ["hatchback", "honda", "civic", "jdm", "lowpoly"],
+      "tags": [
+        "hatchback",
+        "honda",
+        "civic",
+        "jdm",
+        "lowpoly"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -633,7 +664,9 @@
       "likeCount": 57,
       "viewCount": 5502,
       "publishedAt": "2024-04-20T08:36:41.306506",
-      "tags": ["fastandfurious"],
+      "tags": [
+        "fastandfurious"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -698,10 +731,21 @@
       "likeCount": 35,
       "viewCount": 1515,
       "publishedAt": "2026-08-14T17:17:50.361390",
-      "tags": ["r", "type", "honda", "civic", "2009", "type-r", "car", "free"],
+      "tags": [
+        "r",
+        "type",
+        "honda",
+        "civic",
+        "2009",
+        "type-r",
+        "car",
+        "free"
+      ],
       "interiorEvidence": {
         "source": "metadata",
-        "matches": ["interior"]
+        "matches": [
+          "interior"
+        ]
       },
       "fetchedAt": "2026-12-13T21:06:32Z",
       "score": 0,
@@ -847,7 +891,15 @@
       "likeCount": 143,
       "viewCount": 7855,
       "publishedAt": "2025-03-21T16:07:35.392605",
-      "tags": ["legends", "sportscar", "honda", "yellow", "civic", "ek9", "blue"],
+      "tags": [
+        "legends",
+        "sportscar",
+        "honda",
+        "yellow",
+        "civic",
+        "ek9",
+        "blue"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -917,7 +969,13 @@
       "likeCount": 85,
       "viewCount": 4992,
       "publishedAt": "2024-09-30T16:32:49.609687",
-      "tags": ["3dmodels", "cars", "honda", "freemodel", "vehicle"],
+      "tags": [
+        "3dmodels",
+        "cars",
+        "honda",
+        "freemodel",
+        "vehicle"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -981,7 +1039,16 @@
       "likeCount": 57,
       "viewCount": 1811,
       "publishedAt": "2024-12-29T15:42:28.751428",
-      "tags": ["japan", "honda", "civic", "jdm", "tc1", "typer", "vecarz", "typer-r"],
+      "tags": [
+        "japan",
+        "honda",
+        "civic",
+        "jdm",
+        "tc1",
+        "typer",
+        "vecarz",
+        "typer-r"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1052,7 +1119,11 @@
       "likeCount": 15,
       "viewCount": 4983,
       "publishedAt": "2020-12-16T03:32:54.200213",
-      "tags": ["honda", "civic", "2016"],
+      "tags": [
+        "honda",
+        "civic",
+        "2016"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1117,7 +1188,14 @@
       "likeCount": 131,
       "viewCount": 9856,
       "publishedAt": "2017-07-22T23:25:30.962496",
-      "tags": ["honda", "civic", "si", "jdm", "2017", "car"],
+      "tags": [
+        "honda",
+        "civic",
+        "si",
+        "jdm",
+        "2017",
+        "car"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1188,7 +1266,12 @@
       "likeCount": 118,
       "viewCount": 4943,
       "publishedAt": "2025-01-10T16:00:23.125853",
-      "tags": ["type", "honda", "civic", "typer"],
+      "tags": [
+        "type",
+        "honda",
+        "civic",
+        "typer"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1253,7 +1336,10 @@
       "likeCount": 23,
       "viewCount": 1050,
       "publishedAt": "2025-12-08T16:20:02.485932",
-      "tags": ["vehicles", "cars"],
+      "tags": [
+        "vehicles",
+        "cars"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
         "matches": [
@@ -1340,7 +1426,15 @@
       "likeCount": 18,
       "viewCount": 2350,
       "publishedAt": "2019-02-06T23:57:30.365506",
-      "tags": ["turbo", "3dscanning", "honda", "civic", "import", "photoscan", "photogrammetry"],
+      "tags": [
+        "turbo",
+        "3dscanning",
+        "honda",
+        "civic",
+        "import",
+        "photoscan",
+        "photogrammetry"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1411,10 +1505,18 @@
       "likeCount": 27,
       "viewCount": 2384,
       "publishedAt": "2026-04-13T14:48:46.351338",
-      "tags": ["honda", "civic", "jdm", "type-r"],
+      "tags": [
+        "honda",
+        "civic",
+        "jdm",
+        "type-r"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
-        "matches": ["M_2023_Honda_Civic_Type_R_Interior", "M_2023_Honda_Civic_Type_R_RedSeats"],
+        "matches": [
+          "M_2023_Honda_Civic_Type_R_Interior",
+          "M_2023_Honda_Civic_Type_R_RedSeats"
+        ],
         "checkedAt": "2026-12-13T21:07:46Z"
       },
       "fetchedAt": "2026-12-13T21:06:32Z",
@@ -1571,7 +1673,12 @@
       "likeCount": 110,
       "viewCount": 3327,
       "publishedAt": "2024-11-10T07:48:20.708084",
-      "tags": ["honda", "civic", "gen6", "vecarz"],
+      "tags": [
+        "honda",
+        "civic",
+        "gen6",
+        "vecarz"
+      ],
       "interiorEvidence": {
         "source": "none",
         "matches": []
@@ -1712,10 +1819,18 @@
       "likeCount": 11,
       "viewCount": 661,
       "publishedAt": "2026-01-06T18:56:25.192680",
-      "tags": ["honda", "civic", "car", "free", "2022"],
+      "tags": [
+        "honda",
+        "civic",
+        "car",
+        "free",
+        "2022"
+      ],
       "interiorEvidence": {
         "source": "glb-node-names",
-        "matches": ["M_2022_Honda_Civic_Hatchback_Steering_wheel1SG"],
+        "matches": [
+          "M_2022_Honda_Civic_Hatchback_Steering_wheel1SG"
+        ],
         "checkedAt": "2026-12-13T21:07:47Z"
       },
       "fetchedAt": "2026-12-13T21:06:32Z",
@@ -1833,5 +1948,5 @@
       }
     }
   ],
-  "scoredAt": "2026-12-14T07:00:43.554Z"
+  "scoredAt": "2026-12-14T07:06:37.689Z"
 }

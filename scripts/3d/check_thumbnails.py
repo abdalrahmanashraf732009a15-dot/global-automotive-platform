@@ -323,46 +323,11 @@ def main() -> int:
         cand_file.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
         print(f"{brand_dir}: {len(record['candidates'])} candidates checked")
 
-    # A vendor plate can be too stylised for OCR on one preview and readable on
-    # another by the same author: Nieve5677's previews read "humster" on six models
-    # while the plate on the BMW 3-series sedan reads "HUM3D" to the eye and "MUAOU"
-    # to tesseract. An author whose previews are confirmed watermarked has their
-    # other previews treated the same way, with the evidence named.
-    watermarked_authors: dict[str, str] = {}
-    for cand_file in sorted(root.glob("*/all-candidates.json")):
-        if wanted and cand_file.parent.name not in wanted:
-            continue
-        for cand in json.loads(cand_file.read_text())["candidates"]:
-            check = cand.get("thumbnailCheck") or {}
-            if check.get("verdict") == "rejected:watermark" and cand.get("author"):
-                lowered = (check.get("ocrText") or "").lower()
-                term = next((t for t in WATERMARK_TERMS if t in lowered), "watermark")
-                watermarked_authors.setdefault(cand["author"], term)
-
-    if watermarked_authors:
-        for cand_file in sorted(root.glob("*/all-candidates.json")):
-            if wanted and cand_file.parent.name not in wanted:
-                continue
-            record = json.loads(cand_file.read_text())
-            changed = False
-            for cand in record["candidates"]:
-                check = cand.get("thumbnailCheck") or {}
-                if not check or not check.get("verdict", "").startswith("valid"):
-                    continue
-                term = watermarked_authors.get(cand.get("author") or "")
-                if not term:
-                    continue
-                check["verdict"] = "rejected:watermark"
-                check["verdictStrictClay"] = "rejected:watermark"
-                check["notes"] = (
-                    f"the same author's other previews read \"{term}\" by OCR; "
-                    "this preview carries the same vendor plate"
-                )
-                check["watermarkAuthor"] = cand.get("author")
-                changed = True
-            if changed:
-                cand_file.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
-
+    # Every verdict comes from that candidate's own preview. An earlier version also
+    # refused every preview by an author whose other previews read a watermark, but that
+    # made the result depend on which brands happened to be checked in the same run
+    # (Chevrolet's police Tahoe flipped between refused and valid depending on it), so
+    # the rule is gone: OCR on the candidate's own image, or nothing.
     rows = []
     for cand_file in sorted(root.glob("*/all-candidates.json")):
         if wanted and cand_file.parent.name not in wanted:

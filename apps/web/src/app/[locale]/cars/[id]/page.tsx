@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
@@ -351,6 +352,24 @@ export default async function Car({ params }: P) {
       ))}
     </dl>
   );
+
+  // This page is the one the layout shift was measured on: its heading and body
+  // copy are the largest text on it, so both faces have to be in hand before the
+  // first layout or the swap moves the whole body down. The preload lives here
+  // and not in the locale layout because a preload on every page made WebKit
+  // stop firing the load event on /ar/admin/moderation.
+  preload('/fonts/BarlowCondensed-700.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+  if (locale === 'ar') {
+    preload('/fonts/NotoKufiArabic.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
 
   return (
     <PageShell>

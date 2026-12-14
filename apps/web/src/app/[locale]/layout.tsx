@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { preload } from 'react-dom';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -120,17 +119,6 @@ export default async function LocaleLayout({
     { href: `/${locale}/dealers`, label: w.nav.dealers },
     { href: `/${locale}/community`, label: w.nav.community },
   ];
-  // The face that sets the first paint of a heading, preloaded through React so
-  // the link lands in the document head. A raw <link rel="preload"> in the tree
-  // stayed in the body, and WebKit stopped firing the load event on the admin
-  // pages while the page had already painted; the 140 kB Arabic face is left out
-  // of the preload for the same reason, because the stall followed it.
-  preload('/fonts/BarlowCondensed-700.woff2', {
-    as: 'font',
-    type: 'font/woff2',
-    crossOrigin: 'anonymous',
-  });
-
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>

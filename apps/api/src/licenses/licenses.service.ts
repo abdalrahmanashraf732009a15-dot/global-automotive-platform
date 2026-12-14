@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Db } from '../db/db.module';
+import { isAllowedLicenseType } from '../media/media-upload.service';
 import type { AssetLicenses, Selectable } from '@gap/db/src/db-types';
 
 export interface PublicLicense {
@@ -13,7 +14,8 @@ export interface PublicLicense {
  * The API re-checks licence approval itself (rule C6). The database guard is the last line of
  * defence; this service means the API never serves an asset on the strength of a status column alone.
  * "Approved" mirrors the SQL function license_is_approved(): verified, commercial use allowed,
- * verified_by and verified_at set, and an evidence file attached.
+ * verified_by and verified_at set, an evidence file attached, and a licence type the platform can
+ * honour (Order 018, migration 0018: CC-BY-SA, NC and ND are refused).
  */
 @Injectable()
 export class LicensesService {
@@ -21,13 +23,29 @@ export class LicensesService {
 
   async isApproved(licenseId: string | null): Promise<boolean> {
     if (!licenseId) return false;
-    const rows = await this.db.query<{ ok: boolean }>(
-      `SELECT (verification_status = 'verified' AND commercial_use_allowed IS TRUE AND verified_by IS NOT NULL
-               AND verified_at IS NOT NULL AND evidence_media_asset_id IS NOT NULL) AS ok
+    const rows = await this.db.query<{
+      verification_status: string;
+      commercial_use_allowed: boolean | null;
+      verified_by: string | null;
+      verified_at: Date | null;
+      evidence_media_asset_id: string | null;
+      license_type: string;
+    }>(
+      `SELECT verification_status, commercial_use_allowed, verified_by, verified_at,
+              evidence_media_asset_id, license_type
        FROM asset_licenses WHERE id = $1`,
       [licenseId],
     );
-    return rows[0]?.ok === true;
+    const r = rows[0];
+    if (!r) return false;
+    return (
+      r.verification_status === 'verified' &&
+      r.commercial_use_allowed === true &&
+      r.verified_by !== null &&
+      r.verified_at !== null &&
+      r.evidence_media_asset_id !== null &&
+      isAllowedLicenseType(r.license_type)
+    );
   }
 
   async publicInfo(licenseId: string): Promise<PublicLicense | null> {

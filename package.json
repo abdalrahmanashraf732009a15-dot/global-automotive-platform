@@ -31,7 +31,9 @@
     "test:i18n-render": "node --test apps/web/scripts/messages-render.test.mjs",
     "test:unit": "pnpm --filter @gap/web test:unit",
     "check:contrast": "node apps/web/scripts/check-contrast.mjs",
-    "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts"
+    "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts",
+    "validate:licenses": "pnpm --dir packages/db exec tsx ../../scripts/validate-licenses.ts",
+    "test:licenses": "node --import tsx --test tools/licenses/license-check.spec.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

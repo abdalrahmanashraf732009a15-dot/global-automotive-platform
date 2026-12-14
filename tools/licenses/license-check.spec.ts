@@ -1,0 +1,140 @@
+/**
+ * The licence gate's own tests: the policy verdicts, the scope rule, the gate as a program, and
+ * the compatibility of this policy with the image pipeline's validator on the WP16 branch.
+ *
+ * Order 018 (2026-12-14) refuses CC-BY-SA everywhere, so a gate that only checks "the file is
+ * listed" is not enough: it has to check the licence type the record names.
+ */
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+import {
+  POLICY,
+  allowedFor,
+  checkLicenseType,
+  normalizeLicenseType,
+  refusalClasses,
+  scopeOfFiles,
+} from './license-policy.mjs';
+
+const ROOT = join(__dirname, '..', '..');
+
+test('every licence type the order names as refused is refused', () => {
+  for (const refused of POLICY.refused) {
+    assert.equal(refusalClasses(refused).length > 0, true, `${refused} must be a refused class`);
+    assert.equal(checkLicenseType(refused).ok, false, `${refused} must be refused`);
+  }
+});
+
+test('CC-BY-SA-4.0 is refused in the media scope and in the fonts scope', () => {
+  assert.equal(checkLicenseType('CC-BY-SA-4.0', 'media').ok, false);
+  assert.equal(checkLicenseType('CC-BY-SA-4.0', 'fonts').ok, false);
+  assert.deepEqual(refusalClasses('CC-BY-SA-4.0'), ['share-alike']);
+  // the display name a source reports is the same licence
+  assert.deepEqual(refusalClasses('CC BY-SA 4.0'), ['share-alike']);
+  assert.deepEqual(refusalClasses('CC BY-NC-SA 4.0'), ['share-alike', 'non-commercial']);
+});
+
+test('the seven media types are allowed, and nothing else is', () => {
+  for (const type of allowedFor('media')) {
+    assert.equal(checkLicenseType(type).ok, true, `${type} must be allowed`);
+  }
+  for (const type of ['CC-BY-SA-4.0', 'MIT', 'OFL-1.1', 'proprietary-source', 'unknown', '']) {
+    assert.equal(checkLicenseType(type).ok, false, `${type} must not be a media type`);
+  }
+});
+
+test('a missing licence type is a refusal, not an unknown', () => {
+  assert.equal(checkLicenseType(undefined).ok, false);
+  assert.match(checkLicenseType(undefined).reason, /no licenseType/);
+});
+
+test('the database spelling project_generated is the same type as PROJECT-GENERATED', () => {
+  assert.equal(
+    normalizeLicenseType('project_generated'),
+    normalizeLicenseType('PROJECT-GENERATED'),
+  );
+  assert.equal(checkLicenseType('project_generated').ok, true);
+});
+
+test('a record is a font record only when it lists font files and no other asset', () => {
+  assert.equal(scopeOfFiles(['apps/web/public/fonts/Cairo.woff2']), 'fonts');
+  assert.equal(
+    scopeOfFiles(['apps/web/public/fonts/Cairo.woff2', 'apps/web/public/fonts/Cairo.OFL.txt']),
+    'fonts',
+  );
+  assert.equal(scopeOfFiles(['apps/web/public/models/coupe.high.glb']), 'media');
+  assert.equal(scopeOfFiles([]), 'media');
+});
+
+test('every record in the licence tables names a type its scope allows', () => {
+  for (const file of ['3d-models.json', 'fonts.json', 'images.json']) {
+    const table = JSON.parse(readFileSync(join(ROOT, 'docs/licenses', file), 'utf8'));
+    for (const asset of table.assets ?? []) {
+      const verdict = checkLicenseType(asset.licenseType, scopeOfFiles(asset.files));
+      assert.equal(verdict.ok, true, `${file} ${asset.id}: ${verdict.reason}`);
+    }
+  }
+});
+
+test('the gate passes on this repository', () => {
+  const out = execFileSync('node', [join(ROOT, 'tools/licenses/check-licenses.mjs')], {
+    encoding: 'utf8',
+  });
+  assert.match(out, /LICENSE CHECK: PASS/);
+});
+
+test('the gate refuses a record whose type is not on the allow-list', () => {
+  // The gate reads the tables through checkLicenseType, so the refusal path is the policy's.
+  // This asserts the message an operator would see, which is what makes a failure fixable.
+  const verdict = checkLicenseType('CC-BY-SA-4.0');
+  assert.match(verdict.reason ?? '', /share-alike/);
+  assert.match(verdict.reason ?? '', /spread to the whole platform/);
+});
+
+/**
+ * Compatibility with the image sourcing pipeline (WP16, branch feat/m2-wp16-image-pipeline, commit
+ * af27ef13: scripts/images/license-validator.ts). That validator works on the display names the
+ * stock sources report and allows CC0, CC-BY, Pexels and Unsplash. Every media type this policy
+ * allows that WP16 could ever see must be one of those; the three project types (PROJECT-GENERATED,
+ * OWNER-GENERATED, PUBLIC-DOMAIN) never come from a stock source, and PUBLIC-DOMAIN is not on
+ * WP16's list on purpose - widening it is the owner's call. Neither list may allow a refused class.
+ */
+test('the policy agrees with the WP16 image validator about what is refused', () => {
+  const wp16Allowed = new Set(['cc0', 'cc-by', 'pexels license', 'unsplash license']);
+  const wp16Rejected = new Set([
+    'cc-by-sa',
+    'cc-by-nc',
+    'cc-by-nd',
+    'cc-by-nc-sa',
+    'cc-by-nc-nd',
+    'unknown',
+    'copyright',
+  ]);
+  const wp16Key = (type: string): string => {
+    const normalized = normalizeLicenseType(type);
+    if (normalized.startsWith('CC0')) return 'cc0';
+    if (normalized.startsWith('CC-BY-SA')) return 'cc-by-sa';
+    if (normalized.startsWith('CC-BY-NC')) return 'cc-by-nc';
+    if (normalized.startsWith('CC-BY-ND')) return 'cc-by-nd';
+    if (normalized.startsWith('CC-BY')) return 'cc-by';
+    if (normalized.startsWith('PEXELS')) return 'pexels license';
+    if (normalized.startsWith('UNSPLASH')) return 'unsplash license';
+    return normalized.toLowerCase();
+  };
+  for (const type of allowedFor('media')) {
+    const key = wp16Key(type);
+    assert.equal(wp16Rejected.has(key), false, `${type} is rejected by WP16 and allowed here`);
+    if (!['project-generated', 'owner-generated', 'public-domain'].includes(key)) {
+      assert.equal(
+        wp16Allowed.has(key),
+        true,
+        `${type} is not a WP16 licence and not a project type`,
+      );
+    }
+  }
+  assert.equal(checkLicenseType('CC-BY-SA-4.0').ok, false);
+  assert.equal(wp16Rejected.has('cc-by-sa'), true);
+});

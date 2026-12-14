@@ -26,10 +26,17 @@ export interface WikimediaClientOptions {
   userAgent?: string;
 }
 
-/** CC0, public domain, CC BY, CC BY-SA. Non-commercial and no-derivative licences are refused. */
+/**
+ * CC0, public domain and CC BY. ShareAlike, non-commercial and no-derivative licences are refused.
+ *
+ * Order 018 (2026-12-14) refuses CC-BY-SA everywhere: a file that is reused becomes a derivative
+ * (cropped, resized, re-encoded), and ShareAlike would force the same licence onto the derivative
+ * and so onto the whole platform. This client only reads metadata and copies nothing, but the word
+ * `reusable` is what a later step would act on, so it answers no for CC-BY-SA as well.
+ */
 export function isReusableLicense(shortName: string): boolean {
   const name = shortName.toLowerCase();
-  if (name.includes('nc') || name.includes('nd')) {
+  if (name.includes('nc') || name.includes('nd') || name.includes('sa')) {
     return false;
   }
   return (
@@ -37,9 +44,8 @@ export function isReusableLicense(shortName: string): boolean {
     name.startsWith('cc-zero') ||
     name.includes('public domain') ||
     name.includes('pd-') ||
-    /^cc by(-sa)?[ -]?\d/.test(name) ||
-    name === 'cc by' ||
-    name === 'cc by-sa'
+    /^cc by[ -]?\d/.test(name) ||
+    name === 'cc by'
   );
 }
 

@@ -1,0 +1,204 @@
+/**
+ * license_is_approved() and ck_license_type_refused, against a real migrated database.
+ *
+ * Order 018 (2026-12-14): CC-BY-SA is refused everywhere. Any change to a CC-BY-SA work is a
+ * derivative, and ShareAlike forces the same licence onto it, which a commercial platform cannot
+ * accept; the non-commercial and no-derivative classes are refused for the same reason.
+ *
+ * Two layers are tested, and the second one is tested with the first one taken away: the CHECK
+ * constraint refuses a refused type at INSERT, and license_is_approved() still answers false for a
+ * row that carries one - so dropping the constraint by accident cannot make such a licence
+ * publishable. Run: pnpm --filter @gap/db test:license-approval
+ */
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import pg from 'pg';
+import { migrate } from '../src/migrate.js';
+import { createScratchDb } from '../src/scratch-db.js';
+
+const ACTOR = '00000000-0000-0000-0000-000000000001';
+const EVIDENCE = '10000000-0000-0000-0000-000000000001';
+const ALLOWED = [
+  'CC0-1.0',
+  'CC-BY-4.0',
+  'Pexels',
+  'Unsplash',
+  'PROJECT-GENERATED',
+  'OWNER-GENERATED',
+  'PUBLIC-DOMAIN',
+];
+const REFUSED = [
+  'CC-BY-SA-4.0',
+  'CC-BY-NC-4.0',
+  'CC-BY-ND-4.0',
+  'CC-BY-NC-SA-4.0',
+  'CC-BY-NC-ND-4.0',
+];
+
+const db = await createScratchDb('gap_licence');
+await migrate(db.url, 'up');
+const client = new pg.Client({ connectionString: db.url });
+await client.connect();
+
+await client.query(`INSERT INTO users (id, email) VALUES ($1, 'licence-test@example.test')`, [
+  ACTOR,
+]);
+await client.query(
+  `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256)
+   VALUES ($1, 'evidence/licence-test.pdf', 'application/pdf', 1, repeat('a', 64))`,
+  [EVIDENCE],
+);
+
+let seq = 0;
+/** A licence row, ready to be approved. The evidence row above is reused; ids are per call. */
+async function licence(licenseType: string, commercialUseAllowed = true): Promise<string> {
+  const id = `20000000-0000-0000-0000-${String(++seq).padStart(12, '0')}`;
+  await client.query(
+    `INSERT INTO asset_licenses
+       (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id)
+     VALUES ($1, $2, 'https://example.test/licence', 'licence test fixture', $3, $4)`,
+    [id, licenseType, commercialUseAllowed, EVIDENCE],
+  );
+  return id;
+}
+
+async function approve(id: string): Promise<void> {
+  await client.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, $3)`, [
+    id,
+    ACTOR,
+    'licence test fixture',
+  ]);
+}
+
+const approved = async (id: string): Promise<boolean> =>
+  (await client.query<{ ok: boolean }>('SELECT license_is_approved($1) AS ok', [id])).rows[0].ok;
+
+test.after(async () => {
+  await client.end();
+  await db.drop();
+});
+
+test('the allow-list accepts every type the policy allows, including project_generated', async () => {
+  for (const type of [...ALLOWED, 'project_generated']) {
+    const id = await licence(type);
+    await approve(id);
+    assert.equal(await approved(id), true, `${type} should be approved`);
+  }
+});
+
+test('the allow-list refuses the types that are not media licences', async () => {
+  for (const type of ['proprietary-source', 'per-file', 'OFL-1.1', 'unknown']) {
+    const id = await licence(type);
+    await approve(id);
+    assert.equal(await approved(id), false, `${type} must never be an approved media licence`);
+  }
+});
+
+test('an unverified CC-BY-4.0 licence is not approved: the type alone is not enough', async () => {
+  const id = await licence('CC-BY-4.0');
+  assert.equal(await approved(id), false);
+});
+
+test('a CC-BY-4.0 licence without commercial use is not approved', async () => {
+  const id = await licence('CC-BY-4.0', false);
+  await approve(id);
+  assert.equal(await approved(id), false);
+});
+
+test('ck_license_type_refused refuses every refused class at INSERT', async () => {
+  for (const type of REFUSED) {
+    await assert.rejects(
+      () => licence(type),
+      (err: Error & { constraint?: string }) => err.constraint === 'ck_license_type_refused',
+      `${type} must be refused by the CHECK constraint`,
+    );
+  }
+});
+
+test('ck_license_type_refused refuses a refused class on UPDATE too', async () => {
+  const id = await licence('CC-BY-4.0');
+  await assert.rejects(
+    () =>
+      client.query('UPDATE asset_licenses SET license_type = $2 WHERE id = $1', [
+        id,
+        'CC-BY-SA-4.0',
+      ]),
+    (err: Error & { constraint?: string }) => err.constraint === 'ck_license_type_refused',
+  );
+});
+
+test('license_is_approved() answers false for a refused type even without the CHECK', async () => {
+  // The CHECK is the first line of defence, not the only one. This block takes it away for the
+  // length of one transaction, writes the row a legacy database could already hold, and asks the
+  // function itself. Nothing here survives the ROLLBACK.
+  await client.query('BEGIN');
+  try {
+    await client.query('ALTER TABLE asset_licenses DROP CONSTRAINT ck_license_type_refused');
+    for (const type of REFUSED) {
+      const id = await licence(type);
+      await approve(id);
+      const status = await client.query<{ verification_status: string }>(
+        'SELECT verification_status FROM asset_licenses WHERE id = $1',
+        [id],
+      );
+      assert.equal(
+        status.rows[0].verification_status,
+        'verified',
+        `${type} was approved on purpose`,
+      );
+      assert.equal(await approved(id), false, `${type} must not be approved`);
+    }
+  } finally {
+    await client.query('ROLLBACK');
+  }
+});
+
+test('a refused licence cannot publish content even without the CHECK, and an allowed one can', async () => {
+  const allowedId = await licence('CC-BY-4.0');
+  await approve(allowedId);
+  const publishAllowed = await client.query(
+    `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status, license_id)
+     VALUES ('k/licence-allowed', 'image/webp', 1, repeat('b', 64), 'published', $1) RETURNING id`,
+    [allowedId],
+  );
+  assert.ok(publishAllowed.rows[0].id, 'an approved CC-BY-4.0 licence publishes');
+
+  await client.query('BEGIN');
+  try {
+    await client.query('ALTER TABLE asset_licenses DROP CONSTRAINT ck_license_type_refused');
+    const refusedId = await licence('CC-BY-SA-4.0');
+    await approve(refusedId);
+    await assert.rejects(
+      () =>
+        client.query(
+          `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status, license_id)
+           VALUES ('k/licence-refused', 'image/webp', 1, repeat('c', 64), 'published', $1)`,
+          [refusedId],
+        ),
+      /licence .* is missing or not approved/,
+      'the publish trigger must refuse content under a CC-BY-SA licence',
+    );
+  } finally {
+    await client.query('ROLLBACK');
+  }
+});
+
+test('the two helper functions agree with the policy module', async () => {
+  const { rows } = await client.query<{ type: string; refused: boolean; allowed: boolean }>(
+    `SELECT t AS type, license_type_is_refused(t) AS refused, license_type_is_allowed(t) AS allowed
+       FROM unnest($1::text[]) AS t`,
+    [[...ALLOWED, 'project_generated', ...REFUSED, 'proprietary-source', 'per-file', 'unknown']],
+  );
+  for (const row of rows) {
+    if (REFUSED.includes(row.type)) {
+      assert.equal(row.refused, true, `${row.type} must be refused`);
+      assert.equal(row.allowed, false, `${row.type} must not be allowed`);
+    } else if (ALLOWED.includes(row.type) || row.type === 'project_generated') {
+      assert.equal(row.refused, false, `${row.type} must not be refused`);
+      assert.equal(row.allowed, true, `${row.type} must be allowed`);
+    } else {
+      assert.equal(row.refused, false, `${row.type} is not a refused class`);
+      assert.equal(row.allowed, false, `${row.type} is not on the allow-list`);
+    }
+  }
+});

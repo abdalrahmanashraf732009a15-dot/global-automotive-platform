@@ -13,7 +13,7 @@ Stage 02: technical foundation and proof. **Status: NOT APPROVED.** Only the own
 | Web app (Arabic RTL + English)       | `apps/web`                         | `pnpm --filter @gap/web build`          | Home, Cars, Car detail, /studio                                             |
 | UI package + Storybook               | `packages/ui`                      | `pnpm --filter @gap/ui build-storybook` | 14 components with AR/EN stories                                            |
 | 3D studio (EMULATED numbers)         | `apps/web/src/app/[locale]/studio` | `?measure=1` on /studio                 | software WebGL only; real-device run is the owner's task                    |
-| Licence gate                         | `docs/licenses/3d-models.json`     | `pnpm check:licenses`                   | every asset file must be listed                                             |
+| Licence gate                         | `docs/licenses/3d-models.json`     | `pnpm check:licenses`                   | every asset file is listed and every record names an allowed licence type   |
 | CI                                   | `.github/workflows/ci.yml`         | every push/PR                           | quality, database, API, web build, axe WCAG 2.2, Lighthouse, docker compose |
 
 ## Requirements
@@ -53,7 +53,8 @@ docs/            decisions, reports, evidence, licence table
 ## Rules this repo follows
 
 - Free tiers only. No paid service is used.
-- Every image, font or 3D asset has a licence record: CC0, CC-BY or self-made only (`pnpm check:licenses`).
+- Every image, font or 3D asset has a licence record naming an allowed licence type (`pnpm check:licenses`, `pnpm validate:licenses`).
+- CC-BY-SA is refused everywhere, for images and for 3D: any change to a CC-BY-SA work is a derivative, and ShareAlike would put the whole platform under the same licence. The non-commercial and no-derivative classes are refused too. `tools/licenses/license-policy.json` is the list; migration 0018 is the database half of it.
 - A number is either MEASURED (device, date, method) or labelled EMULATED / PROPOSED / NOT MEASURED.
 - Seed values are only numbers printed in the cited manufacturer document. Unknown stays empty (NULL).
 

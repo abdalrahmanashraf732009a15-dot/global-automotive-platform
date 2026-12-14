@@ -1,0 +1,34 @@
+# Approved exceptions to the indexability rule in the Lighthouse SEO gate
+# (apps/web/scripts/lighthouse-ci.mjs).
+#
+# The rule: a page that answers with <meta name="robots" content="noindex">
+# fails the SEO category, because an indexable page is the default the gate
+# expects. A page may be kept out of the index on purpose; when that decision is
+# approved, its path is listed here and the gate stops treating the noindex as a
+# defect. Nothing else about the SEO category is relaxed: every other SEO audit
+# must still score 1 in every reading.
+#
+# An entry cannot outlive its reason. The gate fails in both directions:
+#   - listed path that is noindex  -> the exception applies
+#   - listed path that is indexable -> the exception is stale and must be removed
+#   - noindex path that is not listed -> the page is a defect
+#
+# Only paths this config measures can be checked, so list only those.
+#
+# Schema, one entry per "- path:", every field required:
+#   path         route path as the gate measures it, starting with /<locale>
+#   reason       why the page is deliberately kept out of the index
+#   review_when  the condition that ends the exception
+#   approved_by  who approved it
+#   approved_at  date of the approval (YYYY-MM-DD)
+exceptions:
+  - path: /ar/studio
+    reason: "The studio is experimental and stays out of the index until it passes the owner's launch conditions (apps/web/src/app/[locale]/studio/page.tsx)."
+    review_when: "The owner declares the studio launch conditions met and removes the noindex from the studio page."
+    approved_by: Supervisor
+    approved_at: 2026-12-14
+  - path: /en/studio
+    reason: "The studio is experimental and stays out of the index until it passes the owner's launch conditions (apps/web/src/app/[locale]/studio/page.tsx)."
+    review_when: "The owner declares the studio launch conditions met and removes the noindex from the studio page."
+    approved_by: Supervisor
+    approved_at: 2026-12-14

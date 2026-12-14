@@ -10,13 +10,13 @@
 | -------------------------------------------- | --------: | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `scripts/company/company-registry.ts`        |       368 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.                        |
 | `scripts/company/outreach-tracker.ts`        |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.                   |
-| `scripts/company/company-registry.test.ts`   |       346 | 22 tests: the ten brands, the five states, the outreach dates, the 37-message log, the reply quoted in full, and the evidence rules. |
+| `scripts/company/company-registry.test.ts`   |       416 | 24 tests: the ten brands, the five states, the outreach dates, the 37-message log, the reply quoted in full, and the evidence rules. |
 | `scripts/company/outreach-tracker.test.ts`   |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                            |
 | `scripts/company/tsconfig.json`              |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                                     |
-| `docs/architecture/company-rights-status.md` |        86 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, the contact log, the matrix.          |
+| `docs/architecture/company-rights-status.md` |        90 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, the contact log, the matrix.          |
 | `docs/legal/nominative-use.md`               |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops.             |
-| `docs/reports/RIGHTS_EVIDENCE.md`            |        77 | One section per decided company with the record each decision rests on, and the email the refusal rests on.                          |
-| `docs/reports/contact-log.json`              |       394 | The batch: every recipient and address, the 11 + 26 split, the reply with its body, and the counts.                                  |
+| `docs/reports/RIGHTS_EVIDENCE.md`            |        85 | One section per decided company with the record each decision rests on, and the email the refusal rests on.                          |
+| `docs/reports/contact-log.json`              |       397 | The batch: every recipient and address, the 11 + 26 split, the reply with its body, and the counts.                                  |
 | `docs/reports/m1-wp10-company-readiness.md`  | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                               |
 
 **`docs/architecture/company-licensing.md` is WP9's and is not touched by this branch.** It is phase-a's
@@ -96,20 +96,21 @@ count above is the intersection of the file's 13 keys with the registry's ten id
 
 ## The evidence behind every decided right
 
-| Right  | Status   | Source                                       | The source's words                                                                                                                                        |
-| ------ | -------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| data   | allowed  | `docs/architecture/company-rights-status.md` | `Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.`                                                               |
-| images | rejected | `docs/reports/RIGHTS_EVIDENCE.md`            | `Images: rejected — see the email below from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC.` |
-| images | rejected | `docs/legal/nominative-use.md`               | `No manufacturer photography is shown on the site.`                                                                                                       |
-| 3D     | rejected | `docs/reports/RIGHTS_EVIDENCE.md`            | `3D: rejected — the same email.`                                                                                                                          |
+| Right  | Status   | Source                                           | The source's words                                                                                                                                                                |
+| ------ | -------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data   | allowed  | `docs/architecture/company-rights-status.md`     | `Mercedes data: allowed — per Owner order (2026-12-12): descriptive data, no licence applies.`                                                                                    |
+| images | rejected | `docs/reports/contact-log.json` → `responses[0]` | `Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.` |
+| images | rejected | `docs/legal/nominative-use.md`                   | `No manufacturer photography is shown on the site.`                                                                                                                               |
+| 3D     | rejected | `docs/reports/contact-log.json` → `responses[0]` | `Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.` |
 
-Every line is quoted in the file it names, character for character, and the test checks that. The
-mechanism for a record that has not arrived is still in the code (`awaiting_source` with a `missing`
-field, and a test that refuses one carrying a quote); nothing uses it today.
+Every line is quoted in the file it names, character for character, and the test checks that. A right
+with no record behind it is not in this table at all: the registry has no waiting marker and no line
+without a source and a quote.
 
-The one date this record keeps is the owner's own decision date, and it is corroborated in the
-repository rather than in an order: `apps/web/src/lib/vehicle-photos.ts` records "the owner's decision on
-2026-12-09" to generate the site's own renders instead of borrowing photographs.
+The data decision carries the date of the order that made it, 2026-12-12, and cites that order rather
+than the email, which says nothing about data. A separate owner decision of 2026-12-09, recorded in
+`apps/web/src/lib/vehicle-photos.ts`, is about generating the site's own renders instead of borrowing
+photographs; it is not the rights decision and this record does not rest on it.
 
 ## Findings
 

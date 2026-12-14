@@ -71,13 +71,15 @@ export const RIGHTS_FIELDS = ['data_rights', 'image_rights', 'model_3d_rights'] 
 export type RightsField = (typeof RIGHTS_FIELDS)[number];
 
 /**
- * The ten, all at `pending` on the rights except Mercedes-Benz.
+ * The ten, all at `pending` on the rights except Mercedes-Benz's descriptive data.
  *
  * Every one of them was written to on 2026-12-08 and carries `outreach_status:
  * 'contacted'`; one answered. A status here is a fact about a conversation that
- * happened, not a plan: the rights stay `pending` until a company says something
- * about them, and inventing an answer is the most expensive kind of wrong, because a
- * company would read a permission we never received.
+ * happened, not a plan: a right a company answers stays `pending` until that company
+ * says something about it, and inventing an answer is the most expensive kind of
+ * wrong, because a company would read a permission we never received. The one decided
+ * right, Mercedes-Benz's descriptive data, is the project's own reading of what that
+ * data is, recorded in `docs/architecture/company-rights-status.md`.
  */
 export const COMPANIES: readonly Company[] = [
   {
@@ -234,12 +236,6 @@ export type RightsEvidence = {
   source?: string;
   /** Copied from `source` character for character. Absent for the same reason. */
   quote?: string;
-  /** Set when the status is recorded but the record behind it has not been supplied.
-   *  A status with a marker is a status waiting for its proof, and it says so out
-   *  loud instead of borrowing a sentence from somewhere else. */
-  awaiting_source?: true;
-  /** What has to arrive, when `awaiting_source` is set. */
-  missing?: string;
 };
 
 export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
@@ -249,7 +245,7 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     status: 'allowed',
     source: 'docs/architecture/company-rights-status.md',
     quote:
-      "Mercedes data: allowed — the manager's decision, Orders 010/014 (14 Dec 2026): descriptive data, no licence applies.",
+      'Mercedes data: allowed — per Owner order (2026-12-12): descriptive data, no licence applies.',
   },
   {
     company_id: 'mercedes-benz',
@@ -275,14 +271,6 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
       'Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.',
   },
 ];
-
-/** The evidence lines that are waiting for their record. A list, not a failure: the
- *  status is real and its proof is not here yet. */
-export function awaitingSource(
-  evidence: readonly RightsEvidence[] = RIGHTS_EVIDENCE,
-): RightsEvidence[] {
-  return evidence.filter((line) => line.awaiting_source === true);
-}
 
 /** One company by its catalogue slug, or `undefined`. Never a nearest match. */
 export function companyById(id: string): Company | undefined {

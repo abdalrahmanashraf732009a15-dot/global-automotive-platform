@@ -12,7 +12,6 @@ import {
   companyById,
   evidenceFor,
   evidenceOutOfStep,
-  awaitingSource,
   refusedRights,
   undecidedWithoutEvidence,
 } from './company-registry.js';
@@ -60,7 +59,6 @@ test('no evidence line outlives the status it was written for', () => {
 test('every evidence line names a source and quotes it', () => {
   for (const line of RIGHTS_EVIDENCE) {
     assert.notEqual(line.status, 'pending', `${line.company_id}/${line.field} cites nothing`);
-    if (line.awaiting_source) continue;
     assert.ok((line.source ?? '').trim().length > 0, `${line.company_id}/${line.field}`);
     assert.ok((line.quote ?? '').trim().length > 0, `${line.company_id}/${line.field}`);
   }
@@ -144,23 +142,32 @@ test('all ten were contacted on 2026-12-08, and only Mercedes-Benz answered', ()
   }
 });
 
-type LogMessage = { time: string; company: string; address: string; company_id: string | null };
+type LogMessage = {
+  time: string;
+  company: string;
+  address: string;
+  company_id: string | null;
+  cc?: string[];
+};
 type LogReply = {
   from: string;
   name: string;
   role: string;
   company: string;
   date: string;
+  date_cairo: string;
   decision: string;
   subject: string;
   gmail_id: string;
+  signature: string;
   body: string;
   body_full: string;
 };
+type RecipientGroup = { count: number; emails: string[] };
 type ContactLog = {
   sent_at: string;
   total_sent: number;
-  target_list: { count: number; messages: number; recipients: LogMessage[] };
+  target_list: { count: number; messages: number; recipients: Record<string, RecipientGroup> };
   outside_target_list: { count: number; messages: number; companies: string[] };
   messages: LogMessage[];
   responses: LogReply[];
@@ -180,29 +187,48 @@ test('the contact log holds all 37 messages, with the split the order states', (
 
   assert.equal(log.target_list.count, 10);
   assert.equal(log.target_list.messages, 11);
-  assert.equal(log.target_list.recipients.length, 11);
   assert.equal(log.outside_target_list.count, 26);
   assert.equal(log.outside_target_list.messages, 26);
   assert.equal(log.outside_target_list.companies.length, 26);
   assert.equal(log.target_list.messages + log.outside_target_list.messages, log.total_sent);
 
-  // Every company in the registry appears in the target list, and Toyota twice.
-  for (const company of COMPANIES) {
-    const rows = log.target_list.recipients.filter((row) => row.company_id === company.id);
-    assert.ok(rows.length > 0, `${company.id} has no message in the target list`);
-  }
-  const toyota = log.target_list.recipients
-    .filter((row) => row.company_id === 'toyota')
-    .map((row) => `${row.time} ${row.address}`);
-  assert.deepEqual(toyota, [
-    '14:46:30 brand@toyota.com',
-    '22:29:24 customer.care@toyotaegypt.com.eg',
-  ]);
+  // The eleven target messages, grouped under the ten companies: a count and the
+  // address of each message, with the copy in the same list.
+  const grouped = log.target_list.recipients;
+  assert.equal(Object.keys(grouped).length, 10);
+  assert.deepEqual(grouped['BMW'], {
+    count: 1,
+    emails: ['3d-administration@bmw.de', 'mediapool@bmw.de'],
+  });
+  assert.deepEqual(grouped['Mercedes'], {
+    count: 1,
+    emails: ['customersolutions@mercedes-benz.com'],
+  });
+  assert.deepEqual(grouped['Toyota'], {
+    count: 2,
+    emails: ['brand@toyota.com', 'customer.care@toyotaegypt.com.eg'],
+  });
+  assert.equal(
+    Object.values(grouped).reduce((sum, entry) => sum + entry.count, 0),
+    log.target_list.messages,
+  );
 
-  for (const row of log.target_list.recipients) {
+  // The grouped view and the 37-row record are the same eleven messages.
+  const targetRows = log.messages.filter((row) => row.company_id !== null);
+  assert.equal(targetRows.length, 11);
+  assert.deepEqual(
+    Object.values(grouped)
+      .flatMap((entry) => entry.emails)
+      .sort(),
+    targetRows.flatMap((row) => [row.address, ...(row.cc ?? [])]).sort(),
+  );
+  for (const row of targetRows) {
     assert.match(row.time, /^\d{2}:\d{2}:\d{2}$/, row.company);
     assert.ok(row.address.includes('@'), `${row.company}: ${row.address}`);
   }
+  // Every company in the registry is in the grouped view.
+  assert.equal(new Set(targetRows.map((row) => row.company_id)).size, 10);
+
   // The 37-row record is kept alongside the summary.
   assert.equal(log.messages.length, 37);
 });
@@ -216,7 +242,10 @@ test('the contact log holds the one reply, and it is a refusal', () => {
   assert.equal(answer.role, 'Contract Manager Licensing');
   assert.equal(answer.company, 'Mercedes-Benz Customer Solutions GmbH');
   assert.equal(answer.date, '2026-12-09T06:26:25Z');
+  assert.equal(answer.date_cairo, '2026-12-09T08:26:25+02:00');
   assert.equal(answer.gmail_id, '1a2597b67d01ff38');
+  assert.equal(answer.signature, 'Mit freundlichen Grüßen');
+  assert.ok(answer.signature.includes('ü'), 'the signature lost its umlaut');
   assert.match(
     answer.subject,
     /^AW: Permission request: Mercedes-Benz 3D models, images and trademarks/,
@@ -271,9 +300,8 @@ function sourceText(path: string): string {
 test('every evidence quote is in the file it is attributed to, character for character', () => {
   for (const line of RIGHTS_EVIDENCE) {
     const where = `${line.company_id}/${line.field}`;
-    if (line.awaiting_source) continue; // covered by its own test below
-    assert.ok(line.source, `${where}: no source and no awaiting_source marker`);
-    assert.ok(line.quote, `${where}: no quote and no awaiting_source marker`);
+    assert.ok(line.source, `${where}: no source`);
+    assert.ok(line.quote, `${where}: no quote`);
     let text: string;
     try {
       text = sourceText(line.source);
@@ -287,19 +315,14 @@ test('every evidence quote is in the file it is attributed to, character for cha
   }
 });
 
-test('nothing is waiting for a record, and a waiting line must still say what is missing', () => {
-  assert.deepEqual(awaitingSource(), []);
-  // The shape is kept for the next record that goes missing: a waiting line names what
-  // it needs and quotes nothing.
-  const waiting = {
-    company_id: 'bmw',
-    field: 'image_rights' as const,
-    status: 'rejected' as const,
-    awaiting_source: true as const,
-    missing: 'the message itself',
-  };
-  assert.ok((waiting.missing ?? '').trim().length > 0);
-  assert.equal('quote' in waiting, false);
+test('no evidence line waits for a record: every line carries its source and its quote', () => {
+  for (const line of RIGHTS_EVIDENCE) {
+    const where = `${line.company_id}/${line.field}`;
+    assert.equal('awaiting_source' in line, false, `${where} is still marked as waiting`);
+    assert.equal('missing' in line, false, `${where} still names something it is missing`);
+    assert.ok(line.source, `${where}: no source`);
+    assert.ok(line.quote, `${where}: no quote`);
+  }
 });
 
 test('no record cites the wrong source: no order 015, no waiting marker left in the data', () => {
@@ -314,7 +337,6 @@ test('no record cites the wrong source: no order 015, no waiting marker left in 
     assert.equal(text.includes('per order 015'), false, `${path} still cites order 015`);
     assert.equal(text.includes('Order 015'), false, `${path} still cites order 015`);
   }
-  assert.deepEqual(awaitingSource(), [], 'a decided right is still marked awaiting_source');
 });
 
 test('the documents the rights record rests on are in the repository and say what they must', () => {
@@ -343,4 +365,57 @@ test('a quote that drifted from its source is refused', () => {
   assert.ok(line?.source && line.quote);
   const text = sourceText(line.source);
   assert.equal(text.includes(line.quote), false);
+});
+
+const REFUSAL =
+  'Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.';
+
+test('the refusals rest on the refusal sentence itself, not on the signature', () => {
+  const log = readLog();
+  const evidence = sourceText('docs/reports/RIGHTS_EVIDENCE.md');
+
+  assert.equal(log.responses[0].body, REFUSAL, 'the abridged body is not the refusal sentence');
+  assert.ok(log.responses[0].body_full.includes(REFUSAL), 'the full body lost the refusal');
+  assert.ok(evidence.includes(REFUSAL), 'RIGHTS_EVIDENCE.md does not quote the refusal');
+
+  for (const field of ['image_rights', 'model_3d_rights'] as const) {
+    const lines = RIGHTS_EVIDENCE.filter(
+      (line) =>
+        line.company_id === 'mercedes-benz' &&
+        line.field === field &&
+        line.source === 'docs/reports/contact-log.json',
+    );
+    assert.equal(lines.length, 1, `${field}: the reply is not cited exactly once`);
+    assert.equal(lines[0].quote, REFUSAL, `${field} quotes something other than the refusal`);
+    assert.equal(lines[0].quote.includes('Grüßen'), false, `${field} quotes the signature`);
+  }
+});
+
+test('a flipped record fails: an approval, or a right the email never granted', () => {
+  const log = readLog();
+  const evidence = sourceText('docs/reports/RIGHTS_EVIDENCE.md');
+
+  const honest = (candidate: ContactLog, text: string) => {
+    if (candidate.responses[0]?.decision !== 'rejected')
+      throw new Error('the reply is not a refusal');
+    if (!text.includes(REFUSAL)) throw new Error('the refusal sentence is not quoted');
+    for (const claim of ['images allowed', 'images approved', '3D approved', 'data rejected']) {
+      if (text.includes(claim)) throw new Error(`the record claims ${claim}`);
+    }
+  };
+
+  // The record as committed passes.
+  honest(log, evidence);
+
+  const approved = structuredClone(log);
+  approved.responses[0].decision = 'approved';
+  assert.throws(() => honest(approved, evidence), /not a refusal/);
+
+  for (const claim of [
+    'Mercedes images allowed',
+    'Mercedes 3D approved',
+    'Mercedes data rejected',
+  ]) {
+    assert.throws(() => honest(log, `${evidence}\n${claim}\n`), /the record claims/);
+  }
 });

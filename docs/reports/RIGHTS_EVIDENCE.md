@@ -14,15 +14,23 @@ Two documents stand behind the record, and both are cited:
 
 ## Mercedes-Benz
 
-**Data: allowed.** The manager's decision, Orders 010/014 (14 Dec 2026): descriptive data, no licence
-applies. It is the project's own decision, recorded in `company-rights-status.md`, and it is not a
-company's grant — which is why the state is `allowed` and not `approved`. The email below does not
-mention data at all, so it neither grants nor refuses it; the data claim rests on the order and on
-nothing in this file's email section.
+**Data: allowed** — per Owner order (2026-12-12). The order treats the descriptive data as facts the
+manufacturer publishes, so no licence applies to it. It is the project's own decision, recorded in
+`company-rights-status.md`, and it is not a company's grant — which is why the state is `allowed` and
+not `approved`.
 
-Images: rejected — the email from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC, recorded in `docs/reports/contact-log.json` (Gmail id `1a2597b67d01ff38`).
+The email does not talk about data at all. It answers a request about 3D models, images and trademarks,
+so it neither grants nor refuses the descriptive data, and nothing in it is cited for the data right.
 
-3D: rejected — the same email.
+**Images: rejected** — the same email, from Niklas Fischer, Contract Manager Licensing at Mercedes-Benz
+Customer Solutions GmbH, 2026-12-09 06:26:25 UTC. Source: `docs/reports/contact-log.json` →
+`responses[0]` (Gmail id `1a2597b67d01ff38`).
+
+**3D models: rejected** — the same email. Source: `docs/reports/contact-log.json` → `responses[0]`.
+
+The sentence both refusals rest on is the refusal itself, not the signature that follows it:
+
+> Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.
 
 ### The email
 

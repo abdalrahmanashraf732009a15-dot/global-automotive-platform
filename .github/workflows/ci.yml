@@ -85,6 +85,13 @@ jobs:
       # tracker refuses a touch that has not happened. Both are pure, no database needed.
       - name: The company registry and outreach tracker's own tests
         run: pnpm test:company
+
+      # WP18: the legal drafts. A draft that loses its banner can be mistaken for published policy,
+      # so the banner and the en/ar pair are gated. No dependencies beyond Node's standard library.
+      - name: The legal drafts keep their DRAFT banner and exist in both languages
+        run: pnpm check:legal
+      - name: The legal gate refuses what it must (its own tests)
+        run: node tools/legal/check-legal.mjs --self-test
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both
       # `continue-on-error: true` and `|| true`, so the step was green even when the

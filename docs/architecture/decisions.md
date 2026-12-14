@@ -24,6 +24,7 @@ Date: 2026-12-14. Base: `feat/vision-phase-a` at `1fc76717`.
 | D10 | **Architecture documentation is generated from the migrated schema, not from memory or from a design document.** Where a number in an order disagrees with the schema, the schema's number is published and the difference is explained.                                                                            | accepted | [data-dictionary.md](data-dictionary.md): 65 tables and 132 foreign keys here, against the order's 64 and 126, which are the `0001`–`0009` state |
 | D11 | **One database role for migrations, the API and tests is M2 debt.** So is per-spec multi-source provenance, `retrieved_at` on `asset_licenses`, and storing the upstream licence text.                                                                                                                              | deferred | recorded in [verification-flow.md](verification-flow.md) §"What this does not do yet", [image-licensing.md](image-licensing.md) §8               |
 | D12 | **Migration numbers are reserved in a register before they are written: `0013` = WP14 currencies, `0014` = WP15 contact_users, `0015` = WP17 outreach, `0016` = WP22 translations, `0017` = image cleanup, `0018` = CC-BY-SA enforcement. Any other branch that holds a `0013`+ file renumbers before review.**     | accepted | [migrations-numbering.md](../migrations-numbering.md); `0013_currencies.sql`                                                                     |
+| D13 | **The legal documents are drafts, not published policy.** `docs/legal/` holds terms, privacy, cookies and data deletion in English and Arabic, each opened by a DRAFT banner; the owner arranges the lawyer's review and signs them off.                                                                            | recorded | `tools/legal/check-legal.mjs`; `pnpm check:legal` in `quality`; [../legal/README.md](../legal/README.md)                                         |
 
 ## D10 in detail, because it is the one that changes how later work is checked
 
@@ -44,6 +45,26 @@ So the rule is: count from the database, publish that number, and explain the di
 rule produced the finding recorded in [verification-flow.md](verification-flow.md): the scoring
 engine's two-source rule cannot be satisfied against `uq_vehicle_spec` as it stands, which is a
 schema design gap, not a scoring bug.
+
+## D13 in detail, because a draft can be mistaken for a policy
+
+`docs/legal/` is a working folder, not a published policy. Each of the eight files opens with a
+banner saying, in its own language, that it is a draft, that it is not legal advice, that a lawyer
+has to review it, and the date it was written. `tools/legal/check-legal.mjs` refuses a file without
+that banner, a document that exists in one language only, and an index that does not link a file on
+disk; it runs in the `quality` job as `pnpm check:legal`, with its own negative tests.
+
+The drafts describe the product as the code shows it, not as the roadmap describes it: no public
+account, no favourites or garage storage, no community, no checkout, no mail transport, no analytics.
+Where a feature is planned and absent (self-service account deletion), the document says "planned,
+not yet available". That is why the drafts can be checked against the repository at all.
+
+Until that review happens, the published statement stays the `/privacy` and `/terms` copy in
+`apps/web/messages/`, and a change to the code a document describes changes the document in the same
+pull request. The owner is responsible for the legal review and for the answers the drafts leave
+open: the list is in [../legal/README.md](../legal/README.md) §"What has to happen before any of this
+is published", and the two facts that block publication first are the missing private contact
+address and the retention periods only the owner can state.
 
 ## What this log does not cover
 

@@ -16,7 +16,7 @@ import {
   undecidedWithoutEvidence,
 } from './company-registry.js';
 
-test('the registry holds the ten companies, once each', () => {
+test('the registry holds exactly the 10 target brands', () => {
   assert.equal(COMPANIES.length, 10);
   assert.equal(new Set(COMPANIES.map((company) => company.id)).size, 10);
   for (const company of COMPANIES) {
@@ -125,6 +125,58 @@ test('evidence left behind by a changed status is refused', () => {
 test('an unknown id resolves to nothing rather than to a neighbour', () => {
   assert.equal(companyById('mercedes'), undefined);
   assert.equal(companyById(''), undefined);
+});
+
+test('all ten were contacted on 2026-12-08, and only Mercedes-Benz answered', () => {
+  for (const company of COMPANIES) {
+    assert.equal(
+      company.outreach_status,
+      company.id === 'mercedes-benz' ? 'rejected' : 'contacted',
+    );
+    assert.equal(company.outreach_date, '2026-12-08', company.id);
+    if (company.id === 'mercedes-benz') {
+      assert.equal(company.response_date, '2026-12-09');
+    } else {
+      assert.equal(company.response_date, undefined, company.id);
+    }
+  }
+});
+
+test('the contact log agrees with the registry about who was written to and who answered', () => {
+  const log = JSON.parse(sourceText('docs/reports/contact-log.json')) as {
+    sent_at: string;
+    total_sent: number;
+    recipients: Record<string, string[]>;
+    responses: { company: string; date: string; decision: string; role: string }[];
+    pending: number;
+    rejected: number;
+    approved: number;
+  };
+  assert.equal(log.sent_at, '2026-12-08');
+  assert.equal(log.total_sent, 37);
+
+  // The log names companies the way a person writes them; the registry uses slugs.
+  const loggedIds = new Set(
+    Object.keys(log.recipients).map((name) =>
+      name.startsWith('GM ') ? 'chevrolet' : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    ),
+  );
+  for (const company of COMPANIES) {
+    assert.ok(loggedIds.has(company.id), `${company.id} is not in the contact log`);
+    assert.equal(company.outreach_date, log.sent_at, company.id);
+  }
+
+  assert.equal(log.responses.length, 1);
+  const answer = log.responses[0];
+  assert.match(answer.company, /^Mercedes-Benz/);
+  const mercedes = companyById('mercedes-benz');
+  assert.ok(mercedes);
+  assert.equal(answer.date.slice(0, 10), mercedes.response_date);
+  assert.equal(answer.decision, mercedes.outreach_status);
+  assert.equal(answer.role, 'Contract Manager Licensing');
+  assert.equal(log.pending, 9);
+  assert.equal(log.rejected, 1);
+  assert.equal(log.approved, 0);
 });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');

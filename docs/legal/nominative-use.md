@@ -10,9 +10,11 @@ A marque's name and mark are used to refer to that marque's own products, never 
 partnership, sponsorship or endorsement.
 
 That is the whole of it. The name appears as the maker of a car the catalogue lists. The mark appears
-in the brand row, drawn in one ink from the vector art recorded in `docs/licenses/images.json` and
-`apps/web/src/components/brand-marks.ts`, so a visitor can find a marque's cars. Nothing is presented
-as coming from the company, and nothing implies the company has approved the site.
+in the brand row, drawn in one ink from the vector art in
+`apps/web/src/components/brand-marks.ts`, so a visitor can find a marque's cars. The marks are not
+stored in `docs/licenses/images.json`: that file holds 16 records and none of them is a brand mark,
+so the licence table neither covers them nor licenses them. Nothing is presented as coming from the
+company, and nothing implies the company has approved the site.
 
 ## What the site does
 

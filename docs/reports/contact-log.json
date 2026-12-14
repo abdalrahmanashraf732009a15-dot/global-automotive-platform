@@ -1,0 +1,35 @@
+{
+  "note": "What went out to the car companies and what came back. One record per batch or message, with the date it happened. Read with docs/reports/RIGHTS_EVIDENCE.md: this file says who was written to and who answered, that file says what the answer decides.",
+  "provenance": "per المسؤول order 015, 14 Dec 2026. This branch has no mailbox, no send log and no message-id; the batch, the recipients and the reply's sender, role, organisation, date, subject and reason are as the order states them. The reply's full body was not in hand and is not reproduced.",
+  "sent_at": "2026-12-08",
+  "total_sent": 37,
+  "recipients": {
+    "BMW": ["permission request"],
+    "Mercedes-Benz": ["permission request"],
+    "Audi": ["permission request"],
+    "Toyota": ["permission request (press)", "permission request (licensing)"],
+    "Honda": ["permission request"],
+    "Nissan": ["permission request"],
+    "Hyundai": ["permission request"],
+    "Kia": ["permission request"],
+    "GM (Chevrolet/Cadillac)": ["permission request"],
+    "Lexus": ["permission request"]
+  },
+  "counts_note": "37 messages went out; the record kept per company above is the kind of request, not how many of the 37 each company received. The two Toyota entries are two separate emails (press and licensing).",
+  "responses": [
+    {
+      "from": "Niklas Fischer",
+      "role": "Contract Manager Licensing",
+      "company": "Mercedes-Benz Customer Solutions",
+      "date": "2026-12-09T08:26:00Z",
+      "decision": "rejected",
+      "reason": "Project not aligned with licensing strategy and positioning",
+      "subject": "Re: Permission request: Mercedes-Benz 3D models, images and trademarks",
+      "body": null,
+      "rights_decided": ["image_rights", "model_3d_rights"]
+    }
+  ],
+  "pending": 9,
+  "rejected": 1,
+  "approved": 0
+}

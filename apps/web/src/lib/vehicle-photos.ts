@@ -24,6 +24,8 @@
 
 export type VehiclePhotoInfo = {
   src: string;
+  /** The same picture at 840 and 1680 px, for the browser to choose from. */
+  srcSet: string;
   /** A plain description of what the picture shows: make, model, colour, body style. */
   alt: string;
   /** Set when the crop needs to favour one side of the frame. */
@@ -57,7 +59,9 @@ function keyOf(v: VehicleIdentity): string {
   return `${part(v.make)}/${part(v.model)}/${v.year}`;
 }
 
-const PHOTOS: Record<string, VehiclePhotoInfo> = {
+type PhotoSource = Omit<VehiclePhotoInfo, 'srcSet'>;
+
+const PHOTOS: Record<string, PhotoSource> = {
   // Toyota GR86 2022 — blue two-door coupe.
   'toyota/gr86/2022': {
     src: `${DIR}/toyota-gr86-2022-060ed78d.jpg`,
@@ -100,13 +104,22 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
   },
 };
 
+/* Every entry gets its two-step srcset from its own 840 path, so the pairs cannot
+   drift apart: the 1680 file always sits beside the 840 one. */
+const PHOTOS_WITH_SRCSET: Record<string, VehiclePhotoInfo> = Object.fromEntries(
+  Object.entries(PHOTOS).map(([key, photo]) => [
+    key,
+    { ...photo, srcSet: `${photo.src} 840w, ${photo.src.replace('/840/', '/1680/')} 1680w` },
+  ]),
+);
+
 /** The photograph for a car, or null when it has none (never another car's). */
 export function vehiclePhoto(v: VehicleIdentity | null | undefined): VehiclePhotoInfo | null {
   if (!v || !v.make || !v.model || !v.year) return null;
-  return PHOTOS[keyOf(v)] ?? null;
+  return PHOTOS_WITH_SRCSET[keyOf(v)] ?? null;
 }
 
 /** Every photograph the site ships, for the guard test that checks the files exist. */
 export function allVehiclePhotos(): { key: string; photo: VehiclePhotoInfo }[] {
-  return Object.entries(PHOTOS).map(([key, photo]) => ({ key, photo }));
+  return Object.entries(PHOTOS_WITH_SRCSET).map(([key, photo]) => ({ key, photo }));
 }

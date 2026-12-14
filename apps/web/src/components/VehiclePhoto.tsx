@@ -43,6 +43,7 @@ export function VehiclePhoto({
   missingLabel,
   className = '',
   priority = false,
+  sizes = '(min-width: 1000px) 320px, 45vw',
 }: {
   photo?: VehiclePhotoInfo | null;
   alt: string;
@@ -52,6 +53,8 @@ export function VehiclePhoto({
   className?: string;
   /** Set on the picture a visitor sees first: eager, with a high priority hint. */
   priority?: boolean;
+  /** How wide this picture is drawn, so the browser picks 840 or 1680 honestly. */
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -60,6 +63,8 @@ export function VehiclePhoto({
       <img
         className={`vphoto-img ${className}`.trim()}
         src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={sizes}
         alt={photo.alt || alt}
         width={photo.width}
         height={photo.height}

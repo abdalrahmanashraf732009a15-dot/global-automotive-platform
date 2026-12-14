@@ -22,6 +22,8 @@ import { basename, extname, join } from 'node:path';
 
 export type CarPhotoInfo = {
   src: string;
+  /** The same picture at 840 and 1680 px, for the browser to choose from. */
+  srcSet: string;
   width: number;
   height: number;
   /** Empty on purpose: the caller passes the localised description as `alt`. */
@@ -117,6 +119,7 @@ export function carPhoto(image: string | null | undefined): CarPhotoInfo | null 
        1,400-1,700 px and 200 kB. The derivative is written by
        tools/images/make-840.py; the source stays in the repository untouched. */
     src: `/cars/840/${file}`,
+    srcSet: `/cars/840/${file} 840w, /cars/1680/${file} 1680w`,
     width: size?.width ?? 1536,
     height: size?.height ?? 1024,
     alt: '',

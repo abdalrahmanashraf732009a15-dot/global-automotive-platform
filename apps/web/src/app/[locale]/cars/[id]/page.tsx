@@ -393,6 +393,10 @@ export default async function Car({ params }: P) {
               model={car.model}
               missingLabel={t('galleryMissing')}
               priority
+              /* The banner is 1fr of the page container beside a 401 px rail: about
+                 880 px at the widest layout, the full width on a phone. Stated so the
+                 browser picks the 840 or the 1680 file for the box it is drawn in. */
+              sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
           {car.photo ? (

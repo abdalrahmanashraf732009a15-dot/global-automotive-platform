@@ -15,29 +15,40 @@ request time.
 
 Usage: python3 tools/images/make-840.py   (needs Pillow)
 Writes:
-  apps/web/public/cars/840/<name>.jpg              (max width 840)
-  apps/web/public/images/vehicles/ai/840/<name>.jpg
+  apps/web/public/cars/{840,1680}/<name>.jpg       (max width 840 and 1680)
+  apps/web/public/images/vehicles/ai/{840,1680}/<name>.jpg
   apps/web/public/models/stage-hero-840.webp       (840x630, same format)
 """
 from pathlib import Path
 
 from PIL import Image
 
-WIDTH = 840
-JPEG_QUALITY = 78
+# Two steps for the photographs: 840 covers a phone at 2x in a 420 px slot, 1680
+# covers the same slot at 2x on a wide layout (the gallery is about 880 px at its
+# widest). The page offers both through srcset so a large, high-density screen is
+# not shown a softer picture than the source can give it.
+WIDTHS = (840, 1680)
+# The larger step tolerates a little more quantisation: at 1680 px the artefacts are
+# below what a screen shows, and it is the step a phone at 2.6x density picks.
+JPEG_QUALITY = {840: 78, 1680: 72}
 WEBP_QUALITY = 80
 
 ROOT = Path(__file__).resolve().parents[2] / "apps" / "web" / "public"
 JPEG_DIRS = [ROOT / "cars", ROOT / "images" / "vehicles" / "ai"]
 
 
-def shrink(src: Path, dst: Path, quality: int) -> tuple[int, int]:
+def shrink(src: Path, dst: Path, quality: int, width: int) -> tuple[int, int]:
     im = Image.open(src)
-    if im.width <= WIDTH:
-        return im.size
-    height = round(im.height * WIDTH / im.width)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if im.width <= width:
+        # Already at or under this step: it is still re-encoded, because the source
+        # was written for print-grade detail (about 210 kB each) and a 1680 px step
+        # that ships the source's own bytes would add 13 MB to the repository to save
+        # nothing. Same format, same pixels, fewer bytes.
+        width = im.width
+    height = round(im.height * width / im.width)
     out = im.convert("RGB") if im.format == "JPEG" else im
-    out = out.resize((WIDTH, height), Image.LANCZOS)
+    out = out.resize((width, height), Image.LANCZOS)
     dst.parent.mkdir(parents=True, exist_ok=True)
     if dst.suffix == ".webp":
         out.save(dst, "WEBP", quality=quality, method=6)
@@ -51,13 +62,14 @@ def main() -> None:
         for src in sorted(directory.iterdir()):
             if src.is_dir() or src.suffix.lower() not in {".jpg", ".jpeg"}:
                 continue
-            dst = directory / "840" / src.name
-            size = shrink(src, dst, JPEG_QUALITY)
-            print(f"{dst.relative_to(ROOT)} {size} {dst.stat().st_size // 1024} kB")
+            for width in WIDTHS:
+                dst = directory / str(width) / src.name
+                size = shrink(src, dst, JPEG_QUALITY[width], width)
+                print(f"{dst.relative_to(ROOT)} {size} {dst.stat().st_size // 1024} kB")
     hero = ROOT / "models" / "stage-hero.webp"
     if hero.exists():
         dst = ROOT / "models" / "stage-hero-840.webp"
-        size = shrink(hero, dst, WEBP_QUALITY)
+        size = shrink(hero, dst, WEBP_QUALITY, 840)
         print(f"{dst.relative_to(ROOT)} {size} {dst.stat().st_size // 1024} kB")
 
 

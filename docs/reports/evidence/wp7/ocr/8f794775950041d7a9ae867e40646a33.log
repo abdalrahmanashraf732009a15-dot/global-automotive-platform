@@ -1,0 +1,11 @@
+image: 8f794775950041d7a9ae867e40646a33
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'é\n\n=\n\nNV,'
+attempt region=full scale=1.00 psm=6 -> 'ee aa\n\\\n\n- q\n4 <a MV,\nSS @\nSec ee a a i\n\nSees\n: ~ ~ os\n—N y,'
+attempt region=bottom-band scale=1.00 psm=11 -> '— @'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'es'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'es'
+joined ocr text: 'é\n\n=\n\nNV, ee aa\n\\\n\n- q\n4 <a MV,\nSS @\nSec ee a a i\n\nSees\n: ~ ~ os\n—N y, — @ es es'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.75)

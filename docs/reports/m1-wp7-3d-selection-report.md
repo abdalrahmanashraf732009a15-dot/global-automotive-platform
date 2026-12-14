@@ -22,7 +22,7 @@ demo and not on the site.
 
 | Brand     | Model                              | Score | Reason                                                                                                                             | Image                                                                  |
 | --------- | ---------------------------------- | ----: | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Hyundai   | 2025 Hyundai Tucson Plug- In Hybr… |    92 | placeholder: the supervisor's review of the preview found Sketchfab's default frame - flat grey, no ground plane, no reflections … | ![hyundai](evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg)   |
+| Hyundai   | 2025 Hyundai Tucson Plug- In Hybr… |     0 | placeholder: the supervisor's review of the preview found Sketchfab's default frame - flat grey, no ground plane, no reflections … | ![hyundai](evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg)   |
 | Chevrolet | Chevrolet Tahoe Police Patrol Car  |    77 | police vehicle: a Chevrolet Tahoe Police Patrol is not appropriate for a consumer catalog (supervisor decision, order 014). The p… | ![chevrolet](evidence/wp7/thumbs/eb9942834dae45a6a80bb35f1643f1ff.jpg) |
 
 ## Recheck over all candidates (order 014)
@@ -35,22 +35,22 @@ demo and not on the site.
 | Accepted                                       |       3 |
 | Rejected by decision                           |       2 |
 | Accepted by the pipeline, excluded by decision |       0 |
-| Rejected by the filter                         |     132 |
-| Below 70                                       |      47 |
+| Rejected by the filter                         |     135 |
+| Below 70                                       |      44 |
 | Eligible and above 70, not chosen              |       3 |
 | **Total candidates examined**                  | **187** |
 
-| Brand     | Candidates | Rejected by filter | Below 70 | Eligible | Decision | Final              |
-| --------- | ---------: | -----------------: | -------: | -------: | -------- | ------------------ |
-| BMW       |         29 |                 27 |        2 |        0 | -        | no valid candidate |
-| Audi      |         24 |                 21 |        3 |        0 | -        | no valid candidate |
-| Toyota    |          6 |                  6 |        0 |        0 | -        | no valid candidate |
-| Honda     |         25 |                 10 |       13 |        1 | -        | accepted           |
-| Nissan    |         25 |                 14 |        9 |        1 | -        | accepted           |
-| Hyundai   |         22 |                 14 |        7 |        0 | rejected | rejected           |
-| Kia       |         25 |                 22 |        3 |        0 | -        | no valid candidate |
-| Chevrolet |         19 |                 13 |        5 |        0 | rejected | rejected           |
-| Lexus     |         12 |                  5 |        5 |        1 | -        | accepted           |
+| Brand     | Candidates | Rejected by filter | Below 70 | Eligible (incl. accepted) | Decision | Final              |
+| --------- | ---------: | -----------------: | -------: | ------------------------: | -------- | ------------------ |
+| BMW       |         29 |                 29 |        0 |                         0 | -        | no valid candidate |
+| Audi      |         24 |                 22 |        2 |                         0 | -        | no valid candidate |
+| Toyota    |          6 |                  6 |        0 |                         0 | -        | no valid candidate |
+| Honda     |         25 |                 10 |       13 |                         2 | -        | accepted           |
+| Nissan    |         25 |                 14 |        9 |                         2 | -        | accepted           |
+| Hyundai   |         22 |                 15 |        7 |                         0 | rejected | rejected           |
+| Kia       |         25 |                 22 |        3 |                         0 | -        | no valid candidate |
+| Chevrolet |         19 |                 14 |        5 |                         0 | rejected | rejected           |
+| Lexus     |         12 |                  5 |        5 |                         2 | -        | accepted           |
 
 ## Gap analysis
 
@@ -88,16 +88,17 @@ M2 expansion brands: **Mazda, Subaru, Volvo**, on the same rules.
 - **Interior** — the GLB is downloaded and its node and material names are read; a metadata claim scores nothing.
 - **Mesh defects** — missing positions or broken indices always refuse; more than a quarter of primitives without normals or more than half without UVs refuse.
 - **Generation** — a year stated in the model's own name, or else in its tags: five years or newer full, five to ten half, older than ten refuses.
-- **Clay** — saturation under 2.0, or saturation under 3.0 with a colour spread under 5.0.
+- **Clay** — saturation under 2.0, or saturation under 3.0 with a colour spread under 5.0. `verdictStrictClay` is the final verdict.
 
-### Clay rule: documented edge case
+### Clay rule: verdictStrictClay is the final verdict
 
-The saturation threshold is **2.0 and it stays there**. No threshold was moved to change a
-model's verdict: the images are measured first and the rule is applied to the measurements
-afterwards.
+The saturation threshold is **2.0 and it stays there**. No threshold was moved to change
+a model's verdict: the images are measured first and the rule is applied to the
+measurements afterwards.
 
-The band between **3.0 and 5.0** is an edge case, not a decision point: a preview there is
-neither clearly clay nor clearly a coloured render, so it is recorded as measured and left to
-the reviewer rather than rounded into a verdict. The Hyundai Tucson preview sits at 1.92,
-below the fixed threshold; the Lexus RX500h at 26.94 and the Honda at 71.79 are nowhere near
-the boundary.
+`verdictStrictClay` is what the pipeline acts on, not a note next to it. A preview with
+saturation under **2.0**, or saturation under **3.0** with a colour spread under **5.0**,
+is **rejected strictly** as clay (`rejected:clay`) even when the looser image check called
+it a studio render, and nothing in that band is left for the reviewer to decide. The
+Hyundai Tucson preview sits at 1.92, below the fixed threshold; the Lexus RX500h at 26.94
+and the Honda at 71.79 are nowhere near it.

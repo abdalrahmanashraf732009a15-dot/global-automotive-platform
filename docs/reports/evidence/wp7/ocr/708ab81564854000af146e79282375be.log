@@ -1,0 +1,11 @@
+image: 708ab81564854000af146e79282375be
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Ti)\n\n5)\n\nTR >\n\nCo\n\n=\n\ng”\n\n*~\n\n=~\n\ni\n\npt\n\n=<\n\nie\n\n—\n\n= Dp'
+attempt region=full scale=1.00 psm=6 -> 'mii)\njie — Atos j | eg nS\nSS eer em)\n: eS -- =< = Sm Fe |\nCe i,\n& | I bia yo ue\n‘<n a) 1\nio = i ay'
+attempt region=bottom-band scale=1.00 psm=11 -> 'US\n\nba ee\n\nNae\n\n—P\n\nee\n\nCa\n\nCedi A\n\n_ ae\n\nChel\n\nWs\n\nle,\n\nst\n\n2\n\nee\n\n7a \\f\n\n\\\n\nc.g\n\noe\n\n— "9'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '_ wy\n" \' |\n\\ t —\n> ae =\na'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'Mo 3'
+joined ocr text: 'Ti)\n\n5)\n\nTR >\n\nCo\n\n=\n\ng”\n\n*~\n\n=~\n\ni\n\npt\n\n=<\n\nie\n\n—\n\n= Dp mii)\njie — Atos j | eg nS\nSS eer em)\n: eS -- =< = Sm Fe |\nCe i,\n& | I bia yo ue\n‘<n a) 1\nio = i ay US\n\nba ee\n\nNae\n\n—P\n\nee\n\nCa\n\nCedi A\n\n_ ae\n\nChel\n\nWs\n\nle,\n\nst\n\n2\n\nee\n\n7a \\f\n\n\\\n\nc.g\n\noe\n\n— "9 _ wy\n" \' |\n\\ t —\n> ae =\na Mo 3'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 29.86 of 255

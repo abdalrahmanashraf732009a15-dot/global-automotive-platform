@@ -1,7 +1,7 @@
 {
   "brand": "lexus",
   "model": "rx",
-  "scoredAt": "2026-12-14T08:02:22.619Z",
+  "scoredAt": "2026-12-14T12:16:00.448Z",
   "rejected": [
     {
       "uid": "22988559e1f94b08a5a71fe1edb5623d",
@@ -18,7 +18,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: watermark 'HUMSTER' detected",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/5adac240037e4daabfe4145fc034d727.jpg"
     },
     {
@@ -36,7 +36,7 @@
       "author": "tonielpro520",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.79)",
+      "reason": "image clay: strict clay rule: saturation 0.79 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/098b5ef4fa324173be107396cd4d2266.jpg"
     },
     {
@@ -45,7 +45,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/cf95f6cf76cf49d7bf660a4c96b05dbd.jpg"
     }
   ],

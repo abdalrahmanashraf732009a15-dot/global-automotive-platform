@@ -1,7 +1,7 @@
 {
   "brand": "bmw",
   "model": "3-series",
-  "scoredAt": "2026-12-14T08:02:22.600Z",
+  "scoredAt": "2026-12-14T12:16:00.423Z",
   "rejected": [
     {
       "uid": "ac3c7013434e403e8faff87948caf422",
@@ -117,7 +117,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.62 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/388d4f257a81451a9ad5677fbfa5ee73.jpg"
     },
     {
@@ -126,7 +126,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: watermark 'UM3D' detected via OCR (plate reads \"um3d\"; log: docs/reports/evidence/wp7/ocr-bmw-hum3d.log)",
+      "reason": "image watermark: watermark 'HUM3D' detected",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/d66ebd8f1a3e4b4f93ce7d6c210c8125.jpg"
     },
     {
@@ -135,7 +135,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.68 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/e08d99be8bbc4465912c50e0f2b3d7bf.jpg"
     },
     {
@@ -153,7 +153,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.17 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/bd0925e21c934a9cbfdb30ccf5584e86.jpg"
     },
     {
@@ -162,7 +162,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.26)",
+      "reason": "image clay: strict clay rule: saturation 1.26 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/34cbf0494ce64181aebc8383ecce40c5.jpg"
     },
     {
@@ -171,7 +171,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.52 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/300efed740e54481b4ba9e2d140ef55c.jpg"
     },
     {
@@ -180,7 +180,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.65 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/03f1b211cda24b53a6830a0f8360487f.jpg"
     },
     {
@@ -193,12 +193,21 @@
       "thumbnail": "docs/reports/evidence/wp7/thumbs/24a2b709937f4629b9fd2a7afa54e609.jpg"
     },
     {
+      "uid": "94db3abacf574ee183205b9df5af0c73",
+      "title": "BMW 3 Series MK7 (G20) 2018",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.93 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/94db3abacf574ee183205b9df5af0c73.jpg"
+    },
+    {
       "uid": "92985bbdfaa648fd94ee98f785035fc7",
       "title": "BMW 3 Series E90 Sedan And Touring",
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/92985bbdfaa648fd94ee98f785035fc7.jpg"
     },
     {
@@ -216,7 +225,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.05 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/6deb3e56fab04f1badb7e2dbd614caaa.jpg"
     },
     {
@@ -234,7 +243,7 @@
       "author": "tonielpro520",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.89)",
+      "reason": "image clay: strict clay rule: saturation 0.89 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/29fda3f5f21044bd8805f2891a98d875.jpg"
     },
     {
@@ -243,41 +252,18 @@
       "author": "Arveles",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.51)",
+      "reason": "image clay: strict clay rule: saturation 0.51 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/25410dafa274419695bac0391333c32e.jpg"
-    }
-  ],
-  "below70": [
-    {
-      "uid": "94db3abacf574ee183205b9df5af0c73",
-      "title": "BMW 3 Series MK7 (G20) 2018",
-      "author": "Merc_TV",
-      "license": "CC-BY",
-      "score": 60,
-      "reasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+10 studio render (from the preview image)",
-        "+7.5 recent generation (8 years)"
-      ],
-      "thumbnail": "docs/reports/evidence/wp7/thumbs/94db3abacf574ee183205b9df5af0c73.jpg"
     },
     {
       "uid": "0725073f8c3d486fa34e62e0aa5023fd",
       "title": "BMW 3-Series E36 Automatic Gear Selector / FREE",
       "author": "ShevchenkoVisuals",
       "license": "CC-BY",
-      "score": 52,
-      "reasons": [
-        "0 interior: claimed in metadata only, not verified in the GLB",
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+10 studio render (from the preview image)",
-        "0 unknown generation (year not stated)"
-      ],
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.75 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/0725073f8c3d486fa34e62e0aa5023fd.jpg"
     }
-  ]
+  ],
+  "below70": []
 }

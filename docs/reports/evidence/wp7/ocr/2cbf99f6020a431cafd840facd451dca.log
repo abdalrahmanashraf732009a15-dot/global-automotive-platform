@@ -1,0 +1,11 @@
+image: 2cbf99f6020a431cafd840facd451dca
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '- 4\n\n\\\n\n—_  —- ~-\n\n=\n\nee td\n\nLLL\n\n7\n\n—“\n\n=\n\n~~\n\nas\n\n—'
+attempt region=full scale=1.00 psm=6 -> "3 ' os = LA |\nMe itp ‘ \\\na _ —— ; — E\nZ _ ae —_—_— ~~ Z j ~\nZl a wa ie\n—_ ‘ ==, \\ nS\nC- — 7\n| 7 re Li\ny at y <a ¥\nA - i\naa ae"
+attempt region=bottom-band scale=1.00 psm=11 -> '+\n\neI\n\nv\n\n. 4 ___ el\n\n\\a\\\n\na'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ie er\na Ti\neee'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: "- 4\n\n\\\n\n—_  —- ~-\n\n=\n\nee td\n\nLLL\n\n7\n\n—“\n\n=\n\n~~\n\nas\n\n— 3 ' os = LA |\nMe itp ‘ \\\na _ —— ; — E\nZ _ ae —_—_— ~~ Z j ~\nZl a wa ie\n—_ ‘ ==, \\ nS\nC- — 7\n| 7 re Li\ny at y <a ¥\nA - i\naa ae +\n\neI\n\nv\n\n. 4 ___ el\n\n\\a\\\n\na ie er\na Ti\neee"
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

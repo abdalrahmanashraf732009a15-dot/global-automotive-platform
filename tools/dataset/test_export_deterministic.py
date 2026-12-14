@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""The export must be byte-identical between two runs (order 015 B.1).
+"""The export must be byte-identical between two runs (order 023 B.1).
 
-`tools/dataset/export.py` stamps the workbook from SOURCE_DATE_EPOCH, or from the commit
-time of the working tree, and then normalises the zip container, so the same checkout
-always produces the same bytes. This test proves it by running the export twice and
-comparing the sha256 of `data/export/dataset.xlsx`; it also checks that
-SOURCE_DATE_EPOCH is honoured, because a stamp that ignores it would make the file depend
-on when it was built again.
+`tools/dataset/export.py` stamps the workbook from the commit time of the working tree
+(`git log -1 --format=%ct`, and 1970-01-01T00:00:00+00:00 when there is no history), then
+normalises the zip container and pins the document properties to the same instant. There is
+no environment override any more: the file must not depend on when or where it was built.
+
+This test proves three things by running the export:
+1. two consecutive runs produce the same sha256;
+2. the second run leaves `git diff --stat` on `data/export/dataset.xlsx` empty, so the
+   committed file is exactly what the tool produces;
+3. the stamp comes from the commit, not the wall clock - the workbook's created timestamp
+   equals the commit time.
 
 Run: python3 tools/dataset/test_export_deterministic.py
 """
@@ -14,10 +19,12 @@ Run: python3 tools/dataset/test_export_deterministic.py
 from __future__ import annotations
 
 import hashlib
-import os
+import re
 import subprocess
 import sys
 import unittest
+import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,15 +40,27 @@ def workbook_builder_available() -> bool:
     return True
 
 
-def run_export(env_extra: dict[str, str] | None = None) -> str:
-    env = {**os.environ, **(env_extra or {})}
-    env.pop("SOURCE_DATE_EPOCH", None)
-    if env_extra:
-        env.update(env_extra)
-    result = subprocess.run([sys.executable, str(EXPORT)], cwd=ROOT, env=env, capture_output=True, text=True)
+def run_export() -> str:
+    result = subprocess.run([sys.executable, str(EXPORT)], cwd=ROOT, capture_output=True, text=True)
     if result.returncode != 0:
         raise AssertionError(f"export.py failed:\n{result.stdout}\n{result.stderr}")
     return hashlib.sha256(WORKBOOK.read_bytes()).hexdigest()
+
+
+def commit_epoch() -> int:
+    out = subprocess.run(
+        ["git", "log", "-1", "--format=%ct"], cwd=ROOT, capture_output=True, text=True, check=True
+    )
+    return int(out.stdout.strip())
+
+
+def workbook_stamp() -> str:
+    with zipfile.ZipFile(WORKBOOK) as archive:
+        core = archive.read("docProps/core.xml").decode("utf-8")
+    match = re.search(r"<dcterms:created[^>]*>([^<]*)<", core)
+    if not match:
+        raise AssertionError("docProps/core.xml carries no dcterms:created")
+    return match.group(1)
 
 
 class ExportDeterminism(unittest.TestCase):
@@ -57,16 +76,25 @@ class ExportDeterminism(unittest.TestCase):
         second = run_export()
         self.assertEqual(first, second, "two export runs produced different workbooks")
 
-    def test_source_date_epoch_is_honoured(self) -> None:
-        pinned = run_export({"SOURCE_DATE_EPOCH": "1700000000"})
-        again = run_export({"SOURCE_DATE_EPOCH": "1700000000"})
-        self.assertEqual(pinned, again, "the same SOURCE_DATE_EPOCH gave two different workbooks")
-        default = run_export()
-        self.assertNotEqual(
-            pinned,
-            default,
-            "SOURCE_DATE_EPOCH was ignored: the pinned build matched the default build",
+    def test_the_committed_workbook_is_what_the_tool_writes(self) -> None:
+        run_export()
+        diff = subprocess.run(
+            ["git", "diff", "--stat", "--", "data/export/dataset.xlsx"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
         )
+        self.assertEqual(
+            diff.stdout.strip(),
+            "",
+            f"the committed dataset.xlsx differs from what export.py writes:\n{diff.stdout}",
+        )
+
+    def test_the_stamp_is_the_commit_time(self) -> None:
+        run_export()
+        expected = datetime.fromtimestamp(commit_epoch(), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.assertEqual(workbook_stamp(), expected, "the workbook is not stamped with the commit time")
 
 
 if __name__ == "__main__":

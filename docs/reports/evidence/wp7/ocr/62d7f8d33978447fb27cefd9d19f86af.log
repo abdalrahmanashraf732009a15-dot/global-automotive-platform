@@ -1,0 +1,11 @@
+image: 62d7f8d33978447fb27cefd9d19f86af
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'LE rs\n\nCx\n\nee\n\n, a\n\nin\n\n<7\n\na'
+attempt region=full scale=1.00 psm=6 -> '7 ayy inte’'
+attempt region=bottom-band scale=1.00 psm=11 -> 'eS)\n\n_\n\nae\n\n='
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'y a Ne ae GL . i\nRe . ae a\n—— - Ss” i .\nRs Ss a 3 ~ _'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'LE rs\n\nCx\n\nee\n\n, a\n\nin\n\n<7\n\na 7 ayy inte’ eS)\n\n_\n\nae\n\n= y a Ne ae GL . i\nRe . ae a\n—— - Ss” i .\nRs Ss a 3 ~ _'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

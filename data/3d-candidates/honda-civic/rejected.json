@@ -1,7 +1,7 @@
 {
   "brand": "honda",
   "model": "civic",
-  "scoredAt": "2026-12-14T08:02:22.610Z",
+  "scoredAt": "2026-12-14T12:16:00.436Z",
   "rejected": [
     {
       "uid": "f6cc79cd02a34b659c640e96a42f4fe8",
@@ -27,7 +27,7 @@
       "author": "vecarz",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.05)",
+      "reason": "image clay: strict clay rule: saturation 1.05 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/c79e8d2fb2ba4796b5bbb07730413cdf.jpg"
     },
     {
@@ -72,7 +72,7 @@
       "author": "NSJayden23",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.26)",
+      "reason": "image clay: strict clay rule: saturation 0.26 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/f17114c709b143a581fbedc3673fc7aa.jpg"
     },
     {
@@ -81,7 +81,7 @@
       "author": "tonielpro520",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.67)",
+      "reason": "image clay: strict clay rule: saturation 0.67 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/d1200600b7a343a5883875bea15c0fee.jpg"
     },
     {

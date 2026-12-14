@@ -1,7 +1,7 @@
 {
   "brand": "hyundai",
   "model": "tucson",
-  "scoredAt": "2026-12-14T08:02:22.614Z",
+  "scoredAt": "2026-12-14T12:16:00.440Z",
   "rejected": [
     {
       "uid": "7674a3bd168a451daf73fc0a33d39589",
@@ -40,6 +40,15 @@
       "thumbnail": "docs/reports/evidence/wp7/thumbs/72b04d8695464c159564bf11d152a38a.jpg"
     },
     {
+      "uid": "d475600c7ede4ff1ad2c2e7315c869b8",
+      "title": "2025 Hyundai Tucson Plug- In Hybrid",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.92 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg"
+    },
+    {
       "uid": "63329f3c57204a1a804a5d6a9882f66c",
       "title": "2015_hyundai_tucson",
       "author": "olanalans12345",
@@ -54,7 +63,7 @@
       "author": "dannzjs",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/a50cd53f948f4e5da0db9df921181855.jpg"
     },
     {
@@ -63,7 +72,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.42)",
+      "reason": "image clay: strict clay rule: saturation 0.42 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/574deec95f094e9192b0023d3d4ad607.jpg"
     },
     {
@@ -99,7 +108,7 @@
       "author": "007",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/bbe9c80f1fa547ee96d14658ad5a826a.jpg"
     },
     {
@@ -108,7 +117,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.55)",
+      "reason": "image clay: strict clay rule: saturation 1.55 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/c834a4d4a7384cf5b4e4a49ecc841feb.jpg"
     },
     {
@@ -126,7 +135,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: flat image (std 10.11, edge 1.76)",
+      "reason": "image placeholder: strict clay rule: saturation 1.05 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/5291c15c2177413fb72b92843fa97edb.jpg"
     }
   ],

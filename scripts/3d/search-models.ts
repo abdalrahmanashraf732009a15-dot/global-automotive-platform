@@ -72,6 +72,9 @@ export interface ModelCandidate {
     edgeMean?: number;
     ocrText?: string;
     verdict: string;
+    /** Order 013 B.4 / order 023 B.5: the strict clay verdict is the final one. */
+    verdictStrictClay?: string;
+    strictClayNote?: string;
     notes: string;
     checkedAt: string;
   };

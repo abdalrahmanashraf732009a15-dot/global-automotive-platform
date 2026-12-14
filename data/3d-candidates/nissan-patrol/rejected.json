@@ -1,7 +1,7 @@
 {
   "brand": "nissan",
   "model": "patrol",
-  "scoredAt": "2026-12-14T08:02:22.623Z",
+  "scoredAt": "2026-12-14T12:16:00.449Z",
   "rejected": [
     {
       "uid": "ee30651d805d4327adef9692de98472e",
@@ -45,7 +45,7 @@
       "author": "506609",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.69)",
+      "reason": "image clay: strict clay rule: saturation 1.69 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/a322bbc8904c4717b6c04224b88647db.jpg"
     },
     {
@@ -81,7 +81,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/9a2cda9f9a11474aa069e1895ff93443.jpg"
     },
     {
@@ -117,7 +117,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/37096fa8cdfe4756b42a4b80e2315d67.jpg"
     },
     {

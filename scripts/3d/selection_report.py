@@ -119,7 +119,7 @@ def main() -> int:
     add(f"| Eligible and above {TARGET}, not chosen | {counts['eligibleNotChosen']} |")
     add(f"| **Total candidates examined** | **{counts['total']}** |")
     add("")
-    add("| Brand | Candidates | Rejected by filter | Below 70 | Eligible | Decision | Final |")
+    add("| Brand | Candidates | Rejected by filter | Below 70 | Eligible (incl. accepted) | Decision | Final |")
     add("| --- | ---: | ---: | ---: | ---: | --- | --- |")
     for brand, info in report["perBrand"].items():
         decision = "rejected" if info["rejectedByDecision"] else ("excluded" if info["excludedByDecision"] else "-")
@@ -130,9 +130,12 @@ def main() -> int:
         else:
             final = "no valid candidate"
         add(
-            f"| {BRAND_LABEL[brand]} | {info['candidates']} | {info['rejectedByFilter']} | "
-            f"{info['below70']} | {info['eligibleNotChosen']} | {decision} | {final} |"
+            f"| {BRAND_LABEL[brand]} | {info['candidates']} | {info['rejectedTotal']} | "
+            f"{info['below70']} | {info['eligibleTotal']} | {decision} | {final} |"
         )
+        assert (
+            info["rejectedTotal"] + info["below70"] + info["eligibleTotal"] == info["candidates"]
+        ), f"{brand}: the row does not add up to the candidate count"
     add("")
     add("## Gap analysis")
     add("")
@@ -171,21 +174,21 @@ def main() -> int:
     add("* **Interior** — the GLB is downloaded and its node and material names are read; a metadata claim scores nothing.")
     add("* **Mesh defects** — missing positions or broken indices always refuse; more than a quarter of primitives without normals or more than half without UVs refuse.")
     add("* **Generation** — a year stated in the model's own name, or else in its tags: five years or newer full, five to ten half, older than ten refuses.")
-    add("* **Clay** — saturation under 2.0, or saturation under 3.0 with a colour spread under 5.0.")
+    add("* **Clay** — saturation under 2.0, or saturation under 3.0 with a colour spread under 5.0. `verdictStrictClay` is the final verdict.")
     add("")
-    add("### Clay rule: documented edge case")
+    add("### Clay rule: verdictStrictClay is the final verdict")
     add("")
-    add("The saturation threshold is **2.0 and it stays there**. No threshold was moved to change a")
-    add("model's verdict: the images are measured first and the rule is applied to the measurements")
-    add("afterwards.")
+    add("The saturation threshold is **2.0 and it stays there**. No threshold was moved to change")
+    add("a model's verdict: the images are measured first and the rule is applied to the")
+    add("measurements afterwards.")
     add("")
-    add("The band between **3.0 and 5.0** is an edge case, not a decision point: a preview there is")
-    add("neither clearly clay nor clearly a coloured render, so it is recorded as measured and left to")
-    add("the reviewer rather than rounded into a verdict. The Hyundai Tucson preview sits at 1.92,")
-    add("below the fixed threshold; the Lexus RX500h at 26.94 and the Honda at 71.79 are nowhere near")
-    add("the boundary.")
+    add("`verdictStrictClay` is what the pipeline acts on, not a note next to it. A preview with")
+    add("saturation under **2.0**, or saturation under **3.0** with a colour spread under **5.0**,")
+    add("is **rejected strictly** as clay (`rejected:clay`) even when the looser image check called")
+    add("it a studio render, and nothing in that band is left for the reviewer to decide. The")
+    add("Hyundai Tucson preview sits at 1.92, below the fixed threshold; the Lexus RX500h at 26.94")
+    add("and the Honda at 71.79 are nowhere near it.")
     add("")
-
     OUT.write_text("\n".join(lines) + "\n")
     print(f"wrote {OUT}: {counts['accepted']} accepted, {counts['total']} candidates")
     return 0

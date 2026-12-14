@@ -37,6 +37,7 @@ from PIL import Image, ImageFilter, ImageStat
 DEFAULT_PLACEHOLDER = "4c57687b657445e1b46c83b35e494ad4"
 WATERMARK_TERMS = (
     "hum3d",
+    "humster3d",
     "humster",
     "sketchfab",
     "cgtrader",
@@ -98,14 +99,17 @@ def _tesseract(path: Path, psm: str) -> str:
     return out.stdout.strip()
 
 
-def ocr(path: Path) -> str:
-    """Read the text on the image, where a watermark usually sits.
+def ocr(path: Path) -> tuple[str, list[tuple[str, float, str, str]]]:
+    """Read the text on the image, and return every attempt as well.
 
-    A watermark is often small, stylised and on the car itself (the "HUM3D" plate on
-    the BMW 3-series preview is about 40 pixels wide in a 1920x1080 image), so the
-    image is upscaled before OCR and the bottom band, where plates and studio marks
-    live, is read on its own.
+    A watermark is often small, stylised and on the car itself (the "HUM3D" plate on the
+    BMW 3-series preview is about 40 pixels wide in a 1920x1080 image), so the image is
+    upscaled before OCR, the bottom band is read on its own, and the number plate gets a
+    crop of its own at 2x. The attempts come back with the text so each image can be given
+    its own log: the reviewer caught a log that claimed zero hits while the stored OCR text
+    contained the mark, and a per-image record from the run is what prevents that.
     """
+    attempts: list[tuple[str, float, str, str]] = []
     parts = []
     with Image.open(path) as image:
         rgb = image.convert("RGB")
@@ -113,24 +117,48 @@ def ocr(path: Path) -> str:
         big = rgb.resize((int(rgb.width * scale), int(rgb.height * scale))) if scale > 1 else rgb
         with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp:
             big.save(tmp.name, "PNG")
-            parts.append(_tesseract(Path(tmp.name), "11"))
-            parts.append(_tesseract(Path(tmp.name), "6"))
+            for psm in ("11", "6"):
+                text = _tesseract(Path(tmp.name), psm)
+                attempts.append(("full", scale, psm, text))
+                parts.append(text)
         w, h = big.size
         band = big.crop((0, int(h * 0.62), w, h))
         with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp2:
             band.save(tmp2.name, "PNG")
-            parts.append(_tesseract(Path(tmp2.name), "11"))
+            text = _tesseract(Path(tmp2.name), "11")
+            attempts.append(("bottom-band", scale, "11", text))
+            parts.append(text)
         # Number plate: a small, stylised string in the lower left of most car renders.
         # It needs its own crop at a modest scale - upscaling it further blurs the
         # letterforms and tesseract reads nothing at all.
-        plate = rgb.crop((int(rgb.width * 0.05), int(rgb.height * 0.58),
-                          int(rgb.width * 0.42), int(rgb.height * 0.86)))
+        plate = rgb.crop(
+            (
+                int(rgb.width * 0.05),
+                int(rgb.height * 0.58),
+                int(rgb.width * 0.42),
+                int(rgb.height * 0.86),
+            )
+        )
         plate = plate.resize((plate.width * 2, plate.height * 2))
         with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp3:
             plate.save(tmp3.name, "PNG")
-            parts.append(_tesseract(Path(tmp3.name), "6"))
-            parts.append(_tesseract(Path(tmp3.name), "7"))
-    return " ".join(part for part in parts if part).strip()
+            for psm in ("6", "7"):
+                text = _tesseract(Path(tmp3.name), psm)
+                attempts.append(("plate-crop@2x", 2.0, psm, text))
+                parts.append(text)
+    return " ".join(part for part in parts if part).strip(), attempts
+
+
+def write_image_log(log_path: Path, uid: str, attempts: list[tuple[str, float, str, str]], text: str, verdict: str, note: str) -> None:
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [f"image: {uid}", f"attempts: {len(attempts)}"]
+    for region, scale, psm, value in attempts:
+        lines.append(f"attempt region={region} scale={scale:.2f} psm={psm} -> {value!r}")
+    lines.append(f"joined ocr text: {text!r}")
+    lines.append(f"plate rule: {plate_watermark(text)!r}")
+    lines.append(f"verdict: {verdict}")
+    lines.append(f"notes: {note}")
+    log_path.write_text("\n".join(lines) + "\n")
 
 
 def classify(image: Image.Image) -> dict:
@@ -196,21 +224,24 @@ def _edit_distance_at_most_one(a: str, b: str) -> bool:
 
 
 def plate_watermark(text: str) -> str | None:
-    """Look for the HUM3D plate in what OCR read.
+    """Look for a vendor plate in what OCR read, and name the vendor mark it is.
 
     A stylised plate is not read perfectly: on the BMW 3-series sedan the plate OCRs as
-    "HUN3D" or "WH3D" depending on the crop, one character away from "HUM3D". A token
-    of four to six characters one edit away from "hum3d" counts, and so does any token
-    containing "humster".
+    "HUM3D" on the tight crop and "HUN3D" or "UM3D" on others. A token of four to six
+    characters one edit away from "hum3d" is HUM3D; a token containing "humster3d" is
+    HUMSTER3D; a token containing "humster" is HUMSTER. The caller builds its message from
+    what this returns, so the wording is a product of the run and never a fixed string.
     """
     for raw in text.split():
         token = "".join(ch for ch in raw.lower() if ch.isalnum())
         if not token:
             continue
+        if "humster3d" in token:
+            return "HUMSTER3D"
         if "humster" in token:
-            return token
+            return "HUMSTER"
         if 4 <= len(token) <= 6 and _edit_distance_at_most_one(token, "hum3d"):
-            return token
+            return "HUM3D"
     return None
 
 
@@ -240,27 +271,24 @@ def judge(url: str, status: int, raw: bytes, metrics: dict, text: str) -> tuple[
     lowered = text.lower()
     for term in WATERMARK_TERMS:
         if term in lowered:
-            return "rejected:watermark", f'OCR read "{term}" on the image'
+            return "rejected:watermark", f"watermark '{term.upper()}' detected"
     plate = plate_watermark(text)
     if plate:
-        return (
-            "rejected:watermark",
-            "watermark 'UM3D' detected via OCR "
-            f'(plate reads "{plate}"; log: docs/reports/evidence/wp7/ocr-bmw-hum3d.log)',
-        )
+        return "rejected:watermark", f"watermark '{plate}' detected"
     if metrics["mean"] < 55:
         return "rejected:too dark", f"mean brightness {metrics['mean']} of 255"
     if metrics["saturation"] < 18 and metrics["std"] < 40:
         return "rejected:clay", f"nearly greyscale (saturation {metrics['saturation']})"
     if metrics["cornerUniform"] and metrics["std"] > 35:
-        return "valid:studio", "uniform background, textured subject"
-    return "valid:clean", "real image, mixed background"
+        return "valid:studio", "no watermark detected; uniform background, textured subject"
+    return "valid:clean", "no watermark detected; real image, mixed background"
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="data/3d-candidates")
     ap.add_argument("--thumbs", default="docs/reports/evidence/wp7/thumbs")
+    ap.add_argument("--ocr-logs", dest="ocr_logs", default="docs/reports/evidence/wp7/ocr")
     ap.add_argument("--only", default="", help="comma separated brand dirs")
     args = ap.parse_args()
 
@@ -270,6 +298,7 @@ def main() -> int:
     root = Path(args.root)
     thumbs = Path(args.thumbs)
     thumbs.mkdir(parents=True, exist_ok=True)
+    ocr_logs = Path(args.ocr_logs)
     wanted = {d for d in args.only.split(",") if d}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -297,8 +326,9 @@ def main() -> int:
                     small.save(thumbs / f"{cand['uid']}.jpg", "JPEG", quality=82)
                     with tempfile.NamedTemporaryFile(suffix=".png", delete=True) as tmp:
                         image.convert("RGB").save(tmp.name, "PNG")
-                        text = ocr(Path(tmp.name))
+                        text, attempts = ocr(Path(tmp.name))
                     verdict, note = judge(url, status, raw, metrics, text)
+                    write_image_log(ocr_logs / f"{cand['uid']}.log", cand["uid"], attempts, text, verdict, note)
             else:
                 verdict, note = "rejected:no image", f"the image URL answered {status or 'no response'}"
             strict_is_clay, strict_note = strict_clay(metrics) if metrics else (False, "")

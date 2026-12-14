@@ -1,0 +1,11 @@
+image: 4f80931267dc49bc911d95e2cc298a7c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ee\n\npent\n\n|\n\nGam\n\n|\n\nwcits 7 Oe'
+attempt region=full scale=1.00 psm=6 -> 'a\n. -\neels ed\nJ =p aga TC 7. | od\ncd of “ | a\n@ 5 =a\na | 7\n\\ ek ~ PCTCS 7S a cameunia'
+attempt region=bottom-band scale=1.00 psm=11 -> 'naa\n\n|\n\nEel\n\nw\n\nASU eS\n\na -'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '=\nZa\nCRG'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ee\n\npent\n\n|\n\nGam\n\n|\n\nwcits 7 Oe a\n. -\neels ed\nJ =p aga TC 7. | od\ncd of “ | a\n@ 5 =a\na | 7\n\\ ek ~ PCTCS 7S a cameunia naa\n\n|\n\nEel\n\nw\n\nASU eS\n\na - =\nZa\nCRG'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -77,8 +77,8 @@
       "verdict": "valid:studio",
       "verdictStrictClay": "valid:studio",
       "strictClayNote": "",
-      "notes": "uniform background, textured subject",
-      "checkedAt": "2026-12-14T06:59:57Z",
+      "notes": "no watermark detected; uniform background, textured subject",
+      "checkedAt": "2026-12-14T12:12:44Z",
       "mean": 85.88,
       "std": 40.27,
       "saturation": 31.42,
@@ -117,7 +117,7 @@
     "+7.5 recent generation (7 years)"
   ],
   "scoreSource": "recomputed",
-  "selectedAt": "2026-12-14T08:02:22.624Z",
+  "selectedAt": "2026-12-14T12:16:00.449Z",
   "targetScore": 70,
   "targetMet": true,
   "candidatesConsidered": 11,
@@ -125,7 +125,7 @@
   "notes": [
     "weights: interior 25, realism 20, licence 15, free 10, materials 5, render quality 10, generation 15 (100 -> 100)",
     "interior evidence: glb-node-names",
-    "render quality: valid:studio (uniform background, textured subject)",
+    "render quality: valid:studio (no watermark detected; uniform background, textured subject)",
     "preview image: docs/reports/evidence/wp7/thumbs/d36a29d57bba4eb1a09077030e7dafa3.jpg",
     "14 of 25 candidates rejected before scoring"
   ]

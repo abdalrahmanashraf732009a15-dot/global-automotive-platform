@@ -1,0 +1,11 @@
+image: 81317a396a1947d48fa17d1c1cb20108
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'TT\n\na\n\n>\n\n=\n\nsee\n\n\\ aa\n\nae\n\nLz\n\nSE\n\n=\n\ncy\n\noO\n\nee'
+attempt region=full scale=1.00 psm=6 -> "us 8 ae : _ 2 _ “\na =\n' Sey —S “te\n7 tp é a = 5 ——,\nV7 / | TEES.\nSH y a dl 4\nae a Ae,\nws ,\nle ‘ 2 - a = ZS eS , —_—\nSS ij Ze ceil\nSS Wy ‘ is\n\\ ~ Serra = N = oll Se _\n— oO -\n= . bs il"
+attempt region=bottom-band scale=1.00 psm=11 -> 'see\n\nciv\n\nte\n\nroe\n\ni\n\nSp\n\nie'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> "SY) “ge ae\noe ae ore Si Pa\neee Te / i\n' a Be yy i\nia La hd ee ff\n| re NL e Ray i. 2s i,\n™. ms a eee),\nnll Ni ee\na ai NN\n= ) N s\n|\n= = = 5\n=e a"
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: "TT\n\na\n\n>\n\n=\n\nsee\n\n\\ aa\n\nae\n\nLz\n\nSE\n\n=\n\ncy\n\noO\n\nee us 8 ae : _ 2 _ “\na =\n' Sey —S “te\n7 tp é a = 5 ——,\nV7 / | TEES.\nSH y a dl 4\nae a Ae,\nws ,\nle ‘ 2 - a = ZS eS , —_—\nSS ij Ze ceil\nSS Wy ‘ is\n\\ ~ Serra = N = oll Se _\n— oO -\n= . bs il see\n\nciv\n\nte\n\nroe\n\ni\n\nSp\n\nie SY) “ge ae\noe ae ore Si Pa\neee Te / i\n' a Be yy i\nia La hd ee ff\n| re NL e Ray i. 2s i,\n™. ms a eee),\nnll Ni ee\na ai NN\n= ) N s\n|\n= = = 5\n=e a"
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

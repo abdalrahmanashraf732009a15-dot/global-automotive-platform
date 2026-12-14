@@ -63,7 +63,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 2.88)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T12:08:07Z",
         "mean": 216.02,
         "std": 26.71,
         "saturation": 2.88,
@@ -161,7 +161,7 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "rejectionReason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "modelYearSource": "title",
       "thumbnailCheck": {
         "url": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg",
@@ -172,7 +172,7 @@
         "verdictStrictClay": "rejected:placeholder",
         "strictClayNote": "strict clay rule: saturation 0.0 is under 2.0",
         "notes": "Sketchfab's default thumbnail for a model with no preview",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T12:08:07Z",
         "mean": 178.22,
         "std": 14.1,
         "saturation": 0,
@@ -226,7 +226,7 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "image clay: nearly greyscale (saturation 1.65)",
+      "rejectionReason": "image clay: strict clay rule: saturation 1.65 is under 2.0",
       "modelYearSource": "title",
       "modelYear": 2022,
       "thumbnailCheck": {
@@ -238,7 +238,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "strict clay rule: saturation 1.65 is under 2.0",
         "notes": "nearly greyscale (saturation 1.65)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T12:08:07Z",
         "mean": 214.37,
         "std": 38.29,
         "saturation": 1.65,
@@ -311,7 +311,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 5.23)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T12:08:07Z",
         "mean": 214.65,
         "std": 32.47,
         "saturation": 5.23,
@@ -375,7 +375,7 @@
         "verdictStrictClay": "rejected:clay",
         "strictClayNote": "",
         "notes": "nearly greyscale (saturation 2.88)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T12:08:07Z",
         "mean": 102,
         "std": 22.49,
         "saturation": 2.88,
@@ -429,7 +429,7 @@
       },
       "scoreReasons": [],
       "rejected": true,
-      "rejectionReason": "image placeholder: flat image (std 9.26, edge 1.17)",
+      "rejectionReason": "image placeholder: strict clay rule: saturation 0.18 is under 2.0",
       "modelYearSource": "none",
       "thumbnailCheck": {
         "url": "https://media.sketchfab.com/models/b9896db53df445d8a497d1fd296694f3/thumbnails/8b850893453b4e04bc176d79deee5d93/3cc969a0287144b6afae1c29135de4ac.jpeg",
@@ -440,7 +440,7 @@
         "verdictStrictClay": "rejected:placeholder",
         "strictClayNote": "strict clay rule: saturation 0.18 is under 2.0",
         "notes": "flat image (std 9.26, edge 1.17)",
-        "checkedAt": "2026-12-14T06:56:32Z",
+        "checkedAt": "2026-12-14T12:08:07Z",
         "mean": 222.83,
         "std": 9.26,
         "saturation": 0.18,
@@ -452,5 +452,5 @@
       }
     }
   ],
-  "scoredAt": "2026-12-14T08:02:22.624Z"
+  "scoredAt": "2026-12-14T12:16:00.450Z"
 }

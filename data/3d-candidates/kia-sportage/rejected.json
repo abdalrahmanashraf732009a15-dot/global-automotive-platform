@@ -1,7 +1,7 @@
 {
   "brand": "kia",
   "model": "sportage",
-  "scoredAt": "2026-12-14T08:02:22.617Z",
+  "scoredAt": "2026-12-14T12:16:00.442Z",
   "rejected": [
     {
       "uid": "98a84407998a4bc6b4dee912b289f15b",
@@ -36,7 +36,7 @@
       "author": "Savelliy 07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.0)",
+      "reason": "image clay: strict clay rule: saturation 1.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/a50e6423aa49488bb1e6936979884748.jpg"
     },
     {
@@ -45,7 +45,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.72)",
+      "reason": "image clay: strict clay rule: saturation 1.72 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/f0abf340503f4e5b864dc24ac6569314.jpg"
     },
     {
@@ -63,7 +63,7 @@
       "author": "tonielpro520",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.75)",
+      "reason": "image clay: strict clay rule: saturation 1.75 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/8f794775950041d7a9ae867e40646a33.jpg"
     },
     {
@@ -81,7 +81,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/072c826d3f30414a8cc91f4f6444a633.jpg"
     },
     {
@@ -90,7 +90,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.46)",
+      "reason": "image clay: strict clay rule: saturation 0.46 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/178361a328244388ba535f1f1a7a7ed3.jpg"
     },
     {
@@ -99,7 +99,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.72)",
+      "reason": "image clay: strict clay rule: saturation 0.72 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/e5e87f711d0a444fb8210e99933b3bf2.jpg"
     },
     {
@@ -108,7 +108,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/89cc320440ef47c289c8b4f04ffee008.jpg"
     },
     {
@@ -135,7 +135,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.66)",
+      "reason": "image clay: strict clay rule: saturation 1.66 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/054cbc16870f4a2caeb50b9ecba321e3.jpg"
     },
     {
@@ -144,7 +144,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.27)",
+      "reason": "image clay: strict clay rule: saturation 1.27 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/520fc6e4d8454a48a51e8ae753394968.jpg"
     },
     {
@@ -153,7 +153,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.37)",
+      "reason": "image clay: strict clay rule: saturation 1.37 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/424132729dba4e49a98957cec04b64e1.jpg"
     },
     {
@@ -180,7 +180,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.84)",
+      "reason": "image clay: strict clay rule: saturation 1.84 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/dbf20286af304857914bd5e4569cd36c.jpg"
     },
     {
@@ -189,7 +189,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.45)",
+      "reason": "image clay: strict clay rule: saturation 0.45 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/74252f7f48db47ea91104af017cf9d18.jpg"
     },
     {
@@ -198,7 +198,7 @@
       "author": "zapkolenko07",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.42)",
+      "reason": "image clay: strict clay rule: saturation 0.42 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/b044e974d471493dbe6a20e59e83c304.jpg"
     }
   ],

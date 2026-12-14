@@ -1,7 +1,7 @@
 {
   "brand": "chevrolet",
   "model": "tahoe",
-  "scoredAt": "2026-12-14T08:02:22.602Z",
+  "scoredAt": "2026-12-14T12:16:00.428Z",
   "rejected": [
     {
       "uid": "61befedd07774fb8ada78f6da3733149",
@@ -81,7 +81,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.1)",
+      "reason": "image clay: strict clay rule: saturation 1.1 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/8248b851dc9646bb8e2da175846d28d0.jpg"
     },
     {
@@ -90,7 +90,7 @@
       "author": "David_Holiday",
       "license": "CC-BY",
       "score": 0,
-      "reason": "19 years old, past the 10-year limit: not a current generation",
+      "reason": "image clay: strict clay rule: saturation 1.57 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/de359a090c5e41c6876ec4e3faef5364.jpg"
     },
     {
@@ -108,7 +108,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.49)",
+      "reason": "image clay: strict clay rule: saturation 0.49 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/7311ddf49f79406686a60b569bfbf710.jpg"
     },
     {
@@ -117,7 +117,7 @@
       "author": "Leg1on Models",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: flat image (std 11.88, edge 1.07)",
+      "reason": "image placeholder: strict clay rule: saturation 0.45 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/53a95459dffb4b6ca1679d0a575cef3a.jpg"
     }
   ],

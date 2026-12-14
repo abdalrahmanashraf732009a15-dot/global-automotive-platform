@@ -191,8 +191,12 @@ export function scoreCandidate(
   // dark to judge all refuse the model outright.
   const image = candidate.thumbnailCheck;
   if (!image) return refuse('image: the preview was never downloaded and checked');
-  if (image.verdict.startsWith('rejected'))
-    return refuse(`image ${image.verdict.slice(9)}: ${image.notes}`);
+  // Order 023 B.5: verdictStrictClay is the final verdict. A preview with saturation
+  // under 2.0, or under 3.0 with a colour spread under 5.0, is clay and refuses the
+  // model even when the looser check called it a studio render.
+  const imageVerdict = image.verdictStrictClay ?? image.verdict;
+  if (imageVerdict.startsWith('rejected'))
+    return refuse(`image ${imageVerdict.slice(9)}: ${image.strictClayNote || image.notes}`);
   if (candidate.hasWatermark)
     return refuse(`watermark: ${candidate.watermarkEvidence || 'detected'}`);
   if (candidate.hasMeshDefects) return refuse(`mesh defects: ${candidate.meshNotes || 'detected'}`);
@@ -243,7 +247,7 @@ export function scoreCandidate(
   }
 
   // Render quality comes from the image the reviewer can see, never from metadata.
-  if (image.verdict === 'valid:studio') {
+  if (imageVerdict === 'valid:studio') {
     breakdown.renderQuality = WEIGHTS.renderQuality;
     reasons.push(`+${WEIGHTS.renderQuality} studio render (from the preview image)`);
   } else {

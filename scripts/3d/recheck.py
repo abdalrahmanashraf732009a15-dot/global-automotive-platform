@@ -126,11 +126,30 @@ def classify(rows: list[dict], decisions: dict) -> dict:
             "candidates": len(brand_rows),
             "rejectedByFilter": sum(1 for r in brand_rows if r["final"] == "rejected-by-filter"),
             "below70": sum(1 for r in brand_rows if r["final"] == "below-70"),
+            # "Eligible" is every candidate that passed the gates, including the accepted
+            # one, so each row adds up to the brand's candidate count (order 023 B.4).
             "eligibleNotChosen": sum(1 for r in brand_rows if r["final"] == "eligible-not-chosen"),
+            "eligibleTotal": sum(
+                1
+                for r in brand_rows
+                if r["final"] in ("eligible-not-chosen", "accepted")
+            ),
             "rejectedByDecision": sum(1 for r in brand_rows if r["final"] == "rejected-by-decision"),
             "excludedByDecision": sum(1 for r in brand_rows if r["final"] == "excluded-by-decision"),
+            "rejectedTotal": sum(
+                1
+                for r in brand_rows
+                if r["final"]
+                in ("rejected-by-filter", "rejected-by-decision", "excluded-by-decision")
+            ),
             "accepted": [r["uid"] for r in brand_rows if r["final"] == "accepted"],
         }
+        assert (
+            per_brand[brand]["rejectedTotal"]
+            + per_brand[brand]["below70"]
+            + per_brand[brand]["eligibleTotal"]
+            == per_brand[brand]["candidates"]
+        ), f"{brand}: the row does not add up to the candidate count"
 
     assert (
         counts["accepted"]
@@ -171,7 +190,7 @@ def main() -> int:
     print(f"  eligible, not chosen      : {counts['eligibleNotChosen']}")
     print(f"  buckets add up            : {counts['accepted'] + counts['rejectedByDecision'] + counts['excludedByDecision'] + counts['rejectedByFilter'] + counts['below70'] + counts['eligibleNotChosen']} == {counts['total']}")
     print()
-    print("| Brand | Candidates | Rejected | Below 70 | Eligible | Decision | Final |")
+    print("| Brand | Candidates | Rejected | Below 70 | Eligible (incl. accepted) | Decision | Final |")
     print("| --- | ---: | ---: | ---: | ---: | --- | --- |")
     for brand, info in result["perBrand"].items():
         decision = ""
@@ -181,8 +200,8 @@ def main() -> int:
             decision = "excluded"
         final = "accepted" if info["accepted"] else ("rejected" if decision else "no valid candidate")
         print(
-            f"| {brand} | {info['candidates']} | {info['rejectedByFilter']} | {info['below70']} | "
-            f"{info['eligibleNotChosen']} | {decision or '-'} | {final} |"
+            f"| {brand} | {info['candidates']} | {info['rejectedTotal']} | {info['below70']} | "
+            f"{info['eligibleTotal']} | {decision or '-'} | {final} |"
         )
     print(f"\nwrote {OUT}")
     return 0

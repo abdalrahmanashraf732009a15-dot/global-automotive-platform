@@ -1,0 +1,11 @@
+image: 63329f3c57204a1a804a5d6a9882f66c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '_—____\n\nini\n\na1 DS ~\n\nQa\n\nod'
+attempt region=full scale=1.00 psm=6 -> '. Ar——=-> ~\nSE |\nSe'
+attempt region=bottom-band scale=1.00 psm=11 -> 'Sy\n\nea\n\nod'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'NS'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'NS'
+joined ocr text: '_—____\n\nini\n\na1 DS ~\n\nQa\n\nod . Ar——=-> ~\nSE |\nSe Sy\n\nea\n\nod NS NS'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

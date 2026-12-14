@@ -1,0 +1,11 @@
+image: adbfaeddc4714fbda2049c300ca42bcd
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ee\n\nee FICIMNAS] ST FANS\n\nri\n\nSane\n\nfi\n\nif\n\nee\n\nri\n\n5\n\na\n\n—\n\na\n\nuty\n\nEck\n\nvy,\n\nUGA Na\n\n|\n\ni\\\\\n\nrs\n\n_™\n\ny\n\n=\n\nmm'
+attempt region=full scale=1.00 psm=6 -> 'a a\nwe FIOMAS= BOW\nay. fom \\\\S\nBDA Bee\n6 a, ip ae — N,\ni H ‘ i rT ri is\n‘ rn ce\n} | Holts ror = Fhe a = ee\n\\ od N a Lan\nVy | ak \\ i - | 4 \\ : a A) bis\nWS \\ a ’ DS f Ly\na iV, ei : s'
+attempt region=bottom-band scale=1.00 psm=11 -> 'a. as ©\n\nyon a.\n\nA\n\na\n\n|\n\nnn\n\na\n\nah\n\na\n\n\\\n\n‘ey\n\nRy]\n\n0\n\noe\n\nJ'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'al ‘ma 1\n(ai 86=|—hll> M =<\nNN Le AIM vo:\n=e eS\n\nSAY\na Th'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ee\n\nee FICIMNAS] ST FANS\n\nri\n\nSane\n\nfi\n\nif\n\nee\n\nri\n\n5\n\na\n\n—\n\na\n\nuty\n\nEck\n\nvy,\n\nUGA Na\n\n|\n\ni\\\\\n\nrs\n\n_™\n\ny\n\n=\n\nmm a a\nwe FIOMAS= BOW\nay. fom \\\\S\nBDA Bee\n6 a, ip ae — N,\ni H ‘ i rT ri is\n‘ rn ce\n} | Holts ror = Fhe a = ee\n\\ od N a Lan\nVy | ak \\ i - | 4 \\ : a A) bis\nWS \\ a ’ DS f Ly\na iV, ei : s a. as ©\n\nyon a.\n\nA\n\na\n\n|\n\nnn\n\na\n\nah\n\na\n\n\\\n\n‘ey\n\nRy]\n\n0\n\noe\n\nJ al ‘ma 1\n(ai 86=|—hll> M =<\nNN Le AIM vo:\n=e eS\n\nSAY\na Th'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

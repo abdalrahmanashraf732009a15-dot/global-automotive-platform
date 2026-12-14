@@ -39,7 +39,7 @@ jobs:
         run: bash scripts/lint-demo-grade.sh
       - name: The same rule as a test, so a skipped shell lint still fails here
         run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
-      - name: The export is byte-identical between two runs (order 015 B.1)
+      - name: The export is byte-identical between two runs (order 023 B.1)
         run: |
           python3 -m pip install --quiet openpyxl
           python3 tools/dataset/test_export_deterministic.py
@@ -114,7 +114,7 @@ jobs:
       - name: Regenerating the dataset changes nothing
         run: |
           python3 tools/dataset/export.py
-          drift="$(git status --porcelain -- data ':!data/export/dataset.xlsx')"
+          drift="$(git status --porcelain -- data)"
           if [ -n "$drift" ]; then
             echo "the dataset tools do not reproduce the committed files:"
             echo "$drift"

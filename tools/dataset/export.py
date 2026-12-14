@@ -5,7 +5,6 @@ Reads data/vehicles/**/*.json; writes data/export/ and data/COVERAGE.md.
 """
 import csv
 import json
-import os
 import re
 import subprocess
 import sys
@@ -22,18 +21,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def build_epoch() -> int:
-    """The timestamp the export stamps into the workbook.
+    """The commit timestamp the export stamps into the workbook (order 023 B.1).
 
-    Reproducible builds read SOURCE_DATE_EPOCH; when it is not set the commit time of the
-    working tree is used, so two runs on the same checkout produce the same bytes and a
-    rebuild after a commit produces a different, still deterministic, file.
+    No environment override: the stamp is always the commit time of the working tree, so the
+    same commit always produces the same bytes and the wall clock never leaks into the file.
+    With no git history the epoch is 1970-01-01T00:00:00+00:00 rather than "now".
     """
-    from_env = os.environ.get("SOURCE_DATE_EPOCH")
-    if from_env:
-        try:
-            return int(from_env)
-        except ValueError:
-            raise SystemExit(f"SOURCE_DATE_EPOCH must be an integer, got {from_env!r}")
     try:
         out = subprocess.run(
             ["git", "log", "-1", "--format=%ct"],
@@ -43,13 +36,9 @@ def build_epoch() -> int:
             check=True,
         )
     except (subprocess.CalledProcessError, FileNotFoundError):
-        raise SystemExit(
-            "no SOURCE_DATE_EPOCH and no git history: refusing to stamp the export with the wall clock"
-        )
+        return 0
     value = out.stdout.strip()
-    if not value.isdigit():
-        raise SystemExit(f"git log did not return a commit timestamp: {value!r}")
-    return int(value)
+    return int(value) if value.isdigit() else 0
 
 
 BUILD_EPOCH = build_epoch()
@@ -248,8 +237,8 @@ try:
     # checkout produce byte-identical files
     wb.properties.creator = "tools/dataset/export.py"
     wb.properties.lastModifiedBy = "tools/dataset/export.py"
-    # Built from SOURCE_DATE_EPOCH (or the commit time), so the workbook carries a stable
-    # timestamp instead of the moment it happened to be built.
+    # Stamped with the commit time (BUILD_EPOCH), never with the moment the file happened to
+    # be built, so the workbook carries a stable timestamp that the environment cannot move.
     wb.properties.created = datetime.fromtimestamp(BUILD_EPOCH, tz=timezone.utc).replace(tzinfo=None)
     wb.properties.modified = datetime.fromtimestamp(BUILD_EPOCH, tz=timezone.utc).replace(tzinfo=None)
     ws = wb.active

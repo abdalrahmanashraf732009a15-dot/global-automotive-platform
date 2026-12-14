@@ -99,7 +99,7 @@ def main() -> int:
     print(f"as {token!r} rather than HUM3D - the letterforms are small and stylised - so the")
     print("checker's one-edit rule accepts it as the same watermark. The plate is legible to the")
     print("eye as HUM3D, which is why the model is refused.")
-    print(f"Verdict: refused - watermark 'UM3D' detected via OCR (see {args.log}).")
+    print(f"Verdict: refused - watermark 'HUM3D' detected via OCR (see {args.log}).")
     return 0
 
 

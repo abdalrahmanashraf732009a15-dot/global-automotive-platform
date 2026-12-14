@@ -1,5 +1,5 @@
 {
-  "note": "The WP7 selections and where each may be used. Order 014 decided three models; order 015 B.3 requires a lint that refuses a demo-grade model marked as published.",
+  "note": "The WP7 selections and where each may be used. Orders 014 and 023 decided three models. This file is a review manifest for scripts/lint-demo-grade.sh and apps/web/tests/3d-publish.test.ts: the studio page does not read it yet, so it is not the publish switch itself. The licence-to-publish register is docs/licenses/3d-decisions.json.",
   "models": [
     {
       "brand": "honda",

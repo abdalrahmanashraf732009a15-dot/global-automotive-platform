@@ -1,7 +1,7 @@
 {
   "brand": "toyota",
   "model": "land-cruiser-300",
-  "scoredAt": "2026-12-14T08:02:22.624Z",
+  "scoredAt": "2026-12-14T12:16:00.450Z",
   "rejected": [
     {
       "uid": "30b7566b8752430a97c770df0744f82c",
@@ -18,7 +18,7 @@
       "author": "rexrain studio",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/1b085c709c304ace8017a9bb0c26ad48.jpg"
     },
     {
@@ -36,7 +36,7 @@
       "author": "007",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.65)",
+      "reason": "image clay: strict clay rule: saturation 1.65 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/20a84c1cf9834e9cbaf1da82827c600e.jpg"
     },
     {
@@ -54,7 +54,7 @@
       "author": "Hita",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: flat image (std 9.26, edge 1.17)",
+      "reason": "image placeholder: strict clay rule: saturation 0.18 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/b9896db53df445d8a497d1fd296694f3.jpg"
     }
   ],

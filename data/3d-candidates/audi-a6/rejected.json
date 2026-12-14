@@ -1,7 +1,7 @@
 {
   "brand": "audi",
   "model": "a6",
-  "scoredAt": "2026-12-14T08:02:22.593Z",
+  "scoredAt": "2026-12-14T12:16:00.418Z",
   "rejected": [
     {
       "uid": "04925f2cea0c4090a58d13d88e3f16d9",
@@ -45,7 +45,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.01 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/0c543362fef5438bbbf7b3d9c1743e73.jpg"
     },
     {
@@ -54,7 +54,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.97)",
+      "reason": "image clay: strict clay rule: saturation 1.97 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/83be21e3c816418bb4f21be68f61c70c.jpg"
     },
     {
@@ -63,8 +63,17 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image watermark: OCR read \"humster\" on the image",
+      "reason": "image watermark: strict clay rule: saturation 1.01 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/e33a82193aec408cb65c61a027b71150.jpg"
+    },
+    {
+      "uid": "5cfeba8d3fac4831af17c326bf7acedf",
+      "title": "AUDI RS6 BODY KIT",
+      "author": "klebermanto2016",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.29 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/5cfeba8d3fac4831af17c326bf7acedf.jpg"
     },
     {
       "uid": "45903ad838ec4566be29320df1516ef3",
@@ -72,7 +81,7 @@
       "author": "Nieve5677",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: flat image (std 8.24, edge 1.52)",
+      "reason": "image placeholder: strict clay rule: saturation 0.99 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/45903ad838ec4566be29320df1516ef3.jpg"
     },
     {
@@ -81,7 +90,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.26)",
+      "reason": "image clay: strict clay rule: saturation 0.26 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/5203b45dbdb642d7a7e8e184cda5cb43.jpg"
     },
     {
@@ -99,7 +108,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.34)",
+      "reason": "image clay: strict clay rule: saturation 0.34 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/65cf7ff4d6ae4750aa4707a4fcc11e8b.jpg"
     },
     {
@@ -108,7 +117,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 0.68)",
+      "reason": "image clay: strict clay rule: saturation 0.68 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/87bf5664cfb24ae19291cc649d1c1e8c.jpg"
     },
     {
@@ -135,7 +144,7 @@
       "author": "giosassets",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.18)",
+      "reason": "image clay: strict clay rule: saturation 1.18 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/3a2aac9ac08d4064887b6debbdb62a91.jpg"
     },
     {
@@ -144,7 +153,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/acd23af5d41d4096833643aaa20cb6fe.jpg"
     },
     {
@@ -153,7 +162,7 @@
       "author": "Merc_TV",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: flat image (std 10.29, edge 1.12)",
+      "reason": "image placeholder: strict clay rule: saturation 0.67 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/e13bb6af88664646a03bde5e854361a2.jpg"
     },
     {
@@ -171,7 +180,7 @@
       "author": "Marcy_BeamNG_Lover",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/0835e70a467a40bd812e58c8ee96cc81.jpg"
     },
     {
@@ -180,7 +189,7 @@
       "author": "fishermans garage",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image placeholder: Sketchfab's default thumbnail for a model with no preview",
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/a05084a31eae41c8acd62234f4b4d07a.jpg"
     },
     {
@@ -189,26 +198,11 @@
       "author": "danyildizhs",
       "license": "CC-BY",
       "score": 0,
-      "reason": "image clay: nearly greyscale (saturation 1.09)",
+      "reason": "image clay: strict clay rule: saturation 1.09 is under 2.0",
       "thumbnail": "docs/reports/evidence/wp7/thumbs/2d6d7cfef08446a28161fbbd22f71344.jpg"
     }
   ],
   "below70": [
-    {
-      "uid": "5cfeba8d3fac4831af17c326bf7acedf",
-      "title": "AUDI RS6 BODY KIT",
-      "author": "klebermanto2016",
-      "license": "CC-BY",
-      "score": 52,
-      "reasons": [
-        "+20 high poly",
-        "+12.0 CC-BY (attribution required)",
-        "+10 free",
-        "+10 studio render (from the preview image)",
-        "0 unknown generation (year not stated)"
-      ],
-      "thumbnail": "docs/reports/evidence/wp7/thumbs/5cfeba8d3fac4831af17c326bf7acedf.jpg"
-    },
     {
       "uid": "0d1cbc66748c4cff9ccc848e2a672bb2",
       "title": "Audi A6 C5 Engine Bay Scan",

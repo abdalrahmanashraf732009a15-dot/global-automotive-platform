@@ -23,9 +23,13 @@
  *   a right is; it cannot say why, and a reviewer has to be able to check the why.
  */
 
-/** The four states a right can be in. `removed` is for a right that was granted and
- *  then withdrawn, which is a different thing from one that was never granted. */
-export const RIGHTS_STATUSES = ['pending', 'approved', 'rejected', 'removed'] as const;
+/** The five states a right can be in. `allowed` is not `approved`: descriptive facts
+ *  published by the manufacturer carry no licence to grant, so their use is allowed
+ *  without one — an internal decision, not a company's permission. `removed` is for a
+ *  right that was granted and then withdrawn, which is a different thing from one that
+ *  was never granted. `docs/architecture/company-licensing.md` is where the difference
+ *  is written out. */
+export const RIGHTS_STATUSES = ['pending', 'allowed', 'approved', 'rejected', 'removed'] as const;
 
 export type RightsStatus = (typeof RIGHTS_STATUSES)[number];
 
@@ -74,12 +78,13 @@ export const COMPANIES: readonly Company[] = [
     name_ar: 'مرسيدس-بنز',
     country: 'Germany',
     website: 'https://www.mercedes-benz.com',
-    data_rights: 'approved',
+    data_rights: 'allowed',
     image_rights: 'rejected',
     model_3d_rights: 'rejected',
     approval_date: '2026-12-09',
     notes:
-      'Refused image and 3D rights on 2026-12-09; the descriptive data stays. The star mark is ' +
+      'Refused image and 3D rights on 2026-12-09; the descriptive data stays, allowed because it is ' +
+      'fact and carries no licence. The star mark is ' +
       'still shipped in apps/web/src/components/brand-marks.ts, so "logo not used" holds only ' +
       'because the home band draws the top eight marques and Mercedes-Benz is not among them ' +
       '(WP10 report, finding F2).',
@@ -177,10 +182,13 @@ export const COMPANIES: readonly Company[] = [
 /**
  * Why a decided right is what it is: one line per source, with the source's own words.
  *
- * `source` names either a file in this repository (with the branch or commit when the
- * file is not on this one) or the order that decided it. `quote` is what that source
- * says, so a reader can check the reading rather than trust it. A pending right has no
- * line here on purpose: there is nothing to cite.
+ * `source` is a path in this repository, never an order number and never a branch that
+ * is not this one: a reader has to be able to open it. `quote` is copied from that
+ * file character for character, and `company-registry.test.ts` reads each file and
+ * fails if the words are not there. A quote that has drifted from its source is worse
+ * than no quote, because it reads as evidence while being a paraphrase.
+ *
+ * A pending right has no line here on purpose: there is nothing to cite.
  */
 export type RightsEvidence = {
   company_id: string;
@@ -194,41 +202,31 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
   {
     company_id: 'mercedes-benz',
     field: 'data_rights',
-    status: 'approved',
-    source: 'Order 011 §WP10, status matrix (manager, 13 Dec 2026)',
-    quote: '| Mercedes | approved | rejected | rejected | Refused 2026-12-09 |',
-  },
-  {
-    company_id: 'mercedes-benz',
-    field: 'data_rights',
-    status: 'approved',
-    source: 'Order 011 §WP9, `company-licensing.md`, "Mercedes Case"',
-    quote: 'Data: kept ... If refused: remove images/3D, keep data.',
-  },
-  {
-    company_id: 'mercedes-benz',
-    field: 'image_rights',
-    status: 'rejected',
-    source: 'Order 011 §WP9, `company-licensing.md`, "Mercedes Case"',
-    quote: 'Images: not_displayed ... Refused 2026-12-09',
-  },
-  {
-    company_id: 'mercedes-benz',
-    field: 'image_rights',
-    status: 'rejected',
-    source: 'apps/web/src/lib/vehicle-photos.ts',
+    status: 'allowed',
+    source: 'docs/architecture/company-licensing.md',
     quote:
-      'Every image here is an illustrative render generated with the image tool, not official ' +
-      'manufacturer photography: the project holds no licensed car photographs',
+      'Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.',
+  },
+  {
+    company_id: 'mercedes-benz',
+    field: 'image_rights',
+    status: 'rejected',
+    source: 'docs/architecture/company-licensing.md',
+    quote: 'Mercedes-Benz images: rejected on 2026-12-09',
+  },
+  {
+    company_id: 'mercedes-benz',
+    field: 'image_rights',
+    status: 'rejected',
+    source: 'docs/legal/nominative-use.md',
+    quote: 'No manufacturer photography is shown on the site.',
   },
   {
     company_id: 'mercedes-benz',
     field: 'model_3d_rights',
     status: 'rejected',
-    source: 'docs/reports/m1-wp7-3d-report.md (branch feat/m1-wp7-3d-optimizer, commit 6235888a)',
-    quote:
-      'Order 011 §2 set the target at nine models, one for each brand the database carries, ' +
-      'after removing Mercedes-Benz (its 3D rights were refused)',
+    source: 'docs/architecture/company-licensing.md',
+    quote: 'after removing Mercedes-Benz (its 3D rights were refused)',
   },
 ];
 

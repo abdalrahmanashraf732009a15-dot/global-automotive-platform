@@ -40,7 +40,9 @@ jobs:
       - name: The same rule as a test, so a skipped shell lint still fails here
         run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
       - name: The export is byte-identical between two runs (order 015 B.1)
-        run: python3 tools/dataset/test_export_deterministic.py
+        run: |
+          python3 -m pip install --quiet openpyxl
+          python3 tools/dataset/test_export_deterministic.py
       - run: pnpm check:bidi
       - run: pnpm check:phase
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)

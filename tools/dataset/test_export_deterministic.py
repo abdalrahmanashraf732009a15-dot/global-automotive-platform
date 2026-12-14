@@ -25,6 +25,14 @@ EXPORT = ROOT / "tools" / "dataset" / "export.py"
 WORKBOOK = ROOT / "data" / "export" / "dataset.xlsx"
 
 
+def workbook_builder_available() -> bool:
+    try:
+        import openpyxl  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
 def run_export(env_extra: dict[str, str] | None = None) -> str:
     env = {**os.environ, **(env_extra or {})}
     env.pop("SOURCE_DATE_EPOCH", None)
@@ -37,6 +45,13 @@ def run_export(env_extra: dict[str, str] | None = None) -> str:
 
 
 class ExportDeterminism(unittest.TestCase):
+    def setUp(self) -> None:
+        if not workbook_builder_available():
+            raise unittest.SkipTest(
+                "openpyxl is not installed, so export.py cannot build the workbook and there "
+                "is nothing to compare; install openpyxl to run this test"
+            )
+
     def test_two_runs_produce_the_same_bytes(self) -> None:
         first = run_export()
         second = run_export()

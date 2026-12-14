@@ -49,7 +49,10 @@ def normalise_zip(path: Path, epoch: int) -> None:
 
     openpyxl stamps every entry with the current time, so the same content produced two
     different files. The entries keep their order and bytes; only the timestamps and the
-    fixed attributes are replaced, which is what a reproducible archive needs.
+    fixed attributes are replaced, which is what a reproducible archive needs. Two runs on
+    the same interpreter produce identical bytes; the deflate stream itself depends on the
+    zlib build, so another machine can compress the same content into a different container
+    (see the note in tools/dataset/test_export_deterministic.py).
     """
     stamp = time.gmtime(epoch)[:6]
     iso = datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

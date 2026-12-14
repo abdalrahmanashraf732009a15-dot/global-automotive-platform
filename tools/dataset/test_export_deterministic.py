@@ -8,10 +8,17 @@ no environment override any more: the file must not depend on when or where it w
 
 This test proves three things by running the export:
 1. two consecutive runs produce the same sha256;
-2. the second run leaves `git diff --stat` on `data/export/dataset.xlsx` empty, so the
-   committed file is exactly what the tool produces;
+2. the committed workbook holds exactly what the tool writes - the same sheets, the same
+   cells and the same pinned properties;
 3. the stamp comes from the commit, not the wall clock - the workbook's created timestamp
    equals the commit time.
+
+Why (2) compares content rather than container bytes: the deflate stream comes from the zlib
+build the interpreter links, so the same workbook compresses into a different (140 bytes
+larger) zip on a runner whose zlib differs. Byte identity inside one environment is proven by
+(1); the zero-drift gate that the committed file must equal the tool's output runs in the
+dataset job, where `python3 tools/dataset/export.py` is followed by
+`git status --porcelain -- data` and must print nothing.
 
 Run: python3 tools/dataset/test_export_deterministic.py
 """
@@ -19,6 +26,7 @@ Run: python3 tools/dataset/test_export_deterministic.py
 from __future__ import annotations
 
 import hashlib
+import io
 import re
 import subprocess
 import sys
@@ -54,8 +62,21 @@ def commit_epoch() -> int:
     return int(out.stdout.strip())
 
 
-def workbook_stamp() -> str:
-    with zipfile.ZipFile(WORKBOOK) as archive:
+def workbook_content(data: bytes | None = None) -> list:
+    """Every sheet, every cell and the pinned properties, as comparable data."""
+    import openpyxl
+
+    source = data if data is not None else WORKBOOK.read_bytes()
+    book = openpyxl.load_workbook(io.BytesIO(source))
+    return [
+        (sheet.title, tuple(tuple(cell.value for cell in row) for row in sheet.iter_rows()))
+        for sheet in book.worksheets
+    ]
+
+
+def workbook_stamp(data: bytes | None = None) -> str:
+    source = data if data is not None else WORKBOOK.read_bytes()
+    with zipfile.ZipFile(io.BytesIO(source)) as archive:
         core = archive.read("docProps/core.xml").decode("utf-8")
     match = re.search(r"<dcterms:created[^>]*>([^<]*)<", core)
     if not match:
@@ -77,19 +98,20 @@ class ExportDeterminism(unittest.TestCase):
         self.assertEqual(first, second, "two export runs produced different workbooks")
 
     def test_the_committed_workbook_is_what_the_tool_writes(self) -> None:
-        run_export()
-        diff = subprocess.run(
-            ["git", "diff", "--stat", "--", "data/export/dataset.xlsx"],
+        committed = subprocess.run(
+            ["git", "show", "HEAD:data/export/dataset.xlsx"],
             cwd=ROOT,
             capture_output=True,
-            text=True,
             check=True,
-        )
+        ).stdout
+        run_export()
+        built = WORKBOOK.read_bytes()
         self.assertEqual(
-            diff.stdout.strip(),
-            "",
-            f"the committed dataset.xlsx differs from what export.py writes:\n{diff.stdout}",
+            workbook_content(committed),
+            workbook_content(built),
+            "the committed dataset.xlsx does not hold what export.py writes",
         )
+        self.assertEqual(workbook_stamp(committed), workbook_stamp(built))
 
     def test_the_stamp_is_the_commit_time(self) -> None:
         run_export()

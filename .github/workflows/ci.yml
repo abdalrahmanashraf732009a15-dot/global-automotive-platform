@@ -39,11 +39,9 @@ jobs:
         run: bash scripts/lint-demo-grade.sh
       - name: The same rule as a test, so a skipped shell lint still fails here
         run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
-      - name: The export is byte-identical between two runs (order 023 B.1)
-        # The bytes depend on openpyxl's zip writer, so the version is pinned to the one the
-        # dataset job uses: a newer openpyxl rewrites the same workbook into a different zip.
+      - name: The export is deterministic - same bytes twice, same content as the committed workbook (order 023 B.1)
         run: |
-          python3 -m pip install --quiet "openpyxl==3.1.5"
+          python3 -m pip install --quiet openpyxl
           python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__)"
           python3 tools/dataset/test_export_deterministic.py
       - run: pnpm check:bidi

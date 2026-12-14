@@ -161,7 +161,7 @@ def main() -> int:
     add("")
     add("## Reproduction")
     add("")
-    add("* `python3 scripts/3d/recheck.py` — prints the counts and the per-brand table, writes `data/recheck-report.json`.")
+    add("* `python3 scripts/3d/recheck.py` — prints the counts and the per-brand table, writes `data/recheck-report.json` (run `npx prettier --write data/recheck-report.json` after it: the CI dataset job compares against the JSON that tools/dataset/export.py normalises).")
     add("* `python3 scripts/3d/check_thumbnails.py` — downloads every preview, measures it, OCRs it, writes `thumbnailCheck`.")
     add("* `data/3d-candidates/decisions.json` — the supervisor's decisions on top of the pipeline result.")
     add("* `data/3d-candidates/<brand>-<model>/selected.json` and `rejected.json` — the chosen model and every refusal with its reason.")

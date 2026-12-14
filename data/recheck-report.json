@@ -43,9 +43,7 @@
       "eligibleNotChosen": 1,
       "rejectedByDecision": 0,
       "excludedByDecision": 0,
-      "accepted": [
-        "84a92c8e57344dfc8ac175438267f51c"
-      ]
+      "accepted": ["84a92c8e57344dfc8ac175438267f51c"]
     },
     "nissan": {
       "candidates": 25,
@@ -54,9 +52,7 @@
       "eligibleNotChosen": 1,
       "rejectedByDecision": 0,
       "excludedByDecision": 0,
-      "accepted": [
-        "d36a29d57bba4eb1a09077030e7dafa3"
-      ]
+      "accepted": ["d36a29d57bba4eb1a09077030e7dafa3"]
     },
     "hyundai": {
       "candidates": 22,
@@ -92,9 +88,7 @@
       "eligibleNotChosen": 1,
       "rejectedByDecision": 0,
       "excludedByDecision": 0,
-      "accepted": [
-        "8a3267c9972e4b638a3d5cc7e049211b"
-      ]
+      "accepted": ["8a3267c9972e4b638a3d5cc7e049211b"]
     }
   },
   "rows": [

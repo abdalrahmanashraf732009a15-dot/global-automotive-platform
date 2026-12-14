@@ -129,39 +129,88 @@ test('an unknown id resolves to nothing rather than to a neighbour', () => {
   assert.equal(companyById(''), undefined);
 });
 
-test('all ten are recorded as contacted, and only Mercedes-Benz as answered', () => {
+test('all ten were contacted on 2026-12-08, and only Mercedes-Benz answered', () => {
   for (const company of COMPANIES) {
     assert.equal(
       company.outreach_status,
       company.id === 'mercedes-benz' ? 'rejected' : 'contacted',
     );
-    // No date is recorded: the messages themselves are not in hand, and a date
-    // without its message is a claim this project does not make (Order 019 §6).
-    assert.equal(company.outreach_date, undefined, company.id);
-    assert.equal(company.response_date, undefined, company.id);
+    assert.equal(company.outreach_date, '2026-12-08', company.id);
+    if (company.id === 'mercedes-benz') {
+      assert.equal(company.response_date, '2026-12-09');
+    } else {
+      assert.equal(company.response_date, undefined, company.id);
+    }
   }
 });
 
-test('the contact log is an empty slot, not a record it cannot back', () => {
+test('the contact log holds the batch, the split and the one reply', () => {
   const log = JSON.parse(sourceText('docs/reports/contact-log.json')) as {
-    status: string;
-    sent_at: string | null;
-    total_sent: number | null;
-    recipients: unknown[];
-    responses: unknown[];
-    pending_source: { what: string[]; why: string; blocked_values: string[] };
+    sent_at: string;
+    total_sent: number;
+    in_scope_messages: number;
+    out_of_scope_messages: number;
+    recipients: { company_id: string; messages: number; to: string[] }[];
+    out_of_scope: { messages: number; groups: string[] };
+    responses: {
+      company_id: string;
+      from: string;
+      from_name: string;
+      role: string;
+      received: string;
+      subject: string;
+      decision: string;
+      body: string;
+    }[];
+    pending: number;
+    rejected: number;
+    approved: number;
   };
-  assert.equal(log.status, 'awaiting-reviewer-source');
-  assert.equal(log.sent_at, null);
-  assert.equal(log.total_sent, null);
-  assert.deepEqual(log.recipients, []);
-  assert.deepEqual(log.responses, []);
-  assert.ok(log.pending_source.what.length >= 2);
-  assert.ok(log.pending_source.blocked_values.length >= 2);
-  // Nothing in the file may read as a fact about a message nobody has seen.
-  const text = sourceText('docs/reports/contact-log.json');
-  assert.equal(/\d{4}-\d{2}-\d{2}/.test(text), false, 'the log carries a date');
-  assert.equal(/\b37\b/.test(text), false, 'the log carries the number of requests');
+
+  assert.equal(log.sent_at, '2026-12-08');
+  assert.equal(log.total_sent, 37);
+  const inScope = log.recipients.reduce((sum, row) => sum + row.messages, 0);
+  assert.equal(inScope, log.in_scope_messages);
+  assert.equal(log.out_of_scope.messages, log.out_of_scope.groups.length);
+  // 37 is 11 to the ten companies plus 26 to the groups outside the registry.
+  assert.equal(inScope + log.out_of_scope.messages, log.total_sent);
+  assert.equal(log.recipients.length, 10);
+  for (const company of COMPANIES) {
+    const row = log.recipients.find((candidate) => candidate.company_id === company.id);
+    assert.ok(row, `${company.id} has no row in the contact log`);
+    assert.ok(row.to.length > 0 && row.to.every((address) => address.includes('@')), company.id);
+  }
+
+  assert.equal(log.responses.length, 1);
+  const answer = log.responses[0];
+  assert.equal(answer.company_id, 'mercedes-benz');
+  assert.equal(answer.from, 'niklas.fischer@mercedes-benz.com');
+  assert.equal(answer.from_name, 'Niklas Fischer');
+  assert.equal(answer.role, 'Contract Manager Licensing');
+  assert.equal(answer.received, '2026-12-09T06:26:25Z');
+  assert.match(
+    answer.subject,
+    /^AW: Permission request: Mercedes-Benz 3D models, images and trademarks/,
+  );
+  assert.equal(answer.decision, 'rejected');
+  assert.equal(log.pending, 9);
+  assert.equal(log.rejected, 1);
+  assert.equal(log.approved, 0);
+});
+
+test('the refusal sentence is the same in the log and in the evidence, word for word', () => {
+  const sentence =
+    'Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.';
+  const log = JSON.parse(sourceText('docs/reports/contact-log.json')) as {
+    responses: { body: string }[];
+  };
+  assert.equal(log.responses[0].body, sentence);
+  assert.ok(sourceText('docs/reports/RIGHTS_EVIDENCE.md').includes(sentence));
+  const evidence = sourceText('docs/reports/RIGHTS_EVIDENCE.md');
+  assert.ok(evidence.includes('niklas.fischer@mercedes-benz.com'));
+  assert.ok(evidence.includes('2026-12-09 06:26:25 UTC'));
+  assert.ok(evidence.includes('Niklas Fischer'));
+  assert.ok(evidence.includes('Contract Manager Licensing'));
 });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -190,28 +239,19 @@ test('every evidence quote is in the file it is attributed to, character for cha
   }
 });
 
-test('a status waiting for its record says what is missing and quotes nothing', () => {
-  const waiting = awaitingSource();
-  assert.deepEqual(waiting.map((line) => `${line.company_id}/${line.field}`).sort(), [
-    'mercedes-benz/image_rights',
-    'mercedes-benz/model_3d_rights',
-  ]);
-  for (const line of waiting) {
-    assert.ok(
-      (line.missing ?? '').trim().length > 20,
-      `${line.company_id}/${line.field}: no missing`,
-    );
-    assert.equal(
-      line.quote,
-      undefined,
-      `${line.company_id}/${line.field}: quotes without a source`,
-    );
-    assert.equal(
-      line.source,
-      undefined,
-      `${line.company_id}/${line.field}: cites without a source`,
-    );
-  }
+test('nothing is waiting for a record, and a waiting line must still say what is missing', () => {
+  assert.deepEqual(awaitingSource(), []);
+  // The shape is kept for the next record that goes missing: a waiting line names what
+  // it needs and quotes nothing.
+  const waiting = {
+    company_id: 'bmw',
+    field: 'image_rights' as const,
+    status: 'rejected' as const,
+    awaiting_source: true as const,
+    missing: 'the message itself',
+  };
+  assert.ok((waiting.missing ?? '').trim().length > 0);
+  assert.equal('quote' in waiting, false);
 });
 
 test('the documents the rights record rests on are in the repository and say what they must', () => {

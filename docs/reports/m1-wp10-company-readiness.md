@@ -6,18 +6,18 @@
 
 ## What was built
 
-| file                                         |     lines | what it does                                                                                                                |
-| -------------------------------------------- | --------: | --------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/company/company-registry.ts`        |       368 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.               |
-| `scripts/company/outreach-tracker.ts`        |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.          |
-| `scripts/company/company-registry.test.ts`   |       243 | 19 tests: the ten brands, the rights states, the outreach state, the empty contact log, and the evidence rules.             |
-| `scripts/company/outreach-tracker.test.ts`   |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                   |
-| `scripts/company/tsconfig.json`              |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                            |
-| `docs/architecture/company-rights-status.md` |        87 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, the contact log, the matrix. |
-| `docs/legal/nominative-use.md`               |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops.    |
-| `docs/reports/RIGHTS_EVIDENCE.md`            |        45 | One section per decided company with the record each decision rests on — and, where the record is missing, that it is.      |
-| `docs/reports/contact-log.json`              |        20 | The empty slot for the messages, with what has to arrive before it holds anything.                                          |
-| `docs/reports/m1-wp10-company-readiness.md`  | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                      |
+| file                                         |     lines | what it does                                                                                                                 |
+| -------------------------------------------- | --------: | ---------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/company/company-registry.ts`        |       368 | The ten companies, three rights and the outreach state of each, with the evidence behind every decided right.                |
+| `scripts/company/outreach-tracker.ts`        |       252 | What was said to whom and when the next word is due. Pure functions, and it refuses a touch that has not happened.           |
+| `scripts/company/company-registry.test.ts`   |       283 | 20 tests: the ten brands, the rights states, the outreach dates, the contact log's counts and reply, and the evidence rules. |
+| `scripts/company/outreach-tracker.test.ts`   |       258 | 11 tests: empty by default; future-dated, duplicated, addressee-less and out-of-registry touches refused.                    |
+| `scripts/company/tsconfig.json`              |        15 | Strict TypeScript for the directory, wired into `pnpm typecheck` the way `scripts/ingestion` is.                             |
+| `docs/architecture/company-rights-status.md` |        86 | The five states, why `allowed` is one of them, the Mercedes-Benz case in the registry's words, the contact log, the matrix.  |
+| `docs/legal/nominative-use.md`               |        53 | What nominative use covers, what the site does and never does with a marque's name and mark, and where the policy stops.     |
+| `docs/reports/RIGHTS_EVIDENCE.md`            |        56 | One section per decided company with the record each decision rests on, and the email the refusal rests on.                  |
+| `docs/reports/contact-log.json`              |       141 | The batch: every recipient and address, the 11 + 26 split, the reply with its body, and the counts.                          |
+| `docs/reports/m1-wp10-company-readiness.md`  | this file | The matrix, the evidence, the findings, the readiness checklist and the outreach plan.                                       |
 
 **`docs/architecture/company-licensing.md` is WP9's and is not touched by this branch.** It is phase-a's
 file, unchanged, 116 lines, with its four rights classes.
@@ -36,38 +36,40 @@ Files outside those, and why each one is in scope:
 
 `axe.mjs`, `bundle-budget.json` and the three red jobs are not touched.
 
-## What is recorded, and what is waiting
+## What went out, and what came back
 
-The project's outreach happened outside this branch, and the branch cannot see it: there is no mailbox,
-no send log and no message-id here. Order 019 §6 is explicit that the manager's order is not an
-acceptable source for a value, so nothing about those messages is written down as a fact:
+The permission requests went out on **2026-12-08**: 37 messages, 11 of them to the ten companies in
+this registry (Toyota received two) and 26 to groups the registry does not carry. Mercedes-Benz answered
+on **2026-12-09 at 06:26:25 UTC** — Niklas Fischer, Contract Manager Licensing at Mercedes-Benz
+Customer Solutions GmbH — refusing the request.
 
-- `docs/reports/contact-log.json` is **empty by design**: `status: awaiting-reviewer-source`, no date, no
-  count, no recipient list, no response. Its `pending_source` block names exactly what has to arrive —
-  the refusal email with its headers, and the per-company record of the requests.
-- `docs/reports/RIGHTS_EVIDENCE.md` records the Mercedes-Benz refusals as the company's state and marks
-  them `awaiting_source`: no sender, no role, no subject, no date, no quotation.
-- `scripts/company/company-registry.ts` carries the outreach state — `contacted` for the nine,
-  `rejected` for Mercedes-Benz — and **no dates**, because a date without its message is exactly the
-  claim this project refuses to make.
+- `docs/reports/contact-log.json` holds the batch: every recipient and address, the split 11 + 26, the
+  reply with its subject, date and body, and the counts 9 pending / 1 rejected / 0 approved.
+- `docs/reports/RIGHTS_EVIDENCE.md` holds the sentence the refusal rests on, quoted in full.
+- The registry carries `outreach_status`, `outreach_date` and `response_date` on each company.
 
-The test suite enforces that: the contact log may contain no date and no count, and every evidence line
-that is waiting must name what is missing and quote nothing.
+Where that record comes from, stated plainly: the reviewer's message on the i2i channel, 14 Dec 2026.
+This branch has no mailbox and no message-id, so the addresses, the counts, the sender and the body are
+as the reviewer states them and none of it was checked against a mail store. That sentence is in both
+files, not only in this report.
+
+What the reply does not do: it answers a request about 3D models, images and trademarks and says nothing
+about descriptive data. `data_rights` stays `allowed` on the project's own reading, never on this email.
 
 ## Status matrix — the ten
 
-| Company       | Data    | Images   | 3D       | Outreach  | Mark shipped         | Notes                                             |
-| ------------- | ------- | -------- | -------- | --------- | -------------------- | ------------------------------------------------- |
-| BMW           | pending | pending  | pending  | contacted | yes                  | Request sent; date and message awaiting owner.    |
-| Mercedes-Benz | allowed | rejected | rejected | rejected  | yes, not drawn today | Refused images and 3D; data kept; email awaited.  |
-| Audi          | pending | pending  | pending  | contacted | yes                  | Request sent; date and message awaiting owner.    |
-| Toyota        | pending | pending  | pending  | contacted | yes                  | Requests sent; dates and messages awaiting owner. |
-| Honda         | pending | pending  | pending  | contacted | no, set as text      | Request sent; date and message awaiting owner.    |
-| Nissan        | pending | pending  | pending  | contacted | yes                  | Request sent; date and message awaiting owner.    |
-| Hyundai       | pending | pending  | pending  | contacted | yes                  | Request sent; date and message awaiting owner.    |
-| Kia           | pending | pending  | pending  | contacted | yes                  | Request sent; date and message awaiting owner.    |
-| Chevrolet     | pending | pending  | pending  | contacted | no, set as text      | Request sent to GM; date and message awaited.     |
-| Lexus         | pending | pending  | pending  | contacted | yes                  | Request sent; date and message awaiting owner.    |
+| Company       | Data    | Images   | 3D       | Outreach  | Sent       | Reply      | Mark shipped         | Notes                                    |
+| ------------- | ------- | -------- | -------- | --------- | ---------- | ---------- | -------------------- | ---------------------------------------- |
+| BMW           | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | No reply recorded.                       |
+| Mercedes-Benz | allowed | rejected | rejected | rejected  | 2026-12-08 | 2026-12-09 | yes, not drawn today | Refused images, 3D and marks; data kept. |
+| Audi          | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | No reply recorded.                       |
+| Toyota        | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | Two requests sent; no reply recorded.    |
+| Honda         | pending | pending  | pending  | contacted | 2026-12-08 | —          | no, set as text      | No reply recorded.                       |
+| Nissan        | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | No reply recorded.                       |
+| Hyundai       | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | No reply recorded.                       |
+| Kia           | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | No reply recorded.                       |
+| Chevrolet     | pending | pending  | pending  | contacted | 2026-12-08 | —          | no, set as text      | Sent to GM; no reply recorded.           |
+| Lexus         | pending | pending  | pending  | contacted | 2026-12-08 | —          | yes                  | No reply recorded.                       |
 
 `allowed` is not `approved`. It means the use is permitted without a licence because there is nothing to
 license: descriptive facts the manufacturer publishes. No company granted it, and it is never evidence of
@@ -87,16 +89,16 @@ count above is the intersection of the file's 13 keys with the registry's ten id
 
 ## The evidence behind every decided right
 
-| Right  | Status   | Source                                       | The source's words                                                                          |
-| ------ | -------- | -------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| data   | allowed  | `docs/architecture/company-rights-status.md` | `Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.` |
-| images | rejected | — awaiting the reviewer's email —            | nothing is quoted: the message is not in hand                                               |
-| images | rejected | `docs/legal/nominative-use.md`               | `No manufacturer photography is shown on the site.`                                         |
-| 3D     | rejected | — awaiting the reviewer's email —            | nothing is quoted: the message is not in hand                                               |
+| Right  | Status   | Source                                       | The source's words                                                                                                                                        |
+| ------ | -------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data   | allowed  | `docs/architecture/company-rights-status.md` | `Mercedes data: allowed (descriptive data, no license applies). Owner decision 2026-12-09.`                                                               |
+| images | rejected | `docs/reports/RIGHTS_EVIDENCE.md`            | `Images: rejected — see the email below from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC.` |
+| images | rejected | `docs/legal/nominative-use.md`               | `No manufacturer photography is shown on the site.`                                                                                                       |
+| 3D     | rejected | `docs/reports/RIGHTS_EVIDENCE.md`            | `3D: rejected — the same email.`                                                                                                                          |
 
-Every line that has a source is quoted in it character for character and the test checks that. The two
-lines without a source are marked `awaiting_source` with what has to arrive; the test refuses one that
-carries a quote, and refuses a new one appearing without a reason.
+Every line is quoted in the file it names, character for character, and the test checks that. The
+mechanism for a record that has not arrived is still in the code (`awaiting_source` with a `missing`
+field, and a test that refuses one carrying a quote); nothing uses it today.
 
 The one date this record keeps is the owner's own decision date, and it is corroborated in the
 repository rather than in an order: `apps/web/src/lib/vehicle-photos.ts` records "the owner's decision on
@@ -127,12 +129,11 @@ and not in the catalogue; that is why the gap is 19 and not 18.) The brands with
 cars), MG, Volkswagen, Skoda, Volvo, Citroen, Chery, Peugeot, Seat, Mazda, Opel, Jeep, Mitsubishi, EXEED,
 Cupra, Dacia, Fiat, Ford and Alfa Romeo.
 
-**F4 — the record of the outreach is missing, and the branch says so instead of filling it.** The
-registry knows the state and not the dates; the contact log is an empty slot with a list of what has to
-arrive; the evidence file marks the two refusals as waiting. What is needed, precisely: the refusal
-email with sender name and role, organisation, subject, date and time with its timezone, and body; and
-the per-company record of the permission requests. Until those land, no count, date, name or sentence
-about them appears anywhere in this branch.
+**F4 — the record is complete, and it says where it came from.** Every address, the 37, the split
+11 + 26, the sender, the date and the body are in `contact-log.json` and `RIGHTS_EVIDENCE.md`. None of it
+was verified against a mail store, because this branch has none and the messages carry no message-id
+here; the files say that in the same sentence that carries the record, so a reader knows exactly what
+they are trusting.
 
 ## Site readiness checklist
 
@@ -188,4 +189,4 @@ bundle-budget gate (`14 breach(es)`, `/[locale] 122 kB` against `114 kB`, identi
 `axe` / Lighthouse, and `admin-e2e`.
 
 Locally, before the push: `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and `pnpm test:company`
-(30 tests: 19 in `company-registry.test.ts`, 11 in `outreach-tracker.test.ts`) all pass.
+(31 tests: 20 in `company-registry.test.ts`, 11 in `outreach-tracker.test.ts`) all pass.

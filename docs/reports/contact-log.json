@@ -1,20 +1,141 @@
 {
-  "note": "What went out to the car companies and what came back. Nothing here is filled in yet: the reviewer has not supplied the messages, and Order 019 §6 forbids inventing a number, a date, a name or a subject, and forbids citing the manager's order as the source for one. The shape is here so the first real message has a place to land.",
-  "status": "awaiting-reviewer-source",
-  "sent_at": null,
-  "total_sent": null,
-  "recipients": [],
-  "responses": [],
-  "pending_source": {
-    "what": [
-      "the refusal email itself: sender name and role, organisation, subject, date and time with its timezone, and the body",
-      "the per-company record of the permission requests that went out: which company, which address, which day, and the message id"
-    ],
-    "why": "Order 019 §6. A value without the message behind it is exactly the kind of claim this project refuses; the registry records the state, and this file stays empty until the messages are in hand.",
-    "blocked_values": [
-      "how many requests went out, and on what day",
-      "the per-company split of those requests",
-      "whether any company answered, and what it said"
+  "note": "What went out to the car companies and what came back, one record per message. The ten companies in the registry are the ones in 'recipients'; the rest of the batch is listed in 'out_of_scope' because the registry does not carry those marques.",
+  "provenance": "The reviewer's message on the i2i channel, 14 Dec 2026. Not independently verified by this branch: it has no mailbox, no send log and no message-id, so the addresses, the counts and the reply are as the reviewer states them and nothing here was checked against a mail store.",
+  "sent_at": "2026-12-08",
+  "total_sent": 37,
+  "in_scope_messages": 11,
+  "out_of_scope_messages": 26,
+  "recipients": [
+    {
+      "company_id": "bmw",
+      "company": "BMW",
+      "messages": 1,
+      "to": ["3d-administration@bmw.de"],
+      "cc": ["mediapool@bmw.de"],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "mercedes-benz",
+      "company": "Mercedes-Benz",
+      "messages": 1,
+      "to": ["customersolutions@mercedes-benz.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "audi",
+      "company": "Audi",
+      "messages": 1,
+      "to": ["info@audi-mediacenter.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "toyota",
+      "company": "Toyota",
+      "messages": 2,
+      "to": ["brand@toyota.com", "customer.care@toyotaegypt.com.eg"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "honda",
+      "company": "Honda",
+      "messages": 1,
+      "to": ["honda.licensing@honda-eu.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "nissan",
+      "company": "Nissan",
+      "messages": 1,
+      "to": ["website-support@nissan-usa.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "hyundai",
+      "company": "Hyundai",
+      "messages": 1,
+      "to": ["media@hyundai.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "kia",
+      "company": "Kia",
+      "messages": 1,
+      "to": ["syc@kia.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "chevrolet",
+      "company": "GM (Chevrolet/Cadillac)",
+      "messages": 1,
+      "to": ["gm-licensing@gm.com"],
+      "cc": [],
+      "kind": "permission request"
+    },
+    {
+      "company_id": "lexus",
+      "company": "Lexus",
+      "messages": 1,
+      "to": ["media@toyota.ca"],
+      "cc": [],
+      "kind": "permission request"
+    }
+  ],
+  "out_of_scope": {
+    "note": "One message each, to groups the registry does not carry.",
+    "messages": 26,
+    "groups": [
+      "Porsche",
+      "Lamborghini",
+      "Ferrari",
+      "Tesla",
+      "BYD",
+      "Volvo",
+      "Skoda",
+      "Peugeot",
+      "Renault",
+      "MG",
+      "Volkswagen",
+      "Ford",
+      "Mazda",
+      "Mitsubishi",
+      "Land Rover",
+      "Genesis",
+      "XPENG",
+      "GAC",
+      "Geely",
+      "Changan",
+      "JAC",
+      "Dongfeng",
+      "Haval",
+      "ZEEKR",
+      "SOUEAST",
+      "OMODA & JAECOO"
     ]
-  }
+  },
+  "responses": [
+    {
+      "company_id": "mercedes-benz",
+      "company": "Mercedes-Benz Customer Solutions GmbH",
+      "from": "niklas.fischer@mercedes-benz.com",
+      "from_name": "Niklas Fischer",
+      "role": "Contract Manager Licensing",
+      "received": "2026-12-09T06:26:25Z",
+      "received_local": "2026-12-09 08:26:25 (Africa/Cairo)",
+      "subject": "AW: Permission request: Mercedes-Benz 3D models, images and trademarks for a car catalogue website",
+      "decision": "rejected",
+      "covers": ["3D models", "images", "trademarks"],
+      "body": "Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.",
+      "does_not_establish": "Any permission to use the company's vehicle data. The reply answers a request about 3D models, images and trademarks, and says nothing about descriptive data."
+    }
+  ],
+  "pending": 9,
+  "rejected": 1,
+  "approved": 0
 }

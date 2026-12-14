@@ -89,7 +89,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'mercedes-benz',
@@ -101,9 +102,11 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'rejected',
     model_3d_rights: 'rejected',
     outreach_status: 'rejected',
+    outreach_date: '2026-12-08',
+    response_date: '2026-12-09',
     approval_date: '2026-12-09',
     notes:
-      'Refused its images and its 3D models; the descriptive data stays, allowed because it is fact and carries no licence. The message itself is not in hand: docs/reports/RIGHTS_EVIDENCE.md marks the two refusals awaiting_source and contact-log.json holds the empty slot for it. The star mark is still shipped in apps/web/src/components/brand-marks.ts and is not drawn today (WP10 report, F2).',
+      'Refused its images and its 3D models on 2026-12-09: Niklas Fischer, Contract Manager Licensing at Mercedes-Benz Customer Solutions GmbH, answered the request of 2026-12-08. The descriptive data stays, allowed because it is fact and carries no licence; the reply says nothing about data. The star mark is still shipped in apps/web/src/components/brand-marks.ts and is not drawn today (WP10 report, F2).',
   },
   {
     id: 'audi',
@@ -115,7 +118,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'toyota',
@@ -127,7 +131,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission requests sent; the dates and the messages are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Two permission requests sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'honda',
@@ -139,7 +144,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'nissan',
@@ -151,7 +157,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'hyundai',
@@ -163,7 +170,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'kia',
@@ -175,7 +183,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
   {
     id: 'chevrolet',
@@ -187,8 +196,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes:
-      'Permission request sent to GM (Chevrolet/Cadillac); the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08 to GM (Chevrolet/Cadillac); no reply recorded.',
   },
   {
     id: 'lexus',
@@ -200,7 +209,8 @@ export const COMPANIES: readonly Company[] = [
     image_rights: 'pending',
     model_3d_rights: 'pending',
     outreach_status: 'contacted',
-    notes: 'Permission request sent; the date and the message are awaiting the reviewer.',
+    outreach_date: '2026-12-08',
+    notes: 'Permission request sent 2026-12-08; no reply recorded.',
   },
 ];
 
@@ -244,9 +254,9 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'image_rights',
     status: 'rejected',
-    awaiting_source: true,
-    missing:
-      "the company's email refusing the images: sender name and role, organisation, subject, date and time with its timezone, and the body",
+    source: 'docs/reports/RIGHTS_EVIDENCE.md',
+    quote:
+      'Images: rejected — see the email below from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC.',
   },
   {
     company_id: 'mercedes-benz',
@@ -259,8 +269,8 @@ export const RIGHTS_EVIDENCE: readonly RightsEvidence[] = [
     company_id: 'mercedes-benz',
     field: 'model_3d_rights',
     status: 'rejected',
-    awaiting_source: true,
-    missing: 'the same email: one refusal covered the images and the 3D models',
+    source: 'docs/reports/RIGHTS_EVIDENCE.md',
+    quote: '3D: rejected — the same email.',
   },
 ];
 

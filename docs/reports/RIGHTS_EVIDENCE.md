@@ -16,30 +16,41 @@ Two documents stand behind the record, and both are cited:
 
 **Data: allowed.** Descriptive data, no licence applies. This is the project's own reading of what the
 data is, recorded in `company-rights-status.md`; it is not a company's grant, which is why the state is
-`allowed` and not `approved`.
+`allowed` and not `approved`. The reply below says nothing about data, so it neither grants nor refuses
+it.
 
-**Images: rejected — awaiting the reviewer's email.** **3D: rejected — awaiting the reviewer's email.**
+Images: rejected — see the email below from Niklas Fischer, Contract Manager Licensing, Mercedes-Benz Customer Solutions GmbH, 2026-12-09 06:26:25 UTC.
 
-The refusal is recorded as the state of the company in the registry. The message it rests on has not
-been supplied: no sender name, no role, no organisation, no subject, no date and no body is reproduced
-here, because none of them is in hand. Until the email arrives, these two lines carry a status and no
-quotation, and the registry marks them the same way (`awaiting_source` in `RIGHTS_EVIDENCE`).
+3D: rejected — the same email.
 
-### What has to arrive
+### The email
 
-The email itself, with its headers: sender name and role, organisation, subject, date and time with
-its timezone, and the body. `docs/reports/contact-log.json` holds the empty slot for it. When it lands,
-this section gets the quotation, the registry's two lines get a `source` and a `quote`, and the
-`awaiting_source` marker comes off.
+| Field    | Value                                                                                              |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| From     | `niklas.fischer@mercedes-benz.com` — Niklas Fischer, Contract Manager Licensing                    |
+| Company  | Mercedes-Benz Customer Solutions GmbH                                                              |
+| Received | 2026-12-09 06:26:25 UTC (08:26:25 Africa/Cairo)                                                    |
+| Subject  | AW: Permission request: Mercedes-Benz 3D models, images and trademarks for a car catalogue website |
+| Covers   | 3D models, images, trademarks                                                                      |
 
-### What the missing email does not change
+The body, quoted in full and unedited:
 
-`data_rights` stays `allowed` either way: a refusal of images and 3D says nothing about descriptive
-data. And a company that has refused images and 3D keeps its data and its name, which is the policy in
-`company-licensing.md` §4 and in `company-rights-status.md`.
+> Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.
+
+### What the email decides, and what it does not
+
+It decides two rights — images and 3D models — and it covers the trademarks with them. It does not
+decide the descriptive data: the reply answers a request about models, images and trademarks and says
+nothing about data. `data_rights` stays `allowed` on the project's own reading, never on this email.
+
+### Where the record comes from
+
+The reviewer's message on the i2i channel, 14 Dec 2026. This branch has no mailbox and no message-id, so
+the sender, the role, the organisation, the date and the body are as the reviewer states them and none
+of it was checked against a mail store. The full batch — 37 messages, the addresses and the split — is
+in `docs/reports/contact-log.json`.
 
 ## The other nine
 
-No answer has been recorded, and none is claimed. The permission requests themselves are not in
-`contact-log.json` yet, for the same reason: the reviewer has not supplied the messages, and Order 019 §6
-does not accept the manager's order as the source for one.
+No answer has been recorded. Their permission requests are in `docs/reports/contact-log.json` with the
+addresses and the count, and none of them has a `response_date` in the registry.

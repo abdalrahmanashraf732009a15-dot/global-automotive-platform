@@ -35,10 +35,10 @@ The whole case, in the words the registry quotes:
 
 The third sentence is quoted from `docs/reports/m1-wp7-3d-report.md` on branch
 `feat/m1-wp7-3d-optimizer`, commit `6235888a`, where the WP7 selection was rebuilt on the nine brands
-the database carries. The image and 3D refusals are recorded as the company's state, and the message
-they rest on has not been supplied: `docs/reports/RIGHTS_EVIDENCE.md` marks both `awaiting_source` and
-`docs/reports/contact-log.json` holds the empty slot for it. Nothing about that message is written
-down anywhere in this repository until it arrives.
+the database carries. The image and 3D refusals rest on the company's reply: Niklas Fischer, Contract
+Manager Licensing at Mercedes-Benz Customer Solutions GmbH, answered the request of 2026-12-08 on
+2026-12-09 at 06:26:25 UTC. `docs/reports/RIGHTS_EVIDENCE.md` carries the message and the sentence it
+rests on; `docs/reports/contact-log.json` carries the batch it answers.
 
 Order 011 §WP10 recorded this row with the data position as `approved`. Order 013 §C.5 replaced that
 word with `allowed`, for the reason above: the data is descriptive, nothing was licensed, and the
@@ -73,12 +73,11 @@ carries the dates column.
 
 ## The contact log
 
-`docs/reports/contact-log.json` is where the messages go: one record per request sent and per answer
-received, with the sender, the date and the message id. It is empty today, and it says so — `status:
-awaiting-reviewer-source`, with a `pending_source` block naming exactly what has to arrive. It is empty
-because the messages themselves have not been supplied, not because nothing was sent.
-`scripts/company/company-registry.ts` records the outreach state each company is in, and the registry
-is the only place that state lives until the messages land.
+`docs/reports/contact-log.json` is where the messages are: one record per request sent and per answer
+received, with the addresses, the count, and the reply's sender, role, subject, date and body. It holds
+37 messages — 11 to the ten companies here and 26 to groups outside the registry — and the one reply.
+It records where that comes from too: the reviewer's message on the i2i channel, not independently
+verified by this branch, which has no mailbox and no message-id.
 
 ## What this file is not
 

@@ -136,3 +136,54 @@ problem.
 - `docs/reports/ASSET-RIGHTS-AUDIT.md` — the read-only audit that found gaps 1–3 and the logo-check
   limitation (textures inspected, geometry not).
 - `apps/api/src/licenses/licenses.service.ts` — the API read of licence state.
+
+## Order 016 — the licence allow-list for sourced images
+
+Order 016 (14 December 2026) fixes the allow-list for images found by the sourcing pipeline. The
+code is `scripts/images/license-validator.ts`; its tests are
+`scripts/images/tests/license-validator.test.ts` and run in the `quality` CI job as
+`pnpm test:images`.
+
+### Allowed Licenses (Images)
+
+| License          | Commercial | Modification | Attribution      |
+| ---------------- | ---------- | ------------ | ---------------- |
+| CC0              | ✅         | ✅           | ❌               |
+| CC-BY            | ✅         | ✅           | ✅ (footer)      |
+| Pexels License   | ✅         | ✅           | ❌ (recommended) |
+| Unsplash License | ✅         | ✅           | ❌ (recommended) |
+
+### Rejected Licenses (Images)
+
+| License   | Reason                                              |
+| --------- | --------------------------------------------------- |
+| CC-BY-SA  | Crop/resize/compress = derivative = SA (impossible) |
+| CC-BY-NC  | Non-commercial only                                 |
+| CC-BY-ND  | No derivatives                                      |
+| unknown   | Unknown terms                                       |
+| copyright | Protected                                           |
+
+`CC-BY-NC-SA` and `CC-BY-NC-ND` are refused on the two grounds their names state.
+
+### Why CC-BY-SA is rejected
+
+Any modification (crop, resize, compression) creates a derivative.
+CC-BY-SA requires derivatives to be licensed under SA.
+This forces the entire site to be SA, which is impossible for a commercial project.
+
+A car photograph on a listing page is served at several widths, and every one of them is a
+derivative, so a CC-BY-SA image cannot be accepted at all. §2 of this page already refused CC-BY-SA
+photographs in the published version; Order 016 makes that a rule of the pipeline rather than a
+clean-up of the preview.
+
+### What the gate adds to §2
+
+- Public domain is **not** on the allow-list. It is a copyright status rather than a licence, and
+  widening the list is the owner's decision. Commons results marked "Public domain" are refused
+  today (11 of 675 in the WP16 sample).
+- The source's licence name is resolved to a key before the lookup (`CC BY 4.0` → `cc-by`,
+  `CC BY-SA 4.0` → `cc-by-sa`), and anything it cannot resolve is `unknown`, which is refused.
+- The filter runs on the search metadata, before any file is fetched, so a refused image is never
+  downloaded.
+- `attributionLine()` produces the footer credit for a CC-BY image and returns null for the
+  licences that ask for none.

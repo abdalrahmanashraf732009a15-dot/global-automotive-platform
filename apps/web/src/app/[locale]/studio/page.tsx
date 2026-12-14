@@ -337,12 +337,21 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   the build's matte blue paint on the lit platform, so the car, the
                   ring and the floor are one image and nothing can drift apart. */}
               <div className="studio-hero">
+                {/* This is the largest thing in the first paint on this page: the
+                    LCP element Lighthouse measures on /ar/studio and /en/studio.
+                    It carried no priority hint at all, so the browser discovered
+                    it late in a document whose head is still resolving
+                    stylesheets. Eager and high, the same as every other picture
+                    the visitor sees first. */}
                 {stageShown ? (
                   <img
                     src="/models/stage-hero.webp"
                     alt={t('launch.posterAlt')}
                     width={2000}
                     height={1500}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                 ) : null}
               </div>

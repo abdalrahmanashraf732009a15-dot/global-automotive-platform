@@ -11,12 +11,12 @@
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json",
+    "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/images/tsconfig.json",
     "db:migrate:deploy": "pnpm --filter @gap/db migrate:up",
     "db:seed": "pnpm --filter @gap/db seed",
     "test:db": "pnpm --filter @gap/db test:constraints",
     "db:rollback:test": "pnpm --filter @gap/db test:rollback",
-    "test": "pnpm -r --if-present test && pnpm test:ingestion",
+    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images",
     "build": "pnpm -r --if-present build",
     "build:real-device": "node tools/real-device/build.mjs",
     "dev": "pnpm -r --parallel --if-present dev",
@@ -31,7 +31,8 @@
     "test:i18n-render": "node --test apps/web/scripts/messages-render.test.mjs",
     "test:unit": "pnpm --filter @gap/web test:unit",
     "check:contrast": "node apps/web/scripts/check-contrast.mjs",
-    "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts"
+    "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts",
+    "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

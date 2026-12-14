@@ -55,6 +55,9 @@ jobs:
       # job red for a reason that has nothing to do with the change under review.
       - name: The ingestion pipeline's own tests (22, no database needed)
         run: pnpm test:ingestion
+      # WP16: the image licence gate and the header parsers. No network, no database.
+      - name: The image pipeline's own tests (licence gate, image header parsers)
+        run: pnpm test:images
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both
       # `continue-on-error: true` and `|| true`, so the step was green even when the

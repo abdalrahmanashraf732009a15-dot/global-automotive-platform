@@ -46,6 +46,15 @@ test('the seven media types are allowed, and nothing else is', () => {
   }
 });
 
+test('public domain is a type of its own, not a spelling of CC0', () => {
+  // Order 022 item 3: the two are recorded separately and never merged.
+  assert.equal(checkLicenseType('PUBLIC-DOMAIN').ok, true);
+  assert.equal(checkLicenseType('public domain').ok, true, 'the display name resolves to the type');
+  assert.notEqual(normalizeLicenseType('public domain'), normalizeLicenseType('CC0-1.0'));
+  assert.notEqual(normalizeLicenseType('PUBLIC-DOMAIN'), normalizeLicenseType('CC0'));
+  assert.deepEqual(refusalClasses('public domain'), []);
+});
+
 test('a missing licence type is a refusal, not an unknown', () => {
   assert.equal(checkLicenseType(undefined).ok, false);
   assert.match(checkLicenseType(undefined).reason, /no licenseType/);

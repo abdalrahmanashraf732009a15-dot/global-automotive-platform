@@ -80,6 +80,14 @@ describe('upload licence policy (Order 018)', () => {
     },
   );
 
+  it('accepts PUBLIC-DOMAIN as its own type, not as CC0', async () => {
+    // Order 022 item 3: the endpoint must not fold a public-domain record into CC0-1.0.
+    expect(ALLOWED_LICENSE_TYPES as readonly string[]).toContain('PUBLIC-DOMAIN');
+    expect(ALLOWED_LICENSE_TYPES as readonly string[]).toContain('CC0-1.0');
+    await expect(service().upload(await input('PUBLIC-DOMAIN'))).rejects.toThrow(DB_TOUCHED);
+    await expect(service().upload(await input('public domain'))).rejects.toThrow(DB_TOUCHED);
+  });
+
   it.each([...ALLOWED_LICENSE_TYPES])('lets %s past the licence check', async (licenseType) => {
     // Getting past the check means the upload reaches the database, which is where the
     // stubbed collaborator throws. Any other error would mean the licence was refused.

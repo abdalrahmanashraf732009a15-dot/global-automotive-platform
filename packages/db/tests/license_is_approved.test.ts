@@ -94,6 +94,29 @@ test('the allow-list refuses the types that are not media licences', async () =>
   }
 });
 
+test('PUBLIC-DOMAIN is approved as its own type, and it is not stored as CC0', async () => {
+  // Order 022 item 3: license_is_approved() accepts public domain, and the column keeps the
+  // two apart: a public-domain record is never rewritten into CC0-1.0.
+  const publicDomain = await licence('PUBLIC-DOMAIN');
+  await approve(publicDomain);
+  assert.equal(await approved(publicDomain), true);
+  const cc0 = await licence('CC0-1.0');
+  await approve(cc0);
+  assert.equal(await approved(cc0), true);
+  const types = await client.query<{ id: string; license_type: string }>(
+    'SELECT id, license_type FROM asset_licenses WHERE id = ANY($1::uuid[]) ORDER BY license_type',
+    [[publicDomain, cc0]],
+  );
+  assert.deepEqual(
+    types.rows.map((r) => r.license_type),
+    ['CC0-1.0', 'PUBLIC-DOMAIN'],
+  );
+  // the display spelling resolves to the same type, so an imported record is approved too
+  const spaced = await licence('public domain');
+  await approve(spaced);
+  assert.equal(await approved(spaced), true);
+});
+
 test('an unverified CC-BY-4.0 licence is not approved: the type alone is not enough', async () => {
   const id = await licence('CC-BY-4.0');
   assert.equal(await approved(id), false);

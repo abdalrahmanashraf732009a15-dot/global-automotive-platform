@@ -125,8 +125,12 @@ non-commercial and no-derivative classes are refused for the same reason.
 | **refused** | `CC-BY-ND-4.0`                                                                                        | this endpoint re-encodes and resizes, which ND forbids                 |
 | **refused** | anything else, including a missing type                                                               | an unrecognised licence is a refusal, not a low-confidence acceptance  |
 
+`PUBLIC-DOMAIN` is a type of its own, not a spelling of `CC0-1.0`: a work whose copyright has
+expired or never existed is recorded as `PUBLIC-DOMAIN`, and a work that carries a CC0 waiver is
+recorded as `CC0-1.0`. The two are never merged, because the record has to say which one it is.
+
 The list is the media scope of `tools/licenses/license-policy.json`, and
 `apps/api/src/media/media-upload.service.spec.ts` fails if the two drift apart. The spelling is
 normalized before the comparison, so `project_generated` is the same type as
-`PROJECT-GENERATED`. A refused type is rejected with `400 UNKNOWN_LICENSE_TYPE` before the image
-is decoded or anything is written.
+`PROJECT-GENERATED` and `public domain` is the same type as `PUBLIC-DOMAIN`. A refused type is
+rejected with `400 UNKNOWN_LICENSE_TYPE` before the image is decoded or anything is written.

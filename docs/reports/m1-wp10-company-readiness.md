@@ -30,8 +30,9 @@ Files outside those, and why each one is in scope:
 - `apps/web/src/components/brand-marks.ts` gives all thirteen marks a `usage_type` of
   `nominative_reference`, and `data/vehicles/mercedes-benz/c-class.json` records
   `terms_of_use.position` as `not-applicable-descriptive-data` with `data/export/*` regenerated. Both
-  are Order 013 §C.5 F1/F2, reaffirmed by 015 §7. They are **not** on Order 019 §4's list; the work is
-  done and reversible, and the reviewer should say whether it stays.
+  are Order 013 §C.5 F1/F2, reaffirmed by 015 §7, and kept by the manager's decision of 14 Dec 2026.
+- `docs/architecture/data-dictionary.md` gains one section pointing at the two licensing documents,
+  which is Order 017 §6; Order 019 did not withdraw it.
 
 `axe.mjs`, `bundle-budget.json` and the three red jobs are not touched.
 

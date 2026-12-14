@@ -147,238 +147,172 @@
       },
       "equipment": [
         {
-          "value": "تثبيت مقعد طفل ISOFIX خلفي",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
+          "value": "ESP",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
         },
         {
-          "value": "مانع تشغيل المحرك",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مرايا خارجية كهربائية",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "قضبان سقف",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "حساسات ركن خلفية",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "كاميرا خلفية",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "الجنوط 19 بوصة سبائك",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "الوسائد الهوائية 6 وسائد",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "عجلة قيادة متعددة الوظائف",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مثبت سرعة",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "فتحات تكييف خلفية",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مقاعد خلفية قابلة للضبط",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مسند ذراع خلفي بحامل أكواب وجيب تخزين",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "عجلة قيادة جلد",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "منافذ USB",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "دخول بدون مفتاح",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "إضاءة نهارية LED",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مصابيح خلفية LED",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "حساس مطر",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "ألوان المقصورة أسود وبني",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مقعد سائق كهربائي 6 اتجاهات",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مقاعد خلفية قابلة للطي 60/40",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "ABS وEBD",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "محدد سرعة نشط",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "باب صندوق كهربائي",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "عادم رياضي مزدوج",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مكيف أوتوماتيكي بمنطقتين",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "فرامل انتظار كهربائية مع Auto Hold",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "فتحة سقف كهربائية بانورامية",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "نظام ثبات ESP",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مصابيح ضباب",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "المصابيح الأمامية LED",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "شاشة معلومات لمس 12.3 بوصة",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "زر تشغيل وإيقاف المحرك",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "مقاعد جلد",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "حساس إضاءة",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
-        },
-        {
-          "value": "ربط الهاتف Apple CarPlay وAndroid Auto",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
+          "value": "ABS وEBD وCBC وARP وHDC وHAZ",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
         },
         {
           "value": "مراقبة ضغط الإطارات TPMS",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
         },
         {
-          "value": "لوحة عدادات رقمية رقمية 12.3 بوصة",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "وسائد هوائية أمامية وجانبية وستائرية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تعليق أمامي ماكفرسون وخلفي متعدد الوصلات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مصابيح أمامية LED وإضاءة نهارية LED ومصابيح خلفية LED كاملة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تشغيل آلي للمصابيح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مرايا خارجية كهربائية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "زجاج ملون عازل للأشعة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "شاشة مزدوجة عائمة 25 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع فتحات خلفية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "أوضاع قيادة متعددة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مقاعد جلد فاخر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تعديل كهربائي 6 اتجاهات لمقعد السائق و4 للراكب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 قابل للطي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ناقل حركة إلكتروني",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "عجلة قيادة جلد متعددة الوظائف",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "سقف بانورامي قابل للفتح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مسند ذراع أمامي وخلفي وحامل أكواب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "دخول بدون مفتاح وتشغيل وإيقاف بزر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مثبت سرعة ومحدد سرعة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "4 منافذ USB",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ربط الهاتف Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تدفئة المقاعد",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "6 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ضمان 6 سنوات أو 150,000 كم",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
         }
       ],
       "unavailable": [],
@@ -512,118 +446,208 @@
       },
       "equipment": [
         {
-          "value": "12.3-inch infotainment touchscreen with Apple CarPlay and Android Auto",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Technology | Infotainment Touch Screen | 12.3 Inch | 12.3 Inch"
-        },
-        {
-          "value": "12.3-inch virtual instrument cluster",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Technology | Virtual Cockpit | Virtual 12.3 Inch | Virtual 12.3 Inch"
-        },
-        {
-          "value": "Panoramic glass sunroof",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Electrical Sunroof | Panoramic | Panoramic"
-        },
-        {
-          "value": "Electrically operated tailgate",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Adjustable Power Tailgate | Yes | Yes"
-        },
-        {
-          "value": "Six airbags",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | Airbags | 6 | 6"
-        },
-        {
-          "value": "ABS with EBD and ESP",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | ABS + EBD | Yes | Yes; ESP | Yes | Yes"
-        },
-        {
-          "value": "Six-way power adjustable driver seat",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | 6 Ways Power Adjustable Driver Seats | Yes | Yes"
-        },
-        {
-          "value": "LED headlamps and tail lamps",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | Headlights | LED; LED Tail Lights | Yes"
-        },
-        {
-          "value": "Tyre pressure monitoring system",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "COMPARE panel (HS - LUXURY) | TPMS | Yes"
-        },
-        {
-          "value": "360-degree camera",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Text and spec list | the Hybrid model is equipped with ... 360 view camera"
-        },
-        {
-          "value": "Adaptive cruise control",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Cruise Control | Adaptive | Yes"
-        },
-        {
-          "value": "Blind spot detection",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | Blind Spot Detection | Yes | No"
-        },
-        {
-          "value": "Door opening warning",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | Door Opening Warning | Yes | No"
-        },
-        {
-          "value": "Lane change warning",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | Lane Change Warning | Yes | No"
-        },
-        {
-          "value": "Rear cross traffic alert",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Safety | Rear Cross Traffic Alert | Yes | No"
-        },
-        {
-          "value": "Driving modes",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "SPECS & OPTIONS | Comfort | Driving Modes | Yes | No"
-        },
-        {
-          "value": "Wireless phone charger",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Text | the wireless charger"
-        },
-        {
-          "value": "Eight-speaker sound system",
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs/",
-          "retrieved_at": "2026-12-11",
-          "evidence": "Text | an additional 2 speakers to make the total 8 speakers"
-        },
-        {
-          "value": "تعليق أمامي McPherson وخلفي Multi-link؛ ضمان 6 سنوات أو 150,000 كم أيهما أقرب",
+          "value": "ESP",
           "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
-          "retrieved_at": "2026-12-13",
-          "evidence": "Front Suspension Mcpherson; Rear Suspension Multi-link; '6 YEARS WARRANTY / 150,000 KM \"Whichever comes first\"'."
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ABS وEBD وCBC وARP وHDC وHAZ",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "وسائد هوائية أمامية وجانبية وستائرية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ADAS يشمل مثبت سرعة تكيفي ACC وتحذير التصادم الأمامي FCW وتحذير تجاوز السرعة SRL وتحذير القيادة غير المستقرة UDW وفرملة طوارئ AEB وتحذير مغادرة المسار LDW ومساعد الحفاظ على المسار ELK ومراقبة النقطة العمياء BSD",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تعليق أمامي ماكفرسون وخلفي متعدد الوصلات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مصابيح أمامية LED وإضاءة نهارية LED ومصابيح خلفية LED كاملة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مصابيح ضباب أمامية وخلفية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تشغيل آلي للمصابيح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مرايا خارجية كهربائية قابلة للطي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "زجاج ملون عازل للأشعة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "باب صندوق كهربائي ذكي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "كاميرا خلفية وكاميرا محيطية 360",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "شاشة مزدوجة عائمة 25 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مكيف أوتوماتيكي بمنطقتين مع فتحات خلفية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "أوضاع قيادة متعددة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مقاعد جلد فاخر بذاكرة لمقعد السائق",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تعديل كهربائي 6 اتجاهات لمقعد السائق و4 للراكب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مقعد خلفي منقسم 60:40 قابل للطي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ناقل حركة إلكتروني",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "عجلة قيادة جلد متعددة الوظائف",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "سقف بانورامي قابل للفتح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مسند ذراع أمامي وخلفي وحامل أكواب",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "دخول بدون مفتاح وتشغيل وإيقاف بزر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مثبت سرعة ومحدد سرعة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "4 منافذ USB",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ربط الهاتف Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تدفئة المقاعد",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "شاحن لاسلكي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "نظام صوت 8 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ضمان 6 سنوات أو 150,000 كم",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/New-MG-HS-Brochure-RTP-1.pdf",
+          "retrieved_at": "2026-12-14",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
         }
       ],
       "unavailable": [],

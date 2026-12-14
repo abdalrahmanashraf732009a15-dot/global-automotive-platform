@@ -74,8 +74,9 @@ carries the dates column.
 ## The contact log
 
 `docs/reports/contact-log.json` is where the messages are: one record per request sent and per answer
-received, with the addresses, the count, and the reply's sender, role, subject, date and body. It holds
-37 messages — 11 to the ten companies here and 26 to groups outside the registry — and the one reply.
+received, with the time, the address, the count, and the reply's sender, role, subject, date and full
+body. It holds 37 messages — 11 to the ten companies here and 26 to groups outside the registry — and
+the one reply.
 It records where that comes from too: the reviewer's message on the i2i channel, not independently
 verified by this branch, which has no mailbox and no message-id.
 

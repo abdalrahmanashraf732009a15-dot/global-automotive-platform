@@ -33,9 +33,29 @@ Images: rejected — see the email below from Niklas Fischer, Contract Manager L
 | Subject  | AW: Permission request: Mercedes-Benz 3D models, images and trademarks for a car catalogue website |
 | Covers   | 3D models, images, trademarks                                                                      |
 
-The body, quoted in full and unedited:
+The body, in full and unedited. The quoted thread and the footer are not part of it.
 
+> Dear Mr. Ashraf,
+>
+> Thank you very much for reaching out to us and for your interest in Mercedes-Benz.
+>
+> We truly appreciate your enthusiasm for our brand and the effort you are putting into your project.
+>
 > Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.
+>
+> However, we would be happy to keep your inquiry on file and may reach out to you should a suitable opportunity arise in the future.
+>
+> Thank you once again for your interest and understanding. We wish you every success with your project.
+>
+> Mit freundlichen Grüßen/Kind regards,
+> Niklas Fischer
+>
+> Mercedes-Benz Customer Solutions GmbH
+> Vertragsmanagement Lizenzen/ Contract Manager licensing
+
+**The reply is a refusal.** The paragraph that keeps the inquiry "on file" is a courtesy, not a
+permission and not a promise: it grants nothing, and it is quoted here in full because a record that
+drops it would misrepresent the answer.
 
 ### What the email decides, and what it does not
 
@@ -45,12 +65,12 @@ nothing about data. `data_rights` stays `allowed` on the project's own reading, 
 
 ### Where the record comes from
 
-The reviewer's message on the i2i channel, 14 Dec 2026. This branch has no mailbox and no message-id, so
-the sender, the role, the organisation, the date and the body are as the reviewer states them and none
-of it was checked against a mail store. The full batch — 37 messages, the addresses and the split — is
+The reviewer's messages on the i2i channel, 14 Dec 2026. This branch has no mailbox and no message-id,
+so the sender, the role, the organisation, the date and the body are as the reviewer states them and
+none of it was checked against a mail store. The batch — 37 messages with their times and addresses — is
 in `docs/reports/contact-log.json`.
 
 ## The other nine
 
 No answer has been recorded. Their permission requests are in `docs/reports/contact-log.json` with the
-addresses and the count, and none of them has a `response_date` in the registry.
+time and the address of each, and none of them has a `response_date` in the registry.

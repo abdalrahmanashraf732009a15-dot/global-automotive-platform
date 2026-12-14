@@ -144,43 +144,72 @@ test('all ten were contacted on 2026-12-08, and only Mercedes-Benz answered', ()
   }
 });
 
-test('the contact log holds the batch, the split and the one reply', () => {
-  const log = JSON.parse(sourceText('docs/reports/contact-log.json')) as {
-    sent_at: string;
-    total_sent: number;
-    in_scope_messages: number;
-    out_of_scope_messages: number;
-    recipients: { company_id: string; messages: number; to: string[] }[];
-    out_of_scope: { messages: number; groups: string[] };
-    responses: {
-      company_id: string;
-      from: string;
-      from_name: string;
-      role: string;
-      received: string;
-      subject: string;
-      decision: string;
-      body: string;
-    }[];
-    pending: number;
-    rejected: number;
-    approved: number;
-  };
+type LogMessage = { time: string; company: string; address: string; company_id: string | null };
+type LogReply = {
+  company_id: string;
+  from: string;
+  from_name: string;
+  role: string;
+  received: string;
+  subject: string;
+  decision: string;
+  body: string;
+};
+type ContactLog = {
+  sent_at: string;
+  timezone: string;
+  total_sent: number;
+  in_scope_messages: number;
+  out_of_scope_messages: number;
+  messages: LogMessage[];
+  responses: LogReply[];
+  pending: number;
+  rejected: number;
+  approved: number;
+};
 
+function readLog(): ContactLog {
+  return JSON.parse(sourceText('docs/reports/contact-log.json')) as ContactLog;
+}
+
+test('the contact log holds all 37 messages, with the split the order states', () => {
+  const log = readLog();
   assert.equal(log.sent_at, '2026-12-08');
+  assert.equal(log.timezone, 'Africa/Cairo');
   assert.equal(log.total_sent, 37);
-  const inScope = log.recipients.reduce((sum, row) => sum + row.messages, 0);
-  assert.equal(inScope, log.in_scope_messages);
-  assert.equal(log.out_of_scope.messages, log.out_of_scope.groups.length);
-  // 37 is 11 to the ten companies plus 26 to the groups outside the registry.
-  assert.equal(inScope + log.out_of_scope.messages, log.total_sent);
-  assert.equal(log.recipients.length, 10);
-  for (const company of COMPANIES) {
-    const row = log.recipients.find((candidate) => candidate.company_id === company.id);
-    assert.ok(row, `${company.id} has no row in the contact log`);
-    assert.ok(row.to.length > 0 && row.to.every((address) => address.includes('@')), company.id);
+  assert.equal(log.messages.length, 37);
+
+  const inScope = log.messages.filter((message) => message.company_id !== null);
+  const outOfScope = log.messages.filter((message) => message.company_id === null);
+  assert.equal(inScope.length, 11);
+  assert.equal(outOfScope.length, 26);
+  assert.equal(inScope.length, log.in_scope_messages);
+  assert.equal(outOfScope.length, log.out_of_scope_messages);
+  assert.equal(inScope.length + outOfScope.length, log.total_sent);
+
+  for (const message of log.messages) {
+    assert.match(message.time, /^\d{2}:\d{2}:\d{2}$/, message.company);
+    assert.ok(message.address.includes('@'), `${message.company}: ${message.address}`);
+    assert.ok(message.company.length > 0);
   }
 
+  // Every company in the registry has at least one message, and Toyota has two.
+  for (const company of COMPANIES) {
+    const rows = inScope.filter((message) => message.company_id === company.id);
+    assert.ok(rows.length > 0, `${company.id} has no message in the log`);
+  }
+  const toyota = inScope.filter((message) => message.company_id === 'toyota');
+  assert.deepEqual(
+    toyota.map((message) => `${message.time} ${message.address}`),
+    ['14:46:30 brand@toyota.com', '22:29:24 customer.care@toyotaegypt.com.eg'],
+  );
+  const bmw = inScope.find((message) => message.company_id === 'bmw');
+  assert.ok(bmw);
+  assert.equal(bmw.time, '14:32:37');
+});
+
+test('the contact log holds the one reply with its headers and its counts', () => {
+  const log = readLog();
   assert.equal(log.responses.length, 1);
   const answer = log.responses[0];
   assert.equal(answer.company_id, 'mercedes-benz');
@@ -198,15 +227,33 @@ test('the contact log holds the batch, the split and the one reply', () => {
   assert.equal(log.approved, 0);
 });
 
-test('the refusal sentence is the same in the log and in the evidence, word for word', () => {
-  const sentence =
-    'Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.';
-  const log = JSON.parse(sourceText('docs/reports/contact-log.json')) as {
-    responses: { body: string }[];
-  };
-  assert.equal(log.responses[0].body, sentence);
-  assert.ok(sourceText('docs/reports/RIGHTS_EVIDENCE.md').includes(sentence));
+test('the reply is quoted in the evidence file in full, word for word', () => {
+  const log = readLog();
+  const body = log.responses[0].body;
   const evidence = sourceText('docs/reports/RIGHTS_EVIDENCE.md');
+
+  // The whole body, as the blockquote the evidence file carries.
+  const block = body
+    .split('\n\n')
+    .map((paragraph) =>
+      paragraph
+        .split('\n')
+        .map((line) => `> ${line}`)
+        .join('\n'),
+    )
+    .join('\n>\n');
+  assert.ok(evidence.includes(block), 'the reply is not quoted in full in RIGHTS_EVIDENCE.md');
+
+  // The parts a record must not quietly drop.
+  assert.ok(body.includes('keep your inquiry on file'));
+  assert.ok(evidence.includes('keep your inquiry on file'));
+  assert.ok(evidence.includes('Dear Mr. Ashraf,'));
+  assert.ok(evidence.includes('Mit freundlichen Grüßen/Kind regards,'));
+  assert.ok(evidence.includes('Vertragsmanagement Lizenzen/ Contract Manager licensing'));
+  // And it must say, in words, what that courtesy is not.
+  assert.match(evidence, /\*\*The reply is a refusal\.\*\*/);
+  assert.match(evidence, /not a\s+permission and not a promise/);
+
   assert.ok(evidence.includes('niklas.fischer@mercedes-benz.com'));
   assert.ok(evidence.includes('2026-12-09 06:26:25 UTC'));
   assert.ok(evidence.includes('Niklas Fischer'));

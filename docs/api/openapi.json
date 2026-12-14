@@ -628,6 +628,16 @@
             }
           },
           {
+            "name": "model",
+            "required": false,
+            "in": "query",
+            "description": "Model slug, for example \"honda-civic-type-r\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
             "name": "body",
             "required": false,
             "in": "query",
@@ -668,6 +678,74 @@
               "minimum": 1900,
               "maximum": 2100,
               "type": "number"
+            }
+          },
+          {
+            "name": "fuel",
+            "required": false,
+            "in": "query",
+            "description": "Fuel type as the record states it, for example \"petrol\" (case-insensitive)",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "name": "transmission",
+            "required": false,
+            "in": "query",
+            "description": "Transmission type as the record states it, for example \"manual\" (case-insensitive)",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "name": "currency",
+            "required": false,
+            "in": "query",
+            "description": "Price currency code the band is expressed in, for example \"EGP\"",
+            "schema": {
+              "maxLength": 3,
+              "type": "string"
+            }
+          },
+          {
+            "name": "priceMin",
+            "required": false,
+            "in": "query",
+            "description": "Lowest price_amount to keep, in currency",
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "priceMax",
+            "required": false,
+            "in": "query",
+            "description": "Highest price_amount to keep, in currency",
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Order of the page. \"make\" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero.",
+            "schema": {
+              "default": "make",
+              "type": "string",
+              "enum": [
+                "make",
+                "price-asc",
+                "price-desc",
+                "year-desc",
+                "year-asc",
+                "power-desc"
+              ]
             }
           },
           {

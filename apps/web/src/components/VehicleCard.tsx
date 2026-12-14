@@ -1,0 +1,100 @@
+'use client';
+
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { VehiclePhoto } from '@/components/VehiclePhoto';
+import type { CatalogueItem } from '@/lib/catalogue-item';
+
+/**
+ * One car in a grid, as the catalogue draws it.
+ *
+ * The markup moved here unchanged from the catalogue's own list so the advanced
+ * search prints the same card from the same components: a search result and a
+ * catalogue row cannot drift into two different-looking cars. It renders the
+ * list item itself, so the caller owns the <ul> and this owns the <li>.
+ */
+export function VehicleCard({ locale, item: v }: { locale: string; item: CatalogueItem }) {
+  const t = useTranslations('cars');
+  const ui = useTranslations('ui');
+  return (
+    <li className="vehcard">
+      <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
+        <VehiclePhoto
+          photo={v.photo ?? null}
+          alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
+          make={v.make}
+          model={v.model}
+          missingLabel={ui('noImage')}
+        />
+      </Link>
+      {v.illustrative ? <p className="vc-illustrative">{ui('illustrative')}</p> : null}
+      {v.bodyStyle ? (
+        <p className="vc-strip">
+          <svg
+            className="vc-strip-icon"
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>{v.bodyStyle}</span>
+        </p>
+      ) : null}
+      <div className="vehcard-body">
+        <h2>
+          <Link href={`/${locale}/cars/${v.id}`}>
+            <bdi>
+              {v.make} {v.model}
+            </bdi>
+          </Link>
+        </h2>
+        <p className="vc-by">
+          <bdi>{t('byMaker', { make: v.make })}</bdi>
+          <span dir="ltr">{v.year ?? '—'}</span>
+        </p>
+        {/* Numbers carrying Latin units are isolated runs: inside the Arabic page
+            the surrounding direction used to reorder them, so "150 HP" read "HP
+            150" and "8.4 s 0-100" came out as "s 0-100 8.4". A <bdi dir="ltr">
+            keeps each chip in one left-to-right run and leaves the chip order to
+            the page's own direction. */}
+        <ul className="vc-chips">
+          <li>
+            <bdi dir="ltr">{v.powerHp == null ? '—' : `${v.powerHp} HP`}</bdi>
+          </li>
+          <li>
+            <bdi dir="ltr">{v.zeroToHundred == null ? '—' : `${v.zeroToHundred} s 0-100`}</bdi>
+          </li>
+          <li>
+            <bdi dir="ltr">{v.displacementCc == null ? '—' : `${v.displacementCc} cc`}</bdi>
+          </li>
+        </ul>
+        <div className="vc-buy">
+          <p className={v.price?.muted ? 'vc-price is-muted' : 'vc-price'}>
+            {v.price == null ? (
+              ui('priceUnavailable')
+            ) : v.price.muted ? (
+              ui('priceOnRequest')
+            ) : (
+              /* An amount with its own currency code: one LTR run, so Arabic does
+                 not print "EUR 32,650". */
+              <bdi dir="ltr">{v.price.text}</bdi>
+            )}
+          </p>
+          <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
+            {ui('viewDetails')}
+          </Link>
+        </div>
+      </div>
+    </li>
+  );
+}

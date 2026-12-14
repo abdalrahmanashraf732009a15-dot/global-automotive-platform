@@ -20,16 +20,24 @@ from common import FIELDS, RETRIEVED_AT, format_dataset  # noqa
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# What the workbook is built from. The stamp is the commit time of the last change to the
+# data itself, never the commit that happens to carry the workbook: a pull request is checked
+# out as a merge commit whose timestamp is the moment of the push, so reading `HEAD` would
+# stamp the same data differently on every run. Reading the data's history keeps the stamp
+# fixed for a given dataset, and the wall clock never reaches the file.
+SOURCE_PATHS = ["data/vehicles"]
+
+
 def build_epoch() -> int:
     """The commit timestamp the export stamps into the workbook (order 023 B.1).
 
-    No environment override: the stamp is always the commit time of the working tree, so the
-    same commit always produces the same bytes and the wall clock never leaks into the file.
-    With no git history the epoch is 1970-01-01T00:00:00+00:00 rather than "now".
+    No environment override: the stamp is the commit time of the last change to the dataset
+    sources, so the same sources always produce the same bytes. With no git history the epoch
+    is 1970-01-01T00:00:00+00:00 rather than "now".
     """
     try:
         out = subprocess.run(
-            ["git", "log", "-1", "--format=%ct"],
+            ["git", "log", "-1", "--format=%ct", "--", *SOURCE_PATHS],
             cwd=ROOT,
             capture_output=True,
             text=True,

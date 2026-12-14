@@ -11,7 +11,9 @@ This test proves three things by running the export:
 2. the committed workbook holds exactly what the tool writes - the same sheets, the same
    cells and the same pinned properties;
 3. the stamp comes from the commit, not the wall clock - the workbook's created timestamp
-   equals the commit time.
+   equals the commit time of the last change to the dataset sources. Reading the sources
+   instead of `HEAD` is what keeps the stamp fixed when a pull request is checked out as a
+   merge commit.
 
 Why (2) compares content rather than container bytes: the deflate stream comes from the zlib
 build the interpreter links, so the same workbook compresses into a different (140 bytes
@@ -55,9 +57,16 @@ def run_export() -> str:
     return hashlib.sha256(WORKBOOK.read_bytes()).hexdigest()
 
 
+SOURCE_PATHS = ["data/vehicles"]
+
+
 def commit_epoch() -> int:
     out = subprocess.run(
-        ["git", "log", "-1", "--format=%ct"], cwd=ROOT, capture_output=True, text=True, check=True
+        ["git", "log", "-1", "--format=%ct", "--", *SOURCE_PATHS],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
     )
     return int(out.stdout.strip())
 
@@ -113,10 +122,12 @@ class ExportDeterminism(unittest.TestCase):
         )
         self.assertEqual(workbook_stamp(committed), workbook_stamp(built))
 
-    def test_the_stamp_is_the_commit_time(self) -> None:
+    def test_the_stamp_is_the_source_commit_time(self) -> None:
         run_export()
         expected = datetime.fromtimestamp(commit_epoch(), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        self.assertEqual(workbook_stamp(), expected, "the workbook is not stamped with the commit time")
+        self.assertEqual(
+            workbook_stamp(), expected, "the workbook is not stamped with the source commit time"
+        )
 
 
 if __name__ == "__main__":

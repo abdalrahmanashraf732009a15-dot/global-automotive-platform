@@ -175,9 +175,10 @@ describe('WP15 contact messages and user accounts', () => {
         phone: null,
         status: 'pending',
       });
-      const { rows } = await db.query(`SELECT email, phone, status FROM user_accounts WHERE id = $1`, [
-        res.body.id,
-      ]);
+      const { rows } = await db.query(
+        `SELECT email, phone, status FROM user_accounts WHERE id = $1`,
+        [res.body.id],
+      );
       expect(rows[0]).toEqual({ email: 'owner@wp15.test', phone: null, status: 'pending' });
     });
 
@@ -214,7 +215,10 @@ describe('WP15 contact messages and user accounts', () => {
         .expect(200);
       expect(res.body).toEqual(created.body);
 
-      await request(app.getHttpServer()).post('/accounts').send({ email: 'x@wp15.test' }).expect(401);
+      await request(app.getHttpServer())
+        .post('/accounts')
+        .send({ email: 'x@wp15.test' })
+        .expect(401);
       await request(app.getHttpServer())
         .post('/accounts')
         .set('Authorization', `Bearer ${plainTok}`)

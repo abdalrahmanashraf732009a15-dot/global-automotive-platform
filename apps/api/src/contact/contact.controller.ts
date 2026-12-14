@@ -15,7 +15,11 @@ import { ApiErrors } from '../common/error-response';
 import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
 import { CONTACT_THROTTLE } from '../config/contact-throttle';
-import { ContactMessageCreated, ContactMessageDetail, CreateContactMessageDto } from './contact.dto';
+import {
+  ContactMessageCreated,
+  ContactMessageDetail,
+  CreateContactMessageDto,
+} from './contact.dto';
 import { ContactService } from './contact.service';
 
 @ApiTags('contact')

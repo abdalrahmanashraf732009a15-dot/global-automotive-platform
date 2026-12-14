@@ -26,31 +26,37 @@
 
 -- Normalize before comparing: 'project_generated', 'Project-Generated' and
 -- 'PROJECT-GENERATED' are one type, and 'CC-BY-SA-4.0' is the same class as
--- 'CC BY-SA 4.0'. Dots become hyphens too ('CC-BY-4.0' -> 'CC-BY-4-0'), on both
+-- 'CC BY SA 4.0'. Dots become hyphens too ('CC-BY-4.0' -> 'CC-BY-4-0'), on both
 -- sides of every comparison, so the lists below stay readable.
+--
+-- Every call between these helpers is schema-qualified and each one pins
+-- search_path, because pg_restore runs with an empty search_path. An unqualified
+-- call here made the restore of asset_licenses fail with "function
+-- license_type_key(text) does not exist" during the COPY: the CHECK constraint is
+-- written into the table definition, so it is in force before the data loads.
 CREATE FUNCTION license_type_key(t text) RETURNS text
-LANGUAGE sql IMMUTABLE AS $$
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
   SELECT upper(regexp_replace(btrim(coalesce(t, '')), '[^a-zA-Z0-9]+', '-', 'g'))
 $$;
 
 -- The refused classes. A token is a whole segment of the normalized key, so
 -- 'proprietary-source' (tokens: PROPRIETARY, SOURCE) is not caught by 'SA'.
 CREATE FUNCTION license_type_is_refused(t text) RETURNS boolean
-LANGUAGE sql IMMUTABLE AS $$
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
   SELECT EXISTS (
-           SELECT 1 FROM unnest(string_to_array(license_type_key(t), '-')) tok
+           SELECT 1 FROM unnest(string_to_array(public.license_type_key(t), '-')) tok
            WHERE tok IN ('SA', 'NC', 'ND')
          )
-      OR license_type_key(t) LIKE '%SHARE-ALIKE%'
-      OR license_type_key(t) LIKE '%NON-COMMERCIAL%'
-      OR license_type_key(t) LIKE '%NONCOMMERCIAL%'
-      OR license_type_key(t) LIKE '%NO-DERIVATIVES%'
+      OR public.license_type_key(t) LIKE '%SHARE-ALIKE%'
+      OR public.license_type_key(t) LIKE '%NON-COMMERCIAL%'
+      OR public.license_type_key(t) LIKE '%NONCOMMERCIAL%'
+      OR public.license_type_key(t) LIKE '%NO-DERIVATIVES%'
 $$;
 
 -- The media allow-list: Order 018's seven types, and nothing else.
 CREATE FUNCTION license_type_is_allowed(t text) RETURNS boolean
-LANGUAGE sql IMMUTABLE AS $$
-  SELECT license_type_key(t) IN (
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
+  SELECT public.license_type_key(t) IN (
     'CC0-1-0',
     'CC-BY-4-0',
     'PEXELS',
@@ -67,7 +73,7 @@ $$;
 DO $$
 DECLARE bad integer;
 BEGIN
-  SELECT count(*) INTO bad FROM asset_licenses WHERE license_type_is_refused(license_type);
+  SELECT count(*) INTO bad FROM asset_licenses WHERE public.license_type_is_refused(license_type);
   IF bad > 0 THEN
     RAISE EXCEPTION 'asset_licenses: % row(s) carry a ShareAlike, non-commercial or no-derivative licence type; decide each row (deprecate it and unpublish what uses it) before this migration can apply', bad
       USING ERRCODE = 'check_violation';
@@ -82,7 +88,7 @@ DECLARE bad integer;
 BEGIN
   SELECT count(*) INTO bad
     FROM asset_licenses
-   WHERE verification_status = 'verified' AND NOT license_type_is_allowed(license_type);
+   WHERE verification_status = 'verified' AND NOT public.license_type_is_allowed(license_type);
   IF bad > 0 THEN
     RAISE EXCEPTION 'asset_licenses: % verified row(s) name a licence type that is not on the allow-list (CC0-1.0, CC-BY-4.0, Pexels, Unsplash, PROJECT-GENERATED, OWNER-GENERATED, PUBLIC-DOMAIN); record the right type or withdraw the approval before this migration can apply', bad
       USING ERRCODE = 'check_violation';
@@ -90,7 +96,7 @@ BEGIN
 END $$;
 
 ALTER TABLE asset_licenses ADD CONSTRAINT ck_license_type_refused
-  CHECK (NOT license_type_is_refused(license_type));
+  CHECK (NOT public.license_type_is_refused(license_type));
 
 COMMENT ON CONSTRAINT ck_license_type_refused ON asset_licenses IS
   'Order 018: ShareAlike (CC-BY-SA), non-commercial (NC) and no-derivative (ND) licences are refused everywhere. The positive allow-list is license_type_is_allowed(), used by license_is_approved().';
@@ -107,7 +113,7 @@ LANGUAGE sql STABLE AS $$
       AND l.verified_by IS NOT NULL
       AND l.verified_at IS NOT NULL
       AND l.evidence_media_asset_id IS NOT NULL
-      AND license_type_is_allowed(l.license_type))
+      AND public.license_type_is_allowed(l.license_type))
 $$;
 
 -- The revocation guard asks the same question of the NEW row, so a licence that
@@ -116,10 +122,10 @@ CREATE OR REPLACE FUNCTION license_revocation_guard() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE in_use boolean;
 BEGIN
-  IF license_is_approved(OLD.id) AND NOT (
+  IF public.license_is_approved(OLD.id) AND NOT (
        NEW.verification_status = 'verified' AND NEW.commercial_use_allowed IS TRUE
        AND NEW.verified_by IS NOT NULL AND NEW.verified_at IS NOT NULL AND NEW.evidence_media_asset_id IS NOT NULL
-       AND license_type_is_allowed(NEW.license_type)) THEN
+       AND public.license_type_is_allowed(NEW.license_type)) THEN
     SELECT EXISTS (SELECT 1 FROM media_assets      WHERE license_id = OLD.id AND status = 'published')
         OR EXISTS (SELECT 1 FROM assets_3d         WHERE license_id = OLD.id AND status = 'published')
         OR EXISTS (SELECT 1 FROM vehicle_3d_models WHERE license_id = OLD.id AND status = 'published')

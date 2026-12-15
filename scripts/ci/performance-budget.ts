@@ -1,0 +1,313 @@
+/**
+ * The measurable performance budget (order 044, WP23).
+ *
+ * A budget is only worth having if something measures it, so this script measures three
+ * surfaces and fails on any breach:
+ *
+ *   1. Static payload — the bytes of every file under the public directories a page can serve
+ *      (3D models, images, fonts, HDRI, car photos). Measured from disk, so it runs anywhere,
+ *      with or without a build.
+ *   2. First-load JavaScript per route — measured by `next build` and judged by
+ *      `apps/web/scripts/check-bundle-budget.mjs` against `apps/web/bundle-budget.json`. That
+ *      gate owns those numbers and this script runs it, so the two can never disagree.
+ *   3. Core Web Vitals — the newest Lighthouse report per URL under docs/evidence/lighthouse,
+ *      against the metric thresholds in `apps/web/lighthouse.config.json`.
+ *
+ * Surfaces 2 and 3 need an artefact (a build log, a Lighthouse run). When the artefact is
+ * absent the surface is reported as NOT MEASURED and the run says so in its own words: a
+ * budget that silently skipped the part that would have failed is not a budget. Only when no
+ * surface could be measured at all does the gate refuse to pass.
+ *
+ * Usage:
+ *   tsx scripts/ci/performance-budget.ts                          measure what is on disk
+ *   tsx scripts/ci/performance-budget.ts --build-log /tmp/web-build.log
+ *   tsx scripts/ci/performance-budget.ts --lighthouse-dir docs/evidence/lighthouse --json
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const ROOT = join(__dirname, '..', '..');
+const DEFAULT_BUDGET = join(ROOT, 'apps', 'web', 'performance-budget.json');
+
+interface DirectoryBudget {
+  /** The largest single file the directory may hold, in kB. */
+  perFileKb: number;
+  /** The mean file size in the directory, in kB: a total would have to be raised as the catalogue grows. */
+  averageKb: number;
+  /** A total ceiling, for a directory whose payload is fixed rather than catalogue data. */
+  totalKb?: number;
+}
+
+interface Budget {
+  directories: Record<string, DirectoryBudget>;
+  lighthouse: { config: string };
+  bundleBudget: { gate: string; budget: string };
+}
+
+interface Row {
+  surface: string;
+  name: string;
+  measured: string;
+  limit: string;
+  pass: boolean;
+  note?: string;
+}
+
+const args = process.argv.slice(2);
+function option(name: string): string | null {
+  const index = args.indexOf(name);
+  if (index === -1) return null;
+  const value = args[index + 1];
+  return value && !value.startsWith('--') ? value : null;
+}
+
+const json = args.includes('--json');
+const budgetPath = option('--budget') ?? DEFAULT_BUDGET;
+const buildLog = option('--build-log');
+const lighthouseDir = option('--lighthouse-dir') ?? join(ROOT, 'docs', 'evidence', 'lighthouse');
+
+function kb(bytes: number): number {
+  return Math.round((bytes / 1024) * 10) / 10;
+}
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const entry of readdirSync(dir).sort()) {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) walk(path, out);
+    else out.push(path);
+  }
+  return out;
+}
+
+/** Surface 1: the bytes a visitor can be served, measured from disk. */
+function measureStatic(budget: Budget): Row[] {
+  const rows: Row[] = [];
+  for (const [group, limits] of Object.entries(budget.directories)) {
+    const dir = join(ROOT, 'apps', 'web', 'public', group);
+    if (!existsSync(dir)) {
+      rows.push({
+        surface: 'static',
+        name: group,
+        measured: 'missing',
+        limit: 'present',
+        pass: false,
+        note: `apps/web/public/${group} does not exist`,
+      });
+      continue;
+    }
+    const files = walk(dir);
+    if (files.length === 0) {
+      rows.push({
+        surface: 'static',
+        name: group,
+        measured: 'empty',
+        limit: 'at least one file',
+        pass: false,
+      });
+      continue;
+    }
+    const sizes = files.map((file) => statSync(file).size);
+    const totalKb = kb(sizes.reduce((sum, size) => sum + size, 0));
+    const averageKb = kb((totalKb * 1024) / files.length);
+    const largest = sizes.reduce((max, size) => Math.max(max, size), 0);
+    rows.push({
+      surface: 'static',
+      name: `${group} average of ${files.length} file(s)`,
+      measured: `${averageKb} kB`,
+      limit: `${limits.averageKb} kB`,
+      pass: averageKb <= limits.averageKb,
+    });
+    rows.push({
+      surface: 'static',
+      name: `${group} largest file`,
+      measured: `${kb(largest)} kB`,
+      limit: `${limits.perFileKb} kB`,
+      pass: kb(largest) <= limits.perFileKb,
+    });
+    if (typeof limits.totalKb === 'number') {
+      rows.push({
+        surface: 'static',
+        name: `${group} total`,
+        measured: `${totalKb} kB`,
+        limit: `${limits.totalKb} kB`,
+        pass: totalKb <= limits.totalKb,
+      });
+    }
+  }
+  return rows;
+}
+
+/** Surface 2: first-load JavaScript, judged by the gate that owns the baselines. */
+function measureFirstLoadJs(
+  budget: Budget,
+  logPath: string | null,
+): { rows: Row[]; measured: boolean } {
+  if (!logPath) return { rows: [], measured: false };
+  const gate = join(ROOT, budget.bundleBudget.gate);
+  const budgetJson = join(ROOT, budget.bundleBudget.budget);
+  const result = spawnSync(process.execPath, [gate, logPath, budgetJson], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  const failing = output
+    .split('\n')
+    .filter((line) => line.startsWith('FAIL '))
+    .map((line) => line.trim());
+  const rows: Row[] = [
+    {
+      surface: 'first-load JS',
+      name: relative(ROOT, logPath) || logPath,
+      measured: failing.length === 0 ? 'within budget' : `${failing.length} breach(es)`,
+      limit: 'bundle-budget.json + allowance',
+      pass: result.status === 0,
+      note: failing.slice(0, 5).join('; ') || undefined,
+    },
+  ];
+  return { rows, measured: true };
+}
+
+interface LighthouseReport {
+  finalDisplayedUrl?: string;
+  requestedUrl?: string;
+  fetchTime?: string;
+  audits?: Record<string, { numericValue?: number }>;
+  categories?: Record<string, { score?: number }>;
+}
+
+/** Surface 3: Core Web Vitals from the newest report per URL. */
+function measureLighthouse(budget: Budget, dir: string): { rows: Row[]; measured: boolean } {
+  const configPath = join(ROOT, budget.lighthouse.config);
+  if (!existsSync(dir) || !existsSync(configPath)) return { rows: [], measured: false };
+  const config = JSON.parse(readFileSync(configPath, 'utf8')) as {
+    thresholds?: Record<string, number>;
+    metricThresholds?: Record<string, number>;
+  };
+  const metricThresholds = config.metricThresholds ?? {};
+  const thresholds = config.thresholds ?? {};
+
+  /* The CI gate decides on the median of a URL's runs, never on one run, so this reads every
+   * report it can find under the evidence directory — including the per-run directories — and
+   * compares the median. One report is a median of one and is reported as such, which is honest
+   * about how thin the evidence behind the number is. The CI gate's own five-run median stays
+   * authoritative for a merge decision; this surface is a second reading of the same evidence. */
+  const runs = new Map<string, LighthouseReport[]>();
+  for (const file of walk(dir)) {
+    if (!file.endsWith('.json')) continue;
+    let report: LighthouseReport;
+    try {
+      report = JSON.parse(readFileSync(file, 'utf8')) as LighthouseReport;
+    } catch {
+      continue;
+    }
+    const url = report.finalDisplayedUrl ?? report.requestedUrl;
+    if (!url || !report.audits) continue;
+    const path = new URL(url).pathname;
+    runs.set(path, [...(runs.get(path) ?? []), report]);
+  }
+  if (runs.size === 0) return { rows: [], measured: false };
+
+  const median = (values: number[]): number | null => {
+    const sorted = values.filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
+    if (sorted.length === 0) return null;
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 === 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  };
+
+  const rows: Row[] = [];
+  for (const [path, reports] of [...runs].sort(([a], [b]) => a.localeCompare(b))) {
+    for (const [auditId, limit] of Object.entries(metricThresholds)) {
+      const value = median(
+        reports.map((report) => report.audits?.[auditId]?.numericValue ?? Number.NaN),
+      );
+      rows.push({
+        surface: 'lighthouse',
+        name: `${path} ${auditId} (median of ${reports.length})`,
+        measured: value === null ? 'no value' : String(Math.round(value * 100) / 100),
+        limit: String(limit),
+        pass: value !== null && value <= limit,
+      });
+    }
+    for (const [category, limit] of Object.entries(thresholds)) {
+      const value = median(
+        reports.map((report) => report.categories?.[category]?.score ?? Number.NaN),
+      );
+      rows.push({
+        surface: 'lighthouse',
+        name: `${path} ${category} score (median of ${reports.length})`,
+        measured: value === null ? 'no value' : value.toFixed(2),
+        limit: String(limit),
+        pass: value !== null && value >= limit,
+      });
+    }
+  }
+  return { rows, measured: rows.length > 0 };
+}
+
+function main(): number {
+  const budget = JSON.parse(readFileSync(budgetPath, 'utf8')) as Budget;
+  const staticRows = measureStatic(budget);
+  const firstLoad = measureFirstLoadJs(budget, buildLog);
+  const lighthouse = measureLighthouse(budget, lighthouseDir);
+  const rows = [...staticRows, ...firstLoad.rows, ...lighthouse.rows];
+
+  const breaches = rows.filter((row) => !row.pass);
+  const measuredSurfaces = [
+    staticRows.length > 0 ? 'static payload' : null,
+    firstLoad.measured ? 'first-load JS' : null,
+    lighthouse.measured ? 'Core Web Vitals' : null,
+  ].filter((surface): surface is string => surface !== null);
+
+  if (json) {
+    console.log(
+      JSON.stringify(
+        {
+          budget: relative(ROOT, budgetPath),
+          measured: measuredSurfaces,
+          notMeasured: [
+            firstLoad.measured ? null : 'first-load JS (no --build-log given)',
+            lighthouse.measured
+              ? null
+              : 'Core Web Vitals (no Lighthouse report in the evidence directory)',
+          ].filter((entry): entry is string => entry !== null),
+          rows,
+          breaches: breaches.length,
+        },
+        null,
+        2,
+      ),
+    );
+  } else {
+    console.log('performance budget: static payload, first-load JS and Core Web Vitals');
+    console.log('');
+    const width = Math.max(...rows.map((row) => `${row.surface} ${row.name}`.length));
+    for (const row of rows) {
+      const label = `${row.surface} ${row.name}`.padEnd(width);
+      console.log(
+        `${row.pass ? 'PASS' : 'FAIL'} ${label} ${row.measured.padStart(12)}  limit ${row.limit}`,
+      );
+      if (!row.pass && row.note) console.log(`     ${row.note}`);
+    }
+    console.log('');
+    console.log(`measured: ${measuredSurfaces.join(', ') || 'nothing'}`);
+    if (!firstLoad.measured)
+      console.log('not measured: first-load JS (pass --build-log <next build output>)');
+    if (!lighthouse.measured)
+      console.log('not measured: Core Web Vitals (no report in docs/evidence/lighthouse)');
+    console.log(`budget file: ${relative(ROOT, budgetPath)}`);
+  }
+
+  if (measuredSurfaces.length === 0) {
+    console.error('\nperformance budget: nothing could be measured, which is not a pass');
+    return 1;
+  }
+  if (breaches.length > 0) {
+    if (!json) console.error(`\nperformance budget: ${breaches.length} breach(es)`);
+    return 1;
+  }
+  if (!json) console.log('\nperformance budget: every measured surface is within its ceiling');
+  return 0;
+}
+
+process.exitCode = main();

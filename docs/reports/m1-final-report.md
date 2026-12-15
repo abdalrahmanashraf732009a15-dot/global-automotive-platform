@@ -62,7 +62,7 @@ Each item below gives the order's claim, then what the repository actually holds
 
 - #195: c-class.json + dataset.json notices cite company-licensing.md (should cite company-rights-status.md) — fixed in #207
 - #204: title/description updates (after studio leak fix)
-- #197: license-validator.ts:7 + m2-wp16-image-report.md:67 ("four" → "seven") — fixed in #207
+- #197: license-validator.ts:7 + m2-wp16-image-report.md:67 ("four" → "five": the validator's five licences for external sources, not the seven-licence display policy in apps/web/src/data/image-display.json) — fixed in #207
 - package.json: test:images duplicated (from #197) — fixed in #207
 - #197: 4 display_note in 0019 ("four" → "seven") — already fixed, but document
 
